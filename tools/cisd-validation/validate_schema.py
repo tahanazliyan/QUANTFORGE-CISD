@@ -59,6 +59,13 @@ def main() -> int:
         ("SourceCandleRevision.reject_leading_zero_price", 9, lambda e: e["payload"]["ohlc"].update(open="01.1")),
         ("SourceCandleRevision.reject_trailing_zero_price", 9, lambda e: e["payload"]["ohlc"].update(open="1.10")),
         ("SourceCandleRevision.reject_exponent_price", 9, lambda e: e["payload"]["ohlc"].update(open="1e-3")),
+        ("StructuralBreak.reject_direction_type_mismatch", 15, lambda e: e["payload"].update(source_level_type="SWING_LOW")),
+        ("StructuralBreak.reject_missing_dataset_lineage", 15, lambda e: e["envelope"].pop("dataset_lineage_id")),
+        ("TransitionSnapshot.reject_direction_without_protection", 17, lambda e: e["payload"].pop("active_protected_level_id")),
+        ("BOSRole.reject_unapproved_payload_field", 18, lambda e: e["payload"].update(unapproved=True)),
+        ("MSSCandidate.reject_missing_protection_epoch", 19, lambda e: e["payload"].pop("protection_epoch_id")),
+        ("MSSAccepted.reject_wrong_discriminator", 20, lambda e: e["envelope"].update(event_type="MSS_CANDIDATE")),
+        ("Consumption.reject_missing_directional_epoch", 21, lambda e: e["payload"].pop("directional_state_epoch_id")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
