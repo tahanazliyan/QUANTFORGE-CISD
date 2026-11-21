@@ -88,7 +88,7 @@ At the current project stage, the EA source file has not yet been created. There
 
 1. ChatGPT develops on the GitHub development branch.
 2. Run local synchronization.
-3. Run MetaEditor compilation.
+3. Run schema validation; MetaEditor compilation starts only if it passes.
 4. Return the JSON report and compiler log to ChatGPT, or publish selected evidence through a separately reviewed process.
 5. Analyze errors, update the source, and repeat.
 6. Add Strategy Tester automation only after test inputs, data manifests, and deterministic configurations are defined.
