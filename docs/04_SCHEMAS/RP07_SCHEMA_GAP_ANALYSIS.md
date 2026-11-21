@@ -403,6 +403,8 @@ Validation evidence:
 
 **Current schema implementation:** `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`.
 
+The semantic invariant catalogue was extended to v0.2.0 in `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md` to cover source revisions, corrections, seven-candle Swing confirmation and tagged envelope conditions.
+
 Implemented typed payload definitions:
 - `SourceCandleRevisionPayload`
 - `SourceCorrectionPayload`
