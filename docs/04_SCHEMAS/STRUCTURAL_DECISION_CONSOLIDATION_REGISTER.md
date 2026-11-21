@@ -326,11 +326,11 @@ A verified source correction creates a new source revision and append-only corre
 |---|---|---|
 | HTF D1 — raw break-reference Swing selection | CSD-02 | RESOLVED BY RP-02: newest eligible confirmed Swing by pivot-candle market time; confirmation/availability cutoff gates; protected selector remains separate |
 | HTF D2 — break consumes swing | CSD-06 | RP-02 DECIDED selector-facing one-time consumption for `STRUCTURAL_BREAK_REFERENCE`; no fallback to older Swing; lifecycle representation/re-arm deferred to RP-05/RP-06 |
-| HTF D3 — direction persistence/transition | CSD-03, CSD-04 | Replace generic opposite-break flip with approved transition authority if owner accepts recommendation |
-| HTF D4 — same-timeframe conflict | CSD-03, CSD-11 | Preserve chronological processing; same-candle dual-side ambiguity remains conflicted absent approved tick policy |
+| HTF D3 — direction persistence/transition | CSD-03, CSD-04 | RESOLVED BY RP-03: Structural Transition sole directional authority; reversal requires active Protected Level break; acceptance gates RP-04 |
+| HTF D4 — same-timeframe conflict | CSD-03, CSD-11 | RESOLVED BY RP-03: canonical bar order; opposing same-candle OHLC evidence -> CONFLICTED; tick ordering deferred |
 | HTF D5 — freshness | CSD-10 | Defer numeric thresholds; consumer freshness separate |
 | HTF D6 — correction/invalidation | CSD-13 | Align with dependency-closure rule |
-| HTF D7 — H1/H4 aggregation | CSD-01, CSD-03 | Preserve independent streams; H1 primary, H4 secondary, no fallback/veto |
+| HTF D7 — H1/H4 aggregation | CSD-01, CSD-03 | RESOLVED BY RP-03: independent streams; H1 mandatory Model C gate, H4 secondary context, no fallback/veto |
 | HTF D8 — MSS identity/deduplication | CSD-12 | Distinct role, shared source counted once |
 | HTF D9 — initialization | CSD-04, CSD-09 | UNKNOWN until sufficient valid evidence; reconcile with protection completeness |
 
@@ -343,13 +343,13 @@ A verified source correction creates a new source revision and append-only corre
 | ST-D3 — continuation/BOS | CSD-02, CSD-06, CSD-12 | Separate continuation selector and BOS role; update protection only from available confirmed swing |
 | ST-D4 — reversal/MSS | CSD-03, CSD-04, CSD-12 | Protected-level break is reversal candidate; new protection completeness remains explicit |
 | ST-D5 — consumption/re-arm | CSD-06 | Purpose-scoped append-only consumption |
-| ST-D6 — counter-directional break | CSD-03 | Non-protected opposite break is evidence-only |
-| ST-D7 — conflict/order | CSD-03, CSD-11 | No OHLC intrabar inference; fail closed |
+| ST-D6 — counter-directional break | CSD-03 | RESOLVED BY RP-03: non-protected opposite break is evidence-only; no reversal |
+| ST-D7 — conflict/order | CSD-03, CSD-11 | PARTIALLY RESOLVED BY RP-03: same-candle OHLC conflict; tick order deferred |
 | ST-D8 — UNKNOWN/NEUTRAL | CSD-09 | Observability policy; 2+2 remains candidate |
 | ST-D9 — STALE/freshness | CSD-10 | No arbitrary stale threshold |
 | ST-D10 — correction/invalidation | CSD-13 | Dependency-closure invalidation |
 | ST-D11 — MSS identity | CSD-12 | Distinct role and source deduplication |
-| ST-D12 — HTF integration | CSD-01, CSD-03 | Independent H1/H4 streams; H1 primary, H4 secondary |
+| ST-D12 — HTF integration | CSD-01, CSD-03 | RESOLVED BY RP-03: independent H1/H4; H1 primary Model C gate; H4 secondary context |
 
 ## 7. Cross-Contract Resolution Packages
 
@@ -441,9 +441,9 @@ Local test execution and schema validation must be separately reported. Authored
 | Structural tests | NOT_CREATED |
 | Local Windows execution | NOT_EXECUTED |
 | Independent review | NOT_COMPLETED |
-| Delegated technical decision status | RP-01 and RP-02 DECIDED; RP-03 through RP-06 PENDING |
+| Delegated technical decision status | RP-01, RP-02 and RP-03 DECIDED; RP-04 through RP-06 PENDING |
 
-Overall: **RP-01 AND RP-02 TECHNICAL DECISIONS RECORDED; RP-03 THROUGH RP-06 REMAIN; SCHEMA/IMPLEMENTATION GATES DEFERRED.**
+Overall: **RP-01, RP-02 AND RP-03 TECHNICAL DECISIONS RECORDED; RP-04 THROUGH RP-06 REMAIN; SCHEMA/IMPLEMENTATION GATES DEFERRED.**
 
 ## 12. Status and Governance
 
@@ -454,8 +454,8 @@ Status:
 - Source mapping: REVIEWED by author.
 - Independent review: NOT_COMPLETED.
 - Per-decision technical owner approval: NOT_REQUIRED under delegated authority.
-- Technical decisions recorded: RP-01 D1-D5 and RP-02 D1-D6.
-- Remaining CSD/HTF/Structural Transition decisions: PENDING IN RP-03 THROUGH RP-06.
+- Technical decisions recorded: RP-01 D1-D5, RP-02 D1-D6 and RP-03 D1-D7.
+- Remaining CSD/HTF/Structural Transition decisions: PENDING IN RP-04 THROUGH RP-06.
 - Schema/reference-model implementation: DEFERRED TO RP-07/RP-08.
 
 
