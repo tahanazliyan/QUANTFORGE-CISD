@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, time
 from pathlib import Path
 
-DEFAULT_SOURCE = Path("MQL5/Experts/QUANTFORGE/CISD/QUANTFORGE_CISD.mq5")
+DEFAULT_SOURCE = Path("QUANTFORGE_CISD.mq5")
 
 def now_utc():
     return dt.datetime.now(dt.timezone.utc).isoformat()
