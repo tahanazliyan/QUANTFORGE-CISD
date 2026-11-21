@@ -113,6 +113,30 @@ class SemanticValidatorTests(unittest.TestCase):
         report = validate(self.bundle)
         self.assertIn("REPLAY_MANIFEST_MISMATCH", {f["code"] for f in report["findings"]})
 
+    def test_exact_duplicate_event_delivery_is_idempotent(self):
+        self.bundle["events"].append(copy.deepcopy(self.bundle["events"][0]))
+        report = validate(self.bundle)
+        self.assertEqual(report["status"], "SEMANTIC_VALIDATION_PASSED", report["findings"])
+
+    def test_same_event_id_with_changed_content_is_rejected(self):
+        duplicate = copy.deepcopy(self.bundle["events"][0])
+        duplicate["payload"]["content_hash"] = "b" * 64
+        self.bundle["events"].append(duplicate)
+        report = validate(self.bundle)
+        self.assertIn("DUPLICATE_EVENT_ID_CONFLICT", {f["code"] for f in report["findings"]})
+
+    def test_cross_dataset_typed_reference_is_rejected(self):
+        lifecycle = next(e for e in self.bundle["events"] if e["envelope"]["event_type"] == "LIFECYCLE_TRANSITION")
+        lifecycle["envelope"]["dataset_lineage_id"] = "dataset-other-001"
+        report = validate(self.bundle)
+        self.assertIn("CROSS_DATASET_REFERENCE", {f["code"] for f in report["findings"]})
+
+    def test_typed_reference_mismatch_is_rejected(self):
+        lifecycle = next(e for e in self.bundle["events"] if e["envelope"]["event_type"] == "LIFECYCLE_TRANSITION")
+        lifecycle["payload"]["subject_ref"]["record_type"] = "SWING_CONFIRMATION"
+        report = validate(self.bundle)
+        self.assertIn("REFERENCE_TYPE_MISMATCH", {f["code"] for f in report["findings"]})
+
     def test_finding_order_is_deterministic(self):
         self.bundle["events"].append(copy.deepcopy(self.bundle["events"][1]))
         first = validate(self.bundle)
