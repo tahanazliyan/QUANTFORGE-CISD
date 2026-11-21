@@ -1,8 +1,8 @@
 # Structural Break Event Contract
 
 - Contract ID: QF-CISD-STRUCTURAL-BREAK-001
-- Version: 0.1.0
-- Status: PROPOSED / NOT_APPROVED
+- Version: 0.2.0
+- Status: DECIDED BASELINE / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION PENDING
 - Scope: candidate detection, confirmation evidence, identity, eligibility, event ordering and lifecycle of structural-break observations
 - Related contracts:
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
@@ -96,18 +96,15 @@ Boundary rules:
 
 These predicates do not determine which of several possible highs/lows is structurally relevant. That is a separate blocking decision.
 
-## 6. Source-Level Selection — Blocking Decision
+## 6. Source-Level Selection — RP-02 DECIDED
 
-The evaluator must receive an explicit `selected_source_level_id` (and source Swing ID where applicable) from a versioned selection policy. The evaluator itself must not silently select:
-- the most recent swing;
-- the most extreme swing;
-- a protected swing;
-- the last unbroken swing;
-- a swing based on discretionary BOS/CHoCH interpretation.
+The evaluator receives an explicit `selected_source_level_id` and exact source Swing ID from the versioned `break_reference_selection_policy`. Normative semantics are defined in `docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md` (QF-CISD-RP02-BREAK-REFERENCE-001 v1.0.0).
 
-HTF D1 currently proposes the latest eligible confirmed swing of the required type before the break candle, with availability no later than the evaluation cutoff and subject to consumption eligibility. This remains PROPOSED and is not approved.
+The policy selects the newest eligible confirmed Swing of the required side in the exact symbol/timeframe/source stream, ordered by pivot-candle market time. Confirmation and availability are independent cutoff gates. If the newest eligible Swing is consumed for `STRUCTURAL_BREAK_REFERENCE`, selection returns no eligible reference and MUST NOT fall back to an older Swing.
 
-Until D1 is approved, the implementation gate for StructuralBreakEvent production remains BLOCKED. Test fixtures may test the pure comparison predicate with an explicitly supplied source level, but must not imply that source selection has been solved.
+The evaluator MUST NOT substitute a protected level or continuation level. Those remain separate policies and are deferred to RP-04 and RP-05.
+
+A StructuralBreakEvent may be emitted only when the selector returns `SELECTED` and the strict closed-bar predicate passes.
 
 ## 7. Candidate and Confirmation Semantics
 
@@ -345,3 +342,8 @@ Implementation gate:
 5. Implement a pure deterministic reference evaluator with explicit source selection input.
 6. Add boundary, lineage, replay, correction and conflict tests.
 7. Execute local validation and retain inspectable reports before MQL5 parity work.
+
+
+## 19. RP-02 normative integration
+
+The RP-02 selector is the sole authority for raw break-reference selection. The source Swing must be confirmed and available by the evaluation cutoff, belong to the exact symbol/timeframe/source lineage, and precede the break candle. Candidate ordering is by pivot-candle market time, not confirmation/arrival order. A consumed newest eligible reference returns `NO_ELIGIBLE_REFERENCE`; older-reference fallback is prohibited. Protected-level and continuation-level selection remain separate and deferred to RP-04/RP-05.
