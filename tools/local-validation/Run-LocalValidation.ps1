@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$RepoPath = $(if ($env:QUANTFORGE_CISD_HOME) { $env:QUANTFORGE_CISD_HOME } else { Join-Path $env:USERPROFILE "source\QUANTFORGE-CISD" }),
+    [string]$RepoPath = $(if ($env:QUANTFORGE_CISD_HOME) { $env:QUANTFORGE_CISD_HOME } else { Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD" }),
     [string]$MetaEditorPath = $env:QUANTFORGE_METAEDITOR,
     [switch]$SkipSync
 )
