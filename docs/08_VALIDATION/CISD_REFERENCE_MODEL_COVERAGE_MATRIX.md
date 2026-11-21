@@ -592,3 +592,56 @@ Resolution:
 Required tests: bounded anchor interval; bullish/bearish symmetry; strict interval boundaries; latest eligible pivot-time candidate; unavailable/late candidate; ambiguous maximal-time identity; source-lineage mismatch; no fallback; no ATR/body/visual filter; initialization without prior direction; no candidate -> UNKNOWN/pending; protected-break without new anchor -> UNKNOWN/pending; 2+2 observability boundary; incomplete source continuity; late evidence no retroactivity; correction replay immutability; stable protection against newer unqualified swings; exact HTF projection and no independent selection.
 
 Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
+
+
+### WP-RM-18 — RP-05 Continuation, BOS/MSS Roles and Consumption
+
+Decision record: docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md (QF-CISD-RP05-CONTINUATION-ROLES-CONSUMPTION-001 v1.0.0).
+
+Normative integration:
+- docs/04_SCHEMAS/STRUCTURAL_TRANSITION_STATE_MACHINE_CONTRACT.md v0.4.0.
+- docs/04_SCHEMAS/STRUCTURAL_BREAK_EVENT_CONTRACT.md v0.3.0.
+- docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md v0.5.0.
+- docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md remains DRAFT / NOT_APPROVED; its MSS predicate is clarified by RP-05.
+
+Decisions:
+- RP05-D1: independent continuation selector; bullish requires a newer confirmed SwingHigh above prior controlling high; bearish requires newer confirmed SwingLow below prior controlling low; exact lineage, cutoff, newest pivot-time, ambiguity blocking and no fallback.
+- RP05-D2: BOS is a same-direction strict closed-bar break of the exact selected continuation level; one BOS role, same-direction snapshot update.
+- RP05-D3: protection updates only from a confirmed/available opposite-side Swing in the strict RP-04 anchor interval that strengthens protection; otherwise retain prior protection.
+- RP05-D4: MSS is a strict closed-bar break of the exact active Protected Level against current direction; accepted only with RP-04 opposite protection completeness.
+- RP05-D5: displacement remains separate from MSS; one source break may support transition and MSS role but counts once.
+- RP05-D6: append-only purpose/epoch-scoped consumption; no time/retest/reclaim re-arm; new Swing identity required.
+- RP05-D7: repeated/overlapping evidence idempotency, one selected BOS level per candle, same-candle opposing OHLC -> CONFLICTED.
+- RP05-D8: C1 MSS optional; C2 requires accepted direction-matched H1 MSS linked to exact accepted H1 transition and bias snapshot.
+
+Resolution:
+- CSD-06: RESOLVED semantically; serialization RP-07, correction propagation RP-06.
+- CSD-12: RESOLVED.
+- ST-D3, ST-D5, ST-D11: RESOLVED.
+- HTF D2 and D8: RESOLVED within RP-05.
+- RP-06 freshness/expiry/correction lifecycle remains deferred.
+- RP-07 schema/invariants and RP-08 reference model/tests remain unimplemented.
+
+Required tests:
+- continuation selector excludes swings at/before prior accepted break candle;
+- strict HH/LL extension and tick-normalized equality;
+- pivot confirmation/availability cutoff and source lineage;
+- newest eligible candidate and maximal-time ambiguity;
+- consumed newest candidate has no older fallback;
+- strict closed-bar BOS and wick/equality rejection;
+- one BOS per continuation level/epoch; repeated close idempotency;
+- bullish/bearish protection strengthening symmetry;
+- no anchor retains old protection; equal/weaker candidate cannot replace;
+- protection update candidate late/unavailable/ambiguous handling;
+- exact protected-level break vs non-protected counter-break;
+- MSS candidate vs accepted MSS with RP-04 completeness;
+- MSS does not require displacement; Model C displacement/FVG gates remain separate;
+- one shared source break counted once across StructuralBreak/BOS/MSS/HTF update;
+- purpose-scoped consumption does not globally block other purposes;
+- no time/retest/reclaim re-arm; new Swing identity re-arm;
+- C1 optional MSS; C2 requires accepted direction-matched H1 MSS;
+- H4 cannot substitute for H1; pending MSS cannot qualify C2;
+- same-candle opposing OHLC -> CONFLICTED;
+- late evidence, corrected replay and deterministic identity.
+
+Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
