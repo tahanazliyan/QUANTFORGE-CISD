@@ -17,7 +17,7 @@
 
 Specify the evidence contract for a structural break of a confirmed market-structure level. The contract establishes what a break observation must reference, what evidence is required, when it becomes available, how duplicate/repeated observations are controlled, and which downstream classifications remain separate decisions.
 
-This document is a proposal for review. It does not approve Swing D1-D4, HTF D1-D9, or authorize implementation.
+This document records the DECIDED raw break-reference baseline under RP-02. Other HTF transition, conflict, freshness, correction, MSS and initialization decisions remain open; implementation remains pending.
 
 ## 2. Scope and Authority
 
@@ -31,14 +31,14 @@ In scope:
 - deterministic validation requirements.
 
 Out of scope:
-- selecting the relevant swing when multiple eligible swings exist;
 - defining protected highs/lows or a discretionary BOS/CHoCH taxonomy;
+- selecting continuation levels or deciding BOS transition semantics;
 - deciding whether every structural break is MSS;
 - deciding whether a shared break may satisfy the C2 MSS gate;
 - finalizing break consumption, re-arm or next-protected-swing rules;
 - trade entry, exit, risk or execution behavior.
 
-The parent HTF contract and this contract remain PROPOSED / NOT_APPROVED. In case of conflict, no implementation may silently choose an interpretation.
+The HTF contract has a partially decided baseline: RP-02 resolves raw break-reference selection only. Remaining HTF state/transition decisions remain open. In case of conflict, no implementation may silently choose an interpretation.
 
 ## 3. Terminology
 
@@ -152,7 +152,7 @@ The same candle breaking multiple independently eligible levels produces distinc
 
 Repeated closes beyond the same source level require explicit lifecycle policy.
 
-The HTF D2 proposal recommends one qualifying break consuming the referenced swing for the break purpose, so repeated closes beyond the same consumed swing do not emit additional independent break events. This remains PROPOSED / NOT_APPROVED.
+Under RP-02-D4, a qualifying emitted break consumes the selected Swing for `STRUCTURAL_BREAK_REFERENCE`. Repeated closes cannot reuse that consumed Swing, and the selector must not fall back to an older Swing. Full append-only lifecycle representation and re-arm mechanics remain deferred to RP-05/RP-06.
 
 Until D2 is approved:
 - the event evaluator must not invent a consumption or re-arm policy;
@@ -305,9 +305,9 @@ After the relevant decisions and contract are approved:
 
 The following remain explicitly unresolved:
 
-- Swing D1-D4 approval and version.
-- HTF D1 — source Swing selection.
-- HTF D2 — break consumption, repeated break and re-arm behavior.
+- Swing D1-D4: DECIDED and integrated by RP-01.
+- HTF D1 — raw source Swing selection: RESOLVED BY RP-02.
+- HTF D2 — selector-facing purpose-scoped consumption/no-fallback: DECIDED BY RP-02; full lifecycle representation/re-arm remains DEFERRED TO RP-05/RP-06.
 - HTF D3 — direction transition and same-direction evidence refresh.
 - HTF D4 — same-timeframe conflict and ordering.
 - HTF D5 — freshness threshold for downstream Bias, not the break predicate itself.
@@ -319,18 +319,19 @@ The following remain explicitly unresolved:
 - Exact event identity canonicalization and schema field names.
 - Tick-data policy for resolving ambiguous intra-candle ordering.
 
-No implementation may infer a decision from this proposal.
+No implementation may infer unresolved decisions from this contract; only the explicitly recorded RP-01/RP-02 decisions are normative.
 
 ## 18. Acceptance Gates and Status
 
 Current status:
-- Specification: CREATED / PROPOSED.
-- Consistency review against parent contracts: PENDING.
-- Strategy-owner approval: NOT_APPROVED.
-- Swing/HTF decision dependencies: OPEN.
-- JSON Schema changes: NOT_STARTED.
-- Reference-model implementation: NOT_IMPLEMENTED.
-- Tests for this contract: NOT_CREATED.
+- Specification: DECIDED BASELINE / RP-01 AND RP-02 INTEGRATED.
+- Consistency review: AUTHOR SELF-REVIEW ONLY; independent review NOT_COMPLETED.
+- Swing D1-D4: DECIDED / INTEGRATED.
+- HTF D1: RESOLVED; HTF D2 selector-facing semantics DECIDED.
+- HTF D3-D9 and non-swing structural-level eligibility: DEFERRED TO RP-03/RP-06 as applicable.
+- JSON Schema changes: DEFERRED TO RP-07.
+- Reference-model implementation: NOT_STARTED.
+- Tests: NOT_CREATED.
 - Local test execution: NOT_EXECUTED.
 - MQL5 implementation: NOT_STARTED.
 
