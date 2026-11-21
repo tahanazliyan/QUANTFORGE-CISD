@@ -1,8 +1,8 @@
 # Structural Break Event Contract
 
 - Contract ID: QF-CISD-STRUCTURAL-BREAK-001
-- Version: 0.3.0
-- Status: DECIDED BASELINE / RP-01 THROUGH RP-05 INTEGRATED / IMPLEMENTATION PENDING
+- Version: 0.4.0
+- Status: DECIDED BASELINE / RP-01 THROUGH RP-06 INTEGRATED / IMPLEMENTATION PENDING
 - Scope: candidate detection, confirmation evidence, identity, eligibility, event ordering and lifecycle of structural-break observations
 - Related contracts:
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
@@ -374,3 +374,18 @@ Earlier Section 7/9/17 statements that full break consumption, MSS linkage, shar
 - no time/retest/reclaim re-arm; a new eligible Swing identity is required.
 
 RP-06 still owns correction/expiry lifecycle propagation. RP-07 still owns event/schema serialization and cross-record invariants. RP-08 owns reference-model implementation and tests.
+
+
+## 22. RP-06 correction, freshness and replay integration
+
+Normative decision source: `docs/04_SCHEMAS/RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md` v1.0.0.
+
+A StructuralBreakEvent remains an immutable observation/classification record. Freshness is evaluated separately at each consumer cutoff. STALE does not assert that the historical break was false; INVALIDATED requires a verified correction/integrity cause and an exact dependency path.
+
+A source candle correction propagates only to break events whose exact dependency lineage includes the corrected revision and whose predicate inputs are affected. Preserve the original event and as-known decision. Append invalidation/re-evaluation records and derive corrected outputs in a distinct dataset/replay lineage. A later opposite break is not correction-based invalidation.
+
+Late break evidence cannot be consumed by an earlier cutoff. Unknown/unapproved required freshness blocks new dependent qualifications. Purpose/epoch-scoped consumption remains RP-05 semantics; corrected replay maintains a separate consumption ledger and never deletes original consumption facts.
+
+## 23. RP-06 status
+
+RP-06 D1-D9 are DECIDED. Numeric thresholds, provider correction trust arbitration and schema representation remain deferred. Implementation and deterministic tests remain pending.
