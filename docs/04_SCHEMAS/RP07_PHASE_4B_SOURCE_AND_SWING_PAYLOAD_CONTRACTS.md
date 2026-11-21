@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-4B-SOURCE-SWING-PAYLOADS-001`
 - Version: 0.1.0
-- Status: PAYLOAD CONTRACTS DECIDED / JSON SCHEMA INTEGRATED / FULL VALIDATION PENDING
+- Status: PAYLOAD CONTRACTS DECIDED / JSON SCHEMA INTEGRATED / SCHEMA VALIDATION PASSED / SEMANTIC VALIDATION PENDING
 - Package: RP-07 — Schema & Invariant Engineering
 - Branch: `assistant/direct-development`
 - Date: 2026-11-21
@@ -242,11 +242,11 @@ The domain-event union is intentionally incomplete: no generic catch-all payload
 
 ### Not yet established
 
-- Full JSON Schema Draft 2020-12 validation: NOT_RUN.
-- Positive/negative JSON fixture suite: CREATED / EXECUTION NOT_RUN.
+- Full JSON Schema Draft 2020-12 validation: PASSED on Windows using isolated Python 3.14.7 environment and jsonschema 4.26.0; 72 definitions checked.
+- Positive/negative JSON fixture suite: PASSED; 15/15 positive fixtures accepted and 22/22 negative probes rejected. See `docs/08_VALIDATION/RP07_SCHEMA_VALIDATION_EVIDENCE_20261121.md`.
 - Cross-record semantic validator: NOT_IMPLEMENTED; normative invariant catalogue is updated, executable checks remain pending.
 - Reference-model implementation/tests for source revisions, corrections and swings: NOT_IMPLEMENTED.
-- Local Windows execution: NOT_EXECUTED.
+- Local Windows schema-validator execution: PASSED; top-level PowerShell orchestration has not yet been re-run end-to-end.
 - Independent review: NOT_COMPLETED.
 - Empirical validation: NOT_PERFORMED.
 - Live authorization: NOT_GRANTED.
@@ -260,5 +260,5 @@ No claim of full schema validity or test execution is made from JSON parsing alo
 - Calendar registry schema and authoritative calendar source.
 - Canonical content-hash projection implementation and source revision ID generator.
 - Exact dependency-edge/invalidation event payloads and correction propagation implementation.
-- Full Draft 2020-12 validator and semantic validator implementation.
+- Cross-record semantic validator implementation and execution.
 - Reference-model implementation and local execution evidence.
