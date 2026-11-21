@@ -1,8 +1,8 @@
 # HTF Structural Bias Contract
 
 - Contract ID: QF-CISD-HTF-BIAS-001
-- Version: 0.3.0
-- Status: DECIDED BASELINE / RP-02 AND RP-03 INTEGRATED / IMPLEMENTATION PENDING
+- Version: 0.4.0
+- Status: DECIDED BASELINE / RP-02 THROUGH RP-04 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: point-in-time higher-timeframe directional structure evidence and its use by Model C
 - Primary timeframe: H1
