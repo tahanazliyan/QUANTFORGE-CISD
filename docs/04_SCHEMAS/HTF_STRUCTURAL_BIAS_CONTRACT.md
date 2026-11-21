@@ -7,7 +7,7 @@
 - Scope: point-in-time higher-timeframe directional structure evidence and its use by Model C
 - Primary timeframe: H1
 - Secondary timeframe: H4
-- Swing dependency: QF-CISD-SWING-001 v0.1.0 (PROPOSED / NOT_APPROVED)
+- Swing dependency: QF-CISD-SWING-001 v0.2.0 (DECIDED BASELINE / IMPLEMENTATION PENDING)
 - Related:
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
   - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
@@ -259,10 +259,10 @@ This contract may advance only when all applicable gates are evidenced:
 - G6: Reference model implementation and deterministic positive/negative/boundary tests are added.
 - G7: Point-in-time replay and late-data no-retroactivity tests pass.
 - G8: Schema validation and semantic validation produce inspectable reports.
-- G9: Strategy-owner approval is recorded separately from author self-review.
+- G9: Delegated technical decisions are recorded with evidence and rationale; independent review and owner-controlled release/live authorization remain separate gates.
 
 Until then:
-- Contract status remains PROPOSED / NOT_APPROVED.
+- Contract status: DECIDED BASELINE FOR RAW BREAK REFERENCE ONLY; full HTF bias/state semantics remain partially unresolved.
 - No production HTF bias implementation is authorized by this document.
 - No test is considered executed or passed based solely on authored test definitions.
 
@@ -285,19 +285,21 @@ No implementation may resolve these decisions by undocumented defaults.
 ## 15. Status and Next Work
 
 Current status:
-- Contract document: CREATED (on development branch when committed).
-- Design review: NOT_COMPLETED.
-- Strategy-owner approval: NOT_APPROVED.
-- Schema implementation: NOT_STARTED.
+- Contract document: DECIDED BASELINE FOR RAW BREAK-REFERENCE DEPENDENCY; remaining HTF semantics are not yet closed.
+- RP-01 Swing dependency: DECIDED / SPECIFICATION INTEGRATED.
+- RP-02 HTF D1 and selector-facing D2: DECIDED / SPECIFICATION INTEGRATED.
+- Remaining design review: NOT_COMPLETED.
+- Independent review: NOT_COMPLETED.
+- Schema implementation: DEFERRED TO RP-07.
 - Reference-model implementation: NOT_STARTED.
 - Local test execution: NOT_EXECUTED.
 
 Next work packages:
-1. Review and resolve Swing Confirmation dependency decisions D1-D4.
-2. Resolve HTF decisions D1-D9 with explicit versioned decision records.
-3. Extend HTFBiasSnapshot schema and cross-field invariants only after the contract shape is approved.
-4. Implement deterministic HTF structure/bias reference functions and tests.
-5. Update the coverage matrix with actual implementation and evidence status.
+1. RP-03 — Directional State Authority, transition ordering and H1/H4 projection.
+2. RP-04 — Protected Structure and Initialization.
+3. RP-05 — Continuation, BOS/MSS roles and full consumption lifecycle.
+4. RP-06 — Freshness, correction and replay lifecycle.
+5. RP-07 — Schema/invariant design, followed by RP-08 reference model and tests.
 
 
 ## 16. RP-02 source-selection integration
