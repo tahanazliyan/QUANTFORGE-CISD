@@ -198,3 +198,59 @@ Note: The exact strict/inclusive boundary convention for a close exactly equal t
 - Model A/B/C1/C2 required-evidence matrix.
 - Parent lineage acyclicity and immutable event history.
 - UTC/DST conversion and session-boundary fixtures.
+
+
+## 15. STRUCTURAL_BREAK
+
+1. Exact confirmed Swing and Swing-derived level are required; non-Swing structural sources are excluded from this baseline.
+2. Swing, level, break candle and evaluation stream share instrument, timeframe and compatible source/dataset lineage.
+3. Break candle is closed, valid and available by cutoff; source Swing/level is confirmed, eligible and available by cutoff.
+4. BULLISH requires SWING_HIGH and strict Close > level; BEARISH requires SWING_LOW and strict Close < level.
+5. Equality, one-tick-inside and wick-only penetration do not confirm.
+6. Use canonical decimal/tick-size arithmetic; binary floating-point epsilon is prohibited.
+7. Raw break is evidence only, not automatically BOS, MSS, transition, CISD or trade authorization.
+8. Opposing breaks on the same OHLC candle have no inferable order; same-timeframe state becomes CONFLICTED.
+
+## 16. STRUCTURAL_TRANSITION_SNAPSHOT
+
+1. One immutable snapshot belongs to one instrument/timeframe stream and one source/dataset/replay lineage.
+2. Direction is UNKNOWN, NEUTRAL, BULLISH, BEARISH or CONFLICTED; lifecycle/freshness/eligibility are not direction values.
+3. HTF Bias projects this exact snapshot and cannot independently reevaluate raw breaks.
+4. Directional snapshots require accepted controlling break, complete active opposite-side protection, directional_state_epoch_id and protection_epoch_id.
+5. UNKNOWN, NEUTRAL and CONFLICTED do not publish active directionally controlling protection.
+6. Same-direction BOS preserves direction and directional_state_epoch_id; accepted initialization/reversal changes the directional epoch.
+7. protection_epoch_id changes only when active Protected Level identity changes.
+8. Same-candle unordered opposing breaks produce CONFLICTED; no ordering by OHLC, arrival time or arbitrary tie-break.
+9. Snapshot availability follows every dependency and evaluation completion.
+
+## 17. BOS_ROLE
+
+1. BOS uses exact newest eligible continuation Swing from RP05-D1, same instrument/timeframe/source lineage.
+2. Direction must match pre-state; bullish uses selected SWING_HIGH and strict Close above it; bearish is the mirror.
+3. Source break must identify the same Swing and break candle; another raw break cannot be relabelled BOS.
+4. No prior CONTINUATION_BOS consumption for that Swing in active directional epoch.
+5. Accepted BOS preserves direction and directional epoch, creates a new snapshot and consumes exact Swing once.
+6. Protection replacement follows RP05-D3 strengthening-only strict interval; absent candidate retains prior protection; ambiguity fails closed.
+7. BOS is not MSS and is not independent source evidence.
+
+## 18. MSS_CANDIDATE and MSS_ROLE_ACCEPTED
+
+1. MSS candidate requires strict closed-bar break of exact active Protected Level against controlling direction.
+2. Candidate links protected level/Swing, protection epoch, source break, break candle and pre-break snapshot.
+3. Non-protected opposite Swing, inactive protection, equality and wick-only breach are not MSS.
+4. Protected-level breach consumes PROTECTED_LEVEL_REVERSAL once even if opposite protection is pending.
+5. Pending/incomplete RP-04 protection retains candidate but emits no accepted MSS and cannot satisfy C2.
+6. Accepted MSS links exact candidate, pre-break snapshot and accepted opposite-direction transition snapshot.
+7. Displacement is independent, not an MSS predicate.
+8. C1 does not require MSS; C2 requires eligible direction-matched accepted H1 MSS linked to exact H1 bias transition.
+9. A source break shared by transition and MSS counts once.
+
+## 19. CONSUMPTION_RECORDED
+
+1. Consumption is append-only, immutable and purpose-scoped.
+2. CONTINUATION_BOS key uses exact Swing + purpose + directional_state_epoch_id.
+3. PROTECTED_LEVEL_REVERSAL key uses exact Protected Level + purpose + protection_epoch_id.
+4. STRUCTURAL_BREAK_REFERENCE follows RP-02, not RP-05 epoch semantics.
+5. Duplicate consumption is idempotent; one object may be consumed for distinct purposes when each predicate passes.
+6. No time/retest/reclaim/repeated-close/manual re-arm; a new eligible Swing identity is required.
+7. Corrections do not erase history; corrected replay uses separate consumption lineage.
