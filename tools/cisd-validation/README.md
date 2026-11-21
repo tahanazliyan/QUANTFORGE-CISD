@@ -85,3 +85,19 @@ The text report is saved under `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_P
 **Execution status:** implementation and fixtures are committed; target-Windows execution is pending. Do not treat authored tests as passed until the report is inspected.
 
 The initial validator covers generic typed references, dataset isolation, timestamp/availability checks, lifecycle chains, freshness/eligibility, dependency graph and invalidation paths, reevaluation references, and replay manifest consistency. It does not recompute RFC 8785/JCS identities or replace RP-01 through RP-06 structural reference-model tests, C1/C2 qualification, MQL5 compilation, Strategy Tester, broker validation, or trading authorization.
+
+
+## RP-07 Phase 4F canonical event identity
+
+Phase 4F implements the versioned identity projection and RFC 8785/JCS + SHA-256 verification in a separate gate. It does not alter the Phase 4E validator or its illustrative event IDs.
+
+Run the complete Phase 4E prerequisite and Phase 4F identity pipeline from PowerShell:
+
+```powershell
+$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+& "$Repo\tools\local-validation\Run-Phase4FIdentityValidationWithClipboard.ps1" -RepoPath $Repo
+```
+
+The runner synchronizes only `assistant/direct-development`, uses the isolated `schema-venv`, installs the hash-pinned `rfc8785==0.1.4` dependency only if absent, then runs schema validation, Phase 4E tests/bundle, Phase 4F tests and the Phase 4F identity smoke bundle. Reports are written to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation` and copied to Clipboard.
+
+**Status:** implementation and authored tests exist; target-Windows execution is pending. Do not claim JCS conformance or event identity verification passed until the complete local report is inspected.
