@@ -941,3 +941,22 @@ The canonicalization contract is RFC 8785 JCS over the projection, UTF-8 encodin
 **Execution status:** DECISION RECORDED / IMPLEMENTATION PENDING / NO JCS OR IDENTITY PASS CLAIMED.
 
 **Next acceptance gates:** RFC 8785 Appendix B vectors, Unicode/property-order tests, projection inclusion/exclusion tests, SHA-256 known-answer tests, per-event-family fixtures, and target-Windows execution.
+
+
+## WP-RM-28 — RP-07 Phase 4F Canonical Identity Implementation Baseline
+
+**Decision source:** `docs/04_SCHEMAS/RP07_PHASE_4F_CANONICAL_EVENT_IDENTITY_VERIFICATION.md` v0.1.0.
+
+**Implementation artifacts:**
+- `tools/cisd-validation/identity_contract.py`
+- `tools/cisd-validation/test_identity_contract.py`
+- `tools/cisd-validation/validate_identity.py`
+- `tools/cisd-validation/identity_smoke_bundle.json`
+- `tools/cisd-validation/requirements-identity.txt`
+- `tools/local-validation/Run-Phase4FIdentityValidationWithClipboard.ps1`
+
+The implementation uses the pinned, hash-verified `rfc8785==0.1.4` package; applies a closed envelope projection allowlist; rejects unknown event types, unsupported recipes, duplicate JSON keys, non-finite values and invalid Unicode; computes full SHA-256 event IDs; and validates the dedicated bundle after the Draft 2020-12 schema gate.
+
+**Authored tests:** RFC 8785 Appendix B number samples, RFC section 3 canonical serialization sample, UTF-16 property ordering, SHA-256 known answer, strict JSON rejection, projection inclusion/exclusion, array-order behavior, unsupported recipe/event type, unknown envelope member, missing required member and event-ID mismatch.
+
+**Execution status:** IMPLEMENTATION CREATED / TESTS AUTHORED / TARGET-WINDOWS EXECUTION PENDING. No Phase 4F pass is claimed. The existing Phase 4E validator and fixtures are intentionally unchanged.
