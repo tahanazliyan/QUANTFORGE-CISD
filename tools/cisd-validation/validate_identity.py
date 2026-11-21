@@ -29,7 +29,7 @@ def main() -> int:
     try:
         bundle = strict_json_loads(args.bundle.read_text(encoding="utf-8"))
         schema = strict_json_loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    except (OSError, IdentityError) as exc:
+    except (OSError, UnicodeError, IdentityError) as exc:
         print(f"IDENTITY_VALIDATION_BLOCKED: {exc}")
         return 2
 
@@ -37,12 +37,16 @@ def main() -> int:
         print("IDENTITY_VALIDATION_BLOCKED: bundle must contain a non-empty events array")
         return 2
 
-    validator_type = jsonschema.validators.validator_for(schema)
-    validator_type.check_schema(schema)
-    validator = validator_type(schema, format_checker=jsonschema.FormatChecker())
+    try:
+        validator_type = jsonschema.validators.validator_for(schema)
+        validator_type.check_schema(schema)
+        validator = validator_type(schema, format_checker=jsonschema.FormatChecker())
+    except Exception as exc:
+        print(f"IDENTITY_VALIDATION_BLOCKED: invalid schema prerequisite: {exc}")
+        return 2
     schema_errors = []
     for index, event in enumerate(bundle["events"]):
-        errors = sorted(validator.iter_errors(event), key=lambda e: (list(e.path), e.message))
+        errors = sorted(validator.iter_errors(event), key=lambda e: (tuple(str(part) for part in e.path), e.message))
         for error in errors:
             schema_errors.append({
                 "severity": "ERROR", "code": "SCHEMA_PREREQUISITE_FAILED",
