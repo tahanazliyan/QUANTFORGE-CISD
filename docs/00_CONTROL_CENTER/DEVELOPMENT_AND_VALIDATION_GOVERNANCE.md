@@ -3,7 +3,8 @@
 **Status:** PROPOSED FOR PROJECT GOVERNANCE  
 **Development branch:** assistant/direct-development  
 **Parent branch:** arena/mission-1-foundation  
-**Decision owner:** Project owner  
+**Technical decision authority:** ChatGPT (delegated by the project owner)  
+**Product, capital and release authority:** Project owner  
 **Architecture and implementation lead:** ChatGPT  
 **Independent review:** Separate review pass and, when useful, Arena Agent  
 **Scope:** Project workflow and quality controls
@@ -21,7 +22,7 @@ This decision does not authorize merging to main, live trading, broker access, o
 ### ChatGPT — Architecture and implementation lead
 - Reconcile available project sources and preserve provenance.
 - Maintain the master specification, decision register, requirements, schemas, and roadmap.
-- Make and document technical recommendations where evidence is sufficient.
+- Research, select, decide and document technical and strategy-design baselines under the delegated authority policy; defer only when evidence or prerequisites are genuinely insufficient.
 - Implement project files incrementally on a dedicated working branch.
 - Create unit, integration, replay, and regression test assets where feasible.
 - Inspect diffs and run available static/structural validation.
@@ -29,7 +30,7 @@ This decision does not authorize merging to main, live trading, broker access, o
 - Never claim a test or compilation succeeded unless its output was actually observed.
 
 ### Project owner
-- Owns the product objective and final authority over material strategy changes, financial risk appetite, live deployment, and merging to main.
+- Owns product objectives, financial risk appetite, capital allocation, live deployment authorization, and merging to main. Routine technical and strategy-semantic choices are delegated to ChatGPT under `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`.
 - Supplies missing primary source artifacts or environment-specific broker details when required.
 - Explicitly authorizes any live-trading activation and other consequential account operations.
 
@@ -49,7 +50,7 @@ Development and review are separate workflow stages even when ChatGPT performs b
 4. Perform a separate adversarial review pass.
 5. Record unresolved risks and limitations.
 6. Request independent review for high-impact changes where useful.
-7. Keep main unchanged until explicit project-owner approval.
+7. Keep main unchanged until explicit project-owner release authorization; technical decisions on the development branch are governed by the delegated authority policy.
 
 Self-review is not represented as independent third-party approval.
 
@@ -131,3 +132,14 @@ Critical risk, order lifecycle, position reconciliation, and financial arithmeti
 **Rejected alternative:** Making Arena Agent the default builder for all specifications and implementation. This adds a handoff layer and can introduce interpretation drift when the source material is distributed across prior project work.
 
 **Safety constraint:** The development lead cannot self-authorize live deployment or merge protected release changes.
+
+## 9. Delegated technical decision authority
+
+The project owner has delegated technical and strategy-design decision authority to ChatGPT. ChatGPT is responsible for researching, selecting, documenting and maintaining the best-supported CISD semantics and technical architecture without requiring the owner to adjudicate specialist details.
+
+This delegation supersedes any earlier wording in this document that could be read as requiring owner approval for each individual technical or strategy-semantic decision. It does not authorize live trading, capital exposure, production release or merging to main.
+
+The controlling policy is:
+- `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`
+
+Decision statuses must distinguish DECIDED, SPECIFIED, IMPLEMENTED, VALIDATED, EMPIRICALLY_SUPPORTED, RELEASE_ELIGIBLE, OWNER_AUTHORIZED, DEFERRED and SUPERSEDED. A decision is not considered tested merely because it was documented or committed.
