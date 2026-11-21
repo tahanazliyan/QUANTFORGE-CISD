@@ -30,6 +30,11 @@ class Candle:
             raise RuleViolation("INVALID_OHLC_LOW")
         if self.high < self.low:
             raise RuleViolation("INVALID_OHLC_RANGE")
+        quantum = Decimal(str(self.tick_size))
+        for price in (self.open, self.high, self.low, self.close):
+            normalized = Decimal(_ticks(price, self.tick_size)) * quantum
+            if abs(Decimal(str(price)) - normalized) > quantum * Decimal("1e-8"):
+                raise RuleViolation("PRICE_NOT_TICK_ALIGNED")
 
 
 @dataclass(frozen=True)
@@ -38,6 +43,7 @@ class DeliveryRun:
     origin: float
     run_extreme: float
     candle_count: int
+    tick_size: float
 
 
 def _ticks(price: float, tick_size: float) -> int:
@@ -67,6 +73,9 @@ def build_delivery_run(candles: Sequence[Candle], max_bars: int = 200) -> Delive
         raise RuleViolation("RUN_LIMIT_EXCEEDED")
     if any(not candle.is_closed for candle in candles):
         raise RuleViolation("UNCONFIRMED_CANDLE")
+    tick_sizes = {Decimal(str(candle.tick_size)) for candle in candles}
+    if len(tick_sizes) != 1:
+        raise RuleViolation("MIXED_TICK_SIZES_IN_RUN")
     classes = [classify_candle(candle) for candle in candles]
     if classes[0] not in ("BULLISH", "BEARISH"):
         raise RuleViolation("DOJI_CANNOT_START_RUN")
@@ -79,12 +88,14 @@ def build_delivery_run(candles: Sequence[Candle], max_bars: int = 200) -> Delive
         extreme = min(candle.low for candle in candles)
     else:
         extreme = max(candle.high for candle in candles)
-    return DeliveryRun(direction, origin, extreme, len(candles))
+    return DeliveryRun(direction, origin, extreme, len(candles), candles[0].tick_size)
 
 
 def confirm_cisd(run: DeliveryRun, candle: Candle) -> str | None:
     if not candle.is_closed:
         raise RuleViolation("UNCONFIRMED_CANDLE")
+    if Decimal(str(candle.tick_size)) != Decimal(str(run.tick_size)):
+        raise RuleViolation("TICK_SIZE_MISMATCH")
     candle_direction = classify_candle(candle)
     if candle_direction == "DOJI":
         return None
