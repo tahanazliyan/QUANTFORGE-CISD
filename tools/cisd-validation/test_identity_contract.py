@@ -195,6 +195,16 @@ class IdentityProjectionTests(unittest.TestCase):
         ))
         self.assertEqual(len(expected_event_id(self.event).rsplit(":", 1)[1]), 64)
 
+    def test_exact_duplicate_delivery_is_idempotent(self):
+        self.event["envelope"]["event_id"] = expected_event_id(self.event)
+        self.assertEqual(validate_identity_events([self.event, self.event]), [])
+
+    def test_same_stored_id_with_changed_projection_is_conflict(self):
+        changed = {"envelope": dict(self.event["envelope"]), "payload": dict(self.event["payload"])}
+        changed["payload"]["candle_revision_id"] = "revision-B"
+        findings = validate_identity_events([self.event, changed])
+        self.assertIn("IDENTITY_CONFLICT", [finding["code"] for finding in findings])
+
 
 if __name__ == "__main__":
     unittest.main()
