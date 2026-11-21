@@ -266,5 +266,38 @@ class FVGBoundaryAndInputTests(unittest.TestCase):
             detect_fvg("SIDEWAYS", 100, 98, 103, 101, 10)
 
 
+
+class NonFiniteInputTests(unittest.TestCase):
+    def test_candle_rejects_nan_and_infinite_prices(self):
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=bad):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_NUMERIC_INPUT"):
+                    classify_candle(Candle(100, 103, 99, bad, 1))
+
+    def test_candle_rejects_non_finite_tick_size(self):
+        for bad in (float("nan"), float("inf")):
+            with self.subTest(value=bad):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_NUMERIC_INPUT"):
+                    classify_candle(Candle(100, 103, 99, 102, bad))
+
+    def test_sweep_rejects_non_finite_numeric_inputs(self):
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=bad):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_NUMERIC_INPUT"):
+                    qualify_sweep(100, "SELL_SIDE", 99.7, 100.2, bad, 1)
+
+    def test_displacement_rejects_non_finite_numeric_inputs(self):
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=bad):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_NUMERIC_INPUT"):
+                    qualify_displacement(100, 111, 99, 110, bad, "BULLISH")
+
+    def test_fvg_rejects_non_finite_numeric_inputs(self):
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=bad):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_NUMERIC_INPUT"):
+                    detect_fvg("BULLISH", 100, 98, 103, 101, bad)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
