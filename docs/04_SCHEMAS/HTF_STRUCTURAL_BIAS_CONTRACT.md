@@ -1,8 +1,8 @@
 # HTF Structural Bias Contract
 
 - Contract ID: QF-CISD-HTF-BIAS-001
-- Version: 0.4.0
-- Status: DECIDED BASELINE / RP-02 THROUGH RP-04 INTEGRATED / IMPLEMENTATION PENDING
+- Version: 0.5.0
+- Status: DECIDED BASELINE / RP-02 THROUGH RP-05 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: point-in-time higher-timeframe directional structure evidence and its use by Model C
 - Primary timeframe: H1
@@ -304,3 +304,19 @@ Decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-C
 RP-04 decision record: docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md.
 
 HTF Bias MUST continue to project the exact immutable StructuralTransitionSnapshot under RP-03. It MUST NOT run a second Protected Level selector or independently infer initialization/protection completeness from raw Swing/Break records. The referenced StructuralTransitionSnapshot is the authority for direction and active protection identity. If that snapshot is UNKNOWN, NEUTRAL or CONFLICTED, HTF Bias cannot manufacture BULLISH/BEARISH. Consumer eligibility/freshness remains separately typed and is governed by RP-06. No JSON Schema change is made here.
+
+
+## 18. RP-05 normative MSS and Model C integration
+
+Decision record: docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md (QF-CISD-RP05-CONTINUATION-ROLES-CONSUMPTION-001 v1.0.0).
+
+MSS is the semantic role of a strict closed-bar break of the exact active Protected Level against the current canonical Structural Transition direction. A break of a non-protected opposite Swing is counter-directional evidence only. MSS is not inferred from a generic raw break.
+
+An MSS candidate becomes accepted only when RP-04 opposite protection completeness passes and the canonical opposite-direction transition is accepted. A pending candidate does not qualify Model C2. Displacement/FVG remain independent Model C conditions; displacement is not embedded in the MSS predicate.
+
+A single source break may update the H1 StructuralTransitionSnapshot and support an MSS role, provided both role predicates pass and the role references the exact source break and prior/accepted snapshots. The source break is counted once for evidence-independence/statistical aggregation; MSS is a categorical gate, not a second vote.
+
+Model C1: MSS optional.
+Model C2: requires an accepted MSS role matching setup direction, from the H1 canonical stream and linked to the exact accepted transition/snapshot used by the H1 bias gate. H4 remains secondary context and cannot substitute.
+
+RP05 resolves HTF D8 within this scope. RP-06 owns freshness/expiry/correction lifecycle; RP-07 owns schema/invariant representation.
