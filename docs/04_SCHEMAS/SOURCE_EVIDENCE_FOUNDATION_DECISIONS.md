@@ -293,7 +293,7 @@ These are explicitly DEFERRED until source/vendor evidence or a concrete impleme
 - RP01-D4: DECIDED.
 - RP01-D5: DECIDED.
 - Source admission rules: SPECIFIED.
-- Parent Swing contract integration: REQUIRED IN THIS WORK PACKAGE.
+- Parent Swing contract integration: UPDATED (v0.2.0).
 - JSON Schema implementation: DEFERRED TO RP-07.
 - Reference-model implementation: NOT_STARTED.
 - Structural tests: NOT_CREATED.
