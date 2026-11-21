@@ -9,6 +9,7 @@
   - `tools/cisd-validation/tests/test_reference_model.py`
   - `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`
   - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
+  - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
 
 ## 1. Evidence Status
 
@@ -57,16 +58,21 @@ These are test gaps, not permission to change strategy semantics:
 
 ### WP-RM-01 — Swing Confirmation
 
-Target behavior already specified:
+Design proposal created: `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md` (PROPOSED / NOT_APPROVED).
+
+Carried-forward parameters:
 - Left bars = 3.
 - Right bars = 3.
-- A swing becomes available only after all three right-side bars have closed.
+- A swing becomes available only after all three right-side bars have closed and source data is available.
 - No lookahead or retroactive availability.
+
+Proposed strict pivot geometry rejects equal-extreme ties; this is not approved. Dual-pivot outside candles, data-gap recovery and historical correction policy remain blocking decisions. No reference-model implementation has been added.
 
 Required tests:
 - Confirmed swing high and low.
 - Candidate not available before the third right-side close.
-- Equal-high/low tie handling remains blocked until a deterministic tie policy is specified.
+- Availability-time ordering and immutable source-window identity.
+- Tie and dual-pivot behavior after approval.
 - Missing bars and timeframe discontinuity.
 - Duplicate pivot identity under identical input.
 
@@ -149,7 +155,7 @@ Required tests after lifecycle contracts are finalized:
 1. Obtain and inspect the pending local Windows test-run report; the suite now contains 56 authored methods.
 2. Run JSON Schema validation separately and retain its report.
 3. Close the unambiguous test gaps in the existing implemented functions.
-4. Finalize blocked structural/calendar/mitigation/lifecycle contracts.
+4. Resolve and approve the Swing Confirmation contract's D1-D4 decisions; finalize other blocked structural/calendar/mitigation/lifecycle contracts.
 5. Implement WP-RM-01 through WP-RM-06 with tests and evidence.
 6. Establish schema-to-reference-model contract tests.
 7. Only then begin the MQL5 shared-core implementation.
