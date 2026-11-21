@@ -1902,7 +1902,6 @@
         "structural_direction",
         "as_of_time",
         "evaluation_cutoff",
-        "transition_kind",
         "transition_policy_ref",
         "source_break_event_ids",
         "reason_codes"
@@ -1931,8 +1930,7 @@
           "enum": [
             "INITIALIZATION",
             "CONTINUATION",
-            "REVERSAL",
-            "STATE_EVALUATION"
+            "REVERSAL"
           ]
         },
         "transition_policy_ref": {
@@ -1990,7 +1988,8 @@
               "controlling_break_event_id",
               "directional_state_epoch_id",
               "protection_epoch_id",
-              "active_protected_level_id"
+              "active_protected_level_id",
+              "transition_kind"
             ]
           }
         },
