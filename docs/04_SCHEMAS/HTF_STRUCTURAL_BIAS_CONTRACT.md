@@ -1,8 +1,8 @@
 # HTF Structural Bias Contract
 
 - Contract ID: QF-CISD-HTF-BIAS-001
-- Version: 0.2.0
-- Status: DECIDED BASELINE / SPECIFICATION INTEGRATION IN PROGRESS
+- Version: 0.3.0
+- Status: DECIDED BASELINE / RP-02 AND RP-03 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: point-in-time higher-timeframe directional structure evidence and its use by Model C
 - Primary timeframe: H1
@@ -18,9 +18,9 @@
 
 This contract defines how QUANTFORGE derives a higher-timeframe directional bias from confirmed market structure using only evidence available at the evaluation point in time.
 
-The bias is structural context, not an entry signal, trade authorization, risk decision, or execution instruction.
+The bias is a projection of the canonical per-timeframe Structural Transition snapshot, not an independently calculated directional state. It is structural context, not an entry signal, trade authorization, risk decision, or execution instruction.
 
-The source of bias is confirmed market structure. The latest HTF CISD event is not, by itself, a bias source and must not override structural evidence.
+The sole directional authority is the Structural Transition state machine for the same symbol/timeframe. HTF Bias MUST reference its exact immutable StructuralTransitionSnapshot and may add only versioned projection, freshness and consumer-eligibility metadata. It MUST NOT independently recalculate direction from raw Swing/Break events. The latest HTF CISD event is not, by itself, a bias source.
 
 This contract does not define:
 - Swing pivot geometry beyond its dependency on the Swing Confirmation Contract.
@@ -101,7 +101,7 @@ A previously valid snapshot or its controlling evidence is older than an approve
 
 Two or more individually valid and available evidence paths produce incompatible structural conclusions for the same evaluated timeframe/snapshot, and the approved resolution policy cannot select one deterministically.
 
-A conflict between H1 and H4 is cross-timeframe disagreement and must not automatically be represented as an intra-timeframe H1 or H4 CONFLICTED state. Cross-timeframe aggregation remains a separate open policy.
+A conflict between H1 and H4 is cross-timeframe disagreement and MUST NOT be represented as an intra-timeframe H1 or H4 CONFLICTED state. RP-03 defines H1 as the primary Model C direction gate and H4 as secondary context only.
 
 ### 5.7 INVALIDATED
 
@@ -134,21 +134,9 @@ If an HTF bar is closed according to its nominal interval but its data is not ye
 
 ## 7. H1/H4 Snapshot Relationship
 
-H1 and H4 snapshots are independently computed, versioned and persisted.
+H1 and H4 StructuralTransitionSnapshots and HTFBias projections are independently computed, versioned and persisted. Neither timeframe borrows swings, breaks or transition state from the other.
 
-Each consumer must declare which role it uses:
-- Primary-only: consume H1.
-- Secondary-context: inspect H4 separately.
-- Multi-timeframe policy: consume both only after an explicit aggregation contract is approved.
-
-This version does not authorize:
-- H4 overriding H1 by default.
-- H1 overriding H4 by default.
-- Majority voting.
-- A numeric score or weighted confluence.
-- Treating disagreement as automatic trade rejection for every model.
-
-The strategy requirement currently makes aligned HTF bias a Model C gate. The precise meaning of "aligned" for H1 alone versus H1+H4 must be finalized before production qualification logic is implemented.
+Consumers declare timeframe role explicitly: H1 is the mandatory primary directional gate for Model C1/C2; H4 is secondary descriptive context only and does not replace missing H1, override H1 or veto an otherwise eligible H1 direction by default. H1/H4 disagreement is cross-timeframe context, not same-timeframe CONFLICTED. No majority vote, weighted score, synthetic multi-timeframe Swing sequence or automatic H4 veto is baseline. Any future H4 confirmation/veto rule requires a new versioned consumer policy and empirical evaluation.
 
 ## 8. Model Qualification Boundaries
 
@@ -156,9 +144,10 @@ The following boundaries preserve existing model definitions:
 
 - Model A: HTF bias is not a mandatory qualification input.
 - Model B: HTF bias is not a mandatory qualification input.
-- Model C1: requires a valid, available, direction-aligned HTF bias, in addition to Model B evidence, Displacement and FVG. MSS is optional.
+- Model C1: requires a valid, available H1 StructuralTransition projection aligned with setup direction, in addition to Model B evidence, Displacement and FVG. MSS is optional.
 - Model C2: requires all C1 evidence plus qualifying MSS.
-- NEUTRAL, UNKNOWN, STALE, CONFLICTED and INVALIDATED do not satisfy the directional-alignment requirement for Model C.
+- H4 is context only and does not veto H1 by default.
+- NEUTRAL, UNKNOWN and CONFLICTED do not satisfy directional alignment. Freshness/lifecycle ineligibility separately blocks use.
 - A missing H1 snapshot must not be silently replaced by H4.
 - A late HTF update must not retroactively change a previously recorded qualification decision. A new evaluation may be created with a new evaluation time and evidence set.
 
@@ -262,7 +251,7 @@ This contract may advance only when all applicable gates are evidenced:
 - G9: Delegated technical decisions are recorded with evidence and rationale; independent review and owner-controlled release/live authorization remain separate gates.
 
 Until then:
-- Contract status: DECIDED BASELINE FOR RAW BREAK REFERENCE ONLY; full HTF bias/state semantics remain partially unresolved.
+- Contract status: DECIDED SPECIFICATION BASELINE FOR RP-02/RP-03; RP-04/RP-05/RP-06 dependencies and implementation gates remain.
 - No production HTF bias implementation is authorized by this document.
 - No test is considered executed or passed based solely on authored test definitions.
 
@@ -272,11 +261,11 @@ The following decisions remain OPEN and require explicit resolution:
 
 - D1 — Swing selection: RESOLVED BY RP-02. Raw break reference uses newest eligible confirmed Swing by pivot-candle market time, subject to point-in-time confirmation/availability and exact stream identity. Protected-level selection remains separate under RP-04.
 - D2 — Break lifecycle: selector-facing semantics DECIDED BY RP-02: a confirmed break consumes the selected Swing for `STRUCTURAL_BREAK_REFERENCE`; subsequent selection does not fall back to an older Swing. Full append-only consumption event representation, lifecycle cardinality and re-arm mechanics remain DEFERRED TO RP-05/RP-06. The next protected level is not established by this selector decision.
-- D3 — Direction transition: what exact evidence changes BULLISH to BEARISH or BEARISH to BULLISH, and what evidence yields NEUTRAL?
-- D4 — Same-timeframe conflict: how are overlapping, repeated, or contradictory bullish/bearish break events ordered and resolved?
+- D3 — Direction transition: RESOLVED BY RP-03 at the authority/predicate boundary. Structural Transition is sole authority; reversal requires an eligible break of the active Protected Level. Exact protection/initialization acceptance gates remain RP-04.
+- D4 — Same-timeframe conflict: RESOLVED BY RP-03. Canonical bar-sequence/event-time ordering; same-candle opposing OHLC breaks -> CONFLICTED; no arrival-order or candle-shape inference; tick ordering deferred.
 - D5 — Freshness: what measurable policy makes a valid prior snapshot STALE (elapsed time, number of HTF bars, session/calendar regime, or a combination)?
 - D6 — Invalidation: which verified source corrections or lifecycle events invalidate a prior snapshot, and how are dependent snapshots/qualifications superseded?
-- D7 — H1/H4 aggregation: does Model C require H1 only, H1 and H4 alignment, or another explicit policy? What happens when they disagree?
+- D7 — H1/H4 relationship: RESOLVED BY RP-03. H1 mandatory primary Model C1/C2 gate; H4 secondary context only; no H4 fallback, override or veto by default; disagreement is cross-timeframe context.
 - D8 — MSS identity: can one break event serve as both bias-update evidence and MSS, and how is double-counting prevented?
 - D9 — Structural initialization: what minimum confirmed swing/break history is required before a timeframe can produce a directional or Neutral state?
 
@@ -305,3 +294,8 @@ Next work packages:
 ## 16. RP-02 source-selection integration
 
 The raw source Swing for the strict break predicate MUST be supplied by the RP-02 versioned selector. This resolves HTF D1's raw-reference selection question only. It does not resolve protected-level selection, continuation-level selection, directional transition, MSS-specific selection, H1/H4 aggregation or initialization. Consumption applies only to `STRUCTURAL_BREAK_REFERENCE`; full lifecycle representation remains deferred.
+
+
+## 17. RP-03 directional authority and projection
+
+Decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-CISD-RP03-DIRECTIONAL-AUTHORITY-001 v1.0.0). HTF Bias is a projection of the exact same-symbol/timeframe StructuralTransitionSnapshot; it has no independent directional engine. H1 and H4 remain independent. H1 is the mandatory Model C1/C2 directional gate. H4 is secondary context and does not replace, override or veto H1 by default. Cross-timeframe disagreement is context, not same-timeframe CONFLICTED. STALE/INVALIDATED are separate freshness/lifecycle domains, not directional states. Same-candle opposing OHLC events are CONFLICTED; no intrabar order is inferred.
