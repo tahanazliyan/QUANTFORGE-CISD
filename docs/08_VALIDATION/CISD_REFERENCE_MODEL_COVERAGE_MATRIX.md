@@ -301,3 +301,46 @@ Decision proposal companion:
 - All decisions: PROPOSED / NOT_APPROVED.
 - Strategy-owner review: NOT_COMPLETED.
 - No schema, reference-model or test implementation is authorized by the proposal document.
+
+
+### WP-RM-10 — Cross-Contract Consistency and Structural Contract Closure
+
+Audit created: `docs/04_SCHEMAS/STRUCTURAL_TRANSITION_CROSS_CONTRACT_CONSISTENCY_AUDIT.md` (QF-CISD-CROSS-CONTRACT-AUDIT-001 v0.1.0, AUTHOR SELF-REVIEW ONLY / NOT_APPROVED).
+
+Scope:
+- Cross-contract consistency across Swing Confirmation, Structural Break, Structural Transition, HTF Structural Bias and Market Structure Event Lifecycle.
+- Typed separation of structural-state, HTF-bias and event-lifecycle domains.
+- Raw break source selection versus protected-level selection.
+- Directional reversal parity between Structural Transition and HTF Bias.
+- Initialization and pending-protection semantics.
+- Purpose-scoped consumption, repeated-break and re-arm behavior.
+- BOS/MSS role identity and shared-source evidence deduplication.
+- Canonical availability-time, evaluation-cutoff and correction dependency-closure rules.
+- JSON Schema and semantic invariant coverage gaps.
+
+Findings:
+- F-01 through F-03: BLOCKER — state-domain identity, source-selection mismatch and reversal-predicate mismatch.
+- F-04: HIGH — initialization/protected-level dependency cycle.
+- F-05 through F-08: HIGH/BLOCKER — lifecycle naming collision, consumption/re-arm, missing structural schema records and missing structural invariants.
+- F-09 through F-11: MEDIUM — observability threshold, freshness semantics and canonical temporal cutoff.
+- F-12 through F-14: HIGH — audit traceability, role deduplication and correction dependency closure.
+
+Required dependencies:
+- WP-RM-01 Swing Confirmation.
+- WP-RM-02 HTF Bias and MSS.
+- WP-RM-07 Market Structure Event Lifecycle.
+- WP-RM-08 Structural Break Event.
+- WP-RM-09 Structural Transition State Machine.
+
+No strategy decision has been approved by this audit. No JSON Schema, invariant, reference-model or MQL5 implementation was changed.
+
+Status:
+- Audit document: CREATED.
+- Review: AUTHOR SELF-REVIEW ONLY.
+- Independent review: NOT_COMPLETED.
+- Strategy-owner approval: NOT_APPROVED.
+- Decision closure: NOT_STARTED.
+- Schema/invariant implementation: NOT_STARTED.
+- Reference-model implementation: NOT_STARTED.
+- Structural tests: NOT_CREATED.
+- Local execution: NOT_EXECUTED.
