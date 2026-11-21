@@ -136,7 +136,7 @@ UNKNOWN and NEUTRAL are not interchangeable:
 - UNKNOWN is an evidence sufficiency/integrity condition.
 - NEUTRAL is a valid structural conclusion.
 
-STALE and INVALIDATED are not substitutes for a directional reversal. A later opposite break does not by itself invalidate historical evidence.
+Freshness and invalidation are not directional values. A later opposite break does not by itself invalidate historical evidence.
 
 This is the normative RP-03 structural-direction domain. HTF Bias projects the exact StructuralTransitionSnapshot; JSON Schema representation/migration is deferred to RP-07.
 
@@ -212,7 +212,7 @@ Neutral must not be used merely because:
 - the source lineage is broken;
 - two valid events conflict.
 
-Those conditions map to UNKNOWN, CONFLICTED or INVALIDATED as appropriate.
+Those conditions map to UNKNOWN or CONFLICTED as appropriate. Source-record invalidation is a separate lifecycle result, not a structural direction.
 
 ### 7.5 Unknown, Stale and Invalidated
 
@@ -316,8 +316,8 @@ A sequence descriptor must identify the exact ordered swing IDs and the evaluati
 | BEARISH | Break above non-protected high | BEARISH | Record counter-directional evidence |
 | BEARISH | Approved break above Protected High | BULLISH | Candidate bullish MSS/reversal |
 | Any directional | Unresolved opposing evidence | CONFLICTED | Fail closed |
-| Any valid state | Approved freshness threshold exceeded | STALE | Threshold not defined here |
-| Any state | Verified source correction invalidates dependency | INVALIDATED/new corrected snapshot | Append-only lineage |
+| Any valid state | Approved freshness threshold exceeded | Structural state unchanged | Separate freshness/consumer-eligibility result |
+| Any state | Verified source correction invalidates dependency | Structural direction not reinterpreted | Append-only lifecycle invalidation/supersession |
 
 This table expresses the RP-03 authority baseline. Rows involving initialization, protected-level acceptance, continuation or source correction remain gated by RP-04/RP-05/RP-06.
 
@@ -402,13 +402,13 @@ The following are not resolved by this contract and must be approved before prod
 - ST-D3 — Continuation: exact conditions for BOS and whether/how a continuation break updates the protected level.
 - ST-D4 — Reversal: whether a protected-level break alone is sufficient for MSS and direction reversal, or whether additional sequence/confirmation evidence is required.
 - ST-D5 — Break consumption/re-arm: whether a source swing is consumed once, how repeated closes behave, and how a new level becomes eligible.
-- ST-D6 — Counter-directional breaks: exact treatment of breaks through non-protected levels and whether they affect state confidence or only remain informational.
-- ST-D7 — Conflicts/order: same-candle dual-side breaks, overlapping transitions, late events and any approved tick-based ordering mode.
+- ST-D6 — Counter-directional breaks: RESOLVED BY RP-03; non-protected opposite Swing breaks are evidence-only and do not reverse controlling direction.
+- ST-D7 — Conflicts/order: PARTIALLY RESOLVED BY RP-03; canonical bar/event-time ordering and same-candle OHLC conflict decided; tick ordering deferred.
 - ST-D8 — Neutral versus Unknown: exact minimum observability and initialization boundary for each state.
 - ST-D9 — Freshness: measurable stale policy and recovery behavior.
 - ST-D10 — Invalidation: correction propagation, protected-level invalidation and state reconstruction policy.
 - ST-D11 — MSS identity: role identity, linkage to StructuralBreakEvent and evidence deduplication.
-- ST-D12 — HTF integration: H1/H4 use and Model C alignment policy; no aggregation is implied here.
+- ST-D12 — HTF integration: RESOLVED BY RP-03; independent H1/H4 streams, H1 primary Model C gate and H4 secondary context.
 
 RP-03 decisions are recorded in `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md`. Remaining protected-level, initialization, continuation, freshness and correction dependencies are explicitly deferred.
 
@@ -433,7 +433,7 @@ Implementation may begin only after:
 4. Event schemas and cross-field invariants are updated.
 5. A pure deterministic reference model and positive/negative/boundary tests are implemented.
 6. Point-in-time, correction and no-lookahead replay tests pass with inspectable local evidence.
-7. Strategy-owner approval is recorded separately from author self-review.
+7. Independent review and owner-controlled merge/release/live authorization remain separate from delegated technical decision authority.
 
 Until then, this contract is a research/design proposal only. It does not authorize a production state machine, HTF bias implementation, MSS qualification, or trading behavior.
 
