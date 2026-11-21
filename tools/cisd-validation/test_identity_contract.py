@@ -74,7 +74,7 @@ class JcsConformanceTests(unittest.TestCase):
 
     def test_lone_surrogate_rejected(self):
         with self.assertRaisesRegex(IdentityError, "INVALID_UNICODE"):
-            strict_json_loads(r'"\\ud800"')
+            strict_json_loads(r'"\ud800"')
 
 
 class IdentityProjectionTests(unittest.TestCase):
