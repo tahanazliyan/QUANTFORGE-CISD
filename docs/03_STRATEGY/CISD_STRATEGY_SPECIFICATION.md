@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD Strategy Specification
 
 - Specification ID: QF-CISD-SPEC-001
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: DRAFT
 - Decision status: RECONSTRUCTED / NOT APPROVED
 - Source provenance: Reconstructed from prior user-assistant project conversations and retained project context; no authoritative CISD V2/V2.1 source document or complete DEC/REQ registry was recovered.
@@ -228,12 +228,13 @@ HTF bias is derived from confirmed market structure, not from the most recent HT
 
 ### 8.2 MSS
 
-- Bullish MSS: closed-candle Close above the latest confirmed Swing High.
-- Bearish MSS: closed-candle Close below the latest confirmed Swing Low.
-- C1: MSS is optional and recorded as evidence.
-- C2: MSS is mandatory.
-- No wick-only break.
-- Swing confirmation must precede the MSS event; no lookahead.
+- Bearish MSS: a closed candle closes strictly below the exact active Protected Low while canonical H1 state is BULLISH; bullish MSS is the mirror: strict close above the exact active Protected High while canonical H1 state is BEARISH.
+- The protected-level breach creates an MSS candidate. It becomes accepted only when RP-04 opposite protection completeness and canonical direction transition are accepted.
+- A break of a non-protected latest Swing is not MSS.
+- MSS does not internally require Displacement/FVG; those remain separate Model C filters.
+- C1: MSS optional. C2: accepted, direction-matched H1 MSS is mandatory and must link to the exact H1 transition/bias snapshot.
+- Wick-only crossing, equality, unconfirmed/unavailable source and pending-protection MSS are non-qualifying.
+- MSS and its source break/HTF update are one source observation for evidence-independence purposes.
 
 ## 9. Multi-Timeframe Architecture
 
