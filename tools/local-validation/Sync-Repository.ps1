@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$RepoPath = $(if ($env:QUANTFORGE_CISD_HOME) { $env:QUANTFORGE_CISD_HOME } else { Join-Path $env:USERPROFILE "source\QUANTFORGE-CISD" }),
+    [string]$RepoPath = $(if ($env:QUANTFORGE_CISD_HOME) { $env:QUANTFORGE_CISD_HOME } else { Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD" }),
     [string]$Branch = "assistant/direct-development"
 )
 $ErrorActionPreference = "Stop"
@@ -12,6 +12,7 @@ function Invoke-Git {
     return ($output -join [Environment]::NewLine).Trim()
 }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "Git CLI is not installed or not available in PATH." }
+if (-not $env:APPDATA) { throw "APPDATA is unavailable; set QUANTFORGE_CISD_HOME explicitly." }
 $RepoPath = [System.IO.Path]::GetFullPath($RepoPath)
 $Parent = Split-Path -Parent $RepoPath
 if (-not (Test-Path -LiteralPath $Parent)) { New-Item -ItemType Directory -Path $Parent -Force | Out-Null }
