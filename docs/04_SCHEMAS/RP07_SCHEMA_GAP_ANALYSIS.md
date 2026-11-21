@@ -423,8 +423,8 @@ Additional implementation constraints:
 **Validation evidence:**
 - JSON parse after schema updates: PASS.
 - Targeted decimal regex boundary smoke cases: PASS.
-- Three positive domain-event fixtures added to `tools/cisd-validation/schema_smoke_cases.json`.
-- Twelve new negative schema probes added to `tools/cisd-validation/validate_schema.py`.
+- Five positive domain-event fixtures added (observed source revision, correction, Swing, UNKNOWN availability and SIMULATED_BAR_CLOSE availability); the fixture file contains 14 positive records including the nine legacy records.
+- Seventeen negative schema probes added to `tools/cisd-validation/validate_schema.py`.
 - Full Draft 2020-12 validation: NOT_RUN.
 - Fixture/validator execution: NOT_EXECUTED.
 - Cross-record semantic validator: NOT_IMPLEMENTED.
