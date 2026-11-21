@@ -151,7 +151,9 @@ class SemanticValidator:
             if previous is not None:
                 if stable_event_text(previous) != stable_event_text(event):
                     self.add("DUPLICATE_EVENT_ID_CONFLICT", event, f"event_id {event_id} has conflicting immutable content.")
-                # Exact byte-equivalent delivery is idempotent; retain the first indexed copy.
+                else:
+                    # Exact byte-equivalent delivery is idempotent; retain the first indexed copy.
+                    continue
             else:
                 self.by_event[event_id] = event
 
@@ -188,8 +190,9 @@ class SemanticValidator:
             self.add("REFERENCE_NOT_FOUND", event, "Typed reference requires record_type and record_id.", path)
             return None
         matches = self.by_record_global.get((record_type, record_id), [])
-        if len(matches) > 1:
-            self.add("REFERENCE_AMBIGUOUS", event, f"{record_type}:{record_id} has multiple records.", path)
+        local_matches = [candidate for candidate in matches if self.dataset(candidate) == dataset]
+        if len(local_matches) > 1:
+            self.add("REFERENCE_AMBIGUOUS", event, f"{record_type}:{record_id} has multiple records in dataset {dataset}.", path)
             return None
         target = self.by_typed.get((dataset, record_type, record_id))
         if target is not None:
