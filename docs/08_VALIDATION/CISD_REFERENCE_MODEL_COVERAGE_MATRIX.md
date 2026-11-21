@@ -510,3 +510,41 @@ Status:
 Required future tests: newest pivot-time selection despite later arrival of older Swing; exclusion of unconfirmed/unavailable Swing; symbol/timeframe/source isolation; maximal-time identity collision; same-price distinct pivots; consumed newest reference with no fallback; independent consumption purposes; no consumption by candidate/rejected break; late source/correction no-retroactivity; deterministic replay.
 
 Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
+
+
+### WP-RM-15 — RP-03 Directional State Authority
+
+Decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-CISD-RP03-DIRECTIONAL-AUTHORITY-001 v1.0.0).
+
+Normative integration:
+- `docs/04_SCHEMAS/STRUCTURAL_TRANSITION_STATE_MACHINE_CONTRACT.md` v0.2.0.
+- `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md` v0.3.0.
+- `docs/04_SCHEMAS/STRUCTURAL_DECISION_CONSOLIDATION_REGISTER.md` RP-03 resolution update.
+
+Decisions:
+- RP03-D1: Structural Transition is sole canonical directional authority per symbol/timeframe; HTF Bias is a projection.
+- RP03-D2: structural direction (UNKNOWN/NEUTRAL/BULLISH/BEARISH/CONFLICTED) is separate from lifecycle/freshness/eligibility.
+- RP03-D3: non-protected counter-directional break is evidence only; reversal requires active Protected Level break under RP-04 identity/acceptance gates.
+- RP03-D4: order by canonical timeframe bar sequence/event time, never arrival order; opposing same-candle OHLC evidence -> CONFLICTED; tick ordering deferred.
+- RP03-D5: HTF Bias references exact immutable same-timeframe StructuralTransitionSnapshot.
+- RP03-D6: H1 mandatory Model C1/C2 directional gate; H4 secondary context only, no fallback/override/veto by default.
+- RP03-D7: point-in-time projection, no late-data retroactivity and deterministic replay.
+
+Resolution status:
+- CSD-03: RESOLVED.
+- CSD-01/CSD-05 domain separation: DECIDED; schema field migration deferred.
+- HTF D3/D4/D7: RESOLVED within RP-03 scope.
+- ST-D6/ST-D12: RESOLVED; ST-D7 PARTIALLY RESOLVED.
+- Protected-level/initialization: DEFERRED TO RP-04.
+- Continuation/BOS/MSS/consumption lifecycle: DEFERRED TO RP-05.
+- Freshness/correction: DEFERRED TO RP-06.
+- JSON Schema/invariants: DEFERRED TO RP-07.
+- Reference model/tests: NOT_STARTED / NOT_CREATED (RP-08).
+- Local Windows execution: NOT_EXECUTED.
+- Independent review: NOT_COMPLETED.
+- Empirical validation: NOT_PERFORMED.
+- Live authorization: NOT_GRANTED.
+
+Required tests: sole authority/projection consistency; no independent HTF flip; protected vs non-protected opposite break; canonical bar ordering independent of arrival order; same-candle opposing OHLC -> CONFLICTED; late evidence no retroactivity; H1/H4 independent streams; missing H1 blocks Model C; H4 disagreement is context only; lifecycle/freshness does not mutate direction; deterministic replay.
+
+Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
