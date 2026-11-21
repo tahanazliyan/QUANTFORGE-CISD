@@ -10,6 +10,7 @@
   - `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`
   - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
+  - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md`
 
 ## 1. Evidence Status
 
@@ -34,7 +35,7 @@ This is a source inspection count only. It does not establish that the tests hav
 | FVG geometry | Three-candle gap geometry and width >= 0.05 ATR | Bullish/bearish geometry, exact width boundary both directions, below-threshold width, touching boundaries, invalid ATR/direction, non-finite numeric rejection | PARTIAL |
 | Swing confirmation | Not implemented | None | NOT_IMPLEMENTED |
 | Equal High/Low clustering | Not implemented | None | NOT_IMPLEMENTED |
-| HTF structural bias | Not implemented | None | NOT_IMPLEMENTED |
+| HTF structural bias | Design contract created: `HTF_STRUCTURAL_BIAS_CONTRACT.md` (PROPOSED / NOT_APPROVED); reference model not implemented | None | SPECIFIED_PROPOSAL / NOT_IMPLEMENTED |
 | MSS | Not implemented | None | NOT_IMPLEMENTED |
 | MTF availability/no-lookahead | Not implemented | None | NOT_IMPLEMENTED |
 | Session and DST calendar | Not implemented | None | NOT_IMPLEMENTED |
@@ -78,6 +79,10 @@ Required tests:
 
 ### WP-RM-02 — HTF Bias and MSS
 
+Design proposal created: `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md` (QF-CISD-HTF-BIAS-001 v0.1.0, PROPOSED / NOT_APPROVED). No reference-model implementation or test execution is claimed.
+
+Blocking decisions D1-D9 include swing selection, break lifecycle, direction transition, same-timeframe conflict, freshness, invalidation, H1/H4 aggregation, MSS identity/deduplication, and structural initialization.
+
 Required tests after the structural break/invalidation contract is finalized:
 - Bullish and bearish confirmed structure.
 - Neutral versus Unknown versus Stale versus Conflicted.
@@ -92,6 +97,8 @@ Blocking specification details:
 - Break-event lifecycle and invalidation.
 - Conflict resolution when bullish and bearish evidence overlap.
 - Staleness thresholds.
+- H1/H4 aggregation and Model C alignment policy.
+- Structural initialization and MSS/bias-event deduplication.
 
 ### WP-RM-03 — MTF Temporal Integrity
 
