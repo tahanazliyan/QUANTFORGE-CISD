@@ -219,11 +219,11 @@ Rejected examples:
 The root schema now contains:
 
 - the original nine legacy record branches, unchanged in their definitions;
-- one `DomainEventRecord` branch containing exactly three strict event wrappers for the payloads in this phase.
+- one `DomainEventRecord` branch containing nine strict event wrappers: three source/swing wrappers from Phase 4B and six structural wrappers from Phase 4C.
 
 Each wrapper binds one exact `event_type` constant to one payload definition. Envelope and payload objects reject undeclared properties. Unknown event types and event-type/payload mismatches fail closed.
 
-The domain-event union is intentionally incomplete: no generic catch-all payload is permitted. Structural Break, Transition, BOS/MSS, Lifecycle, Freshness, Eligibility, Dependency, Invalidation and Replay payloads will be added only in their dependency-ordered work packages.
+The domain-event union remains strict and has no generic catch-all payload. RP-07 Phase 4C adds typed Structural Break, Structural Transition Snapshot, BOS role, MSS candidate/accepted role and consumption records. Lifecycle, Freshness, Eligibility, Dependency, Invalidation and Replay payloads remain for later dependency-ordered phases.
 
 ## 8. Validation boundary and evidence status
 
