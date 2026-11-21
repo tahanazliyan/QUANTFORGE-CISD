@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED / IMPLEMENTATION BASELINE  
 **Branch:** assistant/direct-development  
-**Purpose:** Safely synchronize the private repository to the selected MT5 Experts workspace and invoke the real local MetaEditor compiler.
+**Purpose:** Safely synchronize the private repository, validate the Draft 2020-12 event schema and fixtures, then invoke the real local MetaEditor compiler.
 
 ## Safety rules
 
@@ -32,6 +32,7 @@ An existing non-empty non-Git directory is left untouched and causes a safe stop
 - Windows 10/11
 - Git for Windows with Git Credential Manager
 - Python 3.11 or newer
+- `jsonschema` dependency from `tools/cisd-validation/requirements-schema.txt`
 - MetaTrader 5 and MetaEditor installed
 - Authenticated GitHub access through Git Credential Manager or an equivalent secure method
 
@@ -44,9 +45,11 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 & "$Repo\tools\local-validation\Sync-Repository.ps1" -RepoPath $Repo
 ```
 
-## Compile the EA
+## Validate the schema and compile the EA
 
-Expected entry point, once implemented:
+`Run-LocalValidation.ps1` now runs the schema validator first. If `jsonschema` is missing, it stops safely and prints the exact dependency-install command; it does not install packages automatically. MetaEditor compilation starts only after schema validation passes.
+
+Expected EA entry point, once implemented:
 
 `QUANTFORGE_CISD.mq5` at the repository root (the selected Experts project folder).
 
@@ -69,6 +72,9 @@ JSON reports and MetaEditor logs are written to:
 
 Primary states:
 
+- `SCHEMA_VALIDATION_PASSED`
+- `SCHEMA_VALIDATION_FAILED`
+- `BLOCKED_SCHEMA_DEPENDENCY_MISSING`
 - `COMPILE_PASSED`
 - `COMPILE_FAILED`
 - `COMPILE_INDETERMINATE`
