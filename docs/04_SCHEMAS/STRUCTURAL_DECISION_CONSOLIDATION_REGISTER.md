@@ -523,3 +523,17 @@ Decision record: docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIO
 - Freshness/correction lifecycle: DEFERRED TO RP-06.
 - JSON Schema/invariants: DEFERRED TO RP-07; reference model/tests: RP-08.
 - No local tests, compilation, independent review, empirical validation or live authorization are claimed.
+
+
+## 16. RP-04 historical open-question reconciliation — 2026-11-21
+
+The earlier Section 9 list is retained as a historical snapshot of unresolved questions at the time it was authored. The following current resolutions supersede the corresponding historical wording:
+
+- Question 1 (Structural Transition sole directional authority / HTF projection): RESOLVED by RP-03.
+- Question 2 (raw Break Reference versus protected/continuation selectors): raw selector RESOLVED by RP-02; Protected Level selector RESOLVED by RP-04; continuation selector remains RP-05.
+- Question 3 (initialization representation): RESOLVED by RP-04. Protection-pending is an evaluation/transition status, not a new directional enum. If required protection is absent, the current evaluation is UNKNOWN and a pending evaluation record is retained.
+- Question 4 (reversal before opposite protection is available): RESOLVED by RP-04. A broken active protection cannot leave the old direction current; without a complete opposite anchor the current evaluation is UNKNOWN/pending, not the new direction.
+- Question 5 (minimum neutral observability): RESOLVED for the deterministic baseline by RP-04-D6: two distinct eligible confirmed SwingHighs and two distinct eligible confirmed SwingLows in a valid continuous source segment. This floor is not empirically calibrated and may be revised only through evidence-backed policy versioning.
+- Questions 6-10 remain governed by RP-05/RP-06/RP-07 as applicable; no decision is implied beyond the explicit package records.
+
+The decision records RP-01 through RP-04 and the latest contract versions are the current authority. Historical proposal/open-question text is preserved for audit and must not be read as the current unresolved status where superseded by a later decision record.
