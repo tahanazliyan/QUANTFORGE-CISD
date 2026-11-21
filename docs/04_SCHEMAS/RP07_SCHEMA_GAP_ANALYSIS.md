@@ -379,3 +379,19 @@ Phase 3 does not implement or validate JSON Schema. The original `CISD_EVENT_CON
 - Gap 10 (format vs semantic validation): responsibilities DECIDED; executable validators pending.
 - Gap 12 (compatibility/version policy): legacy branch and explicit migration boundary DECIDED; migration adapter not implemented.
 - Common identifier, decimal, availability, replay and typed-reference definitions: architecture DECIDED; schema implementation pending.
+
+
+## RP-07 Phase 4A — Additive common schema definitions
+
+**Status: IMPLEMENTED ADDITIVELY / FULL VALIDATION PENDING**
+
+The existing `CISD_EVENT_CONTRACTS.schema.json` now contains reusable definitions for canonical identifiers, canonical decimal strings, UTC timestamps, typed ID aliases, domain enums, typed policy/contract/lineage references, instrument identity, the Phase 2 event-type registry, and `EventEnvelope` with availability-basis conditionals.
+
+Compatibility guard: the nine legacy event definitions and the original root `oneOf` remain unchanged. The new envelope is not yet connected to a root domain-event union; strict event-type/payload branches are a separate implementation step and must not be approximated with a permissive generic payload.
+
+Validation evidence:
+- JSON parse and targeted definition-presence checks: PASS.
+- Legacy definition presence and root union branch count (9): PASS.
+- Full Draft 2020-12 validation: NOT_RUN.
+- Conditional behavior fixtures: NOT_CREATED / NOT_RUN.
+- Semantic validation: NOT_IMPLEMENTED.
