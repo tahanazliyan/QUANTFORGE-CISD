@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-4D-LIFECYCLE-REPLAY-001`
 - Version: 0.1.0
-- Status: CONTRACT BASELINE DECIDED / JSON SCHEMA NOT YET INTEGRATED / LOCAL VALIDATION NOT RUN
+- Status: CONTRACT BASELINE DECIDED / JSON SCHEMA INTEGRATED / LOCAL DRAFT 2020-12 VALIDATION PASSED / CROSS-RECORD SEMANTIC VALIDATOR PENDING
 - Package: RP-07 — Schema & Invariant Engineering
 - Branch: `assistant/direct-development`
 - Date: 2026-11-21
@@ -40,14 +40,16 @@ The EventEnvelope remains immutable metadata. It must not acquire `status`, `lif
 
 ## 3. Shared subject and policy references
 
-Every subject-scoped record identifies its subject with a typed pair:
+Every subject-scoped Phase 4D record identifies its subject with the schema-defined `subject_ref` object:
 
-- `subject_type`: exact registered domain-record/entity family.
-- `subject_id`: the stable identifier assigned by that family.
+- `record_type`: exact registered domain-record/entity family.
+- `record_id`: stable identifier assigned by that family.
+
+This is a typed reference, not a copied mutable object. The semantic validator resolves it to exactly one record in the declared dataset/replay lineage.
 
 The pair is a reference, not a copied mutable object. The semantic validator must resolve it to exactly one record in the declared source/dataset/replay lineage. Unknown, ambiguous, cross-lineage, or conflicting resolution fails closed.
 
-Every policy-dependent assessment carries an exact `policy_id` and `policy_version`. A policy reference is immutable for the record. A changed policy creates a new assessment/decision; it never mutates an earlier one.
+Every policy-dependent payload carries a `policy_ref` object with exact `policy_id` and `policy_version` fields. A policy reference is immutable for the record. A changed policy creates a new assessment/decision; it never mutates an earlier one.
 
 Causation/correlation fields in EventEnvelope do not replace dependency-edge records.
 
@@ -58,7 +60,7 @@ The lifecycle payload records one append-only transition for one subject.
 Required semantic content:
 
 - unique `lifecycle_record_id`;
-- subject type and subject ID;
+- `subject_ref` (record type and record ID);
 - `to_state` from the existing LifecycleState enum only;
 - `transition_time`;
 - exact lifecycle policy reference;
@@ -84,11 +86,11 @@ The freshness payload records an assessment of one exact subject at a point-in-t
 Required semantic content:
 
 - unique `freshness_assessment_id`;
-- subject type and subject ID;
+- `subject_ref` (record type and record ID);
 - `freshness_state` from the existing FreshnessState enum;
 - `assessed_at` and `evaluation_cutoff`;
 - exact freshness policy reference;
-- exact evidence event IDs and/or source revision IDs considered;
+- required `evidence_event_ids` and optional `source_revision_ids` considered;
 - machine-readable reason codes.
 
 Rules:
@@ -109,12 +111,12 @@ The eligibility payload is a decision for one named consumer over one exact subj
 Required semantic content:
 
 - unique `eligibility_decision_id`;
-- subject type and subject ID;
+- `subject_ref` (record type and record ID);
 - stable `consumer_id` or exact consumer-profile reference;
 - `decision` from the existing EligibilityDecision enum;
 - `decision_time` and `evaluation_cutoff`;
 - exact eligibility policy reference;
-- exact evidence event IDs/revision IDs;
+- required `evidence_event_ids` (plus optional `source_revision_ids` on the freshness assessment);
 - exact freshness assessment IDs used;
 - machine-readable reason codes.
 
@@ -137,8 +139,8 @@ A dependency edge records one direct causal input relationship between two exact
 Required semantic content:
 
 - unique `dependency_edge_id`;
-- upstream record type and ID;
-- downstream record type and ID;
+- `upstream_ref` (record type and record ID);
+- `downstream_ref` (record type and record ID);
 - exact dependency policy/contract reference;
 - `edge_recorded_at`;
 - machine-readable dependency role/reason.
@@ -160,9 +162,9 @@ An invalidation record identifies the exact derived record whose validity is aff
 Required semantic content:
 
 - unique `invalidation_record_id`;
-- target record type and ID;
-- cause record type and ID (for example, a source correction);
-- exact direct dependency-edge IDs establishing the affected path;
+- `target_ref` (record type and record ID);
+- `cause_ref` (record type and record ID) (for example, a source correction);
+- `dependency_edge_ids` establishing the affected path;
 - `invalidation_time` and evaluation cutoff;
 - reason code and affected projection boundary.
 
@@ -187,8 +189,7 @@ Required semantic content:
 - exact trigger record/event ID;
 - exact target subject/record references;
 - exact invalidation record IDs, where applicable;
-- prior decision/assessment IDs being reconsidered;
-- new resulting record IDs;
+- optional `prior_result_refs` and `resulting_record_refs` identifying the prior and new results;
 - evaluation cutoff and reevaluation policy reference;
 - reason codes.
 
@@ -209,7 +210,7 @@ Required semantic content:
 
 - unique `replay_manifest_id`;
 - `replay_mode` from the existing ReplayMode enum;
-- input dataset/source lineage references;
+- `input_dataset_lineage_ids` and `output_dataset_lineage_id`;
 - output dataset lineage ID;
 - point-in-time cutoff/window boundaries;
 - exact strategy/semantic contract and policy versions used;
@@ -320,10 +321,25 @@ These require separate evidence and versioned decisions. No default values may b
 - Negative schema probes: 39 total (8 Phase 4D additions).
 - Executable semantic validator: NOT IMPLEMENTED.
 - Reference-model integration: NOT IMPLEMENTED.
-- Local Windows validation: NOT RUN FOR PHASE 4D.
+- Local Windows validation: PASSED — Draft 2020-12 validator accepted 31/31 positive fixtures and rejected 39/39 negative probes; validator exit code 0 (user-provided execution report, 2026-11-21).
 - Independent review: NOT COMPLETED.
 - MQL5 implementation: NOT STARTED.
 - Empirical validation: NOT PERFORMED.
 - Live authorization: NOT GRANTED.
 
-Next order: run the full Draft 2020-12 validator on Windows; fix any schema/fixture defects; then implement cross-record semantic checks, integrate deterministic reference-model tests, and update traceability/coverage evidence. Do not begin MQL5 strategy implementation on the assumption that schema acceptance proves semantic correctness.
+Next order: implement the cross-record semantic validator against the exact schema fields and immutable lineage rules; create coherent multi-event semantic fixtures and adversarial negative cases; execute the validator locally; integrate deterministic reference-model tests; update traceability/coverage evidence. Do not begin MQL5 strategy implementation on the assumption that schema acceptance proves semantic correctness.
+
+
+## 16. Verified Phase 4D schema execution evidence
+
+The user executed `tools/cisd-validation/validate_schema.py` with the isolated Windows Python environment on 2026-11-21.
+
+- Schema definitions: 103.
+- Positive fixtures accepted: 31/31.
+- Negative probes rejected: 39/39.
+- Validator exit code: 0.
+- Terminal result: `SCHEMA_VALIDATION_PASSED`.
+
+This evidence establishes Draft 2020-12 schema meta-validation and the current schema fixture suite only. It does not establish cross-record semantic validity, identity projection recomputation, reference-model correctness, MetaEditor compilation, Strategy Tester correctness, or trading performance.
+
+The schema uses `subject_ref`, `upstream_ref`, `downstream_ref`, `target_ref`, and `cause_ref` objects with `record_type` / `record_id`; policy objects use `policy_ref` (or the event-family-specific policy-ref field). The semantic validator must consume these exact serialized field names.
