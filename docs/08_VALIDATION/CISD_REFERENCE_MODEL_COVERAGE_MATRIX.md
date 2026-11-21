@@ -36,7 +36,7 @@ This is a source inspection count only. It does not establish that the tests hav
 | Liquidity sweep | Penetration threshold and reclaim within 0–3 bars | Both sides, exact 0.02 ATR boundary, reclaim equality rejection, elapsed-bar boundaries, invalid ATR/side, non-finite numeric rejection | PARTIAL |
 | Displacement | Direction, body >= 0.8 ATR, body ratio >= 0.60 | Exact body and ratio thresholds, bullish/bearish direction, wrong direction, zero range, invalid ATR/direction, non-finite numeric rejection | PARTIAL |
 | FVG geometry | Three-candle gap geometry and width >= 0.05 ATR | Bullish/bearish geometry, exact width boundary both directions, below-threshold width, touching boundaries, invalid ATR/direction, non-finite numeric rejection | PARTIAL |
-| Swing confirmation | Not implemented | None | NOT_IMPLEMENTED |
+| Swing confirmation | RP-01 semantic contract decided; RP-07 typed payload integrated; reference model not implemented | No Swing reference-model tests yet | SCHEMA_SPECIFIED / MODEL_NOT_IMPLEMENTED |
 | Equal High/Low clustering | Not implemented | None | NOT_IMPLEMENTED |
 | HTF structural bias | Design contract created: `HTF_STRUCTURAL_BIAS_CONTRACT.md` (PROPOSED / NOT_APPROVED); reference model not implemented | None | SPECIFIED_PROPOSAL / NOT_IMPLEMENTED |
 | MSS | Not implemented | None | NOT_IMPLEMENTED |
@@ -62,9 +62,9 @@ These are test gaps, not permission to change strategy semantics:
 
 ### WP-RM-01 — Swing Confirmation
 
-Design proposal created: `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md` (PROPOSED / NOT_APPROVED).
+Normative contract: `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md` v0.3.0 (DECIDED BASELINE / RP-01 THROUGH RP-06 INTEGRATED). RP-01 decisions are recorded in `docs/04_SCHEMAS/SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md` v1.0.0.
 
-Candidate resolutions for Swing D1-D4 are documented in `docs/04_SCHEMAS/SWING_CONFIRMATION_DECISION_PROPOSALS.md` (PROPOSED / FOR STRATEGY-OWNER REVIEW); none is approved.
+The historical proposal file remains an audit artifact only; it is superseded by the normative RP-01 D1-D5 decisions. Strict extrema, independent dual-pivot behavior, calendar-aware repair, immutable revisions/corrections, and availability basis are DECIDED.
 
 Carried-forward parameters:
 - Left bars = 3.
@@ -72,7 +72,7 @@ Carried-forward parameters:
 - A swing becomes available only after all three right-side bars have closed and source data is available.
 - No lookahead or retroactive availability.
 
-Proposed strict pivot geometry rejects equal-extreme ties; this is not approved. Dual-pivot outside candles, data-gap recovery and historical correction policy remain blocking decisions. No reference-model implementation has been added.
+Normative strict geometry rejects only the tied pivot type; High and Low are evaluated independently, and one outside candle may emit two distinct Swing records. Gap recovery and correction lineage are decided. The reference-model implementation and deterministic tests remain NOT_IMPLEMENTED.
 
 Required tests:
 - Confirmed swing high and low.
@@ -694,7 +694,7 @@ Required reference-model and validator coverage:
 - envelope contains no mutable universal status; lifecycle/freshness/eligibility/consumption are independent records;
 - Draft 2020-12 composition and final object closure are tested, including `unevaluatedProperties` behavior.
 
-Status: ARCHITECTURE DECIDED / REFERENCE MODEL NOT_IMPLEMENTED / TESTS NOT_CREATED / VALIDATION NOT_EXECUTED.
+Status: ARCHITECTURE DECIDED / ENVELOPE AND INITIAL DOMAIN UNION PARTIALLY INTEGRATED / REFERENCE MODEL NOT_IMPLEMENTED / TESTS NOT_CREATED / FULL VALIDATION NOT_EXECUTED.
 
 
 ## WP-RM-21 — Common Primitives, Typed IDs & Legacy Compatibility
@@ -761,9 +761,78 @@ Required deterministic test families:
    - $ref/oneOf/allOf/if-then-else/unevaluatedProperties interactions are tested with positive and negative fixtures.
    - Unknown properties are rejected at the intended envelope and payload boundaries without accidentally rejecting valid composed properties.
 
-**Execution status:** No tests created or run in this phase. Schema validator and semantic validator remain pending.
+**Execution status:** The common primitive and envelope definitions are present. Full schema validator and semantic validator remain pending; no Phase 3 fixture suite has been executed.
 
 
 ## WP-RM-21 implementation evidence update
 
-The additive schema implementation now provides the common primitive/enum/typed-reference definitions and `EventEnvelope`. JSON parsing and targeted structural checks passed; the nine legacy definitions and root `oneOf` were preserved unchanged. This is not full Draft 2020-12 validation. Conditional fixtures, semantic validator tests, and execution remain NOT_CREATED / NOT_RUN.
+The additive schema provides common primitive/enum/typed-reference definitions and `EventEnvelope`. The legacy nine definitions remain unchanged. The root now contains ten branches: the original nine legacy branches plus one strict `DomainEventRecord` union. JSON parsing and targeted structure/decimal-pattern smoke checks passed; this is not full Draft 2020-12 validation. Conditional fixtures, semantic validator tests, and local execution remain NOT_CREATED / NOT_RUN.
+
+
+## WP-RM-22 — RP-07 Phase 4B Source Revision, Correction and Swing Payloads
+
+**Decision source:** `docs/04_SCHEMAS/RP07_PHASE_4B_SOURCE_AND_SWING_PAYLOAD_CONTRACTS.md` v0.1.0.
+
+**Schema implementation:** `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`.
+
+Required schema and semantic-validator test families:
+
+1. **SOURCE_CANDLE_REVISION — valid and invalid records**
+   - provider-issued revision identity accepted;
+   - local monotonic observation revision accepted;
+   - neither/both revision identity alternatives rejected;
+   - canonical instrument, timeframe, source feed and source lineage required;
+   - bar open/close timestamps and versioned calendar reference required;
+   - positive canonical OHLC/tick-size values accepted;
+   - malformed OHLC envelope rejected semantically;
+   - exact historical tick alignment accepted/rejected without binary epsilon;
+   - unclosed/forming bar cannot be admitted;
+   - OBSERVED_RECEIPT requires envelope availability and payload source_received_time;
+   - SIMULATED_BAR_CLOSE requires a versioned availability_assumption_ref;
+   - UNKNOWN cannot carry fabricated availability_time;
+   - source revision content hash recomputation and duplicate/conflict handling.
+
+2. **SOURCE_CORRECTION — append-only lineage**
+   - valid correction links distinct original and corrected revision IDs;
+   - both revisions resolve to the same source/feed, instrument, timeframe and bar-open logical key;
+   - missing original/corrected revision rejected;
+   - equal old/new content hashes rejected for a material correction;
+   - missing correction provenance/reason rejected;
+   - observed correction requires correction_source_received_time;
+   - correction availability cannot be backdated;
+   - untrusted/ambiguous provider correction is quarantined;
+   - only exact dependent Swing windows and true descendants are invalidated;
+   - original as-known replay and consumption history remain immutable.
+
+3. **SWING_CONFIRMATION — seven-candle geometry**
+   - exactly seven unique source candle revision IDs in canonical order;
+   - pivot index is exactly 3; left/right confirmation counts are exactly 3;
+   - strict unique SwingHigh and SwingLow;
+   - equal-high rejection affects only SwingHigh;
+   - equal-low rejection affects only SwingLow;
+   - dual-pivot outside candle produces two distinct Swing IDs and shared window identity;
+   - pivot candle revision is the fourth window element;
+   - confirmation candle revision is the seventh window element;
+   - mixed instrument/timeframe/source lineage rejected;
+   - missing/duplicate/out-of-order/calendar-discontinuous/unclosed dependency rejected;
+   - pivot price matches source High or Low according to swing_type;
+   - availability is no earlier than confirmation, all dependency availability and evaluation completion;
+   - deterministic identity and correction/replay isolation.
+
+4. **Envelope/payload discrimination and compatibility**
+   - exact SOURCE_CANDLE_REVISION discriminator maps only to SourceCandleRevisionPayload;
+   - exact SOURCE_CORRECTION discriminator maps only to SourceCorrectionPayload;
+   - exact SWING_CONFIRMATION discriminator maps only to SwingConfirmationPayload;
+   - event-type/payload mismatch rejected;
+   - unknown event types fail closed;
+   - undeclared envelope/payload properties rejected;
+   - all nine legacy records remain valid without invented envelope metadata;
+   - legacy numeric Price and Direction remain unchanged.
+
+5. **Canonical decimal lexical boundaries**
+   - accept 0, 0.1, 0.001, 1, 1.25 and generic -0.5;
+   - positive decimal specialization accepts only strictly positive values;
+   - reject leading zeroes, trailing fractional zeroes, exponent notation, plus sign and negative zero;
+   - exact tick alignment remains semantic, not a regex assertion.
+
+**Current evidence:** JSON parse PASS; targeted decimal regular-expression smoke cases PASS. Full Draft 2020-12 validation NOT_RUN. Positive/negative fixture files NOT_CREATED. Semantic validator NOT_IMPLEMENTED. Local Windows execution NOT_EXECUTED.
