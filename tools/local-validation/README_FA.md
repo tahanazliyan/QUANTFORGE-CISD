@@ -98,18 +98,18 @@ For repeatable local checks, use `Run-SchemaValidationWithClipboard.ps1` instead
 
 The helper:
 1. synchronizes only the approved development branch using the existing safe sync script;
-2. invokes the isolated interpreter at `%LOCALAPPDATA%\\QUANTFORGE-CISD\\schema-venv\\Scripts\\python.exe`;
+2. invokes the isolated interpreter at `%LOCALAPPDATA%\QUANTFORGE-CISD\schema-venv\Scripts\python.exe`;
 3. runs the Draft 2020-12 schema validator;
 4. runs the Phase 4E unit tests;
 5. validates `semantic_smoke_bundle.json` and writes a machine-readable JSON report;
-6. saves the complete report under `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`;
+6. saves the complete report under `%LOCALAPPDATA%\QUANTFORGE-CISD\validation`;
 7. copies that exact report to the Windows Clipboard with `Set-Clipboard`;
 8. returns the earliest failed gate's exit code.
 
 Run:
 
 ```powershell
-& "$Repo\\tools\\local-validation\\Run-SchemaValidationWithClipboard.ps1" -RepoPath $Repo
+& "$Repo\tools\local-validation\Run-SchemaValidationWithClipboard.ps1" -RepoPath $Repo
 ```
 
 After execution, paste the Clipboard contents into the project conversation. If Clipboard access is unavailable, the report remains in the printed `REPORT_FILE` path. The helper does not run MetaEditor or Strategy Tester; those remain separate validation gates. A semantic pass covers only the Phase 4E invariants implemented in this validator and supplied bundle; it is not strategy qualification or trading authorization.
