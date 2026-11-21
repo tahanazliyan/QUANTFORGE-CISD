@@ -510,3 +510,16 @@ Model C:
 - H4 remains secondary context. MSS is a categorical gate, not an independent evidence vote. No arbitrary MSS recency window; freshness is RP-06.
 
 RP-06 owns freshness, expiry and correction lifecycle. RP-07 owns schemas/invariants. RP-08 owns reference-model implementation and tests.
+
+
+## 20. RP-05 historical blocking-item reconciliation
+
+The earlier Section 15 blocking list is retained as a historical snapshot. The following statuses supersede its RP-05 deferrals:
+- ST-D3 continuation/BOS and protection update: RESOLVED BY RP-05.
+- ST-D5 purpose-scoped consumption/re-arm semantics: RESOLVED BY RP-05; correction propagation remains RP-06 and serialization RP-07.
+- ST-D11 MSS role identity/linkage and source deduplication: RESOLVED BY RP-05.
+- Continuation-level selection, BOS acceptance, protection strengthening, MSS acceptance and Model C2 linkage are governed by RP05-D1 through RP05-D8.
+- RP-06 freshness/expiry/correction and RP-07 schema/invariants remain pending.
+- The earlier Section 16 statement that continuation selection is deferred to RP-05 is superseded by RP-05. RP-02 raw break-reference selection remains separate and unchanged.
+
+Consumption epoch rule: directional_state_epoch_id is stable across same-direction BOS updates and changes on accepted initialization/reversal. protection_epoch_id changes whenever active Protected Level identity changes. CONTINUATION_BOS consumption keys use directional_state_epoch_id; PROTECTED_LEVEL_REVERSAL keys use protection_epoch_id.
