@@ -1,0 +1,144 @@
+import unittest
+
+from reference_model import (
+    Candle,
+    RuleViolation,
+    build_delivery_run,
+    classify_candle,
+    confirm_cisd,
+    detect_fvg,
+    qualify_displacement,
+    qualify_sweep,
+)
+
+
+class CandleClassificationTests(unittest.TestCase):
+    def test_bullish_bearish_and_doji(self):
+        self.assertEqual(classify_candle(Candle(100, 103, 99, 102, 1)), "BULLISH")
+        self.assertEqual(classify_candle(Candle(100, 101, 97, 98, 1)), "BEARISH")
+        self.assertEqual(classify_candle(Candle(100, 102, 98, 100, 1)), "DOJI")
+
+    def test_invalid_ohlc_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "INVALID_OHLC_HIGH"):
+            classify_candle(Candle(100, 99, 98, 101, 1))
+
+    def test_tick_size_precision(self):
+        self.assertEqual(classify_candle(Candle(100.00, 100.03, 99.99, 100.001, 0.01)), "DOJI")
+
+
+class DeliveryRunTests(unittest.TestCase):
+    def setUp(self):
+        self.run = build_delivery_run([
+            Candle(110, 111, 105, 106, 1),
+            Candle(106, 107, 102, 103, 1),
+            Candle(103, 104, 99, 100, 1),
+        ])
+
+    def test_bearish_run_origin_and_extreme(self):
+        self.assertEqual(self.run.direction, "BEARISH")
+        self.assertEqual(self.run.origin, 110)
+        self.assertEqual(self.run.run_extreme, 99)
+        self.assertEqual(self.run.candle_count, 3)
+
+    def test_bullish_run_origin_and_extreme(self):
+        run = build_delivery_run([
+            Candle(90, 95, 89, 94, 1),
+            Candle(94, 99, 93, 98, 1),
+        ])
+        self.assertEqual(run.origin, 90)
+        self.assertEqual(run.run_extreme, 99)
+
+    def test_doji_cannot_be_in_run(self):
+        with self.assertRaisesRegex(RuleViolation, "DOJI_CANNOT_START_RUN"):
+            build_delivery_run([Candle(100, 102, 98, 100, 1)])
+
+    def test_mixed_direction_is_not_contiguous(self):
+        with self.assertRaisesRegex(RuleViolation, "NON_CONTIGUOUS_DELIVERY_RUN"):
+            build_delivery_run([
+                Candle(100, 101, 97, 98, 1),
+                Candle(98, 102, 97, 101, 1),
+            ])
+
+    def test_200_bar_bound(self):
+        candles = [Candle(300-i, 301-i, 298-i, 299-i, 1) for i in range(200)]
+        self.assertEqual(build_delivery_run(candles).candle_count, 200)
+        with self.assertRaisesRegex(RuleViolation, "RUN_LIMIT_EXCEEDED"):
+            build_delivery_run(candles + [Candle(100, 101, 98, 99, 1)])
+
+    def test_unclosed_candle_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "UNCONFIRMED_CANDLE"):
+            build_delivery_run([Candle(100, 101, 97, 98, 1, False)])
+
+
+class CISDConfirmationTests(unittest.TestCase):
+    def setUp(self):
+        self.bearish_run = build_delivery_run([
+            Candle(110, 111, 105, 106, 1),
+            Candle(106, 107, 102, 103, 1),
+        ])
+
+    def test_bullish_close_above_origin_confirms(self):
+        self.assertEqual(
+            confirm_cisd(self.bearish_run, Candle(106, 112, 105, 111, 1)),
+            "BULLISH",
+        )
+
+    def test_wick_above_origin_without_close_does_not_confirm(self):
+        self.assertIsNone(
+            confirm_cisd(self.bearish_run, Candle(106, 112, 104, 109, 1))
+        )
+
+    def test_close_equal_to_origin_does_not_confirm(self):
+        self.assertIsNone(
+            confirm_cisd(self.bearish_run, Candle(106, 111, 105, 110, 1))
+        )
+
+    def test_unclosed_confirmation_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "UNCONFIRMED_CANDLE"):
+            confirm_cisd(self.bearish_run, Candle(106, 112, 105, 111, 1, False))
+
+    def test_bearish_confirmation(self):
+        bullish_run = build_delivery_run([
+            Candle(90, 95, 89, 94, 1),
+            Candle(94, 99, 93, 98, 1),
+        ])
+        self.assertEqual(confirm_cisd(bullish_run, Candle(97, 98, 88, 89, 1)), "BEARISH")
+
+
+class SweepTests(unittest.TestCase):
+    def test_sell_side_sweep_qualifies(self):
+        self.assertTrue(qualify_sweep(100, "SELL_SIDE", 99.7, 100.2, 10, 2))
+
+    def test_buy_side_sweep_qualifies(self):
+        self.assertTrue(qualify_sweep(100, "BUY_SIDE", 100.3, 99.8, 10, 3))
+
+    def test_penetration_below_minimum_fails(self):
+        self.assertFalse(qualify_sweep(100, "SELL_SIDE", 99.9, 100.2, 10, 1))
+
+    def test_late_reclaim_fails(self):
+        self.assertFalse(qualify_sweep(100, "SELL_SIDE", 99.7, 100.2, 10, 4))
+
+    def test_no_reclaim_fails(self):
+        self.assertFalse(qualify_sweep(100, "SELL_SIDE", 99.7, 99.9, 10, 1))
+
+
+class DisplacementAndFVGTests(unittest.TestCase):
+    def test_displacement_thresholds(self):
+        self.assertTrue(qualify_displacement(100, 111, 99, 110, 10, "BULLISH"))
+        self.assertFalse(qualify_displacement(100, 110, 99, 105, 10, "BULLISH"))
+
+    def test_zero_range_displacement_fails(self):
+        self.assertFalse(qualify_displacement(100, 100, 100, 100, 10, "BULLISH"))
+
+    def test_bullish_fvg(self):
+        self.assertEqual(detect_fvg("BULLISH", 100, 98, 103, 101, 10), (100, 101))
+
+    def test_bearish_fvg(self):
+        self.assertEqual(detect_fvg("BEARISH", 102, 100, 99, 97, 10), (99, 100))
+
+    def test_fvg_below_minimum_width_fails(self):
+        self.assertIsNone(detect_fvg("BULLISH", 100, 98, 100.2, 100.1, 10))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
