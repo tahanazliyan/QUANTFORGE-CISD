@@ -297,3 +297,10 @@ The raw source Swing for the strict break predicate MUST be supplied by the RP-0
 ## 17. RP-03 directional authority and projection
 
 Decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-CISD-RP03-DIRECTIONAL-AUTHORITY-001 v1.0.0). HTF Bias is a projection of the exact same-symbol/timeframe StructuralTransitionSnapshot; it has no independent directional engine. H1 and H4 remain independent. H1 is the mandatory Model C1/C2 directional gate. H4 is secondary context and does not replace, override or veto H1 by default. Cross-timeframe disagreement is context, not same-timeframe CONFLICTED. STALE/INVALIDATED are separate freshness/lifecycle domains, not directional states. Same-candle opposing OHLC events are CONFLICTED; no intrabar order is inferred.
+
+
+## 9. RP-04 normative HTF projection boundary
+
+RP-04 decision record: docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md.
+
+HTF Bias MUST continue to project the exact immutable StructuralTransitionSnapshot under RP-03. It MUST NOT run a second Protected Level selector or independently infer initialization/protection completeness from raw Swing/Break records. The referenced StructuralTransitionSnapshot is the authority for direction and active protection identity. If that snapshot is UNKNOWN, NEUTRAL or CONFLICTED, HTF Bias cannot manufacture BULLISH/BEARISH. Consumer eligibility/freshness remains separately typed and is governed by RP-06. No JSON Schema change is made here.
