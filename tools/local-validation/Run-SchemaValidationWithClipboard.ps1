@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
-    [string]$RepoPath = (Join-Path $env:APPDATA "MetaQuotes\\Terminal\\065434634B76DD288A1DDF20131E8DDB\\MQL5\\Experts\\QUANTFORGE-CISD")
+    [string]$RepoPath = (Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD")
 )
 
 $ErrorActionPreference = "Stop"
-$Python = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\\schema-venv\\Scripts\\python.exe"
-$SyncScript = Join-Path $RepoPath "tools\\local-validation\\Sync-Repository.ps1"
-$Validator = Join-Path $RepoPath "tools\\cisd-validation\\validate_schema.py"
-$ReportDir = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\\validation"
+$Python = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\schema-venv\Scripts\python.exe"
+$SyncScript = Join-Path $RepoPath "tools\local-validation\Sync-Repository.ps1"
+$Validator = Join-Path $RepoPath "tools\cisd-validation\validate_schema.py"
+$ReportDir = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\validation"
 $ReportPath = Join-Path $ReportDir "RP07_SchemaValidation_Latest.txt"
 
 New-Item -ItemType Directory -Force -Path $ReportDir | Out-Null
