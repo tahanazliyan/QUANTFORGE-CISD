@@ -5,7 +5,7 @@ All inputs must represent completed candles unless explicitly stated otherwise.
 """
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
-from typing import Iterable, Sequence
+from typing import Sequence
 
 
 class RuleViolation(ValueError):
@@ -97,6 +97,7 @@ def confirm_cisd(run: DeliveryRun, candle: Candle) -> str | None:
     Confirmation-candle body direction is deliberately irrelevant: the strategy
     rule is a strict close above/below Origin, not a candle-color filter.
     """
+    candle.validate()
     if not candle.is_closed:
         raise RuleViolation("UNCONFIRMED_CANDLE")
     if Decimal(str(candle.tick_size)) != Decimal(str(run.tick_size)):
