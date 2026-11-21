@@ -1,8 +1,8 @@
 # Swing Confirmation Contract
 
 - Contract ID: QF-CISD-SWING-001
-- Version: 0.2.0
-- Status: DECIDED BASELINE / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION PENDING
+- Version: 0.3.0
+- Status: DECIDED BASELINE / RP-01 THROUGH RP-06 INTEGRATED / RP-07 PAYLOAD INTEGRATED / REFERENCE MODEL PENDING
 - Branch: assistant/direct-development
 - Scope: confirmed swing-high and swing-low evidence for liquidity levels and market structure
 - Related:
@@ -54,7 +54,7 @@ The following timestamps are distinct:
 
 - `pivot_time`: close time of the candidate candle.
 - `confirmation_time`: close time of the third right-side candle (`i+3`).
-- `availability_time`: latest availability timestamp among the seven source candles, and never earlier than `confirmation_time`.
+- `availability_time`: no earlier than the latest availability timestamp among the seven source revisions, `confirmation_time`, and completion of the actual evaluation. A repaired or late-arriving dependency must never be backdated.
 
 A swing must not be emitted before all seven candles are closed and their data is available. The pivot must never be backdated as if it were known at `pivot_time`.
 
@@ -64,19 +64,19 @@ The event's source window is immutable and must retain the seven source candle I
 
 A candidate window is eligible for evaluation only when:
 
-1. All seven candles belong to the same symbol and timeframe.
+1. All seven revisions belong to the same canonical instrument, timeframe, and declared source/feed lineage.
 2. All seven candles are closed.
 3. Candle open/close times are strictly ordered.
 4. Each candle's OHLC envelope and tick alignment are valid.
 5. The sequence is contiguous according to the timeframe's bar calendar.
-6. No source candle is duplicated.
+6. No source candle revision is duplicated; provider switching or fallback creates a distinct dataset/source lineage rather than silently mixing feeds.
 7. All source timestamps and availability timestamps are normalized to UTC for persistence.
 
 If a bar is missing, duplicated, out of order, unclosed, or from a different symbol/timeframe, the validator must not emit a confirmed pivot from that window. It must return a machine-readable rejection reason. After verified repair, reevaluate only the complete original window using actual candles; preserve the earlier evaluation and never backdate availability. No synthetic candle may be inserted.
 
 ## 6. Identity and Immutability
 
-A pivot identity must be deterministic for identical source candle IDs, symbol, timeframe, pivot type, and contract version.
+A pivot identity must be deterministic for identical source candle revision IDs, canonical instrument, timeframe, pivot type, source/dataset lineage, and contract version.
 
 Once emitted, the pivot record is immutable. A later data correction must be represented as a correction/supersession event with provenance; it must not silently rewrite the original event.
 
@@ -126,30 +126,30 @@ The following tests are required for the selected baseline:
 14. No retroactive availability after replay.
 15. Source correction appends a new audit event without mutating prior evidence.
 
-## 9. Blocking Decisions
+## 9. Decision Status — RP-01 Resolved
 
-The following must be explicitly approved before production implementation:
+The former proposal-only D1-D4 blocking list is superseded by the normative RP-01 decisions in Section 11 and `SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md`.
 
-- D1: Strict tie handling (proposed: reject a pivot when any other candle in the seven-bar window has the same extreme).
-- D2: Dual-pivot outside candle (emit both types or reject both).
-- D3: Data-gap recovery and whether a window may be evaluated again after missing data is repaired.
-- D4: Correction policy for broker historical candle revisions and downstream dependent events.
+- D1 strict unique extrema and independent tie rejection: DECIDED.
+- D2 independent dual-pivot outside candle: DECIDED.
+- D3 calendar-aware gap handling and repair reevaluation: DECIDED.
+- D4 immutable source revisions and correction lineage: DECIDED.
+- D5 temporal availability basis and no-backdating: DECIDED.
 
-No implementation may guess these decisions. The strict tie proposal is conservative but remains NOT_APPROVED.
+No strategy-owner approval is implied beyond the delegated technical decision authority recorded in RP-01. Implementation, schema validation, reference-model tests and local execution remain separate evidence gates.
 
-## 10. Acceptance Gate
+## 10. Implementation and Acceptance Gate
 
-This contract is a design proposal only. It does not establish implementation, schema validation, test execution, or strategy-owner approval.
+This contract is a decided semantic baseline. It is not evidence that the reference model or production engine is implemented.
 
-Implementation gate:
+Acceptance requires:
 
-- D1-D4 resolved and versioned.
-- Contract reviewed and approved.
-- Event schema updated with immutable identity and temporal fields.
-- Reference model and positive/negative/boundary tests implemented.
-- No-lookahead replay tests pass.
-- Schema and semantic validators pass.
-
+- strict seven-candle predicates and tie behavior implemented exactly;
+- source revision, calendar, tick-size and lineage integrity enforced;
+- availability and correction/replay invariants enforced;
+- deterministic positive, negative and boundary tests created and passing;
+- full JSON Schema and semantic validation;
+- local execution evidence and independent review.
 
 ## 11. RP-01 Resolution — Normative Baseline (v0.2.0)
 
