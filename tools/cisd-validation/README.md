@@ -61,3 +61,27 @@ The validator checks the Draft 2020-12 schema, fifteen positive fixtures (nine l
 - The reference-model unit tests do not validate JSON Schema conformance. The separate schema validator is implemented, but execution on the target Windows environment remains NOT_EXECUTED.
 - PowerShell execution on the user's Windows machine has not yet been performed; the script is CREATED, not locally VALIDATED.
 - Any disagreement between this reference model and the approved strategy specification must be resolved before either implementation is treated as authoritative.
+
+
+## RP-07 Phase 4E cross-record semantic validation
+
+The Phase 4E implementation is separate from the deterministic CISD reference model above.
+
+Run the complete local validation pipeline from PowerShell:
+
+```powershell
+$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+& "$Repo\tools\local-validation\Run-SchemaValidationWithClipboard.ps1" -RepoPath $Repo
+```
+
+The helper synchronizes the approved development branch, then runs in order:
+
+1. `validate_schema.py` — Draft 2020-12 schema and positive/negative schema fixtures.
+2. `test_validate_semantics.py` — semantic unit tests.
+3. `validate_semantics.py` — the coherent `semantic_smoke_bundle.json` multi-event bundle.
+
+The text report is saved under `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_Phase4E_Validation_Latest.txt` and copied to Clipboard. The machine-readable semantic report is saved as `RP07_SemanticValidation_Latest.json` in the same directory.
+
+**Execution status:** implementation and fixtures are committed; target-Windows execution is pending. Do not treat authored tests as passed until the report is inspected.
+
+The initial validator covers generic typed references, dataset isolation, timestamp/availability checks, lifecycle chains, freshness/eligibility, dependency graph and invalidation paths, reevaluation references, and replay manifest consistency. It does not recompute RFC 8785/JCS identities or replace RP-01 through RP-06 structural reference-model tests, C1/C2 qualification, MQL5 compilation, Strategy Tester, broker validation, or trading authorization.
