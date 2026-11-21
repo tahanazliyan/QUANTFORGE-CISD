@@ -58,18 +58,20 @@ try {
         }
     }
 
-    & $Python -c "import rfc8785; print('rfc8785 dependency: available')"
+    & $Python -c "import importlib.metadata as m; v=m.version('rfc8785'); print('rfc8785 version:', v); raise SystemExit(0 if v == '0.1.4' else 3)"
     $PackageCheck = $LASTEXITCODE
     if ($PackageCheck -ne 0) {
-        $Report.Add("=== INSTALL PINNED JCS DEPENDENCY IN ISOLATED VENV ===")
+        $Report.Add("=== INSTALL HASH-PINNED RFC8785 0.1.4 IN ISOLATED VENV ===")
         $InstallOutput = @(& $Python -m pip install --disable-pip-version-check --requirement $Requirements 2>&1)
         $ExitCodes.Dependency = $LASTEXITCODE
         $Report.Add(($InstallOutput | Out-String).TrimEnd())
         if ($ExitCodes.Dependency -ne 0) { throw "RFC8785_DEPENDENCY_INSTALL_FAILED" }
+        & $Python -c "import importlib.metadata as m; v=m.version('rfc8785'); print('Verified rfc8785 version:', v); raise SystemExit(0 if v == '0.1.4' else 4)"
+        if ($LASTEXITCODE -ne 0) { throw "RFC8785_DEPENDENCY_VERSION_MISMATCH" }
     }
     else {
         $ExitCodes.Dependency = 0
-        $Report.Add("RFC8785 dependency already available.")
+        $Report.Add("Hash-pinned RFC8785 0.1.4 dependency already available.")
     }
 
     $SchemaOutput = @(& $Python $SchemaValidator 2>&1)
