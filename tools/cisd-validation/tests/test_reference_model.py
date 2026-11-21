@@ -125,6 +125,14 @@ class CISDConfirmationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuleViolation, "UNCONFIRMED_CANDLE"):
             confirm_cisd(self.bearish_run, Candle(106, 112, 105, 111, 1, False))
 
+    def test_invalid_confirmation_ohlc_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "INVALID_OHLC_HIGH"):
+            confirm_cisd(self.bearish_run, Candle(106, 109, 105, 111, 1))
+
+    def test_unaligned_confirmation_price_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "PRICE_NOT_TICK_ALIGNED"):
+            confirm_cisd(self.bearish_run, Candle(106.1, 112, 105, 111, 1))
+
     def test_confirmation_tick_size_must_match_run(self):
         with self.assertRaisesRegex(RuleViolation, "TICK_SIZE_MISMATCH"):
             confirm_cisd(self.bearish_run, Candle(106, 112, 105, 111, 0.1))
