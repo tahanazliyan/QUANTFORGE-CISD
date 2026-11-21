@@ -671,3 +671,27 @@ Required reference-model/test coverage:
 - reconnect alone does not restore eligibility; repair must be reconciled and availability must not be backdated.
 
 Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING. No RP-06 tests have been executed.
+
+
+## WP-RM-20 — RP-07 Canonical Event Envelope and Identity
+
+**Architecture source:** `docs/04_SCHEMAS/RP07_CANONICAL_EVENT_ENVELOPE_IDENTITY_ARCHITECTURE.md` v0.1.0.
+
+Required reference-model and validator coverage:
+
+- envelope and payload remain distinct; event discriminator must select exactly one matching payload schema;
+- event identity is stable across schema-only serialization upgrades when semantic identity is unchanged;
+- changed source revision, semantic role, dependency set, relevant policy/contract version or replay lineage produces the appropriate distinct identity;
+- identity projection excludes recorded-at, transport message ID, retry count, host and schema serialization version;
+- identical canonical identity projection produces identical event ID across process/retry order;
+- same event ID with a different canonical identity projection is quarantined as an identity conflict; last-write-wins is prohibited;
+- duplicate JSON object keys, non-finite numbers and non-canonical exact-price representations are rejected before identity hashing;
+- availability basis is explicit; UNKNOWN and SIMULATED_BAR_CLOSE cannot be misrepresented as observed receipt;
+- derived records require exact dataset/replay lineage; corrected replay is isolated from as-known lineage and consumption;
+- unknown event type fails closed; event_type/payload mismatch is rejected;
+- schema version, semantic contract version and policy versions remain separately resolvable;
+- causation/correlation metadata never substitutes for dependency graph edges;
+- envelope contains no mutable universal status; lifecycle/freshness/eligibility/consumption are independent records;
+- Draft 2020-12 composition and final object closure are tested, including `unevaluatedProperties` behavior.
+
+Status: ARCHITECTURE DECIDED / REFERENCE MODEL NOT_IMPLEMENTED / TESTS NOT_CREATED / VALIDATION NOT_EXECUTED.
