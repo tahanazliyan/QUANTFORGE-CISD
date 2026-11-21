@@ -45,7 +45,7 @@ class JcsConformanceTests(unittest.TestCase):
             "\u00f6": "Latin Small Letter O With Diaeresis",
         }
         canonical = rfc8785.dumps(obj).decode("utf-8")
-        expected_keys = ['"\\r"', '"1"', '"\\u0080"', '"ö"', '"€"', '"😀"', '"דּ"']
+        expected_keys = ['"\\r"', '"1"', '"\u0080"', '"ö"', '"€"', '"😀"', '"דּ"']
         positions = [canonical.index(key) for key in expected_keys]
         self.assertEqual(positions, sorted(positions))
 
@@ -55,11 +55,7 @@ class JcsConformanceTests(unittest.TestCase):
             "string": "\u20ac$\u000f\nA'B\"\\\\\"/",
             "literals": [None, True, False],
         }
-        expected = (
-            '{"literals":[null,true,false],"numbers":'
-            '[333333333.3333333,1e+30,4.5,0.002,1e-27],'
-            '"string":"€$\\\\u000f\\\\nA\\'B\\\\\\"\\\\\\\\\\\\\\\\\\\\\\"/"}'
-        )
+        expected = r'''{"literals":[null,true,false],"numbers":[333333333.3333333,1e+30,4.5,0.002,1e-27],"string":"€$\\u000f\\nA'B\\"\\\\\\\\\\"/"}'''
         self.assertEqual(rfc8785.dumps(obj).decode("utf-8"), expected)
 
     def test_sha256_known_answer(self):
@@ -78,7 +74,7 @@ class JcsConformanceTests(unittest.TestCase):
 
     def test_lone_surrogate_rejected(self):
         with self.assertRaisesRegex(IdentityError, "INVALID_UNICODE"):
-            strict_json_loads('"\\\\ud800"')
+            strict_json_loads(r'"\\ud800"')
 
 
 class IdentityProjectionTests(unittest.TestCase):
