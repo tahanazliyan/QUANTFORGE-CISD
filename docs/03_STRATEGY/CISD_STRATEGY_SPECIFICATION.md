@@ -471,3 +471,10 @@ Changes to strategy semantics must:
 The MSS rule in Section 8.2 is technically clarified by RP-05 decision record QF-CISD-RP05-CONTINUATION-ROLES-CONSUMPTION-001 v1.0.0. MSS references the exact active Protected Level, not the latest arbitrary confirmed Swing. An MSS candidate becomes accepted only with RP-04 protection-complete reversal acceptance. C2 requires accepted direction-matched H1 MSS linked to the exact H1 transition/bias snapshot; C1 remains MSS-optional. Displacement and FVG remain separate Model C filters.
 
 This clarification does not change this reconstructed strategy document's overall status: DRAFT / NOT_APPROVED. It does not authorize production implementation, AutoTrading, live deployment or risk changes.
+
+
+## 22. RP-06 lifecycle and point-in-time eligibility clarification — 2026-11-21
+
+The strategy's structural evidence and model qualifications are subject to RP-06 (QF-CISD-RP06-LIFECYCLE-FRESHNESS-REPLAY-001 v1.0.0). Lifecycle, freshness and consumer eligibility are separate dimensions. No global numeric freshness TTL is approved; missing/unapproved required freshness policy fails closed. Corrections are append-only and affect only proven dependency descendants. As-known and corrected-dataset replay remain separate. Late evidence cannot retroactively qualify a prior decision.
+
+Model A/B do not gain a new HTF directional gate from RP-06. Model C1 requires eligible canonical H1 bias; Model C2 additionally requires the exact accepted direction-matched H1 MSS linked to the H1 transition used by the bias gate. H4 remains secondary context. This clarification does not approve the overall strategy specification, thresholds, execution behavior or live trading.
