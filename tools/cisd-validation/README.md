@@ -26,6 +26,8 @@ It copies the diagnostic summary to the Clipboard.
 
 ## Current coverage
 
+The current test module contains 35 authored test methods. This is a test inventory count, not a claim that the tests have passed. Review findings and known limitations are recorded in [CISD Reference Model Review](../../docs/08_VALIDATION/CISD_REFERENCE_MODEL_REVIEW.md).
+
 - Candle direction and doji classification using tick-size normalization.
 - OHLC envelope and tick alignment validation.
 - Delivery-run consistency, Origin and RunExtreme.
