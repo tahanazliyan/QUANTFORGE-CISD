@@ -215,7 +215,7 @@ The bearish selector is symmetric in required Swing type; the temporal interval 
 
 References:
 - CMC Markets Funded, Market Structure: https://cmcmarketsfunded.com/academy/smart-money-concepts/market-structure/
-- FundedEnigma, Protected and Relevant Swings: https://www.fundedenigma.com/education/ict-concepts-decoded/ict-protected-relevant-swings
+- FundedEnigma, Protected and Relevant Swings: https://www.fundedenigma.com/education/ict-concepts-decoded/protected-relevant-swings
 - FundedEnigma, Market Structure: https://www.fundedenigma.com/education/ict-concepts-decoded/market-structure
 - MQL5 CopyRates: https://www.mql5.com/en/docs/series/copyrates
 - TradingView Repainting: https://www.tradingview.com/pine-script-docs/concepts/repainting/
