@@ -11,6 +11,7 @@
   - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
   - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md`
+  - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_DECISION_PROPOSALS.md`
 
 ## 1. Evidence Status
 
@@ -80,6 +81,8 @@ Required tests:
 ### WP-RM-02 — HTF Bias and MSS
 
 Design proposal created: `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md` (QF-CISD-HTF-BIAS-001 v0.1.0, PROPOSED / NOT_APPROVED). No reference-model implementation or test execution is claimed.
+
+Candidate resolutions for HTF D1-D9 are documented in `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_DECISION_PROPOSALS.md` (PROPOSED / FOR STRATEGY-OWNER REVIEW); none is approved.
 
 Blocking decisions D1-D9 include swing selection, break lifecycle, direction transition, same-timeframe conflict, freshness, invalidation, H1/H4 aggregation, MSS identity/deduplication, and structural initialization.
 
