@@ -57,6 +57,6 @@ The schema adds six payloads, six strict wrappers, three new typed identifiers (
 
 ## 10. Status
 
-Contract baseline DECIDED; schema integration CREATED in development branch; semantic validator NOT IMPLEMENTED; Phase 4C fixtures CREATED (24 positive cases and 31 negative probes); local validation PENDING; reference-model integration PENDING; MQL5 implementation NOT STARTED; independent review NOT COMPLETED; empirical validation NOT PERFORMED; live authorization NOT GRANTED.
+Contract baseline DECIDED; schema integration CREATED in development branch; semantic validator NOT IMPLEMENTED; Phase 4C fixtures CREATED (24 positive cases and 31 negative probes); local Windows schema validation PASSED (87 definitions, 24/24 positive, 31/31 negative); reference-model integration PENDING; MQL5 implementation NOT STARTED; independent review NOT COMPLETED; empirical validation NOT PERFORMED; live authorization NOT GRANTED.
 
 Schema validity is not semantic validity, empirical support, model eligibility or trade authorization.
