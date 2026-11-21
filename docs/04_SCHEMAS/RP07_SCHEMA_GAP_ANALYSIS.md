@@ -2,7 +2,7 @@
 
 - Record ID: QF-CISD-RP07-SCHEMA-GAP-ANALYSIS-001
 - Version: 0.1.0
-- Status: AUDIT COMPLETE / DESIGN BASELINE PROPOSED / SCHEMA MIGRATION NOT STARTED
+- Status: AUDIT BASELINE COMPLETE / RP-07 PHASE 4B PARTIAL SCHEMA MIGRATION IMPLEMENTED / FULL VALIDATION PENDING
 - Package: RP-07 — Schema & Invariant Engineering
 - Branch: assistant/direct-development
 - Audit date: 2026-11-21
@@ -345,12 +345,12 @@ Architecture record: `docs/04_SCHEMAS/RP07_CANONICAL_EVENT_ENVELOPE_IDENTITY_ARC
 - No mutable universal status/lifecycle field is permitted in the common envelope.
 - Schema composition and legacy compatibility are specified at architecture level.
 
-Phase 2 status: ARCHITECTURE DECIDED / FIELD-LEVEL SCHEMA AND IMPLEMENTATION PENDING.
+Phase 2 status: ARCHITECTURE DECIDED / COMMON ENVELOPE IMPLEMENTED / INITIAL STRICT DOMAIN-EVENT MAPPING PARTIALLY IMPLEMENTED IN PHASE 4B.
 
 
 ## RP-07 Phase 3 — Common Primitives & Typed Identifiers
 
-**Status: ARCHITECTURE DECIDED / JSON SCHEMA IMPLEMENTATION PENDING**
+**Status: ARCHITECTURE DECIDED / COMMON DEFINITIONS IMPLEMENTED / FIRST DOMAIN PAYLOADS INTEGRATED**
 
 Decision record:
 `docs/04_SCHEMAS/RP07_COMMON_PRIMITIVES_AND_TYPED_IDENTIFIERS.md`
@@ -369,7 +369,7 @@ Phase 3 closes the common-type architecture gaps without editing the existing sc
 - EventEnvelope conditional requirements and exact typed references are specified.
 - The nine existing untagged legacy root records are inventoried and preserved as a separate compatibility branch; no unobserved metadata is backfilled.
 
-Phase 3 does not implement or validate JSON Schema. The original `CISD_EVENT_CONTRACTS.schema.json` remains unchanged at its existing blob SHA as of Phase 3 design. The next phase must implement reusable definitions and the tagged domain-event branch with fixtures, while retaining the legacy union.
+Phase 3 architecture was implemented additively in Phase 4A. Phase 4B then connected the first three typed payload families to the event envelope and root union while retaining the legacy branches. Full Draft 2020-12 validation and semantic fixtures remain pending.
 
 ### Updated gap disposition
 
@@ -378,7 +378,7 @@ Phase 3 does not implement or validate JSON Schema. The original `CISD_EVENT_CON
 - Gap 9 (root event union/strictness): legacy inventory complete; tagged union architecture DECIDED; Draft 2020-12 composition still requires implementation tests.
 - Gap 10 (format vs semantic validation): responsibilities DECIDED; executable validators pending.
 - Gap 12 (compatibility/version policy): legacy branch and explicit migration boundary DECIDED; migration adapter not implemented.
-- Common identifier, decimal, availability, replay and typed-reference definitions: architecture DECIDED; schema implementation pending.
+- Common identifier, decimal, availability, replay and typed-reference definitions: architecture DECIDED; common schema implementation PRESENT. Canonical decimal fractional patterns were corrected and smoke-tested in Phase 4B.
 
 
 ## RP-07 Phase 4A — Additive common schema definitions
@@ -395,3 +395,40 @@ Validation evidence:
 - Full Draft 2020-12 validation: NOT_RUN.
 - Conditional behavior fixtures: NOT_CREATED / NOT_RUN.
 - Semantic validation: NOT_IMPLEMENTED.
+
+
+## RP-07 Phase 4B — Source and Swing Payload Contracts
+
+**Decision record:** `docs/04_SCHEMAS/RP07_PHASE_4B_SOURCE_AND_SWING_PAYLOAD_CONTRACTS.md` v0.1.0.
+
+**Current schema implementation:** `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`.
+
+Implemented typed payload definitions:
+- `SourceCandleRevisionPayload`
+- `SourceCorrectionPayload`
+- `SwingConfirmationPayload`
+
+Each payload is bound to one exact discriminator through a strict event wrapper. The root `oneOf` now contains ten branches: the original nine legacy records plus one `DomainEventRecord` union containing exactly these three event families. No generic catch-all payload is present.
+
+Additional implementation constraints:
+- all three event families require source lineage;
+- Swing confirmation additionally requires dataset lineage;
+- simulated availability requires a versioned assumption policy reference;
+- observed source/correction events require their payload receipt timestamp;
+- source revision identity is exactly provider-issued or locally monotonic;
+- correction provenance is required;
+- Swing source window is exactly seven unique revision IDs with pivot index 3 and 3/3 confirmation counts;
+- canonical decimal patterns accept valid fractional values and the positive specialization rejects zero/negative values.
+
+**Validation evidence:**
+- JSON parse after schema updates: PASS.
+- Targeted decimal regex boundary smoke cases: PASS.
+- Three positive domain-event fixtures added to `tools/cisd-validation/schema_smoke_cases.json`.
+- Twelve new negative schema probes added to `tools/cisd-validation/validate_schema.py`.
+- Full Draft 2020-12 validation: NOT_RUN.
+- Fixture/validator execution: NOT_EXECUTED.
+- Cross-record semantic validator: NOT_IMPLEMENTED.
+- Reference-model implementation: NOT_IMPLEMENTED.
+- Local Windows execution: NOT_EXECUTED.
+- Independent review: NOT_COMPLETED.
+- Live authorization: NOT_GRANTED.
