@@ -2,15 +2,15 @@
 
 - Register ID: QF-CISD-STRUCTURAL-DECISION-CONSOLIDATION-001
 - Version: 0.1.0
-- Status: PROPOSED / STRATEGY-OWNER REVIEW REQUIRED / NOT_APPROVED
+- Status: ACTIVE WORKING DECISION REGISTER / TECHNICAL RESOLUTION DELEGATED
 - Branch: assistant/direct-development
 - Date: 2026-11-21
 - Parent audit: `QF-CISD-CROSS-CONTRACT-AUDIT-001 v0.1.0`
-- Authority: Consolidates existing proposals and audit findings. It does not approve strategy behavior, authorize schema changes, or authorize production implementation.
+- Authority: Technical and strategy-semantic resolution is delegated to ChatGPT under `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`. This register records proposals until each is explicitly marked DECIDED; implementation and validation gates remain separate.
 
 ## 1. Purpose
 
-This register consolidates the open Swing Confirmation decisions (D1-D4), HTF Structural Bias decisions (D1-D9), Structural Transition decisions (ST-D1-ST-D12), and cross-contract audit findings (F-01-F-14) into one dependency-aware resolution architecture.
+This register consolidates the open Swing Confirmation decisions (D1-D4), HTF Structural Bias decisions (D1-D9), Structural Transition decisions (ST-D1-ST-D12), and cross-contract audit findings (F-01-F-14) into one dependency-aware resolution architecture. The project owner has since delegated technical and strategy-semantic decision authority to ChatGPT; individual owner approvals are no longer a prerequisite for routine technical resolution. Each item must still be researched, explicitly decided, specified and validated in sequence.
 
 The register has four purposes:
 1. Prevent semantically overlapping proposals from being approved independently with incompatible meanings.
@@ -456,3 +456,22 @@ Status:
 - Strategy-owner approval: NOT_APPROVED.
 - Decision approvals: NONE RECORDED.
 - Schema/reference-model implementation: NOT_AUTHORIZED BY THIS DOCUMENT.
+
+
+## 11. Delegated authority update — 2026-11-21
+
+The technical decision authority for CSD-01 through CSD-13 is governed by:
+`docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`.
+
+Accordingly:
+- ChatGPT is responsible for researching and selecting the best-supported technical/strategy-semantic resolution.
+- The former requirement to obtain a separate strategy-owner APPROVE/REJECT/DEFER response for each CSD item is superseded.
+- Each item remains PROPOSED until ChatGPT records an explicit DECIDED resolution with evidence, rationale, rejected alternatives, affected contracts and validation requirements.
+- A DECIDED item is not automatically IMPLEMENTED, VALIDATED, EMPIRICALLY_SUPPORTED or RELEASE_ELIGIBLE.
+- The project owner retains product, capital, live-trading and protected-release authorization.
+
+Current status of this update:
+- Delegation recorded: YES.
+- CSD-01..CSD-13 individually resolved by this update: NO.
+- Schema/reference-model implementation authorized by this update: NO.
+- Local tests executed by this update: NO.
