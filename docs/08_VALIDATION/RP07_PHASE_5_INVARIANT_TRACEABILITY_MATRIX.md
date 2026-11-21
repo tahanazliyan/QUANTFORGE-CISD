@@ -85,7 +85,7 @@ Columns: stable invariant ID; authority; actual event type; actual schema defini
 | `RP05-CONT-007` | RP-05 D5 / Displacement Independent | `MSS_CANDIDATE; MSS_ROLE_ACCEPTED` | `MSSCandidatePayload; MSSRoleAcceptedPayload` | `No displacement field in MSS payloads` | `PRESENT_STRUCTURAL` | RP-05 Continuation/BOS/MSS | MSS payloads do not encode displacement as a prerequisite; validator must preserve separation and not import displacement gates. |
 | `RP05-CONT-008` | RP-05 D6 / Purpose-Epoch Consumption | `CONSUMPTION_RECORDED` | `ConsumptionRecordedPayload` | `/payload/{consumed_object_type,consumed_object_id,purpose,directional_state_epoch_id,protection_epoch_id}` | `PRESENT_STRUCTURAL` | RP-05 Continuation/BOS/MSS | Conditional required fields and object types are schema-constrained; epoch identity changes and uniqueness require semantic history validation. |
 | `RP05-CONT-009` | RP-05 D6 / No Re-Arm | `CONSUMPTION_RECORDED` | `ConsumptionRecordedPayload` | `/payload/{consumed_object_id,purpose,directional_state_epoch_id,protection_epoch_id}` | `PARTIAL` | RP-05 Continuation/BOS/MSS | Append-only consumption identity exists; no-rearm across repeated closes/retests and re-arm only by new Swing identity require complete event history. |
-| `RP05-CONT-010` | RP-05 D8 / C1-C2 Qualification | `ModelQualification` | `ModelQualification` | `/$defs/ModelQualification/properties/{model_id,htf_bias_snapshot_id,mss_event_id,displacement_evidence_id,fvg_event_id,decision}` | `PARTIAL` | RP-05 Continuation/BOS/MSS | Legacy qualification schema has optional links but does not prove C1/C2 exact H1 gate, accepted direction-matched H1 MSS and cutoff eligibility. |
+| `RP05-CONT-010` | RP-05 D8 / C1-C2 Qualification | `LEGACY ROOT (not DomainEventRecord)` | `ModelQualification` | `/$defs/ModelQualification/properties/{model_id,htf_bias_snapshot_id,mss_event_id,displacement_evidence_id,fvg_event_id,decision}` | `PARTIAL` | RP-05 Continuation/BOS/MSS | Legacy qualification schema has optional links but does not prove C1/C2 exact H1 gate, accepted direction-matched H1 MSS and cutoff eligibility. |
 | `RP06-LIFE-001` | RP-06 D1 / Separate Dimensions | `LIFECYCLE_TRANSITION; FRESHNESS_ASSESSMENT; CONSUMER_ELIGIBILITY_DECISION` | `LifecycleTransitionPayload; FreshnessAssessmentPayload; ConsumerEligibilityDecisionPayload` | `/payload/{to_state}; /payload/freshness_state; /payload/decision` | `PRESENT_STRUCTURAL` | RP-06 Lifecycle/Replay | Three independent event families and enums exist; cross-record consistency and prohibit conflation. |
 | `RP06-LIFE-002` | RP-06 D2 / Stale != Invalidated | `FRESHNESS_ASSESSMENT; INVALIDATION_RECORDED` | `FreshnessAssessmentPayload; InvalidationRecordedPayload` | `/payload/freshness_state; /payload/{target_ref,cause_ref,dependency_edge_ids}` | `PRESENT_STRUCTURAL` | RP-06 Lifecycle/Replay | Separate freshness and invalidation records exist; validator must reject implicit state conversion. |
 | `RP06-LIFE-003` | RP-06 D3 / No Unapproved TTL | `FRESHNESS_ASSESSMENT` | `FreshnessAssessmentPayload` | `/payload/{freshness_state,policy_ref,evidence_event_ids,evaluation_cutoff}` | `PARTIAL` | RP-06 Lifecycle/Replay | Policy ref and evidence IDs exist; approved policy registry content and no invented numeric TTL must be enforced externally. |
@@ -133,6 +133,14 @@ The current event family contains immutable snapshots, candidates, accepted role
 
 The legacy `ModelQualification` definition contains optional fields for H1/H4 bias, displacement, FVG and MSS references, but Phase 5A must not treat this legacy shape as proof of the exact C1/C2 gates. Qualification evidence must resolve exact H1 snapshot, direction, cutoff, freshness/eligibility, and for C2 the accepted direction-matched H1 MSS linked to the exact accepted transition. H4 remains descriptive and cannot replace H1.
 
+### 4.6 Source-ingestion and health boundary — confirmed by Phase 4B/4D
+
+The Phase 4B contract explicitly defines `SOURCE_CANDLE_REVISION` as an admitted immutable revision and states that rejected/quarantined raw ingestion observations and their reason-code records are a separate ingestion/health concern. Phase 4D explicitly adds no source-health SLO. The current typed event union has no ingestion-rejection, feed-health, synchronization-window or missing-range event family.
+
+This confirms an architectural boundary, not necessarily a demand to add new event types immediately. RP-01 cannot certify that a seven-bar window is complete merely because seven accepted revisions are present; the source-acquisition layer must also establish that no required bar is missing, rejected, quarantined, unsynchronized or unavailable. Until the authoritative adapter/health evidence is located, the specialist must block claims that depend on feed completeness.
+
+Repository inspection on `assistant/direct-development` covered the root, `docs`, `docs/00_CONTROL_CENTER`, `docs/03_STRATEGY`, `docs/04_SCHEMAS`, `docs/08_VALIDATION`, and `tools/cisd-validation`. No dedicated `policies`, `config`, or source-health folder was present in the inspected tree. This does not exclude local workspace artifacts or external services not committed to this repository.
+
 ## 5. Required test families
 
 Every invariant row must eventually have:
@@ -157,9 +165,9 @@ Tests must recompute from lowest authoritative evidence. A derived record must n
 | GAP-5A-001 | Historical instrument spec | Schema contains version label and tick size, not full immutable spec/effective interval | PARTIAL / RESOLUTION REQUIRED | Locate canonical instrument-spec registry; otherwise design immutable reference contract. |
 | GAP-5A-002 | Calendar/session | Calendar ID/version is present, full calendar artifact and timezone/DST/session semantics are external | PARTIAL / RESOLUTION REQUIRED | Locate versioned calendar registry and prove historical resolution. |
 | GAP-5A-003 | Source dataset lineage | Source candle wrapper requires source lineage but does not require dataset lineage | CANDIDATE SCHEMA GAP | Reconcile RP-01 source dataset lineage authority and Phase 4E lineage assumptions. |
-| GAP-5A-004 | Source origin/admission | No explicit synthetic/repaired/untrusted-origin field in accepted source payload | CANDIDATE EVIDENCE GAP | Determine if ingestion provenance/quality gate is an immutable external authority. |
+| GAP-5A-004 | Source origin/admission | Phase 4B explicitly states rejected/quarantined raw ingestion observations and reason-code records are a separate ingestion/health concern; no such event family is present in the current 16-branch DomainEventRecord union | CONFIRMED CONTRACT BOUNDARY / EVIDENCE GAP FOR RP-01 ADMISSION | Locate an immutable ingestion-admission/health contract or define the required evidence before RP-01 validator can certify source completeness. |
 | GAP-5A-005 | Candidate-set proof | Selected winner + policy refs do not persist candidate universe | PARTIAL / RESOLUTION REQUIRED | Prove deterministic reconstruction from complete immutable source universe or add evaluation snapshot. |
-| GAP-5A-006 | Feed health/outage | No explicit feed-health/synchronization interval record in the current event families | CANDIDATE EVIDENCE GAP | Inspect source acquisition/health contract and adapter evidence. |
+| GAP-5A-006 | Feed health/outage | Phase 4D explicitly says it adds no source-health SLO; current repository tree contains no `policies`, `config`, or dedicated source-health directory and no source-health event in the DomainEventRecord union | CONFIRMED ABSENCE IN CURRENT REPO CONTRACT TREE / EXTERNAL EVIDENCE UNKNOWN | Inspect the user's local acquisition adapter and any external feed-health registry; until proven, outage/unsynchronized intervals remain a blocking evidence dependency. |
 | GAP-5A-007 | Pending/ambiguous outcomes | No dedicated selector evaluation record for all blocked/no-candidate/ambiguous states | DESIGN REVIEW REQUIRED | Check whether immutable snapshots + reason codes meet audit needs. |
 | GAP-5A-008 | C1/C2 qualification | Legacy qualification refs are optional and insufficient to prove exact H1/C2 relationships | PARTIAL / DESIGN REVIEW | Define typed qualification evidence or specialist recomputation contract. |
 | GAP-5A-009 | Dependency closure | Direct edges/invalidation paths exist; completeness of derived dependency edges not guaranteed by schema | PARTIAL | Independently derive expected edges from domain records and compare. |
@@ -174,7 +182,8 @@ No gap is to be closed by assumption. Schema additions are not authorized until 
 - Initial invariant IDs and field-level JSON Pointers: DRAFTED.
 - Evidence sufficiency classification: INITIAL / REQUIRES REVIEW.
 - Exact full test mapping: PENDING.
-- External instrument/calendar/source-health registry reconciliation: PENDING.
+- External instrument/calendar/source-health registry reconciliation: PENDING; no committed registry found in inspected repository tree.
+- Phase 4B ingestion quarantine boundary and Phase 4D absence of source-health SLO reconciled: CONFIRMED.
 - RP-01 through RP-06 specialist implementation: NOT STARTED.
 - No invariant marked VERIFIED.
 - `main`: UNCHANGED.
@@ -182,7 +191,7 @@ No gap is to be closed by assumption. Schema additions are not authorized until 
 
 ## 8. Next work sequence
 
-1. Resolve GAP-5A-001 through GAP-5A-010 by inspecting the source-ingestion and policy registries/contracts.
+1. Locate and inspect the local source-acquisition adapter and any external immutable instrument-specification, calendar and feed-health registries; committed repository contracts alone do not supply those artifacts.
 2. Expand the initial invariant list to cover every individual RP decision clause and map all applicable cross-record pointers.
 3. Add explicit positive/negative/boundary/ambiguity/correction/replay test IDs per invariant.
 4. Review this matrix against the canonical decision documents and Phase 5 architecture.
