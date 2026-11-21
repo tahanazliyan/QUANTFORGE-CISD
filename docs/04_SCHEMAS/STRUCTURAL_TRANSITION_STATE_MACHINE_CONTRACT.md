@@ -1,8 +1,8 @@
 # Structural Transition State Machine Contract
 
 - Contract ID: QF-CISD-STRUCTURAL-TRANSITION-001
-- Version: 0.1.0
-- Status: PROPOSED / NOT_APPROVED
+- Version: 0.2.0
+- Status: DECIDED BASELINE / RP-03 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: deterministic, point-in-time structural state transitions for one symbol and one timeframe
 - Dependencies:
@@ -123,15 +123,14 @@ The comparison uses symbol tick-size normalization. If there is no preceding eli
 
 ## 5. State Enumeration
 
-The proposed structural state set is:
+The RP-03 DECIDED structural directional state set is:
 
 - `UNKNOWN`: insufficient or unreliable evidence to initialize a valid structural state.
 - `NEUTRAL`: sufficient valid and observable structure exists, but no controlling direction is established under the approved initialization/transition policy.
 - `BULLISH`: a valid bullish controlling transition exists and no unresolved same-timeframe conflict prevents that conclusion.
 - `BEARISH`: a valid bearish controlling transition exists and no unresolved same-timeframe conflict prevents that conclusion.
 - `CONFLICTED`: individually valid evidence cannot be ordered or reconciled under the approved policy.
-- `STALE`: a previously valid state exceeds an explicitly approved freshness policy.
-- `INVALIDATED`: the controlling evidence was invalidated by a verified source correction or approved invalidation event.
+STALE, INVALIDATED, SUPERSEDED and consumer eligibility are separate lifecycle/freshness domains, not directional values. Exact schema representation is deferred to RP-07; freshness/correction rules are RP-06.
 
 UNKNOWN and NEUTRAL are not interchangeable:
 - UNKNOWN is an evidence sufficiency/integrity condition.
@@ -139,7 +138,7 @@ UNKNOWN and NEUTRAL are not interchangeable:
 
 STALE and INVALIDATED are not substitutes for a directional reversal. A later opposite break does not by itself invalidate historical evidence.
 
-This state set is a proposed structural-state vocabulary. Mapping it into the existing HTFBiasSnapshot state and lifecycle fields requires explicit schema review; no schema enum is changed by this document.
+This is the normative RP-03 structural-direction domain. HTF Bias projects the exact StructuralTransitionSnapshot; JSON Schema representation/migration is deferred to RP-07.
 
 ## 6. Proposed Protected-Level Construction
 
@@ -173,7 +172,7 @@ A newly confirmed swing must not be retroactively treated as protected in an ear
 
 ## 7. Proposed Transition Semantics
 
-All transitions below are candidate semantics and remain blocked by the dependency decisions listed in Section 15.
+Transition authority and ordering semantics below are governed by RP-03. Exact protected-level selection/initialization remains RP-04; continuation/BOS mechanics remain RP-05.
 
 ### 7.1 Initialization
 
@@ -190,7 +189,7 @@ While state is `BULLISH`:
 - protected-low replacement is allowed only under an explicit, approved continuation rule;
 - a break below a non-protected SwingLow is recorded as counter-directional evidence and does not automatically reverse the state;
 - a qualifying break below the active Protected Low is a candidate bearish reversal/MSS transition;
-- if both sides appear broken without authoritative ordering, move to `CONFLICTED` or fail the evaluation closed according to the approved ambiguity policy.
+- opposing same-timeframe breaks attributed to the same OHLC candle have no inferable intrabar order and produce `CONFLICTED`; baseline MUST NOT invent order. Tick ordering is disabled pending a separate policy.
 
 ### 7.3 Bearish State
 
@@ -200,7 +199,7 @@ While state is `BEARISH`:
 - protected-high replacement is allowed only under an explicit, approved continuation rule;
 - a break above a non-protected SwingHigh is recorded as counter-directional evidence and does not automatically reverse the state;
 - a qualifying break above the active Protected High is a candidate bullish reversal/MSS transition;
-- unresolved two-sided or unordered evidence must not be assigned an invented sequence.
+- opposing same-timeframe breaks attributed to the same OHLC candle have no inferable intrabar order and produce `CONFLICTED`; baseline MUST NOT invent order. Tick ordering is disabled pending a separate policy.
 
 ### 7.4 Neutral State
 
@@ -218,9 +217,9 @@ Those conditions map to UNKNOWN, CONFLICTED or INVALIDATED as appropriate.
 ### 7.5 Unknown, Stale and Invalidated
 
 - UNKNOWN may become NEUTRAL or directional only after sufficient valid evidence becomes available; the earlier snapshot is preserved.
-- STALE may be refreshed only by a policy-valid new evaluation; freshness thresholds must be explicit and versioned.
-- INVALIDATED is emitted only from verified correction/invalidation lineage. It must not be used as a shortcut for an opposite break.
-- No fallback to a previous directional state is permitted unless a separate approved stale-state policy explicitly allows it.
+- Freshness and source invalidation do not change the historical directional value. They produce separate typed freshness/lifecycle/eligibility results under RP-06.
+- A later opposite break is not a source invalidation.
+- A late event cannot rewrite an earlier as-known state.
 
 ## 8. BOS and MSS Relationship
 
@@ -320,7 +319,7 @@ A sequence descriptor must identify the exact ordered swing IDs and the evaluati
 | Any valid state | Approved freshness threshold exceeded | STALE | Threshold not defined here |
 | Any state | Verified source correction invalidates dependency | INVALIDATED/new corrected snapshot | Append-only lineage |
 
-This table is a proposal map, not executable authorization. The transition evaluator must reject any row whose prerequisite policy is unresolved.
+This table expresses the RP-03 authority baseline. Rows involving initialization, protected-level acceptance, continuation or source correction remain gated by RP-04/RP-05/RP-06.
 
 ## 13. Stable Reason-Code Candidates
 
@@ -411,15 +410,15 @@ The following are not resolved by this contract and must be approved before prod
 - ST-D11 — MSS identity: role identity, linkage to StructuralBreakEvent and evidence deduplication.
 - ST-D12 — HTF integration: H1/H4 use and Model C alignment policy; no aggregation is implied here.
 
-All decisions remain PROPOSED. No decision is approved by this document's authorship or commit.
+RP-03 decisions are recorded in `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md`. Remaining protected-level, initialization, continuation, freshness and correction dependencies are explicitly deferred.
 
 ## 16. Acceptance Gates and Status
 
 Current status:
 - Contract document: CREATED when committed.
 - Cross-contract consistency review: AUTHOR SELF-REVIEW ONLY.
-- Strategy-owner approval: NOT_APPROVED.
-- Decision proposals: NOT_APPROVED.
+- RP-03 D1-D7: DECIDED / SPECIFICATION INTEGRATED.
+- Independent review: NOT_COMPLETED.
 - JSON Schema update: NOT_STARTED.
 - Cross-field invariants update: NOT_STARTED.
 - Reference-model implementation: NOT_IMPLEMENTED.
@@ -442,3 +441,8 @@ Until then, this contract is a research/design proposal only. It does not author
 ## 16. RP-02 selector boundary
 
 RP-02 resolves only the raw StructuralBreak reference. The Structural Transition state machine MUST consume the exact source Swing and StructuralBreakEvent IDs supplied by the approved raw break selector; it MUST NOT reinterpret or silently replace that reference. Protected High/Low selection remains governed by `protected_level_selection_policy` and is deferred to RP-04. Continuation/BOS level selection remains governed by `continuation_level_selection_policy` and is deferred to RP-05. RP-02 does not designate a protected swing, initialize a directional state, or change transition authority.
+
+
+## 17. RP-03 normative authority integration
+
+RP-03 decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-CISD-RP03-DIRECTIONAL-AUTHORITY-001 v1.0.0). Structural Transition is the sole per-symbol/timeframe directional authority. HTF Bias projects the exact immutable StructuralTransitionSnapshot. The directional domain is UNKNOWN/NEUTRAL/BULLISH/BEARISH/CONFLICTED; lifecycle, freshness and consumer eligibility are separate domains. Counter-directional breaks of non-protected swings do not reverse direction. Accepted reversal requires an active Protected Level break under RP-04 identity/acceptance gates. Same-candle opposing OHLC events are CONFLICTED; no intrabar order is inferred. H1 is the mandatory Model C1/C2 direction gate; H4 is secondary context and does not replace or veto H1 by default.
