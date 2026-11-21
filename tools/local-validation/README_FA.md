@@ -92,3 +92,14 @@ At the current project stage, the EA source file has not yet been created. There
 ## Current scope boundary
 
 This first version provides safe Git synchronization and compile automation only. It does not run Strategy Tester, Demo trading, terminal control, account management, or order submission.
+## First-time bootstrap
+
+The synchronization script is stored inside the repository, so the first clone must be done once before that script can be invoked:
+
+```powershell
+$Repo = Join-Path $env:USERPROFILE "source\QUANTFORGE-CISD"
+git clone --branch assistant/direct-development --single-branch https://github.com/tahanazliyan/QUANTFORGE-CISD.git $Repo
+& "$Repo\tools\local-validation\Sync-Repository.ps1" -RepoPath $Repo
+```
+
+If the destination already exists, inspect it first. Do not delete or empty an existing folder to make the clone command succeed. GitHub authentication should be handled by Git Credential Manager; never paste a Personal Access Token into the script or terminal command.
