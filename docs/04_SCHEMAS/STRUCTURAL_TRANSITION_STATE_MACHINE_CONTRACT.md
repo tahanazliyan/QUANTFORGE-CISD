@@ -1,0 +1,439 @@
+# Structural Transition State Machine Contract
+
+- Contract ID: QF-CISD-STRUCTURAL-TRANSITION-001
+- Version: 0.1.0
+- Status: PROPOSED / NOT_APPROVED
+- Branch: assistant/direct-development
+- Scope: deterministic, point-in-time structural state transitions for one symbol and one timeframe
+- Dependencies:
+  - `QF-CISD-SWING-001 v0.1.0` — PROPOSED / NOT_APPROVED
+  - `QF-CISD-STRUCTURAL-BREAK-001 v0.1.0` — PROPOSED / NOT_APPROVED
+  - `QF-CISD-MSTRUCT-LIFECYCLE-001 v0.1.0` — PROPOSED / NOT_APPROVED
+  - `QF-CISD-HTF-BIAS-001 v0.1.0` — PROPOSED / NOT_APPROVED
+- Related:
+  - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
+  - `docs/04_SCHEMAS/SWING_CONFIRMATION_DECISION_PROPOSALS.md`
+  - `docs/04_SCHEMAS/STRUCTURAL_BREAK_EVENT_CONTRACT.md`
+  - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md`
+  - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_DECISION_PROPOSALS.md`
+  - `docs/04_SCHEMAS/MARKET_STRUCTURE_EVENT_LIFECYCLE_CONTRACT.md`
+  - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
+  - `docs/08_VALIDATION/CISD_REFERENCE_MODEL_COVERAGE_MATRIX.md`
+
+## 1. Purpose
+
+Define a deterministic state machine that consumes confirmed swings and eligible structural-break events and produces versioned structural-state snapshots and append-only transition records.
+
+The state machine must make explicit:
+- when a timeframe has no reliable directional conclusion;
+- how a directional state is initialized;
+- which structural level is protected;
+- what constitutes continuation versus an opposing structural transition;
+- how BOS and MSS relate to, but remain distinct from, raw break evidence;
+- how repeated, contradictory, late-arriving or corrected evidence is handled.
+
+The output is structural context only. It is not a CISD event, setup qualification, trade signal, risk authorization, or execution instruction.
+
+## 2. Non-Goals and Separation of Responsibilities
+
+This contract does not:
+- redefine Swing pivot geometry or approve Swing decisions D1-D4;
+- independently select a Swing for a StructuralBreakEvent;
+- change the strict closed-bar break predicates in the Structural Break Event Contract;
+- define liquidity sweeps, CISD, displacement, FVG, entries, exits or risk;
+- combine H1 and H4 into one synthetic swing sequence;
+- authorize production implementation while dependencies remain unapproved.
+
+Responsibilities remain separated:
+1. Swing Confirmation produces confirmed, time-available pivot evidence.
+2. Structural Break evaluation tests a supplied eligible level against a closed candle.
+3. Structural Transition evaluates the ordered relationship among confirmed swings and break events.
+4. HTF Bias derives a timeframe-specific context snapshot from approved structural state.
+5. MSS is a separately identifiable event/qualification role; it must not be silently equated with every break or transition.
+
+## 3. State Machine Scope and Identity
+
+A state machine instance is scoped to exactly one:
+- symbol;
+- timeframe;
+- structural-policy version;
+- source dataset/revision context;
+- state-machine contract version.
+
+H1 and H4 maintain independent instances. M15 and M5 instances, if later enabled, are also independent. Events from different timeframes must never be merged into one pivot sequence.
+
+A state snapshot must be immutable. Any change in source evidence, evaluation cutoff, policy version, contract version or resulting state creates a new snapshot identity.
+
+Minimum snapshot identity inputs:
+- symbol and timeframe;
+- evaluation cutoff and availability time;
+- current directional state;
+- controlling transition ID, if any;
+- active protected-high and protected-low references, if any;
+- latest eligible swing IDs by type;
+- source break-event IDs;
+- policy/configuration hash;
+- source dataset/revision identity.
+
+## 4. Required Vocabulary
+
+### 4.1 Confirmed Swing
+
+A SwingHigh or SwingLow that satisfies the approved Swing Confirmation Contract and whose confirmation and availability times are no later than the state-machine evaluation cutoff.
+
+A pivot's market occurrence time is not its knowledge/availability time.
+
+### 4.2 Structural Level
+
+A price level with an explicit source identity, such as a confirmed SwingHigh or SwingLow. The state machine must not invent a level from an unconfirmed pivot, wick, arbitrary candle, or undocumented visual interpretation.
+
+### 4.3 Structural Break
+
+A distinct immutable event produced under the Structural Break Event Contract. The state machine consumes the exact source swing/level ID and break-event ID; it must not recompute the break predicate using a different hidden rule.
+
+### 4.4 Protected High / Protected Low
+
+A confirmed structural swing designated by a versioned transition policy as the level whose qualifying violation would challenge or reverse the currently controlling directional structure.
+
+A protected level is not simply:
+- the latest visible swing by default;
+- every swing that has not yet been crossed;
+- a liquidity level;
+- a CISD Origin;
+- a level selected retrospectively because it makes a chart pattern look coherent.
+
+Protected status must be explicit, source-linked, time-bounded by the state snapshot, and changed only by a recorded transition or approved lifecycle event.
+
+### 4.5 Higher High / Higher Low / Lower High / Lower Low
+
+These are relational labels, not standalone trend declarations:
+- Higher High (HH): a confirmed SwingHigh whose price is strictly greater than the preceding eligible confirmed SwingHigh in the same timeframe stream.
+- Lower High (LH): strictly lower than that preceding eligible confirmed SwingHigh.
+- Higher Low (HL): a confirmed SwingLow strictly greater than the preceding eligible confirmed SwingLow.
+- Lower Low (LL): strictly lower than that preceding eligible confirmed SwingLow.
+- Equal-price pivots do not qualify as HH/HL/LH/LL under these strict relational labels.
+
+The comparison uses symbol tick-size normalization. If there is no preceding eligible pivot of the same type, the label is UNCLASSIFIED. A pivot label alone does not confirm BOS, MSS, or a directional state.
+
+### 4.6 Continuation and Reversal
+
+- Continuation: a qualifying same-direction structural break under the active policy that extends the controlling directional structure without changing its direction.
+- Reversal transition: a qualifying opposing break of the currently protected structural level, under the active policy, that changes the controlling direction.
+- Counter-directional break: an observed opposing break that does not meet the approved protected-level reversal predicate. It must be retained as evidence and must not automatically reverse the state.
+
+## 5. State Enumeration
+
+The proposed structural state set is:
+
+- `UNKNOWN`: insufficient or unreliable evidence to initialize a valid structural state.
+- `NEUTRAL`: sufficient valid and observable structure exists, but no controlling direction is established under the approved initialization/transition policy.
+- `BULLISH`: a valid bullish controlling transition exists and no unresolved same-timeframe conflict prevents that conclusion.
+- `BEARISH`: a valid bearish controlling transition exists and no unresolved same-timeframe conflict prevents that conclusion.
+- `CONFLICTED`: individually valid evidence cannot be ordered or reconciled under the approved policy.
+- `STALE`: a previously valid state exceeds an explicitly approved freshness policy.
+- `INVALIDATED`: the controlling evidence was invalidated by a verified source correction or approved invalidation event.
+
+UNKNOWN and NEUTRAL are not interchangeable:
+- UNKNOWN is an evidence sufficiency/integrity condition.
+- NEUTRAL is a valid structural conclusion.
+
+STALE and INVALIDATED are not substitutes for a directional reversal. A later opposite break does not by itself invalidate historical evidence.
+
+This state set is a proposed structural-state vocabulary. Mapping it into the existing HTFBiasSnapshot state and lifecycle fields requires explicit schema review; no schema enum is changed by this document.
+
+## 6. Proposed Protected-Level Construction
+
+The following baseline is proposed for review, not approved:
+
+### 6.1 Bullish Control
+
+When a bullish controlling transition is established by a qualifying close above an eligible confirmed SwingHigh:
+- record the exact broken SwingHigh and StructuralBreakEvent;
+- designate the latest eligible confirmed SwingLow available before the break candle as the candidate Protected Low;
+- retain the source Swing ID and its availability time;
+- do not choose a SwingLow that became available only after the break evaluation cutoff.
+
+The candidate Protected Low becomes active only if the approved policy confirms that the source selection is valid. If no eligible confirmed SwingLow exists, the state cannot claim a fully initialized protected structure; return UNKNOWN or a separately approved incomplete-structure state rather than fabricate a level.
+
+### 6.2 Bearish Control
+
+Symmetrically, when a bearish controlling transition is established by a qualifying close below an eligible confirmed SwingLow:
+- record the exact broken SwingLow and StructuralBreakEvent;
+- designate the latest eligible confirmed SwingHigh available before the break candle as the candidate Protected High;
+- retain its exact source identity and availability time;
+- reject any swing unavailable at the break evaluation cutoff.
+
+### 6.3 Protection Is Not Retroactive
+
+A newly confirmed swing must not be retroactively treated as protected in an earlier snapshot. A late-arriving swing can affect only snapshots at or after its actual availability time.
+
+### 6.4 Unresolved Selection Dependency
+
+“Latest eligible confirmed opposite-side swing before the break” is a candidate selection rule, not an approved strategy decision. The final protected-level selection may require sequence qualification, minimum separation, a prior structural leg, or another explicit rule. The state machine must accept the selected source ID from a versioned policy and must not silently choose among alternatives.
+
+## 7. Proposed Transition Semantics
+
+All transitions below are candidate semantics and remain blocked by the dependency decisions listed in Section 15.
+
+### 7.1 Initialization
+
+- Before sufficient valid swing and break evidence exists: `UNKNOWN`.
+- Valid structure with no approved controlling break: `NEUTRAL`.
+- A first bullish or bearish break may initialize a directional state only when the approved initialization policy confirms its source swing, selection, ordering and protected-level prerequisites.
+- A single isolated HH, HL, LH or LL does not initialize direction by itself.
+
+### 7.2 Bullish State
+
+While state is `BULLISH`:
+- a qualifying same-direction continuation break may extend the bullish structural leg;
+- the prior transition remains immutable;
+- protected-low replacement is allowed only under an explicit, approved continuation rule;
+- a break below a non-protected SwingLow is recorded as counter-directional evidence and does not automatically reverse the state;
+- a qualifying break below the active Protected Low is a candidate bearish reversal/MSS transition;
+- if both sides appear broken without authoritative ordering, move to `CONFLICTED` or fail the evaluation closed according to the approved ambiguity policy.
+
+### 7.3 Bearish State
+
+While state is `BEARISH`:
+- a qualifying same-direction continuation break may extend the bearish structural leg;
+- the prior transition remains immutable;
+- protected-high replacement is allowed only under an explicit, approved continuation rule;
+- a break above a non-protected SwingHigh is recorded as counter-directional evidence and does not automatically reverse the state;
+- a qualifying break above the active Protected High is a candidate bullish reversal/MSS transition;
+- unresolved two-sided or unordered evidence must not be assigned an invented sequence.
+
+### 7.4 Neutral State
+
+A `NEUTRAL` state may transition to BULLISH or BEARISH only after a qualifying, available, policy-selected structural break satisfies the initialization prerequisites.
+
+Neutral must not be used merely because:
+- data is missing;
+- the required swing is unconfirmed;
+- the event is not yet available;
+- the source lineage is broken;
+- two valid events conflict.
+
+Those conditions map to UNKNOWN, CONFLICTED or INVALIDATED as appropriate.
+
+### 7.5 Unknown, Stale and Invalidated
+
+- UNKNOWN may become NEUTRAL or directional only after sufficient valid evidence becomes available; the earlier snapshot is preserved.
+- STALE may be refreshed only by a policy-valid new evaluation; freshness thresholds must be explicit and versioned.
+- INVALIDATED is emitted only from verified correction/invalidation lineage. It must not be used as a shortcut for an opposite break.
+- No fallback to a previous directional state is permitted unless a separate approved stale-state policy explicitly allows it.
+
+## 8. BOS and MSS Relationship
+
+The following terminology is proposed to keep event roles separate:
+
+### 8.1 Break of Structure (BOS)
+
+A BOS is a structural-break role associated with continuation in the currently controlling direction, under an approved state and level-selection policy.
+
+Examples:
+- BULLISH state plus qualifying bullish continuation break → candidate bullish BOS.
+- BEARISH state plus qualifying bearish continuation break → candidate bearish BOS.
+
+A raw StructuralBreakEvent is not automatically BOS. The state machine must prove the continuation relationship and reference the controlling state snapshot.
+
+### 8.2 Market Structure Shift (MSS)
+
+An MSS is a structural-break role associated with a qualifying break of the active protected level against the currently controlling direction.
+
+Examples:
+- BULLISH state plus qualifying close below active Protected Low → candidate bearish MSS.
+- BEARISH state plus qualifying close above active Protected High → candidate bullish MSS.
+
+An MSS candidate does not become valid merely because price breaks the latest opposite-side swing. It must reference the exact protected-level policy and controlling state snapshot.
+
+### 8.3 Identity and Double-Counting
+
+StructuralBreakEvent, BOS role, MSS role, transition event and HTF bias snapshot are distinct record roles. They may share a source break through explicit lineage, but:
+- each role must have its own identity or role-link identity;
+- shared source evidence must be counted once in evidence aggregation;
+- a single break cannot be treated as two independent confirmations merely because it is linked to both a bias update and MSS;
+- C1/C2 model qualification must consume the exact approved MSS role and not infer MSS from a generic break.
+
+### 8.4 Scope Caution
+
+The definitions above are proposed operational semantics for QUANTFORGE. They are not asserted as a universal or official ICT definition.
+
+## 9. HH/HL/LH/LL Sequence Interpretation
+
+The state machine may expose swing-sequence descriptors for audit and research:
+- bullish-looking sequence: HH followed by HL;
+- bearish-looking sequence: LL followed by LH.
+
+These descriptors are contextual evidence only. They do not independently authorize a state transition because:
+1. pivots are confirmed with delay;
+2. availability can be later than pivot time;
+3. a sequence may be incomplete;
+4. the relevant protected level may differ from the latest pivot;
+5. a structural break requires its own closed-bar predicate and source identity.
+
+A sequence descriptor must identify the exact ordered swing IDs and the evaluation cutoff. It must not use a pivot that was not available at that cutoff.
+
+## 10. Repeated, Opposing and Overlapping Breaks
+
+- Reprocessing identical source inputs and policy versions must be idempotent.
+- A repeated close beyond an already consumed source level must not create duplicate independent transition evidence.
+- Same-direction subsequent breaks may create new continuation evidence only if the approved re-arm/level-consumption policy permits it.
+- A later opposite break does not rewrite or erase an earlier transition.
+- An opposite break of a non-protected level is retained as counter-directional evidence.
+- A qualifying protected-level break may create a new transition linked to the previous state snapshot.
+- Multiple valid but unordered opposing breaks produce CONFLICTED or an explicit unresolved result; do not sort them by arbitrary processing order.
+- OHLC data cannot establish the intrabar order of two extremes within one candle. Ordered tick evidence may be considered only under a separately approved policy.
+
+## 11. Temporal, Availability and Lineage Invariants
+
+1. Every source Swing must be confirmed and available by the evaluation cutoff.
+2. Every StructuralBreakEvent must be confirmed and available by the evaluation cutoff.
+3. The break candle must be closed and belong to the state-machine symbol/timeframe.
+4. The source level and source Swing IDs must resolve exactly.
+5. Protected-level designation must reference the snapshot and policy that established it.
+6. Snapshot availability must be no earlier than the latest availability of every dependency.
+7. Event time, confirmation time, availability time and recorded time remain distinct.
+8. A late-arriving event cannot alter an earlier as-known snapshot or qualification.
+9. A source correction creates append-only invalidation/supersession lineage; it does not mutate prior state records.
+10. State transitions must form an auditable, acyclic predecessor chain.
+11. Repeated evaluation with identical point-in-time inputs and versions must produce identical state and transition identities.
+12. All timestamps persisted for evaluation are UTC with source calendar/timezone provenance retained.
+13. Tick-size normalization governs strict price comparisons.
+14. H1/H4 or other timeframe evidence must not be mixed into one state instance.
+15. A structural transition is not trade authorization.
+
+## 12. Proposed Transition Table
+
+| Current state | Evidence | Candidate next state | Notes |
+|---|---|---|---|
+| UNKNOWN | Insufficient/invalid source | UNKNOWN | Preserve reason codes |
+| UNKNOWN | Sufficient valid structure, no controlling break | NEUTRAL | Requires initialization policy |
+| NEUTRAL | Approved bullish initialization break | BULLISH | Protected Low prerequisite |
+| NEUTRAL | Approved bearish initialization break | BEARISH | Protected High prerequisite |
+| BULLISH | Approved bullish continuation break | BULLISH | Candidate BOS; policy controls protection update |
+| BULLISH | Break below non-protected low | BULLISH | Record counter-directional evidence |
+| BULLISH | Approved break below Protected Low | BEARISH | Candidate bearish MSS/reversal |
+| BEARISH | Approved bearish continuation break | BEARISH | Candidate BOS; policy controls protection update |
+| BEARISH | Break above non-protected high | BEARISH | Record counter-directional evidence |
+| BEARISH | Approved break above Protected High | BULLISH | Candidate bullish MSS/reversal |
+| Any directional | Unresolved opposing evidence | CONFLICTED | Fail closed |
+| Any valid state | Approved freshness threshold exceeded | STALE | Threshold not defined here |
+| Any state | Verified source correction invalidates dependency | INVALIDATED/new corrected snapshot | Append-only lineage |
+
+This table is a proposal map, not executable authorization. The transition evaluator must reject any row whose prerequisite policy is unresolved.
+
+## 13. Stable Reason-Code Candidates
+
+The following codes are proposed; they are not registered in JSON Schema:
+- `STRUCTURE_HISTORY_INSUFFICIENT`
+- `STRUCTURE_SOURCE_UNAVAILABLE`
+- `STRUCTURE_SOURCE_INVALID`
+- `STRUCTURE_SWING_UNCONFIRMED`
+- `STRUCTURE_LEVEL_SELECTION_UNAPPROVED`
+- `PROTECTED_LEVEL_MISSING`
+- `PROTECTED_LEVEL_SOURCE_INVALID`
+- `PROTECTED_LEVEL_NOT_AVAILABLE_AT_CUTOFF`
+- `BREAK_SOURCE_MISSING`
+- `BREAK_SOURCE_ALREADY_CONSUMED`
+- `CONTINUATION_POLICY_UNAPPROVED`
+- `REVERSAL_POLICY_UNAPPROVED`
+- `INITIALIZATION_POLICY_UNAPPROVED`
+- `AMBIGUOUS_TRANSITION_ORDER`
+- `DUAL_DIRECTION_CONFLICT`
+- `DUPLICATE_TRANSITION`
+- `DEPENDENCY_LINEAGE_INCOMPLETE`
+- `SOURCE_CORRECTION_PENDING`
+- `STRUCTURAL_STATE_STALE`
+- `STRUCTURAL_STATE_INVALIDATED`
+
+## 14. Required Deterministic Test Families
+
+After prerequisite decisions are approved, implement tests for:
+
+### State initialization
+- No swings/history → UNKNOWN.
+- Valid observable structure with no controlling break → NEUTRAL.
+- First bullish/bearish initialization uses only available confirmed evidence.
+- Missing protected-side swing blocks directional initialization if required by policy.
+- HH/HL/LH/LL labels are strict, tick-normalized and independently tested.
+
+### Protected levels
+- Bullish transition selects only an eligible pre-break confirmed SwingLow under the approved policy.
+- Bearish transition selects only an eligible pre-break confirmed SwingHigh.
+- Late-arriving swing cannot become retroactively protected.
+- Protected level remains unchanged until a permitted transition changes it.
+- A newer unqualified pivot does not silently replace protection.
+
+### Continuation and reversal
+- Same-direction continuation produces candidate BOS only under the approved policy.
+- Opposite break of non-protected level does not reverse the state.
+- Protected-level break produces candidate MSS/reversal only when all prerequisites are met.
+- One-tick beyond, equality and one-tick inside boundaries.
+- Wick-only and unclosed-bar rejection.
+- Directional state transition preserves prior immutable snapshot.
+
+### Repeated/conflicting evidence
+- Replayed break does not duplicate transition.
+- Consumed level cannot be reused without approved re-arm.
+- Multiple same-direction breaks follow deterministic ordering.
+- Same-candle dual-side or unordered opposing breaks do not invent order.
+- H1/H4 streams remain independent.
+
+### Temporal integrity and correction
+- Source swing and break availability enforced independently of pivot/event time.
+- Snapshot availability is no earlier than all dependencies.
+- Late evidence cannot change an earlier as-known state.
+- Correction invalidates only true descendants through lineage.
+- Corrected-data replay is distinct from as-known replay.
+- Deterministic identity under identical source and policy versions.
+
+### HTF/MSS integration
+- HTF bias consumes exact state snapshot references.
+- MSS role is distinct from generic StructuralBreakEvent.
+- Shared break source is not double-counted.
+- C1 does not require MSS; C2 requires approved MSS evidence.
+- Unknown, Neutral, Stale, Conflicted and Invalidated remain distinct.
+
+## 15. Blocking Decisions
+
+The following are not resolved by this contract and must be approved before production implementation:
+
+- ST-D1 — Protected-level selection: exact rule for selecting the protected swing, including whether the latest eligible opposite-side swing is sufficient or a qualified leg/sequence is required.
+- ST-D2 — Initialization: minimum swing/break history and whether the first qualifying break can establish direction without a prior directional state.
+- ST-D3 — Continuation: exact conditions for BOS and whether/how a continuation break updates the protected level.
+- ST-D4 — Reversal: whether a protected-level break alone is sufficient for MSS and direction reversal, or whether additional sequence/confirmation evidence is required.
+- ST-D5 — Break consumption/re-arm: whether a source swing is consumed once, how repeated closes behave, and how a new level becomes eligible.
+- ST-D6 — Counter-directional breaks: exact treatment of breaks through non-protected levels and whether they affect state confidence or only remain informational.
+- ST-D7 — Conflicts/order: same-candle dual-side breaks, overlapping transitions, late events and any approved tick-based ordering mode.
+- ST-D8 — Neutral versus Unknown: exact minimum observability and initialization boundary for each state.
+- ST-D9 — Freshness: measurable stale policy and recovery behavior.
+- ST-D10 — Invalidation: correction propagation, protected-level invalidation and state reconstruction policy.
+- ST-D11 — MSS identity: role identity, linkage to StructuralBreakEvent and evidence deduplication.
+- ST-D12 — HTF integration: H1/H4 use and Model C alignment policy; no aggregation is implied here.
+
+All decisions remain PROPOSED. No decision is approved by this document's authorship or commit.
+
+## 16. Acceptance Gates and Status
+
+Current status:
+- Contract document: CREATED when committed.
+- Cross-contract consistency review: AUTHOR SELF-REVIEW ONLY.
+- Strategy-owner approval: NOT_APPROVED.
+- Decision proposals: NOT_APPROVED.
+- JSON Schema update: NOT_STARTED.
+- Cross-field invariants update: NOT_STARTED.
+- Reference-model implementation: NOT_IMPLEMENTED.
+- Tests for this state machine: NOT_CREATED.
+- Local Windows execution: NOT_EXECUTED.
+- MQL5 implementation: NOT_STARTED.
+
+Implementation may begin only after:
+1. Swing and Structural Break dependency decisions are resolved and versioned.
+2. The protected-level, initialization, continuation, reversal and conflict decisions ST-D1 through ST-D12 are explicitly approved.
+3. The lifecycle and HTF contracts are reconciled with the approved transition semantics.
+4. Event schemas and cross-field invariants are updated.
+5. A pure deterministic reference model and positive/negative/boundary tests are implemented.
+6. Point-in-time, correction and no-lookahead replay tests pass with inspectable local evidence.
+7. Strategy-owner approval is recorded separately from author self-review.
+
+Until then, this contract is a research/design proposal only. It does not authorize a production state machine, HTF bias implementation, MSS qualification, or trading behavior.
