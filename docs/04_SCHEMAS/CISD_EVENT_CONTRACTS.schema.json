@@ -1246,6 +1246,410 @@
       "format": "date-time",
       "pattern": "Z$",
       "description": "Canonical persisted UTC timestamp with Z designator. Semantic parser must validate calendar correctness and UTC normalization."
+    },
+    "SourceRevisionIdentity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider_revision_id"
+          ],
+          "properties": {
+            "provider_revision_id": {
+              "$ref": "#/$defs/NonEmptyIdentifier"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "local_observation_revision"
+          ],
+          "properties": {
+            "local_observation_revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ],
+      "description": "Exactly one source revision identity: provider-issued revision ID or locally assigned monotonic observation revision within the logical candle key."
+    },
+    "SourceCalendarReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calendar_id",
+        "calendar_version"
+      ],
+      "properties": {
+        "calendar_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Versioned market/session calendar used to validate the bar boundary and sequence continuity."
+    },
+    "SourceInstrumentSpecificationSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specification_version",
+        "tick_size"
+      ],
+      "properties": {
+        "specification_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tick_size": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        }
+      },
+      "description": "Historical instrument specification applicable to this candle revision. Tick alignment is checked semantically using exact decimal arithmetic."
+    },
+    "SourceCandleOHLC": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "properties": {
+        "open": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "high": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "low": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "close": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        }
+      },
+      "description": "Canonical positive decimal OHLC values. Envelope ordering is a semantic invariant."
+    },
+    "SourceCandleRevisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_observation_id",
+        "candle_revision_id",
+        "source_feed_id",
+        "instrument",
+        "timeframe",
+        "bar_open_time",
+        "bar_close_time",
+        "ohlc",
+        "instrument_specification_snapshot",
+        "calendar_reference",
+        "content_hash"
+      ],
+      "properties": {
+        "source_observation_id": {
+          "$ref": "#/$defs/SourceObservationId"
+        },
+        "candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "source_feed_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision_identity": {
+          "$ref": "#/$defs/SourceRevisionIdentity"
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_open_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "bar_close_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "source_received_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "ohlc": {
+          "$ref": "#/$defs/SourceCandleOHLC"
+        },
+        "instrument_specification_snapshot": {
+          "$ref": "#/$defs/SourceInstrumentSpecificationSnapshot"
+        },
+        "calendar_reference": {
+          "$ref": "#/$defs/SourceCalendarReference"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hexadecimal SHA-256 digest of the canonical normalized revision content."
+        }
+      },
+      "description": "One immutable, admitted source-candle revision. Rejected or quarantined ingestion observations are not represented as accepted revisions by this payload."
+    },
+    "SourceCorrectionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correction_record_id",
+        "source_feed_id",
+        "instrument",
+        "timeframe",
+        "bar_open_time",
+        "original_revision_id",
+        "corrected_revision_id",
+        "original_content_hash",
+        "corrected_content_hash",
+        "correction_reason"
+      ],
+      "properties": {
+        "correction_record_id": {
+          "$ref": "#/$defs/CorrectionRecordId"
+        },
+        "source_feed_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_open_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "original_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "corrected_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "original_content_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hexadecimal SHA-256 digest of the canonical normalized revision content."
+        },
+        "corrected_content_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hexadecimal SHA-256 digest of the canonical normalized revision content."
+        },
+        "correction_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correction_source_received_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "correction_provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_feed_id",
+            "provenance_reference"
+          ],
+          "properties": {
+            "source_feed_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "provenance_reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "description": "Append-only correction fact linking two immutable revisions of the same logical candle. Hash inequality, logical-key equality, trust/admission and dependency impact are semantic checks."
+    },
+    "SwingConfirmationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "swing_id",
+        "swing_type",
+        "instrument",
+        "timeframe",
+        "pivot_candle_revision_id",
+        "source_window_candle_revision_ids",
+        "pivot_window_index",
+        "pivot_price",
+        "pivot_time",
+        "confirmation_candle_revision_id",
+        "confirmation_time",
+        "left_confirmation_count",
+        "right_confirmation_count",
+        "calendar_reference"
+      ],
+      "properties": {
+        "swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "swing_type": {
+          "type": "string",
+          "enum": [
+            "SWING_HIGH",
+            "SWING_LOW"
+          ]
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "pivot_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "source_window_candle_revision_ids": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/CandleRevisionId"
+          },
+          "description": "Exactly seven source candle revision IDs in canonical market-time order: three left, pivot, three right."
+        },
+        "pivot_window_index": {
+          "const": 3
+        },
+        "pivot_price": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "pivot_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "confirmation_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "confirmation_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "left_confirmation_count": {
+          "const": 3
+        },
+        "right_confirmation_count": {
+          "const": 3
+        },
+        "calendar_reference": {
+          "$ref": "#/$defs/SourceCalendarReference"
+        }
+      },
+      "description": "Immutable strict-extreme Swing confirmation. Source-window ordering, same-lineage continuity, pivot membership, price-to-source equality, strict uniqueness, dual-pivot independence and availability ordering are semantic invariants."
+    },
+    "SourceCandleRevisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SOURCE_CANDLE_REVISION"
+                }
+              }
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/SourceCandleRevisionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for SOURCE_CANDLE_REVISION."
+    },
+    "SourceCorrectionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SOURCE_CORRECTION"
+                }
+              }
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/SourceCorrectionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for SOURCE_CORRECTION."
+    },
+    "SwingConfirmationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SWING_CONFIRMATION"
+                }
+              }
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/SwingConfirmationPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for SWING_CONFIRMATION."
+    },
+    "DomainEventRecord": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SourceCandleRevisionEvent"
+        },
+        {
+          "$ref": "#/$defs/SourceCorrectionEvent"
+        },
+        {
+          "$ref": "#/$defs/SwingConfirmationEvent"
+        }
+      ],
+      "description": "Strict domain-event union. Additional event families are added only with their own typed payload and discriminator branch."
     }
   },
   "oneOf": [
@@ -1275,6 +1679,9 @@
     },
     {
       "$ref": "#/$defs/ModelQualification"
+    },
+    {
+      "$ref": "#/$defs/DomainEventRecord"
     }
   ]
 }
