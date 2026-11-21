@@ -234,7 +234,7 @@ The domain-event union is intentionally incomplete: no generic catch-all payload
 - Legacy nine definitions retained.
 - Root union expanded from nine to ten branches (nine legacy + one tagged domain-event union).
 - Three event wrappers and exact discriminator constants added.
-- Five positive domain-event fixtures authored (observed source revision, correction, Swing, UNKNOWN availability, and SIMULATED_BAR_CLOSE availability).
+- Six positive domain-event fixtures authored (provider-issued and local-monotonic source revision identities, correction, Swing, UNKNOWN availability, and SIMULATED_BAR_CLOSE availability).
 - Seventeen negative schema probes authored for discriminator, provenance, availability, lineage, cardinality, and strict-object-boundary failures.
 - Targeted JavaScript regular-expression checks for canonical decimal examples: PASS.
 - Availability assumptions and source/dataset lineage requirements integrated.
