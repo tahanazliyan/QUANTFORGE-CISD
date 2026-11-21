@@ -51,13 +51,13 @@ Then validate the Draft 2020-12 schema and smoke fixtures:
 python tools/cisd-validation/validate_schema.py
 ```
 
-The validator checks the schema definition itself, all nine positive event-contract fixtures, and four negative probes that must be rejected.
+The validator checks the Draft 2020-12 schema, fifteen positive fixtures (nine legacy records plus six new domain-event records), and twenty-two negative probes that must be rejected. These are authored cases; they are not claimed as executed until a local validation report is captured.
 
 ## Important limitations
 
 - This is a small independent reference oracle, not yet a complete implementation of every strategy requirement.
 - It does not yet implement swing-point confirmation, equal-level clustering, HTF bias, MSS, session calendars/DST, Parent Setup lifecycle, FVG mitigation, or trade execution.
 - ATR timeframe/source and several other semantics remain open in the strategy specification.
-- These tests do not validate JSON Schema conformance. Schema validation is a separate gate.
+- The reference-model unit tests do not validate JSON Schema conformance. The separate schema validator is implemented, but execution on the target Windows environment remains NOT_EXECUTED.
 - PowerShell execution on the user's Windows machine has not yet been performed; the script is CREATED, not locally VALIDATED.
 - Any disagreement between this reference model and the approved strategy specification must be resolved before either implementation is treated as authoritative.
