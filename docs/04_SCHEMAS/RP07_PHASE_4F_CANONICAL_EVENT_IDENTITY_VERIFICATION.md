@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-4F-CANONICAL-IDENTITY-001`
 - Version: 0.1.0
-- Status: IDENTITY PROJECTION BASELINE DECIDED / IMPLEMENTATION PENDING
+- Status: IDENTITY PROJECTION BASELINE DECIDED / IMPLEMENTATION CREATED / TARGET-WINDOWS EXECUTION PENDING
 - Branch: `assistant/direct-development`
 - Date: 2026-11-21
 - Dependencies: RP-07 Phases 1–4E; canonical envelope architecture
@@ -150,10 +150,13 @@ Phase 4F does not implement:
 ## 9. Acceptance status
 
 - Identity projection recipe 1.0.0: DECIDED.
-- RFC 8785/JCS implementation: PENDING.
-- SHA-256 identity recomputation: PENDING.
-- Official conformance vectors: PENDING.
-- Per-event-family identity fixtures: PENDING.
+- RFC 8785/JCS adapter: IMPLEMENTED using pinned `rfc8785==0.1.4`; execution pending.
+- SHA-256 identity recomputation: IMPLEMENTED; execution pending.
+- Official Appendix B number vectors and RFC section 3 serialization sample: AUTHORED; execution pending.
+- UTF-16 property-order, Unicode, duplicate-key, non-finite and lone-surrogate tests: AUTHORED; execution pending.
+- Identity projection include/exclude, recipe fail-closed and event-ID mismatch tests: AUTHORED; execution pending.
+- Dedicated schema-checked identity smoke bundle: CREATED; execution pending.
+- Phase 4F local runner: CREATED; execution pending.
 - Phase 4E integration: BLOCKED UNTIL 4F ACCEPTANCE.
 - Target-Windows execution: PENDING.
 - Strategy approval: NOT GRANTED.
