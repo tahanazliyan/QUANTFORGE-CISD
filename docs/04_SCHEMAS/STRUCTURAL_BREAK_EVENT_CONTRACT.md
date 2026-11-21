@@ -17,7 +17,7 @@
 
 Specify the evidence contract for a structural break of a confirmed market-structure level. The contract establishes what a break observation must reference, what evidence is required, when it becomes available, how duplicate/repeated observations are controlled, and which downstream classifications remain separate decisions.
 
-This document records the DECIDED raw break-reference baseline under RP-02. Other HTF transition, conflict, freshness, correction, MSS and initialization decisions remain open; implementation remains pending.
+This document records the raw break evidence baseline under RP-01/RP-02 and its downstream role boundaries under RP-03/RP-04/RP-05. Freshness, expiry, correction propagation and replay lifecycle remain RP-06; implementation remains pending.
 
 ## 2. Scope and Authority
 
@@ -31,14 +31,13 @@ In scope:
 - deterministic validation requirements.
 
 Out of scope:
-- defining protected highs/lows or a discretionary BOS/CHoCH taxonomy;
-- selecting continuation levels or deciding BOS transition semantics;
-- deciding whether every structural break is MSS;
-- deciding whether a shared break may satisfy the C2 MSS gate;
-- finalizing break consumption, re-arm or next-protected-swing rules;
+- reimplementing the Structural Transition selectors or directional authority;
+- independently selecting protected or continuation levels inside the raw break evaluator;
+- implementing BOS/MSS role state machines (their semantics are governed by RP-05 and Structural Transition);
+- freshness, expiry and correction dependency closure (RP-06);
 - trade entry, exit, risk or execution behavior.
 
-The HTF contract has a partially decided baseline: RP-02 resolves raw break-reference selection only. Remaining HTF state/transition decisions remain open. In case of conflict, no implementation may silently choose an interpretation.
+The raw break evaluator receives an exact purpose-selected level and emits immutable source evidence. RP-02 controls generic raw break-reference selection; RP-04 controls active protection identity; RP-05 controls continuation/BOS/MSS role semantics. The evaluator MUST NOT substitute one purpose's level for another.
 
 ## 3. Terminology
 
@@ -176,7 +175,7 @@ Therefore:
 2. An MSS event must have its own identity, predicate/policy version, source Swing and break candle references, and availability time.
 3. If an approved policy allows one StructuralBreakEvent to serve as the source observation for an MSS role, the MSS record must link to that exact event.
 4. The shared source observation must count once in evidence-independence, confluence and statistical analyses.
-5. Whether a single break may satisfy both HTF bias update and Model C2 MSS remains blocked by HTF D8.
+5. A single source break may support both accepted H1 transition/bias update and MSS role when RP-05 predicates pass; it counts once as source evidence and is not two independent confirmations.
 6. CISD is also a separate event and cannot be inferred from a structural break.
 
 ## 11. Structural Break versus HTF Bias
@@ -307,14 +306,14 @@ The following remain explicitly unresolved:
 
 - Swing D1-D4: DECIDED and integrated by RP-01.
 - HTF D1 — raw source Swing selection: RESOLVED BY RP-02.
-- HTF D2 — selector-facing purpose-scoped consumption/no-fallback: DECIDED BY RP-02; full lifecycle representation/re-arm remains DEFERRED TO RP-05/RP-06.
-- HTF D3 — direction transition and same-direction evidence refresh.
-- HTF D4 — same-timeframe conflict and ordering.
+- HTF D2 — raw selector consumption/no-fallback DECIDED BY RP-02; semantic purpose/epoch consumption and re-arm DECIDED BY RP-05; serialization RP-07 and correction propagation RP-06.
+- HTF D3 — direction transition: RESOLVED BY RP-03/RP-04/RP-05.
+- HTF D4 — same-timeframe conflict and ordering: RESOLVED BY RP-03.
 - HTF D5 — freshness threshold for downstream Bias, not the break predicate itself.
 - HTF D6 — correction/invalidation propagation approval.
-- HTF D7 — H1/H4 aggregation.
-- HTF D8 — shared StructuralBreak/MSS role identity and C2 gate behavior.
-- HTF D9 — initialization requirements.
+- HTF D7 — H1/H4 relationship: RESOLVED BY RP-03.
+- HTF D8 — shared StructuralBreak/MSS role identity and C2 gate behavior: RESOLVED BY RP-05.
+- HTF D9 — initialization requirements: RESOLVED BY RP-04.
 - Whether non-swing liquidity sources may be used as structural levels.
 - Exact event identity canonicalization and schema field names.
 - Tick-data policy for resolving ambiguous intra-candle ordering.
