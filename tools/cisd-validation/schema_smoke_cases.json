@@ -147,5 +147,147 @@
       "fvg_event_id": "fvg-001",
       "htf_bias_snapshot_id": "bias-001"
     }
+  },
+  {
+    "case_id": "SourceCandleRevision.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-revision-test-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_time": "2026-11-21T10:05:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001"
+      },
+      "payload": {
+        "source_observation_id": "observation-test-001",
+        "candle_revision_id": "candle-revision-test-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "provider_revision_id": "provider-revision-001"
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "source_received_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "case_id": "SourceCorrection.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-correction-test-001",
+        "event_type": "SOURCE_CORRECTION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:10:02Z",
+        "availability_time": "2026-11-21T10:10:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001"
+      },
+      "payload": {
+        "correction_record_id": "correction-test-001",
+        "source_feed_id": "feed-test-001",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "original_revision_id": "candle-revision-test-001",
+        "corrected_revision_id": "candle-revision-test-002",
+        "original_content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corrected_content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "correction_reason": "Provider historical candle correction",
+        "correction_source_received_time": "2026-11-21T10:10:00Z",
+        "correction_provenance": {
+          "source_feed_id": "feed-test-001",
+          "provenance_reference": "provider-correction-reference-001"
+        }
+      }
+    }
+  },
+  {
+    "case_id": "SwingConfirmation.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-swing-confirmation-test-001",
+        "event_type": "SWING_CONFIRMATION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SWING-001",
+        "semantic_contract_version": "0.3.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:35:02Z",
+        "availability_time": "2026-11-21T10:35:01Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001",
+        "dataset_lineage_id": "dataset-lineage-test-001"
+      },
+      "payload": {
+        "swing_id": "swing-test-001",
+        "swing_type": "SWING_HIGH",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "pivot_candle_revision_id": "candle-revision-window-4",
+        "source_window_candle_revision_ids": [
+          "candle-revision-window-1",
+          "candle-revision-window-2",
+          "candle-revision-window-3",
+          "candle-revision-window-4",
+          "candle-revision-window-5",
+          "candle-revision-window-6",
+          "candle-revision-window-7"
+        ],
+        "pivot_window_index": 3,
+        "pivot_price": "1.105",
+        "pivot_time": "2026-11-21T10:20:00Z",
+        "confirmation_candle_revision_id": "candle-revision-window-7",
+        "confirmation_time": "2026-11-21T10:35:00Z",
+        "left_confirmation_count": 3,
+        "right_confirmation_count": 3,
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        }
+      }
+    }
   }
 ]
