@@ -1,0 +1,243 @@
+{
+  "bundle_id": "QF-RP07-4E-SEMANTIC-SMOKE-001",
+  "bundle_version": "0.1.0",
+  "events": [
+    {
+      "envelope": {
+        "event_id": "evt-source-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_time": "2026-11-21T10:05:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001",
+        "dataset_lineage_id": "dataset-semantic-positive-001"
+      },
+      "payload": {
+        "source_observation_id": "obs-001",
+        "candle_revision_id": "candle-rev-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "provider_revision_id": "provider-revision-001"
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "source_received_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "envelope": {
+        "event_id": "evt-lifecycle-001",
+        "event_type": "LIFECYCLE_TRANSITION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4E-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.semantic-test",
+        "producer_version": "0.1.0",
+        "recorded_at": "2026-11-21T10:07:00Z",
+        "availability_time": "2026-11-21T10:07:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-semantic-001",
+        "dataset_lineage_id": "dataset-semantic-positive-001"
+      },
+      "payload": {
+        "lifecycle_record_id": "lifecycle-001",
+        "subject_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "candle-rev-001"
+        },
+        "to_state": "CONFIRMED",
+        "transition_time": "2026-11-21T10:06:00Z",
+        "policy_ref": {
+          "policy_id": "lifecycle-test",
+          "policy_version": "1.0.0"
+        },
+        "reason_code": "SOURCE_REVISION_ACCEPTED"
+      }
+    },
+    {
+      "envelope": {
+        "event_id": "evt-freshness-001",
+        "event_type": "FRESHNESS_ASSESSMENT",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4E-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.semantic-test",
+        "producer_version": "0.1.0",
+        "recorded_at": "2026-11-21T10:08:00Z",
+        "availability_time": "2026-11-21T10:08:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-semantic-001",
+        "dataset_lineage_id": "dataset-semantic-positive-001"
+      },
+      "payload": {
+        "freshness_assessment_id": "freshness-001",
+        "subject_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "candle-rev-001"
+        },
+        "freshness_state": "FRESH",
+        "assessed_at": "2026-11-21T10:08:00Z",
+        "evaluation_cutoff": "2026-11-21T10:08:00Z",
+        "policy_ref": {
+          "policy_id": "source-freshness",
+          "policy_version": "1.0.0"
+        },
+        "evidence_event_ids": [
+          "evt-source-001"
+        ],
+        "reason_codes": [
+          "SOURCE_AVAILABLE_AT_CUTOFF"
+        ]
+      }
+    },
+    {
+      "envelope": {
+        "event_id": "evt-eligibility-001",
+        "event_type": "CONSUMER_ELIGIBILITY_DECISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4E-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.semantic-test",
+        "producer_version": "0.1.0",
+        "recorded_at": "2026-11-21T10:09:00Z",
+        "availability_time": "2026-11-21T10:09:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-semantic-001",
+        "dataset_lineage_id": "dataset-semantic-positive-001"
+      },
+      "payload": {
+        "eligibility_decision_id": "eligibility-001",
+        "subject_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "candle-rev-001"
+        },
+        "consumer_id": "semantic-test-consumer",
+        "decision": "ELIGIBLE",
+        "decision_time": "2026-11-21T10:08:30Z",
+        "evaluation_cutoff": "2026-11-21T10:08:00Z",
+        "policy_ref": {
+          "policy_id": "source-consumer-eligibility",
+          "policy_version": "1.0.0"
+        },
+        "evidence_event_ids": [
+          "evt-source-001"
+        ],
+        "freshness_assessment_ids": [
+          "freshness-001"
+        ],
+        "reason_codes": [
+          "ALL_REQUIRED_EVIDENCE_ELIGIBLE"
+        ]
+      }
+    },
+    {
+      "envelope": {
+        "event_id": "evt-edge-001",
+        "event_type": "DEPENDENCY_EDGE_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4E-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.semantic-test",
+        "producer_version": "0.1.0",
+        "recorded_at": "2026-11-21T10:06:31Z",
+        "availability_time": "2026-11-21T10:06:31Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-semantic-001",
+        "dataset_lineage_id": "dataset-semantic-positive-001"
+      },
+      "payload": {
+        "dependency_edge_id": "edge-001",
+        "upstream_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "candle-rev-001"
+        },
+        "downstream_ref": {
+          "record_type": "LIFECYCLE_TRANSITION",
+          "record_id": "lifecycle-001"
+        },
+        "dependency_policy_ref": {
+          "policy_id": "source-to-lifecycle",
+          "policy_version": "1.0.0"
+        },
+        "edge_recorded_at": "2026-11-21T10:06:30Z",
+        "dependency_role": "SOURCE_EVIDENCE",
+        "reason_code": "LIFECYCLE_DEPENDS_ON_SOURCE"
+      }
+    },
+    {
+      "envelope": {
+        "event_id": "evt-replay-001",
+        "event_type": "REPLAY_MANIFEST",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4E-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.semantic-test",
+        "producer_version": "0.1.0",
+        "recorded_at": "2026-11-21T10:10:00Z",
+        "availability_time": "2026-11-21T10:10:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-semantic-001",
+        "dataset_lineage_id": "dataset-semantic-positive-001"
+      },
+      "payload": {
+        "replay_manifest_id": "replay-001",
+        "replay_mode": "AS_KNOWN_AT_TIME",
+        "input_dataset_lineage_ids": [
+          "dataset-semantic-positive-001"
+        ],
+        "output_dataset_lineage_id": "dataset-semantic-positive-001",
+        "window_start": "2026-11-21T10:00:00Z",
+        "window_end": "2026-11-21T10:10:00Z",
+        "evaluation_cutoff": "2026-11-21T10:10:00Z",
+        "contract_refs": [
+          {
+            "contract_id": "source-contract",
+            "contract_version": "1.0.0"
+          }
+        ],
+        "policy_refs": [
+          {
+            "policy_id": "as-known-replay",
+            "policy_version": "1.0.0"
+          }
+        ],
+        "source_revision_selection_policy_ref": {
+          "policy_id": "as-known-selection",
+          "policy_version": "1.0.0"
+        }
+      }
+    }
+  ]
+}
