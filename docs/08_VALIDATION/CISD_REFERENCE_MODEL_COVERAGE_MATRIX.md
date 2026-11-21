@@ -215,3 +215,38 @@ Status:
 - Reference-model implementation: NOT_IMPLEMENTED.
 - Tests: NOT_CREATED.
 - Local execution: NOT_EXECUTED.
+
+
+### WP-RM-08 — Structural Break Event
+
+Design proposal created: `docs/04_SCHEMAS/STRUCTURAL_BREAK_EVENT_CONTRACT.md` (QF-CISD-STRUCTURAL-BREAK-001 v0.1.0, PROPOSED / NOT_APPROVED).
+
+Scope:
+- Closed-bar strict Close comparison against an explicitly supplied eligible structural level.
+- Exact source Swing/level identity, provenance and availability-time lineage.
+- Candidate versus confirmed break semantics.
+- Event identity, idempotency and repeated-close/duplicate prevention.
+- Separation of StructuralBreakEvent from CISD, MSS and HTF Bias.
+- Same-candle dual-side ambiguity and fail-closed conflict handling.
+- Append-only correction, supersession and invalidation behavior.
+
+Blocking dependencies:
+- Swing D1-D4 remain unapproved.
+- HTF D1 source Swing selection, D2 consumption/re-arm, D3 direction transition, D4 conflict resolution, D6 invalidation, D8 MSS linkage and D9 initialization remain unapproved.
+- No production StructuralBreakEvent selection or emission may be implemented until the applicable decisions and contract are approved.
+
+Required tests after approval:
+- Strict bullish/bearish one-tick boundaries, equality and wick-only rejection.
+- Closed-bar and source availability enforcement.
+- Source identity, symbol/timeframe compatibility and provenance.
+- Idempotent replay and repeated-break/consumption semantics.
+- MSS shared-source lineage without double counting.
+- Ambiguous dual-side break handling.
+- Correction propagation and as-known versus corrected replay.
+
+Status:
+- Specification: CREATED / PROPOSED.
+- JSON Schema changes: NOT_STARTED.
+- Reference-model implementation: NOT_IMPLEMENTED.
+- Tests: NOT_CREATED.
+- Local execution: NOT_EXECUTED.
