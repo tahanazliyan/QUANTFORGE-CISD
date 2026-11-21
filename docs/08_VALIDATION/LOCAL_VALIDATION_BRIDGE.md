@@ -1,7 +1,7 @@
 # Local Validation Bridge — Architecture and Operating Contract
 
 **Status:** PROPOSED  
-**Implementation status:** CREATED — DIRECT SCHEMA VALIDATOR EXECUTED SUCCESSFULLY ON WINDOWS; FULL ORCHESTRATOR RE-RUN PENDING  
+**Implementation status:** CREATED — FULL LOCAL ORCHESTRATOR EXECUTED ON WINDOWS; SCHEMA PASSED; COMPILE GATE BLOCKED AS EXPECTED BECAUSE EA SOURCE IS NOT YET CREATED  
 **Branch:** assistant/direct-development  
 **Owner:** Project owner  
 **Purpose:** Establish a safe, repeatable path from GitHub source to local MQL5 compilation evidence.
@@ -102,9 +102,9 @@ Any future background runner must use a narrow job allowlist, explicit local app
 - Schema fixtures: 15 positive fixtures and 22 negative probes; execution PASSED. Evidence: `docs/08_VALIDATION/RP07_SCHEMA_VALIDATION_EVIDENCE_20261121.md`.
 - Path configuration: UPDATED in repository; not yet executed on Windows.
 - Documentation: CREATED / UPDATED.
-- Direct Windows schema-validator execution: PASSED in isolated virtual environment. Full `Run-LocalValidation.ps1` orchestration after isolated-interpreter integration: PENDING.
+- Full Windows `Run-LocalValidation.ps1` orchestration: EXECUTED. Isolated interpreter identified as `ISOLATED_SCHEMA_VENV`; schema validation PASSED (72 definitions, 15/15 positive fixtures, 22/22 negative probes). Compile adapter correctly reported `BLOCKED_SOURCE_NOT_CREATED`; no MetaEditor compile was attempted. The first orchestration run exposed a PowerShell status-mapping defect, now corrected in the development branch.
 - Python runtime verification on target PC: Python 3.14.7 and jsonschema 4.26.0 verified in isolated environment.
-- MetaEditor compile: BLOCKED / NOT ESTABLISHED; EA entry-point source is not yet created.
+- MetaEditor compile: BLOCKED_SOURCE_NOT_CREATED / NOT EXECUTED; EA entry-point source is not yet created. The orchestration layer now distinguishes blocked prerequisites from actual compile failure.
 - Strategy Tester: NOT IMPLEMENTED.
 - Desktop EXE: CONCEPT ONLY / NOT IMPLEMENTED.
 - Broker/demo validation: NOT EXECUTED.
