@@ -155,13 +155,13 @@ A ModelQualification record must reference the exact immutable HTF snapshot used
 
 Market Structure Shift (MSS) remains a separate event/qualification concept from the persistent HTF bias snapshot.
 
-Proposed directional MSS predicates:
-- Bullish MSS: a closed candle closes strictly above the latest eligible confirmed SwingHigh selected under the approved structure-selection policy.
-- Bearish MSS: a closed candle closes strictly below the latest eligible confirmed SwingLow selected under the approved structure-selection policy.
-- Wick-only crossing and equality are non-qualifying.
-- MSS availability cannot precede the availability of its source swing and the break candle.
+MSS is the semantic role of a strict closed-bar break of the exact active Protected Level against the current canonical Structural Transition direction. A break of a non-protected opposite Swing is counter-directional evidence only; it is not MSS.
 
-C1 may qualify without MSS. C2 requires MSS. The exact event sequencing, whether an MSS can be the same structural-break event used to update bias, and how repeated breaks are deduplicated remain OPEN. The implementation must not count one event twice as independent evidence without an explicit contract.
+An MSS candidate becomes accepted only when RP-04 opposite protection completeness passes and the canonical opposite-direction transition is accepted. A pending candidate cannot satisfy Model C2. Wick-only crossing, equality, unavailable source evidence and non-active/superseded protection do not qualify.
+
+Displacement is not an MSS predicate; it remains a separate Model C feature. One source break may support both the accepted H1 transition/bias update and its MSS role, but it is counted once as source evidence.
+
+C1 may qualify without MSS. C2 requires an accepted, direction-matched H1 MSS role linked to the exact accepted H1 transition and bias snapshot. H4 cannot substitute. Freshness/expiry remains RP-06.
 
 ## 10. Snapshot Identity, Immutability and Provenance
 
@@ -258,14 +258,14 @@ Until then:
 The following decisions remain OPEN and require explicit resolution:
 
 - D1 — Swing selection: RESOLVED BY RP-02. Raw break reference uses newest eligible confirmed Swing by pivot-candle market time, subject to point-in-time confirmation/availability and exact stream identity. Protected-level selection remains separate under RP-04.
-- D2 — Break lifecycle: selector-facing semantics DECIDED BY RP-02: a confirmed break consumes the selected Swing for `STRUCTURAL_BREAK_REFERENCE`; subsequent selection does not fall back to an older Swing. Full append-only consumption event representation, lifecycle cardinality and re-arm mechanics remain DEFERRED TO RP-05/RP-06. The next protected level is not established by this selector decision.
-- D3 — Direction transition: RESOLVED BY RP-03 at the authority/predicate boundary. Structural Transition is sole authority; reversal requires an eligible break of the active Protected Level. Exact protection/initialization acceptance gates remain RP-04.
+- D2 — Break lifecycle: selector-facing semantics DECIDED BY RP-02; full purpose/epoch-scoped consumption and no time/retest/reclaim re-arm DECIDED BY RP-05. Event serialization is RP-07; correction propagation is RP-06.
+- D3 — Direction transition: RESOLVED BY RP-03/RP-04; Structural Transition is sole authority and reversal requires exact active Protected Level break plus RP-04 protection-completeness acceptance.
 - D4 — Same-timeframe conflict: RESOLVED BY RP-03. Canonical bar-sequence/event-time ordering; same-candle opposing OHLC breaks -> CONFLICTED; no arrival-order or candle-shape inference; tick ordering deferred.
 - D5 — Freshness: DEFERRED TO RP-06; no arbitrary age threshold.
 - D6 — Invalidation: DEFERRED TO RP-06; append-only correction/invalidation dependency closure.
 - D7 — H1/H4 relationship: RESOLVED BY RP-03. H1 mandatory primary Model C1/C2 gate; H4 secondary context only; no H4 fallback, override or veto by default; disagreement is cross-timeframe context.
-- D8 — MSS identity: DEFERRED TO RP-05; role identity and evidence deduplication.
-- D9 — Structural initialization: DEFERRED TO RP-04; observability and protection completeness.
+- D8 — MSS identity: RESOLVED BY RP-05; accepted MSS role, H1 C2 gate and shared-source evidence deduplication.
+- D9 — Structural initialization: RESOLVED BY RP-04; observability, non-circular initialization and protection completeness.
 
 No implementation may resolve these decisions by undocumented defaults.
 
