@@ -98,6 +98,19 @@ class CISDConfirmationTests(unittest.TestCase):
             "BULLISH",
         )
 
+    def test_bullish_cisd_does_not_require_bullish_confirmation_body(self):
+        # Bearish body, but the completed close is still strictly above Origin.
+        self.assertEqual(
+            confirm_cisd(self.bearish_run, Candle(115, 116, 110, 111, 1)),
+            "BULLISH",
+        )
+
+    def test_doji_close_above_origin_can_confirm_cisd(self):
+        self.assertEqual(
+            confirm_cisd(self.bearish_run, Candle(111, 112, 110, 111, 1)),
+            "BULLISH",
+        )
+
     def test_wick_above_origin_without_close_does_not_confirm(self):
         self.assertIsNone(
             confirm_cisd(self.bearish_run, Candle(106, 112, 104, 109, 1))
@@ -122,6 +135,14 @@ class CISDConfirmationTests(unittest.TestCase):
             Candle(94, 99, 93, 98, 1),
         ])
         self.assertEqual(confirm_cisd(bullish_run, Candle(97, 98, 88, 89, 1)), "BEARISH")
+
+    def test_bearish_cisd_does_not_require_bearish_confirmation_body(self):
+        bullish_run = build_delivery_run([
+            Candle(90, 95, 89, 94, 1),
+            Candle(94, 99, 93, 98, 1),
+        ])
+        # Bullish body, but the completed close is strictly below Origin.
+        self.assertEqual(confirm_cisd(bullish_run, Candle(85, 91, 84, 89, 1)), "BEARISH")
 
 
 class SweepTests(unittest.TestCase):
