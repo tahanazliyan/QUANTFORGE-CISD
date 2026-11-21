@@ -1,6 +1,6 @@
 # Local Validation Bridge — Architecture and Operating Contract
 
-**Status:** PROPOSED  
+**Status:** ACTIVE — LOCAL SCHEMA VALIDATION BRIDGE EXECUTED  
 **Implementation status:** CREATED — FULL LOCAL ORCHESTRATOR EXECUTED ON WINDOWS; SCHEMA PASSED; COMPILE GATE BLOCKED AS EXPECTED BECAUSE EA SOURCE IS NOT YET CREATED  
 **Branch:** assistant/direct-development  
 **Owner:** Project owner  
@@ -98,13 +98,22 @@ Any future background runner must use a narrow job allowlist, explicit local app
 ## 9. Current acceptance state
 
 - Repository scripts: CREATED.
-- Schema-first validation gate: CREATED; direct Windows execution PASSED (72 definitions, 15/15 positive fixtures, 22/22 negative probes).
-- Schema fixtures: 15 positive fixtures and 22 negative probes; execution PASSED. Evidence: `docs/08_VALIDATION/RP07_SCHEMA_VALIDATION_EVIDENCE_20261121.md`.
+- Schema-first validation gate: CREATED; Phase 4B, 4C and 4D Draft 2020-12 validation executed on Windows. Latest Phase 4D result: 103 definitions, 31/31 positive fixtures, 39/39 negative probes; `SCHEMA_VALIDATION_PASSED`.
+- Schema fixtures: latest combined suite contains 31 positive fixtures and 39 negative probes; Phase 4D execution PASSED. User-provided report confirms direct validator exit code 0.
 - Path configuration: UPDATED in repository; not yet executed on Windows.
 - Documentation: CREATED / UPDATED.
-- Full Windows `Run-LocalValidation.ps1` orchestration: EXECUTED. Isolated interpreter identified as `ISOLATED_SCHEMA_VENV`; schema validation PASSED (72 definitions, 15/15 positive fixtures, 22/22 negative probes). Compile adapter correctly reported `BLOCKED_SOURCE_NOT_CREATED`; no MetaEditor compile was attempted. The first orchestration run exposed a PowerShell status-mapping defect, now corrected in the development branch.
+- Full Windows `Run-LocalValidation.ps1` orchestration: EXECUTED for Phase 4C. Isolated interpreter identified as `ISOLATED_SCHEMA_VENV`; schema validation PASSED (87 definitions, 24/24 positive fixtures, 31/31 negative probes). Phase 4D direct schema validator separately PASSED (103 definitions, 31/31 positive fixtures, 39/39 negative probes). Compile adapter correctly reported `BLOCKED_SOURCE_NOT_CREATED`; no MetaEditor compile was attempted. The first orchestration run exposed a PowerShell status-mapping defect, now corrected in the development branch.
 - Python runtime verification on target PC: Python 3.14.7 and jsonschema 4.26.0 verified in isolated environment.
 - MetaEditor compile: BLOCKED_SOURCE_NOT_CREATED / NOT EXECUTED; EA entry-point source is not yet created. The orchestration layer now distinguishes blocked prerequisites from actual compile failure.
 - Strategy Tester: NOT IMPLEMENTED.
 - Desktop EXE: CONCEPT ONLY / NOT IMPLEMENTED.
 - Broker/demo validation: NOT EXECUTED.
+
+
+## 10. Reproducible report capture
+
+The canonical schema-validation helper is `tools/local-validation/Run-SchemaValidationWithClipboard.ps1`.
+
+It captures command output into a report object, writes the report to `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`, and copies the same complete report to the Clipboard with `Set-Clipboard`. Users should paste only the report contents rather than the interactive PowerShell transcript. The report is the evidence artifact; the console transcript is not required.
+
+The helper runs synchronization and the schema validator only. It does not imply semantic validation, MetaEditor compilation, Strategy Tester execution, broker validation, or trading authorization.
