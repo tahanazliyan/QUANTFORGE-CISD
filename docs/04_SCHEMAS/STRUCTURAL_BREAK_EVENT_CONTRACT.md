@@ -1,8 +1,8 @@
 # Structural Break Event Contract
 
 - Contract ID: QF-CISD-STRUCTURAL-BREAK-001
-- Version: 0.2.0
-- Status: DECIDED BASELINE / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION PENDING
+- Version: 0.3.0
+- Status: DECIDED BASELINE / RP-01 THROUGH RP-05 INTEGRATED / IMPLEMENTATION PENDING
 - Scope: candidate detection, confirmation evidence, identity, eligibility, event ordering and lifecycle of structural-break observations
 - Related contracts:
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
@@ -348,3 +348,18 @@ Implementation gate:
 ## 19. RP-02 normative integration
 
 The RP-02 selector is the sole authority for raw break-reference selection. The source Swing must be confirmed and available by the evaluation cutoff, belong to the exact symbol/timeframe/source lineage, and precede the break candle. Candidate ordering is by pivot-candle market time, not confirmation/arrival order. A consumed newest eligible reference returns `NO_ELIGIBLE_REFERENCE`; older-reference fallback is prohibited. Protected-level and continuation-level selection remain separate and deferred to RP-04/RP-05.
+
+
+## 20. RP-05 role and lifecycle integration
+
+RP-05 decision record: docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md.
+
+StructuralBreakEvent remains the immutable source observation. BOS and MSS remain separate immutable semantic role records:
+- A BOS role must reference the exact continuation Swing selected under continuation_level_selection_policy and the exact source break observation.
+- An MSS candidate/accepted role must reference the exact active Protected Level and pre-break StructuralTransitionSnapshot.
+- Not every StructuralBreakEvent is BOS or MSS.
+- A protected-level break becomes an accepted MSS role only when RP-04 protection completeness and opposite transition acceptance pass. A pending candidate cannot satisfy C2.
+- Displacement is not an MSS predicate; it remains an independent Model C feature.
+- A source break may support both a state/bias update and MSS role, but source evidence is counted once.
+- Consumption is purpose/epoch-scoped and append-only. RP-05 decides CONTINUATION_BOS and PROTECTED_LEVEL_REVERSAL purpose semantics; RP-06 governs correction/lifecycle propagation; RP-07 serializes schemas.
+- Model C1 MSS remains optional. Model C2 requires accepted direction-matched H1 MSS linked to the exact H1 transition used by its bias gate.
