@@ -288,8 +288,8 @@ The following remain deferred and must not be guessed in schema:
 - Typed identifier families and source/derived identity separation: DECIDED.
 - Legacy nine-event compatibility boundary: INVENTORIED / DECIDED.
 - EventEnvelope conditional field contract: SPECIFIED.
-- JSON Schema implementation: NOT_IMPLEMENTED.
-- Existing schema validation: NOT_EXECUTED IN THIS PHASE.
+- Common primitive and EventEnvelope definitions: IMPLEMENTED IN SCHEMA; tagged root domain-event union/payload mapping PENDING.
+- JSON Schema validator execution: NOT_RUN; JSON syntax and targeted structural preservation checks only.
 - Identity generator/reference model: NOT_IMPLEMENTED.
 - Deterministic tests: NOT_CREATED.
 - Independent review: NOT_COMPLETED.
@@ -297,3 +297,16 @@ The following remain deferred and must not be guessed in schema:
 - Empirical validation: NOT_PERFORMED.
 - Strategy approval: NOT_GRANTED.
 - Live authorization: NOT_GRANTED.
+
+
+## Phase 4A implementation note — Common schema definitions
+
+The shared primitive definitions, domain enums, typed identifier aliases, typed references, instrument identity shape, event-type registry, and `EventEnvelope` have now been added to `CISD_EVENT_CONTRACTS.schema.json` under Draft 2020-12. The nine legacy definitions and the existing root `oneOf` remain unchanged. This is an additive schema change; the new envelope is not yet connected to a root domain-event union because strict event-type-to-payload branches are not yet defined.
+
+- Schema JSON parse: PASS.
+- Targeted definition-presence checks: PASS.
+- Legacy definition preservation: PASS.
+- Legacy root union branch count: 9 (unchanged).
+- Full Draft 2020-12 validator: NOT_RUN.
+- Conditional envelope behavior fixtures: NOT_CREATED / NOT_RUN.
+- Semantic validation: NOT_IMPLEMENTED.
