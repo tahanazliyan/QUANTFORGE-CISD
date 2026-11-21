@@ -389,3 +389,40 @@ Acceptance gate:
 - Every CSD decision must receive an explicit APPROVE / REJECT / DEFER record.
 - No schema or reference-model implementation may assume an unresolved option.
 - RP-01 through RP-06 must reach approved semantic boundaries before RP-07 schema/invariant design is accepted.
+
+
+### WP-RM-12 — Delegated Technical Decision Authority and Evidence Governance
+
+Governance policy created:
+`docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` (QF-CISD-GOV-TECH-AUTHORITY-001 v1.0.0, ACTIVE PROJECT WORKING POLICY).
+
+Existing governance document updated:
+`docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`.
+
+Structural decision register updated:
+`docs/04_SCHEMAS/STRUCTURAL_DECISION_CONSOLIDATION_REGISTER.md`.
+
+Scope:
+- Records the project owner's explicit delegation of technical and strategy-semantic decision authority to ChatGPT.
+- Removes the requirement for the owner to approve each specialist technical decision individually.
+- Separates technical decision authority from product objectives, capital allocation, live trading authorization and protected-branch release authority.
+- Establishes an evidence hierarchy, decision method, status vocabulary and adversarial review requirements.
+- Requires explicit distinction between DECIDED, SPECIFIED, IMPLEMENTED, VALIDATED, EMPIRICALLY_SUPPORTED and RELEASE_ELIGIBLE.
+- Preserves fail-closed behavior when evidence is insufficient and preserves independent-review limitations.
+
+Decision status:
+- Delegation recorded: YES.
+- Authority policy: CREATED.
+- Existing governance alignment: UPDATED.
+- CSD-01 through CSD-13: NOT YET INDIVIDUALLY DECIDED.
+- RP-01 through RP-08: NOT YET CLOSED.
+- JSON Schema changes: NOT_STARTED.
+- Structural reference-model implementation: NOT_STARTED.
+- New structural tests: NOT_CREATED.
+- Local Windows execution: NOT_EXECUTED.
+- Live trading authorization: NOT_GRANTED.
+
+Next work:
+- Begin RP-01 — Source Evidence Foundation.
+- Reconcile source Swing evidence, source revisions, point-in-time availability and correction provenance.
+- Decide the Swing D1-D4 rules under the delegated authority policy before using them as prerequisites for downstream structural contracts.
