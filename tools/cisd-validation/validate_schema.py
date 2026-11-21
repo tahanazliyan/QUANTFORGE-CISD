@@ -41,6 +41,14 @@ def main() -> int:
         ("DeliveryRun.reject_over_limit", 1, lambda e: e.update(candle_count=201)),
         ("CISDEvent.reject_wick_confirmation", 2, lambda e: e.update(confirmation_type="WICK_CROSS")),
         ("ModelQualification.reject_unknown_model", 8, lambda e: e.update(model_id="D")),
+        ("SourceCandleRevision.reject_missing_revision_identity", 9, lambda e: e["payload"].pop("source_revision_identity")),
+        ("SourceCandleRevision.reject_numeric_price", 9, lambda e: e["payload"]["ohlc"].update(open=1.1)),
+        ("SourceCandleRevision.reject_both_revision_identity_forms", 9, lambda e: e["payload"]["source_revision_identity"].update(local_observation_revision=2)),
+        ("SourceCorrection.reject_missing_provenance", 10, lambda e: e["payload"].pop("correction_provenance")),
+        ("SwingConfirmation.reject_six_candle_window", 11, lambda e: e["payload"]["source_window_candle_revision_ids"].pop()),
+        ("SwingConfirmation.reject_unapproved_payload_field", 11, lambda e: e["payload"].update(unapproved_field=True)),
+        ("DomainEvent.reject_mismatched_discriminator", 9, lambda e: e["envelope"].update(event_type="SOURCE_CORRECTION")),
+        ("DomainEvent.reject_unknown_discriminator", 9, lambda e: e["envelope"].update(event_type="FUTURE_EVENT")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
