@@ -187,11 +187,17 @@ class SemanticValidator:
         if not isinstance(record_type, str) or not isinstance(record_id, str):
             self.add("REFERENCE_NOT_FOUND", event, "Typed reference requires record_type and record_id.", path)
             return None
+        matches = self.by_record_global.get((record_type, record_id), [])
+        if len(matches) > 1:
+            self.add("REFERENCE_AMBIGUOUS", event, f"{record_type}:{record_id} has multiple records.", path)
+            return None
         target = self.by_typed.get((dataset, record_type, record_id))
         if target is not None:
             return target
-        if self.by_record_global.get((record_type, record_id)):
+        if matches:
             self.add("CROSS_DATASET_REFERENCE", event, f"{record_type}:{record_id} exists, but not in dataset {dataset}.", path)
+        elif any(key[1] == record_id for key in self.by_record_global):
+            self.add("REFERENCE_TYPE_MISMATCH", event, f"Record ID {record_id} exists under a different record_type.", path)
         else:
             self.add("REFERENCE_NOT_FOUND", event, f"{record_type}:{record_id} does not resolve in dataset {dataset}.", path)
         return None
@@ -262,6 +268,25 @@ class SemanticValidator:
         for (ds, predecessor_id), count in successor_count.items():
             if count > 1:
                 self.add("LIFECYCLE_CHAIN_BRANCH", by_id[(ds, predecessor_id)], "Lifecycle predecessor chain branches.")
+
+        predecessor_map = {
+            key: self.payload(event).get("predecessor_lifecycle_record_id")
+            for key, event in by_id.items()
+            if self.payload(event).get("predecessor_lifecycle_record_id")
+        }
+        completed: set[tuple[str, str]] = set()
+        for start in sorted(predecessor_map):
+            chain: set[tuple[str, str]] = set()
+            current = start
+            while current in predecessor_map:
+                if current in chain:
+                    self.add("LIFECYCLE_CHAIN_CYCLE", by_id.get(current), "Lifecycle predecessor chain contains a cycle.")
+                    break
+                if current in completed:
+                    break
+                chain.add(current)
+                current = (current[0], predecessor_map[current])
+            completed.update(chain)
 
         for event in transitions:
             p, ds = self.payload(event), self.dataset(event)
