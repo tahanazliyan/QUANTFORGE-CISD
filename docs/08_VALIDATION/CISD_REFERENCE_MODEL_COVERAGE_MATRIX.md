@@ -648,3 +648,26 @@ Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDA
 
 
 Historical WP-RM-02 and earlier WP-RM-09 MSS proposal/test wording (including "latest confirmed SwingHigh/SwingLow") is retained only as an audit snapshot. The normative MSS predicate and current required tests are superseded by RP05-D4/D5/D8 and WP-RM-18: exact active Protected Level break, RP-04 acceptance, H1 C2 gate, and independent displacement/FVG features.
+
+
+## WP-RM-19 — RP-06 Lifecycle, Freshness, Correction and Replay
+
+**Decision source:** `docs/04_SCHEMAS/RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md` v1.0.0.
+
+Required reference-model/test coverage:
+- lifecycle, freshness and consumer eligibility are independent typed dimensions;
+- STALE does not imply INVALIDATED; SUPERSEDED preserves earlier-cutoff historical validity;
+- invalidation requires exact cause and dependency path;
+- correction reaches actual direct/transitive descendants only; unaffected branches remain unchanged;
+- missing/cyclic/ambiguous lineage quarantines affected projection and fails closed;
+- correction/retry is idempotent and preserves original consumption history;
+- AS_KNOWN_AT_TIME excludes revisions unavailable at each cutoff;
+- CORRECTED_DATASET has distinct replay manifest, event identity and consumption ledger;
+- identical replay manifest is deterministic;
+- missing/unapproved freshness threshold -> UNKNOWN and no required consumer eligibility;
+- Model A/B do not inherit H1/H4 gate; C1 requires eligible H1; C2 additionally requires exact accepted H1 MSS; H4 cannot substitute;
+- late evidence/correction cannot rewrite earlier decisions;
+- MT5 partial/-1/not-ready/unsynchronized CopyRates is unavailable/pending, not empty market;
+- reconnect alone does not restore eligibility; repair must be reconciled and availability must not be backdated.
+
+Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING. No RP-06 tests have been executed.
