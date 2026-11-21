@@ -1,6 +1,6 @@
 # QUANTFORGE-CISD — Local Validation Bridge
 
-**Status:** PROPOSED / IMPLEMENTATION BASELINE  
+**Status:** ACTIVE / PHASE 4E SEMANTIC VALIDATOR INTEGRATED — LOCAL EXECUTION PENDING  
 **Branch:** assistant/direct-development  
 **Purpose:** Safely synchronize the private repository, validate the Draft 2020-12 event schema and fixtures, then invoke the real local MetaEditor compiler.
 
@@ -74,6 +74,11 @@ Primary states:
 
 - `SCHEMA_VALIDATION_PASSED`
 - `SCHEMA_VALIDATION_FAILED`
+- `SEMANTIC_UNIT_TESTS_PASSED`
+- `SEMANTIC_UNIT_TESTS_FAILED`
+- `SEMANTIC_VALIDATION_PASSED`
+- `SEMANTIC_VALIDATION_FAILED`
+- `SEMANTIC_VALIDATION_BLOCKED`
 - `BLOCKED_SCHEMA_DEPENDENCY_MISSING`
 - `COMPILE_PASSED`
 - `COMPILE_FAILED`
@@ -87,17 +92,19 @@ The compile adapter uses stable process exit codes: `0` passed, `1` actual compi
 At the current project stage, the EA source file has not yet been created. Therefore BLOCKED_SOURCE_NOT_CREATED is an expected result, not a compiler failure.
 
 
-## Capture schema-validation output automatically
+## Capture Phase 4E validation output automatically
 
-For repeatable local checks, use `Run-SchemaValidationWithClipboard.ps1` instead of copying the PowerShell command history.
+For repeatable local checks, use `Run-SchemaValidationWithClipboard.ps1` instead of copying the PowerShell command history. The historical script name is retained for compatibility; it now runs the complete Phase 4E validation gate.
 
 The helper:
 1. synchronizes only the approved development branch using the existing safe sync script;
 2. invokes the isolated interpreter at `%LOCALAPPDATA%\\QUANTFORGE-CISD\\schema-venv\\Scripts\\python.exe`;
 3. runs the Draft 2020-12 schema validator;
-4. saves the complete sync + validator report under `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`;
-5. copies that exact report to the Windows Clipboard with `Set-Clipboard`;
-6. returns the validator's exit code.
+4. runs the Phase 4E unit tests;
+5. validates `semantic_smoke_bundle.json` and writes a machine-readable JSON report;
+6. saves the complete report under `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`;
+7. copies that exact report to the Windows Clipboard with `Set-Clipboard`;
+8. returns the earliest failed gate's exit code.
 
 Run:
 
@@ -105,7 +112,7 @@ Run:
 & "$Repo\\tools\\local-validation\\Run-SchemaValidationWithClipboard.ps1" -RepoPath $Repo
 ```
 
-After execution, paste the Clipboard contents into the project conversation. If Clipboard access is unavailable, the report remains in the printed `REPORT_FILE` path. The helper does not run MetaEditor or Strategy Tester; those remain separate validation gates.
+After execution, paste the Clipboard contents into the project conversation. If Clipboard access is unavailable, the report remains in the printed `REPORT_FILE` path. The helper does not run MetaEditor or Strategy Tester; those remain separate validation gates. A semantic pass covers only the Phase 4E invariants implemented in this validator and supplied bundle; it is not strategy qualification or trading authorization.
 
 ## Workflow
 
