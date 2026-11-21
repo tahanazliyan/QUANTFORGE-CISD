@@ -13,23 +13,24 @@ if (-not $SkipSync) {
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "Repository synchronization failed." }
 }
 
-$PythonCommand = Get-Command python -ErrorAction SilentlyContinue
-$GlobalPythonPath = if ($PythonCommand) { $PythonCommand.Source } else { $null }
-
-# Prefer the dedicated schema-validation virtual environment when present.
-# Never install packages automatically and never alter global Python packages.
+# Schema validation must use the dedicated isolated environment.
+# Do not fall back to global Python: that would make validation environment-dependent.
 $SchemaVenvPython = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\schema-venv\Scripts\python.exe"
-if (Test-Path -LiteralPath $SchemaVenvPython -PathType Leaf) {
-    $PythonPath = $SchemaVenvPython
-    $PythonEnvironment = "ISOLATED_SCHEMA_VENV"
+if (-not (Test-Path -LiteralPath $SchemaVenvPython -PathType Leaf)) {
+    $BlockedOutput = @(
+        "Status: BLOCKED_ISOLATED_SCHEMA_ENVIRONMENT_MISSING"
+        "ExpectedPython: $SchemaVenvPython"
+        "GlobalPythonFallback: DISABLED"
+        "Create the environment and install dependencies with:"
+        "python -m venv `"$env:LOCALAPPDATA\QUANTFORGE-CISD\schema-venv`""
+        "& `"$env:LOCALAPPDATA\QUANTFORGE-CISD\schema-venv\Scripts\python.exe`" -m pip install -r `"$RepoPath\tools\cisd-validation\requirements-schema.txt`""
+    ) -join [Environment]::NewLine
+    Write-Output $BlockedOutput
+    try { Set-Clipboard -Value $BlockedOutput } catch {}
+    exit 2
 }
-elseif ($GlobalPythonPath) {
-    $PythonPath = $GlobalPythonPath
-    $PythonEnvironment = "PATH_PYTHON"
-}
-else {
-    throw "Python was not found in PATH and the isolated schema virtual environment does not exist."
-}
+$PythonPath = $SchemaVenvPython
+$PythonEnvironment = "ISOLATED_SCHEMA_VENV"
 
 $SchemaValidator = Join-Path $RepoPath "tools\cisd-validation\validate_schema.py"
 $SchemaRequirements = Join-Path $RepoPath "tools\cisd-validation\requirements-schema.txt"
