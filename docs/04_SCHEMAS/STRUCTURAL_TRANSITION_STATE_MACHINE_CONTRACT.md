@@ -437,3 +437,8 @@ Implementation may begin only after:
 7. Strategy-owner approval is recorded separately from author self-review.
 
 Until then, this contract is a research/design proposal only. It does not authorize a production state machine, HTF bias implementation, MSS qualification, or trading behavior.
+
+
+## 16. RP-02 selector boundary
+
+RP-02 resolves only the raw StructuralBreak reference. The Structural Transition state machine MUST consume the exact source Swing and StructuralBreakEvent IDs supplied by the approved raw break selector; it MUST NOT reinterpret or silently replace that reference. Protected High/Low selection remains governed by `protected_level_selection_policy` and is deferred to RP-04. Continuation/BOS level selection remains governed by `continuation_level_selection_policy` and is deferred to RP-05. RP-02 does not designate a protected swing, initialize a directional state, or change transition authority.
