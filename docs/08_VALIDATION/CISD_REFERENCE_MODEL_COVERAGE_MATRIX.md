@@ -344,3 +344,48 @@ Status:
 - Reference-model implementation: NOT_STARTED.
 - Structural tests: NOT_CREATED.
 - Local execution: NOT_EXECUTED.
+
+
+### WP-RM-11 — Structural Decision Consolidation and Resolution Architecture
+
+Consolidation register created: `docs/04_SCHEMAS/STRUCTURAL_DECISION_CONSOLIDATION_REGISTER.md` (QF-CISD-STRUCTURAL-DECISION-CONSOLIDATION-001 v0.1.0, PROPOSED / NOT_APPROVED).
+
+Scope:
+- Consolidates Swing Confirmation D1-D4, HTF Structural Bias D1-D9, Structural Transition ST-D1-ST-D12 and cross-contract audit findings F-01-F-14.
+- Establishes typed domain boundaries for Swing evidence, raw StructuralBreakEvent, StructuralTransition state, BOS/MSS roles, HTF Bias projection and lifecycle records.
+- Separates raw break-reference selection, protected-level selection and continuation-level selection.
+- Proposes Structural Transition as per-timeframe directional authority and HTF Bias as a typed projection, subject to strategy-owner approval.
+- Defines a two-phase initialization/protection-completeness option to avoid circular prerequisites and retroactive protection.
+- Consolidates purpose-scoped consumption, role identity/deduplication, UNKNOWN/NEUTRAL observability, freshness, temporal cutoffs and correction dependency closure.
+- Defines eight dependency-ordered resolution packages RP-01 through RP-08 and explicit schema/reference-model readiness gates.
+
+Consolidated decisions:
+- CSD-01 through CSD-13.
+- All recommendations remain PROPOSED / NOT_APPROVED.
+- Source Swing D1-D4, HTF D1-D9 and Structural Transition ST-D1-ST-D12 are mapped but not approved by consolidation.
+- Owner decisions are explicitly required for directional authority, selector separation, initialization representation, protection completeness, neutral observability, freshness, consumption cardinality, evidence deduplication and correction trust/lineage.
+
+Dependencies:
+- WP-RM-01 Swing Confirmation.
+- WP-RM-02 HTF Bias and MSS.
+- WP-RM-07 Market Structure Event Lifecycle.
+- WP-RM-08 Structural Break Event.
+- WP-RM-09 Structural Transition State Machine.
+- WP-RM-10 Cross-Contract Consistency Audit.
+
+Status:
+- Consolidation register: CREATED.
+- Cross-contract mapping: AUTHOR REVIEWED.
+- Independent review: NOT_COMPLETED.
+- Strategy-owner approval: NOT_APPROVED.
+- Decision approvals recorded: NONE.
+- JSON Schema changes: NOT_STARTED.
+- Invariant changes: NOT_STARTED.
+- Reference-model implementation: NOT_STARTED.
+- Structural tests: NOT_CREATED.
+- Local execution: NOT_EXECUTED.
+
+Acceptance gate:
+- Every CSD decision must receive an explicit APPROVE / REJECT / DEFER record.
+- No schema or reference-model implementation may assume an unresolved option.
+- RP-01 through RP-06 must reach approved semantic boundaries before RP-07 schema/invariant design is accepted.
