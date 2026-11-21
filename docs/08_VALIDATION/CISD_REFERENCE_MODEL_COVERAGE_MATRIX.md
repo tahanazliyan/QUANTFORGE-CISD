@@ -645,3 +645,6 @@ Required tests:
 - late evidence, corrected replay and deterministic identity.
 
 Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
+
+
+Historical WP-RM-02 and earlier WP-RM-09 MSS proposal/test wording (including "latest confirmed SwingHigh/SwingLow") is retained only as an audit snapshot. The normative MSS predicate and current required tests are superseded by RP05-D4/D5/D8 and WP-RM-18: exact active Protected Level break, RP-04 acceptance, H1 C2 gate, and independent displacement/FVG features.
