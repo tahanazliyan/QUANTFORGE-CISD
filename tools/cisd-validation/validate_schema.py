@@ -54,6 +54,11 @@ def main() -> int:
         ("SourceCandleRevision.reject_unknown_with_fabricated_availability", 9, lambda e: e["envelope"].update(availability_basis="UNKNOWN")),
         ("SourceCorrection.reject_observed_without_receipt", 10, lambda e: e["payload"].pop("correction_source_received_time")),
         ("SwingConfirmation.reject_missing_dataset_lineage", 11, lambda e: e["envelope"].pop("dataset_lineage_id")),
+        ("SourceCandleRevision.reject_zero_positive_price", 9, lambda e: e["payload"]["ohlc"].update(open="0")),
+        ("SourceCandleRevision.reject_negative_tick_size", 9, lambda e: e["payload"]["instrument_specification_snapshot"].update(tick_size="-0.00001")),
+        ("SourceCandleRevision.reject_leading_zero_price", 9, lambda e: e["payload"]["ohlc"].update(open="01.1")),
+        ("SourceCandleRevision.reject_trailing_zero_price", 9, lambda e: e["payload"]["ohlc"].update(open="1.10")),
+        ("SourceCandleRevision.reject_exponent_price", 9, lambda e: e["payload"]["ohlc"].update(open="1e-3")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
