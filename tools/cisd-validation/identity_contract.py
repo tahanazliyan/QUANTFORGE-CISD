@@ -34,6 +34,9 @@ EXCLUDED_ENVELOPE_FIELDS = frozenset({
     "event_id", "schema_version", "producer_id", "producer_version",
     "recorded_at", "causation_event_ids", "correlation_id",
 })
+ALLOWED_ENVELOPE_FIELDS = frozenset(
+    REQUIRED_ENVELOPE_FIELDS + OPTIONAL_PROJECTION_FIELDS
+) | EXCLUDED_ENVELOPE_FIELDS
 
 
 class IdentityError(ValueError):
@@ -109,6 +112,9 @@ def build_identity_projection(event: dict[str, Any]) -> dict[str, Any]:
     missing = [field for field in REQUIRED_ENVELOPE_FIELDS if field not in envelope]
     if missing:
         raise IdentityError("REQUIRED_ENVELOPE_FIELD_MISSING:" + ",".join(missing))
+    unknown = sorted(set(envelope) - ALLOWED_ENVELOPE_FIELDS)
+    if unknown:
+        raise IdentityError("UNRECOGNIZED_ENVELOPE_MEMBER:" + ",".join(unknown))
 
     recipe = envelope["identity_recipe_version"]
     if recipe != IDENTITY_RECIPE_VERSION:
