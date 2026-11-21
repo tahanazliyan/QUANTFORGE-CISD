@@ -1,8 +1,8 @@
 # Structural Transition State Machine Contract
 
 - Contract ID: QF-CISD-STRUCTURAL-TRANSITION-001
-- Version: 0.3.0
-- Status: DECIDED BASELINE / RP-01 THROUGH RP-04 INTEGRATED / IMPLEMENTATION PENDING
+- Version: 0.4.0
+- Status: DECIDED BASELINE / RP-01 THROUGH RP-05 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: deterministic, point-in-time structural state transitions for one symbol and one timeframe
 - Dependencies:
@@ -463,3 +463,50 @@ Initialization is non-circular: RP-02 supplies the exact raw break; RP-04 derive
 Observability baseline: at least two distinct eligible confirmed SwingHighs and two distinct eligible confirmed SwingLows in a valid continuous source segment, all available by cutoff. With no accepted controlling transition this supports NEUTRAL; below the floor or with integrity blockers it remains UNKNOWN. The 2+2 floor is a deterministic conservative baseline, not an empirically calibrated optimum. No arbitrary age threshold is introduced; freshness remains RP-06.
 
 Continuation-driven protection replacement, BOS/MSS roles and consumption/re-arm remain RP-05. Freshness/correction lifecycle remains RP-06. JSON Schema/invariants remain RP-07; reference model/tests remain RP-08.
+
+
+## 19. RP-05 normative continuation, BOS, MSS and consumption integration
+
+Decision record: docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md (QF-CISD-RP05-CONTINUATION-ROLES-CONSUMPTION-001 v1.0.0).
+
+RP05-D1 through RP05-D8 are DECIDED.
+
+Continuation selector:
+- Separate versioned continuation_level_selection_policy; never alias raw break-reference or protected-level selection.
+- BULLISH selects a confirmed SwingHigh strictly after the latest accepted controlling/continuation break candle and strictly above the prior controlling bullish break-reference price.
+- BEARISH selects a confirmed SwingLow strictly after the latest accepted controlling/continuation break candle and strictly below the prior controlling bearish break-reference price.
+- Exact symbol/timeframe/source lineage, RP-01 integrity, confirmation and availability-by-cutoff are mandatory.
+- Rank by pivot-candle market time; maximal-time identity ambiguity fails closed; consumed newest eligible candidate has no older-candidate fallback.
+- The BOS source break must reference the exact selected continuation Swing ID.
+
+BOS:
+- Requires a same-direction active state, exact selected continuation level, strict closed-bar close-through, point-in-time eligibility and unused CONTINUATION_BOS purpose in the active state epoch.
+- Emits one immutable BOS role linked to the source StructuralBreakEvent and prior snapshot.
+- Appends a same-direction state snapshot; BOS does not reverse direction and is not MSS.
+
+Protection after BOS:
+- A bullish BOS may replace Protected Low only with a confirmed/available SwingLow strictly after the continuation SwingHigh pivot and before the BOS break candle, and strictly higher than the existing Protected Low.
+- A bearish BOS mirrors this with a SwingHigh strictly lower than the existing Protected High.
+- Newest eligible strengthening anchor wins; ambiguity blocks only the update. If no strengthening anchor exists, retain existing protection and record the reason. Ordinary continuation cannot weaken protection.
+
+MSS:
+- MSS is the role of a strict closed-bar break of the exact active Protected Level against the current direction.
+- Non-protected opposite Swing breaks are counter-directional evidence, not MSS.
+- MSS candidate becomes accepted only when RP-04 opposite protection completeness passes and the canonical opposite transition is accepted. Otherwise preserve candidate evidence, current evaluation is UNKNOWN/pending per RP-04, and Model C2 cannot consume it.
+- Displacement is independent; it is not an MSS predicate. Model C's separate displacement/FVG gates remain unchanged.
+
+Consumption:
+- Append-only, immutable, purpose- and epoch-scoped.
+- Baseline purposes: STRUCTURAL_BREAK_REFERENCE (RP-02), CONTINUATION_BOS, PROTECTED_LEVEL_REVERSAL.
+- Accepted BOS consumes its exact continuation Swing once. Protected-level breach consumes the active protection epoch once even if reversal acceptance is pending.
+- No time/retest/reclaim/candle-count re-arm. A new distinct eligible Swing identity is required.
+- Duplicate replay is idempotent; one break candle selects at most one continuation level/BOS role; same-candle opposing OHLC evidence remains CONFLICTED under RP-03.
+- Shared StructuralBreak/BOS/MSS/HTF transition lineage is counted once as source evidence.
+
+Model C:
+- C1 MSS optional.
+- C2 requires an accepted MSS role matching setup direction, from the H1 canonical stream and linked to the exact accepted transition/snapshot used by the H1 bias gate.
+- Pending MSS candidate, generic raw break or other-timeframe role does not qualify.
+- H4 remains secondary context. MSS is a categorical gate, not an independent evidence vote. No arbitrary MSS recency window; freshness is RP-06.
+
+RP-06 owns freshness, expiry and correction lifecycle. RP-07 owns schemas/invariants. RP-08 owns reference-model implementation and tests.
