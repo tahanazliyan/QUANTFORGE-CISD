@@ -395,19 +395,19 @@ After prerequisite decisions are approved, implement tests for:
 
 ## 15. Blocking Decisions
 
-The following are not resolved by this contract and must be approved before production implementation:
+The following remain unresolved dependencies; technical decisions are owned by their assigned RP packages:
 
-- ST-D1 — Protected-level selection: exact rule for selecting the protected swing, including whether the latest eligible opposite-side swing is sufficient or a qualified leg/sequence is required.
-- ST-D2 — Initialization: minimum swing/break history and whether the first qualifying break can establish direction without a prior directional state.
-- ST-D3 — Continuation: exact conditions for BOS and whether/how a continuation break updates the protected level.
-- ST-D4 — Reversal: whether a protected-level break alone is sufficient for MSS and direction reversal, or whether additional sequence/confirmation evidence is required.
-- ST-D5 — Break consumption/re-arm: whether a source swing is consumed once, how repeated closes behave, and how a new level becomes eligible.
+- ST-D1 — Protected-level selection: DEFERRED TO RP-04.
+- ST-D2 — Initialization/protection completeness: DEFERRED TO RP-04.
+- ST-D3 — Continuation/BOS and protection update: DEFERRED TO RP-05.
+- ST-D4 — Reversal: RP-03 DECIDED the authority predicate (active Protected Level break); exact protected-level identity, initialization and acceptance gates remain DEFERRED TO RP-04. MSS role linkage remains RP-05.
+- ST-D5 — Consumption/re-arm: DEFERRED TO RP-05/RP-06.
 - ST-D6 — Counter-directional breaks: RESOLVED BY RP-03; non-protected opposite Swing breaks are evidence-only and do not reverse controlling direction.
 - ST-D7 — Conflicts/order: PARTIALLY RESOLVED BY RP-03; canonical bar/event-time ordering and same-candle OHLC conflict decided; tick ordering deferred.
-- ST-D8 — Neutral versus Unknown: exact minimum observability and initialization boundary for each state.
-- ST-D9 — Freshness: measurable stale policy and recovery behavior.
-- ST-D10 — Invalidation: correction propagation, protected-level invalidation and state reconstruction policy.
-- ST-D11 — MSS identity: role identity, linkage to StructuralBreakEvent and evidence deduplication.
+- ST-D8 — UNKNOWN/NEUTRAL minimum observability: DEFERRED TO RP-04.
+- ST-D9 — Freshness: DEFERRED TO RP-06.
+- ST-D10 — Invalidation/correction propagation: DEFERRED TO RP-06.
+- ST-D11 — MSS identity/role linkage and evidence deduplication: DEFERRED TO RP-05.
 - ST-D12 — HTF integration: RESOLVED BY RP-03; independent H1/H4 streams, H1 primary Model C gate and H4 secondary context.
 
 RP-03 decisions are recorded in `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md`. Remaining protected-level, initialization, continuation, freshness and correction dependencies are explicitly deferred.
@@ -428,14 +428,14 @@ Current status:
 
 Implementation may begin only after:
 1. Swing and Structural Break dependency decisions are resolved and versioned.
-2. The protected-level, initialization, continuation, reversal and conflict decisions ST-D1 through ST-D12 are explicitly approved.
+2. RP-03 directional-authority decisions are integrated; RP-04/RP-05/RP-06 must resolve their assigned protected-level, initialization, continuation, role and lifecycle dependencies.
 3. The lifecycle and HTF contracts are reconciled with the approved transition semantics.
 4. Event schemas and cross-field invariants are updated.
 5. A pure deterministic reference model and positive/negative/boundary tests are implemented.
 6. Point-in-time, correction and no-lookahead replay tests pass with inspectable local evidence.
 7. Independent review and owner-controlled merge/release/live authorization remain separate from delegated technical decision authority.
 
-Until then, this contract is a research/design proposal only. It does not authorize a production state machine, HTF bias implementation, MSS qualification, or trading behavior.
+This contract is a DECIDED specification baseline for RP-01 through RP-03 scope, not an implemented or empirically validated state machine. Production implementation remains gated by RP-04 through RP-08 and owner-controlled release/live authorization.
 
 
 ## 16. RP-02 selector boundary
