@@ -8,7 +8,8 @@
     "UtcTimestamp": {
       "type": "string",
       "format": "date-time",
-      "description": "Timestamp with explicit UTC designator or offset. Canonical persisted representation is UTC."
+      "pattern": "Z$",
+      "description": "Canonical persisted UTC timestamp with Z designator. Semantic parser must validate calendar correctness and UTC normalization."
     },
     "Price": {
       "type": "number",
@@ -679,6 +680,567 @@
           "type": "string"
         }
       }
+    },
+    "NonEmptyIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque, case-sensitive identifier. Family-specific syntax is validated only when its identity recipe is defined."
+    },
+    "CanonicalDecimal": {
+      "type": "string",
+      "pattern": "^(?:0|-?(?:[1-9][0-9]*)(?:\\.[0-9]*[1-9])?)$",
+      "description": "Canonical base-10 decimal string; no exponent, plus sign, unnecessary leading zeroes, or trailing fractional zeroes. Exact arithmetic is required."
+    },
+    "PositiveCanonicalDecimal": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CanonicalDecimal"
+        },
+        {
+          "not": {
+            "const": "0"
+          }
+        }
+      ],
+      "description": "Canonical decimal string representing a strictly positive value."
+    },
+    "EventId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed EventId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SourceLineageId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed SourceLineageId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SourceObservationId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed SourceObservationId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "CandleRevisionId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed CandleRevisionId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "DatasetLineageId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed DatasetLineageId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ReplayManifestId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ReplayManifestId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SwingId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed SwingId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "StructuralBreakId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed StructuralBreakId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "TransitionSnapshotId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed TransitionSnapshotId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ProtectedLevelId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ProtectedLevelId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "BOSRoleId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed BOSRoleId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "MSSCandidateId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed MSSCandidateId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "MSSRoleId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed MSSRoleId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ConsumptionRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ConsumptionRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "LifecycleRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed LifecycleRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "FreshnessAssessmentId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed FreshnessAssessmentId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "EligibilityDecisionId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed EligibilityDecisionId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "CorrectionRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed CorrectionRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "DependencyEdgeId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed DependencyEdgeId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "InvalidationRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed InvalidationRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ReevaluationRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ReevaluationRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "PolicyId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed PolicyId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ContractId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ContractId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ProducerId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ProducerId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "InstrumentId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed InstrumentId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ReasonCode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ReasonCode alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "CorrelationId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed CorrelationId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SetupDirection": {
+      "type": "string",
+      "enum": [
+        "BULLISH",
+        "BEARISH"
+      ]
+    },
+    "StructuralDirection": {
+      "type": "string",
+      "enum": [
+        "UNKNOWN",
+        "NEUTRAL",
+        "BULLISH",
+        "BEARISH",
+        "CONFLICTED"
+      ]
+    },
+    "LifecycleState": {
+      "type": "string",
+      "enum": [
+        "CANDIDATE",
+        "CONFIRMED",
+        "REJECTED",
+        "SUPERSEDED",
+        "INVALIDATED"
+      ]
+    },
+    "FreshnessState": {
+      "type": "string",
+      "enum": [
+        "FRESH",
+        "STALE",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "EligibilityDecision": {
+      "type": "string",
+      "enum": [
+        "ELIGIBLE",
+        "INELIGIBLE",
+        "PENDING"
+      ]
+    },
+    "AvailabilityBasis": {
+      "type": "string",
+      "enum": [
+        "OBSERVED_RECEIPT",
+        "SIMULATED_BAR_CLOSE",
+        "UNKNOWN"
+      ]
+    },
+    "ReplayMode": {
+      "type": "string",
+      "enum": [
+        "AS_KNOWN_AT_TIME",
+        "CORRECTED_DATASET"
+      ]
+    },
+    "ConsumptionPurpose": {
+      "type": "string",
+      "enum": [
+        "STRUCTURAL_BREAK_REFERENCE",
+        "CONTINUATION_BOS",
+        "PROTECTED_LEVEL_REVERSAL"
+      ]
+    },
+    "ContractReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "contract_version"
+      ],
+      "properties": {
+        "contract_id": {
+          "$ref": "#/$defs/ContractId"
+        },
+        "contract_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "PolicyReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "policy_version"
+      ],
+      "properties": {
+        "policy_id": {
+          "$ref": "#/$defs/PolicyId"
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "SourceLineageReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_lineage_id"
+      ],
+      "properties": {
+        "source_lineage_id": {
+          "$ref": "#/$defs/SourceLineageId"
+        }
+      }
+    },
+    "DatasetLineageReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_lineage_id"
+      ],
+      "properties": {
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        }
+      }
+    },
+    "ReplayManifestReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replay_manifest_id"
+      ],
+      "properties": {
+        "replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        }
+      }
+    },
+    "InstrumentIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument_id"
+      ],
+      "properties": {
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId"
+        },
+        "display_symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "specification_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Canonical instrument identity; display_symbol is descriptive and is not an identity key."
+    },
+    "EventType": {
+      "type": "string",
+      "enum": [
+        "SOURCE_CANDLE_REVISION",
+        "SOURCE_CORRECTION",
+        "SWING_CONFIRMATION",
+        "STRUCTURAL_BREAK",
+        "STRUCTURAL_TRANSITION_SNAPSHOT",
+        "BOS_ROLE",
+        "MSS_CANDIDATE",
+        "MSS_ROLE_ACCEPTED",
+        "CONSUMPTION_RECORDED",
+        "LIFECYCLE_TRANSITION",
+        "FRESHNESS_ASSESSMENT",
+        "CONSUMER_ELIGIBILITY_DECISION",
+        "DEPENDENCY_EDGE_RECORDED",
+        "INVALIDATION_RECORDED",
+        "REEVALUATION_RECORDED",
+        "REPLAY_MANIFEST",
+        "SOURCE_HEALTH_ASSESSMENT",
+        "SOURCE_RECOVERY_RECONCILIATION"
+      ]
+    },
+    "EventEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "identity_recipe_version",
+        "schema_version",
+        "semantic_contract_id",
+        "semantic_contract_version",
+        "producer_id",
+        "producer_version",
+        "recorded_at",
+        "availability_basis"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "event_type": {
+          "$ref": "#/$defs/EventType"
+        },
+        "identity_recipe_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_contract_id": {
+          "$ref": "#/$defs/ContractId"
+        },
+        "semantic_contract_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyReference"
+          },
+          "uniqueItems": true
+        },
+        "producer_id": {
+          "$ref": "#/$defs/ProducerId"
+        },
+        "producer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_basis": {
+          "$ref": "#/$defs/AvailabilityBasis"
+        },
+        "source_lineage_id": {
+          "$ref": "#/$defs/SourceLineageId"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        },
+        "replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        },
+        "causation_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventId"
+          },
+          "uniqueItems": true
+        },
+        "correlation_id": {
+          "$ref": "#/$defs/CorrelationId"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "OBSERVED_RECEIPT"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "availability_time"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Common immutable event metadata. Payload-specific market timestamps remain in payloads; no mutable universal status is permitted."
     }
   },
   "oneOf": [
