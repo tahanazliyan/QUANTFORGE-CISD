@@ -695,3 +695,70 @@ Required reference-model and validator coverage:
 - Draft 2020-12 composition and final object closure are tested, including `unevaluatedProperties` behavior.
 
 Status: ARCHITECTURE DECIDED / REFERENCE MODEL NOT_IMPLEMENTED / TESTS NOT_CREATED / VALIDATION NOT_EXECUTED.
+
+
+## WP-RM-21 — Common Primitives, Typed IDs & Legacy Compatibility
+
+**Status:** TEST DESIGN SPECIFIED / REFERENCE MODEL NOT IMPLEMENTED / TESTS NOT CREATED
+
+**Source decision record:** `docs/04_SCHEMAS/RP07_COMMON_PRIMITIVES_AND_TYPED_IDENTIFIERS.md`
+**Coverage target:** RP-07 Phase 3 common types, envelope prerequisites and legacy compatibility.
+
+Required deterministic test families:
+
+1. **Enum domain separation**
+   - SetupDirection accepts only BULLISH/BEARISH.
+   - StructuralDirection accepts only UNKNOWN/NEUTRAL/BULLISH/BEARISH/CONFLICTED.
+   - LifecycleState accepts only CANDIDATE/CONFIRMED/REJECTED/SUPERSEDED/INVALIDATED.
+   - FreshnessState accepts only FRESH/STALE/UNKNOWN/NOT_APPLICABLE.
+   - EligibilityDecision accepts only ELIGIBLE/INELIGIBLE/PENDING.
+   - CONSUMED, EXPIRED, STALE, and ELIGIBLE are rejected in the wrong domains.
+   - Legacy Direction remains BULLISH/BEARISH.
+
+2. **Availability and replay**
+   - OBSERVED_RECEIPT requires an observed availability timestamp.
+   - SIMULATED_BAR_CLOSE requires explicit assumption provenance.
+   - UNKNOWN cannot carry a fabricated timestamp or pass point-in-time eligibility.
+   - Replay mode is only AS_KNOWN_AT_TIME or CORRECTED_DATASET.
+   - Live/forward lineage is not accepted as a historical replay mode.
+   - Corrected and as-known lineage references cannot be interchanged.
+
+3. **Canonical timestamps**
+   - UTC Z representation is accepted.
+   - Offset-bearing timestamps are rejected from canonical persisted records or normalized before persistence.
+   - Invalid calendar dates and malformed timestamps are rejected by semantic parsing even when schema format assertion is disabled.
+   - Recorded time is never substituted for source availability.
+
+4. **Canonical decimal and price**
+   - Canonical decimal lexical forms are accepted; exponent notation, leading plus, unnecessary leading zeroes and trailing fractional zeroes are rejected.
+   - Exact tick alignment succeeds/fails at decimal boundaries without binary epsilon.
+   - Legacy numeric Price remains valid only in the legacy payload branch.
+   - New domain payloads reject numeric JSON prices where canonical decimal strings are required.
+
+5. **Typed identifiers**
+   - Each typed alias rejects empty strings.
+   - Provider-issued source IDs remain representable without SHA-256 prefix requirements.
+   - Derived IDs are checked against their family-specific full-digest identity recipe by semantic validation.
+   - Same ID with a different canonical identity projection/payload is quarantined as an identity conflict.
+
+6. **Typed references and envelope prerequisites**
+   - Contract/policy references require exact ID and version.
+   - Derived records require dataset lineage.
+   - Replay-derived records require replay manifest and dataset lineage.
+   - Source-ingestion records do not fabricate replay manifests.
+   - Envelope has no mutable universal status/lifecycle_state.
+   - Causation/correlation metadata does not satisfy typed dependency-edge requirements.
+
+7. **Legacy compatibility**
+   - The nine legacy root branches remain individually valid with their existing required fields and enums.
+   - No legacy record is forced to provide event_type, envelope, payload, producer, source lineage, replay manifest or historical receipt time when absent.
+   - Legacy numeric Price and Direction semantics remain unchanged.
+   - A legacy payload cannot be silently interpreted as a new tagged domain event.
+
+8. **Draft 2020-12 composition**
+   - Exact event_type-to-payload mapping is enforced for new records.
+   - Unknown event_type and mismatched payload fail.
+   - $ref/oneOf/allOf/if-then-else/unevaluatedProperties interactions are tested with positive and negative fixtures.
+   - Unknown properties are rejected at the intended envelope and payload boundaries without accidentally rejecting valid composed properties.
+
+**Execution status:** No tests created or run in this phase. Schema validator and semantic validator remain pending.
