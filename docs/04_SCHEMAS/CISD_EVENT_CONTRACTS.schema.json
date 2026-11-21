@@ -687,12 +687,12 @@
     },
     "CanonicalDecimal": {
       "type": "string",
-      "pattern": "^(?:0|-?0\\\\.[0-9]*[1-9]|-?[1-9][0-9]*(?:\\\\.[0-9]*[1-9])?)$",
+      "pattern": "^(?:0|-?0\\.[0-9]*[1-9]|-?[1-9][0-9]*(?:\\.[0-9]*[1-9])?)$",
       "description": "Canonical base-10 decimal string; no exponent, plus sign, unnecessary leading zeroes, or trailing fractional zeroes. Exact arithmetic is required."
     },
     "PositiveCanonicalDecimal": {
       "type": "string",
-      "pattern": "^(?:0\\\\.[0-9]*[1-9]|[1-9][0-9]*(?:\\\\.[0-9]*[1-9])?)$",
+      "pattern": "^(?:0\\.[0-9]*[1-9]|[1-9][0-9]*(?:\\.[0-9]*[1-9])?)$",
       "description": "Canonical base-10 decimal string representing a strictly positive value; no sign, exponent, unnecessary leading zeroes, or trailing fractional zeroes."
     },
     "EventId": {
