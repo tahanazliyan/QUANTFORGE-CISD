@@ -1,8 +1,9 @@
 # CISD Event Contract Invariants
 
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: DRAFT / NOT_APPROVED
 - Companion schema: CISD_EVENT_CONTRACTS.schema.json
+- RP-07 domain payload decision: docs/04_SCHEMAS/RP07_PHASE_4B_SOURCE_AND_SWING_PAYLOAD_CONTRACTS.md
 - Source specification: docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md
 
 JSON Schema validates object shape and primitive constraints. The following cross-field, temporal, and domain invariants require application-level validators and deterministic tests. A schema-valid object is not automatically a semantically valid trading event.
@@ -112,18 +113,72 @@ Note: The exact strict/inclusive boundary convention for a close exactly equal t
 
 ## 10. Global Temporal and Lineage Invariants
 
-1. Every event has an event time and an availability time; these are not interchangeable.
+1. Every event family declares its applicable market/event-time fields in its typed payload; availability time is separate and is not interchangeable with market time. The common envelope does not invent a universal event_time.
 2. No decision may consume an event before its availability time.
 3. Parent Setup lineage must be acyclic.
 4. Child events must not silently change parent identity after creation.
 5. Duplicate event detection must be deterministic for identical source data and configuration.
 6. A later event may invalidate or supersede an earlier candidate but must not rewrite the earlier event record.
 7. All timestamps are normalized to UTC for persistence; original source timezone metadata may be retained separately.
-8. Floating-point comparisons use symbol tick-size normalization or a documented numeric tolerance.
+8. Legacy numeric payloads retain their explicit compatibility semantics. New source/structural domain prices use canonical decimal strings and exact decimal/tick arithmetic; binary floating-point epsilon is prohibited.
 9. Every rejection and invalid state must preserve machine-readable reason codes.
 10. A valid event contract does not authorize a trade; Risk Authorization and Execution contracts remain separate.
 
-## 11. Required Validator Test Families
+## 11. SOURCE_CANDLE_REVISION
+
+1. Logical candle identity is the exact tuple of source/feed identity, canonical instrument identity, timeframe and bar open time.
+2. A source revision is immutable. A material OHLC or instrument-specification change creates a new revision; overwrite is prohibited.
+3. Exactly one revision identity form is present: provider-issued revision ID or locally assigned monotonic observation revision.
+4. Bar open time precedes bar close time, and both boundaries conform to the referenced versioned market/session calendar.
+5. A revision used by Swing confirmation must represent a closed candle; forming/current bars are ineligible.
+6. OHLC envelope relations are exact: High >= max(Open, Close), Low <= min(Open, Close), and High >= Low.
+7. Every OHLC price and tick size is a canonical positive decimal; tick alignment is checked against the historical instrument-specification snapshot using exact decimal arithmetic.
+8. Content hash recomputes from the contract-defined canonical revision content. Identical logical key/revision/hash is idempotent; conflicting content under the same immutable identity is quarantined.
+9. OBSERVED_RECEIPT requires envelope availability_time and payload source_received_time. SIMULATED_BAR_CLOSE requires explicit availability_assumption_ref. UNKNOWN must not carry fabricated availability_time or pass point-in-time eligibility.
+10. Source/feed, instrument, timeframe, calendar and source-lineage references must resolve consistently.
+
+## 12. SOURCE_CORRECTION
+
+1. Original and corrected revision IDs are distinct and resolve to the same logical candle key and source/feed lineage.
+2. Original and corrected content hashes differ for a material correction.
+3. The corrected revision exists as a separately persisted immutable source revision.
+4. Correction reason and provenance are required and resolvable; untrusted or ambiguous corrections are quarantined.
+5. OBSERVED_RECEIPT requires the correction's observed receipt timestamp and envelope availability; availability cannot be backdated.
+6. A correction never mutates the original source revision, prior Swing, structural event, qualification, decision or consumption record.
+7. Directly affected Swing windows are identified by exact source revision membership. Only actual dependent descendants whose predicate inputs changed are invalidated/re-evaluated.
+8. Corrected-dataset outputs use a distinct dataset/replay lineage; AS_KNOWN_AT_TIME history remains reproducible.
+9. Missing, cyclic or ambiguous dependency lineage fails closed for the affected projection boundary; unrelated descendants are not invalidated by time-range heuristics.
+
+## 13. SWING_CONFIRMATION
+
+1. The source window contains exactly seven unique candle revision IDs in canonical market-time order: three left, pivot, three right.
+2. The pivot is exactly the fourth source-window member (zero-based index 3); left and right confirmation counts are each exactly three.
+3. All seven revisions resolve to the same canonical instrument, timeframe, source lineage and dataset context.
+4. All seven bars are closed, valid, strictly ordered and contiguous under the referenced versioned market/session calendar. Legitimate market closures are not gaps.
+5. The pivot time is the pivot candle close time. Confirmation time is the close time of the third right-side candle.
+6. SwingHigh requires a unique strict maximum High across all seven candles. SwingLow requires a unique strict minimum Low across all seven candles.
+7. An equal High rejects only SwingHigh; an equal Low rejects only SwingLow. High and Low predicates are independent.
+8. One outside candle may produce two Swing records with distinct IDs and shared source-window identity. OHLC does not establish intrabar order.
+9. Pivot price must equal the pivot revision's High for SWING_HIGH or Low for SWING_LOW, using canonical decimal representation and exact tick alignment.
+10. Event availability is no earlier than confirmation time, every required source revision's availability and completion of the actual evaluation.
+11. A repaired window appends a new evaluation/result; it does not mutate the earlier incomplete/rejected result or backdate availability.
+12. A source correction creates corrected-lineage Swing evidence and does not rewrite the original as-known Swing.
+
+## 14. Tagged Domain Event Envelope
+
+1. Every new domain record contains exactly an envelope and its typed payload.
+2. event_type is a required, case-sensitive discriminator and selects exactly one corresponding payload schema.
+3. Unknown event types and event-type/payload mismatches fail closed.
+4. Envelope and payload reject undeclared properties at their respective closed boundaries.
+5. OBSERVED_RECEIPT requires availability_time; source revision/correction records also require their corresponding payload receipt timestamp.
+6. SIMULATED_BAR_CLOSE requires availability_time and a versioned availability_assumption_ref. It is a research assumption, not evidence of historical receipt.
+7. UNKNOWN omits availability_time and cannot satisfy point-in-time eligibility.
+8. Derived Swing records require source_lineage_id and dataset_lineage_id. Source ingestion/correction records require source lineage and do not fabricate replay manifests.
+9. recorded_at is persistence time and cannot replace source receipt, market time or availability.
+10. The envelope contains no mutable universal status or lifecycle_state. Lifecycle, freshness, eligibility and consumption remain separate append-only facts.
+11. The nine legacy root records remain independently valid and are not backfilled with unobserved envelope metadata.
+
+## 15. Required Validator Test Families
 
 - OHLC envelope and tick alignment.
 - Candle classification and doji boundaries.
@@ -135,7 +190,10 @@ Note: The exact strict/inclusive boundary convention for a close exactly equal t
 - ATR point-in-time calculation and missing data.
 - Displacement ratio and body thresholds.
 - FVG geometry, ordering and three-bar post-CISD window.
-- Swing three-right-bar availability.
+- Swing strict unique-extreme geometry, exact seven-revision window, dual-pivot identity, calendar continuity and availability ordering.
+- Source revision immutability, revision identity alternatives, exact decimal/tick alignment and content-hash integrity.
+- Source correction same-logical-key checks, provenance, no-backdating and dependency-scoped invalidation.
+- Domain-event discriminator/payload matching, availability-basis conditionals, dataset/source lineage and legacy compatibility.
 - HTF bias freshness and alignment.
 - Model A/B/C1/C2 required-evidence matrix.
 - Parent lineage acyclicity and immutable event history.
