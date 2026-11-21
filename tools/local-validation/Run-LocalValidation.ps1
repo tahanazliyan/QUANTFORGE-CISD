@@ -14,8 +14,22 @@ if (-not $SkipSync) {
 }
 
 $PythonCommand = Get-Command python -ErrorAction SilentlyContinue
-if (-not $PythonCommand) { throw "Python was not found in PATH." }
-$PythonPath = $PythonCommand.Source
+$GlobalPythonPath = if ($PythonCommand) { $PythonCommand.Source } else { $null }
+
+# Prefer the dedicated schema-validation virtual environment when present.
+# Never install packages automatically and never alter global Python packages.
+$SchemaVenvPython = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\schema-venv\Scripts\python.exe"
+if (Test-Path -LiteralPath $SchemaVenvPython -PathType Leaf) {
+    $PythonPath = $SchemaVenvPython
+    $PythonEnvironment = "ISOLATED_SCHEMA_VENV"
+}
+elseif ($GlobalPythonPath) {
+    $PythonPath = $GlobalPythonPath
+    $PythonEnvironment = "PATH_PYTHON"
+}
+else {
+    throw "Python was not found in PATH and the isolated schema virtual environment does not exist."
+}
 
 $SchemaValidator = Join-Path $RepoPath "tools\cisd-validation\validate_schema.py"
 $SchemaRequirements = Join-Path $RepoPath "tools\cisd-validation\requirements-schema.txt"
@@ -28,6 +42,8 @@ if (-not (Test-Path -LiteralPath $SchemaRequirements -PathType Leaf)) {
 
 $CollectedOutput = @()
 $CollectedOutput += "=== QUANTFORGE CISD SCHEMA VALIDATION ==="
+$CollectedOutput += "Python: $PythonPath"
+$CollectedOutput += "PythonEnvironment: $PythonEnvironment"
 
 $DependencyOutput = & $PythonPath -c "import jsonschema; print('jsonschema dependency available')" 2>&1
 $DependencyExit = $LASTEXITCODE
