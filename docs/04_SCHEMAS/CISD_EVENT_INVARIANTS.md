@@ -254,3 +254,75 @@ Note: The exact strict/inclusive boundary convention for a close exactly equal t
 5. Duplicate consumption is idempotent; one object may be consumed for distinct purposes when each predicate passes.
 6. No time/retest/reclaim/repeated-close/manual re-arm; a new eligible Swing identity is required.
 7. Corrections do not erase history; corrected replay uses separate consumption lineage.
+
+
+## 20. LIFECYCLE_TRANSITION
+
+1. Lifecycle is an append-only fact scoped to one exact subject reference.
+2. LifecycleState is limited to CANDIDATE, CONFIRMED, REJECTED, SUPERSEDED and INVALIDATED.
+3. EXPIRED, CONSUMED, STALE and ELIGIBLE are not lifecycle states.
+4. A first state may have no predecessor; every later transition links the exact predecessor lifecycle record and prior state.
+5. Permitted transitions are validated by the subject-family lifecycle contract and exact policy version; no universal state machine is inferred.
+6. SUPERSEDED is not deletion. INVALIDATED requires a causal invalidation record.
+7. A correction or conflict appends new lifecycle/invalidation facts; it never rewrites prior history.
+
+## 21. FRESHNESS_ASSESSMENT
+
+1. Freshness is independent of lifecycle and eligibility.
+2. FreshnessState is limited to FRESH, STALE, UNKNOWN and NOT_APPLICABLE.
+3. Every assessment binds one subject, exact cutoff, assessment time, versioned policy and the exact evidence IDs considered.
+4. No numeric TTL, bar-count threshold, heartbeat interval or latency SLO is implied by this contract.
+5. FRESH/STALE conclusions require a resolvable versioned policy; missing policy/evidence or UNKNOWN availability cannot be promoted to FRESH.
+6. UNKNOWN is not STALE. NOT_APPLICABLE requires an explicit reason.
+7. A later observation or policy version creates a new assessment; it cannot rewrite an earlier point-in-time assessment.
+
+## 22. CONSUMER_ELIGIBILITY_DECISION
+
+1. Eligibility is specific to one consumer, subject/evidence set, policy version and evaluation cutoff.
+2. EligibilityDecision is limited to ELIGIBLE, INELIGIBLE and PENDING.
+3. Every evidence reference must resolve in the declared dataset/replay lineage and have been available by the decision cutoff.
+4. UNKNOWN availability, unresolved lineage, ambiguous dependencies or missing required freshness evidence fail closed and cannot produce ELIGIBLE.
+5. PENDING denotes an unresolved prerequisite; it is not a substitute for a known failed/invalid condition.
+6. INELIGIBLE and PENDING decisions include reason codes.
+7. C1/C2 decisions bind the exact H1 structural snapshot/evidence. C2 additionally binds the exact accepted direction-matched H1 MSS and the H1 transition used by bias. H4 remains secondary context and is not a default veto.
+8. Model A/B do not acquire a new mandatory HTF gate through generic eligibility.
+9. Eligibility is not trade, risk, order or AutoTrading authorization.
+
+## 23. DEPENDENCY_EDGE_RECORDED
+
+1. Each edge represents one direct dependency between two uniquely resolvable typed records.
+2. Direct edges are append-only; transitive closure is computed and is not fabricated as direct edges.
+3. The dependency graph is acyclic within each dataset/replay lineage.
+4. Self-edges, conflicting duplicate edges, unresolved endpoints, incompatible lineage and cycles are rejected/quarantined.
+5. Upstream evidence must be causally available before the downstream evaluation cutoff.
+6. EventEnvelope causation/correlation metadata does not replace typed dependency edges.
+
+## 24. INVALIDATION_RECORDED
+
+1. Invalidation identifies one exact target, one causal record and the dependency-edge path proving impact.
+2. Invalidation propagates only through proven dependency descendants whose predicate inputs are actually affected.
+3. Unrelated descendants are not invalidated by time range, symbol or timeframe heuristics.
+4. The original record is never deleted or rewritten.
+5. Invalidation time/availability cannot be backdated.
+6. STALE does not imply INVALIDATED.
+7. Missing, cyclic or ambiguous dependency paths block the affected projection boundary; they do not authorize global invalidation.
+
+## 25. REEVALUATION_RECORDED
+
+1. Reevaluation is a separate append-only record linked to an explicit trigger and exact target set.
+2. Prior result/decision IDs remain immutable and resolvable.
+3. New results use the correct dataset/replay lineage and cannot backdate availability.
+4. Only causally affected descendants are reevaluated.
+5. Supersession is explicit; a reevaluation record alone does not assert eligibility or correctness.
+6. Duplicate delivery is idempotent; conflicting immutable identity/payload is quarantined.
+
+## 26. REPLAY_MANIFEST
+
+1. ReplayMode is limited to AS_KNOWN_AT_TIME and CORRECTED_DATASET; LIVE_FORWARD is not a replay mode.
+2. AS_KNOWN_AT_TIME uses only source revisions and evidence available by its declared historical cutoff.
+3. CORRECTED_DATASET declares its exact correction/revision basis and uses a distinct dataset lineage.
+4. Corrected replay never rewrites or reuses as-known event identity, decision history or consumption lineage.
+5. A changed cutoff, source revision set, correction set, contract or policy version creates a new immutable manifest.
+6. Replay-derived records reference the exact manifest and output dataset lineage; source ingestion records do not fabricate replay manifests.
+7. Simulated bar-close availability remains an explicit assumption, not proof of historical receipt.
+8. Identical canonical source revisions, manifest inputs and contract/policy versions must replay deterministically.
