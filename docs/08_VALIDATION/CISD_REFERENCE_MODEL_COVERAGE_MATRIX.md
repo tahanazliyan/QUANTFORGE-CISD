@@ -890,3 +890,34 @@ Seven positive fixtures and eight negative schema probes were added for Phase 4D
 The report-capture workflow is now standardized in `tools/local-validation/Run-SchemaValidationWithClipboard.ps1`: synchronize the approved branch, run the isolated validator, write a report under LocalAppData, and copy that same report to Clipboard. This is an operational convenience, not semantic-validation evidence.
 
 **Remaining:** cross-record semantic validator and coherent multi-event fixtures are NOT_IMPLEMENTED / NOT_RUN; reference-model integration and MQL5 source/compile remain separate gates.
+
+
+## WP-RM-26 — RP-07 Phase 4E Cross-Record Semantic Validator
+
+**Decision source:** `docs/04_SCHEMAS/RP07_PHASE_4E_CROSS_RECORD_SEMANTIC_VALIDATION_CONTRACT.md` v0.1.0.
+
+**Implementation artifacts:**
+- `tools/cisd-validation/validate_semantics.py`
+- `tools/cisd-validation/semantic_smoke_bundle.json`
+- `tools/cisd-validation/test_validate_semantics.py`
+- `tools/local-validation/Run-LocalValidation.ps1`
+- `tools/local-validation/Run-SchemaValidationWithClipboard.ps1`
+
+**Authored implementation coverage:**
+- strict duplicate-key/non-finite JSON parsing and schema prerequisite;
+- closed event-type to typed-domain-ID registry;
+- duplicate/conflicting event and domain-record identity detection;
+- typed reference resolution, type mismatch, ambiguity and cross-dataset rejection;
+- canonical UTC and availability/recorded-time ordering;
+- point-in-time evidence cutoff and UNKNOWN availability rejection;
+- lifecycle predecessor/state continuity, branch/cycle detection and invalidation cause presence;
+- freshness evidence and ELIGIBLE decision consistency;
+- dependency self-edge, temporal ordering, cycle and ordered invalidation path checks;
+- reevaluation trigger/target/invalidation reference checks;
+- as-known/corrected replay manifest output/input lineage checks.
+
+**Unit-test inventory:** nine authored tests currently cover the coherent positive bundle, missing typed reference, UNKNOWN availability, dependency cycle, stale freshness under ELIGIBLE, lifecycle predecessor mismatch, duplicate domain identity, replay output-lineage mismatch, and deterministic finding ordering.
+
+**Execution status:** CREATED / INTEGRATED / NOT YET EXECUTED ON TARGET WINDOWS. No Phase 4E semantic validation pass is claimed. The coherent bundle and unit tests must be run through the Clipboard helper and the full report inspected before this entry can be upgraded.
+
+**Explicit exclusions:** RFC 8785/JCS and SHA-256 identity recomputation; full RP-01 Swing window and source-correction semantics; RP-02/RP-04 structural selection; RP-03 transition authority; RP-05 BOS/MSS/consumption epoch correctness; strategy C1/C2 qualification; MQL5 compile, Strategy Tester, broker execution and trading authorization remain separate gates.
