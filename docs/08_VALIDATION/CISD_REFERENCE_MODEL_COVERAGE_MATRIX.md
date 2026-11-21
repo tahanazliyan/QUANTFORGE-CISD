@@ -874,3 +874,19 @@ Schema structure currently reports 103 definitions, 16 tagged domain-event branc
 Seven positive fixtures and eight negative schema probes were added for Phase 4D. The combined fixture suite now contains 31 positive records and 39 negative probes.
 
 **Execution status:** Phase 4D Draft 2020-12 meta-validation and fixture execution are PENDING on the user's isolated Windows environment. The structural scan is not a substitute for the validator. Cross-record semantic validator and reference-model tests remain NOT_IMPLEMENTED / NOT_RUN.
+
+
+## WP-RM-25 — RP-07 Phase 4D Local Schema Validation Evidence
+
+**Evidence source:** user-executed Windows validation report, 2026-11-21.
+
+- Isolated interpreter: `%LOCALAPPDATA%\\QUANTFORGE-CISD\\schema-venv\\Scripts\\python.exe`.
+- Schema definitions: 103.
+- Positive fixtures accepted: 31/31.
+- Negative probes rejected: 39/39.
+- Validator exit code: 0.
+- Result: `SCHEMA_VALIDATION_PASSED`.
+
+The report-capture workflow is now standardized in `tools/local-validation/Run-SchemaValidationWithClipboard.ps1`: synchronize the approved branch, run the isolated validator, write a report under LocalAppData, and copy that same report to Clipboard. This is an operational convenience, not semantic-validation evidence.
+
+**Remaining:** cross-record semantic validator and coherent multi-event fixtures are NOT_IMPLEMENTED / NOT_RUN; reference-model integration and MQL5 source/compile remain separate gates.
