@@ -304,7 +304,7 @@ Schema validity is necessary but never sufficient for semantic validity or consu
 - Envelope/payload boundary: DECIDED.
 - Event type versus event identity: DECIDED.
 - Schema version versus semantic contract/policy version: DECIDED.
-- Deterministic identity approach: DECIDED as architecture; implementation pending.
+- Deterministic identity approach: DECIDED as architecture; exact recipe 1.0.0 projection specified in RP-07 Phase 4F; implementation pending.
 - Availability basis and replay lineage placement: DECIDED.
 - Causation/correlation versus dependency graph: DECIDED.
 - Mutable universal status prohibited: DECIDED.
