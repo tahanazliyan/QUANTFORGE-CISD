@@ -446,3 +446,20 @@ RP-02 resolves only the raw StructuralBreak reference. The Structural Transition
 ## 17. RP-03 normative authority integration
 
 RP-03 decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-CISD-RP03-DIRECTIONAL-AUTHORITY-001 v1.0.0). Structural Transition is the sole per-symbol/timeframe directional authority. HTF Bias projects the exact immutable StructuralTransitionSnapshot. The directional domain is UNKNOWN/NEUTRAL/BULLISH/BEARISH/CONFLICTED; lifecycle, freshness and consumer eligibility are separate domains. Counter-directional breaks of non-protected swings do not reverse direction. Accepted reversal requires an active Protected Level break under RP-04 identity/acceptance gates. Same-candle opposing OHLC events are CONFLICTED; no intrabar order is inferred. H1 is the mandatory Model C1/C2 direction gate; H4 is secondary context and does not replace or veto H1 by default.
+
+
+## 18. RP-04 normative protected structure and initialization integration
+
+Decision record: docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md (QF-CISD-RP04-PROTECTED-STRUCTURE-001 v1.0.0).
+
+RP04-D1 through RP04-D8 are DECIDED. A Protected Level is the confirmed opposite-side Swing anchoring the structural leg from which the exact controlling break was launched. It is selected only from the strict interval after the broken source Swing pivot candle and before the break candle, using the newest eligible pivot-time candidate with confirmation and availability no later than the evaluation cutoff.
+
+For a bullish break, select SwingLow; for a bearish break, select SwingHigh. Candidate source lineage must match the exact symbol/timeframe/replay stream. Ambiguity, missing candidates, late availability or invalid source evidence fail closed. No fallback, visual ranking, ATR/body filter or raw/continuation selector reuse is permitted.
+
+A directional state requires a complete active protection anchor: BULLISH -> one Protected Low; BEARISH -> one Protected High. A break without a complete anchor remains a pending protection evaluation and yields UNKNOWN, not an unprotected directional state. If an active Protected Level is broken but the opposite anchor is incomplete, the current evaluation becomes UNKNOWN while prior snapshots remain immutable. No new directional enum is introduced.
+
+Initialization is non-circular: RP-02 supplies the exact raw break; RP-04 derives its anchor from the bounded pre-break interval; only then may the state machine publish a controlling direction.
+
+Observability baseline: at least two distinct eligible confirmed SwingHighs and two distinct eligible confirmed SwingLows in a valid continuous source segment, all available by cutoff. With no accepted controlling transition this supports NEUTRAL; below the floor or with integrity blockers it remains UNKNOWN. The 2+2 floor is a deterministic conservative baseline, not an empirically calibrated optimum. No arbitrary age threshold is introduced; freshness remains RP-06.
+
+Continuation-driven protection replacement, BOS/MSS roles and consumption/re-arm remain RP-05. Freshness/correction lifecycle remains RP-06. JSON Schema/invariants remain RP-07; reference model/tests remain RP-08.
