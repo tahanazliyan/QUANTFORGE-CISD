@@ -1,8 +1,8 @@
 # Market Structure Event Lifecycle Contract
 
 - Contract ID: QF-CISD-MSTRUCT-LIFECYCLE-001
-- Version: 0.1.0
-- Status: PROPOSED / NOT_APPROVED
+- Version: 0.2.0
+- Status: DECIDED BASELINE / RP-01 THROUGH RP-06 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: lifecycle, dependency lineage, temporal eligibility, consumption, supersession and invalidation of market-structure evidence
 - Related:
@@ -390,3 +390,51 @@ Current status:
 - Tests for this contract: NOT_CREATED.
 - Local test execution: NOT_EXECUTED.
 - MQL5 implementation: NOT_STARTED.
+
+
+## 16. RP-06 normative lifecycle, freshness, correction and replay baseline
+
+Decision authority: `docs/04_SCHEMAS/RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md` (QF-CISD-RP06-LIFECYCLE-FRESHNESS-REPLAY-001 v1.0.0). This section is normative and supersedes conflicting lifecycle/freshness/correction/replay proposals in earlier sections. Earlier text remains for audit history.
+
+### 16.1 Three independent dimensions
+
+Record lifecycle, freshness assessment and consumer eligibility are distinct typed dimensions:
+- Lifecycle: CANDIDATE, CONFIRMED, REJECTED, SUPERSEDED, INVALIDATED.
+- Freshness: FRESH, STALE, UNKNOWN, NOT_APPLICABLE.
+- Consumer eligibility: ELIGIBLE, INELIGIBLE, PENDING.
+
+Consumption is a separate append-only purpose/epoch-scoped fact under RP-02/RP-05, not a lifecycle replacement. EXPIRED is not a universal lifecycle state. Directional states remain governed exclusively by RP-03.
+
+### 16.2 Freshness
+
+Freshness is evaluated at a declared cutoff under a versioned policy scoped by source, instrument, timeframe, evidence class and consumer. No global numeric TTL or bar-count is approved. Missing/unapproved policy or threshold yields UNKNOWN freshness and fail-closed eligibility wherever freshness is required. STALE does not mean historically false or INVALIDATED.
+
+### 16.3 Correction and dependency propagation
+
+Corrections append new source revisions and cause records. They never mutate original candles/events/decisions. Propagation follows exact, explicit, acyclic dependency edges and affects only actual descendants whose predicate inputs changed. Preserve unaffected branches. Missing/cyclic/ambiguous lineage quarantines the affected projection boundary and blocks new consumers. RP-05 consumption history is preserved; corrected replay builds a separate consumption lineage.
+
+### 16.4 Supersession versus invalidation
+
+SUPERSEDED means replaced for a defined projection/scope and preserves historical validity. INVALIDATED requires a verified correction or approved integrity cause and exact causal lineage. A later opposing break, BOS, MSS, Swing or HTF snapshot is not by itself invalidation.
+
+### 16.5 Replay and late data
+
+Replay modes are AS_KNOWN_AT_TIME and CORRECTED_DATASET. Both require immutable manifests containing source revisions/hashes, availability basis, cutoffs, calendar, contract/policy/code versions and deterministic ordering. Corrected replay never overwrites as-known replay. Late data cannot qualify an earlier cutoff or rewrite an earlier decision. UNKNOWN historical availability cannot be represented as observed receipt.
+
+### 16.6 Consumer eligibility
+
+Universal eligibility requires point-in-time availability, source integrity, compatible lineage, no required invalidated dependency, and passing/assessable required freshness. Model A/B do not acquire an H1/H4 gate. Model C1 requires eligible canonical H1 bias; Model C2 additionally requires exact accepted direction-matched H1 MSS linked to the H1 transition used by its bias gate. H4 remains secondary context and cannot substitute or veto by default. Numeric thresholds remain DEFERRED; unknown required freshness fails closed.
+
+### 16.7 Source outage and recovery
+
+Partial/-1/not-ready/unsynchronized MT5 history is DATA_UNAVAILABLE/PENDING, not an empty market. Suspend dependent new qualifications, reacquire and reconcile history, quarantine conflicts, append repaired revisions with actual availability, recompute affected descendants in a distinct evaluation lineage, and restore eligibility only after complete synchronization and assessable freshness. Reconnect alone is insufficient.
+
+### 16.8 Determinism
+
+Dependency graph must be acyclic. Correction propagation, replay and consumer evaluation are deterministic and idempotent under identical manifests and versions. Processing order, retry time and database insertion order must not change semantic results.
+
+RP-06 decisions D1-D9 are DECIDED. Schema serialization remains RP-07; reference model/tests remain RP-08. Local execution and empirical validation have not been performed.
+
+## 17. RP-06 status reconciliation
+
+Earlier Section 14 deferrals concerning Swing/HTF selection, consumption, initialization and MSS linkage are superseded by RP-01 through RP-05. Freshness thresholds, provider-specific correction trust, retention and schema representation remain explicitly deferred as listed in RP06 decision record. This contract is now DECIDED BASELINE / RP-01 THROUGH RP-06 INTEGRATED / IMPLEMENTATION PENDING.
