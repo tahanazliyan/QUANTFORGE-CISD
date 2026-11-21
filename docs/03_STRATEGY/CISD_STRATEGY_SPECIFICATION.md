@@ -464,3 +464,10 @@ Changes to strategy semantics must:
 - Include test impact and expected behavior changes.
 - Never silently change historical model definitions or overwrite prior experiment configurations.
 
+
+
+## 21. RP-05 structural MSS clarification — 2026-11-21
+
+The MSS rule in Section 8.2 is technically clarified by RP-05 decision record QF-CISD-RP05-CONTINUATION-ROLES-CONSUMPTION-001 v1.0.0. MSS references the exact active Protected Level, not the latest arbitrary confirmed Swing. An MSS candidate becomes accepted only with RP-04 protection-complete reversal acceptance. C2 requires accepted direction-matched H1 MSS linked to the exact H1 transition/bias snapshot; C1 remains MSS-optional. Displacement and FVG remain separate Model C filters.
+
+This clarification does not change this reconstructed strategy document's overall status: DRAFT / NOT_APPROVED. It does not authorize production implementation, AutoTrading, live deployment or risk changes.
