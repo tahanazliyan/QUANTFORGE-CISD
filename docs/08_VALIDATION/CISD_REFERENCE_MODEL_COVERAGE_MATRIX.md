@@ -12,7 +12,8 @@
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_DECISION_PROPOSALS.md`
   - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md`
-  - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_DECISION_PROPOSALS.md`
+  - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_DECISION_PROPOSALS.md`\n
+  - `docs/04_SCHEMAS/MARKET_STRUCTURE_EVENT_LIFECYCLE_CONTRACT.md`
 
 ## 1. Evidence Status
 
@@ -182,3 +183,35 @@ The reference-model validation gate remains BLOCKED until:
 - JSON Schema Draft 2020-12 validation executes and passes.
 - Implemented invariants have deterministic test coverage.
 - All unresolved behaviors remain explicitly blocked or are resolved through versioned decisions.
+
+
+### WP-RM-07 — Market Structure Event Lifecycle
+
+Design proposal created: `docs/04_SCHEMAS/MARKET_STRUCTURE_EVENT_LIFECYCLE_CONTRACT.md` (QF-CISD-MSTRUCT-LIFECYCLE-001 v0.1.0, PROPOSED / NOT_APPROVED).
+
+Scope:
+- Immutable structural evidence and append-only lifecycle events.
+- Explicit lineage across Swing, LiquidityLevel, StructuralBreak, consumption, MSS and HTF Bias snapshots.
+- Event-time, confirmation-time, availability-time and recorded-time separation.
+- Purpose-scoped consumption and duplicate-event prevention.
+- Supersession versus invalidation semantics.
+- Transitive correction/invalidation propagation and point-in-time replay.
+- Shared-source MSS/bias-break linkage without double-counting.
+
+No event schema, invariant, reference-model or MQL5 implementation has been changed. The lifecycle contract intentionally leaves Swing D1-D4 and HTF D1-D9 unresolved and does not approve any of their current proposals.
+
+Required tests after prerequisite decisions and contract approval:
+- Event identity, dependency lineage and acyclicity.
+- Availability-time enforcement and late-arriving evidence.
+- Purpose-scoped consumption and idempotent replay.
+- StructuralBreak/MSS shared-source deduplication.
+- Append-only supersession and verified invalidation propagation.
+- As-known versus corrected-dataset replay.
+- Missing lineage, ambiguous ordering and failure-injection behavior.
+
+Status:
+- Specification: CREATED / PROPOSED.
+- Schema updates: NOT_STARTED.
+- Reference-model implementation: NOT_IMPLEMENTED.
+- Tests: NOT_CREATED.
+- Local execution: NOT_EXECUTED.
