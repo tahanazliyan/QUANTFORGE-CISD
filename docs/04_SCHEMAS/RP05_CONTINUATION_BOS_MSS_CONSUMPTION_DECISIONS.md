@@ -92,7 +92,7 @@ For bullish BOS:
 
 For bearish BOS, mirror the rule with SwingHigh candidates strictly lower than the active Protected High.
 
-A protection update is an append-only state change and must retain old/new protected Swing IDs, BOS ID, selector result, policy version and availability. The old Protected Level is superseded for active control only in the new snapshot; its historical identity and lifecycle remain immutable.
+A protection update is an append-only state change and must retain old/new protected Swing IDs, BOS ID, selector result, policy version and availability. The old Protected Level is superseded for active control only in the new snapshot; its historical identity and lifecycle remain immutable. Increment protection_epoch_id whenever the active Protected Level identity changes; same-direction BOS does not create a new directional_state_epoch_id.
 
 If the old active Protected Level is itself invalidated by a qualifying opposing close, RP-03/RP-04 reversal handling takes precedence. RP05-D3 must never retain a broken active protection as valid.
 
@@ -153,7 +153,7 @@ Baseline purposes:
 
 The same Swing may be consumed independently for different purposes when each purpose's predicate passes. One purpose's consumption does not silently block another purpose.
 
-Consumption key is scoped to exact source identity + purpose + state/protection epoch. Duplicate consumption for the same key is idempotent and cannot create a second independent role.
+Two epoch identities are distinct: directional_state_epoch_id is created at accepted initialization/reversal and remains stable across same-direction BOS updates; protection_epoch_id changes whenever the active Protected Level identity changes. Consumption key is scoped to exact source identity + purpose + the applicable epoch (CONTINUATION_BOS uses directional_state_epoch_id; PROTECTED_LEVEL_REVERSAL uses protection_epoch_id). Duplicate consumption for the same key is idempotent and cannot create a second independent role.
 
 No time-based, price-reclaim, retest, candle-count or manual automatic re-arm is allowed for the same source Swing identity. Re-arm occurs through a new distinct confirmed eligible Swing identity that satisfies the selector's temporal/price constraints. A correction does not erase consumption; corrected replay receives a distinct dataset/revision lineage and reevaluates from its own immutable facts.
 
