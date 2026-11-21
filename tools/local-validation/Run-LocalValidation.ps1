@@ -83,6 +83,7 @@ $SemanticTests = Join-Path $RepoPath "tools\cisd-validation\test_validate_semant
 $SemanticValidator = Join-Path $RepoPath "tools\cisd-validation\validate_semantics.py"
 $SemanticBundle = Join-Path $RepoPath "tools\cisd-validation\semantic_smoke_bundle.json"
 $SemanticReportPath = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\validation\RP07_SemanticValidation_Latest.json"
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $SemanticReportPath) | Out-Null
 
 foreach ($RequiredPath in @($SemanticTests, $SemanticValidator, $SemanticBundle)) {
     if (-not (Test-Path -LiteralPath $RequiredPath -PathType Leaf)) {
