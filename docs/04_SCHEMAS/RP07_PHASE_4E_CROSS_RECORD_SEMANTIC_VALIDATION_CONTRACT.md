@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-4E-SEMANTIC-VALIDATION-001`
 - Version: 0.1.0
-- Status: IMPLEMENTATION CREATED / UNIT TESTS AND LOCAL EXECUTION PENDING
+- Status: IMPLEMENTED / TARGET-WINDOWS SCHEMA VALIDATION PASSED / 13 SEMANTIC UNIT TESTS PASSED / COHERENT SEMANTIC BUNDLE PASSED
 - Branch: `assistant/direct-development`
 - Date: 2026-11-21
 - Dependencies: RP-01 through RP-07 Phases 1–4D
@@ -241,3 +241,26 @@ Created on `assistant/direct-development`:
 **Execution status:** All files are committed to the development branch, but no local Python execution evidence has yet been received for this initial implementation. The validator, unit tests, and coherent bundle are therefore `CREATED / NOT_EXECUTED`, not VALIDATED.
 
 **Explicit implementation boundary:** This first validator does not recompute RFC 8785 JCS event identities or SHA-256 family IDs; it does not fully re-evaluate RP-01 seven-candle geometry, RP-02/RP-04 structural selectors, RP-03 transition authority, RP-05 BOS/MSS/consumption epochs, strategy C1/C2 qualification, or broker/trading permissions. Those remain separate semantic/reference-model gates. A semantic pass can certify only the implemented Phase 4E checks against the supplied bundle.
+
+
+## 13. Target-Windows execution evidence
+
+**Evidence source:** user-executed PowerShell report, 2026-11-21; synchronized development-branch commit `35ac0b28acdc0167f45955b0e15307e83a0d75aa`.
+
+| Gate | Observed result |
+|---|---|
+| Safe development-branch sync | `SYNCED`, exit 0 |
+| Working tree after sync | `CLEAN` |
+| Draft 2020-12 schema definitions | 103 |
+| Positive schema fixtures | 31/31 accepted |
+| Negative schema probes | 39/39 rejected |
+| Schema validator | `SCHEMA_VALIDATION_PASSED`, exit 0 |
+| Semantic unit tests | 13/13 passed, exit 0 |
+| Coherent semantic bundle | 6 events, 9 invariant families, 0 findings |
+| Semantic bundle status | `SEMANTIC_VALIDATION_PASSED`, exit 0 |
+
+The executed bundle covered identity indexes, typed references, temporal availability, lifecycle chains, freshness and eligibility, dependency DAG, invalidation paths, reevaluation and replay lineage.
+
+**Evidence boundary:** this is a successful execution of the current Phase 4E schema prerequisite, authored unit-test suite and coherent smoke bundle. It does not establish exhaustive coverage of every RP-06 edge case, RFC 8785/JCS identity recomputation, RP-01 through RP-05 specialist semantic correctness, C1/C2 strategy qualification, MQL5 compilation, Strategy Tester correctness, broker execution or trading authorization.
+
+The semantic validator remains report-only and does not repair, mutate, authorize or execute trades.
