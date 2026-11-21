@@ -47,7 +47,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 
 ## Validate the schema and compile the EA
 
-`Run-LocalValidation.ps1` now runs the schema validator first. If `jsonschema` is missing, it stops safely and prints the exact dependency-install command; it does not install packages automatically. MetaEditor compilation starts only after schema validation passes.
+`Run-LocalValidation.ps1` uses the dedicated isolated schema virtual environment, runs the schema validator first, and starts MetaEditor compilation only after schema validation passes. It distinguishes actual compiler failure from blocked prerequisites and indeterminate results. It does not install packages automatically.
 
 Expected EA entry point, once implemented:
 
@@ -81,6 +81,8 @@ Primary states:
 - `BLOCKED_SOURCE_NOT_CREATED`
 - `BLOCKED_METAEDITOR_NOT_FOUND`
 - `BLOCKED_COMPILER_TIMEOUT`
+
+The compile adapter uses stable process exit codes: `0` passed, `1` actual compile failure, `2` blocked prerequisite, `3` indeterminate result, and `4` internal runner error. The PowerShell orchestrator preserves this distinction in its final status and exit code.
 
 At the current project stage, the EA source file has not yet been created. Therefore BLOCKED_SOURCE_NOT_CREATED is an expected result, not a compiler failure.
 
