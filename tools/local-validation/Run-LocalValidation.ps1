@@ -85,15 +85,37 @@ if ($MetaEditorPath) { $argsList += @("--metaeditor", $MetaEditorPath) }
 $CompileOutput = & $PythonPath @argsList 2>&1
 $CompileExit = $LASTEXITCODE
 $CollectedOutput += ($CompileOutput | Out-String).TrimEnd()
-$CompileStatus = if ($CompileExit -eq 0) { "COMPILE_PROCESS_EXIT_ZERO" } else { "COMPILE_PROCESS_NONZERO" }
+$CompileStatus = switch ($CompileExit) {
+    0 { "COMPILE_PASSED" }
+    1 { "COMPILE_FAILED" }
+    2 { "COMPILE_BLOCKED" }
+    3 { "COMPILE_INDETERMINATE" }
+    4 { "COMPILE_RUNNER_ERROR" }
+    default { "COMPILE_UNCLASSIFIED_EXIT_$CompileExit" }
+}
 $CollectedOutput += "SchemaStatus: $SchemaStatus"
-$CollectedOutput += "CompileProcessStatus: $CompileStatus"
+$CollectedOutput += "CompileStatus: $CompileStatus"
 
 $Summary = $CollectedOutput -join [Environment]::NewLine
 Write-Output $Summary
 try { Set-Clipboard -Value $Summary } catch {}
 
-if ($CompileExit -ne 0) {
-    Write-Warning "Compilation did not pass. Inspect the compiler report and log under %LOCALAPPDATA%\QUANTFORGE-CISD\validation."
+switch ($CompileExit) {
+    0 { exit 0 }
+    1 {
+        Write-Warning "MetaEditor reported compilation errors. Inspect the compiler report and log under %LOCALAPPDATA%\QUANTFORGE-CISD\validation."
+        exit 1
+    }
+    2 {
+        Write-Host "Compilation was not attempted or could not start because a prerequisite is unavailable. This is a BLOCKED state, not a compiler failure."
+        exit 2
+    }
+    3 {
+        Write-Warning "Compiler result is indeterminate. Inspect the compiler report and log under %LOCALAPPDATA%\QUANTFORGE-CISD\validation."
+        exit 3
+    }
+    default {
+        Write-Warning "The compile runner encountered an internal or unclassified error."
+        exit 4
+    }
 }
-exit $CompileExit
