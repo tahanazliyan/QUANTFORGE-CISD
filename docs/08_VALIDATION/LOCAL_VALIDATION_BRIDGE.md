@@ -1,7 +1,7 @@
 # Local Validation Bridge — Architecture and Operating Contract
 
 **Status:** PROPOSED  
-**Implementation status:** CREATED — PATH CONFIGURATION UPDATED; NOT YET EXECUTED ON WINDOWS  
+**Implementation status:** CREATED — SCHEMA-FIRST VALIDATION GATE ADDED; NOT YET EXECUTED ON WINDOWS  
 **Branch:** assistant/direct-development  
 **Owner:** Project owner  
 **Purpose:** Establish a safe, repeatable path from GitHub source to local MQL5 compilation evidence.
@@ -17,7 +17,8 @@ ChatGPT authors and reviews repository changes and analyzes returned evidence; i
 ## 2. Components
 
 - Sync-Repository.ps1: clone once, then fetch and fast-forward pull the development branch.
-- Run-LocalValidation.ps1: orchestrate synchronization and compile execution.
+- Run-LocalValidation.ps1: orchestrate synchronization, Draft 2020-12 schema/fixture validation, then MetaEditor compilation.
+- validate_schema.py: validate the schema meta-schema, positive fixtures and negative probes using the `jsonschema` dependency.
 - compile_ea.py: discover MetaEditor, invoke the compiler, capture logs, hash the source and log, and emit a JSON result.
 - Local report directory: %LOCALAPPDATA%\QUANTFORGE-CISD\validation.
 
@@ -32,7 +33,9 @@ ChatGPT authors and reviews repository changes and analyzes returned evidence; i
 - No credentials or tokens are embedded in source files.
 - Existing QUANTFORGE workspaces and repositories outside the selected project directory are out of scope.
 
-## 4. Compile contract
+## 4. Schema validation and compile contract
+
+The schema validator runs first and blocks compilation on a missing dependency or failed schema/fixture validation. The runner does not install Python packages automatically; it prints the documented pip command when `jsonschema` is missing.
 
 The EA entry point, once implemented, is:
 
@@ -95,6 +98,8 @@ Any future background runner must use a narrow job allowlist, explicit local app
 ## 9. Current acceptance state
 
 - Repository scripts: CREATED.
+- Schema-first validation gate: CREATED; not yet executed on Windows.
+- Schema fixtures: 15 positive fixtures and 22 negative probes authored; execution NOT_EXECUTED.
 - Path configuration: UPDATED in repository; not yet executed on Windows.
 - Documentation: CREATED / UPDATED.
 - Windows PowerShell execution: NOT EXECUTED.
