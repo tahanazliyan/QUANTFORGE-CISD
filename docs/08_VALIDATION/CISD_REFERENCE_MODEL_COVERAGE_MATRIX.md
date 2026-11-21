@@ -916,7 +916,7 @@ The report-capture workflow is now standardized in `tools/local-validation/Run-S
 - reevaluation trigger/target/invalidation reference checks;
 - as-known/corrected replay manifest output/input lineage checks.
 
-**Unit-test inventory:** nine authored tests currently cover the coherent positive bundle, missing typed reference, UNKNOWN availability, dependency cycle, stale freshness under ELIGIBLE, lifecycle predecessor mismatch, duplicate domain identity, replay output-lineage mismatch, and deterministic finding ordering.
+**Unit-test inventory:** thirteen authored tests currently cover the coherent positive bundle, missing typed reference, UNKNOWN availability, dependency cycle, stale freshness under ELIGIBLE, lifecycle predecessor mismatch, duplicate domain identity, replay output-lineage mismatch, deterministic finding ordering, exact duplicate-delivery idempotency, same-event-ID content conflict, cross-dataset reference rejection, and typed-reference mismatch.
 
 **Execution status:** CREATED / INTEGRATED / NOT YET EXECUTED ON TARGET WINDOWS. No Phase 4E semantic validation pass is claimed. The coherent bundle and unit tests must be run through the Clipboard helper and the full report inspected before this entry can be upgraded.
 
