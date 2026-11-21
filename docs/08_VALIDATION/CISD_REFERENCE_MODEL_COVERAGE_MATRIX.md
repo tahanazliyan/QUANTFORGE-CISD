@@ -426,3 +426,49 @@ Next work:
 - Begin RP-01 — Source Evidence Foundation.
 - Reconcile source Swing evidence, source revisions, point-in-time availability and correction provenance.
 - Decide the Swing D1-D4 rules under the delegated authority policy before using them as prerequisites for downstream structural contracts.
+
+
+### WP-RM-13 — RP-01 Source Evidence Foundation
+
+Decision record created:
+`docs/04_SCHEMAS/SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md` (QF-CISD-SOURCE-EVIDENCE-DECISIONS-001 v1.0.0).
+
+Updated normative contract:
+`docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md` v0.2.0.
+
+Historical proposal set resolved:
+`docs/04_SCHEMAS/SWING_CONFIRMATION_DECISION_PROPOSALS.md` v1.0.0.
+
+Scope:
+- Unique strict SwingHigh/SwingLow extrema and independent tie rejection.
+- Dual-pivot outside-candle handling without OHLC intrabar-order inference.
+- Calendar-aware source-window continuity and append-only gap-repair reevaluation.
+- Immutable candle source observations/revisions, provenance and content hashes.
+- Correction lineage and transitive invalidation of affected descendants only.
+- As-known versus corrected-data replay separation.
+- Explicit availability basis: OBSERVED_RECEIPT, SIMULATED_BAR_CLOSE or UNKNOWN.
+- MQL5 ingestion constraints for current bars, CopyRates ordering, incomplete history and historical specification metadata.
+
+Decision status:
+- RP01-D1 through RP01-D5: DECIDED.
+- Source evidence rules: SPECIFIED.
+- Parent Swing contract integration: UPDATED.
+- Historical decision proposal: RESOLUTION NOTICE ADDED.
+- JSON Schema changes: DEFERRED TO RP-07.
+- Invariant changes: NOT_STARTED.
+- Reference-model implementation: NOT_STARTED.
+- Structural tests: NOT_CREATED.
+- Local Windows execution: NOT_EXECUTED.
+- Independent review: NOT_COMPLETED.
+- Empirical strategy validation: NOT_PERFORMED.
+- Live trading authorization: NOT_GRANTED.
+
+Acceptance notes:
+- No synthetic candles are permitted.
+- No silent feed mixing is permitted within a Swing source window.
+- No historical availability is backdated after repair or correction.
+- The 3/3 geometry remains a project baseline, not an empirically proven profitability claim.
+
+Next:
+- RP-02 — Break Reference Semantics.
+- Establish the exact eligible Swing selection and source-break reference contract, including tie/recency handling, availability cutoff and consumed-source semantics, without conflating it with protected-level or continuation-level selection.
