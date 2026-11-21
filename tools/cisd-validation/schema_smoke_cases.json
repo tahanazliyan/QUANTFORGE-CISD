@@ -289,5 +289,108 @@
         }
       }
     }
+  },
+  {
+    "case_id": "SourceCandleRevision.unknown_availability",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-revision-unknown-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_basis": "UNKNOWN",
+        "source_lineage_id": "source-lineage-test-001"
+      },
+      "payload": {
+        "source_observation_id": "observation-test-001",
+        "candle_revision_id": "candle-revision-test-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "provider_revision_id": "provider-revision-001"
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "case_id": "SourceCandleRevision.simulated_availability",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-revision-simulated-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_time": "2026-11-21T10:05:00Z",
+        "availability_basis": "SIMULATED_BAR_CLOSE",
+        "source_lineage_id": "source-lineage-test-001",
+        "availability_assumption_ref": {
+          "policy_id": "availability-assumption-bar-close",
+          "policy_version": "1.0.0"
+        }
+      },
+      "payload": {
+        "source_observation_id": "observation-test-001",
+        "candle_revision_id": "candle-revision-test-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "provider_revision_id": "provider-revision-001"
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
   }
 ]
