@@ -175,6 +175,12 @@ class DisplacementAndFVGTests(unittest.TestCase):
         self.assertTrue(qualify_displacement(100, 111, 99, 110, 10, "BULLISH"))
         self.assertFalse(qualify_displacement(100, 110, 99, 105, 10, "BULLISH"))
 
+    def test_displacement_exact_body_threshold_qualifies(self):
+        self.assertTrue(qualify_displacement(100, 110, 100, 108, 10, "BULLISH"))
+
+    def test_displacement_exact_body_ratio_threshold_qualifies(self):
+        self.assertTrue(qualify_displacement(100, 110, 100, 106, 7.5, "BULLISH"))
+
     def test_zero_range_displacement_fails(self):
         self.assertFalse(qualify_displacement(100, 100, 100, 100, 10, "BULLISH"))
 
@@ -186,6 +192,9 @@ class DisplacementAndFVGTests(unittest.TestCase):
 
     def test_fvg_below_minimum_width_fails(self):
         self.assertIsNone(detect_fvg("BULLISH", 100, 98, 100.2, 100.1, 10))
+
+    def test_fvg_exact_minimum_width_qualifies(self):
+        self.assertEqual(detect_fvg("BULLISH", 100, 98, 100.5, 100.5, 10), (100, 100.5))
 
 
 if __name__ == "__main__":
