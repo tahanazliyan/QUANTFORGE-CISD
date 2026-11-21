@@ -1,0 +1,165 @@
+# CISD Reference Model Coverage Matrix
+
+- Version: 0.1.0
+- Status: DRAFT / NOT_APPROVED
+- Branch: assistant/direct-development
+- Scope: deterministic Python reference model and its unit-test suite
+- Related:
+  - `tools/cisd-validation/reference_model.py`
+  - `tools/cisd-validation/tests/test_reference_model.py`
+  - `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`
+  - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
+
+## 1. Evidence Status
+
+The repository currently contains **35 authored unittest methods** in `test_reference_model.py`.
+
+This is a source inspection count only. It does not establish that the tests have executed successfully. Until a local Windows test report is received and inspected, execution status remains:
+
+- Test definitions: CREATED.
+- Source review: REVIEWED (repository inspection only).
+- Local execution: NOT_EXECUTED / AWAITING_LOCAL_EVIDENCE.
+- Test pass status: NOT_ESTABLISHED.
+
+## 2. Current Coverage
+
+| Domain | Current implementation | Existing test coverage | Status |
+|---|---|---|---|
+| Candle classification | Bullish, bearish, doji | Classification, invalid OHLC, tick alignment | PARTIAL |
+| Delivery Run | Contiguous same-direction closed candles, fixed first Open Origin, directional extreme, 200-bar cap | Origin/extreme, doji start, mixed direction, 200-bar boundary, unclosed candle, mixed tick size | PARTIAL |
+| CISD confirmation | Strict closed-candle Close across Origin; confirmation body direction irrelevant | Bullish/bearish, wick-only rejection, equality rejection, unclosed and invalid candle rejection, tick-size mismatch | PARTIAL |
+| Liquidity sweep | Penetration threshold and reclaim within 0–3 bars | Both liquidity sides, minimum penetration, late reclaim, missing reclaim | PARTIAL |
+| Displacement | Direction, body >= 0.8 ATR, body ratio >= 0.60 | Threshold boundaries, wrong-sized body, zero range | PARTIAL |
+| FVG geometry | Three-candle gap geometry and width >= 0.05 ATR | Bullish/bearish geometry and width boundaries | PARTIAL |
+| Swing confirmation | Not implemented | None | NOT_IMPLEMENTED |
+| Equal High/Low clustering | Not implemented | None | NOT_IMPLEMENTED |
+| HTF structural bias | Not implemented | None | NOT_IMPLEMENTED |
+| MSS | Not implemented | None | NOT_IMPLEMENTED |
+| MTF availability/no-lookahead | Not implemented | None | NOT_IMPLEMENTED |
+| Session and DST calendar | Not implemented | None | NOT_IMPLEMENTED |
+| FVG mitigation lifecycle | Not implemented | None | NOT_IMPLEMENTED |
+| Parent Setup lifecycle | Not implemented | None | NOT_IMPLEMENTED |
+| Model A/B/C1/C2 evidence qualification | Not implemented | None | NOT_IMPLEMENTED |
+| Event lineage and immutable audit history | Not implemented | None | NOT_IMPLEMENTED |
+
+## 3. Required Additions to Existing Implemented Domains
+
+These are test gaps, not permission to change strategy semantics:
+
+1. Candle: zero/negative tick size; all OHLC envelope permutations; exact tick-alignment tolerance; non-finite numeric input policy.
+2. Delivery Run: one-candle run; exactly 200 and 201 bars; Origin remains the first candle Open when a later candle extends the extreme; run supersession is not yet represented by the reference model.
+3. CISD: exact one-tick crossing above/below Origin; same-tick equality; both directions with confirmation candle body opposing the event; invalid run direction.
+4. Sweep: exact 0.02 ATR boundary; zero and negative ATR; invalid liquidity side; exact level-equality reclaim convention is unresolved and must not be guessed.
+5. Displacement: exact 0.60 ratio and 0.8 ATR boundaries; wrong direction; invalid direction; non-finite values; point-in-time ATR provenance is not represented by the current function.
+6. FVG: exact 0.05 ATR boundary is covered for bullish geometry; add bearish boundary symmetry, invalid direction, and explicit ordering/window checks when event-time inputs are introduced.
+
+## 4. New Deterministic Test Work Packages
+
+### WP-RM-01 — Swing Confirmation
+
+Target behavior already specified:
+- Left bars = 3.
+- Right bars = 3.
+- A swing becomes available only after all three right-side bars have closed.
+- No lookahead or retroactive availability.
+
+Required tests:
+- Confirmed swing high and low.
+- Candidate not available before the third right-side close.
+- Equal-high/low tie handling remains blocked until a deterministic tie policy is specified.
+- Missing bars and timeframe discontinuity.
+- Duplicate pivot identity under identical input.
+
+### WP-RM-02 — HTF Bias and MSS
+
+Required tests after the structural break/invalidation contract is finalized:
+- Bullish and bearish confirmed structure.
+- Neutral versus Unknown versus Stale versus Conflicted.
+- Bias only consumes source swings and breaks available at evaluation time.
+- Bullish MSS requires a closed-bar Close above the latest confirmed Swing High.
+- Bearish MSS requires a closed-bar Close below the latest confirmed Swing Low.
+- Wick-only break rejection.
+- C1 optional MSS versus C2 mandatory MSS.
+
+Blocking specification details:
+- Exact swing selection when multiple candidates coexist.
+- Break-event lifecycle and invalidation.
+- Conflict resolution when bullish and bearish evidence overlap.
+- Staleness thresholds.
+
+### WP-RM-03 — MTF Temporal Integrity
+
+Required tests:
+- HTF bar cannot be consumed before close and confirmation availability.
+- Lower-timeframe event cannot backdate HTF evidence.
+- Availability-time ordering under asynchronous data arrival.
+- Missing/stale HTF source behavior.
+- Deterministic replay produces identical event ordering.
+
+### WP-RM-04 — Sessions and DST
+
+Required tests after a versioned calendar contract is selected:
+- UTC conversion.
+- DST spring-forward and fall-back transitions.
+- Session open/close inclusivity.
+- Holiday and early-close handling.
+- Calendar version is retained in the evaluation snapshot.
+
+Blocking specification details:
+- Authoritative timezone database/calendar source.
+- Exact session boundaries.
+- Holiday treatment and broker/server timestamp normalization.
+
+### WP-RM-05 — FVG Mitigation
+
+Required tests after mitigation semantics are approved:
+- Touch, midpoint, and full-fill candidate definitions kept distinct.
+- No mitigation inferred from future bars.
+- Mitigation availability timestamp.
+- Partial versus complete mitigation.
+- Re-arm/expiry policy.
+
+Current mitigation semantics are OPEN. Do not implement a production assumption.
+
+### WP-RM-06 — Parent Setup and Model Qualification
+
+Required tests after lifecycle contracts are finalized:
+- Parent Setup creation, qualification, expiry, invalidation, and supersession.
+- Acyclic lineage.
+- Duplicate opportunity prevention.
+- Model A does not require Sweep/Displacement/FVG/HTF.
+- Model B requires Sweep and CISD.
+- C1 requires B evidence, Displacement, FVG, and aligned HTF Bias; MSS optional.
+- C2 requires all C1 evidence plus MSS.
+- Rejections preserve machine-readable reason codes.
+- Evaluation time cannot precede evidence availability.
+
+## 5. Implementation Guardrails
+
+- Do not implement unresolved behavior by assumption.
+- Every new rule must cite its requirement and source provenance.
+- Every boundary rule must have positive, negative, and exact-boundary tests.
+- Reference model must remain deterministic and independent of MT5 APIs.
+- Tests must not use future data or wall-clock-dependent behavior.
+- Strategy semantics must not be altered merely to make a test pass.
+- A passing Python reference suite does not prove MQL5 parity, broker execution correctness, or trading profitability.
+
+## 6. Recommended Execution Order
+
+1. Obtain and inspect the pending local Windows test-run report for the existing 35 methods.
+2. Run JSON Schema validation separately and retain its report.
+3. Close the unambiguous test gaps in the existing implemented functions.
+4. Finalize blocked structural/calendar/mitigation/lifecycle contracts.
+5. Implement WP-RM-01 through WP-RM-06 with tests and evidence.
+6. Establish schema-to-reference-model contract tests.
+7. Only then begin the MQL5 shared-core implementation.
+
+## 7. Acceptance Gate
+
+This matrix is accepted for planning only when reviewed. It does not certify test execution or implementation correctness.
+
+The reference-model validation gate remains BLOCKED until:
+- Local unit tests execute and produce an inspectable report.
+- JSON Schema Draft 2020-12 validation executes and passes.
+- Implemented invariants have deterministic test coverage.
+- All unresolved behaviors remain explicitly blocked or are resolved through versioned decisions.
