@@ -197,5 +197,74 @@ class DisplacementAndFVGTests(unittest.TestCase):
         self.assertEqual(detect_fvg("BULLISH", 100, 98, 100.5, 100.5, 10), (100, 100.5))
 
 
+class SweepBoundaryAndInputTests(unittest.TestCase):
+    def test_sell_side_exact_penetration_threshold_qualifies(self):
+        self.assertTrue(qualify_sweep(100, "SELL_SIDE", 99.8, 100.1, 10, 1))
+
+    def test_buy_side_exact_penetration_threshold_qualifies(self):
+        self.assertTrue(qualify_sweep(100, "BUY_SIDE", 100.2, 99.9, 10, 1))
+
+    def test_reclaim_on_level_is_not_a_strict_reclaim(self):
+        self.assertFalse(qualify_sweep(100, "SELL_SIDE", 99.7, 100, 10, 1))
+        self.assertFalse(qualify_sweep(100, "BUY_SIDE", 100.3, 100, 10, 1))
+
+    def test_zero_elapsed_bars_is_within_configured_window(self):
+        self.assertTrue(qualify_sweep(100, "SELL_SIDE", 99.7, 100.2, 10, 0))
+
+    def test_negative_elapsed_bars_fails(self):
+        self.assertFalse(qualify_sweep(100, "SELL_SIDE", 99.7, 100.2, 10, -1))
+
+    def test_non_positive_atr_is_rejected(self):
+        for atr in (0, -1):
+            with self.subTest(atr=atr):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_ATR"):
+                    qualify_sweep(100, "SELL_SIDE", 99.7, 100.2, atr, 1)
+
+    def test_invalid_liquidity_side_is_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "INVALID_LIQUIDITY_SIDE"):
+            qualify_sweep(100, "UNKNOWN", 99.7, 100.2, 10, 1)
+
+
+class DisplacementBoundaryAndInputTests(unittest.TestCase):
+    def test_bearish_exact_thresholds_qualify(self):
+        self.assertTrue(qualify_displacement(110, 110, 100, 102, 10, "BEARISH"))
+
+    def test_wrong_direction_does_not_qualify(self):
+        self.assertFalse(qualify_displacement(100, 110, 99, 110, 10, "BEARISH"))
+        self.assertFalse(qualify_displacement(110, 111, 100, 100, 10, "BULLISH"))
+
+    def test_non_positive_atr_is_rejected(self):
+        for atr in (0, -1):
+            with self.subTest(atr=atr):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_ATR"):
+                    qualify_displacement(100, 111, 99, 110, atr, "BULLISH")
+
+    def test_invalid_direction_is_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "INVALID_DIRECTION"):
+            qualify_displacement(100, 111, 99, 110, 10, "SIDEWAYS")
+
+
+class FVGBoundaryAndInputTests(unittest.TestCase):
+    def test_bearish_exact_minimum_width_qualifies(self):
+        self.assertEqual(detect_fvg("BEARISH", 102, 100, 99.5, 98, 10), (99.5, 100))
+
+    def test_bearish_gap_below_minimum_width_fails(self):
+        self.assertIsNone(detect_fvg("BEARISH", 102, 100, 99.6, 98, 10))
+
+    def test_touching_gap_boundary_is_not_an_fvg(self):
+        self.assertIsNone(detect_fvg("BULLISH", 100, 98, 103, 100, 10))
+        self.assertIsNone(detect_fvg("BEARISH", 102, 100, 100, 97, 10))
+
+    def test_non_positive_atr_is_rejected(self):
+        for atr in (0, -1):
+            with self.subTest(atr=atr):
+                with self.assertRaisesRegex(RuleViolation, "INVALID_ATR"):
+                    detect_fvg("BULLISH", 100, 98, 103, 101, atr)
+
+    def test_invalid_direction_is_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "INVALID_DIRECTION"):
+            detect_fvg("SIDEWAYS", 100, 98, 103, 101, 10)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
