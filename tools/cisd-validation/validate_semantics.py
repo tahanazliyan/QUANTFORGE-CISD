@@ -151,8 +151,7 @@ class SemanticValidator:
             if previous is not None:
                 if stable_event_text(previous) != stable_event_text(event):
                     self.add("DUPLICATE_EVENT_ID_CONFLICT", event, f"event_id {event_id} has conflicting immutable content.")
-                else:
-                    self.add("DUPLICATE_EVENT_ID_CONFLICT", event, f"Exact duplicate delivery for event_id {event_id}; deduplication is not performed.")
+                # Exact byte-equivalent delivery is idempotent; retain the first indexed copy.
             else:
                 self.by_event[event_id] = event
 
@@ -262,7 +261,19 @@ class SemanticValidator:
                 successor_count[(ds, predecessor_id)] += 1
         for (ds, predecessor_id), count in successor_count.items():
             if count > 1:
-                self.add("LIFECYCLE_CHAIN_CYCLE", by_id[(ds, predecessor_id)], "Lifecycle predecessor chain branches.")
+                self.add("LIFECYCLE_CHAIN_BRANCH", by_id[(ds, predecessor_id)], "Lifecycle predecessor chain branches.")
+
+        for event in transitions:
+            p, ds = self.payload(event), self.dataset(event)
+            if p.get("to_state") == "INVALIDATED":
+                matching = any(
+                    self.event_type(candidate) == "INVALIDATION_RECORDED"
+                    and self.dataset(candidate) == ds
+                    and self.payload(candidate).get("target_ref") == p.get("subject_ref")
+                    for candidate in self.events
+                )
+                if not matching:
+                    self.add("LIFECYCLE_INVALIDATION_WITHOUT_CAUSE", event, "INVALIDATED lifecycle state requires a matching causal invalidation record.")
 
     def validate_freshness_and_eligibility(self) -> None:
         for event in self.events:
@@ -276,6 +287,10 @@ class SemanticValidator:
                 for i, evidence_id in enumerate(p.get("evidence_event_ids", [])):
                     if cutoff:
                         self.evidence_event(evidence_id, ds, event, cutoff, f"/payload/evidence_event_ids/{i}")
+                for i, revision_id in enumerate(p.get("source_revision_ids", [])):
+                    revision = self.by_typed.get((ds, "SOURCE_CANDLE_REVISION", revision_id))
+                    if revision is None:
+                        self.add("REFERENCE_NOT_FOUND", event, f"Source revision {revision_id} does not resolve.", f"/payload/source_revision_ids/{i}")
                 if p.get("freshness_state") == "NOT_APPLICABLE" and not p.get("reason_codes"):
                     self.add("FRESHNESS_NOT_APPLICABLE_WITHOUT_REASON", event, "NOT_APPLICABLE requires an explicit reason code.")
             elif typ == "CONSUMER_ELIGIBILITY_DECISION":
@@ -335,6 +350,9 @@ class SemanticValidator:
                 edge_lookup[(ds, p.get("dependency_edge_id", ""))] = (u, v)
             edge_time = parse_time(p.get("edge_recorded_at"))
             downstream_time = parse_time(self.env(downstream).get("availability_time"))
+            upstream_time = parse_time(self.env(upstream).get("availability_time"))
+            if upstream_time and downstream_time and upstream_time > downstream_time:
+                self.add("DEPENDENCY_TEMPORAL_ORDER_INVALID", event, "Upstream evidence became available after the downstream record.")
             if edge_time and downstream_time and edge_time > downstream_time:
                 self.add("DEPENDENCY_EDGE_AFTER_DOWNSTREAM", event, "Dependency edge was recorded after downstream availability.")
 
@@ -426,6 +444,8 @@ class SemanticValidator:
                         correction = self.by_event.get(correction_id)
                         if correction is None or self.event_type(correction) != "SOURCE_CORRECTION":
                             self.add("REPLAY_MANIFEST_MISMATCH", event, f"Correction event {correction_id} does not resolve to SOURCE_CORRECTION.", f"/payload/correction_event_ids/{i}")
+                        elif self.dataset(correction) not in p.get("input_dataset_lineage_ids", []):
+                            self.add("REPLAY_MANIFEST_MISMATCH", event, f"Correction event {correction_id} is outside the manifest input lineage set.", f"/payload/correction_event_ids/{i}")
                 elif p.get("replay_mode") == "AS_KNOWN_AT_TIME" and p.get("correction_event_ids"):
                     self.add("REPLAY_MANIFEST_MISMATCH", event, "AS_KNOWN_AT_TIME cannot contain correction_event_ids.")
             manifest_id = env.get("replay_manifest_id")
