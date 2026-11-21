@@ -28,7 +28,7 @@ The project strategy notes specify:
 
 These parameters are carried forward without changing their values.
 
-## 3. Proposed Pivot Geometry
+## 3. Normative Pivot Geometry
 
 For a candidate candle at index `i`, inspect the seven-candle window:
 
@@ -36,17 +36,17 @@ For a candidate candle at index `i`, inspect the seven-candle window:
 - Candidate: `i`.
 - Right set: `i+1, i+2, i+3`.
 
-Proposed strict swing-high predicate:
+Normative swing-high predicate:
 
 `High[i] > High[j]` for every other candle `j` in the seven-candle window.
 
-Proposed strict swing-low predicate:
+Normative swing-low predicate:
 
 `Low[i] < Low[j]` for every other candle `j` in the seven-candle window.
 
-Strict inequalities are proposed as the conservative tie policy: if another candle shares the candidate's High or Low, that candidate does not qualify as a swing of that type. This avoids silently selecting one candle from a plateau. This is a proposal and requires strategy-owner approval before implementation.
+Strict inequalities are the selected tie policy: if another candle shares the candidate's normalized High or Low, reject only the corresponding pivot type. This avoids silently selecting one candle from a plateau.
 
-A candle may mathematically satisfy both strict predicates (an outside-range candle). Whether to emit both a SwingHigh and SwingLow or reject the dual-pivot case is OPEN and must be decided before implementation.
+A candle may satisfy both strict predicates. If so, emit two distinct Swing records with a shared source window; do not infer intrabar order from OHLC.
 
 ## 4. Temporal Contract
 
@@ -72,7 +72,7 @@ A candidate window is eligible for evaluation only when:
 6. No source candle is duplicated.
 7. All source timestamps and availability timestamps are normalized to UTC for persistence.
 
-If a bar is missing, duplicated, out of order, unclosed, or from a different symbol/timeframe, the validator must not emit a confirmed pivot from that window. It must return a machine-readable rejection reason. The exact policy for resuming evaluation after a data gap is OPEN; no synthetic candle may be inserted.
+If a bar is missing, duplicated, out of order, unclosed, or from a different symbol/timeframe, the validator must not emit a confirmed pivot from that window. It must return a machine-readable rejection reason. After verified repair, reevaluate only the complete original window using actual candles; preserve the earlier evaluation and never backdate availability. No synthetic candle may be inserted.
 
 ## 6. Identity and Immutability
 
@@ -108,7 +108,7 @@ Only `CONFIRMED` pivots may be consumed by downstream LiquidityLevel or Market S
 
 ## 8. Required Deterministic Tests
 
-After the OPEN decisions in Section 9 are approved:
+The following tests are required for the selected baseline:
 
 1. Strict swing-high detection.
 2. Strict swing-low detection.
