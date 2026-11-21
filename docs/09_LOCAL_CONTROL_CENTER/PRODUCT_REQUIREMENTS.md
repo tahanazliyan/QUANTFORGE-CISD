@@ -64,6 +64,8 @@ Never use `reset --hard`, `git clean`, implicit stash, force push, automatic mer
 - Invoke only allowlisted, version-controlled local scripts with structured arguments.
 - Do not execute arbitrary commands, scripts, or binaries merely because they appear in remote repository content.
 - Show the exact approved operation before starting; support cancellation where technically safe.
+- Provide an explicit allowlisted `Run CISD Reference Tests` action invoking `tools/cisd-validation/Run-CISDReferenceTests.ps1`; show the result and link the JSON/log evidence.
+- Provide a separate `Validate CISD JSON Schemas` action invoking `tools/cisd-validation/validate_schema.py`; report a missing optional dependency as BLOCKED, not FAILED or PASSED.
 - Distinguish CREATED, VALIDATED, REVIEWED, APPROVED, BLOCKED, and NOT_EXECUTED.
 - A process exit code alone must not establish a successful compile; inspect the compiler result/log.
 - Keep reports outside the Git working tree by default.
@@ -103,7 +105,7 @@ This phase is NOT part of the initial desktop application release.
 
 - Phase 0 — Product requirements and threat model.
 - Phase 1 — Read-only dashboard, repository registration, environment diagnostics, and Check Updates.
-- Phase 2 — Confirmed fast-forward Update Repository and Local Validation Bridge integration.
+- Phase 2 — Confirmed fast-forward Update Repository, Local Validation Bridge integration, and one-click CISD Reference Tests / JSON Schema validation.
 - Phase 3 — Compile and validation history, evidence browser, diagnostic export.
 - Phase 4 — Strategy Tester job manifests, execution, and result comparison.
 - Phase 5 — Optional research workflow integrations, subject to separate review.
@@ -115,4 +117,6 @@ This phase is NOT part of the initial desktop application release.
 - Check Updates is read-only with respect to the working tree.
 - Every state-changing operation displays its target and records before/after state.
 - A failed or indeterminate operation is never reported as successful.
+- The CISD Reference Tests action invokes only the version-controlled allowlisted runner and retains its JSON/log evidence outside the source tree.
+- The JSON Schema action validates the Draft 2020-12 schema plus positive and negative smoke cases; missing dependencies are reported as BLOCKED.
 - No UI action can bypass Risk, Execution, or Live-activation governance in the EA project.
