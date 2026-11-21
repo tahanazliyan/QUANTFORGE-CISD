@@ -55,7 +55,7 @@ class JcsConformanceTests(unittest.TestCase):
             "string": "\u20ac$\u000f\nA'B\"\\\\\"/",
             "literals": [None, True, False],
         }
-        expected = r'''{"literals":[null,true,false],"numbers":[333333333.3333333,1e+30,4.5,0.002,1e-27],"string":"€$\\u000f\\nA'B\\"\\\\\\\\\\"/"}'''
+        expected = r'''{"literals":[null,true,false],"numbers":[333333333.3333333,1e+30,4.5,0.002,1e-27],"string":"€$\u000f\nA'B\"\\\\\"/"}'''
         self.assertEqual(rfc8785.dumps(obj).decode("utf-8"), expected)
 
     def test_sha256_known_answer(self):
