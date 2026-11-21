@@ -1,8 +1,8 @@
 # Structural Transition State Machine Contract
 
 - Contract ID: QF-CISD-STRUCTURAL-TRANSITION-001
-- Version: 0.4.0
-- Status: DECIDED BASELINE / RP-01 THROUGH RP-05 INTEGRATED / IMPLEMENTATION PENDING
+- Version: 0.5.0
+- Status: DECIDED BASELINE / RP-01 THROUGH RP-06 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: deterministic, point-in-time structural state transitions for one symbol and one timeframe
 - Dependencies:
@@ -523,3 +523,20 @@ The earlier Section 15 blocking list is retained as a historical snapshot. The f
 - The earlier Section 16 statement that continuation selection is deferred to RP-05 is superseded by RP-05. RP-02 raw break-reference selection remains separate and unchanged.
 
 Consumption epoch rule: directional_state_epoch_id is stable across same-direction BOS updates and changes on accepted initialization/reversal. protection_epoch_id changes whenever active Protected Level identity changes. CONTINUATION_BOS consumption keys use directional_state_epoch_id; PROTECTED_LEVEL_REVERSAL keys use protection_epoch_id.
+
+
+## 21. RP-06 lifecycle and freshness integration
+
+Normative decision source: `docs/04_SCHEMAS/RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md` v1.0.0.
+
+StructuralTransitionSnapshot remains immutable. Its directional value is never replaced by STALE, INVALIDATED or SUPERSEDED. Lifecycle, freshness and consumer eligibility are separate dimensions. A snapshot may be historically valid yet no longer current or eligible for a particular consumer.
+
+A correction to a candle or Swing affects a StructuralTransitionSnapshot only when an explicit dependency path proves that the changed source revision contributed to the snapshot. Append invalidation/re-evaluation records; preserve the original as-known snapshot and decision. Recompute affected transitions only in a distinct corrected dataset/replay lineage. Unaffected descendants remain unchanged.
+
+Late source evidence cannot alter an earlier transition evaluation whose cutoff preceded the evidence's actual availability. Freshness is evaluated under a versioned consumer policy; no universal TTL is approved. Unknown/unapproved required freshness fails closed for new qualifications without manufacturing a new directional state.
+
+Same-direction BOS, protection epochs, directional epochs, MSS acceptance and source deduplication remain governed by RP-05. RP-06 does not change their semantic predicates; it governs correction/replay lineage and eligibility consequences.
+
+## 22. RP-06 reconciliation
+
+RP-06 D1-D9 are DECIDED. Numeric freshness thresholds, provider correction arbitration and schema serialization remain deferred. Reference-model implementation and tests remain RP-08. No local execution, independent review, empirical validation or live authorization is claimed.
