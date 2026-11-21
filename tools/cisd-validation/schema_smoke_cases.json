@@ -1,0 +1,151 @@
+[
+  {
+    "case_id": "CandleSnapshot.valid",
+    "event": {
+      "candle_id": "c-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "open_time": "2026-11-21T10:00:00Z",
+      "close_time": "2026-11-21T10:05:00Z",
+      "availability_time": "2026-11-21T10:05:00Z",
+      "open": 1.1,
+      "high": 1.102,
+      "low": 1.099,
+      "close": 1.101,
+      "tick_size": 0.00001,
+      "classification": "BULLISH",
+      "is_closed": true
+    }
+  },
+  {
+    "case_id": "DeliveryRun.valid",
+    "event": {
+      "run_id": "run-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "direction": "BEARISH",
+      "start_time": "2026-11-21T10:00:00Z",
+      "end_time": "2026-11-21T10:05:00Z",
+      "availability_time": "2026-11-21T10:05:00Z",
+      "origin": 1.1,
+      "run_extreme": 1.095,
+      "candle_count": 2,
+      "state": "ACTIVE"
+    }
+  },
+  {
+    "case_id": "CISDEvent.valid",
+    "event": {
+      "event_id": "cisd-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "direction": "BULLISH",
+      "run_id": "run-001",
+      "origin": 1.1,
+      "run_extreme": 1.095,
+      "confirmation_candle_id": "c-002",
+      "confirmation_close": 1.101,
+      "confirmation_time": "2026-11-21T10:10:00Z",
+      "availability_time": "2026-11-21T10:10:00Z",
+      "confirmation_type": "CLOSED_BAR_CLOSE",
+      "spec_version": "0.1.0"
+    }
+  },
+  {
+    "case_id": "LiquidityLevel.valid",
+    "event": {
+      "level_id": "liq-001",
+      "symbol": "EURUSD",
+      "level_type": "PDL",
+      "price": 1.09,
+      "source_timeframe": "D1",
+      "created_time": "2026-11-20T00:00:00Z",
+      "availability_time": "2026-11-20T00:00:00Z",
+      "state": "ACTIVE"
+    }
+  },
+  {
+    "case_id": "SweepEvent.valid",
+    "event": {
+      "sweep_id": "sweep-001",
+      "level_id": "liq-001",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "direction": "BULLISH_REVERSAL",
+      "penetration_price": 1.088,
+      "penetration_amount": 0.002,
+      "sweep_extreme": 1.087,
+      "reclaim_candle_id": "c-003",
+      "reclaim_close": 1.091,
+      "penetration_time": "2026-11-21T10:00:00Z",
+      "reclaim_time": "2026-11-21T10:15:00Z",
+      "availability_time": "2026-11-21T10:15:00Z",
+      "reclaim_bars_elapsed": 1,
+      "state": "CONFIRMED"
+    }
+  },
+  {
+    "case_id": "DisplacementEvidence.valid",
+    "event": {
+      "evidence_id": "disp-001",
+      "candle_id": "c-004",
+      "direction": "BULLISH",
+      "body_size": 0.002,
+      "candle_range": 0.0025,
+      "body_ratio": 0.8,
+      "atr_value": 0.002,
+      "atr_period": 14,
+      "atr_source_timeframe": "M15",
+      "availability_time": "2026-11-21T10:20:00Z",
+      "qualified": true
+    }
+  },
+  {
+    "case_id": "FVGEvent.valid",
+    "event": {
+      "fvg_id": "fvg-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "direction": "BULLISH",
+      "first_candle_id": "c-005",
+      "third_candle_id": "c-007",
+      "lower_boundary": 1.1,
+      "upper_boundary": 1.101,
+      "width": 0.001,
+      "atr_value": 0.01,
+      "availability_time": "2026-11-21T10:25:00Z",
+      "lifecycle_state": "ACTIVE"
+    }
+  },
+  {
+    "case_id": "HTFBiasSnapshot.valid",
+    "event": {
+      "snapshot_id": "bias-001",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "state": "BULLISH",
+      "as_of_time": "2026-11-21T10:00:00Z",
+      "availability_time": "2026-11-21T10:00:00Z",
+      "method": "CONFIRMED_MARKET_STRUCTURE"
+    }
+  },
+  {
+    "case_id": "ModelQualification.valid",
+    "event": {
+      "qualification_id": "qual-001",
+      "parent_setup_id": "setup-001",
+      "model_id": "C1",
+      "model_version": "0.1.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:00Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-001",
+      "sweep_event_id": "sweep-001",
+      "displacement_evidence_id": "disp-001",
+      "fvg_event_id": "fvg-001",
+      "htf_bias_snapshot_id": "bias-001"
+    }
+  }
+]
