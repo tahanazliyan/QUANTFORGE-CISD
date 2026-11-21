@@ -933,8 +933,8 @@
       "payload": {
         "dependency_edge_id": "dependency-edge-001",
         "upstream_ref": {
-          "record_type": "SOURCE_CANDLE_REVISION",
-          "record_id": "candle-revision-test-001"
+          "record_type": "SOURCE_CORRECTION",
+          "record_id": "event-source-correction-test-001"
         },
         "downstream_ref": {
           "record_type": "SWING_CONFIRMATION",
