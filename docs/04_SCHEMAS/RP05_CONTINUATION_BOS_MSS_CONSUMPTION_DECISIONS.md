@@ -57,7 +57,7 @@ A bullish BOS requires all of:
 - no same-candle unresolved opposing break under RP-03;
 - no prior `CONTINUATION_BOS` consumption for that Swing in the active state epoch.
 
-A bearish BOS is the exact mirror with BЕARISH state, selected SwingLow and strict `Close < selected SwingLow price`.
+A bearish BOS is the exact mirror with BEARISH state, selected SwingLow and strict `Close < selected SwingLow price`.
 
 BOS is not:
 - every raw StructuralBreakEvent;
