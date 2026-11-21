@@ -1,8 +1,8 @@
 # Structural Transition State Machine Contract
 
 - Contract ID: QF-CISD-STRUCTURAL-TRANSITION-001
-- Version: 0.2.0
-- Status: DECIDED BASELINE / RP-03 INTEGRATED / IMPLEMENTATION PENDING
+- Version: 0.3.0
+- Status: DECIDED BASELINE / RP-01 THROUGH RP-04 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: deterministic, point-in-time structural state transitions for one symbol and one timeframe
 - Dependencies:
