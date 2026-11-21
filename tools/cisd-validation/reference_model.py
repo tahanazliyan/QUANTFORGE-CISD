@@ -5,6 +5,7 @@ All inputs must represent completed candles unless explicitly stated otherwise.
 """
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
+from math import isfinite
 from typing import Sequence
 
 
@@ -22,6 +23,8 @@ class Candle:
     is_closed: bool = True
 
     def validate(self) -> None:
+        if not all(isfinite(value) for value in (self.open, self.high, self.low, self.close, self.tick_size)):
+            raise RuleViolation("INVALID_NUMERIC_INPUT")
         if self.tick_size <= 0:
             raise RuleViolation("INVALID_TICK_SIZE")
         if self.high < max(self.open, self.close):
@@ -46,7 +49,13 @@ class DeliveryRun:
     tick_size: float
 
 
+def _require_finite(*values: float) -> None:
+    if not all(isfinite(value) for value in values):
+        raise RuleViolation("INVALID_NUMERIC_INPUT")
+
+
 def _ticks(price: float, tick_size: float) -> int:
+    _require_finite(price, tick_size)
     if tick_size <= 0:
         raise RuleViolation("INVALID_TICK_SIZE")
     units = Decimal(str(price)) / Decimal(str(tick_size))
@@ -119,6 +128,7 @@ def qualify_sweep(
     atr: float,
     bars_elapsed: int,
 ) -> bool:
+    _require_finite(level_price, penetration_extreme, reclaim_close, atr)
     if atr <= 0:
         raise RuleViolation("INVALID_ATR")
     if bars_elapsed < 0 or bars_elapsed > 3:
@@ -139,6 +149,7 @@ def qualify_displacement(
     atr: float,
     expected_direction: str,
 ) -> bool:
+    _require_finite(open_price, high, low, close, atr)
     candle_range = high - low
     if atr <= 0:
         raise RuleViolation("INVALID_ATR")
@@ -163,6 +174,7 @@ def detect_fvg(
     third_low: float,
     atr: float,
 ) -> tuple[float, float] | None:
+    _require_finite(first_high, first_low, third_high, third_low, atr)
     if atr <= 0:
         raise RuleViolation("INVALID_ATR")
     if direction == "BULLISH":
