@@ -75,12 +75,12 @@ Replay mode is exactly `AS_KNOWN_AT_TIME` or `CORRECTED_DATASET`. Live/forward l
 
 ### RP07-PRIM-D5 — Canonical timestamps
 
-New domain records use a shared `UtcTimestamp` primitive:
+New domain records use a separate `CanonicalUtcTimestamp` primitive; the pre-existing `UtcTimestamp` remains legacy-compatible:
 - JSON type: string.
 - JSON Schema format: `date-time`.
 - Persisted canonical representation MUST use the UTC designator `Z`; offset-bearing timestamps are normalized to UTC before persistence.
 - The semantic validator MUST parse the timestamp, validate calendar correctness and UTC normalization, and reject malformed values even if a JSON Schema implementation does not assert `format`.
-- Distinct fields remain distinct: event/market time, confirmation time, source receipt time, availability time, recorded time, and evaluation cutoff. The common envelope does not invent one universal `event_time`.
+- Distinct fields remain distinct: event/market time, confirmation time, source receipt time, availability time, recorded time, and evaluation cutoff. The common envelope does not invent one universal `event_time`. The existing legacy `UtcTimestamp` definition continues to accept explicit offsets; only the new `CanonicalUtcTimestamp` requires the canonical `Z` suffix.
 
 The schema's `format` keyword alone is not treated as sufficient validation.
 
@@ -217,7 +217,7 @@ Therefore:
 ## 3. Proposed reusable schema definitions
 
 The implementation phase should add reusable definitions corresponding to:
-- primitives: `NonEmptyIdentifier`, `CanonicalDecimal`, `PositiveCanonicalDecimal`, `UtcTimestamp`;
+- primitives: `NonEmptyIdentifier`, `CanonicalDecimal`, `PositiveCanonicalDecimal`, legacy `UtcTimestamp`, and new `CanonicalUtcTimestamp`;
 - domain enums: `SetupDirection`, `StructuralDirection`, `LifecycleState`, `FreshnessState`, `EligibilityDecision`, `AvailabilityBasis`, `ReplayMode`, `ConsumptionPurpose`;
 - references: `ContractReference`, `PolicyReference`, `SourceLineageReference`, `DatasetLineageReference`, `ReplayManifestReference`;
 - typed identifier aliases listed in RP07-PRIM-D7;
