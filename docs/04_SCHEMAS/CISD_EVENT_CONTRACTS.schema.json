@@ -1844,7 +1844,53 @@
           "minLength": 1
         }
       },
-      "description": "Immutable raw closed-bar break evidence; exact Swing/level and policy versions are explicit."
+      "description": "Immutable raw closed-bar break evidence; exact Swing/level and policy versions are explicit.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "break_direction": {
+                "const": "BULLISH"
+              }
+            },
+            "required": [
+              "break_direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_level_type": {
+                "const": "SWING_HIGH"
+              },
+              "comparison_operator": {
+                "const": "STRICTLY_GREATER_THAN"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "break_direction": {
+                "const": "BEARISH"
+              }
+            },
+            "required": [
+              "break_direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_level_type": {
+                "const": "SWING_LOW"
+              },
+              "comparison_operator": {
+                "const": "STRICTLY_LESS_THAN"
+              }
+            }
+          }
+        }
+      ]
     },
     "StructuralTransitionSnapshotPayload": {
       "type": "object",
@@ -1923,7 +1969,55 @@
           "uniqueItems": true
         }
       },
-      "description": "Immutable per-instrument/timeframe directional snapshot; lifecycle, freshness and eligibility are absent."
+      "description": "Immutable per-instrument/timeframe directional snapshot; lifecycle, freshness and eligibility are absent.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "structural_direction": {
+                "enum": [
+                  "BULLISH",
+                  "BEARISH"
+                ]
+              }
+            },
+            "required": [
+              "structural_direction"
+            ]
+          },
+          "then": {
+            "required": [
+              "controlling_break_event_id",
+              "directional_state_epoch_id",
+              "protection_epoch_id",
+              "active_protected_level_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "structural_direction": {
+                "enum": [
+                  "UNKNOWN",
+                  "NEUTRAL",
+                  "CONFLICTED"
+                ]
+              }
+            },
+            "required": [
+              "structural_direction"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "active_protected_level_id"
+              ]
+            }
+          }
+        }
+      ]
     },
     "BOSRolePayload": {
       "type": "object",
@@ -2153,7 +2247,72 @@
           "minLength": 1
         }
       },
-      "description": "Append-only purpose-scoped consumption; BOS uses directional epoch, protected reversal uses protection epoch, raw break reference follows RP-02."
+      "description": "Append-only purpose-scoped consumption; BOS uses directional epoch, protected reversal uses protection epoch, raw break reference follows RP-02.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "CONTINUATION_BOS"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "directional_state_epoch_id"
+            ],
+            "properties": {
+              "consumed_object_type": {
+                "const": "SWING"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "PROTECTED_LEVEL_REVERSAL"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "protection_epoch_id"
+            ],
+            "properties": {
+              "consumed_object_type": {
+                "const": "PROTECTED_LEVEL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "STRUCTURAL_BREAK_REFERENCE"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "properties": {
+              "consumed_object_type": {
+                "const": "SWING"
+              }
+            }
+          }
+        }
+      ]
     },
     "StructuralBreakEvent": {
       "type": "object",
