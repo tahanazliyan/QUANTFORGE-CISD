@@ -558,3 +558,37 @@ Earlier sections of this matrix preserve the status and review context that exis
 - RP-03: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md`.
 
 Current authority status is determined by those decision records and the latest contract versions, not by historical proposal snapshots. RP-04 through RP-06 remain pending; RP-07/RP-08 schema, reference-model and test work remain unimplemented.
+
+
+### WP-RM-17 — RP-04 Protected Structure & Initialization
+
+Decision record: docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md (QF-CISD-RP04-PROTECTED-STRUCTURE-001 v1.0.0).
+
+Normative integration:
+- docs/04_SCHEMAS/STRUCTURAL_TRANSITION_STATE_MACHINE_CONTRACT.md v0.3.0.
+- docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md v0.4.0.
+- docs/04_SCHEMAS/STRUCTURAL_DECISION_CONSOLIDATION_REGISTER.md RP-04 resolution update.
+
+Decisions:
+- RP04-D1: Protected Low/High is selected from the strict interval after the exact broken source Swing pivot and before the break candle; select newest eligible candidate by pivot market time.
+- RP04-D2: exact source identity, same-stream lineage, temporal gates, ambiguity blocking and no fallback.
+- RP04-D3: directional state requires complete active protection (BULLISH -> Protected Low; BEARISH -> Protected High).
+- RP04-D4: non-circular initialization from RP-02 raw break plus independent RP-04 anchor selection.
+- RP04-D5: missing protection after initial/reversal break -> pending evaluation and UNKNOWN; prior snapshots immutable.
+- RP04-D6: baseline observability requires two distinct eligible confirmed SwingHighs and two distinct eligible confirmed SwingLows; 2+2 is not empirically calibrated.
+- RP04-D7: point-in-time availability, correction lineage and deterministic replay.
+- RP04-D8: active protection remains stable until a permitted accepted transition; continuation updates are RP-05.
+
+Resolution:
+- CSD-04: RESOLVED.
+- CSD-09: baseline semantics RESOLVED; empirical calibration remains open.
+- ST-D1/ST-D2/ST-D4: RESOLVED within RP-04.
+- ST-D8: RESOLVED for UNKNOWN/NEUTRAL baseline.
+- HTF D9: RESOLVED.
+- RP-05 continuation/BOS/MSS/protection replacement and consumption/re-arm remain deferred.
+- RP-06 freshness/correction lifecycle remains deferred.
+- RP-07 JSON Schema/invariants and RP-08 reference model/tests remain unimplemented.
+
+Required tests: bounded anchor interval; bullish/bearish symmetry; strict interval boundaries; latest eligible pivot-time candidate; unavailable/late candidate; ambiguous maximal-time identity; source-lineage mismatch; no fallback; no ATR/body/visual filter; initialization without prior direction; no candidate -> UNKNOWN/pending; protected-break without new anchor -> UNKNOWN/pending; 2+2 observability boundary; incomplete source continuity; late evidence no retroactivity; correction replay immutability; stable protection against newer unqualified swings; exact HTF projection and no independent selection.
+
+Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
