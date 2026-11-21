@@ -548,3 +548,13 @@ Resolution status:
 Required tests: sole authority/projection consistency; no independent HTF flip; protected vs non-protected opposite break; canonical bar ordering independent of arrival order; same-candle opposing OHLC -> CONFLICTED; late evidence no retroactivity; H1/H4 independent streams; missing H1 blocks Model C; H4 disagreement is context only; lifecycle/freshness does not mutate direction; deterministic replay.
 
 Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
+
+
+### WP-RM-16 — Historical Status Reconciliation for RP-01 to RP-03
+
+Earlier sections of this matrix preserve the status and review context that existed when their source proposals were first authored. Where those historical passages say Swing D1-D4, HTF D1-D4/D7, CSD-03, or Structural Transition ST-D6/ST-D7/ST-D12 were unapproved/proposed, those statements are superseded by the later decision records and integrations:
+- RP-01: `docs/04_SCHEMAS/SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md`.
+- RP-02: `docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md`.
+- RP-03: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md`.
+
+Current authority status is determined by those decision records and the latest contract versions, not by historical proposal snapshots. RP-04 through RP-06 remain pending; RP-07/RP-08 schema, reference-model and test work remain unimplemented.
