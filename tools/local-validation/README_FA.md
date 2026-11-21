@@ -134,3 +134,15 @@ git clone --branch assistant/direct-development --single-branch https://github.c
 ```
 
 If the destination already exists, inspect it first. Do not delete or empty an existing folder to make the clone command succeed. GitHub authentication should be handled by Git Credential Manager; never paste a Personal Access Token into the script or terminal command.
+
+
+## RP-07 Phase 4F — Canonical identity validation
+
+After the initial repository sync, run:
+
+```powershell
+$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+& "$Repo\tools\local-validation\Run-Phase4FIdentityValidationWithClipboard.ps1" -RepoPath $Repo
+```
+
+This runner performs the schema and Phase 4E prerequisite gates before JCS conformance/identity tests and the dedicated identity bundle. It installs the pinned RFC 8785 dependency into the existing isolated validation virtual environment if needed. It does not compile the EA or run trading tests.
