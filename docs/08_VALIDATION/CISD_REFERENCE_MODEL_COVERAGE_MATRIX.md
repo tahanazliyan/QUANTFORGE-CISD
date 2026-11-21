@@ -774,6 +774,7 @@ The additive schema provides common primitive/enum/typed-reference definitions a
 **Decision source:** `docs/04_SCHEMAS/RP07_PHASE_4B_SOURCE_AND_SWING_PAYLOAD_CONTRACTS.md` v0.1.0.
 
 **Schema implementation:** `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`.
+**Semantic invariant catalogue:** `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md` v0.2.0.
 
 Required schema and semantic-validator test families:
 
