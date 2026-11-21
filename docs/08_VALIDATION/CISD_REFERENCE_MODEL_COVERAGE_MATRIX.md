@@ -837,3 +837,20 @@ Required schema and semantic-validator test families:
    - exact tick alignment remains semantic, not a regex assertion.
 
 **Current evidence:** JSON parse PASS; targeted decimal regular-expression smoke cases PASS. Fifteen positive schema fixtures exist (nine legacy plus six domain-event fixtures); twenty-two negative schema probes are authored. Full Draft 2020-12 validation NOT_RUN. Fixture/validator execution NOT_EXECUTED. Semantic validator NOT_IMPLEMENTED. Local Windows execution NOT_EXECUTED.
+
+
+## WP-RM-23 — RP-07 Phase 4B Schema Validation Execution Evidence
+
+**Evidence record:** `docs/08_VALIDATION/RP07_SCHEMA_VALIDATION_EVIDENCE_20261121.md`.
+
+- Windows Python runtime: 3.14.7.
+- Isolated environment: `%LOCALAPPDATA%\\QUANTFORGE-CISD\\schema-venv`.
+- `jsonschema`: 4.26.0.
+- Schema definitions checked: 72.
+- Positive fixtures accepted: 15/15.
+- Negative probes rejected: 22/22.
+- Result: `SCHEMA_VALIDATION_PASSED`.
+
+**Interpretation:** JSON Schema meta-validation and the current positive/negative fixture suite have executed successfully. This does not establish semantic cross-record invariants, reference-model unit-test success, MQL5 compilation, Strategy Tester correctness, or trading performance.
+
+**Remaining validation work:** integrate isolated-interpreter selection into the PowerShell orchestrator and execute the complete runner; implement executable semantic invariants; implement and run deterministic reference-model tests.
