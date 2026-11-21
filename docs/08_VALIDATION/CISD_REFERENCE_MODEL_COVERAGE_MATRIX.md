@@ -472,3 +472,41 @@ Acceptance notes:
 Next:
 - RP-02 — Break Reference Semantics.
 - Establish the exact eligible Swing selection and source-break reference contract, including tie/recency handling, availability cutoff and consumed-source semantics, without conflating it with protected-level or continuation-level selection.
+
+
+### WP-RM-14 — RP-02 Break Reference Semantics
+
+Decision record: `docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md` (QF-CISD-RP02-BREAK-REFERENCE-001 v1.0.0).
+
+Normative integration:
+- `docs/04_SCHEMAS/STRUCTURAL_BREAK_EVENT_CONTRACT.md` v0.2.0.
+- `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md` v0.2.0.
+- `docs/04_SCHEMAS/STRUCTURAL_TRANSITION_STATE_MACHINE_CONTRACT.md` RP-02 selector-boundary addendum.
+- `docs/04_SCHEMAS/STRUCTURAL_DECISION_CONSOLIDATION_REGISTER.md` RP-02 resolution update.
+
+Decisions:
+- RP02-D1: raw break, protected-level and continuation-level selectors are distinct versioned policies.
+- RP02-D2: candidate eligibility requires exact symbol/timeframe/source lineage, confirmed Swing, RP-01 integrity and point-in-time availability.
+- RP02-D3: newest eligible Swing ordered by pivot-candle market time; confirmation/availability are gates, not ranking keys; unresolved maximal-time identity collision blocks selection.
+- RP02-D4: one-time purpose-scoped consumption for `STRUCTURAL_BREAK_REFERENCE`; consumed newest reference returns no reference and never falls back to older Swing.
+- RP02-D5: explicit evaluation cutoff and no retroactive use of late/corrected evidence.
+- RP02-D6: typed selector outcomes and stable blocked/no-reference semantics.
+
+Status:
+- RP02-D1 through RP02-D6: DECIDED.
+- Raw break-reference specification: UPDATED.
+- HTF D1: RESOLVED.
+- HTF D2 selector-facing semantics: DECIDED; full lifecycle implementation deferred.
+- Protected-level selector: DEFERRED TO RP-04.
+- Continuation selector: DEFERRED TO RP-05.
+- JSON Schema/invariants: DEFERRED TO RP-07.
+- Reference-model implementation: NOT_STARTED.
+- Structural tests: NOT_CREATED.
+- Local Windows execution: NOT_EXECUTED.
+- Independent review: NOT_COMPLETED.
+- Empirical validation: NOT_PERFORMED.
+- Live trading authorization: NOT_GRANTED.
+
+Required future tests: newest pivot-time selection despite later arrival of older Swing; exclusion of unconfirmed/unavailable Swing; symbol/timeframe/source isolation; maximal-time identity collision; same-price distinct pivots; consumed newest reference with no fallback; independent consumption purposes; no consumption by candidate/rejected break; late source/correction no-retroactivity; deterministic replay.
+
+Status: DECIDED / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION AND VALIDATION PENDING.
