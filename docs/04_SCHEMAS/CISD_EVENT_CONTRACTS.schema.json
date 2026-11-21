@@ -8,8 +8,7 @@
     "UtcTimestamp": {
       "type": "string",
       "format": "date-time",
-      "pattern": "Z$",
-      "description": "Canonical persisted UTC timestamp with Z designator. Semantic parser must validate calendar correctness and UTC normalization."
+      "description": "Legacy-compatible timestamp with explicit UTC designator or offset. Canonical persisted representation is UTC."
     },
     "Price": {
       "type": "number",
@@ -1157,10 +1156,10 @@
           "minLength": 1
         },
         "recorded_at": {
-          "$ref": "#/$defs/UtcTimestamp"
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
         },
         "availability_time": {
-          "$ref": "#/$defs/UtcTimestamp"
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
         },
         "availability_basis": {
           "$ref": "#/$defs/AvailabilityBasis"
@@ -1241,6 +1240,12 @@
         }
       ],
       "description": "Common immutable event metadata. Payload-specific market timestamps remain in payloads; no mutable universal status is permitted."
+    },
+    "CanonicalUtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "Canonical persisted UTC timestamp with Z designator. Semantic parser must validate calendar correctness and UTC normalization."
     }
   },
   "oneOf": [
