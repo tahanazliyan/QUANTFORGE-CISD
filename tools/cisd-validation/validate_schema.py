@@ -66,6 +66,8 @@ def main() -> int:
         ("MSSCandidate.reject_missing_protection_epoch", 19, lambda e: e["payload"].pop("protection_epoch_id")),
         ("MSSAccepted.reject_wrong_discriminator", 20, lambda e: e["envelope"].update(event_type="MSS_CANDIDATE")),
         ("Consumption.reject_missing_directional_epoch", 21, lambda e: e["payload"].pop("directional_state_epoch_id")),
+        ("Consumption.reject_missing_protection_epoch", 22, lambda e: e["payload"].pop("protection_epoch_id")),
+        ("Consumption.reject_wrong_raw_reference_object_type", 23, lambda e: e["payload"].update(consumed_object_type="PROTECTED_LEVEL")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
