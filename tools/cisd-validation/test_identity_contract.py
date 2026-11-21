@@ -169,6 +169,12 @@ class IdentityProjectionTests(unittest.TestCase):
         with self.assertRaisesRegex(IdentityError, "REQUIRED_ENVELOPE_FIELD_MISSING"):
             build_identity_projection(changed)
 
+    def test_unknown_envelope_member_fails_closed(self):
+        changed = {"envelope": dict(self.event["envelope"]), "payload": self.event["payload"]}
+        changed["envelope"]["future_field"] = "must-not-be-ignored"
+        with self.assertRaisesRegex(IdentityError, "UNRECOGNIZED_ENVELOPE_MEMBER"):
+            build_identity_projection(changed)
+
     def test_event_id_verification_detects_mismatch(self):
         findings = validate_identity_events([self.event])
         self.assertEqual(len(findings), 1)
