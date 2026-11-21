@@ -17,8 +17,10 @@ ChatGPT authors and reviews repository changes and analyzes returned evidence; i
 ## 2. Components
 
 - Sync-Repository.ps1: clone once, then fetch and fast-forward pull the development branch.
-- Run-LocalValidation.ps1: orchestrate synchronization, Draft 2020-12 schema/fixture validation, then MetaEditor compilation.
+- Run-LocalValidation.ps1: orchestrate synchronization, Draft 2020-12 schema/fixture validation, Phase 4E semantic unit tests and coherent-bundle validation, then MetaEditor compilation.
 - validate_schema.py: validate the schema meta-schema, positive fixtures and negative probes using the `jsonschema` dependency.
+- validate_semantics.py: validate typed cross-record references, point-in-time availability, lifecycle/freshness/eligibility consistency, dependency DAG/path integrity, reevaluation references and replay lineage.
+- test_validate_semantics.py + semantic_smoke_bundle.json: deterministic unit tests and a coherent multi-event positive bundle.
 - compile_ea.py: discover MetaEditor, invoke the compiler, capture logs, hash the source and log, and emit a JSON result.
 - Local report directory: %LOCALAPPDATA%\QUANTFORGE-CISD\validation.
 
@@ -33,9 +35,9 @@ ChatGPT authors and reviews repository changes and analyzes returned evidence; i
 - No credentials or tokens are embedded in source files.
 - Existing QUANTFORGE workspaces and repositories outside the selected project directory are out of scope.
 
-## 4. Schema validation and compile contract
+## 4. Schema and semantic validation / compile contract
 
-The schema validator runs first and blocks compilation on a missing dependency or failed schema/fixture validation. The runner does not install Python packages automatically; it prints the documented pip command when `jsonschema` is missing.
+The validation order is strict: schema meta-validation and fixtures → Phase 4E semantic unit tests → coherent semantic bundle → MetaEditor compilation. Any earlier failure or blocked prerequisite prevents later stages. The semantic validator is report-only and does not repair or mutate events. The schema validator runs first and blocks compilation on a missing dependency or failed schema/fixture validation. The runner does not install Python packages automatically; it prints the documented pip command when `jsonschema` is missing.
 
 The EA entry point, once implemented, is:
 
@@ -100,6 +102,7 @@ Any future background runner must use a narrow job allowlist, explicit local app
 - Repository scripts: CREATED.
 - Schema-first validation gate: CREATED; Phase 4B, 4C and 4D Draft 2020-12 validation executed on Windows. Latest Phase 4D result: 103 definitions, 31/31 positive fixtures, 39/39 negative probes; `SCHEMA_VALIDATION_PASSED`.
 - Schema fixtures: latest combined suite contains 31 positive fixtures and 39 negative probes; Phase 4D execution PASSED. User-provided report confirms direct validator exit code 0.
+- Phase 4E semantic validator, coherent bundle and unit tests: CREATED / INTEGRATED; NOT YET EXECUTED on Windows. No semantic pass is claimed.
 - Path configuration: UPDATED in repository; not yet executed on Windows.
 - Documentation: CREATED / UPDATED.
 - Full Windows `Run-LocalValidation.ps1` orchestration: EXECUTED for Phase 4C. Isolated interpreter identified as `ISOLATED_SCHEMA_VENV`; schema validation PASSED (87 definitions, 24/24 positive fixtures, 31/31 negative probes). Phase 4D direct schema validator separately PASSED (103 definitions, 31/31 positive fixtures, 39/39 negative probes). Compile adapter correctly reported `BLOCKED_SOURCE_NOT_CREATED`; no MetaEditor compile was attempted. The first orchestration run exposed a PowerShell status-mapping defect, now corrected in the development branch.
@@ -112,8 +115,8 @@ Any future background runner must use a narrow job allowlist, explicit local app
 
 ## 10. Reproducible report capture
 
-The canonical schema-validation helper is `tools/local-validation/Run-SchemaValidationWithClipboard.ps1`.
+The canonical Phase 4E validation helper is `tools/local-validation/Run-SchemaValidationWithClipboard.ps1` (legacy filename retained).
 
-It captures command output into a report object, writes the report to `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`, and copies the same complete report to the Clipboard with `Set-Clipboard`. Users should paste only the report contents rather than the interactive PowerShell transcript. The report is the evidence artifact; the console transcript is not required.
+It captures synchronization, schema, semantic unit-test and semantic-bundle output; writes the complete report to `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`; and copies the same report to the Clipboard with `Set-Clipboard`. A separate machine-readable semantic JSON report is also written beside it. Users should paste only the text report rather than the interactive PowerShell transcript. The report is the evidence artifact; the console transcript is not required.
 
-The helper runs synchronization and the schema validator only. It does not imply semantic validation, MetaEditor compilation, Strategy Tester execution, broker validation, or trading authorization.
+The helper does not run MetaEditor compilation or Strategy Tester. Semantic validation does not imply strategy correctness, C1/C2 qualification, broker validation, trading performance, or trading authorization.
