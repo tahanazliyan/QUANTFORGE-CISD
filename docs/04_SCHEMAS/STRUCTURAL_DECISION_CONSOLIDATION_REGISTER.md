@@ -503,3 +503,23 @@ Decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-C
 - Continuation/BOS/MSS and full consumption lifecycle: RP-05.
 - Freshness/correction lifecycle: RP-06.
 - JSON Schema/invariants: RP-07; Reference Model/tests: RP-08.
+
+
+## 15. RP-04 resolution update — 2026-11-21
+
+Decision record: docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md (QF-CISD-RP04-PROTECTED-STRUCTURE-001 v1.0.0).
+
+- RP04-D1 through RP04-D8: DECIDED.
+- Protected selector: strict bounded anchor interval; newest eligible pivot-time candidate; exact source lineage; no fallback.
+- Protection completeness: a directional snapshot requires its active opposite-side protection anchor.
+- Initialization: non-circular; raw break from RP-02 plus independently selected RP-04 anchor.
+- Missing protection: pending evaluation and UNKNOWN; no fabricated direction or stale-direction retention after active protection breaks.
+- Observability: minimum 2 distinct confirmed highs + 2 distinct confirmed lows in a valid source segment; deterministic floor, not empirically calibrated.
+- CSD-04: RESOLVED within RP-04.
+- CSD-09: RESOLVED for baseline observability semantics; threshold empirical calibration remains open.
+- ST-D1/ST-D2/ST-D4: RESOLVED within RP-04; ST-D8 resolved for UNKNOWN/NEUTRAL baseline.
+- HTF D9: RESOLVED for initialization/protection completeness.
+- Continuation/BOS/MSS and protection replacement on continuation: DEFERRED TO RP-05.
+- Freshness/correction lifecycle: DEFERRED TO RP-06.
+- JSON Schema/invariants: DEFERRED TO RP-07; reference model/tests: RP-08.
+- No local tests, compilation, independent review, empirical validation or live authorization are claimed.
