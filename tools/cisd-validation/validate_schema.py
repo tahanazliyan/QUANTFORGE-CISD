@@ -68,6 +68,14 @@ def main() -> int:
         ("Consumption.reject_missing_directional_epoch", 21, lambda e: e["payload"].pop("directional_state_epoch_id")),
         ("Consumption.reject_missing_protection_epoch", 22, lambda e: e["payload"].pop("protection_epoch_id")),
         ("Consumption.reject_wrong_raw_reference_object_type", 23, lambda e: e["payload"].update(consumed_object_type="PROTECTED_LEVEL")),
+        ("Lifecycle.reject_unknown_state", 24, lambda e: e["payload"].update(to_state="EXPIRED")),
+        ("Freshness.reject_missing_policy", 25, lambda e: e["payload"].pop("policy_ref")),
+        ("Eligibility.reject_missing_evidence", 26, lambda e: e["payload"].pop("evidence_event_ids")),
+        ("Dependency.reject_missing_downstream", 27, lambda e: e["payload"].pop("downstream_ref")),
+        ("Invalidation.reject_empty_dependency_path", 28, lambda e: e["payload"].update(dependency_edge_ids=[])),
+        ("Reevaluation.reject_missing_trigger", 29, lambda e: e["payload"].pop("trigger_event_id")),
+        ("Replay.reject_corrected_without_corrections", 30, lambda e: e["payload"].pop("correction_event_ids")),
+        ("Replay.reject_as_known_with_corrections", 30, lambda e: e["payload"].update(replay_mode="AS_KNOWN_AT_TIME")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
