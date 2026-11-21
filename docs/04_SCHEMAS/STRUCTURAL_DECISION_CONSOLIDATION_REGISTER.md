@@ -1,7 +1,7 @@
 # Structural Decision Consolidation Register
 
 - Register ID: QF-CISD-STRUCTURAL-DECISION-CONSOLIDATION-001
-- Version: 0.2.0
+- Version: 0.3.0
 - Status: ACTIVE WORKING DECISION REGISTER / TECHNICAL RESOLUTION DELEGATED
 - Branch: assistant/direct-development
 - Date: 2026-11-21
@@ -537,3 +537,26 @@ The earlier Section 9 list is retained as a historical snapshot of unresolved qu
 - Questions 6-10 remain governed by RP-05/RP-06/RP-07 as applicable; no decision is implied beyond the explicit package records.
 
 The decision records RP-01 through RP-04 and the latest contract versions are the current authority. Historical proposal/open-question text is preserved for audit and must not be read as the current unresolved status where superseded by a later decision record.
+
+
+## 17. RP-05 resolution update — 2026-11-21
+
+Decision record: docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md (QF-CISD-RP05-CONTINUATION-ROLES-CONSUMPTION-001 v1.0.0).
+
+- RP05-D1 through RP05-D8: DECIDED.
+- CSD-06: RESOLVED for semantic purpose-scoped consumption, idempotency, epoch cardinality and no time/retest-based re-arm; event/schema serialization remains RP-07 and correction lifecycle remains RP-06.
+- CSD-12: RESOLVED for BOS/MSS role identity, source-break lineage and shared-source deduplication.
+- ST-D3: RESOLVED for continuation selector, BOS predicate and same-direction snapshot update.
+- ST-D5: RESOLVED for CONTINUATION_BOS and PROTECTED_LEVEL_REVERSAL consumption purposes and new-identity re-arm.
+- ST-D11: RESOLVED for distinct MSS role identity and source evidence deduplication.
+- HTF D2: full semantic consumption/re-arm policy RESOLVED within RP-05; serialization and correction propagation remain RP-07/RP-06.
+- HTF D8: RESOLVED. Model C2 requires accepted direction-matched H1 MSS linked to exact accepted H1 transition; shared source break counts once.
+- Continuation BOS does not automatically replace protection; only a confirmed/available strengthening opposite-side Swing in the RP-04 bounded interval may update it. Otherwise prior protection remains.
+- MSS is exact active Protected Level break; non-protected opposite breaks are not MSS. Displacement is independent.
+- C1 MSS optional; C2 accepted H1 MSS mandatory.
+- RP-06 freshness/expiry/correction lifecycle remains deferred.
+- RP-07 JSON Schema/invariants remain deferred.
+- RP-08 reference model/tests remain unimplemented.
+- No local tests, compilation, independent review, empirical validation or live authorization are claimed.
+
+Historical CSD/ST/HTF proposal text is retained for audit. This RP-05 resolution supersedes earlier statements that continuation, consumption/re-arm or MSS role linkage remained unresolved.
