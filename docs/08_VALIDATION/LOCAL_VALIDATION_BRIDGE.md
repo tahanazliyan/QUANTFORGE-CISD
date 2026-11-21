@@ -1,14 +1,18 @@
 # Local Validation Bridge — Architecture and Operating Contract
 
 **Status:** PROPOSED  
-**Implementation status:** CREATED — NOT YET EXECUTED ON WINDOWS  
+**Implementation status:** CREATED — PATH CONFIGURATION UPDATED; NOT YET EXECUTED ON WINDOWS  
 **Branch:** assistant/direct-development  
 **Owner:** Project owner  
 **Purpose:** Establish a safe, repeatable path from GitHub source to local MQL5 compilation evidence.
 
 ## 1. System boundary
 
-The GitHub repository remains the source of truth for versioned project files. The user's Windows machine is the execution environment for MetaEditor and, later, MT5 Strategy Tester. ChatGPT authors and reviews repository changes and analyzes returned evidence; it does not claim direct access to the user's Windows process.
+The GitHub repository remains the source of truth for versioned project files. The user's Windows machine is the execution environment for MetaEditor and, later, MT5 Strategy Tester. The dedicated clone is located directly in the selected MT5 terminal's Experts project directory:
+
+`%APPDATA%\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD`
+
+ChatGPT authors and reviews repository changes and analyzes returned evidence; it does not claim direct access to the user's Windows process.
 
 ## 2. Components
 
@@ -26,13 +30,13 @@ The GitHub repository remains the source of truth for versioned project files. T
 - No destructive Git command is used.
 - No automatic push is performed.
 - No credentials or tokens are embedded in source files.
-- Existing QUANTFORGE workspaces and repositories are outside this tool's scope.
+- Existing QUANTFORGE workspaces and repositories outside the selected project directory are out of scope.
 
 ## 4. Compile contract
 
-The compile target is the EA entry point:
+The EA entry point, once implemented, is:
 
-MQL5/Experts/QUANTFORGE/CISD/QUANTFORGE_CISD.mq5
+`QUANTFORGE_CISD.mq5` at the repository root. The repository root itself is the selected MT5 Experts project folder.
 
 The runner records:
 - repository branch and commit;
@@ -57,7 +61,13 @@ A successful process launch is not sufficient for COMPILE_PASSED. The compiler l
 
 No status is upgraded without captured evidence.
 
-## 6. Future Strategy Tester adapter
+## 6. Future desktop application
+
+A Windows desktop application may later provide a GUI over the same narrowly scoped validation operations. It must not duplicate strategy logic or become a second source of truth. Initial app scope may include repository sync, environment checks, compile, report viewing, and explicit export of evidence. Strategy Tester support comes only after its manifest and deterministic execution contract are defined.
+
+Any future EXE must use an allowlisted operation model, bounded filesystem access, explicit user confirmation for each execution, visible logs, and a kill switch. It must not activate AutoTrading, submit orders, or silently execute arbitrary repository scripts.
+
+## 7. Future Strategy Tester adapter
 
 Strategy Tester automation is deliberately deferred. Before implementation, define:
 - terminal installation and data-folder discovery;
@@ -70,7 +80,7 @@ Strategy Tester automation is deliberately deferred. Before implementation, defi
 
 No test may silently use different inputs from the approved test manifest.
 
-## 7. Security and operational constraints
+## 8. Security and operational constraints
 
 The first release does not:
 - submit, modify, or close orders;
@@ -82,14 +92,14 @@ The first release does not:
 
 Any future background runner must use a narrow job allowlist, explicit local approval policy, bounded filesystem access, execution logs, and a kill switch.
 
-## 8. Current acceptance state
+## 9. Current acceptance state
 
 - Repository scripts: CREATED.
-- Documentation: CREATED.
+- Path configuration: UPDATED in repository; not yet executed on Windows.
+- Documentation: CREATED / UPDATED.
 - Windows PowerShell execution: NOT EXECUTED.
 - Python runtime verification on target PC: NOT EXECUTED.
 - MetaEditor compile: NOT EXECUTED.
 - Strategy Tester: NOT IMPLEMENTED.
+- Desktop EXE: CONCEPT ONLY / NOT IMPLEMENTED.
 - Broker/demo validation: NOT EXECUTED.
-
-The first user-side run is an environment and synchronization check, not a strategy validation.
