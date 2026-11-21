@@ -81,3 +81,79 @@ This is useful design context, but the complete primary source documents and ful
 **Main branch:** NOT MODIFIED
 
 The next safe action is for Arena Agent to inspect the working branch and execute only the source-constrained Mission 1 tasks. Full strategy specification consolidation must use the actual CISD V2/V2.1 source material and complete registries when supplied to the Agent.
+
+
+---
+
+## 9. Addendum — Follow-up inspection and active development (2026-11-21)
+
+This addendum records a later inspection. It does not rewrite the historical observations in Sections 2, 6, or 7.
+
+### 9.1 Updated GitHub observations
+
+A subsequent branch search confirmed these branches:
+- `main`
+- `arena/mission-1-foundation`
+- `assistant/direct-development`
+
+The active development branch is now `assistant/direct-development`. The Arena branch is retained as a historical handoff branch and is not the active development line.
+
+The active branch contains:
+- `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`
+- `docs/00_CONTROL_CENTER/SOURCE_RECONCILIATION_REPORT.md`
+- `docs/00_CONTROL_CENTER/ARENA_MISSION_1_BRIEF.md` (inherited from the historical branch)
+
+No branch was deleted. No Pull Request was merged. `main` remains untouched by this work.
+
+### 9.2 Follow-up source recovery
+
+Additional Library searches were run for:
+- CISD V2 and V2.1;
+- the professional trading plan version 2;
+- CISD Origin, Delivery Run, Sweep, and lifecycle definitions;
+- DEC and REQ registries;
+- risk, execution, architecture, and test contracts.
+
+No canonical CISD V2/V2.1 source file or complete DEC/REQ registry was identified in the returned results. General QUANTFORGE AI/Hermes documents and broad workspace inventories remain non-canonical for CISD strategy semantics.
+
+The conversation-derived technical context is sufficient to prepare a clearly labelled reconstructed draft, but not to claim recovery of the original source package or a formal specification freeze.
+
+### 9.3 Local Validation Bridge
+
+The following files were created on `assistant/direct-development`:
+- `tools/local-validation/Sync-Repository.ps1`
+- `tools/local-validation/compile_ea.py`
+- `tools/local-validation/Run-LocalValidation.ps1`
+- `tools/local-validation/README_FA.md`
+
+The bridge is intended to:
+- clone or fast-forward-pull only `assistant/direct-development`;
+- stop if the local working tree is dirty;
+- refuse to overwrite a non-empty non-repository destination;
+- use existing secure Git credential handling rather than embedding credentials;
+- invoke the user's local MetaEditor compiler when the EA entry point exists;
+- write compile evidence outside the repository under LocalAppData.
+
+### 9.4 Validation status and limitations
+
+| Item | Status |
+|---|---|
+| Branch search | EXECUTED |
+| Follow-up Library search | EXECUTED |
+| Local sync scripts committed | CREATED |
+| Python runner committed | CREATED |
+| MetaEditor compilation | NOT EXECUTED — requires user's Windows environment |
+| PowerShell script execution | NOT EXECUTED — requires user's Windows environment |
+| Strategy Tester automation | NOT IMPLEMENTED |
+| Broker/demo validation | NOT EXECUTED |
+| Specification freeze | NOT GRANTED |
+
+The EA entry-point source file has not yet been created. Therefore a local compile run at this point is expected to report `BLOCKED_SOURCE_NOT_CREATED`.
+
+### 9.5 Updated next actions
+
+1. Verify the local bridge on the user's Windows system without touching existing workspaces.
+2. Reconstruct and consolidate the CISD strategy specification from the available conversation evidence, explicitly labelling provenance and confidence.
+3. Reconcile known DEC identifiers and leave unknown registry entries unresolved rather than inventing them.
+4. Define schemas and deterministic tests before MQL5 implementation.
+5. Add Strategy Tester automation only after the EA entry point, test configuration, data manifest, and execution assumptions are defined.
