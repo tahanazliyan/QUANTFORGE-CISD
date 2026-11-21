@@ -48,14 +48,14 @@ This is a governance and specification artifact. It does not silently amend any 
 | Record lifecycle | Consumption / Supersession / Invalidation event | Append-only lifecycle policy | Directional market state |
 | Consumer freshness | FreshnessDecision / Eligibility result | Versioned consumer policy | Mutation of historical snapshot |
 
-### 3.2 Recommended authority boundary
+### 3.2 Canonical authority boundary — RP-03 DECIDED
 
-Recommended architecture for review:
-- The Structural Transition state machine is the canonical per-timeframe interpreter of directional structure.
-- HTF Bias is a separately typed consumer-facing projection derived from the approved structural state plus explicit HTF consumer policy.
-- If strategy-owner review instead requires HTF Bias to evaluate raw breaks independently, it must use a separately named/versioned predicate and document why its directional result may differ from Structural Transition. It must never silently share an enum and appear equivalent.
+- Structural Transition is the sole canonical per-symbol/timeframe interpreter of directional structure.
+- HTF Bias is a typed projection of the exact immutable StructuralTransitionSnapshot plus explicitly versioned consumer eligibility/freshness metadata.
+- HTF Bias MUST NOT independently evaluate raw breaks or publish a competing direction for the same source snapshot/policy version.
+- H1 and H4 remain independent state streams; H1 is the mandatory Model C1/C2 directional gate and H4 is secondary context only.
 
-This recommendation resolves neither policy until approved. It identifies the preferred single-source-of-direction architecture.
+The former alternatives of independent HTF direction engines are rejected by RP-03.
 
 ### 3.3 Canonical processing chain
 
@@ -148,13 +148,13 @@ C. One selector with a mode parameter — possible implementation detail only if
 
 ### CSD-03 — Directional Authority and Reversal
 
-**Recommendation**
-Structural Transition is the canonical directional state for each timeframe. HTF Bias consumes the approved Structural Transition snapshot and adds only explicit consumer-specific eligibility/freshness metadata. A reversal requires a closed-bar strict break of the active protected level, not any opposite-direction break.
+**DECIDED BY RP-03 — QF-CISD-RP03-DIRECTIONAL-AUTHORITY-001 v1.0.0**
+Structural Transition is the sole canonical directional state for each symbol/timeframe. HTF Bias projects the exact immutable StructuralTransitionSnapshot and adds only explicitly versioned consumer eligibility/freshness metadata. A reversal requires a closed-bar strict break of the active protected level; a break of a non-protected opposite Swing is counter-directional evidence only. Exact protected-level selection and acceptance gates remain RP-04.
 
-**Options**
-A. HTF Bias independently flips on any latest eligible opposite swing break — rejected as default because it conflicts with ST-D4/ST-D6.
-B. Structural Transition owns direction; HTF Bias projects it — recommended.
-C. Two independent state machines with different predicates — permissible only if intentionally approved and consumers are told that their outputs may differ.
+**Options resolved**
+A. HTF Bias independently flips on any latest eligible opposite Swing break — REJECTED.
+B. Structural Transition owns direction; HTF Bias projects it — SELECTED.
+C. Two independent directional state machines — REJECTED for baseline.
 
 **Acceptance criteria**
 - Same-timeframe structural direction and HTF directional projection cannot disagree absent a named projection override/invalidity reason.
@@ -488,3 +488,18 @@ Decision record: `docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md` (QF-CISD-RP
 - HTF D2: selector-facing purpose-scoped consumption/no-fallback semantics DECIDED; full lifecycle/cardinality/re-arm representation remains DEFERRED TO RP-05/RP-06.
 - No JSON Schema, invariant, reference-model, test, MQL5 or live-trading implementation is claimed by this update.
 - The former individual owner approval requirement for specialist technical decisions is superseded by the delegated authority policy. Product, capital, live and protected-branch permissions remain owner-controlled.
+
+
+## 14. RP-03 resolution update — 2026-11-21
+
+Decision record: `docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` (QF-CISD-RP03-DIRECTIONAL-AUTHORITY-001 v1.0.0).
+
+- RP03-D1 through RP03-D7: DECIDED.
+- CSD-03: RESOLVED. Structural Transition is the sole per-timeframe directional authority; HTF Bias is its projection.
+- CSD-01/CSD-05: direction, lifecycle, freshness and consumer eligibility are separate domains; schema field/enum migration remains RP-07.
+- HTF D3/D4/D7: RESOLVED within RP-03 scope.
+- ST-D6/ST-D12: RESOLVED; ST-D7 PARTIALLY RESOLVED.
+- Protected-level selection and initialization: RP-04.
+- Continuation/BOS/MSS and full consumption lifecycle: RP-05.
+- Freshness/correction lifecycle: RP-06.
+- JSON Schema/invariants: RP-07; Reference Model/tests: RP-08.
