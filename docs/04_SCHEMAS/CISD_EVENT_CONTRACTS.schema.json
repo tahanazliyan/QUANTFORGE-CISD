@@ -1182,6 +1182,9 @@
         },
         "correlation_id": {
           "$ref": "#/$defs/CorrelationId"
+        },
+        "availability_assumption_ref": {
+          "$ref": "#/$defs/PolicyReference"
         }
       },
       "allOf": [
@@ -1215,7 +1218,8 @@
           },
           "then": {
             "required": [
-              "availability_time"
+              "availability_time",
+              "availability_assumption_ref"
             ]
           }
         },
@@ -1353,7 +1357,8 @@
         "ohlc",
         "instrument_specification_snapshot",
         "calendar_reference",
-        "content_hash"
+        "content_hash",
+        "source_revision_identity"
       ],
       "properties": {
         "source_observation_id": {
@@ -1414,7 +1419,8 @@
         "corrected_revision_id",
         "original_content_hash",
         "corrected_content_hash",
-        "correction_reason"
+        "correction_reason",
+        "correction_provenance"
       ],
       "properties": {
         "correction_record_id": {
@@ -1571,7 +1577,10 @@
                 "event_type": {
                   "const": "SOURCE_CANDLE_REVISION"
                 }
-              }
+              },
+              "required": [
+                "source_lineage_id"
+              ]
             }
           ]
         },
@@ -1579,7 +1588,37 @@
           "$ref": "#/$defs/SourceCandleRevisionPayload"
         }
       },
-      "description": "Discriminated domain event wrapper for SOURCE_CANDLE_REVISION."
+      "description": "Discriminated domain event wrapper for SOURCE_CANDLE_REVISION.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "envelope": {
+                "properties": {
+                  "availability_basis": {
+                    "const": "OBSERVED_RECEIPT"
+                  }
+                },
+                "required": [
+                  "availability_basis"
+                ]
+              }
+            },
+            "required": [
+              "envelope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "required": [
+                  "source_received_time"
+                ]
+              }
+            }
+          }
+        }
+      ]
     },
     "SourceCorrectionEvent": {
       "type": "object",
@@ -1599,7 +1638,10 @@
                 "event_type": {
                   "const": "SOURCE_CORRECTION"
                 }
-              }
+              },
+              "required": [
+                "source_lineage_id"
+              ]
             }
           ]
         },
@@ -1607,7 +1649,37 @@
           "$ref": "#/$defs/SourceCorrectionPayload"
         }
       },
-      "description": "Discriminated domain event wrapper for SOURCE_CORRECTION."
+      "description": "Discriminated domain event wrapper for SOURCE_CORRECTION.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "envelope": {
+                "properties": {
+                  "availability_basis": {
+                    "const": "OBSERVED_RECEIPT"
+                  }
+                },
+                "required": [
+                  "availability_basis"
+                ]
+              }
+            },
+            "required": [
+              "envelope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "required": [
+                  "correction_source_received_time"
+                ]
+              }
+            }
+          }
+        }
+      ]
     },
     "SwingConfirmationEvent": {
       "type": "object",
@@ -1627,7 +1699,11 @@
                 "event_type": {
                   "const": "SWING_CONFIRMATION"
                 }
-              }
+              },
+              "required": [
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
             }
           ]
         },
