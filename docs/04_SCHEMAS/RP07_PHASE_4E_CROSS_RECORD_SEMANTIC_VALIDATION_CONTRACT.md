@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-4E-SEMANTIC-VALIDATION-001`
 - Version: 0.1.0
-- Status: IMPLEMENTATION BASELINE DECIDED / VALIDATOR NOT YET IMPLEMENTED
+- Status: IMPLEMENTATION CREATED / UNIT TESTS AND LOCAL EXECUTION PENDING
 - Branch: `assistant/direct-development`
 - Date: 2026-11-21
 - Dependencies: RP-01 through RP-07 Phases 1–4D
@@ -226,3 +226,18 @@ A pass means only that the implemented Phase 4E invariants passed for the suppli
 10. Update the reference-model coverage matrix and control-center roadmap from actual evidence.
 
 No MQL5 EA entry point or Arena Agent execution is authorized by Phase 4E completion alone.
+
+
+## 16. Initial implementation baseline — 2026-11-21
+
+Created on `assistant/direct-development`:
+
+- `tools/cisd-validation/validate_semantics.py`: strict JSON parsing (duplicate-key and non-finite-number rejection), Draft 2020-12 schema prerequisite, closed event-type/domain-ID registry, immutable event and typed-record indexes, typed reference resolution, canonical UTC time checks, point-in-time evidence checks, lifecycle predecessor/branch/cycle checks, freshness and eligibility consistency, dependency DAG and ordered invalidation-path checks, reevaluation reference checks, and replay-manifest lineage checks.
+- `tools/cisd-validation/semantic_smoke_bundle.json`: one coherent positive bundle containing source revision, lifecycle transition, freshness assessment, eligibility decision, dependency edge, and an as-known replay manifest.
+- `tools/cisd-validation/test_validate_semantics.py`: unit probes for the coherent positive bundle and isolated negative mutations covering missing references, UNKNOWN availability, dependency cycles, stale eligibility evidence, lifecycle predecessor mismatch, duplicate domain identity, replay output-lineage mismatch, and deterministic finding ordering.
+- `Run-LocalValidation.ps1`: pipeline now gates MetaEditor compilation on schema validation, semantic unit tests, and semantic bundle validation, in that order.
+- `Run-SchemaValidationWithClipboard.ps1`: legacy filename retained; now captures all Phase 4E gates in a report file and Clipboard, plus a machine-readable semantic JSON report.
+
+**Execution status:** All files are committed to the development branch, but no local Python execution evidence has yet been received for this initial implementation. The validator, unit tests, and coherent bundle are therefore `CREATED / NOT_EXECUTED`, not VALIDATED.
+
+**Explicit implementation boundary:** This first validator does not recompute RFC 8785 JCS event identities or SHA-256 family IDs; it does not fully re-evaluate RP-01 seven-candle geometry, RP-02/RP-04 structural selectors, RP-03 transition authority, RP-05 BOS/MSS/consumption epochs, strategy C1/C2 qualification, or broker/trading permissions. Those remain separate semantic/reference-model gates. A semantic pass can certify only the implemented Phase 4E checks against the supplied bundle.
