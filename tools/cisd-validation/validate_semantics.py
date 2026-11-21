@@ -381,6 +381,8 @@ class SemanticValidator:
             upstream_time = parse_time(self.env(upstream).get("availability_time"))
             if upstream_time and downstream_time and upstream_time > downstream_time:
                 self.add("DEPENDENCY_TEMPORAL_ORDER_INVALID", event, "Upstream evidence became available after the downstream record.")
+            if edge_time and upstream_time and edge_time < upstream_time:
+                self.add("DEPENDENCY_TEMPORAL_ORDER_INVALID", event, "Dependency edge was recorded before its upstream evidence became available.")
             if edge_time and downstream_time and edge_time > downstream_time:
                 self.add("DEPENDENCY_EDGE_AFTER_DOWNSTREAM", event, "Dependency edge was recorded after downstream availability.")
 
