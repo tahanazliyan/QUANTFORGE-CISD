@@ -725,5 +725,72 @@
         "reason_code": "BOS_ACCEPTED"
       }
     }
+  },
+  {
+    "case_id": "ConsumptionRecorded.protected_level_reversal.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-consumption-reversal-001",
+        "event_type": "CONSUMPTION_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "consumption_record_id": "consumption-reversal-001",
+        "consumed_object_type": "PROTECTED_LEVEL",
+        "consumed_object_id": "protected-level-001",
+        "purpose": "PROTECTED_LEVEL_REVERSAL",
+        "consuming_event_id": "event-mss-candidate-001",
+        "policy_ref": {
+          "policy_id": "consumption-policy",
+          "policy_version": "1.0.0"
+        },
+        "protection_epoch_id": "protection-epoch-001",
+        "event_time": "2026-11-21T11:00:00Z",
+        "reason_code": "PROTECTED_LEVEL_BREACHED"
+      }
+    }
+  },
+  {
+    "case_id": "ConsumptionRecorded.structural_break_reference.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-consumption-break-reference-001",
+        "event_type": "CONSUMPTION_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "consumption_record_id": "consumption-break-reference-001",
+        "consumed_object_type": "SWING",
+        "consumed_object_id": "swing-high-001",
+        "purpose": "STRUCTURAL_BREAK_REFERENCE",
+        "consuming_event_id": "event-structural-break-bull-001",
+        "policy_ref": {
+          "policy_id": "consumption-policy",
+          "policy_version": "1.0.0"
+        },
+        "event_time": "2026-11-21T11:00:00Z",
+        "reason_code": "RAW_BREAK_REFERENCE_CONSUMED"
+      }
+    }
   }
 ]
