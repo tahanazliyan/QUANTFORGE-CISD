@@ -839,18 +839,38 @@ Required schema and semantic-validator test families:
 **Current evidence:** JSON parse PASS; targeted decimal regular-expression smoke cases PASS. Fifteen positive schema fixtures exist (nine legacy plus six domain-event fixtures); twenty-two negative schema probes are authored. Full Draft 2020-12 validation NOT_RUN. Fixture/validator execution NOT_EXECUTED. Semantic validator NOT_IMPLEMENTED. Local Windows execution NOT_EXECUTED.
 
 
-## WP-RM-23 — RP-07 Phase 4B Schema Validation Execution Evidence
+## WP-RM-23 — RP-07 Phase 4C Schema Validation Execution Evidence
 
-**Evidence record:** `docs/08_VALIDATION/RP07_SCHEMA_VALIDATION_EVIDENCE_20261121.md`.
+**Evidence source:** user-executed Windows validation output, 2026-11-21.
 
-- Windows Python runtime: 3.14.7.
-- Isolated environment: `%LOCALAPPDATA%\\QUANTFORGE-CISD\\schema-venv`.
-- `jsonschema`: 4.26.0.
-- Schema definitions checked: 72.
-- Positive fixtures accepted: 15/15.
-- Negative probes rejected: 22/22.
+- Isolated Python environment: `%LOCALAPPDATA%\\QUANTFORGE-CISD\\schema-venv`.
+- `jsonschema`: 4.26.0 (environment previously verified).
+- Schema definitions checked: 87.
+- Positive fixtures accepted: 24/24.
+- Negative probes rejected: 31/31.
+- Direct validator exit code: 0.
 - Result: `SCHEMA_VALIDATION_PASSED`.
 
-**Interpretation:** JSON Schema meta-validation and the current positive/negative fixture suite have executed successfully. This does not establish semantic cross-record invariants, reference-model unit-test success, MQL5 compilation, Strategy Tester correctness, or trading performance.
+The full local orchestrator also reran schema validation successfully. Its compile stage reported `BLOCKED_SOURCE_NOT_CREATED` because `QUANTFORGE_CISD.mq5` does not yet exist; this is not a compiler failure. Orchestrator exit code 2 is therefore not a full-pipeline pass.
 
-**Remaining validation work:** integrate isolated-interpreter selection into the PowerShell orchestrator and execute the complete runner; implement executable semantic invariants; implement and run deterministic reference-model tests.
+This evidence does not establish semantic cross-record invariants, reference-model unit-test success, MQL5 compilation, Strategy Tester correctness, or trading performance.
+
+## WP-RM-24 — RP-07 Phase 4D Lifecycle, Eligibility, Dependency and Replay Schema Integration
+
+**Decision source:** `docs/04_SCHEMAS/RP07_PHASE_4D_LIFECYCLE_ELIGIBILITY_DEPENDENCY_REPLAY_CONTRACTS.md` v0.1.0.
+
+Seven strict payload/wrapper families have been integrated:
+
+- `LIFECYCLE_TRANSITION`
+- `FRESHNESS_ASSESSMENT`
+- `CONSUMER_ELIGIBILITY_DECISION`
+- `DEPENDENCY_EDGE_RECORDED`
+- `INVALIDATION_RECORDED`
+- `REEVALUATION_RECORDED`
+- `REPLAY_MANIFEST`
+
+Schema structure currently reports 103 definitions, 16 tagged domain-event branches and 10 root branches (the original nine legacy branches plus the tagged domain-event union). The schema's internal `$ref` structural scan reports no unresolved references.
+
+Seven positive fixtures and eight negative schema probes were added for Phase 4D. The combined fixture suite now contains 31 positive records and 39 negative probes.
+
+**Execution status:** Phase 4D Draft 2020-12 meta-validation and fixture execution are PENDING on the user's isolated Windows environment. The structural scan is not a substitute for the validator. Cross-record semantic validator and reference-model tests remain NOT_IMPLEMENTED / NOT_RUN.
