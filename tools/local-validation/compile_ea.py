@@ -102,7 +102,19 @@ def main():
     print(json.dumps(report,ensure_ascii=False,indent=2))
     print("REPORT_FILE=" + str(report_path))
     print("LOG_FILE=" + str(log_path))
-    return 0 if report["status"]=="COMPILE_PASSED" else 2
+    # Stable process exit contract for the PowerShell orchestrator:
+    # 0 = passed, 1 = actual compile failure, 2 = blocked prerequisite,
+    # 3 = indeterminate compiler result, 4 = runner/internal error.
+    status = report["status"]
+    if status == "COMPILE_PASSED":
+        return 0
+    if status == "COMPILE_FAILED":
+        return 1
+    if status.startswith("BLOCKED_"):
+        return 2
+    if status == "COMPILE_INDETERMINATE":
+        return 3
+    return 4
 
 if __name__=="__main__":
     raise SystemExit(main())
