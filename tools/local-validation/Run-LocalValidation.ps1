@@ -77,6 +77,55 @@ if ($SchemaExit -ne 0) {
     exit $SchemaExit
 }
 
+# Phase 4E semantic unit tests and coherent multi-event bundle run only after schema passes.
+$CollectedOutput += "=== QUANTFORGE CISD PHASE 4E SEMANTIC UNIT TESTS ==="
+$SemanticTests = Join-Path $RepoPath "tools\cisd-validation\test_validate_semantics.py"
+$SemanticValidator = Join-Path $RepoPath "tools\cisd-validation\validate_semantics.py"
+$SemanticBundle = Join-Path $RepoPath "tools\cisd-validation\semantic_smoke_bundle.json"
+$SemanticReportPath = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\validation\RP07_SemanticValidation_Latest.json"
+
+foreach ($RequiredPath in @($SemanticTests, $SemanticValidator, $SemanticBundle)) {
+    if (-not (Test-Path -LiteralPath $RequiredPath -PathType Leaf)) {
+        $CollectedOutput += "SemanticStatus: BLOCKED_REQUIRED_FILE_MISSING"
+        $CollectedOutput += "MissingPath: $RequiredPath"
+        $Summary = $CollectedOutput -join [Environment]::NewLine
+        Write-Output $Summary
+        try { Set-Clipboard -Value $Summary } catch {}
+        exit 2
+    }
+}
+
+$TestOutput = & $PythonPath -m unittest discover -s (Join-Path $RepoPath "tools\cisd-validation") -p "test_*.py" 2>&1
+$TestExit = $LASTEXITCODE
+$CollectedOutput += ($TestOutput | Out-String).TrimEnd()
+$CollectedOutput += "SemanticUnitTestExit: $TestExit"
+if ($TestExit -ne 0) {
+    $CollectedOutput += "SemanticStatus: SEMANTIC_UNIT_TESTS_FAILED"
+    $Summary = $CollectedOutput -join [Environment]::NewLine
+    Write-Output $Summary
+    try { Set-Clipboard -Value $Summary } catch {}
+    exit 1
+}
+
+$CollectedOutput += "=== QUANTFORGE CISD PHASE 4E SEMANTIC BUNDLE VALIDATION ==="
+$SemanticOutput = & $PythonPath $SemanticValidator --bundle $SemanticBundle --report $SemanticReportPath 2>&1
+$SemanticExit = $LASTEXITCODE
+$CollectedOutput += ($SemanticOutput | Out-String).TrimEnd()
+$SemanticStatus = switch ($SemanticExit) {
+    0 { "SEMANTIC_VALIDATION_PASSED" }
+    1 { "SEMANTIC_VALIDATION_FAILED" }
+    2 { "SEMANTIC_VALIDATION_BLOCKED" }
+    default { "SEMANTIC_VALIDATION_UNCLASSIFIED_EXIT_$SemanticExit" }
+}
+$CollectedOutput += "SemanticStatus: $SemanticStatus"
+$CollectedOutput += "SemanticReport: $SemanticReportPath"
+if ($SemanticExit -ne 0) {
+    $Summary = $CollectedOutput -join [Environment]::NewLine
+    Write-Output $Summary
+    try { Set-Clipboard -Value $Summary } catch {}
+    exit $SemanticExit
+}
+
 $CollectedOutput += "=== QUANTFORGE CISD METAEDITOR COMPILATION ==="
 $CompileScript = Join-Path $Here "compile_ea.py"
 $argsList = @($CompileScript, "--repo", $RepoPath)
