@@ -762,3 +762,8 @@ Required deterministic test families:
    - Unknown properties are rejected at the intended envelope and payload boundaries without accidentally rejecting valid composed properties.
 
 **Execution status:** No tests created or run in this phase. Schema validator and semantic validator remain pending.
+
+
+## WP-RM-21 implementation evidence update
+
+The additive schema implementation now provides the common primitive/enum/typed-reference definitions and `EventEnvelope`. JSON parsing and targeted structural checks passed; the nine legacy definitions and root `oneOf` were preserved unchanged. This is not full Draft 2020-12 validation. Conditional fixtures, semantic validator tests, and execution remain NOT_CREATED / NOT_RUN.
