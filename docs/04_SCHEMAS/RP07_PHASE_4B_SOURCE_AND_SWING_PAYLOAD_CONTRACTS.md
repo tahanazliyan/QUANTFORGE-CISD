@@ -230,6 +230,7 @@ The domain-event union is intentionally incomplete: no generic catch-all payload
 ### Completed in repository tooling
 
 - Schema fetched from the current development branch before modification.
+- Semantic cross-record invariants integrated into `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md` v0.2.0.
 - JSON parse after each schema update: PASS.
 - Legacy nine definitions retained.
 - Root union expanded from nine to ten branches (nine legacy + one tagged domain-event union).
@@ -243,7 +244,7 @@ The domain-event union is intentionally incomplete: no generic catch-all payload
 
 - Full JSON Schema Draft 2020-12 validation: NOT_RUN.
 - Positive/negative JSON fixture suite: CREATED / EXECUTION NOT_RUN.
-- Cross-record semantic validator: NOT_IMPLEMENTED.
+- Cross-record semantic validator: NOT_IMPLEMENTED; normative invariant catalogue is updated, executable checks remain pending.
 - Reference-model implementation/tests for source revisions, corrections and swings: NOT_IMPLEMENTED.
 - Local Windows execution: NOT_EXECUTED.
 - Independent review: NOT_COMPLETED.
