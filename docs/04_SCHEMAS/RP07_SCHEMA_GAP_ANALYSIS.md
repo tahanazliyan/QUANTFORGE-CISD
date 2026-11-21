@@ -346,3 +346,36 @@ Architecture record: `docs/04_SCHEMAS/RP07_CANONICAL_EVENT_ENVELOPE_IDENTITY_ARC
 - Schema composition and legacy compatibility are specified at architecture level.
 
 Phase 2 status: ARCHITECTURE DECIDED / FIELD-LEVEL SCHEMA AND IMPLEMENTATION PENDING.
+
+
+## RP-07 Phase 3 — Common Primitives & Typed Identifiers
+
+**Status: ARCHITECTURE DECIDED / JSON SCHEMA IMPLEMENTATION PENDING**
+
+Decision record:
+`docs/04_SCHEMAS/RP07_COMMON_PRIMITIVES_AND_TYPED_IDENTIFIERS.md`
+ID: `QF-CISD-RP07-COMMON-PRIMITIVES-TYPED-IDS-001`
+Version: `0.1.0`
+
+Phase 3 closes the common-type architecture gaps without editing the existing schema:
+- Setup direction remains `BULLISH/BEARISH`; structural direction remains `UNKNOWN/NEUTRAL/BULLISH/BEARISH/CONFLICTED`.
+- Lifecycle is exactly `CANDIDATE/CONFIRMED/REJECTED/SUPERSEDED/INVALIDATED`; consumption and expiry are not universal lifecycle states.
+- Freshness is `FRESH/STALE/UNKNOWN/NOT_APPLICABLE`; eligibility is `ELIGIBLE/INELIGIBLE/PENDING`.
+- Availability basis is `OBSERVED_RECEIPT/SIMULATED_BAR_CLOSE/UNKNOWN`.
+- Historical replay modes are `AS_KNOWN_AT_TIME/CORRECTED_DATASET`; live/forward is a separate lineage class.
+- New domain prices use canonical decimal strings and exact decimal/tick arithmetic; legacy numeric price fields remain unchanged in the legacy branch.
+- Typed identifier aliases are opaque non-empty IDs; provider source IDs are not forced into the derived SHA-256 identity recipe.
+- New timestamps are canonical UTC `Z` strings with semantic parsing; schema `format` alone is not treated as sufficient.
+- EventEnvelope conditional requirements and exact typed references are specified.
+- The nine existing untagged legacy root records are inventoried and preserved as a separate compatibility branch; no unobserved metadata is backfilled.
+
+Phase 3 does not implement or validate JSON Schema. The original `CISD_EVENT_CONTRACTS.schema.json` remains unchanged at its existing blob SHA as of Phase 3 design. The next phase must implement reusable definitions and the tagged domain-event branch with fixtures, while retaining the legacy union.
+
+### Updated gap disposition
+
+- Gap 3 (direction domain conflation): architecture DECIDED; schema implementation pending.
+- Gap 8 (temporal model): common UTC lexical/semantic boundary SPECIFIED; payload-specific temporal invariants remain semantic-validator work.
+- Gap 9 (root event union/strictness): legacy inventory complete; tagged union architecture DECIDED; Draft 2020-12 composition still requires implementation tests.
+- Gap 10 (format vs semantic validation): responsibilities DECIDED; executable validators pending.
+- Gap 12 (compatibility/version policy): legacy branch and explicit migration boundary DECIDED; migration adapter not implemented.
+- Common identifier, decimal, availability, replay and typed-reference definitions: architecture DECIDED; schema implementation pending.
