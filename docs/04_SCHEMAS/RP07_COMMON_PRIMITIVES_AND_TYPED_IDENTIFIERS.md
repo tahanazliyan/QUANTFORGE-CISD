@@ -3,7 +3,7 @@
 - Decision Record ID: `QF-CISD-RP07-COMMON-PRIMITIVES-TYPED-IDS-001`
 - Version: 0.1.0
 - Package: RP-07 — Schema & Invariant Engineering
-- Status: ARCHITECTURE DECIDED / JSON SCHEMA IMPLEMENTATION PENDING
+- Status: ARCHITECTURE DECIDED / COMMON SCHEMA IMPLEMENTED / INITIAL DOMAIN UNION PARTIALLY INTEGRATED / FULL VALIDATION PENDING
 - Branch: `assistant/direct-development`
 - Date: 2026-11-21
 - Parent: `RP07_CANONICAL_EVENT_ENVELOPE_IDENTITY_ARCHITECTURE.md`
@@ -183,7 +183,7 @@ The common envelope remains separate from payload and contains the Phase 2 field
 
 Conditional rules:
 1. `availability_basis=OBSERVED_RECEIPT` requires non-null `availability_time`.
-2. `availability_basis=SIMULATED_BAR_CLOSE` requires non-null assumed `availability_time` and explicit research/assumption provenance in the record's policy/lineage context.
+2. `availability_basis=SIMULATED_BAR_CLOSE` requires non-null assumed `availability_time` and an explicit versioned `availability_assumption_ref` using `PolicyReference`; the reference resolves to the research/assumption provenance.
 3. `availability_basis=UNKNOWN` must not carry a fabricated availability timestamp and cannot pass point-in-time consumer eligibility.
 4. Replay-derived records require exact dataset lineage and replay manifest references.
 5. Derived records require exact dataset lineage.
@@ -214,7 +214,7 @@ Therefore:
 - introduce the new tagged domain-event record as a separate branch with explicit discriminator and payload mapping;
 - any migration adapter must declare which fields are genuinely observed, which are transformed, and which are unavailable; missing historical facts remain missing/unknown.
 
-## 3. Proposed reusable schema definitions
+## 3. Reusable schema definitions and implementation status
 
 The implementation phase should add reusable definitions corresponding to:
 - primitives: `NonEmptyIdentifier`, `CanonicalDecimal`, `PositiveCanonicalDecimal`, legacy `UtcTimestamp`, and new `CanonicalUtcTimestamp`;
@@ -223,7 +223,7 @@ The implementation phase should add reusable definitions corresponding to:
 - typed identifier aliases listed in RP07-PRIM-D7;
 - `EventEnvelope`, `DomainEventRecord`, and a separately retained legacy record union.
 
-These are design targets, not claims that the current JSON Schema already contains them.
+The common primitives, enums, references, typed identifier aliases, `InstrumentIdentity`, `EventType`, and `EventEnvelope` are present in the current schema. Phase 4B has added the first three typed payloads and their discriminator wrappers; remaining domain-event payload families are not yet implemented.
 
 ## 4. Validation boundary
 
@@ -277,7 +277,7 @@ The following remain deferred and must not be guessed in schema:
 6. Availability and replay conditional rules are explicit.
 7. Envelope fields remain free of mutable universal status.
 8. Legacy records are not backfilled with unobserved metadata.
-9. Schema implementation is deferred until the design and compatibility inventory are recorded.
+9. Schema implementation must follow the recorded design and compatibility inventory; implementation status is tracked by phase-specific evidence notes.
 10. Deterministic fixtures are planned for every conditional and compatibility boundary.
 
 ## 8. Phase 3 status
@@ -288,7 +288,7 @@ The following remain deferred and must not be guessed in schema:
 - Typed identifier families and source/derived identity separation: DECIDED.
 - Legacy nine-event compatibility boundary: INVENTORIED / DECIDED.
 - EventEnvelope conditional field contract: SPECIFIED.
-- Common primitive and EventEnvelope definitions: IMPLEMENTED IN SCHEMA; tagged root domain-event union/payload mapping PENDING.
+- Common primitive and EventEnvelope definitions: IMPLEMENTED IN SCHEMA; first three typed domain-event payload mappings PARTIALLY INTEGRATED under RP-07 Phase 4B.
 - JSON Schema validator execution: NOT_RUN; JSON syntax and targeted structural preservation checks only.
 - Identity generator/reference model: NOT_IMPLEMENTED.
 - Deterministic tests: NOT_CREATED.
@@ -299,7 +299,7 @@ The following remain deferred and must not be guessed in schema:
 - Live authorization: NOT_GRANTED.
 
 
-## Phase 4A implementation note — Common schema definitions
+## Phase 4A implementation note — Common schema definitions (historical phase snapshot)
 
 The shared primitive definitions, domain enums, typed identifier aliases, typed references, instrument identity shape, event-type registry, and `EventEnvelope` have now been added to `CISD_EVENT_CONTRACTS.schema.json` under Draft 2020-12. The nine legacy definitions and the existing root `oneOf` remain unchanged. This is an additive schema change; the new envelope is not yet connected to a root domain-event union because strict event-type-to-payload branches are not yet defined.
 
@@ -310,3 +310,19 @@ The shared primitive definitions, domain enums, typed identifier aliases, typed 
 - Full Draft 2020-12 validator: NOT_RUN.
 - Conditional envelope behavior fixtures: NOT_CREATED / NOT_RUN.
 - Semantic validation: NOT_IMPLEMENTED.
+
+
+## Phase 4B integration update — Source and Swing payloads
+
+The current schema now contains `SourceCandleRevisionPayload`, `SourceCorrectionPayload`, and `SwingConfirmationPayload`, each bound to its exact event discriminator through a strict wrapper. The root `oneOf` contains ten branches: the nine legacy branches plus the new `DomainEventRecord` union. The union currently contains only these three event families; no permissive generic payload was added.
+
+The envelope now requires `source_lineage_id` for these three event families and `dataset_lineage_id` for derived Swing evidence. `SIMULATED_BAR_CLOSE` requires `availability_assumption_ref`; observed source/correction records require their corresponding payload receipt timestamp.
+
+The canonical decimal lexical pattern was corrected after targeted testing exposed that the earlier pattern rejected valid fractional values. The generic primitive now accepts signed canonical decimals, while `PositiveCanonicalDecimal` rejects zero and negative values.
+
+- Schema JSON parse after updates: PASS.
+- Targeted decimal lexical smoke cases: PASS.
+- Full Draft 2020-12 validator: NOT_RUN.
+- Positive/negative schema fixtures: NOT_CREATED.
+- Semantic validator: NOT_IMPLEMENTED.
+- Reference-model tests and local execution: NOT_CREATED / NOT_EXECUTED.
