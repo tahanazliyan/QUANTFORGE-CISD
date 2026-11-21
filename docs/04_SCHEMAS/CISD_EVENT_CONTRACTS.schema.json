@@ -1715,9 +1715,643 @@
         },
         {
           "$ref": "#/$defs/SwingConfirmationEvent"
+        },
+        {
+          "$ref": "#/$defs/StructuralBreakEvent"
+        },
+        {
+          "$ref": "#/$defs/StructuralTransitionSnapshotEvent"
+        },
+        {
+          "$ref": "#/$defs/BOSRoleEvent"
+        },
+        {
+          "$ref": "#/$defs/MSSCandidateEvent"
+        },
+        {
+          "$ref": "#/$defs/MSSRoleAcceptedEvent"
+        },
+        {
+          "$ref": "#/$defs/ConsumptionRecordedEvent"
         }
       ],
-      "description": "Strict domain-event union. Additional event families are added only with their own typed payload and discriminator branch."
+      "description": "Strict tagged domain-event union for source, swing and RP-07 Phase 4C structural records; no generic catch-all payload."
+    },
+    "StructuralLevelId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed StructuralLevelId; exact Swing-derived structural level identity."
+    },
+    "DirectionalStateEpochId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Directional epoch; changes on accepted initialization/reversal, stable across same-direction BOS."
+    },
+    "ProtectionEpochId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Protection epoch; changes whenever active Protected Level identity changes."
+    },
+    "StructuralBreakPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_break_id",
+        "instrument",
+        "timeframe",
+        "break_direction",
+        "source_level_id",
+        "source_swing_id",
+        "source_level_type",
+        "source_level_price",
+        "break_candle_revision_id",
+        "break_candle_close_time",
+        "break_close_price",
+        "comparison_operator",
+        "selection_policy_ref",
+        "break_predicate_policy_ref",
+        "evaluation_cutoff"
+      ],
+      "properties": {
+        "structural_break_id": {
+          "$ref": "#/$defs/StructuralBreakId"
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "break_direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_level_id": {
+          "$ref": "#/$defs/StructuralLevelId"
+        },
+        "source_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "source_level_type": {
+          "type": "string",
+          "enum": [
+            "SWING_HIGH",
+            "SWING_LOW"
+          ]
+        },
+        "source_level_price": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "break_candle_close_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "break_close_price": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "comparison_operator": {
+          "type": "string",
+          "enum": [
+            "STRICTLY_GREATER_THAN",
+            "STRICTLY_LESS_THAN"
+          ]
+        },
+        "selection_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "break_predicate_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "source_swing_contract_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Immutable raw closed-bar break evidence; exact Swing/level and policy versions are explicit."
+    },
+    "StructuralTransitionSnapshotPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transition_snapshot_id",
+        "instrument",
+        "timeframe",
+        "structural_direction",
+        "as_of_time",
+        "evaluation_cutoff",
+        "transition_kind",
+        "transition_policy_ref",
+        "source_break_event_ids",
+        "reason_codes"
+      ],
+      "properties": {
+        "transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "structural_direction": {
+          "$ref": "#/$defs/StructuralDirection"
+        },
+        "as_of_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "transition_kind": {
+          "type": "string",
+          "enum": [
+            "INITIALIZATION",
+            "CONTINUATION",
+            "REVERSAL",
+            "STATE_EVALUATION"
+          ]
+        },
+        "transition_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "source_break_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventId"
+          },
+          "uniqueItems": true
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "controlling_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "directional_state_epoch_id": {
+          "$ref": "#/$defs/DirectionalStateEpochId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "active_protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "description": "Immutable per-instrument/timeframe directional snapshot; lifecycle, freshness and eligibility are absent."
+    },
+    "BOSRolePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bos_role_id",
+        "direction",
+        "source_structural_break_event_id",
+        "continuation_swing_id",
+        "pre_transition_snapshot_id",
+        "accepted_transition_snapshot_id",
+        "break_candle_revision_id",
+        "evaluation_cutoff",
+        "continuation_policy_ref",
+        "protection_update_outcome"
+      ],
+      "properties": {
+        "bos_role_id": {
+          "$ref": "#/$defs/BOSRoleId"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_structural_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "continuation_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "pre_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "accepted_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "continuation_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "protection_update_outcome": {
+          "type": "string",
+          "enum": [
+            "PROTECTION_UPDATED",
+            "NO_STRENGTHENING_PROTECTED_ANCHOR",
+            "AMBIGUOUS_PROTECTION_UPDATE"
+          ]
+        },
+        "previous_protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "new_protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        }
+      },
+      "description": "Accepted same-direction BOS role, linked to exact source break, Swing, snapshots and protection result."
+    },
+    "MSSCandidatePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mss_candidate_id",
+        "direction",
+        "source_structural_break_event_id",
+        "protected_level_id",
+        "protected_swing_id",
+        "protection_epoch_id",
+        "pre_transition_snapshot_id",
+        "break_candle_revision_id",
+        "evaluation_cutoff",
+        "mss_policy_ref"
+      ],
+      "properties": {
+        "mss_candidate_id": {
+          "$ref": "#/$defs/MSSCandidateId"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_structural_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "protected_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "pre_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "mss_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        }
+      },
+      "description": "Protected-level breach candidate; not an accepted MSS and cannot satisfy C2."
+    },
+    "MSSRoleAcceptedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mss_role_id",
+        "mss_candidate_id",
+        "direction",
+        "source_structural_break_event_id",
+        "protected_level_id",
+        "protected_swing_id",
+        "protection_epoch_id",
+        "pre_transition_snapshot_id",
+        "accepted_transition_snapshot_id",
+        "break_candle_revision_id",
+        "evaluation_cutoff",
+        "mss_policy_ref"
+      ],
+      "properties": {
+        "mss_role_id": {
+          "$ref": "#/$defs/MSSRoleId"
+        },
+        "mss_candidate_id": {
+          "$ref": "#/$defs/MSSCandidateId"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_structural_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "protected_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "pre_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "accepted_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "mss_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        }
+      },
+      "description": "Accepted MSS role linked to candidate and exact pre-break/accepted snapshots."
+    },
+    "ConsumptionRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consumption_record_id",
+        "consumed_object_type",
+        "consumed_object_id",
+        "purpose",
+        "consuming_event_id",
+        "policy_ref",
+        "event_time",
+        "reason_code"
+      ],
+      "properties": {
+        "consumption_record_id": {
+          "$ref": "#/$defs/ConsumptionRecordId"
+        },
+        "consumed_object_type": {
+          "type": "string",
+          "enum": [
+            "SWING",
+            "PROTECTED_LEVEL"
+          ]
+        },
+        "consumed_object_id": {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        },
+        "purpose": {
+          "$ref": "#/$defs/ConsumptionPurpose"
+        },
+        "consuming_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "directional_state_epoch_id": {
+          "$ref": "#/$defs/DirectionalStateEpochId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "event_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Append-only purpose-scoped consumption; BOS uses directional epoch, protected reversal uses protection epoch, raw break reference follows RP-02."
+    },
+    "StructuralBreakEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "STRUCTURAL_BREAK"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/StructuralBreakPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for STRUCTURAL_BREAK."
+    },
+    "StructuralTransitionSnapshotEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "STRUCTURAL_TRANSITION_SNAPSHOT"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/StructuralTransitionSnapshotPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for STRUCTURAL_TRANSITION_SNAPSHOT."
+    },
+    "BOSRoleEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "BOS_ROLE"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/BOSRolePayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for BOS_ROLE."
+    },
+    "MSSCandidateEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "MSS_CANDIDATE"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/MSSCandidatePayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for MSS_CANDIDATE."
+    },
+    "MSSRoleAcceptedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "MSS_ROLE_ACCEPTED"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/MSSRoleAcceptedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for MSS_ROLE_ACCEPTED."
+    },
+    "ConsumptionRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "CONSUMPTION_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ConsumptionRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for CONSUMPTION_RECORDED."
     }
   },
   "oneOf": [
