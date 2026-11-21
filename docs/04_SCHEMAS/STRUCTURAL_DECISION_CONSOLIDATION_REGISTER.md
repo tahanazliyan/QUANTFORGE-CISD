@@ -1,7 +1,7 @@
 # Structural Decision Consolidation Register
 
 - Register ID: QF-CISD-STRUCTURAL-DECISION-CONSOLIDATION-001
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: ACTIVE WORKING DECISION REGISTER / TECHNICAL RESOLUTION DELEGATED
 - Branch: assistant/direct-development
 - Date: 2026-11-21
