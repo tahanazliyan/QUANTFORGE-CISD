@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantforge.local/schemas/cisd-event-contracts.schema.json",
+  "title": "QUANTFORGE CISD Event Contracts",
+  "description": "Draft structural contracts for point-in-time CISD research events. Cross-field temporal and price invariants are specified separately and must be enforced by validators.",
+  "type": "object",
+  "$defs": {
+    "UtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp with explicit UTC designator or offset. Canonical persisted representation is UTC."
+    },
+    "Price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "NonNegativeNumber": {
+      "type": "number",
+      "minimum": 0
+    },
+    "Direction": {
+      "type": "string",
+      "enum": ["BULLISH", "BEARISH"]
+    },
+    "Timeframe": {
+      "type": "string",
+      "enum": ["M1", "M5", "M15", "M30", "H1", "H4", "D1", "W1", "MN1"]
+    },
+    "CandleSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candle_id",
+        "symbol",
+        "timeframe",
+        "open_time",
+        "close_time",
+        "availability_time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "tick_size",
+        "classification",
+        "is_closed"
+      ],
+      "properties": {
+        "candle_id": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "timeframe": { "$ref": "#/$defs/Timeframe" },
+        "open_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "close_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "open": { "$ref": "#/$defs/Price" },
+        "high": { "$ref": "#/$defs/Price" },
+        "low": { "$ref": "#/$defs/Price" },
+        "close": { "$ref": "#/$defs/Price" },
+        "tick_size": { "type": "number", "exclusiveMinimum": 0 },
+        "classification": {
+          "type": "string",
+          "enum": ["BULLISH", "BEARISH", "DOJI"]
+        },
+        "is_closed": { "const": true },
+        "source_id": { "type": "string" },
+        "source_hash": { "type": "string" }
+      }
+    },
+    "DeliveryRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "start_time",
+        "end_time",
+        "availability_time",
+        "origin",
+        "run_extreme",
+        "candle_count",
+        "state"
+      ],
+      "properties": {
+        "run_id": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "timeframe": { "$ref": "#/$defs/Timeframe" },
+        "direction": { "$ref": "#/$defs/Direction" },
+        "start_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "end_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "origin": { "$ref": "#/$defs/Price" },
+        "run_extreme": { "$ref": "#/$defs/Price" },
+        "candle_count": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "state": {
+          "type": "string",
+          "enum": ["ACTIVE", "SUPERSEDED", "TERMINATED", "CISD_CONFIRMED", "RUN_LIMIT_EXCEEDED"]
+        },
+        "first_candle_id": { "type": "string" },
+        "last_candle_id": { "type": "string" },
+        "superseded_by_run_id": { "type": "string" }
+      }
+    },
+    "CISDEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "run_id",
+        "origin",
+        "run_extreme",
+        "confirmation_candle_id",
+        "confirmation_close",
+        "confirmation_time",
+        "availability_time",
+        "confirmation_type",
+        "spec_version"
+      ],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "timeframe": { "$ref": "#/$defs/Timeframe" },
+        "direction": { "$ref": "#/$defs/Direction" },
+        "run_id": { "type": "string", "minLength": 1 },
+        "origin": { "$ref": "#/$defs/Price" },
+        "run_extreme": { "$ref": "#/$defs/Price" },
+        "confirmation_candle_id": { "type": "string", "minLength": 1 },
+        "confirmation_close": { "$ref": "#/$defs/Price" },
+        "confirmation_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "confirmation_type": { "const": "CLOSED_BAR_CLOSE" },
+        "spec_version": { "type": "string", "minLength": 1 },
+        "parent_setup_id": { "type": "string" }
+      }
+    },
+    "LiquidityLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level_id",
+        "symbol",
+        "level_type",
+        "price",
+        "source_timeframe",
+        "created_time",
+        "availability_time",
+        "state"
+      ],
+      "properties": {
+        "level_id": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "level_type": {
+          "type": "string",
+          "enum": [
+            "PDH",
+            "PDL",
+            "EQUAL_HIGH",
+            "EQUAL_LOW",
+            "ASIA_HIGH",
+            "ASIA_LOW",
+            "LONDON_HIGH",
+            "LONDON_LOW",
+            "PREVIOUS_SESSION_HIGH",
+            "PREVIOUS_SESSION_LOW",
+            "SWING_HIGH",
+            "SWING_LOW"
+          ]
+        },
+        "price": { "$ref": "#/$defs/Price" },
+        "source_timeframe": { "$ref": "#/$defs/Timeframe" },
+        "created_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "state": {
+          "type": "string",
+          "enum": ["ACTIVE", "CONSUMED", "EXPIRED", "INVALIDATED"]
+        },
+        "source_event_id": { "type": "string" },
+        "atr_value_at_creation": { "$ref": "#/$defs/NonNegativeNumber" },
+        "tolerance_price": { "$ref": "#/$defs/NonNegativeNumber" }
+      }
+    },
+    "SweepEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sweep_id",
+        "level_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "penetration_price",
+        "penetration_amount",
+        "sweep_extreme",
+        "reclaim_candle_id",
+        "reclaim_close",
+        "penetration_time",
+        "reclaim_time",
+        "availability_time",
+        "state"
+      ],
+      "properties": {
+        "sweep_id": { "type": "string", "minLength": 1 },
+        "level_id": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "timeframe": { "$ref": "#/$defs/Timeframe" },
+        "direction": {
+          "type": "string",
+          "enum": ["BULLISH_REVERSAL", "BEARISH_REVERSAL"]
+        },
+        "penetration_price": { "$ref": "#/$defs/Price" },
+        "penetration_amount": { "$ref": "#/$defs/NonNegativeNumber" },
+        "sweep_extreme": { "$ref": "#/$defs/Price" },
+        "reclaim_candle_id": { "type": "string", "minLength": 1 },
+        "reclaim_close": { "$ref": "#/$defs/Price" },
+        "penetration_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "reclaim_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "reclaim_bars_elapsed": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "state": {
+          "type": "string",
+          "enum": ["CONFIRMED", "FAILED_RECLAIM", "EXPIRED", "INVALIDATED"]
+        },
+        "parent_setup_id": { "type": "string" }
+      }
+    },
+    "DisplacementEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "candle_id",
+        "direction",
+        "body_size",
+        "candle_range",
+        "body_ratio",
+        "atr_value",
+        "atr_period",
+        "atr_source_timeframe",
+        "availability_time",
+        "qualified"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "candle_id": { "type": "string", "minLength": 1 },
+        "direction": { "$ref": "#/$defs/Direction" },
+        "body_size": { "$ref": "#/$defs/NonNegativeNumber" },
+        "candle_range": { "type": "number", "exclusiveMinimum": 0 },
+        "body_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "atr_value": { "type": "number", "exclusiveMinimum": 0 },
+        "atr_period": { "const": 14 },
+        "atr_source_timeframe": { "$ref": "#/$defs/Timeframe" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "qualified": { "type": "boolean" }
+      }
+    },
+    "FVGEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fvg_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "first_candle_id",
+        "third_candle_id",
+        "lower_boundary",
+        "upper_boundary",
+        "width",
+        "atr_value",
+        "availability_time",
+        "lifecycle_state"
+      ],
+      "properties": {
+        "fvg_id": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "timeframe": { "$ref": "#/$defs/Timeframe" },
+        "direction": { "$ref": "#/$defs/Direction" },
+        "first_candle_id": { "type": "string", "minLength": 1 },
+        "third_candle_id": { "type": "string", "minLength": 1 },
+        "lower_boundary": { "$ref": "#/$defs/Price" },
+        "upper_boundary": { "$ref": "#/$defs/Price" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "atr_value": { "type": "number", "exclusiveMinimum": 0 },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "lifecycle_state": {
+          "type": "string",
+          "enum": ["ACTIVE", "MITIGATED", "INVALIDATED", "EXPIRED"]
+        },
+        "mitigation_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "parent_setup_id": { "type": "string" }
+      }
+    },
+    "HTFBiasSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "symbol",
+        "timeframe",
+        "state",
+        "as_of_time",
+        "availability_time",
+        "method"
+      ],
+      "properties": {
+        "snapshot_id": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "timeframe": { "$ref": "#/$defs/Timeframe" },
+        "state": {
+          "type": "string",
+          "enum": ["BULLISH", "BEARISH", "NEUTRAL", "UNKNOWN", "STALE", "CONFLICTED", "INVALIDATED"]
+        },
+        "as_of_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "method": { "const": "CONFIRMED_MARKET_STRUCTURE" },
+        "source_swing_id": { "type": "string" },
+        "source_break_event_id": { "type": "string" }
+      }
+    },
+    "ModelQualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualification_id",
+        "parent_setup_id",
+        "model_id",
+        "model_version",
+        "direction",
+        "evaluation_time",
+        "availability_time",
+        "decision",
+        "reason_codes"
+      ],
+      "properties": {
+        "qualification_id": { "type": "string", "minLength": 1 },
+        "parent_setup_id": { "type": "string", "minLength": 1 },
+        "model_id": {
+          "type": "string",
+          "enum": ["A", "B", "C1", "C2"]
+        },
+        "model_version": { "type": "string", "minLength": 1 },
+        "direction": { "$ref": "#/$defs/Direction" },
+        "evaluation_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "availability_time": { "$ref": "#/$defs/UtcTimestamp" },
+        "decision": {
+          "type": "string",
+          "enum": ["QUALIFIED", "REJECTED", "PENDING", "INVALID"]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "cisd_event_id": { "type": "string" },
+        "sweep_event_id": { "type": "string" },
+        "displacement_evidence_id": { "type": "string" },
+        "fvg_event_id": { "type": "string" },
+        "htf_bias_snapshot_id": { "type": "string" },
+        "mss_event_id": { "type": "string" },
+        "configuration_hash": { "type": "string" }
+      }
+    }
+  }
+}
