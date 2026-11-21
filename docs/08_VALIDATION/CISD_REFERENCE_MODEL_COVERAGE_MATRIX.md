@@ -10,6 +10,7 @@
   - `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`
   - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
   - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
+  - `docs/04_SCHEMAS/SWING_CONFIRMATION_DECISION_PROPOSALS.md`
   - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_CONTRACT.md`
   - `docs/04_SCHEMAS/HTF_STRUCTURAL_BIAS_DECISION_PROPOSALS.md`
 
@@ -61,6 +62,8 @@ These are test gaps, not permission to change strategy semantics:
 ### WP-RM-01 — Swing Confirmation
 
 Design proposal created: `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md` (PROPOSED / NOT_APPROVED).
+
+Candidate resolutions for Swing D1-D4 are documented in `docs/04_SCHEMAS/SWING_CONFIRMATION_DECISION_PROPOSALS.md` (PROPOSED / FOR STRATEGY-OWNER REVIEW); none is approved.
 
 Carried-forward parameters:
 - Left bars = 3.
