@@ -429,9 +429,9 @@ Local test execution and schema validation must be separately reported. Authored
 | Source proposals consolidated | CREATED / REVIEWED |
 | Cross-contract mapping | CREATED |
 | Directional authority decision | PROPOSED / NOT_APPROVED |
-| Raw/protected/continuation selector separation | PROPOSED / NOT_APPROVED |
+| Raw/protected/continuation selector separation | PARTIALLY DECIDED: raw break selector RP-02 DECIDED; protected RP-04 and continuation RP-05 DEFERRED |
 | Initialization/protection-pending design | PROPOSED / NOT_APPROVED |
-| Lifecycle and consumption semantics | PROPOSED / NOT_APPROVED |
+| Lifecycle and consumption semantics | PARTIALLY DECIDED: raw break-reference purpose/no-fallback RP-02 DECIDED; full lifecycle RP-05/RP-06 DEFERRED |
 | BOS/MSS role and deduplication | PROPOSED / NOT_APPROVED |
 | Temporal/correction closure | PROPOSED / NOT_APPROVED |
 | Schema record catalog | CANDIDATE ONLY |
@@ -441,9 +441,9 @@ Local test execution and schema validation must be separately reported. Authored
 | Structural tests | NOT_CREATED |
 | Local Windows execution | NOT_EXECUTED |
 | Independent review | NOT_COMPLETED |
-| Strategy-owner approval | NOT_APPROVED |
+| Delegated technical decision status | RP-01 and RP-02 DECIDED; RP-03 through RP-06 PENDING |
 
-Overall: **SPECIFICATION CONSOLIDATION COMPLETE; DECISION APPROVAL AND IMPLEMENTATION BLOCKED.**
+Overall: **RP-01 AND RP-02 TECHNICAL DECISIONS RECORDED; RP-03 THROUGH RP-06 REMAIN; SCHEMA/IMPLEMENTATION GATES DEFERRED.**
 
 ## 12. Status and Governance
 
@@ -453,9 +453,10 @@ Status:
 - Register: CREATED.
 - Source mapping: REVIEWED by author.
 - Independent review: NOT_COMPLETED.
-- Strategy-owner approval: NOT_APPROVED.
-- Decision approvals: NONE RECORDED.
-- Schema/reference-model implementation: NOT_AUTHORIZED BY THIS DOCUMENT.
+- Per-decision technical owner approval: NOT_REQUIRED under delegated authority.
+- Technical decisions recorded: RP-01 D1-D5 and RP-02 D1-D6.
+- Remaining CSD/HTF/Structural Transition decisions: PENDING IN RP-03 THROUGH RP-06.
+- Schema/reference-model implementation: DEFERRED TO RP-07/RP-08.
 
 
 ## 11. Delegated authority update — 2026-11-21
