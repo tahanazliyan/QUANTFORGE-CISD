@@ -92,21 +92,21 @@ def build_delivery_run(candles: Sequence[Candle], max_bars: int = 200) -> Delive
 
 
 def confirm_cisd(run: DeliveryRun, candle: Candle) -> str | None:
+    """Confirm exclusively from a completed candle close crossing the run Origin.
+
+    Confirmation-candle body direction is deliberately irrelevant: the strategy
+    rule is a strict close above/below Origin, not a candle-color filter.
+    """
     if not candle.is_closed:
         raise RuleViolation("UNCONFIRMED_CANDLE")
     if Decimal(str(candle.tick_size)) != Decimal(str(run.tick_size)):
         raise RuleViolation("TICK_SIZE_MISMATCH")
-    candle_direction = classify_candle(candle)
-    if candle_direction == "DOJI":
-        return None
+    close_ticks = _ticks(candle.close, candle.tick_size)
+    origin_ticks = _ticks(run.origin, candle.tick_size)
     if run.direction == "BEARISH":
-        if candle_direction == "BULLISH" and _ticks(candle.close, candle.tick_size) > _ticks(run.origin, candle.tick_size):
-            return "BULLISH"
-        return None
+        return "BULLISH" if close_ticks > origin_ticks else None
     if run.direction == "BULLISH":
-        if candle_direction == "BEARISH" and _ticks(candle.close, candle.tick_size) < _ticks(run.origin, candle.tick_size):
-            return "BEARISH"
-        return None
+        return "BEARISH" if close_ticks < origin_ticks else None
     raise RuleViolation("INVALID_RUN_DIRECTION")
 
 
