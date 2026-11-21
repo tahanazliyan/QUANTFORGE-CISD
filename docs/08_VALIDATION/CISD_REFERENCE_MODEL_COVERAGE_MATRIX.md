@@ -294,3 +294,10 @@ Status:
 - Tests: NOT_CREATED.
 - Local execution: NOT_EXECUTED.
 
+Decision proposal companion:
+- `docs/04_SCHEMAS/STRUCTURAL_TRANSITION_DECISION_PROPOSALS.md`
+- Proposal Set: `QF-CISD-STRUCTURAL-TRANSITION-DECISIONS-001 v0.1.0`
+- Covers ST-D1 through ST-D12 with recommended baselines, rationale, alternatives, dependencies and implementation order.
+- All decisions: PROPOSED / NOT_APPROVED.
+- Strategy-owner review: NOT_COMPLETED.
+- No schema, reference-model or test implementation is authorized by the proposal document.
