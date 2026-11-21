@@ -315,7 +315,7 @@ These require separate evidence and versioned decisions. No default values may b
 - Contract baseline: DECIDED in this record.
 - Common primitive/enums/typed identifiers: already present in Phase 3 schema.
 - Seven typed payload definitions and strict wrappers: INTEGRATED in `CISD_EVENT_CONTRACTS.schema.json`.
-- DomainEventRecord union: expanded from 9 to 16 strict event wrappers; root legacy union remains 10 branches.
+- DomainEventRecord union: expanded from 9 to 16 strict event wrappers; root `oneOf` remains 10 branches total (the original nine legacy branches plus one tagged DomainEventRecord branch).
 - Schema definitions: 103 total; unresolved internal `$ref` scan: none.
 - Positive schema fixtures: 31 total (7 Phase 4D additions).
 - Negative schema probes: 39 total (8 Phase 4D additions).
