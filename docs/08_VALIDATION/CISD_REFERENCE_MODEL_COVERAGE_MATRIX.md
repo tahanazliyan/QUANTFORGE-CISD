@@ -12,7 +12,7 @@
 
 ## 1. Evidence Status
 
-The repository currently contains **51 authored unittest methods** in `test_reference_model.py`.
+The repository currently contains **56 authored unittest methods** in `test_reference_model.py`.
 
 This is a source inspection count only. It does not establish that the tests have executed successfully. Until a local Windows test report is received and inspected, execution status remains:
 
@@ -25,12 +25,12 @@ This is a source inspection count only. It does not establish that the tests hav
 
 | Domain | Current implementation | Existing test coverage | Status |
 |---|---|---|---|
-| Candle classification | Bullish, bearish, doji | Classification, invalid OHLC, tick alignment | PARTIAL |
+| Candle classification | Bullish, bearish, doji | Classification, invalid OHLC, tick alignment, NaN/infinite price and tick-size rejection | PARTIAL |
 | Delivery Run | Contiguous same-direction closed candles, fixed first Open Origin, directional extreme, 200-bar cap | Origin/extreme, doji start, mixed direction, 200-bar boundary, unclosed candle, mixed tick size | PARTIAL |
 | CISD confirmation | Strict closed-candle Close across Origin; confirmation body direction irrelevant | Bullish/bearish, wick-only rejection, equality rejection, unclosed and invalid candle rejection, tick-size mismatch | PARTIAL |
-| Liquidity sweep | Penetration threshold and reclaim within 0–3 bars | Both sides, exact 0.02 ATR boundary, reclaim equality rejection, elapsed-bar boundaries, invalid ATR and side | PARTIAL |
-| Displacement | Direction, body >= 0.8 ATR, body ratio >= 0.60 | Exact body and ratio thresholds, bullish/bearish direction, wrong direction, zero range, invalid ATR and direction | PARTIAL |
-| FVG geometry | Three-candle gap geometry and width >= 0.05 ATR | Bullish/bearish geometry, exact width boundary both directions, below-threshold width, touching boundaries, invalid ATR and direction | PARTIAL |
+| Liquidity sweep | Penetration threshold and reclaim within 0–3 bars | Both sides, exact 0.02 ATR boundary, reclaim equality rejection, elapsed-bar boundaries, invalid ATR/side, non-finite numeric rejection | PARTIAL |
+| Displacement | Direction, body >= 0.8 ATR, body ratio >= 0.60 | Exact body and ratio thresholds, bullish/bearish direction, wrong direction, zero range, invalid ATR/direction, non-finite numeric rejection | PARTIAL |
+| FVG geometry | Three-candle gap geometry and width >= 0.05 ATR | Bullish/bearish geometry, exact width boundary both directions, below-threshold width, touching boundaries, invalid ATR/direction, non-finite numeric rejection | PARTIAL |
 | Swing confirmation | Not implemented | None | NOT_IMPLEMENTED |
 | Equal High/Low clustering | Not implemented | None | NOT_IMPLEMENTED |
 | HTF structural bias | Not implemented | None | NOT_IMPLEMENTED |
@@ -46,11 +46,11 @@ This is a source inspection count only. It does not establish that the tests hav
 
 These are test gaps, not permission to change strategy semantics:
 
-1. Candle: zero/negative tick size; all OHLC envelope permutations; exact tick-alignment tolerance; non-finite numeric input policy.
+1. Candle: zero/negative tick size; all OHLC envelope permutations; exact tick-alignment tolerance; non-finite numeric input policy (now rejected with `INVALID_NUMERIC_INPUT` in implemented numeric paths).
 2. Delivery Run: one-candle run; exactly 200 and 201 bars; Origin remains the first candle Open when a later candle extends the extreme; run supersession is not yet represented by the reference model.
 3. CISD: exact one-tick crossing above/below Origin; same-tick equality; both directions with confirmation candle body opposing the event; invalid run direction.
 4. Sweep: exact 0.02 ATR boundary, zero/negative ATR and invalid liquidity side are now covered. Strict reclaim equality is tested as rejection, consistent with the existing strict greater-than/less-than implementation; retain this convention for explicit strategy review.
-5. Displacement: exact 0.60 ratio and 0.8 ATR boundaries, wrong direction, invalid direction and non-positive ATR are now covered. Non-finite values and point-in-time ATR provenance remain open.
+5. Displacement: exact 0.60 ratio and 0.8 ATR boundaries, wrong direction, invalid direction and non-positive ATR are now covered. Non-finite numeric inputs are now rejected with `INVALID_NUMERIC_INPUT`; point-in-time ATR provenance remains open.
 6. FVG: exact 0.05 ATR boundary is now covered for both bullish and bearish geometry; invalid direction and non-positive ATR are covered. Event ordering/window checks require event-time inputs and remain open.
 
 ## 4. New Deterministic Test Work Packages
@@ -146,7 +146,7 @@ Required tests after lifecycle contracts are finalized:
 
 ## 6. Recommended Execution Order
 
-1. Obtain and inspect the pending local Windows test-run report; the suite now contains 51 authored methods.
+1. Obtain and inspect the pending local Windows test-run report; the suite now contains 56 authored methods.
 2. Run JSON Schema validation separately and retain its report.
 3. Close the unambiguous test gaps in the existing implemented functions.
 4. Finalize blocked structural/calendar/mitigation/lifecycle contracts.
