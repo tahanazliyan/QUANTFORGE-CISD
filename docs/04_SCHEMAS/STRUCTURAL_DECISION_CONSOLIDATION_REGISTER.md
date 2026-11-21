@@ -189,8 +189,8 @@ The first two options are safer against consumers treating an incompletely prote
 
 ### CSD-05 — Lifecycle and Evaluation Vocabulary
 
-**Recommendation**
-Use `lifecycle_status`, `structural_state`, `bias_state` and `consumer_eligibility` as separate typed fields. `INVALIDATED` is domain-scoped and must always have a cause record and target record.
+**DECIDED BY RP-03**
+Structural direction is a separate typed domain from record lifecycle, freshness and consumer eligibility. Directional values are UNKNOWN, NEUTRAL, BULLISH, BEARISH and CONFLICTED. STALE, INVALIDATED and SUPERSEDED are lifecycle/freshness outcomes, not directional values. Exact field names, schema migration and invalidation cause/target structure remain RP-06/RP-07.
 
 **Acceptance criteria**
 - No generic status field is used to mix lifecycle and direction.
