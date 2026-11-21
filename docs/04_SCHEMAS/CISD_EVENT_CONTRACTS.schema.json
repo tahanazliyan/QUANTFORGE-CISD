@@ -1733,6 +1733,27 @@
         },
         {
           "$ref": "#/$defs/ConsumptionRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/LifecycleTransitionEvent"
+        },
+        {
+          "$ref": "#/$defs/FreshnessAssessmentEvent"
+        },
+        {
+          "$ref": "#/$defs/ConsumerEligibilityDecisionEvent"
+        },
+        {
+          "$ref": "#/$defs/DependencyEdgeRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/InvalidationRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/ReevaluationRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/ReplayManifestEvent"
         }
       ],
       "description": "Strict tagged domain-event union for source, swing and RP-07 Phase 4C structural records; no generic catch-all payload."
@@ -2510,6 +2531,713 @@
         }
       },
       "description": "Discriminated domain event wrapper for CONSUMPTION_RECORDED."
+    },
+    "RecordReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_id": {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      },
+      "description": "Exact typed record/entity reference; semantic validation resolves it in the declared lineage."
+    },
+    "LifecycleTransitionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lifecycle_record_id",
+        "subject_ref",
+        "to_state",
+        "transition_time",
+        "policy_ref",
+        "reason_code"
+      ],
+      "properties": {
+        "lifecycle_record_id": {
+          "$ref": "#/$defs/LifecycleRecordId"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "from_state": {
+          "$ref": "#/$defs/LifecycleState"
+        },
+        "to_state": {
+          "$ref": "#/$defs/LifecycleState"
+        },
+        "predecessor_lifecycle_record_id": {
+          "$ref": "#/$defs/LifecycleRecordId"
+        },
+        "transition_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "from_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "predecessor_lifecycle_record_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "predecessor_lifecycle_record_id"
+            ]
+          },
+          "then": {
+            "required": [
+              "from_state"
+            ]
+          }
+        }
+      ],
+      "description": "Append-only lifecycle transition; state graph is subject-family policy governed."
+    },
+    "FreshnessAssessmentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "freshness_assessment_id",
+        "subject_ref",
+        "freshness_state",
+        "assessed_at",
+        "evaluation_cutoff",
+        "policy_ref",
+        "evidence_event_ids",
+        "reason_codes"
+      ],
+      "properties": {
+        "freshness_assessment_id": {
+          "$ref": "#/$defs/FreshnessAssessmentId"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "freshness_state": {
+          "$ref": "#/$defs/FreshnessState"
+        },
+        "assessed_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/EventId"
+          }
+        },
+        "source_revision_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/CandleRevisionId"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Point-in-time freshness assessment; no numeric TTL is encoded by this payload."
+    },
+    "ConsumerEligibilityDecisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligibility_decision_id",
+        "subject_ref",
+        "consumer_id",
+        "decision",
+        "decision_time",
+        "evaluation_cutoff",
+        "policy_ref",
+        "evidence_event_ids",
+        "reason_codes"
+      ],
+      "properties": {
+        "eligibility_decision_id": {
+          "$ref": "#/$defs/EligibilityDecisionId"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "consumer_id": {
+          "$ref": "#/$defs/ConsumerId"
+        },
+        "decision": {
+          "$ref": "#/$defs/EligibilityDecision"
+        },
+        "decision_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/EventId"
+          }
+        },
+        "freshness_assessment_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/FreshnessAssessmentId"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Consumer-specific point-in-time eligibility decision, not a trade or risk authorization."
+    },
+    "DependencyEdgeRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dependency_edge_id",
+        "upstream_ref",
+        "downstream_ref",
+        "dependency_policy_ref",
+        "edge_recorded_at",
+        "dependency_role",
+        "reason_code"
+      ],
+      "properties": {
+        "dependency_edge_id": {
+          "$ref": "#/$defs/DependencyEdgeId"
+        },
+        "upstream_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "downstream_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "dependency_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "edge_recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "dependency_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "One direct append-only causal dependency edge."
+    },
+    "InvalidationRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "invalidation_record_id",
+        "target_ref",
+        "cause_ref",
+        "dependency_edge_ids",
+        "invalidation_time",
+        "evaluation_cutoff",
+        "reason_code",
+        "affected_projection_boundary"
+      ],
+      "properties": {
+        "invalidation_record_id": {
+          "$ref": "#/$defs/InvalidationRecordId"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "cause_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "dependency_edge_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/DependencyEdgeId"
+          }
+        },
+        "invalidation_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_projection_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Causally scoped invalidation; dependency path must resolve in semantic validation."
+    },
+    "ReevaluationRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reevaluation_record_id",
+        "trigger_event_id",
+        "target_refs",
+        "evaluation_cutoff",
+        "policy_ref",
+        "reason_codes"
+      ],
+      "properties": {
+        "reevaluation_record_id": {
+          "$ref": "#/$defs/ReevaluationRecordId"
+        },
+        "trigger_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "target_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          }
+        },
+        "invalidation_record_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/InvalidationRecordId"
+          }
+        },
+        "prior_result_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          }
+        },
+        "resulting_record_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          }
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Append-only reevaluation record; it does not mutate prior results or assert eligibility."
+    },
+    "ReplayManifestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replay_manifest_id",
+        "replay_mode",
+        "input_dataset_lineage_ids",
+        "output_dataset_lineage_id",
+        "window_start",
+        "window_end",
+        "evaluation_cutoff",
+        "contract_refs",
+        "policy_refs",
+        "source_revision_selection_policy_ref"
+      ],
+      "properties": {
+        "replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        },
+        "replay_mode": {
+          "$ref": "#/$defs/ReplayMode"
+        },
+        "input_dataset_lineage_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/DatasetLineageId"
+          }
+        },
+        "output_dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        },
+        "window_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "window_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "contract_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ContractReference"
+          }
+        },
+        "policy_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/PolicyReference"
+          }
+        },
+        "source_revision_selection_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "parent_replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        },
+        "correction_event_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/EventId"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "replay_mode": {
+                "const": "CORRECTED_DATASET"
+              }
+            },
+            "required": [
+              "replay_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "correction_event_ids"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "replay_mode": {
+                "const": "AS_KNOWN_AT_TIME"
+              }
+            },
+            "required": [
+              "replay_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "correction_event_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "description": "Immutable replay input/output lineage manifest; corrected replay is isolated from as-known history."
+    },
+    "ConsumerId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ConsumerId alias."
+    },
+    "LifecycleTransitionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "LIFECYCLE_TRANSITION"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/LifecycleTransitionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for LIFECYCLE_TRANSITION."
+    },
+    "FreshnessAssessmentEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "FRESHNESS_ASSESSMENT"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/FreshnessAssessmentPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for FRESHNESS_ASSESSMENT."
+    },
+    "ConsumerEligibilityDecisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "CONSUMER_ELIGIBILITY_DECISION"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ConsumerEligibilityDecisionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for CONSUMER_ELIGIBILITY_DECISION."
+    },
+    "DependencyEdgeRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "DEPENDENCY_EDGE_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/DependencyEdgeRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for DEPENDENCY_EDGE_RECORDED."
+    },
+    "InvalidationRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "INVALIDATION_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/InvalidationRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for INVALIDATION_RECORDED."
+    },
+    "ReevaluationRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "REEVALUATION_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ReevaluationRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for REEVALUATION_RECORDED."
+    },
+    "ReplayManifestEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "REPLAY_MANIFEST"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ReplayManifestPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for REPLAY_MANIFEST."
     }
   },
   "oneOf": [
