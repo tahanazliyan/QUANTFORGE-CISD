@@ -1,8 +1,8 @@
 # Swing Confirmation — Decision Proposals
 
 - Proposal Set ID: QF-CISD-SWING-DECISIONS-001
-- Version: 0.1.0
-- Status: PROPOSED / FOR STRATEGY-OWNER REVIEW
+- Version: 1.0.0
+- Status: RESOLVED / SUPERSEDED BY RP-01 DECISION RECORD
 - Parent contract: QF-CISD-SWING-001 v0.1.0
 - Branch: assistant/direct-development
 
@@ -228,3 +228,20 @@ No decision is approved merely because it appears in this proposal.
 - Schema changes: NOT_STARTED.
 - Reference-model implementation: NOT_STARTED.
 - Test execution: NOT_EXECUTED.
+
+
+## 11. Resolution Notice — RP-01
+
+This proposal set is retained as historical decision rationale. Its recommendation-only and strategy-owner-approval wording is superseded by:
+
+- `docs/04_SCHEMAS/SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md`
+- `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md` v0.2.0
+
+Resolution:
+- D1 strict unique extrema with tick-valid canonical decimal comparison: DECIDED.
+- D2 independent dual-pivot emission with distinct identities and no inferred intrabar order: DECIDED.
+- D3 calendar-aware gap rejection and append-only reevaluation after verified repair: DECIDED.
+- D4 immutable source revisions, correction lineage, dependency-closure invalidation and separate as-known/corrected replay: DECIDED.
+- D5 observed/simulated/unknown availability basis and temporal provenance: DECIDED in RP-01.
+
+The selected decisions are normative technical baselines under the delegated authority policy. They are not yet schema-implemented, reference-model-implemented, locally tested, independently reviewed or empirically validated.
