@@ -22,8 +22,12 @@ class CandleClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuleViolation, "INVALID_OHLC_HIGH"):
             classify_candle(Candle(100, 99, 98, 101, 1))
 
+    def test_prices_must_align_to_tick_size(self):
+        with self.assertRaisesRegex(RuleViolation, "PRICE_NOT_TICK_ALIGNED"):
+            classify_candle(Candle(100.001, 100.03, 99.99, 100.00, 0.01))
+
     def test_tick_size_precision(self):
-        self.assertEqual(classify_candle(Candle(100.00, 100.03, 99.99, 100.001, 0.01)), "DOJI")
+        self.assertEqual(classify_candle(Candle(100.00, 100.03, 99.99, 100.00, 0.01)), "DOJI")
 
 
 class DeliveryRunTests(unittest.TestCase):
@@ -69,6 +73,13 @@ class DeliveryRunTests(unittest.TestCase):
         with self.assertRaisesRegex(RuleViolation, "UNCONFIRMED_CANDLE"):
             build_delivery_run([Candle(100, 101, 97, 98, 1, False)])
 
+    def test_mixed_tick_sizes_rejected(self):
+        with self.assertRaisesRegex(RuleViolation, "MIXED_TICK_SIZES_IN_RUN"):
+            build_delivery_run([
+                Candle(100, 101, 97, 98, 1),
+                Candle(98, 99, 95, 96, 0.1),
+            ])
+
 
 class CISDConfirmationTests(unittest.TestCase):
     def setUp(self):
@@ -96,6 +107,10 @@ class CISDConfirmationTests(unittest.TestCase):
     def test_unclosed_confirmation_rejected(self):
         with self.assertRaisesRegex(RuleViolation, "UNCONFIRMED_CANDLE"):
             confirm_cisd(self.bearish_run, Candle(106, 112, 105, 111, 1, False))
+
+    def test_confirmation_tick_size_must_match_run(self):
+        with self.assertRaisesRegex(RuleViolation, "TICK_SIZE_MISMATCH"):
+            confirm_cisd(self.bearish_run, Candle(106, 112, 105, 111, 0.1))
 
     def test_bearish_confirmation(self):
         bullish_run = build_delivery_run([
