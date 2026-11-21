@@ -1,8 +1,8 @@
 # HTF Structural Bias Contract
 
 - Contract ID: QF-CISD-HTF-BIAS-001
-- Version: 0.5.0
-- Status: DECIDED BASELINE / RP-02 THROUGH RP-05 INTEGRATED / IMPLEMENTATION PENDING
+- Version: 0.6.0
+- Status: DECIDED BASELINE / RP-02 THROUGH RP-06 INTEGRATED / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: point-in-time higher-timeframe directional structure evidence and its use by Model C
 - Primary timeframe: H1
@@ -320,3 +320,20 @@ Model C1: MSS optional.
 Model C2: requires an accepted MSS role matching setup direction, from the H1 canonical stream and linked to the exact accepted transition/snapshot used by the H1 bias gate. H4 remains secondary context and cannot substitute.
 
 RP05 resolves HTF D8 within this scope. RP-06 owns freshness/expiry/correction lifecycle; RP-07 owns schema/invariant representation.
+
+
+## 19. RP-06 freshness, lifecycle and consumer eligibility
+
+Normative decision source: `docs/04_SCHEMAS/RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md` v1.0.0.
+
+HTF Bias remains an immutable projection of the exact StructuralTransitionSnapshot. Direction and freshness/lifecycle/eligibility are independent. A STALE or SUPERSEDED projection does not create a new directional state; INVALIDATED requires a verified correction/integrity cause and exact dependency lineage.
+
+No universal freshness TTL is approved. H1 bias eligibility is evaluated at the Model C qualification cutoff under a versioned policy. If required freshness is UNKNOWN, STALE or invalidated in the active lineage, Model C1 and C2 are ineligible/pending according to whether the missing dependency can still be resolved. H4 remains secondary context and cannot replace or veto H1 by default.
+
+Model C2 additionally requires the exact accepted H1 MSS role already specified by RP-05; if that required MSS dependency is stale, unknown or invalidated, C2 is ineligible. C1 does not acquire a mandatory MSS requirement. Model A/B do not acquire a new HTF gate from RP-06.
+
+Corrections propagate only through explicit dependencies. Preserve as-known HTF snapshots and qualifications; corrected replay uses a distinct dataset lineage. Late H1/H4 data cannot retroactively qualify an earlier cutoff.
+
+## 20. RP-06 reconciliation
+
+RP-06 D1-D9 are DECIDED. Numeric freshness thresholds and provider-specific correction trust remain deferred. JSON Schema/invariants remain RP-07; reference model/tests remain RP-08.
