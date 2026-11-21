@@ -86,6 +86,27 @@ The compile adapter uses stable process exit codes: `0` passed, `1` actual compi
 
 At the current project stage, the EA source file has not yet been created. Therefore BLOCKED_SOURCE_NOT_CREATED is an expected result, not a compiler failure.
 
+
+## Capture schema-validation output automatically
+
+For repeatable local checks, use `Run-SchemaValidationWithClipboard.ps1` instead of copying the PowerShell command history.
+
+The helper:
+1. synchronizes only the approved development branch using the existing safe sync script;
+2. invokes the isolated interpreter at `%LOCALAPPDATA%\\QUANTFORGE-CISD\\schema-venv\\Scripts\\python.exe`;
+3. runs the Draft 2020-12 schema validator;
+4. saves the complete sync + validator report under `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`;
+5. copies that exact report to the Windows Clipboard with `Set-Clipboard`;
+6. returns the validator's exit code.
+
+Run:
+
+```powershell
+& "$Repo\\tools\\local-validation\\Run-SchemaValidationWithClipboard.ps1" -RepoPath $Repo
+```
+
+After execution, paste the Clipboard contents into the project conversation. If Clipboard access is unavailable, the report remains in the printed `REPORT_FILE` path. The helper does not run MetaEditor or Strategy Tester; those remain separate validation gates.
+
 ## Workflow
 
 1. ChatGPT develops on the GitHub development branch.
