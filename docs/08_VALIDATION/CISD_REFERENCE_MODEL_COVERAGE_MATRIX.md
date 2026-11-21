@@ -918,6 +918,13 @@ The report-capture workflow is now standardized in `tools/local-validation/Run-S
 
 **Unit-test inventory:** thirteen authored tests currently cover the coherent positive bundle, missing typed reference, UNKNOWN availability, dependency cycle, stale freshness under ELIGIBLE, lifecycle predecessor mismatch, duplicate domain identity, replay output-lineage mismatch, deterministic finding ordering, exact duplicate-delivery idempotency, same-event-ID content conflict, cross-dataset reference rejection, and typed-reference mismatch.
 
-**Execution status:** CREATED / INTEGRATED / NOT YET EXECUTED ON TARGET WINDOWS. No Phase 4E semantic validation pass is claimed. The coherent bundle and unit tests must be run through the Clipboard helper and the full report inspected before this entry can be upgraded.
+**Target-Windows execution evidence (2026-11-21):**
+- Synchronized approved branch at commit `35ac0b28acdc0167f45955b0e15307e83a0d75aa`; sync exit 0; working tree CLEAN.
+- Draft 2020-12 schema: 103 definitions, 31/31 positive fixtures, 39/39 negative probes rejected; exit 0.
+- Semantic unit tests: 13/13 passed; exit 0.
+- Coherent bundle: 6 events, 9 invariant families, 0 findings; `SEMANTIC_VALIDATION_PASSED`; exit 0.
+- Overall Phase 4E gates: schema, semantic unit tests and semantic bundle all PASSED.
 
-**Explicit exclusions:** RFC 8785/JCS and SHA-256 identity recomputation; full RP-01 Swing window and source-correction semantics; RP-02/RP-04 structural selection; RP-03 transition authority; RP-05 BOS/MSS/consumption epoch correctness; strategy C1/C2 qualification; MQL5 compile, Strategy Tester, broker execution and trading authorization remain separate gates.
+**Evidence boundary:** this verifies the executed baseline suite, not exhaustive RP-06 coverage or specialist semantic correctness.
+
+**Explicit exclusions:** RFC 8785/JCS and SHA-256 identity recomputation; full RP-01 Swing-window and source-correction semantics; RP-02/RP-04 structural selection; RP-03 transition authority; RP-05 BOS/MSS/consumption epoch correctness; strategy C1/C2 qualification; MQL5 compile, Strategy Tester, broker execution and trading authorization remain separate gates.
