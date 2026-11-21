@@ -35,6 +35,22 @@ It copies the diagnostic summary to the Clipboard.
 - Displacement body-size/body-ratio gates.
 - Bullish and bearish FVG geometry and minimum width.
 
+## JSON Schema validation
+
+Install the optional dependency once:
+
+```powershell
+python -m pip install -r tools/cisd-validation/requirements-schema.txt
+```
+
+Then validate the Draft 2020-12 schema and smoke fixtures:
+
+```powershell
+python tools/cisd-validation/validate_schema.py
+```
+
+The validator checks the schema definition itself, all nine positive event-contract fixtures, and four negative probes that must be rejected.
+
 ## Important limitations
 
 - This is a small independent reference oracle, not yet a complete implementation of every strategy requirement.
