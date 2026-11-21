@@ -362,3 +362,15 @@ StructuralBreakEvent remains the immutable source observation. BOS and MSS remai
 - A source break may support both a state/bias update and MSS role, but source evidence is counted once.
 - Consumption is purpose/epoch-scoped and append-only. RP-05 decides CONTINUATION_BOS and PROTECTED_LEVEL_REVERSAL purpose semantics; RP-06 governs correction/lifecycle propagation; RP-07 serializes schemas.
 - Model C1 MSS remains optional. Model C2 requires accepted direction-matched H1 MSS linked to the exact H1 transition used by its bias gate.
+
+
+## 21. RP-05 historical status reconciliation
+
+Earlier Section 7/9/17 statements that full break consumption, MSS linkage, shared H1 bias/MSS use or continuation roles remain undecided are historical snapshots. RP-05 now decides:
+- CONTINUATION_BOS and PROTECTED_LEVEL_REVERSAL purpose/epoch-scoped consumption semantics;
+- BOS/MSS as distinct immutable roles linked to exact source break evidence;
+- accepted H1 MSS may share the source break that updates H1 Structural Transition, with source evidence counted once;
+- C2 requires accepted direction-matched H1 MSS; pending candidates and generic raw breaks do not qualify;
+- no time/retest/reclaim re-arm; a new eligible Swing identity is required.
+
+RP-06 still owns correction/expiry lifecycle propagation. RP-07 still owns event/schema serialization and cross-record invariants. RP-08 owns reference-model implementation and tests.
