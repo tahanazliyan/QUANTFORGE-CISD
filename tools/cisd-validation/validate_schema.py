@@ -49,6 +49,11 @@ def main() -> int:
         ("SwingConfirmation.reject_unapproved_payload_field", 11, lambda e: e["payload"].update(unapproved_field=True)),
         ("DomainEvent.reject_mismatched_discriminator", 9, lambda e: e["envelope"].update(event_type="SOURCE_CORRECTION")),
         ("DomainEvent.reject_unknown_discriminator", 9, lambda e: e["envelope"].update(event_type="FUTURE_EVENT")),
+        ("SourceCandleRevision.reject_observed_without_receipt", 9, lambda e: e["payload"].pop("source_received_time")),
+        ("SourceCandleRevision.reject_simulated_without_assumption", 9, lambda e: e["envelope"].update(availability_basis="SIMULATED_BAR_CLOSE")),
+        ("SourceCandleRevision.reject_unknown_with_fabricated_availability", 9, lambda e: e["envelope"].update(availability_basis="UNKNOWN")),
+        ("SourceCorrection.reject_observed_without_receipt", 10, lambda e: e["payload"].pop("correction_source_received_time")),
+        ("SwingConfirmation.reject_missing_dataset_lineage", 11, lambda e: e["envelope"].pop("dataset_lineage_id")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
