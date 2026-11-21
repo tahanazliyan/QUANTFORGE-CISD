@@ -33,8 +33,8 @@ def main() -> int:
         print(f"IDENTITY_VALIDATION_BLOCKED: {exc}")
         return 2
 
-    if not isinstance(bundle, dict) or not isinstance(bundle.get("events"), list):
-        print("IDENTITY_VALIDATION_BLOCKED: invalid bundle shape")
+    if not isinstance(bundle, dict) or not isinstance(bundle.get("events"), list) or not bundle.get("events"):
+        print("IDENTITY_VALIDATION_BLOCKED: bundle must contain a non-empty events array")
         return 2
 
     validator_type = jsonschema.validators.validator_for(schema)
