@@ -1,8 +1,8 @@
 # HTF Structural Bias Contract
 
 - Contract ID: QF-CISD-HTF-BIAS-001
-- Version: 0.1.0
-- Status: PROPOSED / NOT_APPROVED
+- Version: 0.2.0
+- Status: DECIDED BASELINE / SPECIFICATION INTEGRATION IN PROGRESS
 - Branch: assistant/direct-development
 - Scope: point-in-time higher-timeframe directional structure evidence and its use by Model C
 - Primary timeframe: H1
@@ -69,7 +69,7 @@ The following break predicates are proposed for deterministic review:
 - A wick crossing without a qualifying closed-bar Close is not a break.
 - The break candle, swing identity, price, timeframe, close time, availability time and source provenance must be retained.
 
-The phrase "relevant confirmed swing" is intentionally not finalized here. Selection among multiple eligible highs/lows, protected versus unprotected swings, and whether a break consumes or supersedes a swing require explicit decisions (Section 14). No implementation may select a swing by an undocumented heuristic.
+The raw break reference is selected under the RP-02 versioned `break_reference_selection_policy`: newest eligible confirmed Swing of the required side in the exact symbol/timeframe/source stream, ordered by pivot-candle market time and gated by confirmation/availability at the evaluation cutoff. A consumed newest eligible Swing is not replaced by an older Swing. This raw selector is distinct from protected-level and continuation-level selectors. See `docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md`.
 
 A structural-break event is distinct from a CISD event and from an MSS event record. They may reference related market data, but their identities, predicates and lifecycle must remain separately auditable.
 
@@ -270,8 +270,8 @@ Until then:
 
 The following decisions remain OPEN and require explicit resolution:
 
-- D1 — Swing selection: which confirmed swing is structurally eligible when multiple highs/lows exist (most recent, protected swing, sequence-based, or another precisely defined rule)?
-- D2 — Break lifecycle: does a qualifying break consume the referenced swing, and what event establishes the next protected structural level?
+- D1 — Swing selection: RESOLVED BY RP-02. Raw break reference uses newest eligible confirmed Swing by pivot-candle market time, subject to point-in-time confirmation/availability and exact stream identity. Protected-level selection remains separate under RP-04.
+- D2 — Break lifecycle: selector-facing semantics DECIDED BY RP-02: a confirmed break consumes the selected Swing for `STRUCTURAL_BREAK_REFERENCE`; subsequent selection does not fall back to an older Swing. Full append-only consumption event representation, lifecycle cardinality and re-arm mechanics remain DEFERRED TO RP-05/RP-06. The next protected level is not established by this selector decision.
 - D3 — Direction transition: what exact evidence changes BULLISH to BEARISH or BEARISH to BULLISH, and what evidence yields NEUTRAL?
 - D4 — Same-timeframe conflict: how are overlapping, repeated, or contradictory bullish/bearish break events ordered and resolved?
 - D5 — Freshness: what measurable policy makes a valid prior snapshot STALE (elapsed time, number of HTF bars, session/calendar regime, or a combination)?
@@ -298,3 +298,8 @@ Next work packages:
 3. Extend HTFBiasSnapshot schema and cross-field invariants only after the contract shape is approved.
 4. Implement deterministic HTF structure/bias reference functions and tests.
 5. Update the coverage matrix with actual implementation and evidence status.
+
+
+## 16. RP-02 source-selection integration
+
+The raw source Swing for the strict break predicate MUST be supplied by the RP-02 versioned selector. This resolves HTF D1's raw-reference selection question only. It does not resolve protected-level selection, continuation-level selection, directional transition, MSS-specific selection, H1/H4 aggregation or initialization. Consumption applies only to `STRUCTURAL_BREAK_REFERENCE`; full lifecycle representation remains deferred.
