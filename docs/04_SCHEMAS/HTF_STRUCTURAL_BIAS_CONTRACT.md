@@ -79,11 +79,11 @@ The HTF directional projection mirrors the canonical StructuralTransitionSnapsho
 
 ### 5.1 BULLISH
 
-A valid, available bullish structural-break sequence is the controlling evidence for the evaluated timeframe, and no unresolved contradictory evidence prevents a directional conclusion.
+The referenced same-symbol/timeframe StructuralTransitionSnapshot has `structural_state=BULLISH`; its transition lineage is valid and available by the projection cutoff.
 
 ### 5.2 BEARISH
 
-A valid, available bearish structural-break sequence is the controlling evidence for the evaluated timeframe, and no unresolved contradictory evidence prevents a directional conclusion.
+The referenced same-symbol/timeframe StructuralTransitionSnapshot has `structural_state=BEARISH`; its transition lineage is valid and available by the projection cutoff.
 
 ### 5.3 NEUTRAL
 
