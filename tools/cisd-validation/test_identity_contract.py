@@ -72,6 +72,10 @@ class JcsConformanceTests(unittest.TestCase):
         with self.assertRaisesRegex(IdentityError, "NON_FINITE_NUMBER"):
             strict_json_loads('{"n":NaN}')
 
+    def test_overflowing_json_number_rejected(self):
+        with self.assertRaisesRegex(IdentityError, "NON_FINITE_NUMBER"):
+            strict_json_loads('{"n":1e400}')
+
     def test_lone_surrogate_rejected(self):
         with self.assertRaisesRegex(IdentityError, "INVALID_UNICODE"):
             strict_json_loads(r'"\ud800"')
@@ -120,12 +124,16 @@ class IdentityProjectionTests(unittest.TestCase):
     def test_included_envelope_fields_change_identity(self):
         baseline = expected_event_id(self.event)
         for key, value in {
+            "event_type": "SOURCE_CORRECTION",
+            "semantic_contract_id": "contract-B",
             "semantic_contract_version": "2.0.0",
             "availability_basis": "SIMULATED_BAR_CLOSE",
             "availability_time": "2026-11-21T11:00:01Z",
+            "policy_refs": [{"policy_id": "p", "policy_version": "2.0.0"}],
             "source_lineage_id": "source-B",
             "dataset_lineage_id": "dataset-B",
             "replay_manifest_id": "replay-B",
+            "availability_assumption_ref": {"assumption_id": "bar-close-v2"},
         }.items():
             changed = {"envelope": dict(self.event["envelope"]), "payload": self.event["payload"]}
             changed["envelope"][key] = value
