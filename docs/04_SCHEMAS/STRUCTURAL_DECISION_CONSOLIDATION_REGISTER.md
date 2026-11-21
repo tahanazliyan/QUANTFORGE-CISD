@@ -560,3 +560,20 @@ Decision record: docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS
 - No local tests, compilation, independent review, empirical validation or live authorization are claimed.
 
 Historical CSD/ST/HTF proposal text is retained for audit. This RP-05 resolution supersedes earlier statements that continuation, consumption/re-arm or MSS role linkage remained unresolved.
+
+
+## 11. RP-06 — Lifecycle, Freshness, Correction & Replay resolution
+
+Decision record: `docs/04_SCHEMAS/RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md` (QF-CISD-RP06-LIFECYCLE-FRESHNESS-REPLAY-001 v1.0.0).
+
+- RP06-D1: DECIDED — lifecycle, freshness and consumer eligibility are independent typed dimensions; consumption remains purpose/epoch-scoped.
+- RP06-D2: DECIDED — freshness is versioned and scoped by source/instrument/timeframe/evidence/consumer; no universal TTL; missing/unapproved thresholds produce UNKNOWN and fail closed.
+- RP06-D3: DECIDED — corrections propagate through exact acyclic dependency edges to actual affected descendants only; preserve original events and unaffected branches.
+- RP06-D4: DECIDED — SUPERSEDED is scoped replacement; INVALIDATED requires verified cause and dependency lineage.
+- RP06-D5: DECIDED — AS_KNOWN_AT_TIME and CORRECTED_DATASET are separate replay modes with immutable manifests and separate lineage.
+- RP06-D6: DECIDED — late data cannot rewrite/qualify earlier decisions; actual availability cutoff controls eligibility.
+- RP06-D7: DECIDED — universal source/lineage/freshness gates; A/B no new HTF gate; C1 exact eligible H1; C2 exact eligible H1 plus accepted H1 MSS; H4 secondary.
+- RP06-D8: DECIDED — source outage/partial history suspends dependent qualification; recovery requires reconciliation, append-only repair and actual availability.
+- RP06-D9: DECIDED — acyclic dependencies, deterministic identities, idempotent correction/replay and fail-closed ambiguity.
+
+Deferred: numeric freshness thresholds; provider-specific correction trust arbitration; retention/archival/compaction; final schema fields/enums; persistence technology; empirical threshold validation. RP-07 owns schema/invariants; RP-08 owns reference model and deterministic tests. No local execution, independent review, empirical validation or live authorization is claimed.
