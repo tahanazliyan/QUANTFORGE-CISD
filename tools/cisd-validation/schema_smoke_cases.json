@@ -815,7 +815,7 @@
         "lifecycle_record_id": "lifecycle-001",
         "subject_ref": {
           "record_type": "SWING_CONFIRMATION",
-          "record_id": "swing-high-001"
+          "record_id": "swing-test-001"
         },
         "to_state": "CONFIRMED",
         "transition_time": "2026-11-21T11:00:00Z",
@@ -888,8 +888,8 @@
       "payload": {
         "eligibility_decision_id": "eligibility-001",
         "subject_ref": {
-          "record_type": "MODEL_C1_SETUP",
-          "record_id": "setup-c1-001"
+          "record_type": "STRUCTURAL_TRANSITION_SNAPSHOT",
+          "record_id": "transition-snapshot-bull-001"
         },
         "consumer_id": "consumer-c1-evaluator",
         "decision": "ELIGIBLE",
@@ -933,12 +933,12 @@
       "payload": {
         "dependency_edge_id": "dependency-edge-001",
         "upstream_ref": {
-          "record_type": "SWING_CONFIRMATION",
-          "record_id": "swing-high-001"
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "candle-revision-test-001"
         },
         "downstream_ref": {
-          "record_type": "STRUCTURAL_BREAK",
-          "record_id": "structural-break-bull-001"
+          "record_type": "SWING_CONFIRMATION",
+          "record_id": "swing-test-001"
         },
         "dependency_policy_ref": {
           "policy_id": "structural-break-source-dependency",
@@ -972,11 +972,11 @@
         "invalidation_record_id": "invalidation-001",
         "target_ref": {
           "record_type": "SWING_CONFIRMATION",
-          "record_id": "swing-high-001"
+          "record_id": "swing-test-001"
         },
         "cause_ref": {
           "record_type": "SOURCE_CORRECTION",
-          "record_id": "source-correction-001"
+          "record_id": "event-source-correction-test-001"
         },
         "dependency_edge_ids": [
           "dependency-edge-001"
@@ -1008,11 +1008,11 @@
       },
       "payload": {
         "reevaluation_record_id": "reevaluation-001",
-        "trigger_event_id": "event-source-correction-001",
+        "trigger_event_id": "event-source-correction-test-001",
         "target_refs": [
           {
             "record_type": "SWING_CONFIRMATION",
-            "record_id": "swing-high-001"
+            "record_id": "swing-test-001"
           }
         ],
         "invalidation_record_ids": [
@@ -1021,13 +1021,13 @@
         "prior_result_refs": [
           {
             "record_type": "SWING_CONFIRMATION",
-            "record_id": "swing-high-001"
+            "record_id": "swing-test-001"
           }
         ],
         "resulting_record_refs": [
           {
             "record_type": "SWING_CONFIRMATION",
-            "record_id": "swing-high-corrected-001"
+            "record_id": "swing-corrected-test-001"
           }
         ],
         "evaluation_cutoff": "2026-11-21T12:00:00Z",
@@ -1057,7 +1057,7 @@
         "availability_time": "2026-11-21T12:00:00Z",
         "availability_basis": "OBSERVED_RECEIPT",
         "source_lineage_id": "source-lineage-control-test",
-        "dataset_lineage_id": "dataset-lineage-control-test"
+        "dataset_lineage_id": "dataset-lineage-corrected-001"
       },
       "payload": {
         "replay_manifest_id": "replay-manifest-corrected-001",
