@@ -447,7 +447,7 @@ Overall: **RP-01, RP-02 AND RP-03 TECHNICAL DECISIONS RECORDED; RP-04 THROUGH RP
 
 ## 12. Status and Governance
 
-This register is a proposal-management artifact. It does not supersede source contracts, approve any Swing/HTF/Structural Transition decision, alter Model A/B/C qualification, authorize schema/reference-model/MQL5 changes, or authorize live trading behavior.
+This register is a decision-management artifact. RP-01 through RP-03 decisions are explicitly recorded in their versioned decision records and integrated into the relevant contracts. The register does not supersede those source contracts, authorize schema/reference-model/MQL5 implementation, alter unrelated Model A/B/C requirements, or authorize merge to protected branches, release or live trading.
 
 Status:
 - Register: CREATED.
