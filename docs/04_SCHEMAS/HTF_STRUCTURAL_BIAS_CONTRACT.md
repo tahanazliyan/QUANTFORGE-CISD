@@ -75,7 +75,7 @@ A structural-break event is distinct from a CISD event and from an MSS event rec
 
 ## 5. Bias State Model
 
-The existing event schema enumerates these states. This contract proposes the following meanings:
+The HTF directional projection mirrors the canonical StructuralTransitionSnapshot state. The directional domain is UNKNOWN, NEUTRAL, BULLISH, BEARISH and CONFLICTED. Freshness and lifecycle outcomes are separate typed fields; exact schema migration is deferred to RP-07.
 
 ### 5.1 BULLISH
 
@@ -93,9 +93,9 @@ The available and valid structure is sufficiently observable, but it does not es
 
 A reliable state cannot be derived because required history, valid candles, confirmed swings, structural evidence, or provenance is missing or invalid. Unknown must not be treated as Neutral or as permission to pass a directional filter.
 
-### 5.5 STALE
+### 5.5 Freshness status — separate domain
 
-A previously valid snapshot or its controlling evidence is older than an approved freshness policy at the evaluation cutoff. No numeric age threshold is established by this version. Until a versioned freshness policy is approved, an implementation must not invent a timeout or label evidence stale using an undocumented threshold.
+STALE is a consumer-freshness result, not a directional state. No numeric age threshold is established here; RP-06 owns the policy.
 
 ### 5.6 CONFLICTED
 
@@ -103,11 +103,9 @@ Two or more individually valid and available evidence paths produce incompatible
 
 A conflict between H1 and H4 is cross-timeframe disagreement and MUST NOT be represented as an intra-timeframe H1 or H4 CONFLICTED state. RP-03 defines H1 as the primary Model C direction gate and H4 as secondary context only.
 
-### 5.7 INVALIDATED
+### 5.7 INVALIDATED — separate lifecycle domain
 
-A previously emitted structural evidence record has been invalidated by a verified source correction or an explicitly defined invalidation event under an approved lifecycle policy. The original record remains immutable; invalidation is appended as a new auditable event.
-
-INVALIDATED is not a general label for a later opposite-direction break. The exact invalidation and downstream propagation rules remain open.
+INVALIDATED is a record-lifecycle result, not a directional state. A verified source correction appends an invalidation/supersession record; the original snapshot remains immutable. A later opposite-direction break is not invalidation. Propagation is governed by RP-06.
 
 ## 6. Snapshot Evaluation and Temporal Integrity
 
@@ -263,18 +261,18 @@ The following decisions remain OPEN and require explicit resolution:
 - D2 — Break lifecycle: selector-facing semantics DECIDED BY RP-02: a confirmed break consumes the selected Swing for `STRUCTURAL_BREAK_REFERENCE`; subsequent selection does not fall back to an older Swing. Full append-only consumption event representation, lifecycle cardinality and re-arm mechanics remain DEFERRED TO RP-05/RP-06. The next protected level is not established by this selector decision.
 - D3 — Direction transition: RESOLVED BY RP-03 at the authority/predicate boundary. Structural Transition is sole authority; reversal requires an eligible break of the active Protected Level. Exact protection/initialization acceptance gates remain RP-04.
 - D4 — Same-timeframe conflict: RESOLVED BY RP-03. Canonical bar-sequence/event-time ordering; same-candle opposing OHLC breaks -> CONFLICTED; no arrival-order or candle-shape inference; tick ordering deferred.
-- D5 — Freshness: what measurable policy makes a valid prior snapshot STALE (elapsed time, number of HTF bars, session/calendar regime, or a combination)?
-- D6 — Invalidation: which verified source corrections or lifecycle events invalidate a prior snapshot, and how are dependent snapshots/qualifications superseded?
+- D5 — Freshness: DEFERRED TO RP-06; no arbitrary age threshold.
+- D6 — Invalidation: DEFERRED TO RP-06; append-only correction/invalidation dependency closure.
 - D7 — H1/H4 relationship: RESOLVED BY RP-03. H1 mandatory primary Model C1/C2 gate; H4 secondary context only; no H4 fallback, override or veto by default; disagreement is cross-timeframe context.
-- D8 — MSS identity: can one break event serve as both bias-update evidence and MSS, and how is double-counting prevented?
-- D9 — Structural initialization: what minimum confirmed swing/break history is required before a timeframe can produce a directional or Neutral state?
+- D8 — MSS identity: DEFERRED TO RP-05; role identity and evidence deduplication.
+- D9 — Structural initialization: DEFERRED TO RP-04; observability and protection completeness.
 
 No implementation may resolve these decisions by undocumented defaults.
 
 ## 15. Status and Next Work
 
 Current status:
-- Contract document: DECIDED BASELINE FOR RAW BREAK-REFERENCE DEPENDENCY; remaining HTF semantics are not yet closed.
+- Contract document: DECIDED SPECIFICATION BASELINE FOR RP-02/RP-03; RP-04/RP-05/RP-06 dependencies and implementation gates remain.
 - RP-01 Swing dependency: DECIDED / SPECIFICATION INTEGRATED.
 - RP-02 HTF D1 and selector-facing D2: DECIDED / SPECIFICATION INTEGRATED.
 - Remaining design review: NOT_COMPLETED.
