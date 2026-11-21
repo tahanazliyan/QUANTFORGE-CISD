@@ -1,0 +1,118 @@
+# QUANTFORGE Local Control Center — Product Requirements (Draft)
+
+- Status: PROPOSED
+- Version: 0.1
+- Target platform: Windows 10/11 x64
+- Primary implementation candidate: C# / WPF
+- Relationship to repository: GUI client for the existing Local Validation Bridge; not a second source of truth.
+- Approval boundary: Product concept only. No authorization for live trading, account access, automatic Git pushes, or destructive filesystem operations.
+
+## 1. Product Objective
+
+Provide a local Windows desktop control panel for routine QUANTFORGE development operations: repository selection and inspection, safe synchronization, environment diagnostics, EA compilation, validation execution, and evidence review. Later releases may orchestrate Strategy Tester runs and compare reproducible research results.
+
+The application must expose the existing scripts and documented workflows rather than silently reimplementing their business logic.
+
+## 2. Core Navigation
+
+1. Dashboard — repository/branch/commit state, environment readiness, latest validation status.
+2. Repository Manager — register and select local repositories; show origin, current branch, HEAD, working-tree state, upstream divergence, and configured project paths.
+3. Updates — inspect remote changes and apply safe fast-forward updates.
+4. Build & Compile — discover MetaEditor and compile the configured EA entry point.
+5. Validation — run approved local validation and regression tasks.
+6. Evidence & Reports — browse JSON reports, compiler logs, hashes, timestamps, and copy a diagnostic bundle.
+7. Settings — tool paths, repository registrations, execution policies, and log retention.
+
+## 3. Repository Manager Requirements
+
+- Support multiple explicitly registered local repositories; do not assume every repository is a QUANTFORGE-CISD checkout.
+- Each registration stores a local path and expected remote URL. Display the detected remote and require an explicit confirmation before changing it.
+- Show branch, HEAD commit, upstream branch, clean/dirty state, ahead/behind counts, and last successful sync.
+- Permit opening the repository folder, remote repository page, current branch page, and local report folder.
+- Never silently switch branches, rewrite history, delete files, or change remotes.
+- Keep protected branches (including `main`) read-only by default in the UI. Branch protection in the application is an additional guard, not a substitute for GitHub-side protection.
+
+## 4. Safe Update Workflow
+
+Provide distinct actions:
+
+### 4.1 Check Updates
+
+Read-only operation:
+- Fetch remote metadata without changing the working tree.
+- Compare local HEAD with its upstream.
+- Display incoming commits and changed-file summaries where available.
+- Report whether the update is fast-forwardable, diverged, or blocked.
+- Do not checkout, merge, pull, reset, clean, stash, or modify tracked/untracked files.
+
+### 4.2 Update Repository
+
+Before execution:
+- Require a clean working tree, unless a future explicitly designed and reviewed workflow supports another state.
+- Confirm the selected repository, branch, remote, target commit, and expected operation.
+- Reject branch divergence and non-fast-forward updates.
+- Use fast-forward-only semantics.
+- Re-check repository identity and branch immediately before applying the update.
+- Preserve a complete operation log and before/after commit identifiers.
+
+Never use `reset --hard`, `git clean`, implicit stash, force push, automatic merge commits, or automatic branch switching. Never push to a remote as part of Update Repository.
+
+## 5. Build and Validation
+
+- Detect Git, Git Credential Manager, Python, MetaEditor, and the selected MT5 terminal path.
+- Show detected executable paths and versions; allow user correction.
+- Invoke only allowlisted, version-controlled local scripts with structured arguments.
+- Do not execute arbitrary commands, scripts, or binaries merely because they appear in remote repository content.
+- Show the exact approved operation before starting; support cancellation where technically safe.
+- Distinguish CREATED, VALIDATED, REVIEWED, APPROVED, BLOCKED, and NOT_EXECUTED.
+- A process exit code alone must not establish a successful compile; inspect the compiler result/log.
+- Keep reports outside the Git working tree by default.
+
+## 6. Evidence and Diagnostics
+
+- Retain timestamped JSON reports and relevant logs.
+- Record repository URL, branch, commit, working-tree state, tool versions, command profile, result status, and hashes of relevant inputs/outputs.
+- Provide copy/export of a diagnostic summary with secrets and credential material excluded.
+- Do not collect passwords, tokens, account identifiers, or trading-account data.
+- Clearly distinguish local validation from broker/demo/live execution evidence.
+
+## 7. Future Strategy Tester Workflows
+
+Later phases may add:
+- Versioned Test Manifests (symbol, timeframe, date range, model/configuration, data source, execution profile, seed, and test build).
+- Launch and monitor MT5 Strategy Tester jobs.
+- Store test artifacts outside the source tree and index them by manifest and source commit.
+- Compare runs only when their manifests are compatible.
+- Produce reproducible reports for IS/validation/OOS and prevent accidental OOS reuse.
+- No automatic promotion of a model or configuration to live trading.
+
+This phase is NOT part of the initial desktop application release.
+
+## 8. Security and Execution Boundaries
+
+- No AutoTrading enablement, order placement, account control, or live position management.
+- No arbitrary remote command execution.
+- No automatic Git push, PR merge, or protected-branch write.
+- No destructive filesystem cleanup.
+- Explicit user confirmation for state-changing operations.
+- Least-privilege filesystem access, operation audit trail, and a global execution stop control.
+- Treat repository files and remote metadata as untrusted input.
+- The GUI is an orchestration and presentation layer; the scripts, schemas, manifests, and repository remain authoritative.
+
+## 9. Delivery Phases
+
+- Phase 0 — Product requirements and threat model.
+- Phase 1 — Read-only dashboard, repository registration, environment diagnostics, and Check Updates.
+- Phase 2 — Confirmed fast-forward Update Repository and Local Validation Bridge integration.
+- Phase 3 — Compile and validation history, evidence browser, diagnostic export.
+- Phase 4 — Strategy Tester job manifests, execution, and result comparison.
+- Phase 5 — Optional research workflow integrations, subject to separate review.
+
+## 10. Acceptance Principles
+
+- A dirty working tree blocks Update Repository without modifying local content.
+- A diverged branch is reported and never force-reconciled.
+- Check Updates is read-only with respect to the working tree.
+- Every state-changing operation displays its target and records before/after state.
+- A failed or indeterminate operation is never reported as successful.
+- No UI action can bypass Risk, Execution, or Live-activation governance in the EA project.
