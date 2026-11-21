@@ -234,13 +234,15 @@ The domain-event union is intentionally incomplete: no generic catch-all payload
 - Legacy nine definitions retained.
 - Root union expanded from nine to ten branches (nine legacy + one tagged domain-event union).
 - Three event wrappers and exact discriminator constants added.
+- Five positive domain-event fixtures authored (observed source revision, correction, Swing, UNKNOWN availability, and SIMULATED_BAR_CLOSE availability).
+- Seventeen negative schema probes authored for discriminator, provenance, availability, lineage, cardinality, and strict-object-boundary failures.
 - Targeted JavaScript regular-expression checks for canonical decimal examples: PASS.
 - Availability assumptions and source/dataset lineage requirements integrated.
 
 ### Not yet established
 
 - Full JSON Schema Draft 2020-12 validation: NOT_RUN.
-- Positive/negative JSON fixture suite: NOT_CREATED.
+- Positive/negative JSON fixture suite: CREATED / EXECUTION NOT_RUN.
 - Cross-record semantic validator: NOT_IMPLEMENTED.
 - Reference-model implementation/tests for source revisions, corrections and swings: NOT_IMPLEMENTED.
 - Local Windows execution: NOT_EXECUTED.
