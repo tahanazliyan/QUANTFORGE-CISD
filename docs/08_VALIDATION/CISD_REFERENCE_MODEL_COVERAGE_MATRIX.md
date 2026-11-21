@@ -250,3 +250,47 @@ Status:
 - Reference-model implementation: NOT_IMPLEMENTED.
 - Tests: NOT_CREATED.
 - Local execution: NOT_EXECUTED.
+
+### WP-RM-09 — Structural Transition State Machine
+
+Design proposal created: `docs/04_SCHEMAS/STRUCTURAL_TRANSITION_STATE_MACHINE_CONTRACT.md` (QF-CISD-STRUCTURAL-TRANSITION-001 v0.1.0, PROPOSED / NOT_APPROVED).
+
+Scope:
+- Per-symbol, per-timeframe immutable structural state snapshots.
+- Explicit separation of UNKNOWN, NEUTRAL, BULLISH, BEARISH, CONFLICTED, STALE and INVALIDATED.
+- Proposed Protected High/Low designation with exact source Swing identity.
+- Strict HH/HL/LH/LL relational labels that do not independently establish trend.
+- Continuation versus reversal transition semantics.
+- BOS and MSS as distinct structural roles linked to, but not conflated with, StructuralBreakEvent.
+- Repeated-break idempotency, source consumption/re-arm dependencies and conflict handling.
+- Availability-time, immutable lineage, correction propagation and as-known versus corrected replay.
+- Independent H1/H4 state streams; no synthetic cross-timeframe sequence.
+
+Blocking dependencies:
+- Swing Confirmation D1-D4 remain PROPOSED / NOT_APPROVED.
+- Structural Break source selection and lifecycle decisions remain PROPOSED / NOT_APPROVED.
+- HTF Structural Bias D1-D9 remain PROPOSED / NOT_APPROVED.
+- State-machine decisions ST-D1 through ST-D12 are proposals only.
+- Protected-level selection, initialization, continuation, reversal, break consumption/re-arm, conflict ordering, freshness, invalidation and MSS identity are not approved.
+
+Required tests after approval:
+- UNKNOWN versus NEUTRAL initialization boundaries.
+- Strict tick-normalized HH/HL/LH/LL classification.
+- Protected-level source eligibility and no-retroactive availability.
+- Same-direction continuation and protected-level reversal.
+- Non-protected counter-directional break handling.
+- BOS/MSS role identity and shared-source deduplication.
+- Repeated-break idempotency and approved consumption/re-arm behavior.
+- Same-candle dual-side and unordered transition conflict handling.
+- Immutable state history, correction propagation and point-in-time replay.
+- H1/H4 isolation and exact HTF snapshot lineage.
+
+Status:
+- Specification: CREATED / PROPOSED.
+- Cross-contract review: AUTHOR SELF-REVIEW ONLY.
+- Strategy-owner approval: NOT_APPROVED.
+- JSON Schema/invariants: NOT_UPDATED.
+- Reference-model implementation: NOT_IMPLEMENTED.
+- Tests: NOT_CREATED.
+- Local execution: NOT_EXECUTED.
+
