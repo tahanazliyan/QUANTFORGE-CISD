@@ -1,0 +1,300 @@
+# HTF Structural Bias Contract
+
+- Contract ID: QF-CISD-HTF-BIAS-001
+- Version: 0.1.0
+- Status: PROPOSED / NOT_APPROVED
+- Branch: assistant/direct-development
+- Scope: point-in-time higher-timeframe directional structure evidence and its use by Model C
+- Primary timeframe: H1
+- Secondary timeframe: H4
+- Swing dependency: QF-CISD-SWING-001 v0.1.0 (PROPOSED / NOT_APPROVED)
+- Related:
+  - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
+  - `docs/04_SCHEMAS/CISD_EVENT_INVARIANTS.md`
+  - `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`
+  - `docs/08_VALIDATION/CISD_REFERENCE_MODEL_COVERAGE_MATRIX.md`
+
+## 1. Purpose and Non-Goals
+
+This contract defines how QUANTFORGE derives a higher-timeframe directional bias from confirmed market structure using only evidence available at the evaluation point in time.
+
+The bias is structural context, not an entry signal, trade authorization, risk decision, or execution instruction.
+
+The source of bias is confirmed market structure. The latest HTF CISD event is not, by itself, a bias source and must not override structural evidence.
+
+This contract does not define:
+- Swing pivot geometry beyond its dependency on the Swing Confirmation Contract.
+- Liquidity sweep, CISD, displacement, FVG, or entry semantics.
+- Risk allocation or order execution.
+- A numeric confluence score.
+- Automatic selection or optimization of timeframes.
+- A production freshness threshold before the required policy is approved.
+
+## 2. Timeframe Roles
+
+The strategy's current MTF design assigns:
+- H1: primary HTF structural-bias timeframe.
+- H4: secondary HTF structural-context timeframe.
+- M15: setup and liquidity-sweep timeframe.
+- M5: CISD, signal and entry-analysis timeframe.
+- M1: research-only timeframe.
+
+Each timeframe maintains its own independent structure state and evidence lineage. H1 and H4 observations must not be merged into a synthetic swing sequence.
+
+A snapshot must identify the timeframe it describes. A consumer requiring the primary bias must explicitly request H1. H4 is secondary context and does not silently replace a missing H1 snapshot.
+
+The aggregation policy for disagreement between H1 and H4 is OPEN (see Section 14). Until approved, consumers must preserve both snapshots and must not invent a combined directional result.
+
+## 3. Structural Evidence Dependencies
+
+A structural bias evaluation may consume only:
+1. Valid, closed candles for the target symbol and timeframe.
+2. Confirmed SwingHigh/SwingLow records from the approved version of the Swing Confirmation Contract.
+3. Confirmed structural-break evidence whose source candle is closed and available.
+4. Versioned source, calendar, timeframe and contract metadata needed to reproduce the evaluation.
+
+A swing is not eligible merely because its pivot candle occurred in the past. Its confirmation and availability timestamps must be no later than the evaluation cutoff.
+
+The current Swing proposal uses Left=3 and Right=3. Those values are dependencies, not permission to implement while Swing decisions D1-D4 remain unresolved.
+
+Unconfirmed pivots, wick-only penetrations, open candles, future bars, and the latest HTF CISD event alone are ineligible as structural-bias evidence.
+
+## 4. Proposed Structural Break Semantics
+
+The following break predicates are proposed for deterministic review:
+
+- Bullish structural break: a closed candle on the evaluated HTF has Close strictly greater than the price of the relevant confirmed SwingHigh.
+- Bearish structural break: a closed candle on the evaluated HTF has Close strictly less than the price of the relevant confirmed SwingLow.
+- Equality with the swing price is not a break.
+- A wick crossing without a qualifying closed-bar Close is not a break.
+- The break candle, swing identity, price, timeframe, close time, availability time and source provenance must be retained.
+
+The phrase "relevant confirmed swing" is intentionally not finalized here. Selection among multiple eligible highs/lows, protected versus unprotected swings, and whether a break consumes or supersedes a swing require explicit decisions (Section 14). No implementation may select a swing by an undocumented heuristic.
+
+A structural-break event is distinct from a CISD event and from an MSS event record. They may reference related market data, but their identities, predicates and lifecycle must remain separately auditable.
+
+## 5. Bias State Model
+
+The existing event schema enumerates these states. This contract proposes the following meanings:
+
+### 5.1 BULLISH
+
+A valid, available bullish structural-break sequence is the controlling evidence for the evaluated timeframe, and no unresolved contradictory evidence prevents a directional conclusion.
+
+### 5.2 BEARISH
+
+A valid, available bearish structural-break sequence is the controlling evidence for the evaluated timeframe, and no unresolved contradictory evidence prevents a directional conclusion.
+
+### 5.3 NEUTRAL
+
+The available and valid structure is sufficiently observable, but it does not establish a controlling bullish or bearish direction. Neutral is a substantive market-context result, not a synonym for missing data.
+
+### 5.4 UNKNOWN
+
+A reliable state cannot be derived because required history, valid candles, confirmed swings, structural evidence, or provenance is missing or invalid. Unknown must not be treated as Neutral or as permission to pass a directional filter.
+
+### 5.5 STALE
+
+A previously valid snapshot or its controlling evidence is older than an approved freshness policy at the evaluation cutoff. No numeric age threshold is established by this version. Until a versioned freshness policy is approved, an implementation must not invent a timeout or label evidence stale using an undocumented threshold.
+
+### 5.6 CONFLICTED
+
+Two or more individually valid and available evidence paths produce incompatible structural conclusions for the same evaluated timeframe/snapshot, and the approved resolution policy cannot select one deterministically.
+
+A conflict between H1 and H4 is cross-timeframe disagreement and must not automatically be represented as an intra-timeframe H1 or H4 CONFLICTED state. Cross-timeframe aggregation remains a separate open policy.
+
+### 5.7 INVALIDATED
+
+A previously emitted structural evidence record has been invalidated by a verified source correction or an explicitly defined invalidation event under an approved lifecycle policy. The original record remains immutable; invalidation is appended as a new auditable event.
+
+INVALIDATED is not a general label for a later opposite-direction break. The exact invalidation and downstream propagation rules remain open.
+
+## 6. Snapshot Evaluation and Temporal Integrity
+
+Every evaluation must use an explicit point-in-time cutoff.
+
+Required temporal fields:
+- `as_of_time`: the logical market-data cutoff represented by the snapshot.
+- `availability_time`: the earliest time at which the complete snapshot and all evidence it references were actually available to the system.
+- Source candle open and close times.
+- Swing pivot, confirmation and availability times.
+- Structural-break candle close and availability times.
+
+Invariants:
+1. Every source candle must be closed by the evaluation cutoff.
+2. Every source swing and break event must have availability_time <= the snapshot's as_of_time.
+3. Snapshot availability_time must be no earlier than the latest availability_time of any referenced dependency.
+4. A pivot's pivot_time must never be substituted for its confirmation_time or availability_time.
+5. A snapshot must not be backdated to the time of a swing pivot or break candle if its evidence became available later.
+6. A late-arriving HTF candle, swing or break may affect only evaluations at or after its actual availability; it must not retroactively qualify an earlier LTF signal.
+7. Replay using identical point-in-time inputs, contract versions and configuration must produce identical snapshot identity and state.
+8. Timestamps persisted in event records are UTC with source timezone/calendar provenance retained where required.
+
+If an HTF bar is closed according to its nominal interval but its data is not yet available, it is not consumable. Bar close and data availability are separate facts.
+
+## 7. H1/H4 Snapshot Relationship
+
+H1 and H4 snapshots are independently computed, versioned and persisted.
+
+Each consumer must declare which role it uses:
+- Primary-only: consume H1.
+- Secondary-context: inspect H4 separately.
+- Multi-timeframe policy: consume both only after an explicit aggregation contract is approved.
+
+This version does not authorize:
+- H4 overriding H1 by default.
+- H1 overriding H4 by default.
+- Majority voting.
+- A numeric score or weighted confluence.
+- Treating disagreement as automatic trade rejection for every model.
+
+The strategy requirement currently makes aligned HTF bias a Model C gate. The precise meaning of "aligned" for H1 alone versus H1+H4 must be finalized before production qualification logic is implemented.
+
+## 8. Model Qualification Boundaries
+
+The following boundaries preserve existing model definitions:
+
+- Model A: HTF bias is not a mandatory qualification input.
+- Model B: HTF bias is not a mandatory qualification input.
+- Model C1: requires a valid, available, direction-aligned HTF bias, in addition to Model B evidence, Displacement and FVG. MSS is optional.
+- Model C2: requires all C1 evidence plus qualifying MSS.
+- NEUTRAL, UNKNOWN, STALE, CONFLICTED and INVALIDATED do not satisfy the directional-alignment requirement for Model C.
+- A missing H1 snapshot must not be silently replaced by H4.
+- A late HTF update must not retroactively change a previously recorded qualification decision. A new evaluation may be created with a new evaluation time and evidence set.
+
+A ModelQualification record must reference the exact immutable HTF snapshot used. It must not merely store a free-text direction or a pointer to a mutable "current bias" value.
+
+## 9. MSS Relationship
+
+Market Structure Shift (MSS) remains a separate event/qualification concept from the persistent HTF bias snapshot.
+
+Proposed directional MSS predicates:
+- Bullish MSS: a closed candle closes strictly above the latest eligible confirmed SwingHigh selected under the approved structure-selection policy.
+- Bearish MSS: a closed candle closes strictly below the latest eligible confirmed SwingLow selected under the approved structure-selection policy.
+- Wick-only crossing and equality are non-qualifying.
+- MSS availability cannot precede the availability of its source swing and the break candle.
+
+C1 may qualify without MSS. C2 requires MSS. The exact event sequencing, whether an MSS can be the same structural-break event used to update bias, and how repeated breaks are deduplicated remain OPEN. The implementation must not count one event twice as independent evidence without an explicit contract.
+
+## 10. Snapshot Identity, Immutability and Provenance
+
+A bias snapshot is immutable and versioned. A changed source set, evaluation cutoff, policy, contract version or resulting state creates a new snapshot identity.
+
+At minimum, a production snapshot should retain:
+- snapshot_id
+- symbol
+- timeframe (H1 or H4)
+- state
+- as_of_time
+- availability_time
+- method = CONFIRMED_MARKET_STRUCTURE
+- source swing ID(s)
+- source structural-break event ID(s)
+- source candle ID(s), including break candle
+- source data provider/source ID and content hash or equivalent provenance
+- Swing Confirmation Contract version
+- HTF Structural Bias Contract version
+- timeframe/calendar definition version
+- evaluation/configuration hash
+- reason codes and any unresolved/conflict references
+
+The existing JSON Schema currently exposes only a subset of these fields. Schema extension is a follow-up task and must preserve compatibility deliberately; this document does not silently alter the schema.
+
+Corrections must append correction/supersession/invalidation records with provenance. They must not rewrite historical snapshots or previously recorded ModelQualification decisions.
+
+## 11. Failure and Rejection Behavior
+
+The evaluator must fail closed for directional qualification when:
+- required history is insufficient;
+- source candles are missing, duplicated, out of order, unclosed or invalid;
+- a referenced swing is not confirmed or not yet available;
+- a break uses a wick rather than a closed-bar Close;
+- required source provenance cannot be resolved;
+- evaluation inputs contain incompatible symbol/timeframe identities;
+- a dependency version is unknown or unsupported.
+
+The result must preserve a machine-readable reason code. It must distinguish a valid NEUTRAL result from UNKNOWN caused by insufficient or invalid evidence.
+
+No fallback to the last known directional state is permitted unless an explicit, approved stale-state policy defines it. No automatic H4 fallback for missing H1 is permitted in this version.
+
+## 12. Required Deterministic Test Families
+
+After the blocking decisions in Section 14 are resolved, the reference model must cover:
+
+1. Bullish close strictly above an eligible confirmed SwingHigh.
+2. Bearish close strictly below an eligible confirmed SwingLow.
+3. Equality at the swing price is not a break.
+4. Wick-only crossing is not a break.
+5. Unclosed break candle is rejected.
+6. Unconfirmed swing is rejected.
+7. Swing confirmation and availability timestamps are enforced independently of pivot time.
+8. Missing, duplicate, out-of-order and mixed-timeframe source candles are rejected.
+9. Insufficient history produces UNKNOWN, not NEUTRAL.
+10. Observable structure without directional conclusion produces NEUTRAL according to the approved rule.
+11. Staleness boundary tests at threshold-1, threshold and threshold+1 after freshness policy approval.
+12. Conflicting same-timeframe evidence produces the approved deterministic result.
+13. H1 and H4 snapshots remain independently identifiable.
+14. Missing H1 does not silently fall back to H4.
+15. H1/H4 disagreement follows only the approved aggregation policy.
+16. Late-arriving HTF evidence cannot change an earlier point-in-time qualification.
+17. Identical replay inputs produce identical snapshot identity and state.
+18. Snapshot availability is no earlier than every dependency availability.
+19. Source correction appends a new audit record without mutating old snapshots.
+20. Model A/B qualification does not require HTF bias.
+21. Model C1 rejects non-aligned or non-directional bias states.
+22. Model C2 requires a qualifying MSS event.
+23. MSS wick-only and equality boundaries are rejected.
+24. MSS and bias-break event deduplication follows the approved identity/lineage policy.
+25. Every failure path emits a stable machine-readable reason code.
+
+## 13. Acceptance Gates
+
+This contract may advance only when all applicable gates are evidenced:
+
+- G1: Swing Confirmation Contract D1-D4 are resolved and approved, or the dependency is explicitly versioned with approved behavior.
+- G2: Relevant swing-selection and structural-break semantics are approved.
+- G3: H1/H4 relationship and Model C alignment policy are approved.
+- G4: Freshness and invalidation lifecycle policies are approved.
+- G5: Event schema and invariants are updated to represent required immutable evidence and temporal fields.
+- G6: Reference model implementation and deterministic positive/negative/boundary tests are added.
+- G7: Point-in-time replay and late-data no-retroactivity tests pass.
+- G8: Schema validation and semantic validation produce inspectable reports.
+- G9: Strategy-owner approval is recorded separately from author self-review.
+
+Until then:
+- Contract status remains PROPOSED / NOT_APPROVED.
+- No production HTF bias implementation is authorized by this document.
+- No test is considered executed or passed based solely on authored test definitions.
+
+## 14. Blocking Decisions
+
+The following decisions remain OPEN and require explicit resolution:
+
+- D1 — Swing selection: which confirmed swing is structurally eligible when multiple highs/lows exist (most recent, protected swing, sequence-based, or another precisely defined rule)?
+- D2 — Break lifecycle: does a qualifying break consume the referenced swing, and what event establishes the next protected structural level?
+- D3 — Direction transition: what exact evidence changes BULLISH to BEARISH or BEARISH to BULLISH, and what evidence yields NEUTRAL?
+- D4 — Same-timeframe conflict: how are overlapping, repeated, or contradictory bullish/bearish break events ordered and resolved?
+- D5 — Freshness: what measurable policy makes a valid prior snapshot STALE (elapsed time, number of HTF bars, session/calendar regime, or a combination)?
+- D6 — Invalidation: which verified source corrections or lifecycle events invalidate a prior snapshot, and how are dependent snapshots/qualifications superseded?
+- D7 — H1/H4 aggregation: does Model C require H1 only, H1 and H4 alignment, or another explicit policy? What happens when they disagree?
+- D8 — MSS identity: can one break event serve as both bias-update evidence and MSS, and how is double-counting prevented?
+- D9 — Structural initialization: what minimum confirmed swing/break history is required before a timeframe can produce a directional or Neutral state?
+
+No implementation may resolve these decisions by undocumented defaults.
+
+## 15. Status and Next Work
+
+Current status:
+- Contract document: CREATED (on development branch when committed).
+- Design review: NOT_COMPLETED.
+- Strategy-owner approval: NOT_APPROVED.
+- Schema implementation: NOT_STARTED.
+- Reference-model implementation: NOT_STARTED.
+- Local test execution: NOT_EXECUTED.
+
+Next work packages:
+1. Review and resolve Swing Confirmation dependency decisions D1-D4.
+2. Resolve HTF decisions D1-D9 with explicit versioned decision records.
+3. Extend HTFBiasSnapshot schema and cross-field invariants only after the contract shape is approved.
+4. Implement deterministic HTF structure/bias reference functions and tests.
+5. Update the coverage matrix with actual implementation and evidence status.
