@@ -835,4 +835,4 @@ Required schema and semantic-validator test families:
    - reject leading zeroes, trailing fractional zeroes, exponent notation, plus sign and negative zero;
    - exact tick alignment remains semantic, not a regex assertion.
 
-**Current evidence:** JSON parse PASS; targeted decimal regular-expression smoke cases PASS. Full Draft 2020-12 validation NOT_RUN. Positive/negative fixture files NOT_CREATED. Semantic validator NOT_IMPLEMENTED. Local Windows execution NOT_EXECUTED.
+**Current evidence:** JSON parse PASS; targeted decimal regular-expression smoke cases PASS. Fourteen positive schema fixtures exist (nine legacy plus five domain-event fixtures); seventeen negative schema probes are authored. Full Draft 2020-12 validation NOT_RUN. Fixture/validator execution NOT_EXECUTED. Semantic validator NOT_IMPLEMENTED. Local Windows execution NOT_EXECUTED.
