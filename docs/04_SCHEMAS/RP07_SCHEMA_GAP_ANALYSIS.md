@@ -307,7 +307,7 @@ RP-07 gap-analysis acceptance:
 - [x] RP-06 correction/replay representation gaps identified.
 - [x] Schema-versus-semantic validation boundary documented.
 - [x] Deferred policy decisions preserved.
-- [ ] Canonical event envelope specified.
+- [x] Canonical event envelope architecture specified (field-level JSON Schema pending).
 - [ ] Structural and lifecycle schemas specified.
 - [ ] Invariant catalogue updated.
 - [ ] Requirements traceability updated.
@@ -318,7 +318,7 @@ RP-07 gap-analysis acceptance:
 ## 10. Status
 
 - RP-07 phase 1 — Schema Gap Analysis: COMPLETE.
-- RP-07 schema architecture: PROPOSED BASELINE; detailed specification pending.
+- RP-07 schema architecture: ENVELOPE/IDENTITY BASELINE DECIDED; payload-level schema specification pending.
 - Existing JSON Schema: UNCHANGED.
 - Existing invariant catalogue: UNCHANGED.
 - Validator implementation: NOT_STARTED.
@@ -329,3 +329,20 @@ RP-07 gap-analysis acceptance:
 - Empirical validation: NOT_PERFORMED.
 - Strategy approval: NOT_GRANTED.
 - Live authorization: NOT_GRANTED.
+
+
+## 11. RP-07 Phase 2 — Canonical Event Envelope & Identity Architecture
+
+Architecture record: `docs/04_SCHEMAS/RP07_CANONICAL_EVENT_ENVELOPE_IDENTITY_ARCHITECTURE.md` (QF-CISD-RP07-CANONICAL-ENVELOPE-IDENTITY-001 v0.1.0).
+
+- Envelope and typed payload are separate.
+- Event identity, event type, schema version, semantic contract version and policy references are independent.
+- Deterministic identity uses a versioned canonical identity projection, RFC 8785 JCS, UTF-8 and SHA-256; delivery/recording metadata is excluded.
+- Source revision IDs remain distinct from derived event IDs.
+- Availability time and basis are explicit; event-family market timestamps remain in typed payloads.
+- Replay/dataset lineage is explicit; corrected replay does not reuse as-known identity/consumption lineage.
+- Causation/correlation metadata does not replace typed dependency edges.
+- No mutable universal status/lifecycle field is permitted in the common envelope.
+- Schema composition and legacy compatibility are specified at architecture level.
+
+Phase 2 status: ARCHITECTURE DECIDED / FIELD-LEVEL SCHEMA AND IMPLEMENTATION PENDING.
