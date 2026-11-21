@@ -324,8 +324,8 @@ A verified source correction creates a new source revision and append-only corre
 
 | Source decision | Consolidated mapping | Treatment |
 |---|---|---|
-| HTF D1 — latest eligible swing | CSD-02, CSD-03 | Do not apply as protected-level selector by default; retain as a candidate raw break selector only if approved |
-| HTF D2 — break consumes swing | CSD-06 | Reconcile with purpose-scoped consumption; do not globally mutate Swing |
+| HTF D1 — raw break-reference Swing selection | CSD-02 | RESOLVED BY RP-02: newest eligible confirmed Swing by pivot-candle market time; confirmation/availability cutoff gates; protected selector remains separate |
+| HTF D2 — break consumes swing | CSD-06 | RP-02 DECIDED selector-facing one-time consumption for `STRUCTURAL_BREAK_REFERENCE`; no fallback to older Swing; lifecycle representation/re-arm deferred to RP-05/RP-06 |
 | HTF D3 — direction persistence/transition | CSD-03, CSD-04 | Replace generic opposite-break flip with approved transition authority if owner accepts recommendation |
 | HTF D4 — same-timeframe conflict | CSD-03, CSD-11 | Preserve chronological processing; same-candle dual-side ambiguity remains conflicted absent approved tick policy |
 | HTF D5 — freshness | CSD-10 | Defer numeric thresholds; consumer freshness separate |
@@ -391,7 +391,7 @@ No decision is approved by default. The author must not convert these recommenda
 ## 9. Explicit Open Questions Requiring Strategy-Owner Resolution
 
 1. Should Structural Transition be the sole directional authority, with HTF Bias as a typed projection?
-2. Should raw break-reference selection use latest eligible swing while protected-level selection uses a separate active-leg policy?
+2. Raw break-reference selection is RESOLVED by RP-02: newest eligible confirmed Swing of the required side by pivot-candle market time, subject to confirmation/availability cutoffs. Protected-level selection remains a separate active-structure policy for RP-04; continuation-level selection remains separate for RP-05.
 3. Which external representation should be used while initialization protection is pending: a separate candidate record, an INITIALIZATION_PENDING evaluation status, or a directional snapshot with protection metadata?
 4. Can a reversal transition become controlling before a new opposite-side protected level is available, or must it remain a candidate?
 5. Is the 2-SwingHigh + 2-SwingLow neutral observability threshold acceptable for research calibration only, and what evidence is required before approval?
@@ -475,3 +475,15 @@ Current status of this update:
 - CSD-01..CSD-13 individually resolved by this update: NO.
 - Schema/reference-model implementation authorized by this update: NO.
 - Local tests executed by this update: NO.
+
+
+## 13. RP-02 resolution update — 2026-11-21
+
+Decision record: `docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md` (QF-CISD-RP02-BREAK-REFERENCE-001 v1.0.0).
+
+- RP02-D1 through RP02-D6: DECIDED.
+- CSD-02: PARTIALLY RESOLVED. Raw `break_reference_selection_policy` is DECIDED. `protected_level_selection_policy` remains DEFERRED TO RP-04. `continuation_level_selection_policy` remains DEFERRED TO RP-05.
+- HTF D1: RESOLVED for raw break-reference selection.
+- HTF D2: selector-facing purpose-scoped consumption/no-fallback semantics DECIDED; full lifecycle/cardinality/re-arm representation remains DEFERRED TO RP-05/RP-06.
+- No JSON Schema, invariant, reference-model, test, MQL5 or live-trading implementation is claimed by this update.
+- The former individual owner approval requirement for specialist technical decisions is superseded by the delegated authority policy. Product, capital, live and protected-branch permissions remain owner-controlled.
