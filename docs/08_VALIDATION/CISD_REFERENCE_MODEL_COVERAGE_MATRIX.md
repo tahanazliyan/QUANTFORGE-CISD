@@ -928,3 +928,16 @@ The report-capture workflow is now standardized in `tools/local-validation/Run-S
 **Evidence boundary:** this verifies the executed baseline suite, not exhaustive RP-06 coverage or specialist semantic correctness.
 
 **Explicit exclusions:** RFC 8785/JCS and SHA-256 identity recomputation; full RP-01 Swing-window and source-correction semantics; RP-02/RP-04 structural selection; RP-03 transition authority; RP-05 BOS/MSS/consumption epoch correctness; strategy C1/C2 qualification; MQL5 compile, Strategy Tester, broker execution and trading authorization remain separate gates.
+
+
+## WP-RM-27 — RP-07 Phase 4F Canonical Event Identity Projection Decision
+
+**Decision source:** `docs/04_SCHEMAS/RP07_PHASE_4F_CANONICAL_EVENT_IDENTITY_VERIFICATION.md` v0.1.0.
+
+The identity projection recipe `1.0.0` is now explicitly defined. It includes the recipe version, event type, semantic contract ID/version, availability basis, complete typed payload, and present policy/source/dataset/replay/availability provenance members. It excludes event ID itself, schema version, producer metadata, persistence time, causation IDs and correlation ID.
+
+The canonicalization contract is RFC 8785 JCS over the projection, UTF-8 encoding, SHA-256, full 64-character lowercase digest, and a deterministic event-family prefix. Unknown recipe versions and event types fail closed. The Phase 4E validator is not yet changed; integration is gated on dedicated conformance and identity tests.
+
+**Execution status:** DECISION RECORDED / IMPLEMENTATION PENDING / NO JCS OR IDENTITY PASS CLAIMED.
+
+**Next acceptance gates:** RFC 8785 Appendix B vectors, Unicode/property-order tests, projection inclusion/exclusion tests, SHA-256 known-answer tests, per-event-family fixtures, and target-Windows execution.
