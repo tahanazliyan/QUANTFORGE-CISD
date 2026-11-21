@@ -1,8 +1,8 @@
 # Swing Confirmation Contract
 
 - Contract ID: QF-CISD-SWING-001
-- Version: 0.1.0
-- Status: PROPOSED / NOT_APPROVED
+- Version: 0.2.0
+- Status: DECIDED BASELINE / SPECIFICATION INTEGRATION COMPLETE / IMPLEMENTATION PENDING
 - Branch: assistant/direct-development
 - Scope: confirmed swing-high and swing-low evidence for liquidity levels and market structure
 - Related:
@@ -149,3 +149,54 @@ Implementation gate:
 - Reference model and positive/negative/boundary tests implemented.
 - No-lookahead replay tests pass.
 - Schema and semantic validators pass.
+
+
+## 11. RP-01 Resolution — Normative Baseline (v0.2.0)
+
+The decisions in `docs/04_SCHEMAS/SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md` are normative for this contract and supersede conflicting proposal-only wording in earlier versions.
+
+### 11.1 D1 — Unique strict extrema
+
+- SwingHigh requires the candidate High to be strictly greater than every other High in the seven-candle window.
+- SwingLow requires the candidate Low to be strictly less than every other Low in the seven-candle window.
+- An equal High rejects only SwingHigh; an equal Low rejects only SwingLow.
+- Validate each price against the tick size applicable to that candle. Compare canonical decimal prices, not binary floating-point epsilon.
+- Equal High/Low clustering remains a separate liquidity feature.
+
+### 11.2 D2 — Independent dual-pivot evaluation
+
+High and Low predicates are independent. One candle may emit both a SwingHigh and SwingLow when it is simultaneously the unique strict maximum High and unique strict minimum Low. The two records have distinct IDs and a shared source-window identity. No OHLC-derived intrabar ordering is permitted.
+
+### 11.3 D3 — Calendar-aware gap handling
+
+- Evaluate continuity against a versioned symbol/session calendar.
+- Legitimate market closures are not missing bars.
+- Missing, duplicate, out-of-order, unclosed or malformed source windows cannot confirm a Swing.
+- After verified repair, reevaluate only the complete original seven-candle window using actual candles.
+- Preserve the earlier incomplete/rejected evaluation; append the new result.
+- Never synthesize candles or backdate availability.
+
+### 11.4 D4 — Revision-aware source history
+
+Each candle is an immutable source observation/revision. Its logical key is source/feed identity, canonical instrument identity, timeframe and bar open time. A new content revision never overwrites an earlier observation.
+
+Corrections append source-revision and correction records, invalidate only affected Swing windows and their true dependent descendants, and produce a separately versioned corrected-data replay. The original as-known replay remains reproducible. A seven-candle window must not silently mix source providers.
+
+### 11.5 D5 — Availability basis
+
+Source and derived evidence distinguish event time, confirmation time, source-received time, availability time, recorded time and evaluation cutoff.
+
+Every dataset declares `OBSERVED_RECEIPT`, `SIMULATED_BAR_CLOSE` or `UNKNOWN` availability basis. Simulated bar-close availability is an explicit research assumption, not proof of historical receipt. Unknown availability cannot qualify a point-in-time decision. Live decisions require actual current source availability.
+
+### 11.6 MQL5 implementation constraints
+
+- The current/forming bar at CopyRates start position zero is ineligible for Swing confirmation.
+- Normalize CopyRates array ordering explicitly.
+- Incomplete history retrieval is unavailable data, not a valid empty window.
+- History reload/gap repair triggers deterministic revalidation.
+- Preserve raw broker/server timestamps and explicit timezone/calendar conversion provenance.
+- Historical tick-size/specification snapshots are required; current symbol properties must not be blindly projected backward.
+
+### 11.7 Implementation boundary
+
+The JSON Schema is intentionally unchanged in RP-01. Schema, invariant and reference-model changes are deferred to RP-07 after the dependency-ordered semantic packages are resolved. Tests must be authored before implementation is considered complete; local test execution remains a separate evidence gate.
