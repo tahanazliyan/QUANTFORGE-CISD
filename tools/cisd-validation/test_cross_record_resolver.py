@@ -379,6 +379,24 @@ def make_bos_event_bundle():
     return bundle
 
 
+def make_bos_protection_update_bundle(new_pivot_time="2026-11-22T10:40:00Z", new_confirmation_time="2026-11-22T10:50:00Z"):
+    bundle = make_bos_event_bundle()
+    post = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-bos-post")
+    bos = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-bos-role")
+    post["payload"]["active_protected_level_id"] = "swing-low-new"
+    post["payload"]["protection_epoch_id"] = "protection-bos-2"
+    bos["payload"]["protection_update_outcome"] = "PROTECTION_UPDATED"
+    bos["payload"]["new_protected_level_id"] = "swing-low-new"
+    new_swing = make_event("event-protected-low-new", "SWING_CONFIRMATION", {
+        "swing_id": "swing-low-new", "swing_type": "SWING_LOW",
+        "instrument": {"instrument_id": "instrument-1"}, "timeframe": "H1",
+        "pivot_time": new_pivot_time, "confirmation_time": new_confirmation_time,
+    })
+    new_swing["envelope"]["availability_time"] = new_confirmation_time
+    bundle["domain_events"].append(new_swing)
+    return bundle
+
+
 def make_mss_event_bundle():
     instrument = {"instrument_id": "instrument-1"}
     pre_snapshot = make_event("event-pre", "STRUCTURAL_TRANSITION_SNAPSHOT", {
@@ -501,6 +519,29 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver.validate_protected_levels()
         resolver.validate_bos_and_consumption()
         self.assertEqual(resolver.findings, [])
+
+    def test_bos_protection_update_requires_post_continuation_swing_confirmed_before_break(self):
+        resolver = self.make_resolver(make_bos_protection_update_bundle())
+        resolver.build_indexes()
+        resolver.validate_protected_levels()
+        resolver.validate_bos_and_consumption()
+        self.assertEqual(resolver.findings, [])
+
+    def test_bos_protection_update_rejects_swing_pivot_before_continuation_pivot(self):
+        resolver = self.make_resolver(make_bos_protection_update_bundle(
+            new_pivot_time="2026-11-22T10:10:00Z", new_confirmation_time="2026-11-22T10:30:00Z"
+        ))
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("BOS_PROTECTION_UPDATE_SWING_NOT_AFTER_CONTINUATION_PIVOT", {item["code"] for item in resolver.findings})
+
+    def test_bos_protection_update_rejects_confirmation_after_break(self):
+        resolver = self.make_resolver(make_bos_protection_update_bundle(
+            new_pivot_time="2026-11-22T10:40:00Z", new_confirmation_time="2026-11-22T11:05:00Z"
+        ))
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("BOS_PROTECTION_UPDATE_SWING_NOT_CONFIRMED_BEFORE_BREAK", {item["code"] for item in resolver.findings})
 
     def test_bos_rejects_continuation_swing_before_controlling_break(self):
         bundle = make_bos_event_bundle()
