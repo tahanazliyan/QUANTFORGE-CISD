@@ -1220,14 +1220,27 @@ class CrossRecordResolver:
                 self._validate_policy_effective(reference, context.get("evaluation_cutoff", ""),
                                                 f"{base}/resolved_policy_refs/{policy_position}")
 
-            for reference in request.get("required_contract_refs", []):
-                self.add("CONTEXT", "CONTRACT_REFERENCE_CATALOG_UNAVAILABLE", "VALIDATION_CONTEXT_REQUEST", request_id,
-                         base + "/required_contract_refs",
-                         "Phase 5B-3 defines ContractReference but no immutable Contract Artifact family/catalog exists yet.", "BLOCKER")
-            for reference in request.get("source_event_bundle_refs", []):
-                self.add("CONTEXT", "SOURCE_EVENT_BUNDLE_CATALOG_UNAVAILABLE", "VALIDATION_CONTEXT_REQUEST", request_id,
+            required_contract_refs = request.get("required_contract_refs", [])
+            resolved_component_refs = [
+                item.get("resolved_ref") for item in context.get("component_resolutions", [])
+                if item.get("status") == "RESOLVED" and isinstance(item.get("resolved_ref"), dict)
+            ]
+            resolved_contract_set = self._reference_set([
+                item for item in resolved_component_refs if "contract_id" in item
+            ])
+            for contract_position, reference in enumerate(required_contract_refs):
+                self.resolve_contract_reference(reference, f"{base}/required_contract_refs/{contract_position}")
+                if _canonical(reference) not in resolved_contract_set:
+                    self.add("CONTEXT", "CONTEXT_REQUIRED_CONTRACT_COMPONENT_MISSING", "VALIDATION_CONTEXT", context_id,
+                             base + "/component_resolutions",
+                             "Every required ContractReference must appear as a RESOLVED Context component.", "BLOCKER")
+            source_bundle_refs = request.get("source_event_bundle_refs", [])
+            if len(source_bundle_refs) > 1:
+                self.add("CONTEXT", "SOURCE_EVENT_BUNDLE_COMPOSITION_UNSUPPORTED", "VALIDATION_CONTEXT_REQUEST", request_id,
                          base + "/source_event_bundle_refs",
-                         "Source event bundle identity/hash is declared but no bundle-content registry or hash recipe is available to resolve it.", "BLOCKER")
+                         "Transport bundle version 1.0.0 supports exactly one source-event bundle reference.", "BLOCKER")
+            for bundle_position, reference in enumerate(source_bundle_refs):
+                self.resolve_source_event_bundle_reference(reference, f"{base}/source_event_bundle_refs/{bundle_position}")
 
             expected_sync_refs = manifest.get("synchronization_evidence_refs", [])
             if self._reference_set(context.get("source_synchronization_evidence_refs", [])) != self._reference_set(expected_sync_refs):
