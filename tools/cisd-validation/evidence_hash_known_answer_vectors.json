@@ -11,14 +11,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "REGISTRY_ARTIFACT",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"REGISTRY_ARTIFACT\"}",
-      "sha256": "a96365a3708a450c81dd66118af9f7ac369ed38c1d7d197a15e8420869c204bc"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"REGISTRY_ARTIFACT\"}",
+      "sha256": "fb9a11eb9b9bf13e325462da14f9a8d8e415be920efc0b6630a614f4e3ceb835"
     },
     {
       "record_type": "DATASET_MANIFEST",
@@ -26,14 +25,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "DATASET_MANIFEST",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"DATASET_MANIFEST\"}",
-      "sha256": "ec6ca952a89f3a6e0d71135514c99043431ef706eec2cf2178b142e2cb4ec115"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"DATASET_MANIFEST\"}",
+      "sha256": "e5c3677d9a8a6001bfd187c38ae7a9ca7389ea7b0f77f1ac446cafbdaf41da5e"
     },
     {
       "record_type": "SOURCE_REVISION_INDEX",
@@ -41,14 +39,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "SOURCE_REVISION_INDEX",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"SOURCE_REVISION_INDEX\"}",
-      "sha256": "749222a8495b56745ae5598f5ac58626e2f6f61b14474253228607db06860ef7"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_REVISION_INDEX\"}",
+      "sha256": "f77a46e344d40011247d7fba5752053f3f658e39c25fb3b9f8c5b91a6309a035"
     },
     {
       "record_type": "COVERAGE_LEDGER",
@@ -56,14 +53,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "COVERAGE_LEDGER",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"COVERAGE_LEDGER\"}",
-      "sha256": "5c95bb5d153e481df5b3df9473ecb720d418b37c0a264da2f34e733174d9163a"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"COVERAGE_LEDGER\"}",
+      "sha256": "b739a7552306a5e16d272975d28b4e2cd03fc8f1536b9b442b7f119118f080d8"
     },
     {
       "record_type": "SOURCE_OBSERVATION",
@@ -71,14 +67,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "SOURCE_OBSERVATION",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"SOURCE_OBSERVATION\"}",
-      "sha256": "2d883b00cf0dde6177c4d34eaaa88275b8daeb63621593fdcd1ef26a3cfe0d6b"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_OBSERVATION\"}",
+      "sha256": "9597851c28e6062aad423e657ac5790e0eb64fe117ad2d30d5df83db9cf92cb6"
     },
     {
       "record_type": "SOURCE_CAPABILITY_PROFILE",
@@ -86,14 +81,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "SOURCE_CAPABILITY_PROFILE",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"SOURCE_CAPABILITY_PROFILE\"}",
-      "sha256": "e8cb2d64fcdc5ef18ed9affecf438a0285b15622efdee69194b6b6ac0731c1e3"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_CAPABILITY_PROFILE\"}",
+      "sha256": "446d31571f59954c9c9517adcf0da09e24026da33f7c635fbb3320047d1642be"
     },
     {
       "record_type": "SOURCE_ADMISSION_ASSESSMENT",
@@ -101,14 +95,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "SOURCE_ADMISSION_ASSESSMENT",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"SOURCE_ADMISSION_ASSESSMENT\"}",
-      "sha256": "6c6183507d62c1d8175224139f2ecc3bd28fea2a511d9623483159d6831ebdc5"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_ADMISSION_ASSESSMENT\"}",
+      "sha256": "07d2d3f4f059b199833b4dbac87906b15624b0cb068ad89656a9612f111adf9e"
     },
     {
       "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
@@ -116,14 +109,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"SOURCE_SYNCHRONIZATION_ASSESSMENT\"}",
-      "sha256": "15529df5c3a6a5ec61a21b557ebfab9d1b39bd1f57917ef60e8a70bd19eb8bbd"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_SYNCHRONIZATION_ASSESSMENT\"}",
+      "sha256": "52929241f5cad9dfa82d36c337f008b2535d824e8100285bcd4b07d6c732df16"
     },
     {
       "record_type": "VALIDATION_CONTEXT_REQUEST",
@@ -131,14 +123,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "VALIDATION_CONTEXT_REQUEST",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"VALIDATION_CONTEXT_REQUEST\"}",
-      "sha256": "bf09e45bb385c5001357b897e5ef6d85c535c63937ebc24e78dd22e48d18ecc0"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"VALIDATION_CONTEXT_REQUEST\"}",
+      "sha256": "078c42a0c5686b5acb69073e006be06f38f7dfb5bcd35ab0cace12a9ce17f060"
     },
     {
       "record_type": "VALIDATION_CONTEXT",
@@ -146,14 +137,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "VALIDATION_CONTEXT",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"VALIDATION_CONTEXT\"}",
-      "sha256": "35755bcd4d07388492c9a94ee2051fd56a06267655157e38bfff613b07f013f1"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"VALIDATION_CONTEXT\"}",
+      "sha256": "0399e8da5c369282b7bbfae829a8d62b3cbb944d593eee90d7709e73a72f7c80"
     },
     {
       "record_type": "MODEL_QUALIFICATION",
@@ -161,14 +151,13 @@
       "projection": {
         "hash_recipe_version": "1.0.0",
         "record_type": "MODEL_QUALIFICATION",
-        "record_id": "qf-known-answer-001",
-        "payload": {
+        "record": {
           "alpha": "A",
           "omega": "Z"
         }
       },
-      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"payload\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_id\":\"qf-known-answer-001\",\"record_type\":\"MODEL_QUALIFICATION\"}",
-      "sha256": "118598fbebbf3cef2f8272e0c2206b458d26675567d1d19c4164de16e1c0ca2f"
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"MODEL_QUALIFICATION\"}",
+      "sha256": "d8be3fc645cf2d0dd27dfd867efd0406cc8eb9b57926db32450266a3a2e62b18"
     }
   ]
 }
