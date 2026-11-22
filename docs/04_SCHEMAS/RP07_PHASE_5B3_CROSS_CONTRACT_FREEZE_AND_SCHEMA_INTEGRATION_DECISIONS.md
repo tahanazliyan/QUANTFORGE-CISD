@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-5B3A-CROSS-CONTRACT-FREEZE-001`
 - Version: 0.1.0
-- Status: CONTRACT NAMES AND COMPATIBILITY BOUNDARIES FROZEN / SCHEMA IMPLEMENTATION IN PROGRESS
+- Status: CROSS-CONTRACT FREEZE COMPLETED / SCHEMAS AND FIXTURES AUTHORED / WINDOWS VALIDATION PENDING
 - Branch: `assistant/direct-development`
 - Date: 2026-11-22
 - Dependencies: Phase 4B–4F; Phase 5A-2a..2e; Phase 5B-1; Phase 5B-2
@@ -475,9 +475,9 @@ Phase 5B-3A is accepted only when:
 - Status vocabulary: FROZEN BY THIS RECORD.
 - Separate source evidence record boundary: DECIDED; no expansion of the 16-event union.
 - Hash recipe catalog: separate Phase 5B-3B record.
-- Evidence artifact schema: Phase 5B-3C implementation.
-- Primary ModelQualification/StructuralTransitionSnapshot schema extensions: Phase 5B-3C implementation.
+- Evidence artifact schema: IMPLEMENTED IN BRANCH; 70 definitions / 12 record-family roots / 15 positive fixtures / 36 negative probes authored; Windows validation pending.
+- Primary ModelQualification/StructuralTransitionSnapshot schema extensions: IMPLEMENTED IN BRANCH; legacy root compatibility preserved; 36 positive fixtures / 52 negative probes authored; Windows validation pending.
 - Cross-record semantic validator: NOT IMPLEMENTED.
-- Local Windows execution of Phase 5B-3: NOT EXECUTED.
+- Local Windows execution of Phase 5B-3: NOT EXECUTED; do not claim acceptance until the integrated report passes.
 - Main branch: UNCHANGED.
 - Live trading authorization: NOT GRANTED.
