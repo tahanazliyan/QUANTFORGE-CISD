@@ -445,3 +445,16 @@ QUANTFORGE-CISD/
 **محدودیت مهم:** این مرحله هنوز policy-body interpreter برای SOURCE_ADMISSION، اعتبارسنجی cryptographic raw-payload/admission references، resolver واقعی Calendar/Timezone/Registry، و Adapter منبع واقعی را پیاده‌سازی نمی‌کند. بنابراین preflight فقط وقتی می‌تواند جلو برود که caller نتیجه سیاست دقیق و artifactهای immutable را از مسیر معتبر resolve کرده باشد؛ در غیر این صورت BLOCKED می‌ماند. هیچ Vendor/Feed انتخاب نشده است.
 
 **آزمون‌ها:** ۲۶ تست نوشته شده‌اند؛ تا زمان دریافت گزارش PowerShell، هیچ‌کدام را اجراشده یا Passed اعلام نمی‌کنیم. ۱۲ Evidence Gap همچنان OPEN باقی می‌مانند.
+
+
+### Phase 5B6 — RP-01 Evidence Integrity & Typed Linking (increment 2)
+
+**وضعیت:** IMPLEMENTATION AUTHORED / TARGET-WINDOWS VALIDATION PENDING
+
+افزوده‌شده:
+- `tools/cisd-validation/rp01_evidence_integrity.py`
+- `tools/cisd-validation/test_rp01_evidence_integrity.py`
+- `tools/local-validation/Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1`
+- `docs/08_VALIDATION/RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md`
+
+این مرحله از bytes واقعی payload، هش‌های JCS/SHA-256 موجود و ارجاع‌های typed استفاده می‌کند. تست‌ها هنوز روی ویندوز اجرا نشده‌اند؛ وضعیت فقط پس از دریافت گزارش محلی قابل ارتقاست. این لایه جایگزین Policy Interpreter یا Validation Context Resolver کامل نیست.
