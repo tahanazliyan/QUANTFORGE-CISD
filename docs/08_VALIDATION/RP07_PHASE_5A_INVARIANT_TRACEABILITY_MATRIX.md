@@ -93,6 +93,8 @@ Common paths:
 
 The source inspection used for this reconciliation was the development-branch schema at the Phase 4F baseline. Exact property paths below are JSON Pointers relative to the named definition.
 
+Phase 5B-3 adds a separate Draft 2020-12 schema at docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json (61 definitions / 12 top-level record families at the current authored baseline). The primary event schema remains at 103 definitions, 10 root branches and a 16-type DomainEventRecord union. These Phase 5B-3 changes are committed but not yet locally validated on Windows.
+
 ## 5. RP-01 — Source evidence and Swing invariants
 
 | Invariant ID | Normative rule | Minimum proof evidence | Current schema mapping | Owner / required test families | Disposition |
@@ -241,14 +243,19 @@ No later validator may upgrade an earlier failure or blocked prerequisite. A blo
 | Gate | Status |
 |---|---|
 | RP-01..RP-06 semantic decisions | DECIDED |
-| Phase 4A–4D schema integration | INTEGRATED |
-| Phase 4E generic semantic validator | Implemented; local Windows execution reported passed |
-| Phase 4F canonical identity validator | Implemented; local Windows execution reported passed |
+| Phase 4A–4D primary schema integration | INTEGRATED |
+| Phase 4E generic semantic validator | Implemented; user-provided Windows report at commit e89c7217... confirmed 13/13 tests and a six-event bundle with zero findings |
+| Phase 4F canonical event identity validator | Implemented; same report confirmed 21/21 tests and a one-event identity bundle with zero findings |
 | Phase 5 specialist architecture | DECIDED |
 | Phase 5A traceability matrix | RECONCILED BASELINE / IMPLEMENTATION GAPS OPEN |
-| Registry/data-completeness contracts | 5A-2a..2d CONTRACTS PROPOSED / NOT IMPLEMENTED |
-| Phase 5B-1 ProtectedLevel/pending-evaluation decisions | CONTRACT BASELINE PROPOSED / SCHEMA PENDING |
-| Phase 5B-2 ModelQualification/C1-C2 evidence contract | CONTRACT BASELINE PROPOSED / SCHEMA PENDING |
+| Phase 5A-2a..2d Registry, Dataset, Source Admission and Context Resolver contracts | CONTRACTS FROZEN; machine-readable evidence schema drafted in Phase 5B-3C; source authorities and semantic implementation remain pending |
+| Phase 5B-1 ProtectedLevel/pending-evaluation decisions | CONTRACT BASELINE FROZEN; opt-in StructuralTransitionSnapshot shape constraints added; cross-record proof pending |
+| Phase 5B-2 ModelQualification/C1-C2 evidence contract | CONTRACT BASELINE FROZEN; opt-in versioned ModelQualification schema and hash recipe added; semantic evidence-resolution validator pending |
+| Phase 5B-3A Cross-contract field/reference/status freeze | DOCUMENTED / COMMITTED; Windows validation pending |
+| Phase 5B-3B eleven JCS/SHA-256 evidence recipes | CATALOG AND REFERENCE IMPLEMENTATION COMMITTED; 11 domain KAT vectors and 21 authored unit tests; Windows validation pending |
+| Phase 5B-3C Evidence artifact schema | 61 definitions / 12 record-family branches / 13 positive fixtures / 28 negative probes authored; Windows validation pending |
+| Primary schema regression baseline after Phase 5B-3 | 103 definitions / 33 positive fixtures / 48 negative probes authored; Windows validation pending |
+| Cross-record semantic resolver for 5A-2/5B evidence | NOT IMPLEMENTED |
 | RP-01 specialist validator/reference model | NOT STARTED |
 | RP-02..RP-06 specialist validators | NOT STARTED |
 | Specialist deterministic test suites | NOT STARTED |
@@ -256,21 +263,39 @@ No later validator may upgrade an earlier failure or blocked prerequisite. A blo
 | Broker execution / profitability | NOT ESTABLISHED |
 | Live-trading authorization | NOT GRANTED |
 
-The reported local Phase 4E/4F success validates those specific gates only. It does not verify RP-01..RP-06 market-structure semantics or Phase 5.
+The Windows report supplied at commit e89c7217... predates the Phase 5B-3 commits. It confirms the 4E/4F baseline only. No Phase 5B-3 schema, fixture or evidence-hash test is marked VERIFIED until the new integrated runner output has been received and inspected.
 
-## 16. Next work package
+## 16. Phase 5B-3 traceability additions
 
-**Phase 5B-3 — Cross-Contract Freeze, Hash Recipes and Draft 2020-12 Schema Integration**
+The following obligations extend this matrix. They define the implementation and test obligations introduced by the Phase 5A-2/5B-1/5B-2 contracts; they do not change RP-01..RP-06 domain semantics.
 
-Phase 5B-1 and 5B-2 have resolved GAP-07, GAP-08 and GAP-09 at contract level. Their JSON Schema and semantic enforcement remain pending.
+| Invariant ID | Normative obligation | Machine-readable mapping | Required semantic/test work | Current disposition |
+|---|---|---|---|---|
+| RP07-REG-001 | Registry artifacts are immutable by exact type/ID/version and content hash; effective scope is half-open UTC. | RP07_EVIDENCE_ARTIFACTS.schema.json: RegistryArtifactReference, CalendarRegistryArtifact, InstrumentSpecificationRegistryArtifact, PolicyRegistryArtifact. | Exact key uniqueness, artifact hash recomputation, scope applicability, effective interval, no latest-version fallback. | DECIDED / FIELD_MAPPED / WINDOWS_PENDING |
+| RP07-DATASET-001 | Dataset coverage is exact per feed/instrument/timeframe/half-open interval and pinned calendar; no global completeness inference. | DatasetManifest, CoverageScope, CoverageLedger, ExpectedSlot, NonTradingInterval, SourceRevisionIndex. | Recompute expected slots, coverage counts, gap dispositions, schedule/DST behavior and manifest/index/ledger hash links. | DECIDED / FIELD_MAPPED / SEMANTIC_VALIDATOR_PENDING |
+| RP07-SOURCE-ADM-001 | Raw observations, bar closure, source finality, availability basis and admission are distinct evidence dimensions. | SourceObservation, SourceCapabilityProfile, SourceAdmissionAssessment; AvailabilityBasis. | Receipt provenance, no fabricated receipt, capability-policy check, finality proof, cutoff and append-only admission result. | DECIDED / FIELD_MAPPED / SEMANTIC_VALIDATOR_PENDING |
+| RP07-SYNC-001 | A synchronization assessment reports exact requested/returned scope and missing ranges; it does not alone prove source finality or market-data truth. | SourceSynchronizationAssessment. | Recompute counts/bounds/range gaps; allow zero-row results without fabricated bounds; reconcile adapter evidence and source snapshot. | DECIDED / FIELD_MAPPED / SEMANTIC_VALIDATOR_PENDING |
+| RP07-CONTEXT-001 | A sealed Validation Context resolves only exact immutable refs, hash, scope, cutoff, policy and lineage; blocked/incomplete cannot be upgraded downstream. | ValidationContextRequest, ValidationContext, ComponentResolution. | Resolver verifies every destination hash, effective interval, scope, replay lineage and component status deterministically. | DECIDED / FIELD_MAPPED / SEMANTIC_VALIDATOR_PENDING |
+| RP07-HASH-001 | Each non-event record family has a distinct versioned JCS/SHA-256 projection; stored hash is recomputed, never repaired. | evidence_hash_contract.py; evidence_hash_known_answer_vectors.json; Phase 5B-3B catalog. | All-family allowlists, KATs, JCS vectors, field inclusion/exclusion, array ordering, unsupported recipe and content-conflict tests. | DECIDED / IMPLEMENTED / WINDOWS_PENDING |
+| RP07-PROT-001 | ProtectedLevelId is the exact SwingId alias; directional protection is established only by an eligible exact Swing and protection epoch. | Primary schema StructuralTransitionSnapshotPayload.active_protected_level_id; 5B-1 contract. | Exact ID equality, Swing type/direction, lineage/cutoff/eligibility and bounded RP-04/RP-05 selection. | DECIDED / SHAPE_MAPPED / SEMANTIC_VALIDATOR_PENDING |
+| RP07-PENDING-001 | UNKNOWN pending evaluation is distinct from NEUTRAL; it has no active ProtectedLevel or directional/protection epoch and requires a reason. | Primary schema StructuralTransitionSnapshotPayload conditionals. | Recompute candidate completeness from full Dataset Manifest/context; distinguish no candidate from blocked/incomplete evidence. | DECIDED / SHAPE_MAPPED / WINDOWS_PENDING |
+| RP07-QUAL-001 | New ModelQualification binds exact cutoff, qualification policy, manifest/lineage, replay and sealed context. | Primary schema ModelQualification opt-in version 1.0.0 and MODEL_QUALIFICATION policy family. | Resolve C1/C2 evidence graph; exact H1 Bias/MSS accepted event/snapshot linkage; hash and immutable replay checks. | DECIDED / SHAPE_MAPPED / SEMANTIC_VALIDATOR_PENDING |
 
-Next:
-1. freeze exact cross-contract property names, typed references, scope keys and status vocabularies across 5A-2a..2d and 5B-1/2;
-2. define separate JCS/SHA-256 projection recipes and known-answer vectors for registry artifacts, manifest/index/ledger, source observation/admission/synchronization, validation context and ModelQualification;
-3. integrate closed Draft 2020-12 schemas for registry artifacts, Dataset Manifest, source evidence, context request/result and the compatible ModelQualification extension;
-4. strengthen StructuralTransitionSnapshot/BOS/MSS/consumption cross-record semantic invariants for ProtectedLevel identity and pending evaluation;
-5. preserve the existing legacy root branches and current DomainEventRecord union unless a specific typed evidence requirement is reviewed and approved;
-6. add deterministic fixtures and local validation gates before any RP-01 specialist implementation.
+A schema-valid record is not automatically admitted, complete, hash-consistent, semantically eligible or qualified. FIELD_MAPPED means the schema can carry the stated evidence; only a validator that recomputes the relevant cross-record rules may establish the stronger disposition.
 
-RP-01 remains blocked until the exact requested source scope is complete, its context is ready, and the specialist can independently recompute the full RP-01 proof.
+## 17. Next execution package
 
+**Immediate gate: RP-07 Phase 5B-3 Windows validation.**
+
+Run tools/local-validation/Run-Phase5B3ValidationWithClipboard.ps1 from the synchronized project directory. The runner performs the existing Phase 4F baseline (safe sync, primary schema, Phase 4E and Phase 4F), followed by:
+1. separate evidence Draft 2020-12 schema validation;
+2. eleven-family evidence hash contract unit tests.
+
+Authored branch expectations are:
+- primary schema: 103 definitions, 33 positive fixtures, 48 negative probes;
+- evidence schema: 61 definitions, 13 positive fixtures, 28 negative probes;
+- evidence hash tests: 21 test methods.
+
+These counts are not execution evidence. The integrated Phase 5B-3 status remains NOT LOCALLY VALIDATED until the Windows report is inspected.
+
+After the gate passes, the next technical package is a deterministic cross-record resolver and semantic validator for Registry Artifacts, Dataset Manifest/Index/Coverage Ledger, Source Observation/Admission/Synchronization, Validation Context and the ProtectedLevel/ModelQualification evidence dependencies. RP-01 specialist validation remains blocked until exact source coverage, context readiness and independently recomputed RP-01 proof are available.
