@@ -152,6 +152,7 @@ Phase 5B-4 does not regenerate market slots from a calendar. It validates the su
 - Compare request/context manifest identity and hash, dataset lineage, lineage mode, replay mode, replay manifest, cutoff, requested scopes, specialist, consumer profile and required invariant set.
 - Resolve every requested policy and contract reference to its exact immutable version/hash.
 - Resolve every context component to its exact typed record/event and recompute its hash/identity.
+- Run ProtectedLevel, MSS, BOS and Consumption cross-record checks before finalizing Context status so findings in the referenced source-event bundle closure cannot be omitted from readiness.
 - Verify every required component has exactly one component resolution; every RESOLVED component includes the exact matching resolved_ref.
 - Non-RESOLVED components carry stable reason codes and do not claim a resolved target.
 - Recompute context readiness. VALIDATION_CONTEXT_READY is valid only when at least one component exists, every required component is RESOLVED, all required scopes are complete, all required policies/contracts resolve, all required source and RP-06 dependencies resolve, and no cycle/cutoff/lineage/scope/hash finding exists.
@@ -181,6 +182,7 @@ ProtectedLevel:
 ModelQualification:
 - Resolve each new versioned qualification's exact manifest, lineage, replay mode, policy, Validation Context and evidence IDs.
 - Require a READY matching Context as prerequisite for a newly context-verified QUALIFIED decision.
+- Every new versioned QUALIFIED decision requires exactly one source-event bundle reference pinned by that Context's immutable request; the exact bundle hash binds all strategy evidence and DomainEvents consumed by the qualification.
 - Model A requires exact CISD evidence.
 - Model B requires exact CISD and sweep evidence with compatible setup, direction, source and cutoff lineage.
 - C1 requires all Model B evidence, qualified Displacement, qualified FVG and aligned eligible H1 bias; MSS is optional.
