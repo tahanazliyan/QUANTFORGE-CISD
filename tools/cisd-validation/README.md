@@ -107,7 +107,7 @@ The runner synchronizes only `assistant/direct-development`, uses the isolated `
 
 Phase 5B-3 keeps the existing 16-branch `DomainEventRecord` union and Phase 4F event identity recipe unchanged. New Registry, Dataset, source-observation/admission/synchronization, and Validation Context records are defined in the separate `docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json` Draft 2020-12 schema. New ModelQualification records use an opt-in versioned extension on the existing root record; legacy qualification records remain readable.
 
-The evidence schema validator checks 13 authored positive record fixtures and 36 authored negative probes. The evidence hash module defines eleven separate JCS/SHA-256 content-hash projections. Its 22 unit tests include eleven recipe-domain known-answer vectors, per-family projection allowlist checks, immutable-field inclusion/exclusion, unknown-member rejection, strict JSON input handling, simple-string-set ordering and JSON array-order preservation. Canonical ordering of typed-reference object sets remains a semantic-resolver obligation.
+The evidence schema validator checks 15 authored positive record fixtures and 36 authored negative probes. The evidence hash module defines eleven separate JCS/SHA-256 content-hash projections. Its 22 unit tests include eleven recipe-domain known-answer vectors, per-family projection allowlist checks, immutable-field inclusion/exclusion, unknown-member rejection, strict JSON input handling, simple-string-set ordering and JSON array-order preservation. Canonical ordering of typed-reference object sets remains a semantic-resolver obligation.
 
 Run the integrated Phase 5B-3 validation from PowerShell:
 
