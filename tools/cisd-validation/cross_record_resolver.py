@@ -1788,8 +1788,9 @@ class CrossRecordResolver:
                      str(bias.get("snapshot_id", "")), path,
                      "H1 bias dataset lineage and canonical instrument must match the qualification evidence.")
         available = _parse_utc(bias.get("availability_time"))
+        as_of = _parse_utc(bias.get("as_of_time"))
         cutoff_dt = _parse_utc(cutoff)
-        if available is None or cutoff_dt is None or available > cutoff_dt:
+        if available is None or as_of is None or cutoff_dt is None or available > cutoff_dt or as_of > cutoff_dt:
             self.add("QUALIFICATION", "H1_BIAS_AFTER_CUTOFF", "HTF_BIAS_SNAPSHOT",
                      str(bias.get("snapshot_id", "")), path,
                      "H1 bias snapshot availability must be known and no later than qualification cutoff.")
@@ -1811,6 +1812,11 @@ class CrossRecordResolver:
             self.add("QUALIFICATION", "H1_BIAS_TRANSITION_STATE_MISMATCH", "STRUCTURAL_TRANSITION_SNAPSHOT",
                      str(snapshot_id), path + "/structural_transition_snapshot_id",
                      "H1 bias state/as_of_time must exactly project the linked structural transition snapshot.")
+        transition_cutoff = _parse_utc(payload.get("evaluation_cutoff"))
+        if transition_cutoff is None or cutoff_dt is None or transition_cutoff > cutoff_dt:
+            self.add("QUALIFICATION", "H1_TRANSITION_AFTER_CUTOFF", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                     str(snapshot_id), path + "/structural_transition_snapshot_id",
+                     "Projected H1 transition evaluation cutoff cannot be later than the qualification cutoff.")
         self._event_available_by(event, cutoff, path + "/structural_transition_snapshot_id")
         return event
 
@@ -1904,6 +1910,8 @@ class CrossRecordResolver:
                 bias = self.resolve("HTF_BIAS_SNAPSHOT", str(qualification.get("htf_bias_snapshot_id", "")), "", None,
                                     base + "/htf_bias_snapshot_id")
                 if bias is not None:
+                    if bias.get("instrument_id"):
+                        instrument_ids.add(str(bias.get("instrument_id")))
                     if bias.get("timeframe") != "H1":
                         self.add("QUALIFICATION", "C1_C2_HTF_BIAS_NOT_H1", "HTF_BIAS_SNAPSHOT",
                                  str(bias.get("snapshot_id", "")), base + "/htf_bias_snapshot_id",
@@ -1942,12 +1950,27 @@ class CrossRecordResolver:
                         str(mss_payload.get("pre_transition_snapshot_id", "")), base + "/mss_event_id/pre_transition_snapshot_id")
                     accepted_snapshot = self._resolve_snapshot(str(qualification.get("dataset_lineage_id", "")),
                         str(mss_payload.get("accepted_transition_snapshot_id", "")), base + "/mss_event_id/accepted_transition_snapshot_id")
-                    if pre_snapshot is not None and pre_snapshot[1].get("timeframe") != "H1":
-                        self.add("QUALIFICATION", "QUALIFICATION_MSS_PRE_SNAPSHOT_NOT_H1", "MSS_ROLE_ACCEPTED",
-                                 str(mss_event_id), base + "/mss_event_id", "C2 MSS pre-transition snapshot must be H1.")
-                    if accepted_snapshot is not None and accepted_snapshot[1].get("timeframe") != "H1":
-                        self.add("QUALIFICATION", "QUALIFICATION_MSS_ACCEPTED_SNAPSHOT_NOT_H1", "MSS_ROLE_ACCEPTED",
-                                 str(mss_event_id), base + "/mss_event_id", "C2 MSS accepted transition snapshot must be H1.")
+                    if pre_snapshot is not None:
+                        if pre_snapshot[1].get("timeframe") != "H1":
+                            self.add("QUALIFICATION", "QUALIFICATION_MSS_PRE_SNAPSHOT_NOT_H1", "MSS_ROLE_ACCEPTED",
+                                     str(mss_event_id), base + "/mss_event_id", "C2 MSS pre-transition snapshot must be H1.")
+                        expected_pre = "BEARISH" if direction == "BULLISH" else "BULLISH"
+                        if pre_snapshot[1].get("structural_direction") != expected_pre:
+                            self.add("QUALIFICATION", "QUALIFICATION_MSS_PRE_DIRECTION_MISMATCH", "MSS_ROLE_ACCEPTED",
+                                     str(mss_event_id), base + "/mss_event_id", "C2 MSS pre-snapshot direction must be opposite the qualification direction.")
+                    if accepted_snapshot is not None:
+                        if accepted_snapshot[1].get("timeframe") != "H1":
+                            self.add("QUALIFICATION", "QUALIFICATION_MSS_ACCEPTED_SNAPSHOT_NOT_H1", "MSS_ROLE_ACCEPTED",
+                                     str(mss_event_id), base + "/mss_event_id", "C2 MSS accepted transition snapshot must be H1.")
+                        if accepted_snapshot[1].get("structural_direction") != direction:
+                            self.add("QUALIFICATION", "QUALIFICATION_MSS_ACCEPTED_DIRECTION_MISMATCH", "MSS_ROLE_ACCEPTED",
+                                     str(mss_event_id), base + "/mss_event_id", "C2 accepted H1 snapshot direction must match qualification.")
+                        if bias is not None and accepted_snapshot[1].get("instrument", {}).get("instrument_id") != bias.get("instrument_id"):
+                            self.add("QUALIFICATION", "QUALIFICATION_MSS_ACCEPTED_INSTRUMENT_MISMATCH", "MSS_ROLE_ACCEPTED",
+                                     str(mss_event_id), base + "/mss_event_id", "C2 accepted H1 snapshot instrument must match the H1 bias snapshot.")
+                    if mss_payload.get("evaluation_cutoff") != cutoff:
+                        self.add("QUALIFICATION", "QUALIFICATION_MSS_CUTOFF_MISMATCH", "MSS_ROLE_ACCEPTED",
+                                 str(mss_event_id), base + "/mss_event_id", "Accepted MSS evaluation cutoff must equal qualification cutoff.")
                     self._event_available_by(mss_event, cutoff, base + "/mss_event_id")
             elif model_id == "C2":
                 self.add("QUALIFICATION", "C2_MSS_REQUIRED", "MODEL_QUALIFICATION", qualification_id, base + "/mss_event_id",
