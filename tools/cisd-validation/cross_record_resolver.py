@@ -1415,6 +1415,36 @@ class CrossRecordResolver:
                                      str(envelope.get("event_id", "")), path + "/mss_candidate_id",
                                      f"Accepted MSS differs from its exact candidate on {field}.")
 
+    def _context_dependency_ids(self, context: dict[str, Any], request: dict[str, Any],
+                                manifest: dict[str, Any]) -> set[str]:
+        """Collect immutable IDs belonging to one context's declared dependency closure."""
+        identifiers: set[str] = set()
+
+        def visit(value: Any) -> None:
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if key.endswith("_id") and isinstance(item, str) and item:
+                        identifiers.add(item)
+                    visit(item)
+            elif isinstance(value, list):
+                for item in value:
+                    visit(item)
+
+        visit(context)
+        visit(request)
+        visit(manifest)
+
+        referenced_bundle_ids = {
+            str(reference.get("bundle_id", ""))
+            for reference in request.get("source_event_bundle_refs", [])
+            if isinstance(reference, dict) and reference.get("bundle_id")
+        }
+        if referenced_bundle_ids:
+            for source_bundle in self.bundle.get("source_event_bundles", []):
+                if isinstance(source_bundle, dict) and str(source_bundle.get("bundle_id", "")) in referenced_bundle_ids:
+                    visit(source_bundle)
+        return identifiers
+
     def validate_contexts(self) -> None:
         request_use_counts: dict[str, int] = defaultdict(int)
         for context in self.bundle.get("validation_contexts", []):
@@ -1436,8 +1466,14 @@ class CrossRecordResolver:
             context_id = str(context.get("context_id", ""))
             base = f"/validation_contexts/{context_position}"
             request_id = str(context.get("context_request_id", ""))
+            context_finding_start = len(self.findings)
             request = self.resolve("VALIDATION_CONTEXT_REQUEST", request_id, "", None, base + "/context_request_id")
             if request is None:
+                self.context_results.append({
+                    "context_id": context_id,
+                    "declared_status": context.get("context_status"),
+                    "resolver_status": "VALIDATION_CONTEXT_BLOCKED",
+                })
                 continue
             request_manifest_ref = request.get("dataset_manifest_ref", {})
             context_manifest_ref = context.get("dataset_manifest_ref", {})
@@ -1448,6 +1484,11 @@ class CrossRecordResolver:
                                     str(context_manifest_ref.get("manifest_version", "")),
                                     str(context_manifest_ref.get("content_hash", "")), base + "/dataset_manifest_ref")
             if manifest is None:
+                self.context_results.append({
+                    "context_id": context_id,
+                    "declared_status": context.get("context_status"),
+                    "resolver_status": "VALIDATION_CONTEXT_BLOCKED",
+                })
                 continue
             exact_fields = (
                 "dataset_lineage_id", "replay_mode", "evaluation_cutoff", "requested_scopes",
@@ -1681,8 +1722,17 @@ class CrossRecordResolver:
                 if ledger_target is not None:
                     expected_ledgers.append(ledger_target)
             scope_incomplete = any(ledger.get("source_data_status") != "COMPLETE" or ledger.get("accounting_status") != "COMPLETE" for ledger in expected_ledgers)
-            all_integrity_findings = [item for item in self.findings if item["severity"] == "ERROR"]
-            all_blockers = [item for item in self.findings if item["severity"] == "BLOCKER"]
+            dependency_ids = self._context_dependency_ids(context, request, manifest)
+            context_findings = []
+            global_unscoped_stages = {"BUNDLE", "SCHEMA", "HASH", "IDENTITY", "INDEX", "PHASE4E"}
+            for finding_position, finding in enumerate(self.findings):
+                record_id = str(finding.get("record_id", ""))
+                if (finding_position >= context_finding_start
+                    or record_id in dependency_ids
+                    or (not record_id and finding.get("stage") in global_unscoped_stages)):
+                    context_findings.append(finding)
+            all_integrity_findings = [item for item in context_findings if item["severity"] == "ERROR"]
+            all_blockers = [item for item in context_findings if item["severity"] == "BLOCKER"]
             if all_integrity_findings:
                 expected_status = "VALIDATION_CONTEXT_INVALID"
             elif all_blockers or (nonresolved_components and not incomplete_components):
