@@ -655,6 +655,40 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         self.assertEqual(report["context_results"][0]["resolver_status"], "VALIDATION_CONTEXT_READY", codes)
         self.assertEqual(report["context_results"][0]["declared_status"], "VALIDATION_CONTEXT_READY", codes)
 
+    def test_context_status_ignores_unrelated_bundle_findings(self):
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+        resolver = CrossRecordResolver(build_bundle(), evidence_schema, event_schema)
+        resolver.validate_envelope()
+        resolver.validate_records()
+        resolver.validate_hashes()
+        resolver.build_indexes()
+        resolver.validate_dataset_manifests()
+        resolver.validate_source_evidence()
+        resolver.add("TEST", "UNRELATED_RECORD_ERROR", "domain_events", "unrelated-event-id",
+                     "/test/unrelated", "This finding is outside the context dependency closure.")
+        resolver.validate_contexts()
+        self.assertEqual(resolver.context_results[0]["resolver_status"], "VALIDATION_CONTEXT_READY")
+
+    def test_context_status_includes_findings_on_referenced_manifest(self):
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+        bundle = build_bundle()
+        manifest_id = bundle["validation_contexts"][0]["dataset_manifest_ref"]["manifest_id"]
+        resolver = CrossRecordResolver(bundle, evidence_schema, event_schema)
+        resolver.validate_envelope()
+        resolver.validate_records()
+        resolver.validate_hashes()
+        resolver.build_indexes()
+        resolver.validate_dataset_manifests()
+        resolver.validate_source_evidence()
+        resolver.add("TEST", "REFERENCED_MANIFEST_ERROR", "DATASET_MANIFEST", manifest_id,
+                     "/test/manifest", "A referenced immutable manifest has an integrity error.")
+        resolver.validate_contexts()
+        self.assertEqual(resolver.context_results[0]["resolver_status"], "VALIDATION_CONTEXT_INVALID")
+
     def test_model_a_and_b_qualified_evidence_gates_pass_end_to_end(self):
         base = Path(__file__).resolve().parent
         evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
