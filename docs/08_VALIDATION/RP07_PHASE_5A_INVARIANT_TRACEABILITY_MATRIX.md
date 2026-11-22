@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-5A-TRACEABILITY-001`
 - Version: 0.1.0
-- Status: INITIAL TRACEABILITY BASELINE / SCHEMA RECONCILIATION IN PROGRESS / NOT AN IMPLEMENTATION ACCEPTANCE
+- Status: CONTRACT DESIGN RECONCILED / IMPLEMENTATION GAPS OPEN / NOT AN IMPLEMENTATION ACCEPTANCE
 - Branch: `assistant/direct-development`
 - Date: 2026-11-22
 - Dependencies: RP-01 through RP-06 canonical decision records; RP-07 Phases 1–4F
@@ -190,18 +190,18 @@ These are not all confirmed schema defects. Each is a question of whether the fa
 
 | Gap ID | Evidence question | Why it matters | Initial disposition | Required resolution |
 |---|---|---|---|---|
-| GAP-01 | How is a source candle authoritatively known to be closed? | A bar_close_time alone is not proof that a provider supplied a final, non-forming revision. | EVIDENCE_GAP | Define the source-feed closure/admission contract and test forming/final revisions. Add a field only if the fact cannot be derived authoritatively. |
-| GAP-02 | Can every calendar_id/version resolve to immutable rules including sessions, holidays and DST? | Seven bars cannot be proven contiguous without the actual calendar artifact. | BLOCKED pending registry inspection | Define a versioned calendar registry artifact and deterministic resolver. |
-| GAP-03 | Can every instrument specification version resolve to historical tick-size rules and effective interval? | Exact tick alignment must use the specification applicable to each historical candle, not current terminal settings. | BLOCKED pending registry inspection | Define immutable instrument-spec registry and effective-time resolution. |
-| GAP-04 | Does the dataset prove complete source coverage for a selector's candidate universe? | Newest-eligible selection is not reproducible if the bundle omits candidate events or source intervals. | EVIDENCE_GAP | Define dataset completeness manifest/coverage proof; do not infer completeness from a list of records. |
-| GAP-05 | Are all policy_refs resolvable to immutable policy content, version and effective scope? | Policy IDs without retrievable policy bodies cannot reproduce selector or freshness decisions. | BLOCKED pending registry inspection | Define policy registry resolution and hash/version pinning. |
-| GAP-06 | Are selector candidate sets and typed outcomes auditable? | RP-02/RP-04/RP-05 require newest/ambiguity/no-fallback semantics. Recomputing from a complete bundle may suffice; otherwise selection evidence is incomplete. | PARTIAL_MAPPING | Decide whether deterministic recomputation from a proven-complete bundle is the sole audit method or whether selector-result records are required. |
-| GAP-07 | Is a ProtectedLevel object resolvable from active_protected_level_id? | Snapshot stores an ID, but the current 16-event union has no dedicated protected-level selection event/payload. | EVIDENCE_GAP | Inspect the complete definition/registry model; add a typed immutable record only if no canonical object exists. |
-| GAP-08 | Is there a persisted pending protection evaluation for RP-04 incomplete initialization/reversal? | Snapshot direction UNKNOWN and reason codes alone may not retain exact selector outcome/candidate context. | EVIDENCE_GAP | Decide whether a typed pending-evaluation record is required or deterministic reconstruction is sufficient. |
-| GAP-09 | Where are C1/C2 qualification records serialized in the new event architecture? | RP-05 C2 requires exact H1 transition/MSS linkage and point-in-time evidence; legacy ModelQualification remains a root record. | PARTIAL_MAPPING | Reconcile legacy ModelQualification with DomainEventRecord lineage and specialist validation context. |
-| GAP-10 | Does replay manifest pin the complete dataset content and calendar/timezone scope? | A lineage ID and time window alone may not prove identical replay inputs. | EVIDENCE_GAP | Reconcile RP-06 manifest decision with ReplayManifestPayload and external dataset manifest registry. |
-| GAP-11 | Is actual source receipt evidence auditable beyond a timestamp value? | OBSERVED_RECEIPT must mean observed receipt, not merely an asserted timestamp. | PARTIAL_MAPPING | Define ingestion receipt provenance and admission evidence; preserve source receipt identity/time. |
-| GAP-12 | Is source/feed health and synchronization coverage represented for every relevant interval? | An outage or incomplete history must block dependent qualification and must not be mistaken for an empty market sequence. | EVIDENCE_GAP | Define source-health/synchronization evidence contract or trusted external registry feed. |
+| GAP-01 | How is a source candle authoritatively known to be closed? | A bar_close_time alone is not proof that a provider supplied a final, non-forming revision. | CONTRACT DEFINED / SOURCE PROFILE PENDING | 5A-2c separates market-bar closure from source finality; provider capability profiles and evidence remain pending. |
+| GAP-02 | Can every calendar_id/version resolve to immutable rules including sessions, holidays and DST? | Seven bars cannot be proven contiguous without the actual calendar artifact. | CONTRACT DEFINED / AUTHORITATIVE SOURCE PENDING | 5A-2a defines immutable Calendar artifacts; 5A-2b/2d define expected-slot and context resolution. Actual feed calendar artifacts/resolver remain pending. |
+| GAP-03 | Can every instrument specification version resolve to historical tick-size rules and effective interval? | Exact tick alignment must use the specification applicable to each historical candle, not current terminal settings. | CONTRACT DEFINED / AUTHORITATIVE SOURCE PENDING | 5A-2a defines immutable historical tick-size artifacts and exact resolution; real source artifacts and resolver remain pending. |
+| GAP-04 | Does the dataset prove complete source coverage for a selector's candidate universe? | Newest-eligible selection is not reproducible if the bundle omits candidate events or source intervals. | CONTRACT DEFINED / IMPLEMENTATION PENDING | 5A-2b defines Dataset Manifest, expected slots, revision index and coverage ledger; generator/evaluator and source evidence remain pending. |
+| GAP-05 | Are all policy_refs resolvable to immutable policy content, version and effective scope? | Policy IDs without retrievable policy bodies cannot reproduce selector or freshness decisions. | CONTRACT DEFINED / POLICY BODY SCHEMAS PENDING | 5A-2a defines immutable Policy artifacts and family separation; executable body schemas remain pending. |
+| GAP-06 | Are selector candidate sets and typed outcomes auditable? | RP-02/RP-04/RP-05 require newest/ambiguity/no-fallback semantics. Recomputing from a complete bundle may suffice; otherwise selection evidence is incomplete. | DETERMINISTIC RECOMPUTATION BASELINE / VALIDATOR PENDING | Recompute from a proven-complete immutable dataset and exact policy/context; do not add selector-result events unless a later evidence gap proves they are necessary. |
+| GAP-07 | Is a ProtectedLevel object resolvable from active_protected_level_id? | Snapshot stores an ID, but the current 16-event union has no dedicated protected-level selection event/payload. | OPEN ARCHITECTURE DECISION / RP-04 BLOCKER | Decide derived deterministic object versus persisted typed record after reviewing RP-04 consumers, epoch and correction semantics; do not add an event prematurely. |
+| GAP-08 | Is there a persisted pending protection evaluation for RP-04 incomplete initialization/reversal? | Snapshot direction UNKNOWN and reason codes alone may not retain exact selector outcome/candidate context. | OPEN ARCHITECTURE DECISION / RP-04 BLOCKER | Compare deterministic reconstruction from complete evidence with a dedicated immutable evaluation record; preserve exact candidates, cutoff and policy without circular initialization. |
+| GAP-09 | Where are C1/C2 qualification records serialized in the new event architecture? | RP-05 C2 requires exact H1 transition/MSS linkage and point-in-time evidence; legacy ModelQualification remains a root record. | PARTIAL / QUALIFICATION CONTRACT PENDING | Preserve legacy ModelQualification compatibility; define exact H1 transition, Model B, displacement/FVG, accepted MSS, cutoff, consumer and lineage linkage before schema design. |
+| GAP-10 | Does replay manifest pin the complete dataset content and calendar/timezone scope? | A lineage ID and time window alone may not prove identical replay inputs. | CONTRACT DEFINED / INTEGRATION PENDING | 5A-2b binds exact manifest/index/ledger and registry hashes; 5A-2d resolves them. Phase 4D ReplayManifest schema/reference integration remains pending. |
+| GAP-11 | Is actual source receipt evidence auditable beyond a timestamp value? | OBSERVED_RECEIPT must mean observed receipt, not merely an asserted timestamp. | CONTRACT DEFINED / ADAPTER EVIDENCE PENDING | 5A-2c requires actual acquisition observation, receipt clock provenance and content binding; source-specific wrappers/adapters remain pending. |
+| GAP-12 | Is source/feed health and synchronization coverage represented for every relevant interval? | An outage or incomplete history must block dependent qualification and must not be mistaken for an empty market sequence. | CONTRACT DEFINED / ADAPTER EVIDENCE PENDING | 5A-2b defines per-slot coverage and sync evidence references; 5A-2c defines scoped readiness/reconciliation; actual adapter evidence remains pending. |
 
 ## 13. Test design baseline
 
@@ -245,8 +245,8 @@ No later validator may upgrade an earlier failure or blocked prerequisite. A blo
 | Phase 4E generic semantic validator | Implemented; local Windows execution reported passed |
 | Phase 4F canonical identity validator | Implemented; local Windows execution reported passed |
 | Phase 5 specialist architecture | DECIDED |
-| Phase 5A traceability matrix | INITIAL BASELINE |
-| Registry/data-completeness contracts | OPEN EVIDENCE AUDIT |
+| Phase 5A traceability matrix | RECONCILED BASELINE / IMPLEMENTATION GAPS OPEN |
+| Registry/data-completeness contracts | 5A-2a..2d CONTRACTS PROPOSED / NOT IMPLEMENTED |
 | RP-01 specialist validator/reference model | NOT STARTED |
 | RP-02..RP-06 specialist validators | NOT STARTED |
 | Specialist deterministic test suites | NOT STARTED |
@@ -258,17 +258,19 @@ The reported local Phase 4E/4F success validates those specific gates only. It d
 
 ## 16. Next work package
 
-**Phase 5A-2 — Registry and Dataset Completeness Contract Audit**
+**Phase 5B — Contract Freeze and Machine-Readable Evidence Schemas**
 
-Before implementing RP-01, inspect and decide:
-1. source-feed closure/admission evidence;
-2. immutable market-calendar registry;
-3. historical instrument-specification registry;
-4. dataset completeness and source-health/synchronization evidence;
-5. immutable policy registry and content pinning;
-6. ProtectedLevel object resolution and pending protection evaluation representation;
-7. C1/C2 ModelQualification serialization and lineage.
+Phase 5A-2a through 5A-2d have defined the contract boundaries for immutable registries, Dataset Manifest/coverage, source admission/finality and validation context resolution. Phase 5A-2e reconciles the original evidence gaps and corrects the traceability identifiers.
 
-The output of Phase 5A-2 is a gap disposition: reuse an existing authoritative artifact, derive deterministically from complete evidence, or propose the smallest necessary schema/contract extension. No field is added merely to make the schema look more complete.
+Before implementing RP-01, Phase 5B must:
 
-Only after these blockers are resolved will the RP-01 specialist validator and its deterministic fixtures be specified and implemented.
+1. freeze cross-contract identifiers, scope keys, typed references, status vocabularies and compatibility boundaries;
+2. decide GAP-07 ProtectedLevel identity (derived deterministic object versus persisted typed record);
+3. decide GAP-08 pending protection evaluation representation;
+4. define the C1/C2 qualification serialization contract while preserving legacy ModelQualification compatibility (GAP-09);
+5. define separate JCS/SHA-256 hash projections and known-answer vectors for each artifact/record family;
+6. define closed Draft 2020-12 schemas without changing existing event semantics by implication;
+7. build deterministic fixtures and local validation gates for registry, manifest, source admission and context resolution.
+
+Only after these decisions and prerequisites are settled should RP-01 specialist implementation begin. No incomplete dataset or unresolved context may be used to claim a complete candidate universe.
+
