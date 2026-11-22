@@ -66,6 +66,24 @@ class CrossRecordResolverTests(unittest.TestCase):
         self.assertEqual(len(resolver.findings), 1)
         self.assertEqual(resolver.findings[0]["code"], "IMMUTABLE_KEY_CONFLICT")
 
+    def test_manifest_versions_are_distinct_immutable_keys(self):
+        first = {"manifest_id": "manifest-1", "manifest_version": "1.0.0"}
+        second = {"manifest_id": "manifest-1", "manifest_version": "1.1.0"}
+        resolver = self.make_resolver()
+        resolver.bundle["dataset_manifests"] = [first, second]
+        resolver.build_indexes()
+        self.assertEqual(len(resolver.index), 2)
+        self.assertEqual(resolver.findings, [])
+
+    def test_source_evidence_schema_version_does_not_change_record_identity(self):
+        first = {"observation_id": "observation-1", "record_schema_version": "1.0.0"}
+        second = {"observation_id": "observation-1", "record_schema_version": "1.1.0"}
+        resolver = self.make_resolver()
+        resolver.bundle["source_observations"] = [first, second]
+        resolver.build_indexes()
+        self.assertEqual(len(resolver.index), 1)
+        self.assertEqual(resolver.findings[0]["code"], "IMMUTABLE_KEY_CONFLICT")
+
     def test_reference_hash_must_match_exact_target(self):
         resolver = self.make_resolver()
         resolver.index[("CALENDAR", "calendar-1", "1.0.0")] = {"content_hash": "a" * 64}
