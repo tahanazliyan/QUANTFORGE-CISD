@@ -632,6 +632,195 @@ class CrossRecordResolver:
                              str(ledger.get("ledger_id", "")), scope_path + "/accounting_status",
                              "Ledger declares accounting COMPLETE with unresolved non-trading intervals.")
 
+    def _validate_admission_record(self, admission: dict[str, Any], manifest: dict[str, Any],
+                                    index_record: dict[str, Any], entry: dict[str, Any],
+                                    path: str) -> None:
+        assessment_id = str(admission.get("assessment_id", ""))
+        if admission.get("decision") != "ADMITTED":
+            self.add("SOURCE", "SELECTED_REVISION_NOT_ADMITTED", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                     path + "/decision", "A selected revision must resolve to an ADMITTED assessment.", "BLOCKER")
+        if admission.get("source_feed_id") != entry.get("source_feed_id") or admission.get("instrument_id") != entry.get("instrument_id") or admission.get("timeframe") != entry.get("timeframe"):
+            self.add("SOURCE", "ADMISSION_SCOPE_MISMATCH", "SOURCE_ADMISSION_ASSESSMENT", assessment_id, path,
+                     "Admission feed, instrument or timeframe differs from its selected revision index entry.")
+        if admission.get("source_lineage_id") != entry.get("source_lineage_id"):
+            self.add("SOURCE", "ADMISSION_SOURCE_LINEAGE_MISMATCH", "SOURCE_ADMISSION_ASSESSMENT", assessment_id, path,
+                     "Admission source_lineage_id differs from the selected revision index entry.")
+        if admission.get("evaluation_cutoff") != manifest.get("evaluation_cutoff"):
+            self.add("SOURCE", "ADMISSION_CUTOFF_MISMATCH", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                     path + "/evaluation_cutoff", "Admission evaluation cutoff must equal the owning Manifest cutoff.")
+
+        profile_ref = admission.get("source_capability_profile_ref", {})
+        profile = self.resolve_profile_reference(profile_ref, path + "/source_capability_profile_ref")
+        if profile is not None:
+            if profile.get("source_feed_id") != admission.get("source_feed_id") or profile.get("source_adapter_id") != admission.get("source_capability_profile_ref", {}).get("source_adapter_id", profile.get("source_adapter_id")):
+                self.add("SOURCE", "CAPABILITY_PROFILE_SCOPE_MISMATCH", "SOURCE_CAPABILITY_PROFILE",
+                         str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
+                         "Capability profile does not match the admission source feed/adapter scope.")
+            if admission.get("timeframe") not in profile.get("supported_timeframes", []):
+                self.add("SOURCE", "CAPABILITY_PROFILE_TIMEFRAME_UNSUPPORTED", "SOURCE_CAPABILITY_PROFILE",
+                         str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
+                         "Capability profile does not declare support for the admitted timeframe.")
+            if admission.get("source_finality_class") not in profile.get("finality_evidence_classes", []):
+                self.add("SOURCE", "CAPABILITY_PROFILE_FINALITY_UNSUPPORTED", "SOURCE_CAPABILITY_PROFILE",
+                         str(profile.get("profile_id", "")), path + "/source_finality_class",
+                         "Capability profile does not declare the finality evidence class used by admission.")
+
+        observation_targets = []
+        for observation_position, observation_ref in enumerate(admission.get("observation_refs", [])):
+            observation = self.resolve_content_reference(observation_ref, f"{path}/observation_refs/{observation_position}")
+            if observation is None:
+                continue
+            observation_targets.append(observation)
+            for field in ("source_feed_id", "source_adapter_id", "source_adapter_version", "instrument_id", "timeframe"):
+                if observation.get(field) != admission.get(field):
+                    self.add("SOURCE", "OBSERVATION_ADMISSION_SCOPE_MISMATCH", "SOURCE_OBSERVATION",
+                             str(observation.get("observation_id", "")), f"{path}/observation_refs/{observation_position}/{field}",
+                             f"Observation and admission differ on {field}.")
+            if observation.get("source_capability_profile_ref") != profile_ref:
+                self.add("SOURCE", "OBSERVATION_PROFILE_REFERENCE_MISMATCH", "SOURCE_OBSERVATION",
+                         str(observation.get("observation_id", "")), f"{path}/observation_refs/{observation_position}/source_capability_profile_ref",
+                         "Observation and admission do not reference the same exact capability profile.")
+
+        revision_ref = admission.get("source_revision_ref", {})
+        revision_event = self.resolve_event_reference(revision_ref, str(manifest.get("dataset_lineage_id", "")),
+                                                      path=path + "/source_revision_ref")
+        if revision_event is not None:
+            payload = revision_event.get("payload", {})
+            envelope = revision_event.get("envelope", {})
+            if envelope.get("source_lineage_id") != admission.get("source_lineage_id"):
+                self.add("SOURCE", "SOURCE_REVISION_LINEAGE_MISMATCH", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
+                         "Source Candle Revision event has a different source lineage.")
+            checks = {
+                "source_feed_id": admission.get("source_feed_id"),
+                "timeframe": admission.get("timeframe"),
+                "bar_open_time": entry.get("bar_open_time"),
+                "bar_close_time": entry.get("bar_close_time"),
+            }
+            for field, expected in checks.items():
+                if payload.get(field) != expected:
+                    self.add("SOURCE", "SOURCE_REVISION_ADMISSION_MISMATCH", "SOURCE_CANDLE_REVISION",
+                             str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
+                             f"Source revision and admission/index entry differ on {field}.")
+            instrument = payload.get("instrument", {})
+            if instrument.get("instrument_id") != admission.get("instrument_id"):
+                self.add("SOURCE", "SOURCE_REVISION_INSTRUMENT_MISMATCH", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
+                         "Source revision instrument_id differs from admission.")
+            if payload.get("candle_revision_id") != entry.get("candle_revision_id") or payload.get("content_hash") != entry.get("content_hash"):
+                self.add("SOURCE", "SOURCE_REVISION_IDENTITY_MISMATCH", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
+                         "Source revision ID or candle content hash differs from the selected index entry.")
+            if envelope.get("availability_basis") != admission.get("availability_basis"):
+                self.add("SOURCE", "SOURCE_REVISION_AVAILABILITY_BASIS_MISMATCH", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/availability_basis",
+                         "Source revision event and admission availability bases differ.")
+            if envelope.get("availability_time") != admission.get("availability_time"):
+                self.add("SOURCE", "SOURCE_REVISION_AVAILABILITY_TIME_MISMATCH", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/availability_time",
+                         "Source revision event and admission availability times differ.")
+            observation_ids = {str(item.get("observation_id", "")) for item in observation_targets}
+            if payload.get("source_observation_id") not in observation_ids:
+                self.add("SOURCE", "SOURCE_REVISION_OBSERVATION_LINK_MISSING", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/observation_refs",
+                         "Source revision source_observation_id is not among the exact admitted observation references.")
+
+        basis = admission.get("availability_basis")
+        if basis == "OBSERVED_RECEIPT":
+            receipt_ref = admission.get("receipt_evidence_ref", {})
+            receipt = self.resolve_content_reference(receipt_ref, path + "/receipt_evidence_ref")
+            if receipt is None or receipt not in observation_targets:
+                self.add("SOURCE", "RECEIPT_OBSERVATION_NOT_IN_ADMISSION_SET", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                         path + "/receipt_evidence_ref", "Receipt evidence must resolve to one of this admission's exact observation references.")
+            elif not receipt.get("observed_receipt_time") or receipt.get("observed_receipt_time") != admission.get("availability_time"):
+                self.add("SOURCE", "OBSERVED_RECEIPT_TIME_MISMATCH", "SOURCE_OBSERVATION",
+                         str(receipt.get("observation_id", "")), path + "/availability_time",
+                         "OBSERVED_RECEIPT availability_time must equal the exact observation's observed_receipt_time.")
+        elif basis == "SIMULATED_BAR_CLOSE":
+            policy_ref = admission.get("availability_assumption_policy_ref", {})
+            policy = self.resolve_policy_reference(policy_ref, path + "/availability_assumption_policy_ref")
+            if policy_ref.get("policy_family") != "AVAILABILITY_ASSUMPTION":
+                self.add("SOURCE", "AVAILABILITY_ASSUMPTION_POLICY_FAMILY_INVALID", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                         path + "/availability_assumption_policy_ref", "SIMULATED_BAR_CLOSE requires an AVAILABILITY_ASSUMPTION policy.")
+            if revision_event is not None and admission.get("availability_time") != revision_event.get("payload", {}).get("bar_close_time"):
+                self.add("SOURCE", "SIMULATED_AVAILABILITY_NOT_BAR_CLOSE", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                         path + "/availability_time", "SIMULATED_BAR_CLOSE availability must equal the source bar close time.")
+        elif basis == "UNKNOWN" and admission.get("decision") == "ADMITTED":
+            self.add("SOURCE", "UNKNOWN_AVAILABILITY_ADMITTED", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                     path + "/availability_basis", "UNKNOWN availability cannot be admitted.")
+
+        if admission.get("decision") == "ADMITTED":
+            if admission.get("market_bar_closure_outcome") != "CLOSED" or admission.get("finality_outcome") != "FINALITY_ESTABLISHED" or basis == "UNKNOWN":
+                self.add("SOURCE", "ADMISSION_FINALITY_GATE_FAILED", "SOURCE_ADMISSION_ASSESSMENT", assessment_id, path,
+                         "ADMITTED requires CLOSED bar, FINALITY_ESTABLISHED and non-UNKNOWN availability.")
+        if admission.get("source_finality_class") == "UNPROVEN" and admission.get("finality_outcome") == "FINALITY_ESTABLISHED":
+            self.add("SOURCE", "UNPROVEN_FINALITY_CANNOT_BE_ESTABLISHED", "SOURCE_ADMISSION_ASSESSMENT", assessment_id, path,
+                     "UNPROVEN source finality cannot produce FINALITY_ESTABLISHED.")
+        if admission.get("source_finality_class") == "CONFLICTED" and admission.get("finality_outcome") != "FINALITY_CONFLICTED":
+            self.add("SOURCE", "CONFLICTED_FINALITY_OUTCOME_MISMATCH", "SOURCE_ADMISSION_ASSESSMENT", assessment_id, path,
+                     "CONFLICTED source finality requires FINALITY_CONFLICTED.")
+
+        sync_ref = admission.get("synchronization_assessment_ref", {})
+        sync = self.resolve_unhashed_record_reference(sync_ref, path + "/synchronization_assessment_ref")
+        if sync is not None:
+            if sync.get("source_feed_id") != manifest.get("source_feed_id") or sync.get("instrument_id") != entry.get("instrument_id") or sync.get("timeframe") != entry.get("timeframe"):
+                self.add("SOURCE", "SYNCHRONIZATION_SCOPE_MISMATCH", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref",
+                         "Synchronization assessment does not match the selected dataset scope.")
+            snapshot_ref = sync.get("source_revision_snapshot_ref", {})
+            manifest_index_ref = manifest.get("source_revision_index_ref", {})
+            if any(snapshot_ref.get(key) != manifest_index_ref.get(key) for key in ("index_id", "index_version", "content_hash")):
+                self.add("SOURCE", "SYNCHRONIZATION_INDEX_REFERENCE_MISMATCH", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/source_revision_snapshot_ref",
+                         "Synchronization assessment must reference the exact Manifest Source Revision Index.")
+            requested = sync.get("requested_range", {})
+            if requested.get("market_time_start", "") > manifest.get("evaluation_cutoff", "") or requested.get("market_time_end", "") < entry.get("bar_close_time", ""):
+                self.add("SOURCE", "SYNCHRONIZATION_RANGE_DOES_NOT_COVER_REVISION", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/requested_range",
+                         "Synchronization requested range does not contain the selected source bar interval.")
+            if sync.get("readiness_outcome") != "READY_FOR_SCOPE" or sync.get("missing_ranges"):
+                self.add("SOURCE", "SYNCHRONIZATION_NOT_READY_FOR_SELECTED_REVISION", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/readiness_outcome",
+                         "Selected revision requires READY_FOR_SCOPE synchronization with no missing ranges.", "BLOCKER")
+            if sync.get("readiness_outcome") == "READY_FOR_SCOPE" and sync.get("expected_count") != sync.get("returned_count"):
+                self.add("SOURCE", "SYNCHRONIZATION_READY_COUNT_MISMATCH", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref",
+                         "READY_FOR_SCOPE requires expected_count to equal returned_count.")
+
+    def validate_source_evidence(self) -> None:
+        visited: set[tuple[str, str]] = set()
+        for manifest_position, manifest in enumerate(self.bundle.get("dataset_manifests", [])):
+            if not isinstance(manifest, dict):
+                continue
+            manifest_identity = _record_identity("dataset_manifests", manifest)
+            if self.index.get(manifest_identity) is not manifest:
+                continue
+            index_ref = manifest.get("source_revision_index_ref", {})
+            index_record = self.resolve("SOURCE_REVISION_INDEX", str(index_ref.get("index_id", "")),
+                                        str(index_ref.get("index_version", "")), str(index_ref.get("content_hash", "")),
+                                        f"/dataset_manifests/{manifest_position}/source_revision_index_ref")
+            if index_record is None:
+                continue
+            for scope_position, scope in enumerate(manifest.get("coverage_scopes", [])):
+                scope_start = scope.get("market_time_start", "")
+                scope_end = scope.get("market_time_end", "")
+                for entry_position, entry in enumerate(index_record.get("entries", [])):
+                    if entry.get("selection_disposition") != "SELECTED":
+                        continue
+                    if not (entry.get("source_feed_id") == scope.get("source_feed_id") and entry.get("instrument_id") == scope.get("instrument_id") and entry.get("timeframe") == scope.get("timeframe") and scope_start <= entry.get("bar_open_time", "") < scope_end):
+                        continue
+                    admission_ref = entry.get("source_admission_ref", {})
+                    admission = self.resolve_content_reference(admission_ref,
+                        f"/source_revision_indexes/entries/{entry_position}/source_admission_ref")
+                    if admission is None:
+                        continue
+                    pair = (str(admission.get("assessment_id", "")), str(manifest.get("manifest_id", "")))
+                    if pair in visited:
+                        continue
+                    visited.add(pair)
+                    self._validate_admission_record(admission, manifest, index_record, entry,
+                        f"/source_admission_assessments/{admission.get('assessment_id', '')}")
+
     def run(self) -> dict[str, Any]:
         self.validate_envelope()
         self.validate_records()
@@ -664,6 +853,7 @@ class CrossRecordResolver:
 
         self.build_indexes()
         self.validate_dataset_manifests()
+        self.validate_source_evidence()
         self.findings.sort(key=lambda item: (
             item["stage"], item["code"], item["path"], item["record_type"], item["record_id"],
             _canonical(item["related_refs"]), item["message"],
