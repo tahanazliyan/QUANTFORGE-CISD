@@ -1,0 +1,139 @@
+# RP-07 Phase 5B-4 — Cross-Record Semantic Resolver Contract
+
+- Decision Record ID: QF-CISD-RP07-PHASE-5B4-RESOLVER-CONTRACT-001
+- Version: 0.1.0
+- Status: IMPLEMENTATION AUTHORED — LOCAL VALIDATION PENDING
+- Branch: assistant/direct-development
+- Date: 2026-11-22
+- Depends on: Phase 5B-3 integrated schema/hash validation; Phase 5B-4B Source Event Bundle contract; Phase 5B-4C Model Evidence Lineage contract.
+
+## 1. Purpose and authority boundary
+
+The Cross-Record Semantic Resolver resolves immutable references and validates consistency across registry artifacts, dataset manifests, source revision indexes, coverage ledgers, source observations, source admission assessments, synchronization assessments, Validation Contexts, domain events and ModelQualifications.
+
+It is a deterministic prerequisite gate. It does not replace RP-01 through RP-06 domain specialists, independently prove every trading invariant, authorize a model, grant trading permission or approve execution.
+
+The resolver is read-only. It never repairs, mutates, selects a fallback reference, infers missing timestamps, or rewrites source records.
+
+## 2. Input bundle v1.0.0
+
+The input is one JSON object with:
+- bundle_id, bundle_version and generated_at;
+- registry_artifacts;
+- dataset_manifests;
+- source_revision_indexes;
+- coverage_ledgers;
+- source_observations;
+- source_capability_profiles;
+- source_admission_assessments;
+- source_synchronization_assessments;
+- validation_context_requests;
+- validation_contexts;
+- domain_events;
+- model_qualifications;
+- cisd_events, sweep_events, displacement_evidence, fvg_events and htf_bias_snapshots;
+- contract_artifacts.
+
+All collections are mandatory arrays, including empty arrays. Unknown top-level members are rejected. Only bundle_version 1.0.0 is supported. A malformed collection is normalized to an empty in-memory array after recording a bundle error so validation fails closed without crashing.
+
+## 3. Deterministic execution stages
+
+1. Envelope, collection and schema validation.
+2. Immutable record hash verification and event identity verification.
+3. Phase 4E semantic and dependency validation of domain events.
+4. Exact immutable-key indexing; conflicting identities are excluded from resolution.
+5. Registry, Dataset Manifest, Revision Index and Coverage Ledger resolution.
+6. Source Observation, Source Admission, Source Synchronization, availability and finality checks.
+7. Validation Context request, scope, registry/policy/contract component and source-bundle resolution.
+8. ProtectedLevel exact Swing alias, pending UNKNOWN snapshot and MSS candidate/accepted lineage checks.
+9. BOS directional continuity, protection update epoch and one-time ConsumptionRecorded checks.
+10. Model A/B/C1/C2 qualification evidence gates.
+11. Deterministic report assembly and status calculation.
+
+A reference resolves only by its exact typed identifier, immutable version where applicable, and exact content hash where the reference contract requires one. The resolver never substitutes an implicit latest artifact.
+
+## 4. Source Event Bundle and Contract Artifact
+
+Phase 5B-4B defines SOURCE_EVENT_BUNDLE v1.0.0 as a JCS/SHA-256 projection over the exact domain-event and strategy-evidence arrays. Array order is canonicalized; exact duplicate records are idempotent; conflicting immutable identities are findings. generated_at and unrelated registry/context records are outside this projection.
+
+ContractArtifact stores exact UTF-8 content and its raw SHA-256. MARKDOWN, TEXT and strict JSON are supported. Duplicate JSON object members are rejected. Contract references resolve by exact contract_id, contract_version and raw content hash.
+
+## 5. Validation Context readiness
+
+A Context Request is immutable and must be consumed by exactly one sealed Validation Context. The executing resolver version must match the request/context version.
+
+A READY Context requires:
+- exact Manifest identity, lineage, replay mode, cutoff and requested scopes;
+- exact registry set and all required policy references, including policies referenced by source admissions;
+- exact source revision index and coverage ledger references;
+- exact selected-revision admission and synchronization evidence sets;
+- a valid source-event bundle hash where a bundle is requested;
+- exact required ContractArtifact references;
+- a non-empty component-resolution set, with every pinned Manifest, Registry, Policy, Index, Ledger, Admission, Synchronization, RP-06 and Contract reference represented by a RESOLVED component;
+- all expected slots and non-trading intervals accounted for, with no unresolved coverage.
+
+A declared READY status is never trusted. The resolver recomputes readiness. Incomplete coverage is INCOMPLETE; unresolved prerequisites are BLOCKED; integrity contradictions are INVALID.
+
+## 6. Protected Structure and event lineage
+
+- ProtectedLevelId is the exact string alias of the referenced SwingId.
+- BULLISH protection resolves to SwingLow; BEARISH protection resolves to SwingHigh.
+- Active protection must match the exact instrument, timeframe, dataset lineage, availability cutoff and protection epoch.
+- UNKNOWN pending snapshots cannot expose active ProtectedLevel identity or epochs.
+- MSS must reference the exact pre-transition snapshot, active protected Swing, protection epoch, StructuralBreak event and break-candle revision.
+- MSS_ROLE_ACCEPTED must resolve its exact MSS candidate and exact REVERSAL transition snapshot; the accepted snapshot must link to the exact pre-snapshot and controlling break.
+- BOS preserves direction and directional_state_epoch_id. A protection update must change the exact active Swing identity and protection_epoch_id; no-update/ambiguous outcomes cannot silently change either.
+- ConsumptionRecorded purpose, consumer event family, consumed object identity and epoch must agree. Duplicate consumption in the same purpose/epoch is rejected.
+
+The resolver checks referential and temporal consistency; RP-04/RP-05 specialists remain responsible for proving anchor selection, continuation eligibility, strengthening and the full normative geometry.
+
+## 7. ModelQualification gates
+
+For decision QUALIFIED:
+- exact Manifest, Validation Context and MODEL_QUALIFICATION Policy must resolve;
+- the independently recomputed Context must be READY;
+- lineage, replay mode and evaluation cutoff must match;
+- every required strategy evidence record must have matching dataset_lineage_id, canonical instrument_id, in-scope timeframe and availability no later than both evaluation_time and cutoff;
+- all evidence must agree on instrument and descriptive symbol where present;
+- Model A requires CISD only;
+- Model B requires Sweep + CISD, with sweep direction mapped to the qualification direction;
+- C1 requires Model B evidence plus qualified Displacement, ACTIVE FVG and aligned eligible H1 confirmed-market-structure Bias;
+- C2 requires all C1 evidence plus the exact EventEnvelope.event_id of MSS_ROLE_ACCEPTED; its pre/post transition snapshots must be H1 and the H1 Bias must project the exact accepted_transition_snapshot_id;
+- optional MSS supplied to C1 must pass the same exact accepted-role linkage. A mismatched optional reference cannot be ignored.
+
+H4 remains descriptive and cannot replace or veto the H1 gate. A candidate, raw break, BOS role or unrelated MSS event cannot satisfy C2.
+
+Legacy evidence records remain schema-readable but cannot support QUALIFIED if required lineage or canonical instrument fields are absent.
+
+## 8. Status model
+
+- CROSS_RECORD_VALIDATION_PASSED: no errors or blockers.
+- CROSS_RECORD_VALIDATION_BLOCKED: one or more unresolved prerequisites/blockers and no integrity errors.
+- CROSS_RECORD_VALIDATION_FAILED: one or more integrity/schema/semantic errors.
+
+Per-context status is independently recomputed as VALIDATION_CONTEXT_READY, VALIDATION_CONTEXT_INCOMPLETE, VALIDATION_CONTEXT_BLOCKED or VALIDATION_CONTEXT_INVALID. Per-qualification status is VERIFIED, FAILED, BLOCKED, NOT_QUALIFIED or LEGACY_UNVERIFIED.
+
+No status is an execution authorization.
+
+## 9. Implementation and test assets
+
+- tools/cisd-validation/cross_record_resolver.py
+- tools/cisd-validation/build_cross_record_ready_smoke_bundle.py
+- tools/cisd-validation/cross_record_blocked_smoke_bundle.json
+- tools/cisd-validation/test_cross_record_resolver.py
+- tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1
+
+The positive smoke builder creates:
+- a fully linked READY Validation Context;
+- a Model A QUALIFIED evidence path;
+- a Model B QUALIFIED evidence path.
+
+The blocked smoke bundle verifies that an empty bundle cannot pass vacuously. Unit tests cover source-bundle and contract hash known answers, protected Swing polarity/identity, MSS lineage, H1 transition projection and legacy evidence lineage rejection.
+
+The Phase 5B4 runner first re-runs the complete Phase 5B3 prerequisite chain, then executes the cross-record unit suite, positive Context/Model A/Model B smoke bundles and the expected-blocked empty bundle.
+
+## 10. Explicit exclusions and next phase
+
+This implementation does not yet prove full RP-01 Swing geometry, RP-02/03/04/05 selectors and transition authority, RP-06 correction/replay/freshness semantics beyond referenced evidence consistency, MQL5 adapter correctness, MetaEditor compilation, Strategy Tester results, broker execution, profitability or live-trading readiness.
+
+After local validation, remaining work includes adversarial negative end-to-end bundles, full C1/C2 positive qualification fixtures, deeper RP-01..RP-06 specialist conformance and performance/complexity review. No specialist may promote an event until its own invariant traceability and proof requirements are implemented and independently tested.
