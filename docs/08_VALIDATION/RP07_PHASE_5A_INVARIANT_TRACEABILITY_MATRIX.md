@@ -93,7 +93,7 @@ Common paths:
 
 The source inspection used for this reconciliation was the development-branch schema at the Phase 4F baseline. Exact property paths below are JSON Pointers relative to the named definition.
 
-Phase 5B-3 adds a separate Draft 2020-12 schema at docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json (61 definitions / 12 top-level record families at the current authored baseline). The primary event schema remains at 103 definitions, 10 root branches and a 16-type DomainEventRecord union. These Phase 5B-3 changes are committed but not yet locally validated on Windows.
+Phase 5B-3 adds a separate Draft 2020-12 schema at docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json (69 definitions / 12 top-level record families at the current authored baseline). The primary event schema remains at 103 definitions, 10 root branches and a 16-type DomainEventRecord union. These Phase 5B-3 changes are committed but not yet locally validated on Windows.
 
 ## 5. RP-01 — Source evidence and Swing invariants
 
@@ -253,7 +253,7 @@ No later validator may upgrade an earlier failure or blocked prerequisite. A blo
 | Phase 5B-2 ModelQualification/C1-C2 evidence contract | CONTRACT BASELINE FROZEN; opt-in versioned ModelQualification schema and hash recipe added; semantic evidence-resolution validator pending |
 | Phase 5B-3A Cross-contract field/reference/status freeze | DOCUMENTED / COMMITTED; Windows validation pending |
 | Phase 5B-3B eleven JCS/SHA-256 evidence recipes | CATALOG AND REFERENCE IMPLEMENTATION COMMITTED; 11 domain KAT vectors and 21 authored unit tests; Windows validation pending |
-| Phase 5B-3C Evidence artifact schema | 61 definitions / 12 record-family branches / 13 positive fixtures / 28 negative probes authored; Windows validation pending |
+| Phase 5B-3C Evidence artifact schema | 69 definitions / 12 record-family branches / 13 positive fixtures / 28 negative probes authored; Windows validation pending |
 | Primary schema regression baseline after Phase 5B-3 | 103 definitions / 33 positive fixtures / 48 negative probes authored; Windows validation pending |
 | Cross-record semantic resolver for 5A-2/5B evidence | NOT IMPLEMENTED |
 | RP-01 specialist validator/reference model | NOT STARTED |
@@ -293,7 +293,7 @@ Run tools/local-validation/Run-Phase5B3ValidationWithClipboard.ps1 from the sync
 
 Authored branch expectations are:
 - primary schema: 103 definitions, 33 positive fixtures, 48 negative probes;
-- evidence schema: 61 definitions, 13 positive fixtures, 28 negative probes;
+- evidence schema: 69 definitions, 13 positive fixtures, 28 negative probes;
 - evidence hash tests: 21 test methods.
 
 These counts are not execution evidence. The integrated Phase 5B-3 status remains NOT LOCALLY VALIDATED until the Windows report is inspected.
