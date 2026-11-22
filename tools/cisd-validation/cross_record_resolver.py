@@ -1154,7 +1154,15 @@ class CrossRecordResolver:
         if "record_type" in reference and "hash_recipe_version" in reference:
             return self.resolve_content_reference(reference, path)
         if "record_type" in reference and "record_id" in reference:
-            return self.resolve_event_reference(reference, dataset_lineage_id, exact_event_id=True, path=path)
+            rp06_types = {
+                "LIFECYCLE_TRANSITION", "FRESHNESS_ASSESSMENT", "CONSUMER_ELIGIBILITY_DECISION",
+                "DEPENDENCY_EDGE_RECORDED", "INVALIDATION_RECORDED", "REEVALUATION_RECORDED", "REPLAY_MANIFEST",
+            }
+            return self.resolve_event_reference(
+                reference, dataset_lineage_id,
+                exact_event_id=str(reference.get("record_type", "")) in rp06_types,
+                path=path,
+            )
         self.add("CONTEXT", "CONTEXT_COMPONENT_REFERENCE_TYPE_UNSUPPORTED", "validation_contexts", "", path,
                  "Context component reference does not match any approved typed reference family.", "BLOCKER")
         return None
