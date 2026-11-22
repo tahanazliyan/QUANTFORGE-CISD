@@ -755,6 +755,16 @@
               "manifest_version": "1.0.0",
               "content_hash": "6666666666666666666666666666666666666666666666666666666666666666"
             }
+          },
+          {
+            "component_id": "contract-rp01",
+            "status": "RESOLVED",
+            "reason_codes": [],
+            "resolved_ref": {
+              "contract_id": "RP01",
+              "contract_version": "1.0.0",
+              "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+            }
           }
         ],
         "context_status": "VALIDATION_CONTEXT_READY",
