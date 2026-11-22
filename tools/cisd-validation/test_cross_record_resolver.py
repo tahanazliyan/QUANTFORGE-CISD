@@ -730,5 +730,16 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         self.assertIn("BREAK_REFERENCE_SWING_NOT_CONFIRMED_BY_BREAK", {item["code"] for item in resolver.findings})
 
 
+    def test_pending_mss_candidate_requires_exact_source_break(self):
+        bundle = make_mss_event_bundle()
+        candidate = next(event for event in bundle["domain_events"]
+                         if event["envelope"]["event_type"] == "MSS_CANDIDATE")
+        candidate["payload"]["source_structural_break_event_id"] = "missing-break"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_protected_levels()
+        self.assertIn("MSS_SOURCE_BREAK_NOT_RESOLVED", {item["code"] for item in resolver.findings})
+
+
 if __name__ == "__main__":
     unittest.main()
