@@ -26,7 +26,7 @@ For each Validation Context, the resolver computes a dependency identifier set f
 - the exact Replay Manifest reference, where present;
 - the complete source-event bundle(s) explicitly referenced by that request, including all six arrays in the SOURCE_EVENT_BUNDLE v1.0.0 projection.
 
-The resolver recursively collects only recognized typed record-reference ID fields from those immutable inputs. Labels such as component_id and scope attributes such as instrument_id or dataset_lineage_id are not treated as record identities. A finding is relevant to the Context if at least one of the following holds:
+The resolver recursively collects recognized typed record-reference IDs from those immutable inputs, including payload-level transition snapshot IDs, ProtectedLevel/Swing aliases, break and consumer event IDs, consumed-object IDs, candle revision IDs, strategy evidence IDs and array-valued event references. Labels such as component_id and scope attributes such as instrument_id or dataset_lineage_id are not treated as record identities. A finding is relevant to the Context if at least one of the following holds:
 
 1. It was emitted while validating this exact Context.
 2. Its record_id belongs to the Context's dependency identifier set.
@@ -63,7 +63,7 @@ The Phase 5B-4 suite includes both directions of the scoping rule:
 1. An unrelated ERROR finding must not poison a valid READY Context.
 2. An ERROR finding on the exact referenced Dataset Manifest must make that Context INVALID.
 
-The suite currently contains 62 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
+The suite currently contains 63 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
 
 ## 6. Acceptance boundary
 
