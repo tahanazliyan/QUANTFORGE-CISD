@@ -647,8 +647,15 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver = self.make_resolver(bundle)
         resolver.build_indexes()
         bias = resolver.index[("HTF_BIAS_SNAPSHOT", "bias-1", "")]
+        h1_scope = {
+            "source_feed_id": "feed-1", "instrument_id": "instrument-1", "timeframe": "H1",
+            "market_time_start": "2026-11-22T08:00:00Z", "market_time_end": "2026-11-22T10:00:00Z",
+            "interval_convention": "[start,end)",
+        }
+        manifest = {"coverage_scopes": [h1_scope]}
         self.assertIsNotNone(resolver._validate_h1_bias_projection(bias, "lineage-1", "instrument-1",
-            "BULLISH", "2026-11-22T09:00:00Z", "2026-11-22T09:00:00Z", "/test/bias"))
+            "BULLISH", "2026-11-22T09:00:00Z", "2026-11-22T09:00:00Z",
+            manifest, [h1_scope], "/test/bias"))
         self.assertEqual(resolver.findings, [])
 
     def test_legacy_strategy_evidence_without_lineage_is_not_qualified(self):
@@ -664,7 +671,7 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         symbols, instruments, timeframes = set(), set(), set()
         resolver._validate_model_evidence_record("CISD_EVENT", "cisd-1", qualification, manifest,
             "2026-11-22T09:00:00Z", "2026-11-22T08:30:00Z", "BULLISH",
-            symbols, instruments, timeframes, "/test/cisd")
+            symbols, instruments, timeframes, None, "/test/cisd")
         self.assertIn("MODEL_EVIDENCE_LINEAGE_MISMATCH", {item["code"] for item in resolver.findings})
 
     def test_positive_end_to_end_context_bundle_passes(self):
@@ -750,6 +757,14 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         additional_scope = copy.deepcopy(bundle["dataset_manifests"][0]["coverage_scopes"][0])
         additional_scope["timeframe"] = "M15"
         bundle["dataset_manifests"][0]["coverage_scopes"].append(additional_scope)
+        context = bundle["validation_contexts"][0]
+        requested_scope = {
+            key: additional_scope[key] for key in (
+                "source_feed_id", "instrument_id", "timeframe", "market_time_start",
+                "market_time_end", "interval_convention",
+            )
+        }
+        context["requested_scopes"].append(requested_scope)
         resolver = self.make_resolver(bundle)
         resolver.build_indexes()
         resolver.context_results = [{
@@ -758,6 +773,58 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         }]
         resolver.validate_qualifications()
         self.assertIn("MODEL_EVIDENCE_TIMEFRAME_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_qualified_model_evidence_outside_requested_scope_is_rejected(self):
+        bundle = build_model_qualified_bundle("B")
+        bundle["sweep_events"][0]["timeframe"] = "M15"
+        qualification = bundle["model_qualifications"][0]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertIn("MODEL_EVIDENCE_OUTSIDE_REQUESTED_SCOPE", {item["code"] for item in resolver.findings})
+
+    def test_cisd_confirmation_time_must_be_inside_requested_scope(self):
+        bundle = build_model_qualified_bundle("A")
+        bundle["cisd_events"][0]["confirmation_time"] = "2026-11-19T23:59:00Z"
+        qualification = bundle["model_qualifications"][0]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertIn("MODEL_EVIDENCE_MARKET_TIME_OUTSIDE_REQUESTED_SCOPE", {item["code"] for item in resolver.findings})
+
+    def test_h1_bias_requires_h1_requested_scope(self):
+        bundle = make_mss_event_bundle()
+        bias = {
+            "snapshot_id": "bias-no-h1-scope", "symbol": "EURUSD", "timeframe": "H1",
+            "state": "BULLISH", "as_of_time": "2026-11-22T09:00:00Z",
+            "availability_time": "2026-11-22T09:00:00Z", "method": "CONFIRMED_MARKET_STRUCTURE",
+            "dataset_lineage_id": "lineage-1", "instrument_id": "instrument-1",
+            "structural_transition_snapshot_id": "snapshot-accepted",
+        }
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        m5_scope = {
+            "source_feed_id": "feed-1", "instrument_id": "instrument-1", "timeframe": "M5",
+            "market_time_start": "2026-11-22T08:00:00Z", "market_time_end": "2026-11-22T10:00:00Z",
+            "interval_convention": "[start,end)",
+        }
+        manifest = {"coverage_scopes": [m5_scope]}
+        resolver._validate_h1_bias_projection(
+            bias, "lineage-1", "instrument-1", "BULLISH",
+            "2026-11-22T09:00:00Z", "2026-11-22T09:00:00Z",
+            manifest, [m5_scope], "/test/bias",
+        )
+        codes = {item["code"] for item in resolver.findings}
+        self.assertIn("H1_BIAS_OUTSIDE_MANIFEST_SCOPE", codes)
+        self.assertIn("H1_BIAS_OUTSIDE_REQUESTED_SCOPE", codes)
 
     def test_model_a_and_b_qualified_evidence_gates_pass_end_to_end(self):
         base = Path(__file__).resolve().parent
