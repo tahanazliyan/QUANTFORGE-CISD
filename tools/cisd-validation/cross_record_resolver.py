@@ -1419,11 +1419,21 @@ class CrossRecordResolver:
                                 manifest: dict[str, Any]) -> set[str]:
         """Collect immutable IDs belonging to one context's declared dependency closure."""
         identifiers: set[str] = set()
+        reference_id_fields = {
+            "context_id", "context_request_id", "manifest_id", "artifact_id", "policy_id",
+            "index_id", "ledger_id", "observation_id", "profile_id", "assessment_id",
+            "event_id", "record_id", "qualification_id", "sweep_id", "evidence_id",
+            "fvg_id", "snapshot_id", "contract_id", "bundle_id", "source_revision_id",
+            "revision_id", "source_candle_revision_id", "source_admission_id",
+            "source_observation_id", "synchronization_assessment_id", "consumption_record_id",
+            "swing_id", "structural_break_id", "mss_candidate_id", "mss_role_id",
+            "bos_role_id", "cisd_event_id", "calendar_id", "instrument_specification_id",
+        }
 
         def visit(value: Any) -> None:
             if isinstance(value, dict):
                 for key, item in value.items():
-                    if key.endswith("_id") and isinstance(item, str) and item:
+                    if key in reference_id_fields and isinstance(item, str) and item:
                         identifiers.add(item)
                     visit(item)
             elif isinstance(value, list):
