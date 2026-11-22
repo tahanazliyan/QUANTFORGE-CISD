@@ -20,6 +20,7 @@ $Phase5B3Runner = Join-Path $Repo "tools\local-validation\Run-Phase5B3Validation
 $Resolver = Join-Path $Repo "tools\cisd-validation\cross_record_resolver.py"
 $Builder = Join-Path $Repo "tools\cisd-validation\build_cross_record_ready_smoke_bundle.py"
 $BlockedBundle = Join-Path $Repo "tools\cisd-validation\cross_record_blocked_smoke_bundle.json"
+$ControlDocUpdater = Join-Path $Repo "tools\local-validation\Update-HermesControlCenter-Phase5B4.ps1"
 $TestDir = Join-Path $Repo "tools\cisd-validation"
 
 function Invoke-NativeCapture {
@@ -53,7 +54,21 @@ if (-not (Test-Path -LiteralPath $Repo -PathType Container)) {
 if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
     throw "Isolated Python executable not found: $Python"
 }
-foreach ($Path in @($Phase5B3Runner, $Resolver, $Builder, $BlockedBundle)) {
+
+$GitBranch = Invoke-NativeCapture { & git -C $Repo branch --show-current }
+$GitHead = Invoke-NativeCapture { & git -C $Repo rev-parse HEAD }
+$GitStatus = Invoke-NativeCapture { & git -C $Repo status --porcelain }
+if ($GitBranch.ExitCode -ne 0 -or $GitBranch.Output.Trim() -ne "assistant/direct-development") {
+    throw "Phase 5B4 validation requires branch assistant/direct-development. Found: $($GitBranch.Output)"
+}
+if ($GitHead.ExitCode -ne 0 -or $GitHead.Output.Trim() -notmatch "^[0-9a-fA-F]{40}$") {
+    throw "Unable to resolve the exact local Git commit."
+}
+if ($GitStatus.ExitCode -ne 0 -or -not [string]::IsNullOrWhiteSpace($GitStatus.Output)) {
+    throw "Working tree must be clean before Phase 5B4 validation. Review: $($GitStatus.Output)"
+}
+$GitCommit = $GitHead.Output.Trim().ToLowerInvariant()
+foreach ($Path in @($Phase5B3Runner, $Resolver, $Builder, $BlockedBundle, $ControlDocUpdater)) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         throw "Required Phase 5B4 file not found: $Path"
     }
@@ -233,6 +248,19 @@ $Report.Add("BLOCKED_SMOKE_CODES: $($BlockedCodes -join ',')")
 $Report.Add("BLOCKED_SMOKE_REPORT_ID: $($BlockedResult.report_id)")
 
 $Report.Add("")
+$Report.Add("=== HERMES CONTROL DOCUMENT UPDATE ===")
+$CurrentPowerShell = (Get-Process -Id $PID).Path
+$ControlUpdate = Invoke-NativeCapture {
+    & $CurrentPowerShell -NoProfile -ExecutionPolicy Bypass -File $ControlDocUpdater -CommitSha $GitCommit -ValidationReportPath $ReportPath -ContextReportId $ReadyResult.report_id -ModelAReportId $ModelAReportPath -ModelBReportId $ModelBReportPath
+}
+$Report.Add("ExitCode: $($ControlUpdate.ExitCode)")
+$Report.Add($ControlUpdate.Output)
+if ($ControlUpdate.ExitCode -ne 0) {
+    $Report.Add("WARNING: Core Phase 5B4 validation passed, but HERMES control documents could not be updated.")
+}
+
+$Report.Add("")
+$Report.Add("VALIDATED_COMMIT: $GitCommit")
 $Report.Add("RESULT: PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED")
 $Report.Add("NOTE: This validates the deterministic Context resolver path and fail-closed behavior. It does not authorize specialist qualification or trading.")
 
