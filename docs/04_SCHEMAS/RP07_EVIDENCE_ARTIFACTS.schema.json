@@ -3538,6 +3538,9 @@
         },
         {
           "$ref": "#/$defs/DomainEventReference"
+        },
+        {
+          "$ref": "#/$defs/ContractReference"
         }
       ]
     },
