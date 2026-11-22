@@ -136,6 +136,8 @@ def _revision_identity_matches(event_identity: Any, index_identity: Any, profile
             expected = int(identity_value)
         except (TypeError, ValueError):
             return False
+        if str(expected) != str(identity_value):
+            return False
         return (
             bool(capability.get("local_allocator_id"))
             and capability.get("allocator_version") == index_identity.get("allocator_version")
