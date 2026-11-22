@@ -114,7 +114,7 @@ class CrossRecordResolver:
         self.evidence_schema = evidence_schema
         self.event_schema = event_schema
         self.findings: list[dict[str, Any]] = []
-        self.index: dict[tuple[str, str], dict[str, Any]] = {}
+        self.index: dict[tuple[str, str, str], dict[str, Any]] = {}
         self.duplicates: dict[tuple[str, str], int] = defaultdict(int)
         self.legacy_qualifications: list[str] = []
         self._evidence_validator = jsonschema.Draft202012Validator(evidence_schema, format_checker=jsonschema.FormatChecker())
@@ -207,7 +207,7 @@ class CrossRecordResolver:
                     self.add("INDEX", "RECORD_ID_MISSING", collection, "", f"/{collection}/{position}/{id_field}",
                              "Stable typed record identifier is missing.")
                     continue
-                key = (family, record_id)
+                key = (family, record_id, version)
                 prior = self.index.get(key)
                 if prior is None:
                     self.index[key] = record
@@ -219,9 +219,9 @@ class CrossRecordResolver:
                          f"/{collection}/{position}/{id_field}",
                          f"Typed key {family}:{record_id} has non-identical immutable content.")
 
-    def resolve(self, family: str, record_id: str, expected_hash: str | None = None,
+    def resolve(self, family: str, record_id: str, version: str, expected_hash: str | None = None,
                 path: str = "") -> dict[str, Any] | None:
-        target = self.index.get((family, record_id))
+        target = self.index.get((family, record_id, version))
         if target is None:
             self.add("REFERENCE", "REFERENCE_NOT_FOUND", family, record_id, path,
                      f"No exact target exists for {family}:{record_id}.", "BLOCKER")
