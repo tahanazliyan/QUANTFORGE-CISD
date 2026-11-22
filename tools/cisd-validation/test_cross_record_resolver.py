@@ -864,6 +864,16 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver.validate_bos_and_consumption()
         self.assertIn("CONSUMPTION_AVAILABILITY_PRECEDES_CONSUMER", {item["code"] for item in resolver.findings})
 
+    def test_raw_break_rejects_wrong_source_swing_polarity(self):
+        bundle = make_bos_event_bundle()
+        swing = next(event for event in bundle["domain_events"]
+                     if event["envelope"]["event_id"] == "event-old-swing")
+        swing["payload"]["swing_type"] = "SWING_LOW"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("BREAK_REFERENCE_SWING_POLARITY_MISMATCH", {item["code"] for item in resolver.findings})
+
     def test_raw_break_rejects_swing_confirmed_after_break_close(self):
         bundle = make_bos_event_bundle()
         swing = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-old-swing")
