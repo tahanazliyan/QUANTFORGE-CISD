@@ -125,6 +125,8 @@ def _negative_probes() -> list[tuple[str, int, Callable[[dict[str, Any]], None]]
          lambda e: e.update(returned_bounds={"first_returned_bar_key":"2026-11-21T10:00:00Z","last_returned_bar_key":"2026-11-21T10:00:00Z"})),
         ("ValidationContext.reject_ready_with_unresolved_component", 11,
          lambda e: e["component_resolutions"][0].update(status="HASH_MISMATCH")),
+        ("ValidationContext.reject_contract_component_missing_hash", 11,
+         lambda e: e["component_resolutions"][1]["resolved_ref"].pop("content_hash")),
 
     ]
 
