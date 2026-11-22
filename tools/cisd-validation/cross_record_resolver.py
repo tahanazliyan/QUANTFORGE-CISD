@@ -6,6 +6,7 @@ import hashlib
 import json
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -78,6 +79,44 @@ EVENT_ID_FIELDS = {
 
 def _canonical(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _parse_utc(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.endswith("Z"):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value[:-1] + "+00:00")
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() != timezone.utc.utcoffset(parsed):
+        return None
+    return parsed
+
+
+def _scope_key(scope: dict[str, Any]) -> tuple[Any, ...]:
+    calendar_refs = tuple(sorted(_canonical(item) for item in scope.get("calendar_artifact_refs", [])))
+    instrument_refs = tuple(sorted(_canonical(item) for item in scope.get("instrument_specification_artifact_refs", [])))
+    return (
+        scope.get("source_feed_id"), scope.get("instrument_id"), scope.get("timeframe"),
+        scope.get("market_time_start"), scope.get("market_time_end"),
+        scope.get("interval_convention"), calendar_refs, instrument_refs,
+    )
+
+
+def _coverage_counts(ledger: dict[str, Any]) -> dict[str, int]:
+    slots = ledger.get("expected_slots", [])
+    intervals = ledger.get("non_trading_intervals", [])
+    return {
+        "expected_slot_count": len(slots),
+        "admitted_revision_count": sum(1 for item in slots if item.get("disposition") == "ADMITTED_REVISION"),
+        "missing_count": sum(1 for item in slots if item.get("disposition") == "MISSING"),
+        "unavailable_count": sum(1 for item in slots if item.get("disposition") == "UNAVAILABLE"),
+        "quarantined_count": sum(1 for item in slots if item.get("disposition") == "QUARANTINED"),
+        "unresolved_count": sum(1 for item in slots if item.get("disposition") == "UNRESOLVED"),
+        "scheduled_closure_count": sum(1 for item in intervals if item.get("disposition") == "SCHEDULED_CLOSURE"),
+        "exceptional_closure_count": sum(1 for item in intervals if item.get("disposition") == "EVIDENCED_EXCEPTIONAL_CLOSURE"),
+        "unresolved_non_trading_interval_count": sum(1 for item in intervals if item.get("disposition") == "UNRESOLVED_NON_TRADING_INTERVAL"),
+    }
 
 
 def _record_identity(collection: str, record: dict[str, Any]) -> tuple[str, str, str]:
@@ -333,6 +372,200 @@ class CrossRecordResolver:
                  "Domain event reference did not resolve by its exact declared identity and lineage.", "BLOCKER")
         return None
 
+    def _resolve_policy_list(self, refs: list[dict[str, Any]], path: str) -> None:
+        for index, reference in enumerate(refs):
+            self.resolve_policy_reference(reference, f"{path}/{index}")
+
+    def _resolve_registry_list(self, refs: list[dict[str, Any]], path: str) -> None:
+        for index, reference in enumerate(refs):
+            self.resolve_registry_reference(reference, f"{path}/{index}")
+
+    def validate_dataset_manifests(self) -> None:
+        """Reconcile manifest scope, revision index and immutable coverage ledgers."""
+        for manifest_position, manifest in enumerate(self.bundle.get("dataset_manifests", [])):
+            if not isinstance(manifest, dict):
+                continue
+            manifest_id = str(manifest.get("manifest_id", ""))
+            base = f"/dataset_manifests/{manifest_position}"
+            cutoff = _parse_utc(manifest.get("evaluation_cutoff"))
+            if cutoff is None:
+                self.add("DATASET", "MANIFEST_CUTOFF_INVALID", "DATASET_MANIFEST", manifest_id,
+                         base + "/evaluation_cutoff", "Manifest evaluation_cutoff is not a canonical UTC timestamp.")
+                continue
+
+            index_ref = manifest.get("source_revision_index_ref", {})
+            index_record = self.resolve(
+                "SOURCE_REVISION_INDEX", str(index_ref.get("index_id", "")),
+                str(index_ref.get("index_version", "")), str(index_ref.get("content_hash", "")),
+                base + "/source_revision_index_ref",
+            )
+            if index_record is None:
+                continue
+            if index_record.get("dataset_lineage_id") != manifest.get("dataset_lineage_id"):
+                self.add("DATASET", "INDEX_LINEAGE_MISMATCH", "DATASET_MANIFEST", manifest_id,
+                         base + "/source_revision_index_ref", "Manifest and Source Revision Index lineage IDs differ.")
+            if index_record.get("source_feed_id") != manifest.get("source_feed_id"):
+                self.add("DATASET", "INDEX_SOURCE_FEED_MISMATCH", "DATASET_MANIFEST", manifest_id,
+                         base + "/source_revision_index_ref", "Manifest and Source Revision Index source_feed_id differ.")
+            entries = index_record.get("entries", [])
+            if index_record.get("revision_entry_count") != len(entries):
+                self.add("DATASET", "REVISION_ENTRY_COUNT_MISMATCH", "SOURCE_REVISION_INDEX",
+                         str(index_record.get("index_id", "")), "/source_revision_indexes",
+                         "revision_entry_count does not equal the actual entries length.")
+            entry_order = [
+                (item.get("source_feed_id", ""), item.get("instrument_id", ""), item.get("timeframe", ""),
+                 item.get("bar_open_time", ""), item.get("candle_revision_id", ""))
+                for item in entries
+            ]
+            if entry_order != sorted(entry_order):
+                self.add("DATASET", "REVISION_INDEX_ORDER_INVALID", "SOURCE_REVISION_INDEX",
+                         str(index_record.get("index_id", "")), "/source_revision_indexes",
+                         "Revision index entries do not follow the frozen canonical ordering.")
+
+            self._resolve_registry_list(manifest.get("calendar_artifact_refs", []), base + "/calendar_artifact_refs")
+            self._resolve_registry_list(manifest.get("instrument_specification_artifact_refs", []), base + "/instrument_specification_artifact_refs")
+            self._resolve_policy_list(
+                [manifest.get("availability_basis_policy_ref", {}), manifest.get("source_revision_selection_policy_ref", {})],
+                base + "/policy_refs",
+            )
+            self.resolve("COVERAGE_LEDGER", str(manifest.get("coverage_ledger_ref", {}).get("ledger_id", "")),
+                         str(manifest.get("coverage_ledger_ref", {}).get("ledger_version", "")),
+                         str(manifest.get("coverage_ledger_ref", {}).get("content_hash", "")),
+                         base + "/coverage_ledger_ref")
+            for sync_position, sync_ref in enumerate(manifest.get("synchronization_evidence_refs", [])):
+                self.resolve_content_reference(sync_ref, f"{base}/synchronization_evidence_refs/{sync_position}")
+
+            scopes = manifest.get("coverage_scopes", [])
+            for scope_position, scope in enumerate(scopes):
+                scope_path = f"{base}/coverage_scopes/{scope_position}"
+                scope_key = _scope_key(scope)
+                ledger_ref = scope.get("coverage_ledger_ref", {})
+                ledger = self.resolve(
+                    "COVERAGE_LEDGER", str(ledger_ref.get("ledger_id", "")),
+                    str(ledger_ref.get("ledger_version", "")), str(ledger_ref.get("content_hash", "")),
+                    scope_path + "/coverage_ledger_ref",
+                )
+                self._resolve_registry_list(scope.get("calendar_artifact_refs", []), scope_path + "/calendar_artifact_refs")
+                self._resolve_registry_list(scope.get("instrument_specification_artifact_refs", []), scope_path + "/instrument_specification_artifact_refs")
+                if ledger is None:
+                    continue
+
+                ledger_scope = ledger.get("coverage_scope", {})
+                if _scope_key(ledger_scope) != scope_key:
+                    self.add("DATASET", "COVERAGE_SCOPE_IDENTITY_MISMATCH", "COVERAGE_LEDGER",
+                             str(ledger.get("ledger_id", "")), scope_path + "/coverage_ledger_ref",
+                             "Coverage Ledger scope identity differs from its Manifest CoverageScope.")
+                if ledger.get("expected_slot_generator_version") != scope.get("expected_slot_generator_version"):
+                    self.add("DATASET", "SLOT_GENERATOR_VERSION_MISMATCH", "COVERAGE_LEDGER",
+                             str(ledger.get("ledger_id", "")), scope_path + "/expected_slot_generator_version",
+                             "Manifest and Coverage Ledger slot-generator versions differ.")
+
+                computed = _coverage_counts(ledger)
+                ledger_counts = ledger.get("coverage_counts", {})
+                manifest_counts = scope.get("coverage_counts", {})
+                if computed != ledger_counts:
+                    self.add("DATASET", "LEDGER_COVERAGE_COUNTS_MISMATCH", "COVERAGE_LEDGER",
+                             str(ledger.get("ledger_id", "")), scope_path + "/coverage_counts",
+                             "Stored Coverage Ledger counts do not match counts recomputed from its slots and intervals.")
+                if computed != manifest_counts:
+                    self.add("DATASET", "MANIFEST_COVERAGE_COUNTS_MISMATCH", "DATASET_MANIFEST",
+                             manifest_id, scope_path + "/coverage_counts",
+                             "Manifest CoverageScope counts do not match the referenced Coverage Ledger contents.")
+
+                slots = ledger.get("expected_slots", [])
+                slot_ids = [item.get("expected_slot_id") for item in slots]
+                if len(slot_ids) != len(set(slot_ids)):
+                    self.add("DATASET", "DUPLICATE_EXPECTED_SLOT_ID", "COVERAGE_LEDGER",
+                             str(ledger.get("ledger_id", "")), scope_path,
+                             "Expected slot IDs must be unique within a ledger.")
+                admitted_slots = [item for item in slots if item.get("disposition") == "ADMITTED_REVISION"]
+                selected_entries = [
+                    item for item in entries
+                    if item.get("selection_disposition") == "SELECTED"
+                    and item.get("source_feed_id") == scope.get("source_feed_id")
+                    and item.get("instrument_id") == scope.get("instrument_id")
+                    and item.get("timeframe") == scope.get("timeframe")
+                ]
+                slot_revision_ids = [item.get("candle_revision_id") for item in admitted_slots]
+                selected_revision_ids = [item.get("candle_revision_id") for item in selected_entries]
+                if len(slot_revision_ids) != len(set(slot_revision_ids)):
+                    self.add("DATASET", "DUPLICATE_ADMITTED_SLOT_REVISION", "COVERAGE_LEDGER",
+                             str(ledger.get("ledger_id", "")), scope_path,
+                             "An admitted candle revision is assigned to more than one expected slot.")
+                if len(selected_revision_ids) != len(set(selected_revision_ids)):
+                    self.add("DATASET", "DUPLICATE_SELECTED_REVISION", "SOURCE_REVISION_INDEX",
+                             str(index_record.get("index_id", "")), scope_path,
+                             "A selected candle revision appears more than once in the index.")
+                slot_by_revision = {item.get("candle_revision_id"): item for item in admitted_slots}
+                for slot_position, slot in enumerate(admitted_slots):
+                    revision_id = slot.get("candle_revision_id")
+                    matches = [item for item in selected_entries if item.get("candle_revision_id") == revision_id]
+                    if len(matches) != 1:
+                        self.add("DATASET", "ADMITTED_SLOT_REVISION_NOT_UNIQUE", "COVERAGE_LEDGER",
+                                 str(ledger.get("ledger_id", "")), f"{scope_path}/expected_slots/{slot_position}",
+                                 "An ADMITTED_REVISION slot must map to exactly one selected revision index entry.")
+                        continue
+                    entry = matches[0]
+                    if entry.get("bar_open_time") != slot.get("bar_open_time") or entry.get("bar_close_time") != slot.get("bar_close_time"):
+                        self.add("DATASET", "SLOT_REVISION_TIME_MISMATCH", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"{scope_path}/expected_slots/{slot_position}",
+                                 "Expected slot and selected revision have different bar-open or bar-close times.")
+                for entry_position, entry in enumerate(selected_entries):
+                    revision_id = entry.get("candle_revision_id")
+                    if revision_id not in slot_by_revision:
+                        self.add("DATASET", "ORPHAN_SELECTED_REVISION", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}",
+                                 "Selected revision does not map to an ADMITTED_REVISION slot in this scope.")
+                    open_time = _parse_utc(entry.get("bar_open_time"))
+                    close_time = _parse_utc(entry.get("bar_close_time"))
+                    start_time = _parse_utc(scope.get("market_time_start"))
+                    end_time = _parse_utc(scope.get("market_time_end"))
+                    if None in (open_time, close_time, start_time, end_time) or not (start_time <= open_time < end_time and open_time < close_time <= end_time):
+                        self.add("DATASET", "SELECTED_REVISION_OUTSIDE_SCOPE", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}",
+                                 "Selected revision bar interval is not contained by the exact Manifest scope.")
+                    if entry.get("availability_basis") == "UNKNOWN":
+                        self.add("DATASET", "SELECTED_REVISION_AVAILABILITY_UNKNOWN", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}/availability_basis",
+                                 "UNKNOWN availability cannot support a selected point-in-time revision.")
+                    availability = _parse_utc(entry.get("availability_time"))
+                    if availability is None or availability > cutoff:
+                        self.add("DATASET", "SELECTED_REVISION_AFTER_CUTOFF", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}/availability_time",
+                                 "Selected revision availability is missing or later than the Manifest evaluation cutoff.")
+                    if _canonical(entry.get("calendar_artifact_ref", {})) not in {
+                        _canonical(item) for item in scope.get("calendar_artifact_refs", [])
+                    }:
+                        self.add("DATASET", "REVISION_CALENDAR_SCOPE_MISMATCH", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}/calendar_artifact_ref",
+                                 "Selected revision calendar reference is not declared by its exact scope.")
+                    if _canonical(entry.get("instrument_specification_artifact_ref", {})) not in {
+                        _canonical(item) for item in scope.get("instrument_specification_artifact_refs", [])
+                    }:
+                        self.add("DATASET", "REVISION_INSTRUMENT_SPEC_SCOPE_MISMATCH", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}/instrument_specification_artifact_ref",
+                                 "Selected revision instrument specification is not declared by its exact scope.")
+                    admission_ref = entry.get("source_admission_ref")
+                    if not isinstance(admission_ref, dict):
+                        self.add("DATASET", "SELECTED_REVISION_ADMISSION_REF_MISSING", "SOURCE_REVISION_INDEX",
+                                 str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}/source_admission_ref",
+                                 "Selected revision requires an exact Source Admission Assessment reference.", "BLOCKER")
+                    else:
+                        self.resolve_content_reference(admission_ref, f"/source_revision_indexes/entries/{entry_position}/source_admission_ref")
+
+                if ledger.get("source_data_status") == "COMPLETE" and (
+                    computed["missing_count"] or computed["unavailable_count"]
+                    or computed["quarantined_count"] or computed["unresolved_count"]
+                    or computed["admitted_revision_count"] != computed["expected_slot_count"]
+                ):
+                    self.add("DATASET", "FALSE_SOURCE_DATA_COMPLETENESS", "COVERAGE_LEDGER",
+                             str(ledger.get("ledger_id", "")), scope_path + "/source_data_status",
+                             "Ledger declares COMPLETE while its slot dispositions include unresolved or non-admitted slots.")
+                if ledger.get("accounting_status") == "COMPLETE" and computed["unresolved_non_trading_interval_count"]:
+                    self.add("DATASET", "FALSE_COVERAGE_ACCOUNTING_COMPLETENESS", "COVERAGE_LEDGER",
+                             str(ledger.get("ledger_id", "")), scope_path + "/accounting_status",
+                             "Ledger declares accounting COMPLETE with unresolved non-trading intervals.")
+
     def run(self) -> dict[str, Any]:
         self.validate_envelope()
         self.validate_records()
@@ -359,6 +592,7 @@ class CrossRecordResolver:
                 self.add("IDENTITY", "EVENT_IDENTITY_BLOCKED", "domain_events", "", "/domain_events", str(exc), "BLOCKER")
 
         self.build_indexes()
+        self.validate_dataset_manifests()
         self.findings.sort(key=lambda item: (
             item["stage"], item["code"], item["path"], item["record_type"], item["record_id"],
             _canonical(item["related_refs"]), item["message"],
