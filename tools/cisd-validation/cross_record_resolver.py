@@ -1516,6 +1516,11 @@ class CrossRecordResolver:
                 code = "FALSE_VALIDATION_CONTEXT_READY" if context.get("context_status") == "VALIDATION_CONTEXT_READY" else "VALIDATION_CONTEXT_STATUS_MISMATCH"
                 self.add("CONTEXT", code, "VALIDATION_CONTEXT", context_id, base + "/context_status",
                          f"Declared context_status {context.get('context_status')} differs from recomputed status {expected_status}.")
+            self.context_results.append({
+                "context_id": context_id,
+                "declared_status": context.get("context_status"),
+                "resolver_status": expected_status,
+            })
 
     def _validate_model_evidence_record(self, family: str, record_id: str, qualification: dict[str, Any],
                                          manifest: dict[str, Any], cutoff: str, evaluation_time: str,
@@ -1800,11 +1805,15 @@ class CrossRecordResolver:
             "resolver_id": RESOLVER_ID,
             "resolver_version": RESOLVER_VERSION,
             "overall_status": status,
+            "context_results": self.context_results,
+            "qualification_results": self.qualification_results,
             "findings": self.findings,
             "summary_counts": {
                 "collections": len(COLLECTIONS),
                 "records": sum(len(self.bundle.get(name, [])) for name in COLLECTIONS if isinstance(self.bundle.get(name), list)),
                 "indexed_records": len(self.index),
+                "context_count": len(self.context_results),
+                "qualification_count": len(self.qualification_results),
                 "exact_duplicates": sum(self.duplicates.values()),
                 "legacy_unverified_qualifications": len(self.legacy_qualifications),
                 "errors": errors,
