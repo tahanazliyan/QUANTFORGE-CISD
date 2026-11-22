@@ -6,10 +6,26 @@ param(
 $ErrorActionPreference = "Stop"
 function Invoke-Git {
     param([string[]]$GitArgs)
-    $output = & git @GitArgs 2>&1
-    $code = $LASTEXITCODE
-    if ($code -ne 0) { throw ("Git failed (" + $code + "): " + ($output -join [Environment]::NewLine)) }
-    return ($output -join [Environment]::NewLine).Trim()
+
+    # Windows PowerShell 5.1 can promote redirected native stderr records to
+    # terminating errors when ErrorActionPreference is Stop. Keep the native
+    # invocation non-terminating and make the actual Git exit code authoritative.
+    $PreviousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $output = @(& git @GitArgs 2>&1)
+        $code = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $PreviousErrorActionPreference
+    }
+
+    $outputText = ($output | ForEach-Object { $_.ToString() }) -join [Environment]::NewLine
+    if ($code -ne 0) {
+        throw ("Git failed (" + $code + "): " + $outputText)
+    }
+
+    return $outputText.Trim()
 }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "Git CLI is not installed or not available in PATH." }
 if (-not $env:APPDATA) { throw "APPDATA is unavailable; set QUANTFORGE_CISD_HOME explicitly." }
