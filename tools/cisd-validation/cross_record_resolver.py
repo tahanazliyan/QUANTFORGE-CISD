@@ -1771,6 +1771,11 @@ class CrossRecordResolver:
                 self._event_available_by(continuation, str(payload.get("evaluation_cutoff", "")), path)
                 swing_pivot_dt = _parse_utc(swing_payload.get("pivot_time"))
                 swing_confirmation_dt = _parse_utc(swing_payload.get("confirmation_time"))
+                swing_available_dt = _parse_utc(continuation.get("envelope", {}).get("availability_time"))
+                if swing_available_dt is not None and swing_confirmation_dt is not None and swing_available_dt < swing_confirmation_dt:
+                    self.add("BOS", "BOS_CONTINUATION_SWING_AVAILABLE_BEFORE_CONFIRMATION", "SWING_CONFIRMATION",
+                             str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id",
+                             "Continuation Swing event cannot be available before its confirmation time.")
                 bos_cutoff_dt = _parse_utc(payload.get("evaluation_cutoff"))
                 if (swing_pivot_dt is None or swing_confirmation_dt is None or bos_cutoff_dt is None
                     or swing_pivot_dt > bos_cutoff_dt or swing_confirmation_dt > bos_cutoff_dt):
