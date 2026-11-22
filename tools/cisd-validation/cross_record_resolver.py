@@ -461,9 +461,12 @@ class CrossRecordResolver:
         )
 
     def resolve_policy_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
+        expected_hash = reference.get("content_hash")
+        if expected_hash == "":
+            expected_hash = None
         target = self.resolve(
             "POLICY", str(reference.get("policy_id", "")), str(reference.get("policy_version", "")),
-            str(reference.get("content_hash", "")), path,
+            expected_hash, path,
         )
         if target is None:
             return None
