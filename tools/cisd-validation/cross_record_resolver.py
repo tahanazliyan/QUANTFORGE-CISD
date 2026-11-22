@@ -1313,11 +1313,39 @@ class CrossRecordResolver:
                          "MSS level and protection epoch must match the exact pre-transition snapshot.")
             instrument_id = str(pre_payload.get("instrument", {}).get("instrument_id", ""))
             timeframe = str(pre_payload.get("timeframe", ""))
-            self._validate_protected_swing(dataset_id, instrument_id, timeframe,
+            protected_swing_event = self._validate_protected_swing(dataset_id, instrument_id, timeframe,
                 str(pre_payload.get("structural_direction", "")), level_id,
                 str(payload.get("protection_epoch_id", "")), str(payload.get("evaluation_cutoff", "")),
                 path + "/protected_level_id")
             self._event_available_by(event, str(payload.get("evaluation_cutoff", "")), path)
+            break_event_id = str(payload.get("source_structural_break_event_id", ""))
+            break_event = self.by_event_id.get(break_event_id)
+            if break_event is None or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
+                self.add("PROTECTED", "MSS_SOURCE_BREAK_NOT_RESOLVED", "STRUCTURAL_BREAK", break_event_id,
+                         path + "/source_structural_break_event_id",
+                         "MSS candidate/accepted role must reference the exact StructuralBreak event.", "BLOCKER")
+            else:
+                break_payload = break_event.get("payload", {})
+                self._event_available_by(break_event, str(payload.get("evaluation_cutoff", "")), path + "/source_structural_break_event_id")
+                expected_level_type = "SWING_HIGH" if expected_pre_direction == "BEARISH" else "SWING_LOW"
+                if (break_payload.get("source_level_id") != level_id
+                    or break_payload.get("source_swing_id") != swing_id
+                    or break_payload.get("source_level_type") != expected_level_type
+                    or break_payload.get("break_direction") != payload.get("direction")
+                    or break_payload.get("instrument", {}).get("instrument_id") != instrument_id
+                    or break_payload.get("timeframe") != timeframe
+                    or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id")):
+                    self.add("PROTECTED", "MSS_SOURCE_BREAK_PROTECTED_LEVEL_MISMATCH", "STRUCTURAL_BREAK", break_event_id,
+                             path + "/source_structural_break_event_id",
+                             "StructuralBreak source level/swing/candle does not match the exact MSS evidence.")
+                break_close_dt = _parse_utc(break_payload.get("break_candle_close_time"))
+                cutoff_dt = _parse_utc(payload.get("evaluation_cutoff"))
+                swing_confirmation_dt = _parse_utc((protected_swing_event or {}).get("payload", {}).get("confirmation_time"))
+                if (break_close_dt is None or cutoff_dt is None or break_close_dt > cutoff_dt
+                    or swing_confirmation_dt is None or break_close_dt <= swing_confirmation_dt):
+                    self.add("PROTECTED", "MSS_BREAK_NOT_AFTER_PROTECTED_SWING_CONFIRMATION", "STRUCTURAL_BREAK",
+                             break_event_id, path + "/source_structural_break_event_id",
+                             "MSS break must close strictly after the exact Protected Swing confirmation and no later than the evaluation cutoff.")
             if event_type == "MSS_ROLE_ACCEPTED":
                 accepted = self._resolve_snapshot(dataset_id, str(payload.get("accepted_transition_snapshot_id", "")),
                                                   path + "/accepted_transition_snapshot_id")
@@ -1337,6 +1365,10 @@ class CrossRecordResolver:
                         self.add("PROTECTED", "MSS_ACCEPTED_TRANSITION_LINEAGE_MISMATCH", "domain_events",
                                  str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
                                  "Accepted transition must reference the exact pre-snapshot and controlling structural break.")
+                    if accepted_payload.get("evaluation_cutoff") != payload.get("evaluation_cutoff"):
+                        self.add("PROTECTED", "MSS_ACCEPTED_SNAPSHOT_CUTOFF_MISMATCH", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                                 str(payload.get("accepted_transition_snapshot_id", "")), path + "/accepted_transition_snapshot_id",
+                                 "Accepted reversal snapshot evaluation cutoff must equal the MSS role cutoff.")
                     self._event_available_by(accepted_event, str(payload.get("evaluation_cutoff", "")), path)
                 candidate = self._resolve_typed_event(dataset_id, "MSS_CANDIDATE",
                     str(payload.get("mss_candidate_id", "")), path + "/mss_candidate_id")
@@ -1349,26 +1381,6 @@ class CrossRecordResolver:
                             self.add("PROTECTED", "MSS_ACCEPTED_CANDIDATE_MISMATCH", "domain_events",
                                      str(envelope.get("event_id", "")), path + "/mss_candidate_id",
                                      f"Accepted MSS differs from its exact candidate on {field}.")
-                break_event_id = str(payload.get("source_structural_break_event_id", ""))
-                break_event = self.by_event_id.get(break_event_id)
-                if break_event is None or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
-                    self.add("PROTECTED", "MSS_SOURCE_BREAK_NOT_RESOLVED", "STRUCTURAL_BREAK", break_event_id,
-                             path + "/source_structural_break_event_id",
-                             "Accepted MSS must reference the exact StructuralBreak event.", "BLOCKER")
-                else:
-                    break_payload = break_event.get("payload", {})
-                    self._event_available_by(break_event, str(payload.get("evaluation_cutoff", "")), path + "/source_structural_break_event_id")
-                    expected_level_type = "SWING_HIGH" if expected_pre_direction == "BEARISH" else "SWING_LOW"
-                    if (break_payload.get("source_level_id") != level_id
-                        or break_payload.get("source_swing_id") != swing_id
-                        or break_payload.get("source_level_type") != expected_level_type
-                        or break_payload.get("break_direction") != payload.get("direction")
-                        or break_payload.get("instrument", {}).get("instrument_id") != instrument_id
-                        or break_payload.get("timeframe") != timeframe
-                        or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id")):
-                        self.add("PROTECTED", "MSS_SOURCE_BREAK_PROTECTED_LEVEL_MISMATCH", "STRUCTURAL_BREAK", break_event_id,
-                                 path + "/source_structural_break_event_id",
-                                 "StructuralBreak source level/swing/candle does not match the accepted MSS evidence.")
 
     def validate_contexts(self) -> None:
         request_use_counts: dict[str, int] = defaultdict(int)
