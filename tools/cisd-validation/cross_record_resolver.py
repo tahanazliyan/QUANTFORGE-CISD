@@ -1806,6 +1806,10 @@ class CrossRecordResolver:
                     self.add("BOS", "BOS_CONTROLLING_BREAK_IDENTITY_OR_DIRECTION_INVALID", "STRUCTURAL_BREAK",
                              controlling_break_id, path + "/pre_transition_snapshot_id",
                              "The controlling break must be distinct from the BOS break and preserve the active direction.")
+                if controlling_break_id not in pre_payload.get("source_break_event_ids", []):
+                    self.add("BOS", "BOS_PRE_SNAPSHOT_CONTROLLING_BREAK_NOT_IN_SOURCE_SET", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                             str(pre_payload.get("transition_snapshot_id", "")), path + "/pre_transition_snapshot_id",
+                             "The pre-BOS snapshot source-break set must contain its exact controlling break.")
                 if (controlling_payload.get("instrument", {}).get("instrument_id") != pre_payload.get("instrument", {}).get("instrument_id")
                     or controlling_payload.get("timeframe") != pre_payload.get("timeframe")):
                     self.add("BOS", "BOS_CONTROLLING_BREAK_SCOPE_MISMATCH", "STRUCTURAL_BREAK",
