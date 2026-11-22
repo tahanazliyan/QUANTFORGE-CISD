@@ -1947,10 +1947,16 @@ class CrossRecordResolver:
                 self._event_available_by(consumer, event_time_text, path + "/consuming_event_id")
 
             policy_ref = payload.get("policy_ref", {})
-            if policy_ref.get("policy_family") != "CONSUMPTION":
+            expected_policy_families = {
+                "STRUCTURAL_BREAK_REFERENCE": "BREAK_REFERENCE_SELECTOR",
+                "CONTINUATION_BOS": "CONTINUATION_SELECTOR",
+                "PROTECTED_LEVEL_REVERSAL": "PROTECTED_LEVEL_SELECTOR",
+            }
+            expected_policy_family = expected_policy_families[purpose]
+            if policy_ref.get("policy_family") != expected_policy_family:
                 self.add("CONSUMPTION", "CONSUMPTION_POLICY_FAMILY_INVALID", "CONSUMPTION_RECORDED",
                          str(envelope.get("event_id", "")), path + "/policy_ref",
-                         "ConsumptionRecorded must pin a CONSUMPTION-family policy.")
+                         f"{purpose} must pin its exact {expected_policy_family} policy family.")
             self._validate_policy_effective(policy_ref, event_time_text, path + "/policy_ref")
 
             if expected_object_type == "SWING":
