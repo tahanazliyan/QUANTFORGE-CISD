@@ -136,9 +136,9 @@ The positive smoke builder creates:
 - a Model A QUALIFIED evidence path;
 - a Model B QUALIFIED evidence path.
 
-The blocked smoke bundle verifies that an empty bundle cannot pass vacuously. The authored resolver suite contains 62 discoverable unit tests, including source-bundle/contract hashes, exact ProtectedLevel and MSS lineage, H1 projection, purpose-specific consumption lifecycle, replay-lineage isolation, delayed raw-break availability and source-Swing polarity, dependency-scoped Context status, source-event bundle dependency closure, qualification temporal ordering/requested-scope gates, C1/C2 evidence gates and adversarial fail-closed cases. The PowerShell runner requires the exact test count so undiscovered tests cannot be mistaken for a passing suite.
+The blocked smoke bundle verifies that an empty bundle cannot pass vacuously. The authored resolver suite contains 63 discoverable unit tests, including source-bundle/contract hashes, exact ProtectedLevel and MSS lineage, H1 projection, purpose-specific consumption lifecycle, replay-lineage isolation, delayed raw-break availability and source-Swing polarity, dependency-scoped Context status, source-event bundle dependency closure, qualification temporal ordering/requested-scope gates, C1/C2 evidence gates and adversarial fail-closed cases. The PowerShell runner requires the exact test count so undiscovered tests cannot be mistaken for a passing suite.
 
-The Phase 5B4 runner first re-runs the complete Phase 5B3 prerequisite chain, then executes the cross-record unit suite, positive Context/Model A/Model B smoke bundles and the expected-blocked empty bundle. ProtectedLevel and BOS/Consumption event-plane findings are evaluated before Context status is finalized.
+The Phase 5B4 runner first re-runs the complete Phase 5B3 prerequisite chain, then executes the cross-record unit suite, positive Context/Model A/Model B smoke bundles and the expected-blocked empty bundle. ProtectedLevel and BOS/Consumption event-plane findings are evaluated before Context status is finalized. Context dependency closure includes payload-level structural IDs and array-valued event references, not only EventEnvelope.event_id.
 
 ## 10. Explicit exclusions and next phase
 
