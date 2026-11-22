@@ -122,6 +122,7 @@ No status is an execution authorization.
 - tools/cisd-validation/cross_record_blocked_smoke_bundle.json
 - tools/cisd-validation/test_cross_record_resolver.py
 - tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1
+- tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1
 
 The positive smoke builder creates:
 - a fully linked READY Validation Context;
