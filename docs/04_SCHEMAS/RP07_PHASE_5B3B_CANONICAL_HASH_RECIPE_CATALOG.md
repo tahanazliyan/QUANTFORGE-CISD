@@ -142,7 +142,7 @@ Include:
 - `returned_bounds`, `expected_count`, `returned_count`, `missing_ranges`;
 - `readiness_outcome`, `reason_codes`, `assessment_time`, `validator_version`.
 
-Exclude `synchronization_hash_recipe_version`, `content_hash`, `recorded_at`.
+Exclude `synchronization_hash_recipe_version`, `content_hash`, `recorded_at`. Its revision snapshot reference is upstream evidence; Source Admission carries only the typed synchronization record ID, not its content hash, so the index/admission/synchronization hash dependency graph remains acyclic.
 
 ### 4.9 Validation Context Request
 
@@ -165,7 +165,7 @@ Include:
 - `source_revision_index_ref`, `coverage_ledger_refs`, `source_admission_evidence_refs`, `source_synchronization_evidence_refs`, `rp06_evidence_refs`;
 - `specialist_id`, `consumer_profile_id`, `required_invariant_ids`, `component_resolutions`, `context_status`.
 
-Exclude `context_hash_recipe_version`, `content_hash`, `recorded_at`.
+Exclude `context_hash_recipe_version`, `content_hash`, `recorded_at`. A Validation Context must not include itself or a downstream ModelQualification in its RP-06 evidence references; RP-06 references are exact RP-06 DomainEvent IDs.
 
 ### 4.11 New ModelQualification
 
