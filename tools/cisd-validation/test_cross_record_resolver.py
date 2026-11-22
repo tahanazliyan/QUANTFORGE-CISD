@@ -527,6 +527,9 @@ def make_mss_event_bundle():
 
 
 class CrossRecordResolverDomainTests(unittest.TestCase):
+    def make_resolver(self, bundle=None):
+        return CrossRecordResolver(bundle or empty_bundle(), {}, {})
+
     def test_active_protected_level_resolves_to_exact_swing_alias(self):
         resolver = self.make_resolver(make_mss_event_bundle())
         resolver.build_indexes()
