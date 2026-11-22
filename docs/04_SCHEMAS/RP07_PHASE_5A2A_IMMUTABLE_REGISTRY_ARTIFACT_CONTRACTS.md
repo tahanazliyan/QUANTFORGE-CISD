@@ -234,7 +234,7 @@ At minimum, these families remain distinct:
 - `FRESHNESS`;
 - `AVAILABILITY_ASSUMPTION`;
 - `CONSUMER_ELIGIBILITY`;
-- `SOURCE_REVISION_SELECTION`.
+- `SOURCE_REVISION_SELECTION`;\n- `MODEL_QUALIFICATION` — a distinct policy family for versioned Model A/B/C1/C2 qualification criteria and evidence gates.
 
 One artifact MUST NOT silently serve as multiple selector families. Cross-family reuse requires an explicit canonical decision, not matching parameter values.
 
