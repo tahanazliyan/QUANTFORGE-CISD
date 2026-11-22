@@ -512,6 +512,8 @@ class CrossRecordResolver:
                     and item.get("source_feed_id") == scope.get("source_feed_id")
                     and item.get("instrument_id") == scope.get("instrument_id")
                     and item.get("timeframe") == scope.get("timeframe")
+                    and scope.get("market_time_start") <= item.get("bar_open_time", "")
+                    and item.get("bar_open_time", "") < scope.get("market_time_end")
                 ]
                 slot_revision_ids = [item.get("candle_revision_id") for item in admitted_slots]
                 selected_revision_ids = [item.get("candle_revision_id") for item in selected_entries]
