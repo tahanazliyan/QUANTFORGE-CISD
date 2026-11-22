@@ -812,6 +812,154 @@
         "content_hash": "8888888888888888888888888888888888888888888888888888888888888888",
         "recorded_at": "2026-11-22T10:00:00Z"
       }
+    },
+    {
+      "case_id": "SourceAdmissionAssessment.pending_unknown.valid",
+      "record_type": "SourceAdmissionAssessment",
+      "record": {
+        "assessment_id": "admission-pending-unknown",
+        "record_schema_version": "1.0.0",
+        "admission_hash_recipe_version": "1.0.0",
+        "observation_refs": [
+          {
+            "record_type": "SOURCE_OBSERVATION",
+            "record_id": "obs-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "source_revision_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "revision-test"
+        },
+        "source_feed_id": "feed-test",
+        "source_lineage_id": "source-lineage-test",
+        "instrument_id": "instrument-test",
+        "timeframe": "M5",
+        "bar_key": {
+          "raw_timestamp": "2026-11-20T00:00:00Z",
+          "time_basis": "UTC",
+          "timestamp_precision": "SECOND",
+          "normalized_bar_open_time": "2026-11-20T00:00:00Z"
+        },
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "instrument_specification_artifact_ref": {
+          "artifact_type": "INSTRUMENT_SPECIFICATION",
+          "artifact_id": "instrument-spec-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_admission_policy_ref": {
+          "policy_id": "source-admission-test",
+          "policy_version": "1.0.0",
+          "policy_family": "SOURCE_ADMISSION",
+          "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "availability_basis": "UNKNOWN",
+        "market_bar_closure_outcome": "UNKNOWN",
+        "source_finality_class": "UNPROVEN",
+        "finality_outcome": "FINALITY_UNKNOWN",
+        "synchronization_assessment_ref": {
+          "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+          "record_id": "sync-test"
+        },
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "decision": "PENDING",
+        "reason_codes": [
+          "AVAILABILITY_UNKNOWN",
+          "SOURCE_FINALITY_UNPROVEN"
+        ],
+        "validator_version": "admission-validator-1.0.0",
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceAdmissionAssessment.simulated_bar_close.valid",
+      "record_type": "SourceAdmissionAssessment",
+      "record": {
+        "assessment_id": "admission-simulated-valid",
+        "record_schema_version": "1.0.0",
+        "admission_hash_recipe_version": "1.0.0",
+        "observation_refs": [
+          {
+            "record_type": "SOURCE_OBSERVATION",
+            "record_id": "obs-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "source_revision_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "revision-test"
+        },
+        "source_feed_id": "feed-test",
+        "source_lineage_id": "source-lineage-test",
+        "instrument_id": "instrument-test",
+        "timeframe": "M5",
+        "bar_key": {
+          "raw_timestamp": "2026-11-20T00:00:00Z",
+          "time_basis": "UTC",
+          "timestamp_precision": "SECOND",
+          "normalized_bar_open_time": "2026-11-20T00:00:00Z"
+        },
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "instrument_specification_artifact_ref": {
+          "artifact_type": "INSTRUMENT_SPECIFICATION",
+          "artifact_id": "instrument-spec-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_admission_policy_ref": {
+          "policy_id": "source-admission-test",
+          "policy_version": "1.0.0",
+          "policy_family": "SOURCE_ADMISSION",
+          "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "availability_basis": "SIMULATED_BAR_CLOSE",
+        "availability_time": "2026-11-20T00:05:00Z",
+        "market_bar_closure_outcome": "CLOSED",
+        "source_finality_class": "APPROVED_ADAPTER_RULE",
+        "finality_outcome": "FINALITY_ESTABLISHED",
+        "synchronization_assessment_ref": {
+          "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+          "record_id": "sync-test"
+        },
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "decision": "ADMITTED",
+        "reason_codes": [],
+        "validator_version": "admission-validator-1.0.0",
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recorded_at": "2026-11-22T10:00:00Z",
+        "availability_assumption_policy_ref": {
+          "policy_id": "availability-test",
+          "policy_version": "1.0.0",
+          "policy_family": "AVAILABILITY_ASSUMPTION",
+          "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
     }
   ]
 }
