@@ -887,8 +887,8 @@ class CrossRecordResolver:
 
         profile_ref = admission.get("source_capability_profile_ref", {})
         profile = self.resolve_profile_reference(profile_ref, path + "/source_capability_profile_ref")
-        self.resolve_registry_reference(admission.get("calendar_artifact_ref", {}), path + "/calendar_artifact_ref")
-        self.resolve_registry_reference(admission.get("instrument_specification_artifact_ref", {}), path + "/instrument_specification_artifact_ref")
+        calendar_artifact = self.resolve_registry_reference(admission.get("calendar_artifact_ref", {}), path + "/calendar_artifact_ref")
+        instrument_specification = self.resolve_registry_reference(admission.get("instrument_specification_artifact_ref", {}), path + "/instrument_specification_artifact_ref")
         self._validate_policy_effective(admission.get("source_admission_policy_ref", {}), admission.get("evaluation_cutoff", ""), path + "/source_admission_policy_ref")
         if admission.get("source_admission_policy_ref", {}).get("policy_family") != "SOURCE_ADMISSION":
             self.add("SOURCE", "SOURCE_ADMISSION_POLICY_FAMILY_INVALID", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
@@ -979,6 +979,23 @@ class CrossRecordResolver:
                 self.add("SOURCE", "SOURCE_REVISION_INSTRUMENT_MISMATCH", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
                          "Source revision instrument_id differs from admission.")
+            calendar_reference = payload.get("calendar_reference", {})
+            if calendar_artifact is not None and (
+                calendar_reference.get("calendar_id") != calendar_artifact.get("artifact_id")
+                or calendar_reference.get("calendar_version") != calendar_artifact.get("artifact_version")
+            ):
+                self.add("SOURCE", "SOURCE_REVISION_CALENDAR_REFERENCE_MISMATCH", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/source_revision_ref/calendar_reference",
+                         "Source revision must identify the exact Calendar Artifact version used by admission.")
+            specification_snapshot = payload.get("instrument_specification_snapshot", {})
+            specification_body = (instrument_specification or {}).get("artifact_body", {})
+            if instrument_specification is not None and (
+                specification_snapshot.get("specification_version") != specification_body.get("specification_version")
+                or specification_snapshot.get("tick_size") != specification_body.get("tick_size")
+            ):
+                self.add("SOURCE", "SOURCE_REVISION_INSTRUMENT_SPECIFICATION_MISMATCH", "SOURCE_CANDLE_REVISION",
+                         str(revision_ref.get("record_id", "")), path + "/source_revision_ref/instrument_specification_snapshot",
+                         "Source revision must preserve the exact historical Instrument Specification version and tick size.")
             if (payload.get("candle_revision_id") != entry.get("candle_revision_id")
                 or payload.get("content_hash") != entry.get("content_hash")
                 or not _revision_identity_matches(payload.get("source_revision_identity"), entry.get("source_revision_identity"))):
