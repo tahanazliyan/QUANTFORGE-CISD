@@ -250,6 +250,14 @@
         },
         "parent_setup_id": {
           "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
         }
       }
     },
@@ -407,6 +415,14 @@
         },
         "parent_setup_id": {
           "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
         }
       }
     },
@@ -465,6 +481,18 @@
         },
         "qualified": {
           "type": "boolean"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; candle_id remains a source-specific reference."
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe",
+          "description": "Exact timeframe of the displacement evidence."
         }
       }
     },
@@ -539,6 +567,14 @@
         },
         "parent_setup_id": {
           "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
         }
       }
     },
@@ -592,6 +628,18 @@
         },
         "source_break_event_id": {
           "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this bias snapshot."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
+        },
+        "structural_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId",
+          "description": "Exact StructuralTransitionSnapshot payload ID projected by this H1 bias snapshot."
         }
       }
     },
