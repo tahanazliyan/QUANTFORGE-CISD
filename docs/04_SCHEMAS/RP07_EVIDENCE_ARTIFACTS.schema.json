@@ -274,10 +274,7 @@
             "SOURCE_CAPABILITY_PROFILE",
             "SOURCE_REVISION_INDEX",
             "COVERAGE_LEDGER",
-            "DATASET_MANIFEST",
-            "VALIDATION_CONTEXT_REQUEST",
-            "VALIDATION_CONTEXT",
-            "MODEL_QUALIFICATION"
+            "DATASET_MANIFEST"
           ]
         },
         "record_id": {
@@ -991,7 +988,7 @@
           "$ref": "#/$defs/CanonicalUtcTimestamp"
         },
         "source_admission_ref": {
-          "$ref": "#/$defs/SourceEvidenceReference"
+          "$ref": "#/$defs/AdmissionAssessmentReference"
         },
         "selection_disposition": {
           "type": "string",
@@ -1435,12 +1432,12 @@
         "observation_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/SourceEvidenceReference"
+            "$ref": "#/$defs/ObservationEvidenceReference"
           },
           "minItems": 1
         },
         "source_revision_ref": {
-          "$ref": "#/$defs/RecordReference"
+          "$ref": "#/$defs/SourceCandleRevisionReference"
         },
         "source_feed_id": {
           "$ref": "#/$defs/Identifier"
@@ -1476,7 +1473,7 @@
           "$ref": "#/$defs/CanonicalUtcTimestamp"
         },
         "receipt_evidence_ref": {
-          "$ref": "#/$defs/SourceEvidenceReference"
+          "$ref": "#/$defs/ObservationEvidenceReference"
         },
         "market_bar_closure_outcome": {
           "type": "string",
@@ -2054,26 +2051,7 @@
           ]
         },
         "resolved_ref": {
-          "oneOf": [
-            {
-              "$ref": "#/$defs/RegistryArtifactReference"
-            },
-            {
-              "$ref": "#/$defs/PolicyArtifactReference"
-            },
-            {
-              "$ref": "#/$defs/DatasetManifestReference"
-            },
-            {
-              "$ref": "#/$defs/SourceRevisionIndexReference"
-            },
-            {
-              "$ref": "#/$defs/CoverageLedgerReference"
-            },
-            {
-              "$ref": "#/$defs/SourceEvidenceReference"
-            }
-          ]
+          "$ref": "#/$defs/ContextComponentReference"
         },
         "reason_codes": {
           "type": "array",
@@ -2180,19 +2158,19 @@
         "source_admission_evidence_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/SourceEvidenceReference"
+            "$ref": "#/$defs/AdmissionAssessmentReference"
           }
         },
         "source_synchronization_evidence_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/SourceEvidenceReference"
+            "$ref": "#/$defs/SynchronizationAssessmentReference"
           }
         },
         "rp06_evidence_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/SourceEvidenceReference"
+            "$ref": "#/$defs/RP06EventReference"
           }
         },
         "specialist_id": {
@@ -2423,7 +2401,7 @@
         "synchronization_evidence_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/SourceEvidenceReference"
+            "$ref": "#/$defs/SynchronizationAssessmentReference"
           },
           "minItems": 1
         },
@@ -3136,6 +3114,205 @@
         "coverage_counts"
       ],
       "additionalProperties": false
+    },
+    "ObservationEvidenceReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_OBSERVATION"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "AdmissionAssessmentReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_ADMISSION_ASSESSMENT"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SynchronizationAssessmentReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_SYNCHRONIZATION_ASSESSMENT"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceCandleRevisionReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_CANDLE_REVISION"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "RP06EventReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "LIFECYCLE_TRANSITION",
+            "FRESHNESS_ASSESSMENT",
+            "CONSUMER_ELIGIBILITY_DECISION",
+            "DEPENDENCY_EDGE_RECORDED",
+            "INVALIDATION_RECORDED",
+            "REEVALUATION_RECORDED",
+            "REPLAY_MANIFEST"
+          ]
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "DomainEventReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "SOURCE_CANDLE_REVISION",
+            "SOURCE_CORRECTION",
+            "SWING_CONFIRMATION",
+            "STRUCTURAL_BREAK",
+            "STRUCTURAL_TRANSITION_SNAPSHOT",
+            "BOS_ROLE",
+            "MSS_CANDIDATE",
+            "MSS_ROLE_ACCEPTED",
+            "CONSUMPTION_RECORDED",
+            "LIFECYCLE_TRANSITION",
+            "FRESHNESS_ASSESSMENT",
+            "CONSUMER_ELIGIBILITY_DECISION",
+            "DEPENDENCY_EDGE_RECORDED",
+            "INVALIDATION_RECORDED",
+            "REEVALUATION_RECORDED",
+            "REPLAY_MANIFEST"
+          ]
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "ModelQualificationReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "MODEL_QUALIFICATION"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "ContextComponentReference": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RegistryArtifactReference"
+        },
+        {
+          "$ref": "#/$defs/PolicyArtifactReference"
+        },
+        {
+          "$ref": "#/$defs/DatasetManifestReference"
+        },
+        {
+          "$ref": "#/$defs/SourceRevisionIndexReference"
+        },
+        {
+          "$ref": "#/$defs/CoverageLedgerReference"
+        },
+        {
+          "$ref": "#/$defs/SourceCapabilityProfileReference"
+        },
+        {
+          "$ref": "#/$defs/SourceEvidenceReference"
+        },
+        {
+          "$ref": "#/$defs/DomainEventReference"
+        }
+      ]
     }
   }
 }
