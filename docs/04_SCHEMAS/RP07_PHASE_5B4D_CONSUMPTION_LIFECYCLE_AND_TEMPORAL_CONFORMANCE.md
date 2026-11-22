@@ -63,6 +63,7 @@ For `STRUCTURAL_BREAK_REFERENCE`:
 - The source Swing must match the exact source-level identity, instrument and timeframe; its polarity must agree with the break direction.
 - Swing confirmation must be no later than the break candle close.
 - The Swing must be available no later than the StructuralBreak event's own availability time.
+- The StructuralBreak event availability must not precede its exact break_candle_close_time; it may be later.
 - The ConsumptionRecorded availability time must not precede the StructuralBreak availability time.
 
 The bar close is a market-time fact, not proof that a provider had delivered the final bar by that instant. Therefore, a legitimate observed-receipt-based StructuralBreak and its consumption record may become available after `break_candle_close_time`. The resolver MUST NOT reject that evidence merely because its availability timestamp is later than the market event time.
@@ -105,7 +106,7 @@ The Phase 5B-4 unit suite includes explicit tests for:
 11. Rejection of a raw break whose source Swing polarity disagrees with the break direction.
 12. Rejection of a pending MSS candidate whose exact source StructuralBreak cannot be resolved.
 
-The local runner additionally requires the exact expected unit-test count of 58; a successful `unittest` exit code with undiscovered test methods is insufficient.
+The local runner additionally requires the exact expected unit-test count of 59; a successful `unittest` exit code with undiscovered test methods is insufficient.
 
 ## 7. Acceptance boundary
 
