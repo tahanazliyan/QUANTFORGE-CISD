@@ -265,7 +265,7 @@ if ($ControlUpdate.ExitCode -ne 0) {
 $Report.Add("")
 $Report.Add("VALIDATED_COMMIT: $GitCommit")
 $Report.Add("RESULT: PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED")
-$Report.Add("NOTE: This validates the deterministic Context resolver path and fail-closed behavior. It does not authorize specialist qualification or trading.")
+$Report.Add("NOTE: Model A/B VERIFIED statuses apply only to deterministic smoke fixtures. They do not authorize specialist promotion, AutoTrading or live execution.")
 
 $Final = $Report -join [Environment]::NewLine
 $Final | Write-Host
