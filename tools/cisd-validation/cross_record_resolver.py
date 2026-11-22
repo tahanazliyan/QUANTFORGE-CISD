@@ -1230,6 +1230,15 @@ class CrossRecordResolver:
         if swing.get("instrument", {}).get("instrument_id") != instrument_id or swing.get("timeframe") != timeframe:
             self.add("PROTECTED", "PROTECTED_SWING_SCOPE_MISMATCH", "SWING_CONFIRMATION", protected_level_id, path,
                      "Protected Swing instrument/timeframe differs from the active StructuralTransitionSnapshot.")
+        cutoff_dt = _parse_utc(cutoff)
+        pivot_dt = _parse_utc(swing.get("pivot_time"))
+        confirmation_dt = _parse_utc(swing.get("confirmation_time"))
+        if cutoff_dt is None or pivot_dt is None or confirmation_dt is None or pivot_dt > cutoff_dt or confirmation_dt > cutoff_dt:
+            self.add("PROTECTED", "PROTECTED_SWING_AFTER_CUTOFF", "SWING_CONFIRMATION", protected_level_id, path,
+                     "Protected Swing pivot and confirmation times must both be at or before the exact evaluation cutoff.")
+        if pivot_dt is not None and confirmation_dt is not None and confirmation_dt < pivot_dt:
+            self.add("PROTECTED", "PROTECTED_SWING_CONFIRMATION_PRECEDES_PIVOT", "SWING_CONFIRMATION", protected_level_id, path,
+                     "Swing confirmation cannot precede its pivot time.")
         self._event_available_by(swing_event, cutoff, path)
         return swing_event
 
