@@ -433,6 +433,53 @@ class CrossRecordResolver:
                  "BLOCKER" if not candidates else "ERROR")
         return None
 
+    def _validate_artifact_effective_scope(self, artifact: dict[str, Any], at_time: str,
+                                           source_feed_id: str, instrument_id: str,
+                                           timeframe: str, path: str) -> None:
+        effective_from = _parse_utc(artifact.get("effective_from"))
+        effective_to = _parse_utc(artifact.get("effective_to")) if artifact.get("effective_to") else None
+        instant = _parse_utc(at_time)
+        if instant is None or effective_from is None or instant < effective_from or (effective_to is not None and instant >= effective_to):
+            self.add("REGISTRY", "ARTIFACT_OUT_OF_EFFECTIVE_RANGE", "REGISTRY_ARTIFACT",
+                     str(artifact.get("artifact_id", "")), path,
+                     "Registry artifact is not effective at the exact source bar time.", "BLOCKER")
+        scope = artifact.get("scope", {})
+        if scope.get("source_feed_id") and scope.get("source_feed_id") != source_feed_id:
+            self.add("REGISTRY", "ARTIFACT_SOURCE_FEED_SCOPE_MISMATCH", "REGISTRY_ARTIFACT",
+                     str(artifact.get("artifact_id", "")), path, "Registry artifact scope excludes this source feed.")
+        if scope.get("source_feed_ids") and source_feed_id not in scope.get("source_feed_ids", []):
+            self.add("REGISTRY", "ARTIFACT_SOURCE_FEED_SCOPE_MISMATCH", "REGISTRY_ARTIFACT",
+                     str(artifact.get("artifact_id", "")), path, "Registry artifact scope excludes this source feed.")
+        if scope.get("instrument_ids") and instrument_id not in scope.get("instrument_ids", []):
+            self.add("REGISTRY", "ARTIFACT_INSTRUMENT_SCOPE_MISMATCH", "REGISTRY_ARTIFACT",
+                     str(artifact.get("artifact_id", "")), path, "Registry artifact scope excludes this instrument.")
+        if scope.get("timeframes") and timeframe not in scope.get("timeframes", []):
+            self.add("REGISTRY", "ARTIFACT_TIMEFRAME_SCOPE_MISMATCH", "REGISTRY_ARTIFACT",
+                     str(artifact.get("artifact_id", "")), path, "Registry artifact scope excludes this timeframe.")
+        if artifact.get("artifact_type") == "INSTRUMENT_SPECIFICATION":
+            if artifact.get("artifact_body", {}).get("instrument_id") != instrument_id:
+                self.add("REGISTRY", "INSTRUMENT_SPECIFICATION_ID_MISMATCH", "REGISTRY_ARTIFACT",
+                         str(artifact.get("artifact_id", "")), path,
+                         "Instrument Specification body instrument_id differs from the selected source instrument.")
+        if artifact.get("artifact_type") == "CALENDAR":
+            schedules = artifact.get("artifact_body", {}).get("timeframe_schedules", [])
+            if timeframe not in [item.get("timeframe") for item in schedules]:
+                self.add("REGISTRY", "CALENDAR_TIMEFRAME_SCHEDULE_MISSING", "REGISTRY_ARTIFACT",
+                         str(artifact.get("artifact_id", "")), path,
+                         "Calendar artifact does not declare a schedule for the selected timeframe.")
+
+    def _validate_policy_effective(self, reference: dict[str, Any], at_time: str, path: str) -> None:
+        artifact = self.resolve_policy_reference(reference, path)
+        if artifact is None:
+            return
+        instant = _parse_utc(at_time)
+        start = _parse_utc(artifact.get("effective_from"))
+        end = _parse_utc(artifact.get("effective_to")) if artifact.get("effective_to") else None
+        if instant is None or start is None or instant < start or (end is not None and instant >= end):
+            self.add("REGISTRY", "POLICY_OUT_OF_EFFECTIVE_RANGE", "POLICY",
+                     str(reference.get("policy_id", "")), path,
+                     "Policy artifact is not effective at the exact evaluation cutoff.", "BLOCKER")
+
     def _resolve_policy_list(self, refs: list[dict[str, Any]], path: str) -> None:
         for index, reference in enumerate(refs):
             self.resolve_policy_reference(reference, f"{path}/{index}")
@@ -488,10 +535,8 @@ class CrossRecordResolver:
 
             self._resolve_registry_list(manifest.get("calendar_artifact_refs", []), base + "/calendar_artifact_refs")
             self._resolve_registry_list(manifest.get("instrument_specification_artifact_refs", []), base + "/instrument_specification_artifact_refs")
-            self._resolve_policy_list(
-                [manifest.get("availability_basis_policy_ref", {}), manifest.get("source_revision_selection_policy_ref", {})],
-                base + "/policy_refs",
-            )
+            self._validate_policy_effective(manifest.get("availability_basis_policy_ref", {}), manifest.get("evaluation_cutoff", ""), base + "/availability_basis_policy_ref")
+            self._validate_policy_effective(manifest.get("source_revision_selection_policy_ref", {}), manifest.get("evaluation_cutoff", ""), base + "/source_revision_selection_policy_ref")
             self.resolve("COVERAGE_LEDGER", str(manifest.get("coverage_ledger_ref", {}).get("ledger_id", "")),
                          str(manifest.get("coverage_ledger_ref", {}).get("ledger_version", "")),
                          str(manifest.get("coverage_ledger_ref", {}).get("content_hash", "")),
@@ -503,6 +548,11 @@ class CrossRecordResolver:
             for scope_position, scope in enumerate(scopes):
                 scope_path = f"{base}/coverage_scopes/{scope_position}"
                 scope_key = _scope_key(scope)
+                scope_start = _parse_utc(scope.get("market_time_start"))
+                scope_end = _parse_utc(scope.get("market_time_end"))
+                if scope_start is None or scope_end is None or scope_start >= scope_end:
+                    self.add("DATASET", "COVERAGE_SCOPE_INTERVAL_INVALID", "DATASET_MANIFEST", manifest_id,
+                             scope_path, "Coverage scope must be a non-empty canonical UTC half-open interval.")
                 ledger_ref = scope.get("coverage_ledger_ref", {})
                 ledger = self.resolve(
                     "COVERAGE_LEDGER", str(ledger_ref.get("ledger_id", "")),
@@ -611,6 +661,18 @@ class CrossRecordResolver:
                         self.add("DATASET", "REVISION_INSTRUMENT_SPEC_SCOPE_MISMATCH", "SOURCE_REVISION_INDEX",
                                  str(index_record.get("index_id", "")), f"/source_revision_indexes/entries/{entry_position}/instrument_specification_artifact_ref",
                                  "Selected revision instrument specification is not declared by its exact scope.")
+                    calendar_artifact = self.resolve_registry_reference(entry.get("calendar_artifact_ref", {}),
+                        f"/source_revision_indexes/entries/{entry_position}/calendar_artifact_ref")
+                    if calendar_artifact is not None:
+                        self._validate_artifact_effective_scope(calendar_artifact, entry.get("bar_open_time", ""),
+                            str(entry.get("source_feed_id", "")), str(entry.get("instrument_id", "")),
+                            str(entry.get("timeframe", "")), f"/source_revision_indexes/entries/{entry_position}/calendar_artifact_ref")
+                    instrument_artifact = self.resolve_registry_reference(entry.get("instrument_specification_artifact_ref", {}),
+                        f"/source_revision_indexes/entries/{entry_position}/instrument_specification_artifact_ref")
+                    if instrument_artifact is not None:
+                        self._validate_artifact_effective_scope(instrument_artifact, entry.get("bar_open_time", ""),
+                            str(entry.get("source_feed_id", "")), str(entry.get("instrument_id", "")),
+                            str(entry.get("timeframe", "")), f"/source_revision_indexes/entries/{entry_position}/instrument_specification_artifact_ref")
                     admission_ref = entry.get("source_admission_ref")
                     if not isinstance(admission_ref, dict):
                         self.add("DATASET", "SELECTED_REVISION_ADMISSION_REF_MISSING", "SOURCE_REVISION_INDEX",
