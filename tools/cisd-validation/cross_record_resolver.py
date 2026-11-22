@@ -663,6 +663,23 @@ class CrossRecordResolver:
                 self.add("SOURCE", "CAPABILITY_PROFILE_TIMEFRAME_UNSUPPORTED", "SOURCE_CAPABILITY_PROFILE",
                          str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
                          "Capability profile does not declare support for the admitted timeframe.")
+            applicability = profile.get("applicability_scope", {})
+            if applicability.get("source_feed_id") and applicability.get("source_feed_id") != admission.get("source_feed_id"):
+                self.add("SOURCE", "CAPABILITY_PROFILE_FEED_SCOPE_MISMATCH", "SOURCE_CAPABILITY_PROFILE",
+                         str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
+                         "Capability profile applicability scope excludes this source feed.")
+            if applicability.get("source_feed_ids") and admission.get("source_feed_id") not in applicability.get("source_feed_ids", []):
+                self.add("SOURCE", "CAPABILITY_PROFILE_FEED_SCOPE_MISMATCH", "SOURCE_CAPABILITY_PROFILE",
+                         str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
+                         "Capability profile applicability scope excludes this source feed.")
+            if applicability.get("instrument_ids") and admission.get("instrument_id") not in applicability.get("instrument_ids", []):
+                self.add("SOURCE", "CAPABILITY_PROFILE_INSTRUMENT_SCOPE_MISMATCH", "SOURCE_CAPABILITY_PROFILE",
+                         str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
+                         "Capability profile applicability scope excludes this instrument.")
+            if applicability.get("timeframes") and admission.get("timeframe") not in applicability.get("timeframes", []):
+                self.add("SOURCE", "CAPABILITY_PROFILE_TIMEFRAME_SCOPE_MISMATCH", "SOURCE_CAPABILITY_PROFILE",
+                         str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
+                         "Capability profile applicability scope excludes this timeframe.")
             if admission.get("source_finality_class") not in profile.get("finality_evidence_classes", []):
                 self.add("SOURCE", "CAPABILITY_PROFILE_FINALITY_UNSUPPORTED", "SOURCE_CAPABILITY_PROFILE",
                          str(profile.get("profile_id", "")), path + "/source_finality_class",
@@ -674,7 +691,7 @@ class CrossRecordResolver:
             if observation is None:
                 continue
             observation_targets.append(observation)
-            for field in ("source_feed_id", "source_adapter_id", "source_adapter_version", "instrument_id", "timeframe"):
+            for field in ("source_feed_id", "source_adapter_id", "source_adapter_version", "instrument_id", "timeframe", "bar_key"):
                 if observation.get(field) != admission.get(field):
                     self.add("SOURCE", "OBSERVATION_ADMISSION_SCOPE_MISMATCH", "SOURCE_OBSERVATION",
                              str(observation.get("observation_id", "")), f"{path}/observation_refs/{observation_position}/{field}",
@@ -717,10 +734,10 @@ class CrossRecordResolver:
                 self.add("SOURCE", "SOURCE_REVISION_INSTRUMENT_MISMATCH", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
                          "Source revision instrument_id differs from admission.")
-            if payload.get("candle_revision_id") != entry.get("candle_revision_id") or payload.get("content_hash") != entry.get("content_hash"):
+            if payload.get("candle_revision_id") != entry.get("candle_revision_id") or payload.get("content_hash") != entry.get("content_hash") or payload.get("source_revision_identity") != entry.get("source_revision_identity"):
                 self.add("SOURCE", "SOURCE_REVISION_IDENTITY_MISMATCH", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
-                         "Source revision ID or candle content hash differs from the selected index entry.")
+                         "Source revision ID, source revision identity or candle content hash differs from the selected index entry.")
             if envelope.get("availability_basis") != admission.get("availability_basis"):
                 self.add("SOURCE", "SOURCE_REVISION_AVAILABILITY_BASIS_MISMATCH", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/availability_basis",
@@ -817,6 +834,17 @@ class CrossRecordResolver:
                 self.add("SOURCE", "SYNCHRONIZATION_READY_COUNT_MISMATCH", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
                          str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref",
                          "READY_FOR_SCOPE requires expected_count to equal returned_count.")
+            manifest_sync_refs = manifest.get("synchronization_evidence_refs", [])
+            matching_sync_refs = [
+                item for item in manifest_sync_refs
+                if item.get("record_type") == "SOURCE_SYNCHRONIZATION_ASSESSMENT"
+                and item.get("record_id") == sync.get("assessment_id")
+                and item.get("content_hash") == sync.get("content_hash")
+            ]
+            if len(matching_sync_refs) != 1:
+                self.add("SOURCE", "SYNCHRONIZATION_NOT_DECLARED_BY_MANIFEST", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref",
+                         "Exact synchronization evidence must be declared by the owning Dataset Manifest.")
 
     def validate_source_evidence(self) -> None:
         visited: set[tuple[str, str]] = set()
