@@ -67,7 +67,7 @@ if ($GitHead.ExitCode -ne 0 -or $GitHead.Output.Trim() -notmatch "^[0-9a-fA-F]{4
 if ($GitStatus.ExitCode -ne 0 -or -not [string]::IsNullOrWhiteSpace($GitStatus.Output)) {
     throw "Working tree must be clean before Phase 5B4 validation. Review: $($GitStatus.Output)"
 }
-$GitCommit = $GitHead.Output.Trim().ToLowerInvariant()
+$InitialGitCommit = $GitHead.Output.Trim().ToLowerInvariant()
 foreach ($Path in @($Phase5B3Runner, $Resolver, $Builder, $BlockedBundle, $ControlDocUpdater)) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         throw "Required Phase 5B4 file not found: $Path"
@@ -98,6 +98,32 @@ if ($Phase5B3.ExitCode -ne 0 -or $Phase5B3.Output -notmatch "PHASE5B3_VALIDATION
     try { Set-Clipboard -Value $Final } catch {}
     exit 1
 }
+
+# Phase 5B3 may have fast-forwarded the development branch during its safe
+# synchronization. Re-resolve the exact commit that the following Phase 5B4
+# tests will execute, and reject any unexpected branch or working-tree change.
+$GitBranchAfterPrerequisite = Invoke-NativeCapture { & git -C $Repo branch --show-current }
+$GitHeadAfterPrerequisite = Invoke-NativeCapture { & git -C $Repo rev-parse HEAD }
+$GitStatusAfterPrerequisite = Invoke-NativeCapture { & git -C $Repo status --porcelain }
+if ($GitBranchAfterPrerequisite.ExitCode -ne 0 -or
+    $GitBranchAfterPrerequisite.Output.Trim() -ne "assistant/direct-development" -or
+    $GitHeadAfterPrerequisite.ExitCode -ne 0 -or
+    $GitHeadAfterPrerequisite.Output.Trim() -notmatch "^[0-9a-fA-F]{40}$" -or
+    $GitStatusAfterPrerequisite.ExitCode -ne 0 -or
+    -not [string]::IsNullOrWhiteSpace($GitStatusAfterPrerequisite.Output)) {
+    $Report.Add("POST_SYNC_BRANCH: $($GitBranchAfterPrerequisite.Output)")
+    $Report.Add("POST_SYNC_HEAD: $($GitHeadAfterPrerequisite.Output)")
+    $Report.Add("POST_SYNC_STATUS: $($GitStatusAfterPrerequisite.Output)")
+    $Report.Add("RESULT: PHASE5B4_POST_SYNC_REPOSITORY_STATE_INVALID")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+$GitCommit = $GitHeadAfterPrerequisite.Output.Trim().ToLowerInvariant()
+$Report.Add("InitialCommitBeforePrerequisite: $InitialGitCommit")
+$Report.Add("ValidatedCommitAfterPrerequisite: $GitCommit")
 
 # 2. Run the focused cross-record resolver unit suite.
 $ExpectedUnitTestCount = 44
