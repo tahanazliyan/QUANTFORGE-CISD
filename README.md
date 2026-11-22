@@ -87,7 +87,7 @@
 | RP-07 Phase 4A–4D | Schema مشترک، Source/Swing، Structural Events، Lifecycle و Replay | <strong>Integrated; local schema validation passed</strong> |
 | RP-07 Phase 4E | اعتبارسنجی معنایی بین رکوردها | <strong>Implemented and locally validated</strong> |
 | RP-07 Phase 4F | JCS و بررسی هویت Canonical Event | <strong>Implemented and locally validated</strong> |
-| RP-07 Phase 5A | ماتریس ردیابی Invariantها و ممیزی Registry/Dataset | <strong>Contract/audit baseline established</strong> |
+| RP-07 Phase 5A | ماتریس ردیابی Invariantها و ممیزی ساختاری Traceability | <strong>Locally validated on Windows; 7/7 tests, 0 findings; 12 evidence gaps remain open</strong> |
 | RP-07 Phase 5A-2a…2e | Registry، Manifest، Source Admission، Context Resolver و Evidence Reconciliation | <strong>Contracts frozen; Phase 5B-3 evidence schema integration in progress</strong> |
 | RP-07 Phase 5B-1/2 | هویت Protected Level، Pending Evaluation و قرارداد C1/C2 | <strong>Decisions frozen; C1/C2 semantic qualification implemented and locally validated through Phase 5B5</strong> |
 | RP-07 Phase 5B-3A | Freeze واژگان، Typed Referenceها و مرز سازگاری | <strong>Contract frozen</strong> |
@@ -106,12 +106,15 @@
 
 ## 6. وضعیت فعلی پروژه — Snapshot
 
-**آخرین گزارش اعتبارسنجی محلی:** 2026-11-22، `2026-11-22T13:50:36.1236001Z` (UTC)  
+**آخرین گزارش اعتبارسنجی محلی:** Phase 5A، `2026-11-22T14:16:59.4907872Z` (UTC)  
 **شاخه توسعه:** `assistant/direct-development`  
 **Commit تأییدشده:** `cecaddd7e6161d607a779e1ba0216a50a9115bdd`  
 **وضعیت Sync در شروع اعتبارسنجی:** `SYNCED`  
 **Working Tree در شروع اعتبارسنجی:** `CLEAN`  
-**نتیجه نهایی:** `PHASE5B5_C1_C2_END_TO_END_VALIDATION_PASSED`
+**نتیجه Phase 5A:** `PHASE5A_TRACEABILITY_AUDIT_PASSED`  
+**Commit مورد ممیزی Phase 5A:** `5d9506f6b9f95200db053eaeaf0735d4ea8a43ff`  
+**گزارش محلی:** `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07-Phase5A\RP07_Phase5A_TraceabilityAudit_Latest.txt`  
+**آخرین Gate مستقل قبلی:** `PHASE5B5_C1_C2_END_TO_END_VALIDATION_PASSED` در Commit `cecaddd7e6161d607a779e1ba0216a50a9115bdd`
 
 ### وضعیت Gateها
 
@@ -121,6 +124,7 @@
 | Phase 5B3 | Evidence Schema: ۱۵/۱۵ Positive و ۳۷/۳۷ Negative؛ تست‌های JCS/SHA-256: ۲۲/۲۲؛ `PHASE5B3_VALIDATION_PASSED` |
 | Phase 5B4 | Resolver: ۶۳/۶۳؛ Context مثبت: ۱ Context و ۱۶ رکورد، صفر Error/Blocker؛ Model A و B هر دو `VERIFIED`؛ Empty Bundle با کدهای مورد انتظار Fail-Closed شد |
 | Phase 5B5 | آزمون‌های End-to-End: **۱۱/۱۱**؛ C1 و C2 هر دو مستقل `CROSS_RECORD_VALIDATION_PASSED` و Qualification برابر `VERIFIED`؛ صفر Error/Blocker |
+| Phase 5A | آزمون‌های Traceability: **۷/۷**؛ Invariantها: ۵۲؛ Gapها: ۱۲؛ لینک‌های Gap↔Invariant: ۴۲؛ Finding: **۰**؛ `PHASE5A_TRACEABILITY_AUDIT_PASSED` |
 
 ### شناسه شواهد اعتبارسنجی
 
@@ -133,7 +137,7 @@
 | Phase 5B5 Model C1 | `qf-cisd-cross-record:sha256:1536db26d94a2710c33895ff2afb63027ec77a6f21d5069927e0d316f796d895` |
 | Phase 5B5 Model C2 | `qf-cisd-cross-record:sha256:beb8b6009c81b8c188e596029163c8dcad98f7812065d8a89e67eec8098e6e4c` |
 
-**معنای تأیید:** این Gate صحت مسیرهای اعتبارسنجی قطعی و Qualification Fixtureهای C1/C2 را نشان می‌دهد. `VERIFIED` در این گزارش به معنی تأیید مستقل انطباق متخصص‌ها، مزیت آماری استراتژی یا مجوز استفاده معاملاتی نیست.
+**معنای تأیید:** Gateهای Phase 5B5 صحت مسیرهای اعتبارسنجی قطعی و Qualification Fixtureهای C1/C2 را نشان می‌دهند. Gate جدید Phase 5A فقط ساختار Traceability، پوشش ۵۲ Invariant و اتصال ۱۲ Gap را ممیزی می‌کند. `VERIFIED` در Phase 5B5 به معنی تأیید مستقل انطباق متخصص‌ها، مزیت آماری استراتژی یا مجوز استفاده معاملاتی نیست؛ ممیزی Phase 5A نیز هیچ‌یک از ۱۲ Gap را نمی‌بندد.
 ## 7. وضعیت توسعه: Phase 5B4 و Phase 5B5 تأییدشده
 
 ### Phase 5B4 — Cross-Record Semantic Resolver

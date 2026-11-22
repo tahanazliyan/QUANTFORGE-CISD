@@ -310,7 +310,7 @@ Phase 5 architecture is accepted when:
 - [x] Exact decimal/tick arithmetic and read-only deterministic validation are mandatory.
 - [x] Legacy reference-model code is explicitly isolated from the new RP specialist validators.
 - [x] Sequential implementation work packages and evidence gates are defined.
-- [ ] Phase 5A field-sufficiency and invariant traceability audit completed.
+- [x] Phase 5A structural invariant-traceability audit completed on Windows (7/7 tests; zero findings; 12 evidence gaps remain open).
 - [ ] RP-01 through RP-06 specialist validators implemented.
 - [ ] Integrated specialist adversarial suite executed.
 - [ ] Target-Windows validation evidence captured.
@@ -331,11 +331,11 @@ Phase 5 does not authorize:
 ## 11. Current status — 2026-11-22
 
 - RP-07 Phase 5 architecture: DECIDED / DOCUMENTED.
-- Phase 5A traceability baseline: AUTHORED; 52 RP-01..RP-06 invariants and 12 explicitly cross-linked evidence gaps are recorded.
-- Phase 5A automated traceability audit: IMPLEMENTED / TARGET-WINDOWS EXECUTION PENDING; do not mark the Phase 5A exit checkbox complete until the local audit runner passes.
+- Phase 5A traceability baseline: AUDITED ON WINDOWS; 52 RP-01..RP-06 invariants, 12 explicitly cross-linked evidence gaps and 42 gap↔invariant links; 7/7 audit tests passed with zero findings.
+- Phase 5A automated traceability audit: LOCALLY VALIDATED ON WINDOWS; result `PHASE5A_TRACEABILITY_AUDIT_PASSED`, generated `2026-11-22T14:16:59.4907872Z` UTC, audited commit `5d9506f6b9f95200db053eaeaf0735d4ea8a43ff`, 7/7 tests, zero findings. Scope is structural only; 12 evidence gaps remain OPEN.
 - Phase 4E/4F: locally validated; see the Phase 5A matrix execution inventory for exact user-reported counts and scope.
 - Phase 5B3/5B4/5B5: locally validated for their declared schema/hash, generic cross-record and C1/C2 fixture scopes; none is a substitute for RP specialist semantic validation.
-- RP-01 through RP-06 specialist implementation: NOT STARTED.
+- RP-01 through RP-06 specialist implementation: NOT STARTED; next package is RP-01 Source Evidence & Swing.
 - Existing legacy reference model: PRESERVED / OUTSIDE RP SPECIALIST SCOPE.
 - `main`: UNCHANGED.
 - Live trading authorization: NOT_GRANTED.
