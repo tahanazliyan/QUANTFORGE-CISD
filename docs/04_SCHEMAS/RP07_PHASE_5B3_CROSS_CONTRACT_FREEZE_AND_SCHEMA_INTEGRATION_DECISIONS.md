@@ -341,7 +341,7 @@ A READY context is a prerequisite only; it is not a specialist pass, model quali
 The existing root `ModelQualification` record remains the sole qualification authority. New records may add:
 - `qualification_schema_version` (separate from `model_version`);
 - `evaluation_cutoff`;
-- `qualification_policy_ref` (hash-bearing exact Policy Artifact reference);
+- `qualification_policy_ref` (hash-bearing exact Policy Artifact reference with family `MODEL_QUALIFICATION`);
 - `dataset_manifest_ref`;
 - `dataset_lineage_id`;
 - `replay_mode`;
