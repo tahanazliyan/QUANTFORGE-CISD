@@ -182,6 +182,56 @@ class RecordProjectionTests(unittest.TestCase):
         )
 
 
+class AllRecipeProjectionTests(unittest.TestCase):
+    @staticmethod
+    def minimal_record(record_type):
+        spec = RECIPES[record_type]
+        record = {spec.recipe_field: HASH_RECIPE_VERSION, "content_hash": "0" * 64}
+        for field in spec.required_fields:
+            if field in spec.simple_string_sets:
+                record[field] = []
+            elif field == spec.record_id_field:
+                record[field] = f"{record_type.lower()}-test-001"
+            else:
+                record[field] = "semantic-placeholder"
+        return record
+
+    def test_every_recipe_projects_all_required_families(self):
+        self.assertEqual(len(RECIPES), 11)
+        for record_type, spec in RECIPES.items():
+            with self.subTest(record_type=record_type):
+                record = self.minimal_record(record_type)
+                projection = build_hash_projection(record_type, record)
+                expected_members = {
+                    field for field in spec.included_fields if field in record
+                }
+                self.assertEqual(set(projection["record"]), expected_members)
+                self.assertEqual(projection["record_type"], record_type)
+                self.assertEqual(projection["hash_recipe_version"], HASH_RECIPE_VERSION)
+                self.assertEqual(len(compute_record_content_hash(record_type, record)), 64)
+
+    def test_every_recipe_rejects_unapproved_members(self):
+        for record_type in RECIPES:
+            with self.subTest(record_type=record_type):
+                record = self.minimal_record(record_type)
+                record["unreviewed_member"] = "must-fail"
+                with self.assertRaisesRegex(EvidenceHashError, "HASH_UNKNOWN_MEMBER"):
+                    build_hash_projection(record_type, record)
+
+    def test_recorded_at_is_not_projection_material(self):
+        for record_type, spec in RECIPES.items():
+            with self.subTest(record_type=record_type):
+                record = self.minimal_record(record_type)
+                if not spec.allow_recorded_at:
+                    record["recorded_at"] = "2026-11-22T00:00:00Z"
+                    with self.assertRaisesRegex(EvidenceHashError, "HASH_UNKNOWN_MEMBER"):
+                        build_hash_projection(record_type, record)
+                    continue
+                first = compute_record_content_hash(record_type, record)
+                record["recorded_at"] = "2026-11-22T00:00:00Z"
+                self.assertEqual(first, compute_record_content_hash(record_type, record))
+
+
 class StrictInputTests(unittest.TestCase):
     def test_duplicate_json_members_rejected(self):
         with self.assertRaisesRegex(EvidenceHashError, "HASH_DUPLICATE_JSON_MEMBER"):
