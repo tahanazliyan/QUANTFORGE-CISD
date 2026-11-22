@@ -1318,6 +1318,8 @@ class CrossRecordResolver:
                 str(payload.get("protection_epoch_id", "")), str(payload.get("evaluation_cutoff", "")),
                 path + "/protected_level_id")
             self._event_available_by(event, str(payload.get("evaluation_cutoff", "")), path)
+            self._validate_policy_effective(payload.get("mss_policy_ref", {}),
+                str(payload.get("evaluation_cutoff", "")), path + "/mss_policy_ref")
             break_event_id = str(payload.get("source_structural_break_event_id", ""))
             break_event = self.by_event_id.get(break_event_id)
             if break_event is None or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
@@ -1798,6 +1800,8 @@ class CrossRecordResolver:
                          str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
                          "BOS accepted snapshot must identify the exact controlling break event.")
             self._event_available_by(event, str(payload.get("evaluation_cutoff", "")), path)
+            self._validate_policy_effective(payload.get("continuation_policy_ref", {}),
+                str(payload.get("evaluation_cutoff", "")), path + "/continuation_policy_ref")
 
         consumption_keys: dict[tuple[str, str, str, str], str] = {}
         consumption_by_consumer: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
@@ -1857,7 +1861,8 @@ class CrossRecordResolver:
                          "Consumption event_time must equal the exact consumer event time.")
             self._event_available_by(event, str(payload.get("event_time", "")), path)
             self._event_available_by(consumer, str(payload.get("event_time", "")), path + "/consuming_event_id")
-            self.resolve_policy_reference(payload.get("policy_ref", {}), path + "/policy_ref")
+            self._validate_policy_effective(payload.get("policy_ref", {}),
+                str(payload.get("event_time", "")), path + "/policy_ref")
             if expected_object_type == "SWING":
                 swing = self._resolve_typed_event(dataset_id, "SWING_CONFIRMATION", str(payload.get("consumed_object_id", "")), path + "/consumed_object_id")
                 if swing is not None:
