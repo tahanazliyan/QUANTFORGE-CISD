@@ -1698,12 +1698,14 @@ class CrossRecordResolver:
             else:
                 break_payload = break_event.get("payload", {})
                 self._event_available_by(break_event, str(payload.get("evaluation_cutoff", "")), path + "/source_structural_break_event_id")
+                expected_level_type = "SWING_HIGH" if direction == "BULLISH" else "SWING_LOW"
                 if (break_payload.get("break_direction") != direction
                     or break_payload.get("source_level_id") != payload.get("continuation_swing_id")
                     or break_payload.get("source_swing_id") != payload.get("continuation_swing_id")
+                    or break_payload.get("source_level_type") != expected_level_type
                     or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id")):
                     self.add("BOS", "BOS_BREAK_REFERENCE_MISMATCH", "STRUCTURAL_BREAK", break_id, path,
-                             "BOS source break must match direction, exact continuation Swing and break candle.")
+                             "BOS source break must match direction, polarity, exact continuation Swing and break candle.")
             continuation = self._resolve_typed_event(dataset_id, "SWING_CONFIRMATION",
                 str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id")
             if continuation is not None:
@@ -1719,6 +1721,44 @@ class CrossRecordResolver:
                              str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id",
                              "Continuation Swing must match the exact pre-transition instrument/timeframe.")
                 self._event_available_by(continuation, str(payload.get("evaluation_cutoff", "")), path)
+                swing_pivot_dt = _parse_utc(swing_payload.get("pivot_time"))
+                swing_confirmation_dt = _parse_utc(swing_payload.get("confirmation_time"))
+                bos_cutoff_dt = _parse_utc(payload.get("evaluation_cutoff"))
+                if (swing_pivot_dt is None or swing_confirmation_dt is None or bos_cutoff_dt is None
+                    or swing_pivot_dt > bos_cutoff_dt or swing_confirmation_dt > bos_cutoff_dt):
+                    self.add("BOS", "BOS_CONTINUATION_SWING_AFTER_CUTOFF", "SWING_CONFIRMATION",
+                             str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id",
+                             "Continuation Swing pivot and confirmation must be available by the BOS evaluation cutoff.")
+                if break_event is not None:
+                    bos_break_close_dt = _parse_utc(break_event.get("payload", {}).get("break_candle_close_time"))
+                    if bos_break_close_dt is None or swing_confirmation_dt is None or bos_break_close_dt <= swing_confirmation_dt:
+                        self.add("BOS", "BOS_BREAK_PRECEDES_CONTINUATION_CONFIRMATION", "STRUCTURAL_BREAK", break_id,
+                                 path + "/source_structural_break_event_id",
+                                 "The BOS break candle must close strictly after the exact continuation Swing is confirmed.")
+            controlling_break_id = str(pre_payload.get("controlling_break_event_id") or "")
+            controlling_break = self.by_event_id.get(controlling_break_id)
+            if controlling_break is None or controlling_break.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
+                self.add("BOS", "BOS_PRE_SNAPSHOT_CONTROLLING_BREAK_UNRESOLVED", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                         str(pre_payload.get("transition_snapshot_id", "")), path + "/pre_transition_snapshot_id",
+                         "The pre-BOS snapshot must resolve its exact controlling StructuralBreak.", "BLOCKER")
+            elif continuation is not None:
+                controlling_payload = controlling_break.get("payload", {})
+                self._event_available_by(controlling_break, str(payload.get("evaluation_cutoff", "")), path + "/pre_transition_snapshot_id")
+                controlling_close_dt = _parse_utc(controlling_payload.get("break_candle_close_time"))
+                continuation_pivot_dt = _parse_utc(continuation.get("payload", {}).get("pivot_time"))
+                if controlling_break_id == break_id or controlling_payload.get("break_direction") != direction:
+                    self.add("BOS", "BOS_CONTROLLING_BREAK_IDENTITY_OR_DIRECTION_INVALID", "STRUCTURAL_BREAK",
+                             controlling_break_id, path + "/pre_transition_snapshot_id",
+                             "The controlling break must be distinct from the BOS break and preserve the active direction.")
+                if (controlling_payload.get("instrument", {}).get("instrument_id") != pre_payload.get("instrument", {}).get("instrument_id")
+                    or controlling_payload.get("timeframe") != pre_payload.get("timeframe")):
+                    self.add("BOS", "BOS_CONTROLLING_BREAK_SCOPE_MISMATCH", "STRUCTURAL_BREAK",
+                             controlling_break_id, path + "/pre_transition_snapshot_id",
+                             "The controlling break must match the pre-transition snapshot instrument/timeframe.")
+                if controlling_close_dt is None or continuation_pivot_dt is None or continuation_pivot_dt <= controlling_close_dt:
+                    self.add("BOS", "BOS_CONTINUATION_SWING_NOT_AFTER_CONTROLLING_BREAK", "SWING_CONFIRMATION",
+                             str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id",
+                             "Continuation Swing pivot must be strictly after the exact pre-snapshot controlling break close.")
             previous_id = pre_payload.get("active_protected_level_id")
             previous_epoch = pre_payload.get("protection_epoch_id")
             new_id = payload.get("new_protected_level_id")
