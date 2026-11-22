@@ -1836,15 +1836,19 @@ class CrossRecordResolver:
             self._validate_policy_effective(payload.get("continuation_policy_ref", {}),
                 str(payload.get("evaluation_cutoff", "")), path + "/continuation_policy_ref")
 
-        consumption_keys: dict[tuple[str, str, str, str], str] = {}
+        consumption_keys: dict[tuple[str, str, str, str, str], str] = {}
         consumption_by_consumer: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
         purpose_types = {
             "STRUCTURAL_BREAK_REFERENCE": ("STRUCTURAL_BREAK", "SWING"),
             "CONTINUATION_BOS": ("BOS_ROLE", "SWING"),
-            "PROTECTED_LEVEL_REVERSAL": ("MSS_ROLE_ACCEPTED", "PROTECTED_LEVEL"),
+            # RP-05 consumes the protected level when the breach creates an MSS
+            # candidate, even if reversal acceptance is still pending.
+            "PROTECTED_LEVEL_REVERSAL": ("MSS_CANDIDATE", "PROTECTED_LEVEL"),
         }
         for position, event in enumerate(events):
             if not isinstance(event, dict) or not isinstance(event.get("envelope"), dict) or not isinstance(event.get("payload"), dict):
+                continue
+            if _record_identity("domain_events", event) in self.invalid_record_keys:
                 continue
             if event["envelope"].get("event_type") != "CONSUMPTION_RECORDED":
                 continue
@@ -1867,12 +1871,13 @@ class CrossRecordResolver:
             if consumer is None or consumer.get("envelope", {}).get("event_type") != expected_type:
                 self.add("CONSUMPTION", "CONSUMING_EVENT_TYPE_MISMATCH", "CONSUMPTION_RECORDED",
                          str(envelope.get("event_id", "")), path + "/consuming_event_id",
-                         "Consumption must reference the exact consumer event family.", "BLOCKER")
+                         f"{purpose} must reference an exact {expected_type} event.", "BLOCKER")
                 continue
             if consumer.get("envelope", {}).get("dataset_lineage_id") != dataset_id:
                 self.add("CONSUMPTION", "CONSUMPTION_CROSS_LINEAGE", "CONSUMPTION_RECORDED",
                          str(envelope.get("event_id", "")), path + "/consuming_event_id",
-                         "Consumption and consuming event must share the exact dataset lineage.")
+                         "Consumption and consuming event must share the exact dataset lineage.", "BLOCKER")
+                continue
             consumption_by_consumer[consumer_id].append((event, payload))
             consumer_payload = consumer.get("payload", {})
             if expected_type == "STRUCTURAL_BREAK":
@@ -1884,6 +1889,7 @@ class CrossRecordResolver:
             else:
                 expected_object_id = consumer_payload.get("protected_level_id")
                 event_time = consumer_payload.get("evaluation_cutoff")
+            event_time_text = str(event_time or "")
             if payload.get("consumed_object_id") != expected_object_id:
                 self.add("CONSUMPTION", "CONSUMED_OBJECT_ID_MISMATCH", "CONSUMPTION_RECORDED",
                          str(envelope.get("event_id", "")), path + "/consumed_object_id",
@@ -1892,20 +1898,64 @@ class CrossRecordResolver:
                 self.add("CONSUMPTION", "CONSUMPTION_EVENT_TIME_MISMATCH", "CONSUMPTION_RECORDED",
                          str(envelope.get("event_id", "")), path + "/event_time",
                          "Consumption event_time must equal the exact consumer event time.")
-            self._event_available_by(event, str(payload.get("event_time", "")), path)
-            self._event_available_by(consumer, str(payload.get("event_time", "")), path + "/consuming_event_id")
-            self._validate_policy_effective(payload.get("policy_ref", {}),
-                str(payload.get("event_time", "")), path + "/policy_ref")
+
+            consumer_available_text = str(consumer.get("envelope", {}).get("availability_time", "") or "")
+            consumer_available = _parse_utc(consumer_available_text)
+            consumption_available = _parse_utc(envelope.get("availability_time"))
+            if (consumer_available is None or consumption_available is None
+                or consumption_available < consumer_available):
+                self.add("CONSUMPTION", "CONSUMPTION_AVAILABILITY_PRECEDES_CONSUMER", "CONSUMPTION_RECORDED",
+                         str(envelope.get("event_id", "")), path,
+                         "A consumption fact cannot become available before its exact consuming event.")
+
+            # For raw break references, event_time is the market bar close,
+            # not the source's receipt/availability time. Late observed receipt
+            # is valid; the append-only consumption fact must not be backdated.
+            # BOS and MSS-candidate event_time is an evaluation cutoff, so both
+            # the consumer and consumption fact must be available by that cutoff.
+            if expected_type != "STRUCTURAL_BREAK":
+                self._event_available_by(event, event_time_text, path)
+                self._event_available_by(consumer, event_time_text, path + "/consuming_event_id")
+
+            policy_ref = payload.get("policy_ref", {})
+            if policy_ref.get("policy_family") != "CONSUMPTION":
+                self.add("CONSUMPTION", "CONSUMPTION_POLICY_FAMILY_INVALID", "CONSUMPTION_RECORDED",
+                         str(envelope.get("event_id", "")), path + "/policy_ref",
+                         "ConsumptionRecorded must pin a CONSUMPTION-family policy.")
+            self._validate_policy_effective(policy_ref, event_time_text, path + "/policy_ref")
+
             if expected_object_type == "SWING":
-                swing = self._resolve_typed_event(dataset_id, "SWING_CONFIRMATION", str(payload.get("consumed_object_id", "")), path + "/consumed_object_id")
+                swing = self._resolve_typed_event(dataset_id, "SWING_CONFIRMATION",
+                    str(payload.get("consumed_object_id", "")), path + "/consumed_object_id")
                 if swing is not None:
-                    self._event_available_by(swing, str(payload.get("event_time", "")), path)
+                    if expected_type == "STRUCTURAL_BREAK":
+                        self._event_available_by(swing, consumer_available_text, path + "/consumed_object_id")
+                        swing_payload = swing.get("payload", {})
+                        break_close = _parse_utc(event_time_text)
+                        confirmation = _parse_utc(swing_payload.get("confirmation_time"))
+                        if break_close is None or confirmation is None or confirmation > break_close:
+                            self.add("CONSUMPTION", "BREAK_REFERENCE_SWING_NOT_CONFIRMED_BY_BREAK", "SWING_CONFIRMATION",
+                                     str(payload.get("consumed_object_id", "")), path + "/consumed_object_id",
+                                     "The exact Swing must be confirmed no later than the raw StructuralBreak candle close.")
+                        break_payload = consumer_payload
+                        expected_level_type = "SWING_HIGH" if break_payload.get("break_direction") == "BULLISH" else "SWING_LOW"
+                        if (break_payload.get("source_level_id") != break_payload.get("source_swing_id")
+                            or break_payload.get("source_level_type") != expected_level_type
+                            or swing_payload.get("instrument", {}).get("instrument_id") != break_payload.get("instrument", {}).get("instrument_id")
+                            or swing_payload.get("timeframe") != break_payload.get("timeframe")):
+                            self.add("CONSUMPTION", "BREAK_REFERENCE_SWING_IDENTITY_OR_SCOPE_MISMATCH", "STRUCTURAL_BREAK",
+                                     str(consumer.get("envelope", {}).get("event_id", "")), path + "/consuming_event_id",
+                                     "Raw break must consume its exact same-scope Swing with directionally correct polarity.")
+                    else:
+                        self._event_available_by(swing, event_time_text, path + "/consumed_object_id")
             else:
                 consumer_pre_id = consumer_payload.get("pre_transition_snapshot_id")
-                pre = self._resolve_snapshot(dataset_id, str(consumer_pre_id or ""), path + "/consuming_event_id/pre_transition_snapshot_id")
+                pre = self._resolve_snapshot(dataset_id, str(consumer_pre_id or ""),
+                    path + "/consuming_event_id/pre_transition_snapshot_id")
                 if pre is not None:
                     pre_payload = pre[1]
-                    if payload.get("protection_epoch_id") != pre_payload.get("protection_epoch_id") or payload.get("consumed_object_id") != pre_payload.get("active_protected_level_id"):
+                    if (payload.get("protection_epoch_id") != pre_payload.get("protection_epoch_id")
+                        or payload.get("consumed_object_id") != pre_payload.get("active_protected_level_id")):
                         self.add("CONSUMPTION", "PROTECTED_LEVEL_CONSUMPTION_EPOCH_MISMATCH", "CONSUMPTION_RECORDED",
                                  str(envelope.get("event_id", "")), path,
                                  "ProtectedLevel consumption must match the exact pre-transition active ID and protection epoch.")
@@ -1913,26 +1963,41 @@ class CrossRecordResolver:
                         self.add("CONSUMPTION", "PROTECTED_LEVEL_DIRECTIONAL_EPOCH_MISMATCH", "CONSUMPTION_RECORDED",
                                  str(envelope.get("event_id", "")), path,
                                  "ProtectedLevel consumption must match the exact pre-transition directional epoch.")
-            epoch_value = payload.get("protection_epoch_id") if purpose == "PROTECTED_LEVEL_REVERSAL" else payload.get("directional_state_epoch_id")
-            epoch = str(epoch_value or "")
-            key = (str(payload.get("consumed_object_type")), str(payload.get("consumed_object_id")), purpose, epoch)
+
+            if purpose == "PROTECTED_LEVEL_REVERSAL":
+                epoch = str(payload.get("protection_epoch_id") or "")
+            elif purpose == "CONTINUATION_BOS":
+                epoch = str(payload.get("directional_state_epoch_id") or "")
+            else:
+                # RP-05 assigns no structural-state epoch to raw break-reference
+                # consumption. The source/replay lineage is part of the key.
+                epoch = ""
+            key = (dataset_id, str(payload.get("consumed_object_type")),
+                   str(payload.get("consumed_object_id")), purpose, epoch)
             previous_consumption = consumption_keys.get(key)
             if previous_consumption is not None:
                 self.add("CONSUMPTION", "DUPLICATE_CONSUMPTION_IN_EPOCH", "CONSUMPTION_RECORDED",
                          str(envelope.get("event_id", "")), path,
-                         f"Consumed object already has a consumption record in this purpose/epoch: {previous_consumption}.")
+                         f"Consumed object already has a consumption record in this purpose/epoch/lineage: {previous_consumption}.")
             else:
                 consumption_keys[key] = str(envelope.get("event_id", ""))
 
+        required_consumers = {
+            "STRUCTURAL_BREAK": "STRUCTURAL_BREAK_REFERENCE",
+            "BOS_ROLE": "CONTINUATION_BOS",
+            "MSS_CANDIDATE": "PROTECTED_LEVEL_REVERSAL",
+        }
         for consumer in events:
             if not isinstance(consumer, dict) or not isinstance(consumer.get("envelope"), dict) or not isinstance(consumer.get("payload"), dict):
                 continue
+            if _record_identity("domain_events", consumer) in self.invalid_record_keys:
+                continue
             consumer_type = consumer["envelope"].get("event_type")
-            if consumer_type not in {"BOS_ROLE", "MSS_ROLE_ACCEPTED"}:
+            expected_purpose = required_consumers.get(str(consumer_type))
+            if expected_purpose is None:
                 continue
             consumer_id = str(consumer["envelope"].get("event_id", ""))
             consumer_payload = consumer.get("payload", {})
-            expected_purpose = "CONTINUATION_BOS" if consumer_type == "BOS_ROLE" else "PROTECTED_LEVEL_REVERSAL"
             matching = [
                 (record, payload) for record, payload in consumption_by_consumer.get(consumer_id, [])
                 if payload.get("purpose") == expected_purpose
@@ -1948,31 +2013,42 @@ class CrossRecordResolver:
                          f"{consumer_type} must have exactly one {expected_purpose} ConsumptionRecorded event.")
                 continue
             consumption_event, consumption_payload = matching[0]
-            pre = self._resolve_snapshot(
-                str(consumer["envelope"].get("dataset_lineage_id", "")),
-                str(consumer_payload.get("pre_transition_snapshot_id", "")),
-                f"/domain_events/{consumer_id}/payload/pre_transition_snapshot_id",
-            )
-            if pre is None:
-                continue
-            pre_payload = pre[1]
-            if consumer_type == "BOS_ROLE":
+            if consumer_type == "STRUCTURAL_BREAK":
                 expected_object_type = "SWING"
-                expected_object_id = consumer_payload.get("continuation_swing_id")
-                expected_directional_epoch = pre_payload.get("directional_state_epoch_id")
+                expected_object_id = consumer_payload.get("source_swing_id")
+                expected_directional_epoch = None
                 expected_protection_epoch = None
             else:
-                expected_object_type = "PROTECTED_LEVEL"
-                expected_object_id = consumer_payload.get("protected_level_id")
-                expected_directional_epoch = pre_payload.get("directional_state_epoch_id")
-                expected_protection_epoch = pre_payload.get("protection_epoch_id")
+                pre = self._resolve_snapshot(
+                    str(consumer["envelope"].get("dataset_lineage_id", "")),
+                    str(consumer_payload.get("pre_transition_snapshot_id", "")),
+                    f"/domain_events/{consumer_id}/payload/pre_transition_snapshot_id",
+                )
+                if pre is None:
+                    continue
+                pre_payload = pre[1]
+                if consumer_type == "BOS_ROLE":
+                    expected_object_type = "SWING"
+                    expected_object_id = consumer_payload.get("continuation_swing_id")
+                    expected_directional_epoch = pre_payload.get("directional_state_epoch_id")
+                    expected_protection_epoch = None
+                else:
+                    expected_object_type = "PROTECTED_LEVEL"
+                    expected_object_id = consumer_payload.get("protected_level_id")
+                    expected_directional_epoch = pre_payload.get("directional_state_epoch_id")
+                    expected_protection_epoch = pre_payload.get("protection_epoch_id")
             if (consumption_payload.get("consumed_object_type") != expected_object_type
-                or consumption_payload.get("consumed_object_id") != expected_object_id
-                or consumption_payload.get("directional_state_epoch_id") != expected_directional_epoch):
+                or consumption_payload.get("consumed_object_id") != expected_object_id):
                 self.add("CONSUMPTION", "CONSUMER_CONSUMPTION_ID_OR_DIRECTIONAL_EPOCH_MISMATCH", consumer_type,
                          consumer_id, "/domain_events",
-                         "Consumption object and directional_state_epoch_id must match the exact consumer/pre-snapshot.")
-            if expected_protection_epoch is not None and consumption_payload.get("protection_epoch_id") != expected_protection_epoch:
+                         "Consumption object identity must match the exact object used by its consumer.")
+            if (expected_directional_epoch is not None
+                and consumption_payload.get("directional_state_epoch_id") != expected_directional_epoch):
+                self.add("CONSUMPTION", "CONSUMER_CONSUMPTION_ID_OR_DIRECTIONAL_EPOCH_MISMATCH", consumer_type,
+                         consumer_id, "/domain_events",
+                         "Consumption directional_state_epoch_id must match the exact pre-transition snapshot.")
+            if (expected_protection_epoch is not None
+                and consumption_payload.get("protection_epoch_id") != expected_protection_epoch):
                 self.add("CONSUMPTION", "CONSUMER_CONSUMPTION_PROTECTION_EPOCH_MISMATCH", consumer_type,
                          consumer_id, "/domain_events",
                          "Protected-level reversal consumption must match the exact pre-transition protection epoch.")
