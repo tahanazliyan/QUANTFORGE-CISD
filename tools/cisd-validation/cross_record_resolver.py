@@ -633,8 +633,8 @@ class CrossRecordResolver:
                              "Ledger declares accounting COMPLETE with unresolved non-trading intervals.")
 
     def _validate_admission_record(self, admission: dict[str, Any], manifest: dict[str, Any],
-                                    index_record: dict[str, Any], entry: dict[str, Any],
-                                    path: str) -> None:
+                                    index_record: dict[str, Any], scope: dict[str, Any],
+                                    entry: dict[str, Any], path: str) -> None:
         assessment_id = str(admission.get("assessment_id", ""))
         if admission.get("decision") != "ADMITTED":
             self.add("SOURCE", "SELECTED_REVISION_NOT_ADMITTED", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
@@ -651,11 +651,14 @@ class CrossRecordResolver:
 
         profile_ref = admission.get("source_capability_profile_ref", {})
         profile = self.resolve_profile_reference(profile_ref, path + "/source_capability_profile_ref")
+        self.resolve_registry_reference(admission.get("calendar_artifact_ref", {}), path + "/calendar_artifact_ref")
+        self.resolve_registry_reference(admission.get("instrument_specification_artifact_ref", {}), path + "/instrument_specification_artifact_ref")
+        self.resolve_policy_reference(admission.get("source_admission_policy_ref", {}), path + "/source_admission_policy_ref")
         if profile is not None:
-            if profile.get("source_feed_id") != admission.get("source_feed_id") or profile.get("source_adapter_id") != admission.get("source_capability_profile_ref", {}).get("source_adapter_id", profile.get("source_adapter_id")):
+            if profile.get("source_feed_id") != admission.get("source_feed_id"):
                 self.add("SOURCE", "CAPABILITY_PROFILE_SCOPE_MISMATCH", "SOURCE_CAPABILITY_PROFILE",
                          str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
-                         "Capability profile does not match the admission source feed/adapter scope.")
+                         "Capability profile does not match the admission source feed.")
             if admission.get("timeframe") not in profile.get("supported_timeframes", []):
                 self.add("SOURCE", "CAPABILITY_PROFILE_TIMEFRAME_UNSUPPORTED", "SOURCE_CAPABILITY_PROFILE",
                          str(profile.get("profile_id", "")), path + "/source_capability_profile_ref",
@@ -680,6 +683,13 @@ class CrossRecordResolver:
                 self.add("SOURCE", "OBSERVATION_PROFILE_REFERENCE_MISMATCH", "SOURCE_OBSERVATION",
                          str(observation.get("observation_id", "")), f"{path}/observation_refs/{observation_position}/source_capability_profile_ref",
                          "Observation and admission do not reference the same exact capability profile.")
+            if profile is not None and (
+                observation.get("source_adapter_id") != profile.get("source_adapter_id")
+                or observation.get("source_adapter_version") != profile.get("source_adapter_version")
+            ):
+                self.add("SOURCE", "OBSERVATION_CAPABILITY_ADAPTER_MISMATCH", "SOURCE_OBSERVATION",
+                         str(observation.get("observation_id", "")), f"{path}/observation_refs/{observation_position}",
+                         "Observation adapter identity differs from the resolved Source Capability Profile.")
 
         revision_ref = admission.get("source_revision_ref", {})
         revision_event = self.resolve_event_reference(revision_ref, str(manifest.get("dataset_lineage_id", "")),
@@ -724,6 +734,10 @@ class CrossRecordResolver:
                 self.add("SOURCE", "SOURCE_REVISION_OBSERVATION_LINK_MISSING", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/observation_refs",
                          "Source revision source_observation_id is not among the exact admitted observation references.")
+
+        if admission.get("availability_basis") != entry.get("availability_basis") or admission.get("availability_time") != entry.get("availability_time"):
+            self.add("SOURCE", "ADMISSION_INDEX_AVAILABILITY_MISMATCH", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                     path, "Admission availability basis/time differs from its selected Revision Index entry.")
 
         basis = admission.get("availability_basis")
         if basis == "OBSERVED_RECEIPT":
@@ -774,10 +788,27 @@ class CrossRecordResolver:
                          str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/source_revision_snapshot_ref",
                          "Synchronization assessment must reference the exact Manifest Source Revision Index.")
             requested = sync.get("requested_range", {})
-            if requested.get("market_time_start", "") > manifest.get("evaluation_cutoff", "") or requested.get("market_time_end", "") < entry.get("bar_close_time", ""):
-                self.add("SOURCE", "SYNCHRONIZATION_RANGE_DOES_NOT_COVER_REVISION", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+            if requested.get("market_time_start", "") > scope.get("market_time_start", "") or requested.get("market_time_end", "") < scope.get("market_time_end", ""):
+                self.add("SOURCE", "SYNCHRONIZATION_RANGE_DOES_NOT_COVER_SCOPE", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
                          str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/requested_range",
-                         "Synchronization requested range does not contain the selected source bar interval.")
+                         "Synchronization requested range does not contain the complete exact Manifest scope.")
+            if sync.get("source_capability_profile_ref") != profile_ref:
+                self.add("SOURCE", "SYNCHRONIZATION_PROFILE_REFERENCE_MISMATCH", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/source_capability_profile_ref",
+                         "Synchronization and admission do not reference the same exact capability profile.")
+            if sync.get("source_adapter_id") != (profile or {}).get("source_adapter_id") or sync.get("source_adapter_version") != (profile or {}).get("source_adapter_version"):
+                self.add("SOURCE", "SYNCHRONIZATION_ADAPTER_MISMATCH", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref",
+                         "Synchronization adapter identity differs from the resolved capability profile.")
+            if sync.get("calendar_artifact_ref") != admission.get("calendar_artifact_ref"):
+                self.add("SOURCE", "SYNCHRONIZATION_CALENDAR_MISMATCH", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/calendar_artifact_ref",
+                         "Synchronization and admission must use the same exact Calendar Artifact.")
+            observation_attempts = {str(item.get("acquisition_attempt_id", "")) for item in observation_targets}
+            if not observation_attempts.issubset(set(sync.get("acquisition_attempt_refs", []))):
+                self.add("SOURCE", "SYNCHRONIZATION_ATTEMPT_LINK_MISSING", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+                         str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/acquisition_attempt_refs",
+                         "Synchronization record does not include every acquisition attempt used by this admission.")
             if sync.get("readiness_outcome") != "READY_FOR_SCOPE" or sync.get("missing_ranges"):
                 self.add("SOURCE", "SYNCHRONIZATION_NOT_READY_FOR_SELECTED_REVISION", "SOURCE_SYNCHRONIZATION_ASSESSMENT",
                          str(sync.get("assessment_id", "")), path + "/synchronization_assessment_ref/readiness_outcome",
@@ -818,7 +849,7 @@ class CrossRecordResolver:
                     if pair in visited:
                         continue
                     visited.add(pair)
-                    self._validate_admission_record(admission, manifest, index_record, entry,
+                    self._validate_admission_record(admission, manifest, index_record, scope, entry,
                         f"/source_admission_assessments/{admission.get('assessment_id', '')}")
 
     def run(self) -> dict[str, Any]:
