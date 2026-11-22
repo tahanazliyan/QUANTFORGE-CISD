@@ -703,19 +703,7 @@
             },
             "policy_family": {
               "type": "string",
-              "enum": [
-                "AVAILABILITY_ASSUMPTION",
-                "BREAK_REFERENCE_SELECTOR",
-                "CONSUMER_ELIGIBILITY",
-                "CONTINUATION_SELECTOR",
-                "FRESHNESS",
-                "MODEL_QUALIFICATION",
-                "OBSERVABILITY_FLOOR",
-                "PROTECTED_LEVEL_SELECTOR",
-                "SOURCE_ADMISSION",
-                "SOURCE_REVISION_SELECTION",
-                "STRUCTURAL_TRANSITION"
-              ]
+              "const": "MODEL_QUALIFICATION"
             },
             "content_hash": {
               "type": "string",
