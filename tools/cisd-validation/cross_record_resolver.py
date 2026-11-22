@@ -1194,13 +1194,12 @@ class CrossRecordResolver:
                     str(ledger_ref.get("ledger_version", "")), str(ledger_ref.get("content_hash", "")), base + "/coverage_ledger_refs")
                 if ledger_target is not None:
                     expected_ledgers.append(ledger_target)
-            scope_incomplete = any(ledger.get("source_data_status") != "COMPLETE" for ledger in expected_ledgers)
-            context_findings = [item for item in self.findings if item.get("record_id") in {context_id, request_id, ""}]
+            scope_incomplete = any(ledger.get("source_data_status") != "COMPLETE" or ledger.get("accounting_status") != "COMPLETE" for ledger in expected_ledgers)
             all_integrity_findings = [item for item in self.findings if item["severity"] == "ERROR"]
             all_blockers = [item for item in self.findings if item["severity"] == "BLOCKER"]
             if all_integrity_findings:
                 expected_status = "VALIDATION_CONTEXT_INVALID"
-            elif all_blockers or any(item.get("status") == "BLOCKED_DEPENDENCY" for item in nonresolved_components):
+            elif all_blockers or (nonresolved_components and not incomplete_components):
                 expected_status = "VALIDATION_CONTEXT_BLOCKED"
             elif scope_incomplete or incomplete_components:
                 expected_status = "VALIDATION_CONTEXT_INCOMPLETE"
