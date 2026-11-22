@@ -109,6 +109,23 @@ def _negative_probes() -> list[tuple[str, int, Callable[[dict[str, Any]], None]]
          lambda e: (e.update(replay_mode="CORRECTED_DATASET", lineage_mode="CORRECTED_DATASET"), e.pop("replay_manifest_ref", None))),
         ("ContextRequest.reject_corrected_without_replay_manifest", 10,
          lambda e: e.update(replay_mode="CORRECTED_DATASET")),
+        ("SourceAdmission.reject_unknown_with_assumption_policy", 8,
+         lambda e: (e.update(availability_basis="UNKNOWN"), e.pop("availability_time", None), e.pop("receipt_evidence_ref", None), e.update(availability_assumption_policy_ref={"policy_id":"availability-test","policy_version":"1.0.0","policy_family":"AVAILABILITY_ASSUMPTION","content_hash":"c"*64}))),
+        ("SourceAdmission.reject_observed_with_assumption_policy", 8,
+         lambda e: e.update(availability_assumption_policy_ref={"policy_id":"availability-test","policy_version":"1.0.0","policy_family":"AVAILABILITY_ASSUMPTION","content_hash":"c"*64})),
+        ("SourceAdmission.reject_simulated_with_receipt_evidence", 8,
+         lambda e: (e.update(availability_basis="SIMULATED_BAR_CLOSE", availability_assumption_policy_ref={"policy_id":"availability-test","policy_version":"1.0.0","policy_family":"AVAILABILITY_ASSUMPTION","content_hash":"c"*64}))),
+        ("SourceAdmission.reject_unproven_finality_established", 8,
+         lambda e: e.update(source_finality_class="UNPROVEN")),
+        ("SourceAdmission.reject_admitted_unknown_availability", 8,
+         lambda e: (e.update(availability_basis="UNKNOWN"), e.pop("availability_time", None), e.pop("receipt_evidence_ref", None))),
+        ("SourceAdmission.reject_pending_without_reason", 8,
+         lambda e: e.update(decision="PENDING", reason_codes=[])),
+        ("SourceSynchronization.reject_zero_rows_with_bounds", 12,
+         lambda e: e.update(returned_bounds={"first_returned_bar_key":"2026-11-21T10:00:00Z","last_returned_bar_key":"2026-11-21T10:00:00Z"})),
+        ("ValidationContext.reject_ready_with_unresolved_component", 11,
+         lambda e: e["component_resolutions"][0].update(status="HASH_MISMATCH")),
+
     ]
 
 
