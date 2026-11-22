@@ -83,7 +83,7 @@ A declared READY status is never trusted. The resolver recomputes readiness. Inc
 - MSS must reference the exact pre-transition snapshot, active protected Swing, protection epoch, StructuralBreak event and break-candle revision.
 - MSS_ROLE_ACCEPTED must resolve its exact MSS candidate and exact REVERSAL transition snapshot; the accepted snapshot must link to the exact pre-snapshot and controlling break. The StructuralBreak candle must close strictly after the Protected Swing confirmation and no later than the MSS cutoff.
 - BOS preserves direction and directional_state_epoch_id. Its pre-snapshot controlling StructuralBreak must resolve exactly; the continuation Swing pivot must be strictly after that controlling break close, and the BOS break candle must close strictly after the continuation Swing confirmation. A protection update must change the exact active Swing identity and protection_epoch_id; no-update/ambiguous outcomes cannot silently change either.
-- Every BOS_ROLE requires exactly one CONTINUATION_BOS ConsumptionRecorded record; every MSS_ROLE_ACCEPTED requires exactly one PROTECTED_LEVEL_REVERSAL record. Purpose, consumer event family, consumed object identity, event time and exact epoch must agree. Duplicate consumption in the same purpose/epoch is rejected.
+- Every emitted STRUCTURAL_BREAK requires exactly one STRUCTURAL_BREAK_REFERENCE consumption of its exact source Swing; every BOS_ROLE requires exactly one CONTINUATION_BOS consumption of its exact continuation Swing; every MSS_CANDIDATE requires exactly one PROTECTED_LEVEL_REVERSAL consumption of its exact pre-snapshot active ProtectedLevel. MSS_ROLE_ACCEPTED resolves its exact candidate and reversal snapshot but does not own protected-level consumption. Consumer family, object identity, lineage, event time and applicable epoch must agree. Duplicate keys include dataset lineage; raw break-reference consumption has no state epoch, BOS uses directional_state_epoch_id, and protected-level reversal uses protection_epoch_id.
 
 The resolver checks referential and temporal consistency; RP-04/RP-05 specialists remain responsible for proving anchor selection, continuation eligibility, strengthening and the full normative geometry.
 
@@ -121,6 +121,7 @@ No status is an execution authorization.
 - tools/cisd-validation/build_cross_record_ready_smoke_bundle.py
 - tools/cisd-validation/cross_record_blocked_smoke_bundle.json
 - tools/cisd-validation/test_cross_record_resolver.py
+- docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md
 - tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1
 - tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1
 
@@ -129,7 +130,7 @@ The positive smoke builder creates:
 - a Model A QUALIFIED evidence path;
 - a Model B QUALIFIED evidence path.
 
-The blocked smoke bundle verifies that an empty bundle cannot pass vacuously. Unit tests cover source-bundle and contract hash known answers, protected Swing polarity/identity, MSS lineage, H1 transition projection and legacy evidence lineage rejection.
+The blocked smoke bundle verifies that an empty bundle cannot pass vacuously. The authored resolver suite contains 39 discoverable unit tests, including source-bundle/contract hashes, exact ProtectedLevel and MSS lineage, H1 projection, purpose-specific consumption lifecycle, replay-lineage isolation, delayed raw-break availability and adversarial fail-closed cases. The PowerShell runner requires the exact test count so undiscovered tests cannot be mistaken for a passing suite.
 
 The Phase 5B4 runner first re-runs the complete Phase 5B3 prerequisite chain, then executes the cross-record unit suite, positive Context/Model A/Model B smoke bundles and the expected-blocked empty bundle.
 
