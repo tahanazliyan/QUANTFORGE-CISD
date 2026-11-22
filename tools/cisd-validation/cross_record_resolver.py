@@ -228,6 +228,54 @@ class CrossRecordResolver:
             self.add("BUNDLE", "BUNDLE_VERSION_UNSUPPORTED", "bundle", "", "/bundle_version", "Only bundle_version 1.0.0 is supported.", "BLOCKER")
         return not any(item["stage"] == "BUNDLE" for item in self.findings)
 
+    def _validate_contract_artifact(self, record: dict[str, Any], record_id: str, position: int) -> bool:
+        path = f"/contract_artifacts/{position}"
+        required = {"contract_id", "contract_version", "content_format", "content_utf8", "content_hash"}
+        unknown = sorted(set(record) - required)
+        missing = sorted(required - set(record))
+        valid = True
+        for field in missing:
+            self.add("CONTRACT", "CONTRACT_ARTIFACT_MEMBER_MISSING", "contract_artifacts", record_id,
+                     path + "/" + field, "Required ContractArtifact member is missing.")
+            valid = False
+        for field in unknown:
+            self.add("CONTRACT", "CONTRACT_ARTIFACT_UNKNOWN_MEMBER", "contract_artifacts", record_id,
+                     path + "/" + field, "Unknown ContractArtifact member is forbidden.")
+            valid = False
+        if not isinstance(record.get("content_utf8"), str):
+            self.add("CONTRACT", "CONTRACT_ARTIFACT_CONTENT_INVALID", "contract_artifacts", record_id,
+                     path + "/content_utf8", "content_utf8 must be a Unicode string.")
+            return False
+        try:
+            raw = record["content_utf8"].encode("utf-8", errors="strict")
+        except UnicodeEncodeError:
+            self.add("CONTRACT", "CONTRACT_ARTIFACT_UTF8_INVALID", "contract_artifacts", record_id,
+                     path + "/content_utf8", "Contract content cannot be encoded as strict UTF-8.")
+            return False
+        if record.get("content_format") not in {"MARKDOWN", "JSON", "TEXT"}:
+            self.add("CONTRACT", "CONTRACT_ARTIFACT_FORMAT_UNSUPPORTED", "contract_artifacts", record_id,
+                     path + "/content_format", "Only MARKDOWN, JSON and TEXT content formats are supported.", "BLOCKER")
+            valid = False
+        if record.get("content_format") == "JSON":
+            try:
+                strict_json_loads(record["content_utf8"])
+            except Exception as exc:
+                self.add("CONTRACT", "CONTRACT_ARTIFACT_JSON_INVALID", "contract_artifacts", record_id,
+                         path + "/content_utf8", f"Contract JSON is not strict JSON: {type(exc).__name__}: {exc}")
+                valid = False
+        stored_hash = record.get("content_hash", "")
+        if not isinstance(stored_hash, str) or len(stored_hash) != 64 or any(ch not in "0123456789abcdef" for ch in stored_hash):
+            self.add("CONTRACT", "CONTRACT_ARTIFACT_HASH_FORMAT_INVALID", "contract_artifacts", record_id,
+                     path + "/content_hash", "Contract content_hash must be 64 lowercase hexadecimal characters.")
+            valid = False
+        else:
+            expected_hash = hashlib.sha256(raw).hexdigest()
+            if stored_hash != expected_hash:
+                self.add("CONTRACT", "CONTRACT_ARTIFACT_HASH_MISMATCH", "contract_artifacts", record_id,
+                         path + "/content_hash", "Contract content hash does not match exact UTF-8 bytes.")
+                valid = False
+        return valid
+
     def validate_records(self) -> None:
         for collection, (family, id_field) in COLLECTIONS.items():
             records = self.bundle.get(collection, [])
@@ -242,8 +290,10 @@ class CrossRecordResolver:
                     envelope = record.get("envelope", {})
                     record_id = str(envelope.get("event_id", "")) if isinstance(envelope, dict) else ""
                     valid = self._schema_errors(self._event_validator, record, collection, record_id, position)
-                elif collection == "model_qualifications":
+                elif collection in {"model_qualifications", "cisd_events", "sweep_events", "displacement_evidence", "fvg_events", "htf_bias_snapshots"}:
                     valid = self._schema_errors(self._event_validator, record, collection, record_id, position)
+                elif collection == "contract_artifacts":
+                    valid = self._validate_contract_artifact(record, record_id, position)
                 else:
                     valid = self._schema_errors(self._evidence_validator, record, collection, record_id, position)
                 try:
