@@ -1179,5 +1179,127 @@
         ]
       }
     }
+  },
+  {
+    "case_id": "ModelQualification.v1.a.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "A",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "MODEL_QUALIFICATION",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  {
+    "case_id": "ModelQualification.v1.b.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "B",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "sweep_event_id": "sweep-event-001",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "MODEL_QUALIFICATION",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  {
+    "case_id": "ModelQualification.v1.c1.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "C1",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "sweep_event_id": "sweep-event-001",
+      "displacement_evidence_id": "displacement-001",
+      "fvg_event_id": "fvg-001",
+      "htf_bias_snapshot_id": "h1-bias-001",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "MODEL_QUALIFICATION",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
   }
 ]
