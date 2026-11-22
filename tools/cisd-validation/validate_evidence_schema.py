@@ -93,6 +93,22 @@ def _negative_probes() -> list[tuple[str, int, Callable[[dict[str, Any]], None]]
          lambda e: e.update(unapproved_property=True)),
         ("RegistryArtifactReference.reject_invalid_hash", 3,
          lambda e: e["calendar_artifact_refs"][0].update(content_hash="bad")),
+        ("DatasetManifest.reject_wrong_revision_policy_family", 3,
+         lambda e: e["source_revision_selection_policy_ref"].update(policy_family="AVAILABILITY_ASSUMPTION")),
+        ("DatasetManifest.reject_corrected_without_parent_or_corrections", 3,
+         lambda e: (e.update(lineage_mode="CORRECTED_DATASET", correction_set_refs=[]), e.pop("parent_manifest_ref", None), e.pop("parent_dataset_lineage_id", None))),
+        ("SourceRevisionIndex.reject_local_identity_without_allocator", 4,
+         lambda e: (e["entries"][0].update(source_revision_identity={"identity_type": "LOCAL_MONOTONIC", "identity_value": "local-1"}))),
+        ("SourceSynchronization.reject_missing_bounds_with_returned_rows", 9,
+         lambda e: e.pop("returned_bounds")),
+        ("CoverageLedger.reject_exceptional_closure_without_evidence", 5,
+         lambda e: e["non_trading_intervals"].append({"interval_id":"closure-1","interval_start":"2026-11-20T12:00:00Z","interval_end":"2026-11-20T13:00:00Z","disposition":"EVIDENCED_EXCEPTIONAL_CLOSURE","reason_code":"EMERGENCY"})),
+        ("ValidationContext.reject_resolved_component_without_reference", 11,
+         lambda e: e["component_resolutions"][0].pop("resolved_ref")),
+        ("ValidationContext.reject_corrected_without_replay_manifest", 11,
+         lambda e: (e.update(replay_mode="CORRECTED_DATASET", lineage_mode="CORRECTED_DATASET"), e.pop("replay_manifest_ref", None))),
+        ("ContextRequest.reject_corrected_without_replay_manifest", 10,
+         lambda e: e.update(replay_mode="CORRECTED_DATASET")),
     ]
 
 
