@@ -144,7 +144,7 @@
 - [x] مستندسازی تصمیم‌های Phase 5A-2 و Phase 5B-1/2
 - [x] Freeze نام فیلدها، Typed Referenceها و Statusها در Phase 5B-3A
 - [x] تعریف یازده Hash Recipe و بردارهای Domain-Separation در Phase 5B-3B
-- [x] افزودن پیاده‌سازی اولیه Hash و ۲۱ تست نوشته‌شده
+- [x] افزودن پیاده‌سازی اولیه Hash و ۲۲ تست نوشته‌شده
 - [x] ادغام Schema مستقل Evidence و توسعه سازگار ModelQualification در Phase 5B-3C
 - [ ] اجرای اعتبارسنجی محلی Windows برای بسته Phase 5B-3
 - [ ] تکمیل Semantic Validatorهای تخصصی RP-01 تا RP-06
@@ -173,7 +173,7 @@
 
 Runner ابتدا همگام‌سازی امن شاخه توسعه و Gateهای Primary Schema، Phase 4E و Phase 4F را اجرا می‌کند؛ سپس Evidence Schema و Hash Tests را بررسی می‌کند. تا زمان دریافت و بررسی گزارش این Runner، وضعیت کل بسته **AUTHORED / NOT LOCALLY VALIDATED** باقی می‌ماند.
 
-**معیار خروج:** Primary Schema و Evidence Schema با تمام Fixtureها معتبر باشند؛ Gateهای 4E/4F بدون Regression بمانند؛ و هر ۲۱ تست Hash موفق شوند. این مرحله هنوز جایگزین Cross-Record Semantic Resolver یا Specialist Validatorهای RP-01 تا RP-06 نیست.
+**معیار خروج:** Primary Schema و Evidence Schema با تمام Fixtureها معتبر باشند؛ Gateهای 4E/4F بدون Regression بمانند؛ و هر ۲۲ تست Hash موفق شوند. این مرحله هنوز جایگزین Cross-Record Semantic Resolver یا Specialist Validatorهای RP-01 تا RP-06 نیست.
 
 پس از عبور محلی از این Gate، توسعه به تکمیل Resolver و Semantic Validation بین Registry، Manifest، Source Evidence، Validation Context، ProtectedLevel و ModelQualification می‌رود؛ سپس با آماده‌شدن Context کامل، پیاده‌سازی تخصصی RP-01 شروع می‌شود.
 
