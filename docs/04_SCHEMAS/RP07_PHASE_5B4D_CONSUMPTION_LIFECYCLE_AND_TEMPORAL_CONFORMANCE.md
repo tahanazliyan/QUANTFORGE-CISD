@@ -102,7 +102,8 @@ The Phase 5B-4 unit suite includes explicit tests for:
 8. Exact CONSUMPTION policy-family enforcement.
 9. Rejection of consumption availability that predates its consumer.
 10. Rejection of a raw break whose source Swing was not confirmed by the break close.
-11. Rejection of a pending MSS candidate whose exact source StructuralBreak cannot be resolved.
+11. Rejection of a raw break whose source Swing polarity disagrees with the break direction.
+12. Rejection of a pending MSS candidate whose exact source StructuralBreak cannot be resolved.
 
 The local runner additionally requires the exact expected unit-test count of 48; a successful `unittest` exit code with undiscovered test methods is insufficient.
 
