@@ -495,6 +495,11 @@ class CrossRecordResolver:
             "htf_bias_snapshots": (None, "snapshot_id"),
         }
         projected: dict[str, Any] = {}
+        if not any(self.bundle.get(collection, []) for collection in arrays):
+            self.add("EVENT_BUNDLE", "SOURCE_EVENT_BUNDLE_EMPTY", "source_event_bundle",
+                     str(reference.get("bundle_id", "")), path,
+                     "A referenced source-event bundle must contain at least one source event or strategy evidence record.", "BLOCKER")
+            return False
         for collection, (nested, id_field) in arrays.items():
             records = self.bundle.get(collection, [])
             normalized = []
