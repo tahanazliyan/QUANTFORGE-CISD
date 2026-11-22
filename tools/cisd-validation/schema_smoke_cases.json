@@ -1116,7 +1116,7 @@
       "qualification_policy_ref": {
         "policy_id": "c2-qualification",
         "policy_version": "1.0.0",
-        "policy_family": "CONSUMER_ELIGIBILITY",
+        "policy_family": "MODEL_QUALIFICATION",
         "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
       },
       "dataset_manifest_ref": {
