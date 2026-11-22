@@ -80,6 +80,7 @@ def main() -> int:
         ("ModelQualification.v1.reject_pending_without_prerequisite", 31, lambda e: e.update(decision="PENDING")),
         ("ModelQualification.v1.reject_rejected_without_reason", 31, lambda e: e.update(decision="REJECTED", reason_codes=[])),
         ("ModelQualification.v1.reject_missing_context_hash", 31, lambda e: e.pop("validation_context_ref")),
+        ("ModelQualification.v1.reject_wrong_qualification_policy_family", 31, lambda e: e["qualification_policy_ref"].update(policy_family="CONSUMER_ELIGIBILITY")),
         ("TransitionSnapshot.UNKNOWN.reject_protection_epoch", 32, lambda e: e["payload"].update(protection_epoch_id="must-not-exist")),
         ("TransitionSnapshot.UNKNOWN.reject_directional_epoch", 32, lambda e: e["payload"].update(directional_state_epoch_id="must-not-exist")),
         ("TransitionSnapshot.UNKNOWN.reject_transition_kind", 32, lambda e: e["payload"].update(transition_kind="REVERSAL")),
