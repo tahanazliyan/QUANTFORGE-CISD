@@ -294,7 +294,7 @@ Run tools/local-validation/Run-Phase5B3ValidationWithClipboard.ps1 from the sync
 Authored branch expectations are:
 - primary schema: 103 definitions, 33 positive fixtures, 48 negative probes;
 - evidence schema: 70 definitions, 13 positive fixtures, 28 negative probes;
-- evidence hash tests: 21 test methods.
+- evidence hash tests: 22 test methods.
 
 These counts are not execution evidence. The integrated Phase 5B-3 status remains NOT LOCALLY VALIDATED until the Windows report is inspected.
 
