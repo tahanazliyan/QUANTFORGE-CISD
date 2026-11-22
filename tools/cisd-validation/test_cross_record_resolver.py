@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import unittest
+from pathlib import Path
 from collections import defaultdict
 
 from evidence_hash_contract import canonical_projection_bytes
 from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key
+from build_cross_record_ready_smoke_bundle import build_bundle
 
 
 def empty_bundle():
@@ -340,6 +343,18 @@ def make_mss_event_bundle():
         resolver._validate_model_evidence_record("CISD_EVENT", "cisd-1", qualification, manifest,
             "2026-11-22T09:00:00Z", "2026-11-22T08:30:00Z", "BULLISH", symbols, instruments, "/test/cisd")
         self.assertIn("MODEL_EVIDENCE_LINEAGE_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_positive_end_to_end_context_bundle_passes(self):
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+        report = CrossRecordResolver(build_bundle(), evidence_schema, event_schema).run()
+        codes = [item["code"] for item in report["findings"]]
+        self.assertEqual(report["overall_status"], "CROSS_RECORD_VALIDATION_PASSED", codes)
+        self.assertEqual(report["summary_counts"]["errors"], 0, codes)
+        self.assertEqual(report["summary_counts"]["blockers"], 0, codes)
+        self.assertEqual(report["context_results"][0]["resolver_status"], "VALIDATION_CONTEXT_READY", codes)
+        self.assertEqual(report["context_results"][0]["declared_status"], "VALIDATION_CONTEXT_READY", codes)
 
     def test_empty_bundle_cannot_pass_vacuously(self):
         resolver = self.make_resolver()
