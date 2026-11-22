@@ -141,7 +141,7 @@ RECIPES: dict[str, RecipeSpec] = {
         "assessment_id record_schema_version source_feed_id source_capability_profile_ref "
         "source_adapter_id source_adapter_version instrument_id provider_symbol timeframe "
         "requested_range acquisition_attempt_refs calendar_artifact_ref source_revision_snapshot_ref "
-        "returned_bounds expected_count returned_count missing_ranges readiness_outcome reason_codes "
+        "expected_count returned_count missing_ranges readiness_outcome reason_codes "
         "assessment_time validator_version",
         simple_string_sets=("reason_codes",),
     ),
