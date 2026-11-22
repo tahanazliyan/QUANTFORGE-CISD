@@ -22,6 +22,31 @@ New-Item -ItemType Directory -Force -Path $ReportDir | Out-Null
 
 $Report = [System.Collections.Generic.List[string]]::new()
 $Stage = "BOOTSTRAP"
+
+function Invoke-NativeCapture {
+    param(
+        [Parameter(Mandatory = $true)][string]$ExecutablePath,
+        [string[]]$Arguments = @()
+    )
+
+    # Windows PowerShell 5.1 may turn redirected native stderr into ErrorRecords.
+    # Temporarily keep those records non-terminating, then trust the process exit code.
+    $PreviousPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $NativeOutput = @(& $ExecutablePath @Arguments 2>&1)
+        $NativeExitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $PreviousPreference
+    }
+
+    return [PSCustomObject]@{
+        ExitCode = $NativeExitCode
+        Output = @($NativeOutput)
+    }
+}
+
 $ExitCodes = [ordered]@{
     Sync = 99; Dependency = 99; Schema = 99; Phase4E_Tests = 99
     Phase4E_Bundle = 99; Phase4F_Tests = 99; Phase4F_Bundle = 99
@@ -41,8 +66,9 @@ try {
     }
 
     $Stage = "BRANCH_CHECK"
-    $Branch = git -C $RepoPath branch --show-current
-    if ($LASTEXITCODE -ne 0) { throw "GIT_BRANCH_CHECK_FAILED" }
+    $BranchResult = Invoke-NativeCapture -ExecutablePath "git" -Arguments @("-C", $RepoPath, "branch", "--show-current")
+    $Branch = ($BranchResult.Output | ForEach-Object { $_.ToString() }) -join ""
+    if ($BranchResult.ExitCode -ne 0) { throw "GIT_BRANCH_CHECK_FAILED: $($BranchResult.Output -join ' ')" }
     if ($Branch -ne "assistant/direct-development") {
         throw "WRONG_BRANCH: expected assistant/direct-development; found $Branch"
     }
@@ -63,16 +89,20 @@ try {
     }
 
     $Stage = "DEPENDENCY_CHECK"
-    & $Python -c "import importlib.metadata as m; v=m.version('rfc8785'); print('rfc8785 version:', v); raise SystemExit(0 if v == '0.1.4' else 3)"
-    $PackageCheck = $LASTEXITCODE
+    $PackageCheckResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @("-c", "import importlib.metadata as m; v=m.version('rfc8785'); print('rfc8785 version:', v); raise SystemExit(0 if v == '0.1.4' else 3)")
+    $PackageCheck = $PackageCheckResult.ExitCode
+    if ($PackageCheckResult.Output.Count -gt 0) {
+        $Report.Add(($PackageCheckResult.Output | Out-String).TrimEnd())
+    }
     if ($PackageCheck -ne 0) {
         $Report.Add("=== INSTALL HASH-PINNED RFC8785 0.1.4 IN ISOLATED VENV ===")
-        $InstallOutput = @(& $Python -m pip install --disable-pip-version-check --requirement $Requirements 2>&1)
-        $ExitCodes.Dependency = $LASTEXITCODE
-        $Report.Add(($InstallOutput | Out-String).TrimEnd())
+        $InstallResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @("-m", "pip", "install", "--disable-pip-version-check", "--requirement", $Requirements)
+        $ExitCodes.Dependency = $InstallResult.ExitCode
+        $Report.Add(($InstallResult.Output | Out-String).TrimEnd())
         if ($ExitCodes.Dependency -ne 0) { throw "RFC8785_DEPENDENCY_INSTALL_FAILED" }
-        & $Python -c "import importlib.metadata as m; v=m.version('rfc8785'); print('Verified rfc8785 version:', v); raise SystemExit(0 if v == '0.1.4' else 4)"
-        if ($LASTEXITCODE -ne 0) { throw "RFC8785_DEPENDENCY_VERSION_MISMATCH" }
+        $VerifyDependencyResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @("-c", "import importlib.metadata as m; v=m.version('rfc8785'); print('Verified rfc8785 version:', v); raise SystemExit(0 if v == '0.1.4' else 4)")
+        $Report.Add(($VerifyDependencyResult.Output | Out-String).TrimEnd())
+        if ($VerifyDependencyResult.ExitCode -ne 0) { throw "RFC8785_DEPENDENCY_VERSION_MISMATCH" }
     }
     else {
         $ExitCodes.Dependency = 0
@@ -80,40 +110,47 @@ try {
     }
 
     $Stage = "PRIMARY_SCHEMA"
-    $SchemaOutput = @(& $Python $SchemaValidator 2>&1)
-    $ExitCodes.Schema = $LASTEXITCODE
+    $SchemaResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @($SchemaValidator)
+    $SchemaOutput = $SchemaResult.Output
+    $ExitCodes.Schema = $SchemaResult.ExitCode
     $Report.Add("=== DRAFT 2020-12 SCHEMA VALIDATION ===")
     $Report.Add(($SchemaOutput | Out-String).TrimEnd())
     $Report.Add("SchemaExit: $($ExitCodes.Schema)")
     if ($ExitCodes.Schema -ne 0) { throw "SCHEMA_GATE_FAILED" }
 
     $Stage = "PHASE4E_UNIT_TESTS"
-    $EtestOutput = @(& $Python -m unittest discover -s (Split-Path $SemanticTests -Parent) -p "test_validate_semantics.py" 2>&1)
-    $ExitCodes.Phase4E_Tests = $LASTEXITCODE
+    $SemanticTestDir = Split-Path $SemanticTests -Parent
+    $EtestResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @("-m", "unittest", "discover", "-s", $SemanticTestDir, "-p", "test_validate_semantics.py")
+    $EtestOutput = $EtestResult.Output
+    $ExitCodes.Phase4E_Tests = $EtestResult.ExitCode
     $Report.Add("=== PHASE 4E UNIT TESTS ===")
     $Report.Add(($EtestOutput | Out-String).TrimEnd())
     $Report.Add("Phase4EUnitTestExit: $($ExitCodes.Phase4E_Tests)")
     if ($ExitCodes.Phase4E_Tests -ne 0) { throw "PHASE4E_UNIT_TESTS_FAILED" }
 
     $Stage = "PHASE4E_SEMANTIC_BUNDLE"
-    $EbundleOutput = @(& $Python $SemanticValidator --bundle $SemanticBundle 2>&1)
-    $ExitCodes.Phase4E_Bundle = $LASTEXITCODE
+    $EbundleResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @($SemanticValidator, "--bundle", $SemanticBundle)
+    $EbundleOutput = $EbundleResult.Output
+    $ExitCodes.Phase4E_Bundle = $EbundleResult.ExitCode
     $Report.Add("=== PHASE 4E SEMANTIC BUNDLE ===")
     $Report.Add(($EbundleOutput | Out-String).TrimEnd())
     $Report.Add("Phase4ESemanticExit: $($ExitCodes.Phase4E_Bundle)")
     if ($ExitCodes.Phase4E_Bundle -ne 0) { throw "PHASE4E_SEMANTIC_BUNDLE_FAILED" }
 
     $Stage = "PHASE4F_UNIT_TESTS"
-    $FtestOutput = @(& $Python -m unittest discover -s (Split-Path $IdentityTests -Parent) -p "test_identity_contract.py" 2>&1)
-    $ExitCodes.Phase4F_Tests = $LASTEXITCODE
+    $IdentityTestDir = Split-Path $IdentityTests -Parent
+    $FtestResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @("-m", "unittest", "discover", "-s", $IdentityTestDir, "-p", "test_identity_contract.py")
+    $FtestOutput = $FtestResult.Output
+    $ExitCodes.Phase4F_Tests = $FtestResult.ExitCode
     $Report.Add("=== PHASE 4F JCS AND IDENTITY TESTS ===")
     $Report.Add(($FtestOutput | Out-String).TrimEnd())
     $Report.Add("Phase4FUnitTestExit: $($ExitCodes.Phase4F_Tests)")
     if ($ExitCodes.Phase4F_Tests -ne 0) { throw "PHASE4F_UNIT_TESTS_FAILED" }
 
     $Stage = "PHASE4F_IDENTITY_BUNDLE"
-    $FbundleOutput = @(& $Python $IdentityValidator --bundle $IdentityBundle --report $IdentityReport 2>&1)
-    $ExitCodes.Phase4F_Bundle = $LASTEXITCODE
+    $FbundleResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @($IdentityValidator, "--bundle", $IdentityBundle, "--report", $IdentityReport)
+    $FbundleOutput = $FbundleResult.Output
+    $ExitCodes.Phase4F_Bundle = $FbundleResult.ExitCode
     $Report.Add("=== PHASE 4F IDENTITY SMOKE BUNDLE ===")
     $Report.Add(($FbundleOutput | Out-String).TrimEnd())
     $Report.Add("Phase4FIdentityExit: $($ExitCodes.Phase4F_Bundle)")
