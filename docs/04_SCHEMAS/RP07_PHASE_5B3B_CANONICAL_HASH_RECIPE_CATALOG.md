@@ -199,7 +199,7 @@ Frozen ordering keys:
 
 Sequences with semantic order (for example, the seven-candle Swing window, source revision causation paths, dependency paths, replay inputs where order is declared meaningful, and acquisition retry chronology) MUST preserve that order and MUST NOT be sorted as sets.
 
-A family validator must reject unsorted set arrays and duplicate set members; the hash function must not silently normalize an invalid record.
+A family validator must reject unsorted set arrays and duplicate set members; the hash function must not silently normalize an invalid record. The current hash-unit suite directly enforces lexical order and uniqueness for the declared simple-string sets and confirms that JCS preserves semantic array order. Canonical ordering of typed-reference object sets and compound scope keys remains an explicit Phase 5B-4 cross-record semantic-validator obligation; it is not claimed as implemented by the 5B-3B hash helper.
 
 ## 6. Canonical scalar rules
 
