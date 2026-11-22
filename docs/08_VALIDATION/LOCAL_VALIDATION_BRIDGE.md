@@ -101,8 +101,9 @@ Any future background runner must use a narrow job allowlist, explicit local app
 
 - Repository scripts: CREATED.
 - Schema-first validation gate: CREATED; Phase 4B, 4C and 4D Draft 2020-12 validation executed on Windows. Latest Phase 4D result: 103 definitions, 31/31 positive fixtures, 39/39 negative probes; `SCHEMA_VALIDATION_PASSED`.
-- Schema fixtures: latest combined suite contains 31 positive fixtures and 39 negative probes; Phase 4D execution PASSED. User-provided report confirms direct validator exit code 0.
-- Phase 4E semantic validator, coherent bundle and unit tests: CREATED / INTEGRATED; NOT YET EXECUTED on Windows. No semantic pass is claimed.
+- Schema fixtures: the last Windows-confirmed baseline contained 31 positive fixtures and 39 negative probes. The current development branch has 33 positive fixtures and 48 negative probes after the Phase 5B-3 additions; these new counts are pending a fresh Windows run.
+- Phase 4E semantic validator, coherent bundle and unit tests: CREATED / INTEGRATED; user-provided Windows report at commit `e89c7217...` confirmed 13/13 unit tests and the six-event bundle with zero findings. The latest Phase 5B-3 schema changes have not yet been re-run locally.
+- Phase 4F canonical identity: CREATED / INTEGRATED; the same user-provided report confirmed 21/21 tests and one-event identity bundle with zero findings. New Phase 5B-3 files remain pending.
 - Path configuration: UPDATED in repository; not yet executed on Windows.
 - Documentation: CREATED / UPDATED.
 - Full Windows `Run-LocalValidation.ps1` orchestration: EXECUTED for Phase 4C. Isolated interpreter identified as `ISOLATED_SCHEMA_VENV`; schema validation PASSED (87 definitions, 24/24 positive fixtures, 31/31 negative probes). Phase 4D direct schema validator separately PASSED (103 definitions, 31/31 positive fixtures, 39/39 negative probes). Compile adapter correctly reported `BLOCKED_SOURCE_NOT_CREATED`; no MetaEditor compile was attempted. The first orchestration run exposed a PowerShell status-mapping defect, now corrected in the development branch.
@@ -120,3 +121,19 @@ The canonical Phase 4E validation helper is `tools/local-validation/Run-SchemaVa
 It captures synchronization, schema, semantic unit-test and semantic-bundle output; writes the complete report to `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation`; and copies the same report to the Clipboard with `Set-Clipboard`. A separate machine-readable semantic JSON report is also written beside it. Users should paste only the text report rather than the interactive PowerShell transcript. The report is the evidence artifact; the console transcript is not required.
 
 The helper does not run MetaEditor compilation or Strategy Tester. Semantic validation does not imply strategy correctness, C1/C2 qualification, broker validation, trading performance, or trading authorization.
+
+
+## 11. RP-07 Phase 5B-3 validation gate
+
+The new integrated runner is `tools/local-validation/Run-Phase5B3ValidationWithClipboard.ps1`. It first launches the Phase 4F baseline runner in a child Windows PowerShell process. That child performs the safe development-branch sync and then runs the primary Draft 2020-12 schema, Phase 4E semantic tests/bundle and Phase 4F JCS/identity tests/bundle. Only if that prerequisite returns exit code zero does the parent continue.
+
+The Phase 5B-3-specific gates are then:
+
+1. `validate_evidence_schema.py` checks `RP07_EVIDENCE_ARTIFACTS.schema.json` and its positive/negative fixtures with the Draft 2020-12 validator.
+2. `test_evidence_hash_contract.py` tests the eleven versioned JCS/SHA-256 evidence content-hash projections.
+
+The complete report is written to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_Phase5B3_Validation_Latest.txt` and copied to Clipboard.
+
+Current branch-authored expectations are 103 primary-schema definitions with 33 positive fixtures and 48 negative probes; 61 definitions in the separate evidence schema with 13 positive fixtures and 28 negative probes; and 21 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
+
+A Phase 5B-3 pass establishes only these schema and deterministic content-hash gates. It does not prove cross-record references semantically correct, resolve authoritative source/calendar/policy providers, execute RP-01..RP-06 specialist validators, compile the MQL5 EA, run Strategy Tester, establish profitability, or authorize live trading.
