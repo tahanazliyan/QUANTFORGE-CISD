@@ -210,6 +210,14 @@ class AllRecipeProjectionTests(unittest.TestCase):
                 self.assertEqual(projection["hash_recipe_version"], HASH_RECIPE_VERSION)
                 self.assertEqual(len(compute_record_content_hash(record_type, record)), 64)
 
+    def test_zero_row_synchronization_assessment_does_not_require_returned_bounds(self):
+        record = self.minimal_record("SOURCE_SYNCHRONIZATION_ASSESSMENT")
+        record["expected_count"] = 0
+        record["returned_count"] = 0
+        record.pop("returned_bounds", None)
+        digest = compute_record_content_hash("SOURCE_SYNCHRONIZATION_ASSESSMENT", record)
+        self.assertEqual(len(digest), 64)
+
     def test_every_recipe_rejects_unapproved_members(self):
         for record_type in RECIPES:
             with self.subTest(record_type=record_type):
