@@ -1,9 +1,11 @@
 """Unit tests for the Phase 5B-4 typed index and fail-closed bundle gate."""
 from __future__ import annotations
 
+import hashlib
 import unittest
 from collections import defaultdict
 
+from evidence_hash_contract import canonical_projection_bytes
 from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key
 
 
@@ -24,6 +26,12 @@ def empty_bundle():
         "validation_contexts": [],
         "domain_events": [],
         "model_qualifications": [],
+        "cisd_events": [],
+        "sweep_events": [],
+        "displacement_evidence": [],
+        "fvg_events": [],
+        "htf_bias_snapshots": [],
+        "contract_artifacts": [],
     }
 
 
@@ -162,6 +170,56 @@ class CrossRecordResolverTests(unittest.TestCase):
         event_ref = {"record_type": "MSS_ROLE_ACCEPTED", "record_id": "event-1"}
         self.assertIs(resolver.resolve_event_reference(typed_ref, "lineage-1"), event)
         self.assertIs(resolver.resolve_event_reference(event_ref, "lineage-1", exact_event_id=True), event)
+
+    def test_contract_artifact_hash_is_exact_utf8_sha256(self):
+        content = "RP-01 immutable contract text\n"
+        record = {
+            "contract_id": "RP01",
+            "contract_version": "1.0.0",
+            "content_format": "TEXT",
+            "content_utf8": content,
+            "content_hash": hashlib.sha256(content.encode("utf-8")).hexdigest(),
+        }
+        resolver = self.make_resolver()
+        self.assertTrue(resolver._validate_contract_artifact(record, "RP01", 0))
+        self.assertEqual(resolver.findings, [])
+
+    def test_contract_artifact_rejects_duplicate_json_members(self):
+        content = '{"rule":1,"rule":2}'
+        record = {
+            "contract_id": "RP01", "contract_version": "1.0.0", "content_format": "JSON",
+            "content_utf8": content, "content_hash": hashlib.sha256(content.encode("utf-8")).hexdigest(),
+        }
+        resolver = self.make_resolver()
+        self.assertFalse(resolver._validate_contract_artifact(record, "RP01", 0))
+        self.assertIn("CONTRACT_ARTIFACT_JSON_INVALID", {item["code"] for item in resolver.findings})
+
+    def test_source_event_bundle_hash_is_order_independent(self):
+        events = [
+            {"envelope": {"event_id": "event-2"}, "payload": {"value": 2}},
+            {"envelope": {"event_id": "event-1"}, "payload": {"value": 1}},
+        ]
+        def expected_hash(records):
+            ordered = sorted(records, key=lambda item: item["envelope"]["event_id"])
+            projection = {
+                "hash_recipe_version": "1.0.0", "record_type": "SOURCE_EVENT_BUNDLE",
+                "bundle": {
+                    "bundle_id": "cross-record-test", "bundle_version": "1.0.0",
+                    "domain_events": ordered, "cisd_events": [], "sweep_events": [],
+                    "displacement_evidence": [], "fvg_events": [], "htf_bias_snapshots": [],
+                },
+            }
+            return hashlib.sha256(canonical_projection_bytes(projection)).hexdigest()
+        digest = expected_hash(events)
+        reference = {"bundle_id": "cross-record-test", "bundle_version": "1.0.0", "content_hash": digest}
+        first_bundle = empty_bundle()
+        first_bundle["domain_events"] = events
+        second_bundle = empty_bundle()
+        second_bundle["domain_events"] = list(reversed(events))
+        first = self.make_resolver(first_bundle)
+        second = self.make_resolver(second_bundle)
+        self.assertTrue(first.resolve_source_event_bundle_reference(reference, "/test/source_bundle"))
+        self.assertTrue(second.resolve_source_event_bundle_reference(reference, "/test/source_bundle"))
 
     def test_empty_bundle_cannot_pass_vacuously(self):
         resolver = self.make_resolver()
