@@ -1712,6 +1712,185 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "availability_time"
+                  ]
+                },
+                {
+                  "required": [
+                    "receipt_evidence_ref"
+                  ]
+                },
+                {
+                  "required": [
+                    "availability_assumption_policy_ref"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "OBSERVED_RECEIPT"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "availability_assumption_policy_ref"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "receipt_evidence_ref"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_finality_class": {
+                "const": "UNPROVEN"
+              }
+            },
+            "required": [
+              "source_finality_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finality_outcome": {
+                "enum": [
+                  "FINALITY_NOT_ESTABLISHED",
+                  "FINALITY_UNKNOWN"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_finality_class": {
+                "const": "CONFLICTED"
+              }
+            },
+            "required": [
+              "source_finality_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finality_outcome": {
+                "const": "FINALITY_CONFLICTED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "finality_outcome": {
+                "const": "FINALITY_ESTABLISHED"
+              }
+            },
+            "required": [
+              "finality_outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_finality_class": {
+                "enum": [
+                  "PROVIDER_EXPLICIT_FINALITY",
+                  "APPROVED_ADAPTER_RULE"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "REJECTED",
+                  "PENDING",
+                  "QUARANTINED"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "ADMITTED"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "availability_basis": {
+                "enum": [
+                  "OBSERVED_RECEIPT",
+                  "SIMULATED_BAR_CLOSE"
+                ]
+              }
+            }
+          }
         }
       ]
     },
@@ -1866,6 +2045,25 @@
             "required": [
               "returned_bounds"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "returned_count": {
+                "const": 0
+              }
+            },
+            "required": [
+              "returned_count"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "returned_bounds"
+              ]
+            }
           }
         }
       ]
@@ -2253,6 +2451,35 @@
             "required": [
               "replay_manifest_ref"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_status": {
+                "const": "VALIDATION_CONTEXT_READY"
+              }
+            },
+            "required": [
+              "context_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "component_resolutions": {
+                "minItems": 1,
+                "items": {
+                  "properties": {
+                    "status": {
+                      "const": "RESOLVED"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
           }
         }
       ]
