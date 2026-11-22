@@ -53,17 +53,25 @@ class Phase5ATraceabilityAuditTests(unittest.TestCase):
         self.assertIn("UNLINKED_EVIDENCE_GAP_INVARIANT", {item["code"] for item in report["findings"]})
 
     def test_unknown_invariant_reference_in_gap_register_is_rejected(self):
-        changed = MATRIX.replace("RP01-SRC-006; RP01-SWG-005", "RP99-UNKNOWN; RP01-SWG-005", 1)
+        # Mutate the GAP-01 row itself; do not replace an earlier occurrence
+        # of the same invariant ID elsewhere in the matrix.
+        lines = MATRIX.splitlines()
+        matches = [index for index, line in enumerate(lines) if line.startswith("| GAP-01 |")]
+        self.assertEqual(len(matches), 1, "Expected exactly one GAP-01 row.")
+        index = matches[0]
+        self.assertIn("RP01-SRC-006", lines[index], "Expected source invariant link in GAP-01.")
+        lines[index] = lines[index].replace("RP01-SRC-006", "RP99-UNKNOWN", 1)
+        changed = "\n".join(lines)
+        self.assertNotEqual(changed, MATRIX, "Mutation must change the matrix.")
         report = audit_matrix_text(changed)
         self.assertIn("UNKNOWN_GAP_INVARIANT_REFERENCE", {item["code"] for item in report["findings"]})
 
     def test_incomplete_gap_row_is_rejected(self):
-        changed = MATRIX.replace(
-            "| GAP-01 | RP01-SRC-006; RP01-SWG-005 |",
-            "| GAP-01 |",
-            1,
-        )
-        report = audit_matrix_text(changed)
+        lines = MATRIX.splitlines()
+        matches = [index for index, line in enumerate(lines) if line.startswith("| GAP-01 |")]
+        self.assertEqual(len(matches), 1, "Expected exactly one GAP-01 row.")
+        lines[matches[0]] = "| GAP-01 |"
+        report = audit_matrix_text("\n".join(lines))
         self.assertIn("GAP_ROW_COLUMN_COUNT", {item["code"] for item in report["findings"]})
 
 
