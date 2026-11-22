@@ -1071,7 +1071,7 @@ class CrossRecordResolver:
                          "Exact synchronization evidence must be declared by the owning Dataset Manifest.")
 
     def validate_source_evidence(self) -> None:
-        visited: set[tuple[str, str]] = set()
+        visited: dict[tuple[str, str], str] = {}
         for manifest_position, manifest in enumerate(self.bundle.get("dataset_manifests", [])):
             if not isinstance(manifest, dict):
                 continue
@@ -1098,9 +1098,14 @@ class CrossRecordResolver:
                     if admission is None:
                         continue
                     pair = (str(admission.get("assessment_id", "")), str(manifest.get("manifest_id", "")))
+                    revision_id = str(entry.get("candle_revision_id", ""))
                     if pair in visited:
+                        if visited[pair] != revision_id:
+                            self.add("SOURCE", "ADMISSION_ASSESSMENT_REUSED_ACROSS_REVISIONS", "SOURCE_ADMISSION_ASSESSMENT",
+                                     pair[0], f"/source_revision_indexes/entries/{entry_position}/source_admission_ref",
+                                     "One Source Admission Assessment cannot admit multiple distinct candle revisions.")
                         continue
-                    visited.add(pair)
+                    visited[pair] = revision_id
                     self._validate_admission_record(admission, manifest, index_record, scope, entry,
                         f"/source_admission_assessments/{admission.get('assessment_id', '')}")
 
