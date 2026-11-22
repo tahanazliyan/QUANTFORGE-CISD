@@ -244,6 +244,11 @@ class CrossRecordResolver:
             self.add("CONTRACT", "CONTRACT_ARTIFACT_UNKNOWN_MEMBER", "contract_artifacts", record_id,
                      path + "/" + field, "Unknown ContractArtifact member is forbidden.")
             valid = False
+        for field in ("contract_id", "contract_version"):
+            if not isinstance(record.get(field), str) or not record.get(field, "").strip():
+                self.add("CONTRACT", "CONTRACT_ARTIFACT_IDENTITY_INVALID", "contract_artifacts", record_id,
+                         path + "/" + field, f"{field} must be a non-empty string.")
+                valid = False
         if not isinstance(record.get("content_utf8"), str):
             self.add("CONTRACT", "CONTRACT_ARTIFACT_CONTENT_INVALID", "contract_artifacts", record_id,
                      path + "/content_utf8", "content_utf8 must be a Unicode string.")
