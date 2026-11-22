@@ -239,6 +239,8 @@ def build_bundle() -> dict[str, Any]:
         "source_revision_ref": {"record_type": "SOURCE_CANDLE_REVISION", "record_id": "revision-test"},
         "source_feed_id": FEED_ID,
         "source_lineage_id": SOURCE_LINEAGE_ID,
+        "source_adapter_id": "adapter-test",
+        "source_adapter_version": "1.0.0",
         "instrument_id": INSTRUMENT_ID,
         "timeframe": TIMEFRAME,
         "bar_key": copy.deepcopy(observation["bar_key"]),
@@ -592,7 +594,7 @@ def build_model_qualified_bundle(model_id: str) -> dict[str, Any]:
     cisd = _event_case(event_cases, "CISDEvent.valid")
     cisd.update({
         "event_id": "cisd-001", "symbol": "TEST", "timeframe": TIMEFRAME, "direction": "BULLISH",
-        "availability_time": "2026-11-22T08:00:00Z", "confirmation_time": "2026-11-22T08:00:00Z",
+        "availability_time": "2026-11-22T08:00:00Z", "confirmation_time": BAR_OPEN,
         "dataset_lineage_id": LINEAGE_ID, "instrument_id": INSTRUMENT_ID,
     })
     bundle["cisd_events"] = [cisd]
@@ -602,8 +604,8 @@ def build_model_qualified_bundle(model_id: str) -> dict[str, Any]:
         sweep = _event_case(event_cases, "SweepEvent.valid")
         sweep.update({
             "sweep_id": "sweep-001", "symbol": "TEST", "timeframe": TIMEFRAME,
-            "direction": "BULLISH_REVERSAL", "penetration_time": "2026-11-22T08:00:00Z",
-            "reclaim_time": "2026-11-22T08:05:00Z", "availability_time": "2026-11-22T08:05:00Z",
+            "direction": "BULLISH_REVERSAL", "penetration_time": "2026-11-20T00:01:00Z",
+            "reclaim_time": "2026-11-20T00:04:00Z", "availability_time": "2026-11-22T08:05:00Z",
             "dataset_lineage_id": LINEAGE_ID, "instrument_id": INSTRUMENT_ID,
         })
         bundle["sweep_events"] = [sweep]

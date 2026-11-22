@@ -548,7 +548,8 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         symbol = cisd["symbol"]
         timeframe = cisd["timeframe"]
         cutoff = qualification["evaluation_cutoff"]
-        as_of_time = cisd["confirmation_time"]
+        # H1 bias is a separate higher-timeframe observation, not the M5 CISD market time.
+        as_of_time = "2026-11-22T08:00:00Z"
 
         displacement = {
             "evidence_id": "displacement-c1c2", "symbol": symbol, "timeframe": timeframe,
@@ -668,7 +669,7 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         bundle["domain_events"] = [
             event for event in bundle["domain_events"]
             if not (event["envelope"]["event_type"] == "CONSUMPTION_RECORDED"
-                    and event["payload"].get("purpose") == "PROTECTED_LEVEL_REVERSAL")
+                    and event["payload"].get("purpose") == "CONTINUATION_BOS")
         ]
         resolver = self.make_resolver(bundle)
         resolver.build_indexes()
@@ -684,7 +685,11 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
 
     def test_accepted_mss_rejects_protected_level_alias_mismatch(self):
         bundle = make_mss_event_bundle()
-        bundle["domain_events"][-1]["payload"]["protected_level_id"] = "wrong-level"
+        accepted = next(
+            event for event in bundle["domain_events"]
+            if event["envelope"]["event_type"] == "MSS_ROLE_ACCEPTED"
+        )
+        accepted["payload"]["protected_level_id"] = "wrong-level"
         resolver = self.make_resolver(bundle)
         resolver.build_indexes()
         resolver.validate_protected_levels()
