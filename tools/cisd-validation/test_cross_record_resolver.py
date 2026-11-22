@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from collections import defaultdict
 
-from evidence_hash_contract import canonical_projection_bytes
+from evidence_hash_contract import canonical_projection_bytes, compute_record_content_hash
 from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key, _revision_identity_matches
 from build_cross_record_ready_smoke_bundle import build_bundle, build_model_qualified_bundle
 
@@ -1165,6 +1165,53 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver.build_indexes()
         resolver.validate_protected_levels()
         self.assertIn("MSS_SOURCE_BREAK_NOT_RESOLVED", {item["code"] for item in resolver.findings})
+
+
+    def test_exact_duplicate_context_delivery_is_idempotent_for_request_use_count(self):
+        bundle = build_model_qualified_bundle("A")
+        bundle["validation_contexts"].append(copy.deepcopy(bundle["validation_contexts"][0]))
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+        report = CrossRecordResolver(bundle, evidence_schema, event_schema).run()
+        codes = {item["code"] for item in report["findings"]}
+        self.assertNotIn("CONTEXT_REQUEST_USE_COUNT_INVALID", codes)
+        self.assertEqual(len(report["context_results"]), 1)
+        self.assertEqual(report["context_results"][0]["resolver_status"], "VALIDATION_CONTEXT_READY")
+
+    def test_event_plane_findings_are_included_before_context_readiness_is_finalized(self):
+        bundle = build_model_qualified_bundle("A")
+        source_event_id = bundle["domain_events"][0]["envelope"]["event_id"]
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+
+        class EventFindingResolver(CrossRecordResolver):
+            def validate_protected_levels(self):
+                self.add(
+                    "PROTECTED", "TEST_LATE_EVENT_PLANE_ERROR", "domain_events",
+                    source_event_id, "/test/event-plane",
+                    "Synthetic event-plane finding used to verify Context dependency closure.",
+                )
+                super().validate_protected_levels()
+
+        report = EventFindingResolver(bundle, evidence_schema, event_schema).run()
+        self.assertEqual(report["context_results"][0]["resolver_status"], "VALIDATION_CONTEXT_INVALID")
+        self.assertIn("TEST_LATE_EVENT_PLANE_ERROR", {item["code"] for item in report["findings"]})
+
+    def test_qualified_model_requires_one_pinned_source_event_bundle(self):
+        bundle = build_model_qualified_bundle("A")
+        request = bundle["validation_context_requests"][0]
+        request["source_event_bundle_refs"] = []
+        request["content_hash"] = compute_record_content_hash("VALIDATION_CONTEXT_REQUEST", request)
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+        report = CrossRecordResolver(bundle, evidence_schema, event_schema).run()
+        self.assertEqual(report["context_results"][0]["resolver_status"], "VALIDATION_CONTEXT_READY")
+        self.assertEqual(report["qualification_results"][0]["resolver_status"], "BLOCKED")
+        self.assertIn("QUALIFICATION_SOURCE_EVENT_BUNDLE_REQUIRED", {item["code"] for item in report["findings"]})
+        self.assertEqual(report["overall_status"], "CROSS_RECORD_VALIDATION_BLOCKED")
 
 
 if __name__ == "__main__":
