@@ -1246,6 +1246,10 @@ class CrossRecordResolver:
         if pivot_dt is not None and confirmation_dt is not None and confirmation_dt < pivot_dt:
             self.add("PROTECTED", "PROTECTED_SWING_CONFIRMATION_PRECEDES_PIVOT", "SWING_CONFIRMATION", protected_level_id, path,
                      "Swing confirmation cannot precede its pivot time.")
+        available_dt = _parse_utc(swing_event.get("envelope", {}).get("availability_time"))
+        if available_dt is not None and confirmation_dt is not None and available_dt < confirmation_dt:
+            self.add("PROTECTED", "PROTECTED_SWING_AVAILABLE_BEFORE_CONFIRMATION", "SWING_CONFIRMATION", protected_level_id, path,
+                     "Swing event cannot be available before its confirmation time.")
         self._event_available_by(swing_event, cutoff, path)
         return swing_event
 
