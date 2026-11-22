@@ -135,7 +135,11 @@ def _validate_candle(candle: Mapping[str, Any], context: Mapping[str, Any],
                                  "Exact immutable calendar artifact for this historical candle is not resolved."))
         calendar_resolution = {}
     calendar_ref = calendar_resolution.get("calendar_reference")
-    if not _exact_ref(candle.get("calendar_reference"), calendar_ref or {}):
+    if not isinstance(calendar_ref, Mapping) or not calendar_ref.get("calendar_id") or not calendar_ref.get("calendar_version"):
+        findings.append(_finding("SOURCE_CALENDAR_UNRESOLVED", f"{prefix}.calendar_reference",
+                                 "Resolved calendar key must include exact calendar_id and calendar_version."))
+        calendar_ref = {}
+    if not _exact_ref(candle.get("calendar_reference"), calendar_ref):
         findings.append(_finding("SOURCE_CALENDAR_REFERENCE_MISMATCH", f"{prefix}.calendar_reference",
                                  "Candle calendar reference does not match its exact resolved historical artifact."))
 
@@ -298,14 +302,14 @@ def evaluate_source_admission(candle: Mapping[str, Any], observation: Mapping[st
         if not observation or not observation.get("observed_receipt_time") or not observation.get("clock_provenance"):
             findings.append(_finding("SOURCE_RECEIPT_PROVENANCE_MISSING", "observation",
                                      "OBSERVED_RECEIPT requires actual receipt time and clock provenance."))
-        if availability != (observation or {}).get("observed_receipt_time"):
-            findings.append(_finding("SOURCE_RECEIPT_PROVENANCE_MISSING", "context.availability_time",
-                                     "Availability time must bind to the observed receipt evidence."))
     elif basis == "SIMULATED_BAR_CLOSE":
         if context.get("availability_assumption_policy_resolved") is not True:
             findings.append(_finding("SIMULATED_AVAILABILITY_POLICY_MISSING",
                                      "context.availability_assumption_policy_ref",
                                      "SIMULATED_BAR_CLOSE requires an exact resolved AVAILABILITY_ASSUMPTION policy."))
+        if availability != candle.get("bar_close_time"):
+            findings.append(_finding("SIMULATED_AVAILABILITY_TIME_MISMATCH", "context.availability_time",
+                                     "SIMULATED_BAR_CLOSE availability must equal the exact calendar-derived bar close."))
     elif basis == "UNKNOWN":
         findings.append(_finding("UNKNOWN_AVAILABILITY_USED", "context.availability_basis",
                                  "UNKNOWN availability cannot qualify a point-in-time Swing evaluation."))
@@ -314,6 +318,15 @@ def evaluate_source_admission(candle: Mapping[str, Any], observation: Mapping[st
                                  "Availability basis is not a supported contract value."))
 
     availability_dt = _utc(availability, "context.availability_time", findings) if availability is not None else None
+    bar_close_dt = _utc(candle.get("bar_close_time"), "candle.bar_close_time", findings)
+    if availability_dt is not None and bar_close_dt is not None and availability_dt < bar_close_dt:
+        findings.append(_finding("SOURCE_AVAILABILITY_PRECEDES_BAR_CLOSE", "context.availability_time",
+                                 "Source availability cannot precede the market-bar close."))
+    if basis == "OBSERVED_RECEIPT" and observation and observation.get("observed_receipt_time"):
+        receipt_dt = _utc(observation.get("observed_receipt_time"), "observation.observed_receipt_time", findings)
+        if availability_dt is not None and receipt_dt is not None and availability_dt < receipt_dt:
+            findings.append(_finding("SOURCE_AVAILABILITY_PRECEDES_RECEIPT", "context.availability_time",
+                                     "Source availability cannot precede the actual observed receipt."))
     if basis == "UNKNOWN" and availability is not None:
         findings.append(_finding("UNKNOWN_AVAILABILITY_TIME_PRESENT", "context.availability_time",
                                  "UNKNOWN basis must not carry an availability timestamp."))

@@ -345,7 +345,7 @@ Phase 5 does not authorize:
 
 - Status: IMPLEMENTATION AUTHORED / TARGET-WINDOWS VALIDATION PENDING.
 - Module: `tools/cisd-validation/rp01_source_swing.py`.
-- Tests: `tools/cisd-validation/test_rp01_source_swing.py` (24 authored test methods).
+- Tests: `tools/cisd-validation/test_rp01_source_swing.py` (26 authored test methods).
 - Runner: `tools/local-validation/Run-Phase5B_RP01SourceSwingValidationWithClipboard.ps1`.
 - Scope: source-admission evidence preflight; OHLC and exact tick checks; seven-revision source-window integrity; per-revision historical calendar/specification binding; independent strict SwingHigh/Low recomputation; dual-pivot; point-in-time availability and cutoff.
 - Explicit limitation: SOURCE_ADMISSION policy body interpretation, raw-payload/admission hash verification, actual registry/calendar resolution, source-specific finality proof, synchronization range reconciliation, correction dependency closure and MT5/provider acquisition are not implemented in this increment.

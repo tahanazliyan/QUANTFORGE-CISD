@@ -225,6 +225,47 @@ class RP01SourceSwingTests(unittest.TestCase):
         self.assertEqual(status, "BLOCKED")
         self.assertIn("SOURCE_OBSERVATION_ID_MISMATCH", {x.code for x in findings})
 
+
+    def test_simulated_availability_cannot_be_backdated(self):
+        candle = self.candles[0]
+        observation = {"observation_id": candle["source_observation_id"], "source_feed_id": "TEST_FEED",
+                       "instrument_id": "TEST_SYMBOL", "timeframe": "H1", "raw_payload_hash": "b" * 64}
+        context = {
+            "source_capability_profile_resolved": True, "source_admission_policy_resolved": True,
+            "calendar_resolved": True, "instrument_specification_resolved": True,
+            "market_bar_closure_outcome": "CLOSED", "source_finality_class": "APPROVED_ADAPTER_RULE",
+            "source_capability_profile": {"finality_evidence_classes": ["APPROVED_ADAPTER_RULE"]},
+            "finality_outcome": "FINALITY_ESTABLISHED", "availability_basis": "SIMULATED_BAR_CLOSE",
+            "availability_time": "2026-01-05T09:59:00Z", "availability_assumption_policy_resolved": True,
+            "evaluation_cutoff": "2026-01-05T17:00:00Z", "synchronization_requirement": "NOT_REQUIRED",
+            "source_admission_policy_decision": "ALLOW",
+        }
+        status, findings = evaluate_source_admission(candle, observation, context)
+        self.assertEqual(status, "BLOCKED")
+        self.assertIn("SIMULATED_AVAILABILITY_TIME_MISMATCH", {x.code for x in findings})
+
+    def test_observed_receipt_can_precede_availability_but_not_be_backdated(self):
+        candle = self.candles[0]
+        observation = {
+            "observation_id": candle["source_observation_id"], "source_feed_id": "TEST_FEED",
+            "instrument_id": "TEST_SYMBOL", "timeframe": "H1", "raw_payload_hash": "b" * 64,
+            "observed_receipt_time": "2026-01-05T09:59:30Z",
+            "clock_provenance": {"clock_id": "TEST_CLOCK", "precision": "MILLISECOND"},
+        }
+        context = {
+            "source_capability_profile_resolved": True, "source_admission_policy_resolved": True,
+            "calendar_resolved": True, "instrument_specification_resolved": True,
+            "market_bar_closure_outcome": "CLOSED", "source_finality_class": "APPROVED_ADAPTER_RULE",
+            "source_capability_profile": {"finality_evidence_classes": ["APPROVED_ADAPTER_RULE"]},
+            "finality_outcome": "FINALITY_ESTABLISHED", "availability_basis": "OBSERVED_RECEIPT",
+            "availability_time": "2026-01-05T10:00:00Z",
+            "evaluation_cutoff": "2026-01-05T17:00:00Z", "synchronization_requirement": "NOT_REQUIRED",
+            "source_admission_policy_decision": "ALLOW",
+        }
+        status, findings = evaluate_source_admission(candle, observation, context)
+        self.assertEqual(status, "ADMISSION_PREFLIGHT_PASSED", findings)
+        self.assertEqual(findings, ())
+
     def test_missing_policy_interpreter_decision_blocks_admission(self):
         candle = self.candles[0]
         observation = {"observation_id": candle["source_observation_id"], "source_feed_id": "TEST_FEED",

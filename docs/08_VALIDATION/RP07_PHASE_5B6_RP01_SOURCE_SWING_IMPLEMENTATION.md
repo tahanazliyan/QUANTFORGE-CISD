@@ -6,12 +6,12 @@
 - Branch: assistant/direct-development
 - Date: 2026-11-22
 - Normative authority:
-  - \`docs/04_SCHEMAS/SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md\`
-  - \`docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md\`
-  - \`docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md\`
-  - \`docs/04_SCHEMAS/RP07_PHASE_5A2B_DATASET_MANIFEST_AND_SOURCE_COVERAGE_CONTRACT.md\`
-  - \`docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md\`
-  - \`docs/04_SCHEMAS/RP07_PHASE_5A2D_VALIDATION_CONTEXT_RESOLVER_CONTRACT.md\`
+  - `docs/04_SCHEMAS/SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md`
+  - `docs/04_SCHEMAS/SWING_CONFIRMATION_CONTRACT.md`
+  - `docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md`
+  - `docs/04_SCHEMAS/RP07_PHASE_5A2B_DATASET_MANIFEST_AND_SOURCE_COVERAGE_CONTRACT.md`
+  - `docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md`
+  - `docs/04_SCHEMAS/RP07_PHASE_5A2D_VALIDATION_CONTEXT_RESOLVER_CONTRACT.md`
 
 ## 1. Purpose
 
@@ -21,12 +21,12 @@ This is an implementation increment, not RP-01 acceptance. The specialist remain
 
 ## 2. Files
 
-- \`tools/cisd-validation/rp01_source_swing.py\`
-- \`tools/cisd-validation/test_rp01_source_swing.py\`
-- \`tools/local-validation/Run-Phase5B_RP01SourceSwingValidationWithClipboard.ps1\`
+- `tools/cisd-validation/rp01_source_swing.py`
+- `tools/cisd-validation/test_rp01_source_swing.py`
+- `tools/local-validation/Run-Phase5B_RP01SourceSwingValidationWithClipboard.ps1`
 
 The runner writes:
-\`%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation\\RP07-Phase5B-RP01\\RP07_Phase5B_RP01_SourceSwing_Latest.txt\`
+`%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07-Phase5B-RP01\RP07_Phase5B_RP01_SourceSwing_Latest.txt`
 
 ## 3. Implemented behavior
 
@@ -56,8 +56,8 @@ Each candle is checked for:
 - exact source feed, canonical instrument and timeframe scope;
 - exact per-revision immutable Calendar reference and expected bar open/close boundaries;
 - exact per-revision Instrument Specification version and tick size;
-- canonical decimal strings parsed with \`Decimal\`, never binary float;
-- finite OHLC and the envelope \`High >= max(Open, Close)\`, \`Low <= min(Open, Close)\`, \`High >= Low\`;
+- canonical decimal strings parsed with `Decimal`, never binary float;
+- finite OHLC and the envelope `High >= max(Open, Close)`, `Low <= min(Open, Close)`, `High >= Low`;
 - exact modulo alignment to the historical tick size;
 - valid UTC bar boundaries and unique revision IDs.
 
@@ -89,7 +89,7 @@ Swing availability is the maximum of all seven source availability times, the th
 
 ## 4. Test inventory
 
-The initial suite contains 24 authored tests:
+The initial suite contains 26 authored tests:
 1. unique strict high and low;
 2. high plateau rejects only SwingHigh;
 3. low plateau rejects only SwingLow;
@@ -113,7 +113,9 @@ The initial suite contains 24 authored tests:
 21. UNKNOWN availability fail-closed;
 22. observation identity/scope mismatch;
 23. missing SOURCE_ADMISSION policy decision blocking;
-24. capability-profile feed/timeframe scope mismatch blocking.
+24. capability-profile feed/timeframe scope mismatch blocking;
+25. SIMULATED_BAR_CLOSE availability mismatch blocking;
+26. observed-receipt time versus event-availability ordering.
 
 These are authored test cases only. Target-Windows execution is pending.
 
@@ -131,7 +133,7 @@ This increment does NOT yet implement:
 - append-only correction processing and dependency-closure invalidation;
 - actual MT5 or other provider acquisition adapter.
 
-The current \`evaluate_source_admission\` function is therefore an evidence preflight and must not be represented as a complete source admission validator. The Swing evaluator consumes per-revision ADMITTED decisions and already-resolved immutable evidence supplied by its caller; it does not independently establish those upstream facts.
+The current `evaluate_source_admission` function is therefore an evidence preflight and must not be represented as a complete source admission validator. The Swing evaluator consumes per-revision ADMITTED decisions and already-resolved immutable evidence supplied by its caller; it does not independently establish those upstream facts.
 
 ## 6. Evidence-gap disposition
 

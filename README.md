@@ -124,7 +124,7 @@
 | Phase 5B3 | Evidence Schema: ۱۵/۱۵ Positive و ۳۷/۳۷ Negative؛ تست‌های JCS/SHA-256: ۲۲/۲۲؛ `PHASE5B3_VALIDATION_PASSED` |
 | Phase 5B4 | Resolver: ۶۳/۶۳؛ Context مثبت: ۱ Context و ۱۶ رکورد، صفر Error/Blocker؛ Model A و B هر دو `VERIFIED`؛ Empty Bundle با کدهای مورد انتظار Fail-Closed شد |
 | Phase 5B5 | آزمون‌های End-to-End: **۱۱/۱۱**؛ C1 و C2 هر دو مستقل `CROSS_RECORD_VALIDATION_PASSED` و Qualification برابر `VERIFIED`؛ صفر Error/Blocker |
-| Phase 5B6 / RP-01 | پیاده‌سازی اولیه Source Admission evidence preflight و بازسازی هندسه Swing هفت‌کندلی؛ **۲۴ آزمون authored**؛ اجرای Windows هنوز در انتظار است؛ سیاست Source Admission و شواهد واقعی منبع هنوز کامل/تأیید نشده‌اند |
+| Phase 5B6 / RP-01 | پیاده‌سازی اولیه Source Admission evidence preflight و بازسازی هندسه Swing هفت‌کندلی؛ **۲۶ آزمون authored**؛ اجرای Windows هنوز در انتظار است؛ سیاست Source Admission و شواهد واقعی منبع هنوز کامل/تأیید نشده‌اند |
 | Phase 5A | آزمون‌های Traceability: **۷/۷**؛ Invariantها: ۵۲؛ Gapها: ۱۲؛ لینک‌های Gap↔Invariant: ۴۲؛ Finding: **۰**؛ `PHASE5A_TRACEABILITY_AUDIT_PASSED` |
 
 ### شناسه شواهد اعتبارسنجی
@@ -444,4 +444,4 @@ QUANTFORGE-CISD/
 
 **محدودیت مهم:** این مرحله هنوز policy-body interpreter برای SOURCE_ADMISSION، اعتبارسنجی cryptographic raw-payload/admission references، resolver واقعی Calendar/Timezone/Registry، و Adapter منبع واقعی را پیاده‌سازی نمی‌کند. بنابراین preflight فقط وقتی می‌تواند جلو برود که caller نتیجه سیاست دقیق و artifactهای immutable را از مسیر معتبر resolve کرده باشد؛ در غیر این صورت BLOCKED می‌ماند. هیچ Vendor/Feed انتخاب نشده است.
 
-**آزمون‌ها:** ۲۴ تست نوشته شده‌اند؛ تا زمان دریافت گزارش PowerShell، هیچ‌کدام را اجراشده یا Passed اعلام نمی‌کنیم. ۱۲ Evidence Gap همچنان OPEN باقی می‌مانند.
+**آزمون‌ها:** ۲۶ تست نوشته شده‌اند؛ تا زمان دریافت گزارش PowerShell، هیچ‌کدام را اجراشده یا Passed اعلام نمی‌کنیم. ۱۲ Evidence Gap همچنان OPEN باقی می‌مانند.
