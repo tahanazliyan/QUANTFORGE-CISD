@@ -72,7 +72,7 @@ A READY Context requires:
 - a non-empty component-resolution set, with every pinned Manifest, Registry, Policy, Index, Ledger, Admission, Synchronization, RP-06 and Contract reference represented by a RESOLVED component;
 - all expected slots and non-trading intervals accounted for, with no unresolved coverage.
 
-A declared READY status is never trusted. The resolver recomputes readiness. Incomplete coverage is INCOMPLETE; unresolved prerequisites are BLOCKED; integrity contradictions are INVALID.
+A declared READY status is never trusted. The resolver recomputes readiness. Incomplete coverage is INCOMPLETE; unresolved prerequisites are BLOCKED; integrity contradictions are INVALID. Each Context status is computed from findings in that Context's exact dependency closure; unrelated record findings remain in the global report but cannot poison an independent Context. Unscoped bundle-wide schema/hash/identity prerequisites remain relevant to every Context.
 
 ## 6. Protected Structure and event lineage
 
@@ -124,6 +124,7 @@ No status is an execution authorization.
 - tools/cisd-validation/cross_record_blocked_smoke_bundle.json
 - tools/cisd-validation/test_cross_record_resolver.py
 - docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md
+- docs/04_SCHEMAS/RP07_PHASE_5B4E_CONTEXT_FINDING_SCOPE_AND_STATUS_ISOLATION.md
 - tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1
 - tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1
 
@@ -132,7 +133,7 @@ The positive smoke builder creates:
 - a Model A QUALIFIED evidence path;
 - a Model B QUALIFIED evidence path.
 
-The blocked smoke bundle verifies that an empty bundle cannot pass vacuously. The authored resolver suite contains 44 discoverable unit tests, including source-bundle/contract hashes, exact ProtectedLevel and MSS lineage, H1 projection, purpose-specific consumption lifecycle, replay-lineage isolation, delayed raw-break availability and adversarial fail-closed cases. The PowerShell runner requires the exact test count so undiscovered tests cannot be mistaken for a passing suite.
+The blocked smoke bundle verifies that an empty bundle cannot pass vacuously. The authored resolver suite contains 46 discoverable unit tests, including source-bundle/contract hashes, exact ProtectedLevel and MSS lineage, H1 projection, purpose-specific consumption lifecycle, replay-lineage isolation, delayed raw-break availability, dependency-scoped Context status and adversarial fail-closed cases. The PowerShell runner requires the exact test count so undiscovered tests cannot be mistaken for a passing suite.
 
 The Phase 5B4 runner first re-runs the complete Phase 5B3 prerequisite chain, then executes the cross-record unit suite, positive Context/Model A/Model B smoke bundles and the expected-blocked empty bundle.
 
