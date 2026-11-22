@@ -41,6 +41,19 @@ COLLECTIONS = {
     "model_qualifications": ("MODEL_QUALIFICATION", "qualification_id"),
 }
 
+HASH_RECIPE_FIELDS = {
+    "REGISTRY_ARTIFACT": "registry_hash_recipe_version",
+    "DATASET_MANIFEST": "manifest_hash_recipe_version",
+    "SOURCE_REVISION_INDEX": "index_hash_recipe_version",
+    "COVERAGE_LEDGER": "ledger_hash_recipe_version",
+    "SOURCE_OBSERVATION": "observation_hash_recipe_version",
+    "SOURCE_CAPABILITY_PROFILE": "profile_hash_recipe_version",
+    "SOURCE_ADMISSION_ASSESSMENT": "admission_hash_recipe_version",
+    "SOURCE_SYNCHRONIZATION_ASSESSMENT": "synchronization_hash_recipe_version",
+    "VALIDATION_CONTEXT_REQUEST": "context_request_hash_recipe_version",
+    "VALIDATION_CONTEXT": "context_hash_recipe_version",
+    "MODEL_QUALIFICATION": "qualification_hash_recipe_version",
+}
 HASH_COLLECTIONS = {
     "registry_artifacts": "REGISTRY_ARTIFACT",
     "dataset_manifests": "DATASET_MANIFEST",
@@ -331,17 +344,12 @@ class CrossRecordResolver:
         recipe_version = reference.get("hash_recipe_version", "")
         expected_hash = reference.get("content_hash", "")
         candidates = self.by_family_id.get((family, record_id), [])
+        recipe_field = HASH_RECIPE_FIELDS.get(family)
         matches = [
             item for item in candidates
-            if item.get("content_hash") == expected_hash
-            and any(item.get(field) == recipe_version for field in (
-                "registry_hash_recipe_version", "manifest_hash_recipe_version",
-                "index_hash_recipe_version", "ledger_hash_recipe_version",
-                "observation_hash_recipe_version", "profile_hash_recipe_version",
-                "admission_hash_recipe_version", "synchronization_hash_recipe_version",
-                "context_request_hash_recipe_version", "context_hash_recipe_version",
-                "qualification_hash_recipe_version",
-            ))
+            if recipe_field is not None
+            and item.get("content_hash") == expected_hash
+            and item.get(recipe_field) == recipe_version
         ]
         if len(matches) == 1:
             return matches[0]
