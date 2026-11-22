@@ -214,20 +214,27 @@ class CrossRecordResolver:
     def validate_envelope(self) -> bool:
         if not isinstance(self.bundle, dict):
             self.add("BUNDLE", "BUNDLE_NOT_OBJECT", "bundle", "", "/", "Bundle root must be an object.")
+            self.bundle = {"bundle_id": "", "bundle_version": "", "generated_at": "", **{name: [] for name in COLLECTIONS}}
             return False
         missing = sorted(REQUIRED_BUNDLE_MEMBERS - set(self.bundle))
         unknown = sorted(set(self.bundle) - REQUIRED_BUNDLE_MEMBERS)
         for key in missing:
             self.add("BUNDLE", "BUNDLE_MEMBER_MISSING", "bundle", "", f"/{key}", "Required bundle member is missing.")
+            if key in COLLECTIONS:
+                self.bundle[key] = []
         for key in unknown:
             self.add("BUNDLE", "BUNDLE_UNKNOWN_MEMBER", "bundle", "", f"/{key}", "Unknown bundle member is forbidden.")
         for collection in COLLECTIONS:
             if collection in self.bundle and not isinstance(self.bundle[collection], list):
                 self.add("BUNDLE", "BUNDLE_COLLECTION_NOT_ARRAY", collection, "", f"/{collection}", "Collection must be an array.")
+                self.bundle[collection] = []
         if not isinstance(self.bundle.get("bundle_id"), str) or not self.bundle.get("bundle_id", "").strip():
             self.add("BUNDLE", "BUNDLE_ID_INVALID", "bundle", "", "/bundle_id", "bundle_id must be a non-empty string.")
         if self.bundle.get("bundle_version") != "1.0.0":
             self.add("BUNDLE", "BUNDLE_VERSION_UNSUPPORTED", "bundle", "", "/bundle_version", "Only bundle_version 1.0.0 is supported.", "BLOCKER")
+        if _parse_utc(self.bundle.get("generated_at")) is None:
+            self.add("BUNDLE", "BUNDLE_GENERATED_AT_INVALID", "bundle", "", "/generated_at",
+                     "generated_at must be a canonical UTC timestamp ending in Z.")
         return not any(item["stage"] == "BUNDLE" for item in self.findings)
 
     def _validate_contract_artifact(self, record: dict[str, Any], record_id: str, position: int) -> bool:
