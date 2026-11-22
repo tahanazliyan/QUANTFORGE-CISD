@@ -152,7 +152,7 @@ Phase 5B-4 does not regenerate market slots from a calendar. It validates the su
 - Compare request/context manifest identity and hash, dataset lineage, lineage mode, replay mode, replay manifest, cutoff, requested scopes, specialist, consumer profile and required invariant set.
 - Resolve every requested policy and contract reference to its exact immutable version/hash.
 - Resolve every context component to its exact typed record/event and recompute its hash/identity.
-- Run ProtectedLevel, MSS, BOS and Consumption cross-record checks before finalizing Context status so findings in the referenced source-event bundle closure cannot be omitted from readiness.
+- Run ProtectedLevel, MSS, BOS and Consumption cross-record checks before finalizing Context status so findings in the referenced source-event bundle closure cannot be omitted from readiness. The dependency identifier set includes payload-level transition/swing/break/consumption IDs and array-valued event references, not only envelope event IDs.
 - Verify every required component has exactly one component resolution; every RESOLVED component includes the exact matching resolved_ref.
 - Non-RESOLVED components carry stable reason codes and do not claim a resolved target.
 - Recompute context readiness. VALIDATION_CONTEXT_READY is valid only when at least one component exists, every required component is RESOLVED, all required scopes are complete, all required policies/contracts resolve, all required source and RP-06 dependencies resolve, and no cycle/cutoff/lineage/scope/hash finding exists.
