@@ -178,6 +178,8 @@ class CrossRecordResolver:
         self.evidence_schema = evidence_schema
         self.event_schema = event_schema
         self.findings: list[dict[str, Any]] = []
+        self.context_results: list[dict[str, Any]] = []
+        self.qualification_results: list[dict[str, Any]] = []
         self.index: dict[tuple[str, str, str], dict[str, Any]] = {}
         self.by_family_id: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
         self.by_event_id: dict[str, dict[str, Any]] = {}
@@ -1126,6 +1128,150 @@ class CrossRecordResolver:
     def _reference_set(self, values: list[dict[str, Any]]) -> set[str]:
         return {_canonical(item) for item in values}
 
+    def _resolve_typed_event(self, dataset_lineage_id: str, event_type: str, payload_id: str, path: str) -> dict[str, Any] | None:
+        return self.resolve_event_reference(
+            {"record_type": event_type, "record_id": payload_id},
+            dataset_lineage_id, exact_event_id=False, path=path,
+        )
+
+    def _event_available_by(self, event: dict[str, Any], cutoff_text: str, path: str) -> bool:
+        available = _parse_utc(event.get("envelope", {}).get("availability_time"))
+        cutoff = _parse_utc(cutoff_text)
+        if available is None or cutoff is None or available > cutoff:
+            self.add("PROTECTED", "DOMAIN_EVENT_NOT_AVAILABLE_BY_CUTOFF", "domain_events",
+                     str(event.get("envelope", {}).get("event_id", "")), path,
+                     "Domain event availability must be known and no later than the exact evaluation cutoff.")
+            return False
+        return True
+
+    def _resolve_snapshot(self, dataset_lineage_id: str, snapshot_id: str, path: str) -> tuple[dict[str, Any], dict[str, Any]] | None:
+        event = self._resolve_typed_event(dataset_lineage_id, "STRUCTURAL_TRANSITION_SNAPSHOT", snapshot_id, path)
+        if event is None:
+            return None
+        return event, event.get("payload", {})
+
+    def _validate_protected_swing(self, dataset_lineage_id: str, instrument_id: str, timeframe: str,
+                                  direction: str, protected_level_id: str, protection_epoch_id: str,
+                                  cutoff: str, path: str) -> dict[str, Any] | None:
+        if not protected_level_id or not protection_epoch_id:
+            self.add("PROTECTED", "ACTIVE_PROTECTED_LEVEL_IDENTITY_INCOMPLETE", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                     protected_level_id, path, "An active ProtectedLevel requires exact Swing ID and protection epoch.", "BLOCKER")
+            return None
+        swing_event = self._resolve_typed_event(dataset_lineage_id, "SWING_CONFIRMATION", protected_level_id, path)
+        if swing_event is None:
+            return None
+        swing = swing_event.get("payload", {})
+        expected_swing_type = "SWING_HIGH" if direction == "BEARISH" else "SWING_LOW" if direction == "BULLISH" else None
+        if expected_swing_type is None or swing.get("swing_type") != expected_swing_type:
+            self.add("PROTECTED", "PROTECTED_SWING_POLARITY_MISMATCH", "SWING_CONFIRMATION", protected_level_id, path,
+                     "Active ProtectedLevel polarity must match the exact structural direction.")
+        if swing.get("swing_id") != protected_level_id:
+            self.add("PROTECTED", "PROTECTED_LEVEL_SWING_ALIAS_MISMATCH", "SWING_CONFIRMATION", protected_level_id, path,
+                     "ProtectedLevelId must be the exact SwingId string alias.")
+        if swing.get("instrument", {}).get("instrument_id") != instrument_id or swing.get("timeframe") != timeframe:
+            self.add("PROTECTED", "PROTECTED_SWING_SCOPE_MISMATCH", "SWING_CONFIRMATION", protected_level_id, path,
+                     "Protected Swing instrument/timeframe differs from the active StructuralTransitionSnapshot.")
+        self._event_available_by(swing_event, cutoff, path)
+        return swing_event
+
+    def validate_protected_levels(self) -> None:
+        for position, event in enumerate(self.bundle.get("domain_events", [])):
+            if not isinstance(event, dict) or event.get("envelope", {}).get("event_type") != "STRUCTURAL_TRANSITION_SNAPSHOT":
+                continue
+            envelope = event.get("envelope", {})
+            payload = event.get("payload", {})
+            dataset_id = str(envelope.get("dataset_lineage_id", ""))
+            snapshot_id = str(payload.get("transition_snapshot_id", ""))
+            direction = payload.get("structural_direction")
+            active_id = payload.get("active_protected_level_id")
+            cutoff = payload.get("evaluation_cutoff", "")
+            if direction == "UNKNOWN":
+                if active_id is not None or payload.get("protection_epoch_id") is not None or payload.get("directional_state_epoch_id") is not None:
+                    self.add("PROTECTED", "UNKNOWN_SNAPSHOT_HAS_ACTIVE_PROTECTION", "STRUCTURAL_TRANSITION_SNAPSHOT", snapshot_id,
+                             f"/domain_events/{position}/payload",
+                             "UNKNOWN pending snapshot cannot expose active protection or epochs.")
+                continue
+            if direction in {"BULLISH", "BEARISH"}:
+                instrument_id = str(payload.get("instrument", {}).get("instrument_id", ""))
+                timeframe = str(payload.get("timeframe", ""))
+                self._validate_protected_swing(dataset_id, instrument_id, timeframe, direction,
+                    str(active_id or ""), str(payload.get("protection_epoch_id", "")), cutoff,
+                    f"/domain_events/{position}/payload/active_protected_level_id")
+
+        for position, event in enumerate(self.bundle.get("domain_events", [])):
+            if not isinstance(event, dict):
+                continue
+            event_type = event.get("envelope", {}).get("event_type")
+            if event_type not in {"MSS_CANDIDATE", "MSS_ROLE_ACCEPTED"}:
+                continue
+            envelope = event.get("envelope", {})
+            payload = event.get("payload", {})
+            dataset_id = str(envelope.get("dataset_lineage_id", ""))
+            path = f"/domain_events/{position}/payload"
+            level_id = str(payload.get("protected_level_id", ""))
+            swing_id = str(payload.get("protected_swing_id", ""))
+            pre_id = str(payload.get("pre_transition_snapshot_id", ""))
+            if level_id != swing_id:
+                self.add("PROTECTED", "MSS_PROTECTED_LEVEL_SWING_ALIAS_MISMATCH", "domain_events",
+                         str(envelope.get("event_id", "")), path,
+                         "MSS protected_level_id must equal the exact protected_swing_id.")
+            pre = self._resolve_snapshot(dataset_id, pre_id, path + "/pre_transition_snapshot_id")
+            if pre is None:
+                continue
+            pre_event, pre_payload = pre
+            if pre_payload.get("structural_direction") == "UNKNOWN":
+                self.add("PROTECTED", "MSS_CANNOT_USE_UNKNOWN_PRE_SNAPSHOT", "domain_events",
+                         str(envelope.get("event_id", "")), path + "/pre_transition_snapshot_id",
+                         "Pending UNKNOWN protection cannot satisfy MSS acceptance.")
+            if pre_payload.get("active_protected_level_id") != level_id or pre_payload.get("protection_epoch_id") != payload.get("protection_epoch_id"):
+                self.add("PROTECTED", "MSS_PRE_SNAPSHOT_PROTECTION_MISMATCH", "domain_events",
+                         str(envelope.get("event_id", "")), path,
+                         "MSS level and protection epoch must match the exact pre-transition snapshot.")
+            instrument_id = str(pre_payload.get("instrument", {}).get("instrument_id", ""))
+            timeframe = str(pre_payload.get("timeframe", ""))
+            self._validate_protected_swing(dataset_id, instrument_id, timeframe,
+                str(pre_payload.get("structural_direction", "")), level_id,
+                str(payload.get("protection_epoch_id", "")), str(payload.get("evaluation_cutoff", "")),
+                path + "/protected_level_id")
+            self._event_available_by(event, str(payload.get("evaluation_cutoff", "")), path)
+            if event_type == "MSS_ROLE_ACCEPTED":
+                accepted = self._resolve_snapshot(dataset_id, str(payload.get("accepted_transition_snapshot_id", "")),
+                                                  path + "/accepted_transition_snapshot_id")
+                if accepted is not None:
+                    accepted_event, accepted_payload = accepted
+                    if accepted_payload.get("structural_direction") != payload.get("direction") or accepted_payload.get("transition_kind") != "REVERSAL":
+                        self.add("PROTECTED", "MSS_ACCEPTED_TRANSITION_MISMATCH", "domain_events",
+                                 str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
+                                 "Accepted MSS must link to a direction-matched REVERSAL transition snapshot.")
+                    if accepted_payload.get("previous_snapshot_id") != pre_id or accepted_payload.get("controlling_break_event_id") != payload.get("source_structural_break_event_id"):
+                        self.add("PROTECTED", "MSS_ACCEPTED_TRANSITION_LINEAGE_MISMATCH", "domain_events",
+                                 str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
+                                 "Accepted transition must reference the exact pre-snapshot and controlling structural break.")
+                    self._event_available_by(accepted_event, str(payload.get("evaluation_cutoff", "")), path)
+                candidate = self._resolve_typed_event(dataset_id, "MSS_CANDIDATE",
+                    str(payload.get("mss_candidate_id", "")), path + "/mss_candidate_id")
+                if candidate is not None:
+                    candidate_payload = candidate.get("payload", {})
+                    for field in ("direction", "source_structural_break_event_id", "protected_level_id",
+                                  "protected_swing_id", "protection_epoch_id", "pre_transition_snapshot_id",
+                                  "break_candle_revision_id"):
+                        if candidate_payload.get(field) != payload.get(field):
+                            self.add("PROTECTED", "MSS_ACCEPTED_CANDIDATE_MISMATCH", "domain_events",
+                                     str(envelope.get("event_id", "")), path + "/mss_candidate_id",
+                                     f"Accepted MSS differs from its exact candidate on {field}.")
+                break_event_id = str(payload.get("source_structural_break_event_id", ""))
+                break_event = self.by_event_id.get(break_event_id)
+                if break_event is None or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
+                    self.add("PROTECTED", "MSS_SOURCE_BREAK_NOT_RESOLVED", "STRUCTURAL_BREAK", break_event_id,
+                             path + "/source_structural_break_event_id",
+                             "Accepted MSS must reference the exact StructuralBreak event.", "BLOCKER")
+                else:
+                    break_payload = break_event.get("payload", {})
+                    if break_payload.get("source_level_id") != level_id or break_payload.get("source_swing_id") != swing_id or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id"):
+                        self.add("PROTECTED", "MSS_SOURCE_BREAK_PROTECTED_LEVEL_MISMATCH", "STRUCTURAL_BREAK", break_event_id,
+                                 path + "/source_structural_break_event_id",
+                                 "StructuralBreak source level/swing/candle does not match the accepted MSS evidence.")
+
     def validate_contexts(self) -> None:
         for context_position, context in enumerate(self.bundle.get("validation_contexts", [])):
             if not isinstance(context, dict):
@@ -1415,6 +1561,7 @@ class CrossRecordResolver:
         self.validate_dataset_manifests()
         self.validate_source_evidence()
         self.validate_contexts()
+        self.validate_protected_levels()
         self.findings.sort(key=lambda item: (
             item["stage"], item["code"], item["path"], item["record_type"], item["record_id"],
             _canonical(item["related_refs"]), item["message"],
