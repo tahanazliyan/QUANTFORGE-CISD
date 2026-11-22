@@ -2167,7 +2167,8 @@ class CrossRecordResolver:
     def _validate_model_evidence_record(self, family: str, record_id: str, qualification: dict[str, Any],
                                          manifest: dict[str, Any], cutoff: str, evaluation_time: str,
                                          direction: str, symbols: set[str], instrument_ids: set[str],
-                                         timeframes: set[str], path: str) -> dict[str, Any] | None:
+                                         timeframes: set[str], requested_scopes: list[dict[str, Any]] | None,
+                                         path: str) -> dict[str, Any] | None:
         record = self.resolve(family, record_id, "", None, path)
         if record is None:
             return None
@@ -2189,6 +2190,41 @@ class CrossRecordResolver:
         if not scope_matches:
             self.add("QUALIFICATION", "MODEL_EVIDENCE_OUTSIDE_MANIFEST_SCOPE", family, record_id, path,
                      "Strategy evidence instrument/timeframe is not covered by the exact Dataset Manifest.")
+        requested_scope_matches: list[dict[str, Any]] = []
+        if requested_scopes is not None:
+            requested_scope_matches = [
+                item for item in requested_scopes
+                if isinstance(item, dict) and item.get("instrument_id") == instrument_id
+                and item.get("timeframe") == record.get("timeframe")
+            ]
+            if not requested_scope_matches:
+                self.add("QUALIFICATION", "MODEL_EVIDENCE_OUTSIDE_REQUESTED_SCOPE", family, record_id, path,
+                         "Strategy evidence instrument/timeframe is not included in the exact Validation Context requested scopes.")
+            else:
+                market_time_fields = {
+                    "CISD_EVENT": ("confirmation_time",),
+                    "SWEEP_EVENT": ("penetration_time", "reclaim_time"),
+                }.get(family, ())
+                if market_time_fields:
+                    market_times = [_parse_utc(record.get(field)) for field in market_time_fields]
+                    if any(item is None for item in market_times):
+                        self.add("QUALIFICATION", "MODEL_EVIDENCE_MARKET_TIME_UNVERIFIED", family, record_id, path,
+                                 "Evidence market-time fields must be valid to prove requested-scope membership.", "BLOCKER")
+                    else:
+                        time_scoped_matches = []
+                        for scope in requested_scope_matches:
+                            scope_start = _parse_utc(scope.get("market_time_start"))
+                            scope_end = _parse_utc(scope.get("market_time_end"))
+                            if (scope_start is not None and scope_end is not None
+                                and all(scope_start <= market_time < scope_end for market_time in market_times)):
+                                time_scoped_matches.append(scope)
+                        requested_scope_matches = time_scoped_matches
+                        if not requested_scope_matches:
+                            self.add("QUALIFICATION", "MODEL_EVIDENCE_MARKET_TIME_OUTSIDE_REQUESTED_SCOPE", family, record_id, path,
+                                     "Evidence market time must lie within the exact requested scope's half-open interval.")
+                if len(requested_scope_matches) > 1:
+                    self.add("QUALIFICATION", "MODEL_EVIDENCE_REQUESTED_SCOPE_AMBIGUOUS", family, record_id, path,
+                             "Evidence identity lacks a unique requested source/scope match.", "BLOCKER")
         available = _parse_utc(record.get("availability_time"))
         cutoff_dt = _parse_utc(cutoff)
         evaluation_dt = _parse_utc(evaluation_time)
@@ -2213,7 +2249,8 @@ class CrossRecordResolver:
 
     def _validate_h1_bias_projection(self, bias: dict[str, Any], dataset_lineage_id: str,
                                      instrument_id: str, direction: str, cutoff: str,
-                                     evaluation_time: str, path: str) -> dict[str, Any] | None:
+                                     evaluation_time: str, manifest: dict[str, Any],
+                                     requested_scopes: list[dict[str, Any]], path: str) -> dict[str, Any] | None:
         if bias.get("timeframe") != "H1" or bias.get("state") != direction or bias.get("method") != "CONFIRMED_MARKET_STRUCTURE":
             self.add("QUALIFICATION", "H1_BIAS_NOT_ELIGIBLE", "HTF_BIAS_SNAPSHOT",
                      str(bias.get("snapshot_id", "")), path,
@@ -2222,6 +2259,36 @@ class CrossRecordResolver:
             self.add("QUALIFICATION", "H1_BIAS_SCOPE_MISMATCH", "HTF_BIAS_SNAPSHOT",
                      str(bias.get("snapshot_id", "")), path,
                      "H1 bias dataset lineage and canonical instrument must match the qualification evidence.")
+        manifest_h1_scopes = [
+            item for item in manifest.get("coverage_scopes", [])
+            if item.get("instrument_id") == instrument_id and item.get("timeframe") == "H1"
+        ]
+        if not manifest_h1_scopes:
+            self.add("QUALIFICATION", "H1_BIAS_OUTSIDE_MANIFEST_SCOPE", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "The exact Dataset Manifest must cover the canonical instrument's H1 structural-bias stream.")
+        requested_h1_scopes = [
+            item for item in requested_scopes
+            if isinstance(item, dict) and item.get("instrument_id") == instrument_id and item.get("timeframe") == "H1"
+        ]
+        if not requested_h1_scopes:
+            self.add("QUALIFICATION", "H1_BIAS_OUTSIDE_REQUESTED_SCOPE", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "C1/C2 H1 bias requires an explicit H1 scope in the Validation Context request.")
+        elif len(requested_h1_scopes) > 1:
+            self.add("QUALIFICATION", "H1_BIAS_REQUESTED_SCOPE_AMBIGUOUS", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "H1 bias must resolve to one exact requested H1 source scope.", "BLOCKER")
+        else:
+            scope = requested_h1_scopes[0]
+            as_of_scope_time = _parse_utc(bias.get("as_of_time"))
+            scope_start = _parse_utc(scope.get("market_time_start"))
+            scope_end = _parse_utc(scope.get("market_time_end"))
+            if (as_of_scope_time is None or scope_start is None or scope_end is None
+                or not (scope_start <= as_of_scope_time < scope_end)):
+                self.add("QUALIFICATION", "H1_BIAS_AS_OF_OUTSIDE_REQUESTED_SCOPE", "HTF_BIAS_SNAPSHOT",
+                         str(bias.get("snapshot_id", "")), path,
+                         "H1 bias as_of_time must lie within the exact requested H1 scope interval.")
         available = _parse_utc(bias.get("availability_time"))
         as_of = _parse_utc(bias.get("as_of_time"))
         cutoff_dt = _parse_utc(cutoff)
@@ -2348,12 +2415,15 @@ class CrossRecordResolver:
             symbols: set[str] = set()
             instrument_ids: set[str] = set()
             timeframes: set[str] = set()
+            requested_scopes = context.get("requested_scopes", [])
             cisd = self._validate_model_evidence_record("CISD_EVENT", str(qualification.get("cisd_event_id", "")),
-                qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/cisd_event_id")
+                qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes,
+                requested_scopes, base + "/cisd_event_id")
             sweep = None
             if model_id in {"B", "C1", "C2"}:
                 sweep = self._validate_model_evidence_record("SWEEP_EVENT", str(qualification.get("sweep_event_id", "")),
-                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/sweep_event_id")
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes,
+                    requested_scopes, base + "/sweep_event_id")
                 if sweep is not None:
                     expected_sweep_direction = "BULLISH_REVERSAL" if direction == "BULLISH" else "BEARISH_REVERSAL"
                     if sweep.get("direction") != expected_sweep_direction:
@@ -2362,13 +2432,15 @@ class CrossRecordResolver:
                                  "Sweep reversal direction does not map to the ModelQualification direction.")
             if model_id in {"C1", "C2"}:
                 displacement = self._validate_model_evidence_record("DISPLACEMENT_EVIDENCE", str(qualification.get("displacement_evidence_id", "")),
-                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/displacement_evidence_id")
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes,
+                    requested_scopes, base + "/displacement_evidence_id")
                 if displacement is not None and displacement.get("qualified") is not True:
                     self.add("QUALIFICATION", "DISPLACEMENT_NOT_QUALIFIED", "DISPLACEMENT_EVIDENCE",
                              str(displacement.get("evidence_id", "")), base + "/displacement_evidence_id",
                              "C1/C2 requires displacement evidence with qualified=true.")
                 fvg = self._validate_model_evidence_record("FVG_EVENT", str(qualification.get("fvg_event_id", "")),
-                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/fvg_event_id")
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes,
+                    requested_scopes, base + "/fvg_event_id")
                 if fvg is not None and fvg.get("lifecycle_state") != "ACTIVE":
                     self.add("QUALIFICATION", "FVG_NOT_ACTIVE", "FVG_EVENT", str(fvg.get("fvg_id", "")),
                              base + "/fvg_event_id", "C1/C2 requires an ACTIVE FVG at the qualification cutoff.")
@@ -2384,7 +2456,7 @@ class CrossRecordResolver:
                     if cisd is not None and cisd.get("instrument_id"):
                         self._validate_h1_bias_projection(bias, str(qualification.get("dataset_lineage_id", "")),
                             str(cisd.get("instrument_id")), str(direction), cutoff, evaluation_time,
-                            base + "/htf_bias_snapshot_id")
+                            manifest, requested_scopes, base + "/htf_bias_snapshot_id")
                     if bias.get("symbol"):
                         symbols.add(str(bias.get("symbol")))
             if len(symbols) > 1:
