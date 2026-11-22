@@ -10,6 +10,10 @@ $ValidationDir = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\validation\RP07-Ph
 $ReportPath = Join-Path $ValidationDir "RP07_Phase5B4_Validation_Latest.txt"
 $ReadyBundlePath = Join-Path $ValidationDir "cross_record_ready_smoke_bundle.json"
 $ReadyReportPath = Join-Path $ValidationDir "cross_record_ready_smoke_report.json"
+$ModelABundlePath = Join-Path $ValidationDir "cross_record_model_a_smoke_bundle.json"
+$ModelAReportPath = Join-Path $ValidationDir "cross_record_model_a_smoke_report.json"
+$ModelBBundlePath = Join-Path $ValidationDir "cross_record_model_b_smoke_bundle.json"
+$ModelBReportPath = Join-Path $ValidationDir "cross_record_model_b_smoke_report.json"
 $BlockedReportPath = Join-Path $ValidationDir "cross_record_blocked_smoke_report.json"
 
 $Phase5B3Runner = Join-Path $Repo "tools\local-validation\Run-Phase5B3ValidationWithClipboard.ps1"
@@ -144,7 +148,56 @@ $Report.Add("READY_CONTEXT_COUNT: $($ReadyResult.summary_counts.context_count)")
 $Report.Add("READY_RECORD_COUNT: $($ReadyResult.summary_counts.records)")
 $Report.Add("READY_REPORT_ID: $($ReadyResult.report_id)")
 
-# 4. Verify the resolver fails closed on the intentionally empty bundle.
+# 4. Validate complete Model A and Model B qualification paths.
+foreach ($Model in @("A", "B")) {
+    $ModelBundlePath = if ($Model -eq "A") { $ModelABundlePath } else { $ModelBBundlePath }
+    $ModelReportPath = if ($Model -eq "A") { $ModelAReportPath } else { $ModelBReportPath }
+
+    $ModelBuild = Invoke-NativeCapture { & $Python $Builder --model $Model --output $ModelBundlePath }
+    if ($ModelBuild.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $ModelBundlePath -PathType Leaf)) {
+        $Report.Add("MODEL_$($Model)_BUILD_EXIT: $($ModelBuild.ExitCode)")
+        $Report.Add($ModelBuild.Output)
+        $Report.Add("RESULT: PHASE5B4_MODEL_$($Model)_FIXTURE_BUILD_FAILED")
+        $Final = $Report -join [Environment]::NewLine
+        $Final | Write-Host
+        $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+        try { Set-Clipboard -Value $Final } catch {}
+        exit 1
+    }
+
+    $ModelRun = Invoke-NativeCapture { & $Python $Resolver --bundle $ModelBundlePath --report $ModelReportPath }
+    if ($ModelRun.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $ModelReportPath -PathType Leaf)) {
+        $Report.Add("MODEL_$($Model)_RESOLVER_EXIT: $($ModelRun.ExitCode)")
+        $Report.Add($ModelRun.Output)
+        $Report.Add("RESULT: PHASE5B4_MODEL_$($Model)_RESOLUTION_FAILED")
+        $Final = $Report -join [Environment]::NewLine
+        $Final | Write-Host
+        $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+        try { Set-Clipboard -Value $Final } catch {}
+        exit 1
+    }
+
+    $ModelResult = Get-Content -LiteralPath $ModelReportPath -Raw -Encoding utf8 | ConvertFrom-Json
+    if ($ModelResult.overall_status -ne "CROSS_RECORD_VALIDATION_PASSED" -or
+        $ModelResult.qualification_results.Count -ne 1 -or
+        $ModelResult.qualification_results[0].model_id -ne $Model -or
+        $ModelResult.qualification_results[0].resolver_status -ne "VERIFIED") {
+        $Report.Add("MODEL_$($Model)_STATUS: $($ModelResult.overall_status)")
+        $Report.Add("MODEL_$($Model)_FINDINGS: $($ModelResult.findings | ConvertTo-Json -Depth 12 -Compress)")
+        $Report.Add("RESULT: PHASE5B4_MODEL_$($Model)_ASSERTION_FAILED")
+        $Final = $Report -join [Environment]::NewLine
+        $Final | Write-Host
+        $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+        try { Set-Clipboard -Value $Final } catch {}
+        exit 1
+    }
+
+    $Report.Add("MODEL_$($Model)_STATUS: $($ModelResult.overall_status)")
+    $Report.Add("MODEL_$($Model)_QUALIFICATION: $($ModelResult.qualification_results[0].resolver_status)")
+    $Report.Add("MODEL_$($Model)_REPORT_ID: $($ModelResult.report_id)")
+}
+
+# 5. Verify the resolver fails closed on the intentionally empty bundle.
 $BlockedRun = Invoke-NativeCapture { & $Python $Resolver --bundle $BlockedBundle --report $BlockedReportPath }
 $Report.Add("")
 $Report.Add("=== FAIL-CLOSED EMPTY BUNDLE SMOKE ===")
