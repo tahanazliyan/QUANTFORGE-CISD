@@ -1706,6 +1706,15 @@ class CrossRecordResolver:
                 continue
             pre_event, pre_payload = pre
             post_event, post_payload = post
+            self._event_available_by(pre_event, str(payload.get("evaluation_cutoff", "")), path + "/pre_transition_snapshot_id")
+            if _parse_utc(pre_payload.get("evaluation_cutoff")) is None or _parse_utc(pre_payload.get("evaluation_cutoff")) > _parse_utc(payload.get("evaluation_cutoff")):
+                self.add("BOS", "BOS_PRE_SNAPSHOT_AFTER_CUTOFF", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                         str(payload.get("pre_transition_snapshot_id", "")), path + "/pre_transition_snapshot_id",
+                         "Pre-BOS snapshot evaluation cutoff cannot be later than the BOS cutoff.")
+            if post_payload.get("evaluation_cutoff") != payload.get("evaluation_cutoff"):
+                self.add("BOS", "BOS_POST_SNAPSHOT_CUTOFF_MISMATCH", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                         str(payload.get("accepted_transition_snapshot_id", "")), path + "/accepted_transition_snapshot_id",
+                         "BOS continuation snapshot evaluation cutoff must equal the BOS role cutoff.")
             if pre_payload.get("structural_direction") != direction or post_payload.get("structural_direction") != direction or post_payload.get("transition_kind") != "CONTINUATION":
                 self.add("BOS", "BOS_DIRECTIONAL_CONTINUITY_MISMATCH", "BOS_ROLE",
                          str(envelope.get("event_id", "")), path,
@@ -1762,7 +1771,8 @@ class CrossRecordResolver:
                              "Continuation Swing pivot and confirmation must be available by the BOS evaluation cutoff.")
                 if break_event is not None:
                     bos_break_close_dt = _parse_utc(break_event.get("payload", {}).get("break_candle_close_time"))
-                    if bos_break_close_dt is None or swing_confirmation_dt is None or bos_break_close_dt <= swing_confirmation_dt:
+                    if (bos_break_close_dt is None or swing_confirmation_dt is None or bos_cutoff_dt is None
+                        or bos_break_close_dt <= swing_confirmation_dt or bos_break_close_dt > bos_cutoff_dt):
                         self.add("BOS", "BOS_BREAK_PRECEDES_CONTINUATION_CONFIRMATION", "STRUCTURAL_BREAK", break_id,
                                  path + "/source_structural_break_event_id",
                                  "The BOS break candle must close strictly after the exact continuation Swing is confirmed.")
@@ -1788,7 +1798,9 @@ class CrossRecordResolver:
                     self.add("BOS", "BOS_CONTROLLING_BREAK_SCOPE_MISMATCH", "STRUCTURAL_BREAK",
                              controlling_break_id, path + "/pre_transition_snapshot_id",
                              "The controlling break must match the pre-transition snapshot instrument/timeframe.")
-                if controlling_close_dt is None or continuation_pivot_dt is None or continuation_pivot_dt <= controlling_close_dt:
+                pre_snapshot_cutoff_dt = _parse_utc(pre_payload.get("evaluation_cutoff"))
+                if (controlling_close_dt is None or continuation_pivot_dt is None or pre_snapshot_cutoff_dt is None
+                    or controlling_close_dt > pre_snapshot_cutoff_dt or continuation_pivot_dt <= controlling_close_dt):
                     self.add("BOS", "BOS_CONTINUATION_SWING_NOT_AFTER_CONTROLLING_BREAK", "SWING_CONFIRMATION",
                              str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id",
                              "Continuation Swing pivot must be strictly after the exact pre-snapshot controlling break close.")
