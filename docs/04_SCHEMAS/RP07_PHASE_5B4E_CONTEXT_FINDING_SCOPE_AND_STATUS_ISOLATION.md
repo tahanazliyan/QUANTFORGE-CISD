@@ -26,7 +26,7 @@ For each Validation Context, the resolver computes a dependency identifier set f
 - the exact Replay Manifest reference, where present;
 - the complete source-event bundle(s) explicitly referenced by that request, including all six arrays in the SOURCE_EVENT_BUNDLE v1.0.0 projection.
 
-The resolver recursively collects typed identifier fields ending in _id from those immutable inputs. A finding is relevant to the Context if at least one of the following holds:
+The resolver recursively collects only recognized typed record-reference ID fields from those immutable inputs. Labels such as component_id and scope attributes such as instrument_id or dataset_lineage_id are not treated as record identities. A finding is relevant to the Context if at least one of the following holds:
 
 1. It was emitted while validating this exact Context.
 2. Its record_id belongs to the Context's dependency identifier set.
