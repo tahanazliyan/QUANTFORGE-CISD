@@ -292,7 +292,7 @@ Run tools/local-validation/Run-Phase5B3ValidationWithClipboard.ps1 from the sync
 2. eleven-family evidence hash contract unit tests.
 
 Authored branch expectations are:
-- primary schema: 103 definitions, 33 positive fixtures, 48 negative probes;
+- primary schema: 103 definitions, 36 positive fixtures, 52 negative probes;
 - evidence schema: 70 definitions, 15 positive fixtures, 36 negative probes;
 - evidence hash tests: 22 test methods.
 
