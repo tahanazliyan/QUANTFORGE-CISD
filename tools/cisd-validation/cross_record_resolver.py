@@ -1446,6 +1446,13 @@ class CrossRecordResolver:
             required_policies = list(request.get("required_policy_refs", [])) + [
                 manifest.get("availability_basis_policy_ref", {}), manifest.get("source_revision_selection_policy_ref", {})
             ]
+            for admission_position, admission_ref in enumerate(context.get("source_admission_evidence_refs", [])):
+                admission_record = self.resolve_content_reference(admission_ref,
+                    f"{base}/source_admission_evidence_refs/{admission_position}")
+                if admission_record is not None:
+                    required_policies.append(admission_record.get("source_admission_policy_ref", {}))
+                    if admission_record.get("availability_assumption_policy_ref"):
+                        required_policies.append(admission_record.get("availability_assumption_policy_ref"))
             context_policy_set = self._reference_set(context.get("resolved_policy_refs", []))
             if not self._reference_set(required_policies).issubset(context_policy_set):
                 self.add("CONTEXT", "CONTEXT_POLICY_SET_INCOMPLETE", "VALIDATION_CONTEXT", context_id,
@@ -1555,6 +1562,21 @@ class CrossRecordResolver:
                              str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref",
                              "AS_KNOWN_AT_TIME Context cannot reference a corrected replay manifest.")
 
+            required_component_refs = (
+                [context_manifest_ref]
+                + list(context.get("resolved_registry_artifact_refs", []))
+                + list(context.get("resolved_policy_refs", []))
+                + [context.get("source_revision_index_ref", {})]
+                + list(context.get("coverage_ledger_refs", []))
+                + list(context.get("source_admission_evidence_refs", []))
+                + list(context.get("source_synchronization_evidence_refs", []))
+                + list(context.get("rp06_evidence_refs", []))
+                + list(required_contract_refs)
+            )
+            if not self._reference_set(required_component_refs).issubset(self._reference_set(resolved_component_refs)):
+                self.add("CONTEXT", "CONTEXT_COMPONENT_SET_INCOMPLETE", "VALIDATION_CONTEXT", context_id,
+                         base + "/component_resolutions",
+                         "Every manifest, registry, policy, index, ledger, admission, synchronization, RP-06 and contract reference must have a RESOLVED component.")
             component_ids = [item.get("component_id") for item in context.get("component_resolutions", [])]
             if len(component_ids) != len(set(component_ids)):
                 self.add("CONTEXT", "DUPLICATE_CONTEXT_COMPONENT_ID", "VALIDATION_CONTEXT", context_id,
