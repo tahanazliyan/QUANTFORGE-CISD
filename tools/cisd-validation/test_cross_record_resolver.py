@@ -281,8 +281,45 @@ def make_mss_event_bundle():
         "pre_transition_snapshot_id": "snapshot-pre", "accepted_transition_snapshot_id": "snapshot-accepted",
         "break_candle_revision_id": "candle-break-1", "evaluation_cutoff": "2026-11-22T09:00:00Z",
     })
+    policy = {
+        "artifact_type": "POLICY",
+        "artifact_id": "mss-consumption-policy",
+        "artifact_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0",
+        "content_hash": "a" * 64,
+        "effective_from": "2026-01-01T00:00:00Z",
+        "artifact_body": {
+            "policy_id": "mss-consumption-policy",
+            "policy_version": "1.0.0",
+            "policy_family": "CONSUMPTION",
+            "policy_schema_version": "1.0.0",
+            "policy_body_schema_id": "qf-consumption",
+            "policy_body_schema_version": "1.0.0",
+            "policy_body": {},
+            "dependency_refs": [],
+        },
+    }
+    policy_ref = {
+        "policy_id": "mss-consumption-policy",
+        "policy_version": "1.0.0",
+        "policy_family": "CONSUMPTION",
+        "content_hash": "a" * 64,
+    }
+    consumption = make_event("event-mss-consumption", "CONSUMPTION_RECORDED", {
+        "consumption_record_id": "consumption-mss-1",
+        "consumed_object_type": "PROTECTED_LEVEL",
+        "consumed_object_id": "swing-high-1",
+        "purpose": "PROTECTED_LEVEL_REVERSAL",
+        "consuming_event_id": "event-mss-accepted",
+        "policy_ref": policy_ref,
+        "directional_state_epoch_id": "direction-1",
+        "protection_epoch_id": "protection-1",
+        "event_time": "2026-11-22T09:00:00Z",
+        "reason_code": "MSS_ACCEPTED_CONSUMPTION",
+    })
     bundle = empty_bundle()
-    bundle["domain_events"] = [pre_snapshot, accepted_snapshot, swing_high, swing_low, structural_break, candidate, accepted]
+    bundle["registry_artifacts"] = [policy]
+    bundle["domain_events"] = [pre_snapshot, accepted_snapshot, swing_high, swing_low, structural_break, candidate, accepted, consumption]
     return bundle
 
     def test_active_protected_level_resolves_to_exact_swing_alias(self):
@@ -304,6 +341,7 @@ def make_mss_event_bundle():
         resolver = self.make_resolver(make_mss_event_bundle())
         resolver.build_indexes()
         resolver.validate_protected_levels()
+        resolver.validate_bos_and_consumption()
         self.assertEqual(resolver.findings, [])
 
     def test_accepted_mss_rejects_protected_level_alias_mismatch(self):
@@ -313,6 +351,27 @@ def make_mss_event_bundle():
         resolver.build_indexes()
         resolver.validate_protected_levels()
         self.assertIn("MSS_PROTECTED_LEVEL_SWING_ALIAS_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_mss_without_protected_level_consumption_is_blocked(self):
+        bundle = make_mss_event_bundle()
+        bundle["domain_events"] = [event for event in bundle["domain_events"] if event["envelope"]["event_type"] != "CONSUMPTION_RECORDED"]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("CONSUMER_MISSING_REQUIRED_CONSUMPTION", {item["code"] for item in resolver.findings})
+
+    def test_duplicate_mss_consumption_in_same_protection_epoch_is_rejected(self):
+        bundle = make_mss_event_bundle()
+        duplicate = copy.deepcopy(bundle["domain_events"][-1])
+        duplicate["envelope"]["event_id"] = "event-mss-consumption-duplicate"
+        duplicate["payload"]["consumption_record_id"] = "consumption-mss-2"
+        bundle["domain_events"].append(duplicate)
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        codes = {item["code"] for item in resolver.findings}
+        self.assertIn("DUPLICATE_CONSUMPTION_IN_EPOCH", codes)
+        self.assertIn("CONSUMER_CONSUMPTION_MULTIPLICITY_INVALID", codes)
 
     def test_h1_bias_requires_exact_structural_transition_projection(self):
         bundle = make_mss_event_bundle()
