@@ -117,7 +117,10 @@ class CrossRecordResolver:
         self.event_schema = event_schema
         self.findings: list[dict[str, Any]] = []
         self.index: dict[tuple[str, str, str], dict[str, Any]] = {}
-        self.duplicates: dict[tuple[str, str], int] = defaultdict(int)
+        self.by_family_id: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+        self.by_event_id: dict[str, dict[str, Any]] = {}
+        self.by_event_typed: dict[tuple[str, str, str], dict[str, Any]] = {}
+        self.duplicates: dict[tuple[str, str, str], int] = defaultdict(int)
         self.legacy_qualifications: list[str] = []
         self._evidence_validator = jsonschema.Draft202012Validator(evidence_schema, format_checker=jsonschema.FormatChecker())
         self._event_validator = jsonschema.Draft202012Validator(event_schema, format_checker=jsonschema.FormatChecker())
@@ -209,10 +212,38 @@ class CrossRecordResolver:
                     self.add("INDEX", "RECORD_ID_MISSING", collection, "", f"/{collection}/{position}/{id_field}",
                              "Stable typed record identifier is missing.")
                     continue
+                if collection == "domain_events":
+                    prior_event = self.by_event_id.get(record_id)
+                    if prior_event is not None:
+                        if _canonical(prior_event) == _canonical(record):
+                            self.duplicates[(family, record_id, version)] += 1
+                            continue
+                        self.add("INDEX", "EVENT_ID_IMMUTABLE_CONFLICT", collection, record_id,
+                                 f"/{collection}/{position}/envelope/event_id",
+                                 "A global event_id is associated with different immutable event content.")
+                        continue
+                    self.by_event_id[record_id] = record
+                    envelope = record.get("envelope", {})
+                    payload = record.get("payload", {})
+                    typed = EVENT_ID_FIELDS.get(family)
+                    if typed and isinstance(payload, dict):
+                        payload_id = payload.get(typed[0], "")
+                        dataset_id = envelope.get("dataset_lineage_id", "")
+                        if payload_id:
+                            typed_key = (str(dataset_id), family, str(payload_id))
+                            prior_typed = self.by_event_typed.get(typed_key)
+                            if prior_typed is not None and _canonical(prior_typed) != _canonical(record):
+                                self.add("INDEX", "DOMAIN_RECORD_ID_CONFLICT", collection, str(payload_id),
+                                         f"/{collection}/{position}/payload/{typed[0]}",
+                                         "Typed domain record ID conflicts within the same dataset lineage.")
+                            else:
+                                self.by_event_typed[typed_key] = record
+
                 key = (family, record_id, version)
                 prior = self.index.get(key)
                 if prior is None:
                     self.index[key] = record
+                    self.by_family_id[(family, record_id)].append(record)
                     continue
                 if _canonical(prior) == _canonical(record):
                     self.duplicates[key] += 1
@@ -226,13 +257,81 @@ class CrossRecordResolver:
         target = self.index.get((family, record_id, version))
         if target is None:
             self.add("REFERENCE", "REFERENCE_NOT_FOUND", family, record_id, path,
-                     f"No exact target exists for {family}:{record_id}.", "BLOCKER")
+                     f"No exact target exists for {family}:{record_id}@{version}.", "BLOCKER")
             return None
         if expected_hash is not None and target.get("content_hash") != expected_hash:
             self.add("REFERENCE", "REFERENCE_HASH_MISMATCH", family, record_id, path,
                      "Reference content_hash does not equal the resolved immutable target hash.")
             return None
         return target
+
+    def resolve_content_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
+        family = reference.get("record_type", "")
+        record_id = reference.get("record_id", "")
+        recipe_version = reference.get("hash_recipe_version", "")
+        expected_hash = reference.get("content_hash", "")
+        candidates = self.by_family_id.get((family, record_id), [])
+        matches = [
+            item for item in candidates
+            if item.get("content_hash") == expected_hash
+            and any(item.get(field) == recipe_version for field in (
+                "registry_hash_recipe_version", "manifest_hash_recipe_version",
+                "index_hash_recipe_version", "ledger_hash_recipe_version",
+                "observation_hash_recipe_version", "profile_hash_recipe_version",
+                "admission_hash_recipe_version", "synchronization_hash_recipe_version",
+                "context_request_hash_recipe_version", "context_hash_recipe_version",
+                "qualification_hash_recipe_version",
+            ))
+        ]
+        if len(matches) == 1:
+            return matches[0]
+        code = "REFERENCE_NOT_FOUND" if not candidates else ("REFERENCE_HASH_MISMATCH" if not matches else "REFERENCE_AMBIGUOUS")
+        self.add("REFERENCE", code, family, record_id, path,
+                 "Content-addressed typed reference did not resolve to exactly one immutable target.",
+                 "BLOCKER" if code == "REFERENCE_NOT_FOUND" else "ERROR")
+        return None
+
+    def resolve_registry_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
+        return self.resolve(
+            str(reference.get("artifact_type", "")), str(reference.get("artifact_id", "")),
+            str(reference.get("artifact_version", "")), str(reference.get("content_hash", "")), path,
+        )
+
+    def resolve_policy_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
+        target = self.resolve(
+            "POLICY", str(reference.get("policy_id", "")), str(reference.get("policy_version", "")),
+            str(reference.get("content_hash", "")), path,
+        )
+        if target is None:
+            return None
+        body = target.get("artifact_body", {})
+        if not isinstance(body, dict) or (
+            body.get("policy_id") != reference.get("policy_id")
+            or body.get("policy_version") != reference.get("policy_version")
+            or body.get("policy_family") != reference.get("policy_family")
+        ):
+            self.add("REFERENCE", "POLICY_REFERENCE_IDENTITY_MISMATCH", "POLICY",
+                     str(reference.get("policy_id", "")), path,
+                     "Policy reference identity/family does not match the resolved artifact body.")
+            return None
+        return target
+
+    def resolve_event_reference(self, reference: dict[str, Any], dataset_lineage_id: str | None = None,
+                                exact_event_id: bool = False, path: str = "") -> dict[str, Any] | None:
+        event_type = str(reference.get("record_type", ""))
+        record_id = str(reference.get("record_id", ""))
+        if exact_event_id:
+            target = self.by_event_id.get(record_id)
+            if target is not None and target.get("envelope", {}).get("event_type") == event_type:
+                if dataset_lineage_id is None or target.get("envelope", {}).get("dataset_lineage_id") == dataset_lineage_id:
+                    return target
+        elif dataset_lineage_id is not None:
+            target = self.by_event_typed.get((dataset_lineage_id, event_type, record_id))
+            if target is not None:
+                return target
+        self.add("REFERENCE", "DOMAIN_EVENT_REFERENCE_NOT_RESOLVED", event_type, record_id, path,
+                 "Domain event reference did not resolve by its exact declared identity and lineage.", "BLOCKER")
+        return None
 
     def run(self) -> dict[str, Any]:
         self.validate_envelope()
