@@ -119,7 +119,7 @@ RECIPES: dict[str, RecipeSpec] = {
         "assessment_id record_schema_version observation_refs source_revision_ref source_feed_id "
         "source_lineage_id instrument_id timeframe bar_key calendar_artifact_ref "
         "instrument_specification_artifact_ref source_admission_policy_ref "
-        "source_capability_profile_ref availability_basis availability_time receipt_evidence_ref "
+        "source_capability_profile_ref availability_basis availability_assumption_policy_ref availability_time receipt_evidence_ref "
         "market_bar_closure_outcome source_finality_class finality_outcome "
         "synchronization_assessment_ref evaluation_cutoff assessment_time decision reason_codes "
         "validator_version",
