@@ -1229,6 +1229,16 @@ class CrossRecordResolver:
                 self.add("PROTECTED", "MSS_CANNOT_USE_UNKNOWN_PRE_SNAPSHOT", "domain_events",
                          str(envelope.get("event_id", "")), path + "/pre_transition_snapshot_id",
                          "Pending UNKNOWN protection cannot satisfy MSS acceptance.")
+            expected_pre_direction = "BEARISH" if payload.get("direction") == "BULLISH" else "BULLISH"
+            if pre_payload.get("structural_direction") != expected_pre_direction:
+                self.add("PROTECTED", "MSS_PRE_DIRECTION_NOT_OPPOSITE", "domain_events",
+                         str(envelope.get("event_id", "")), path + "/pre_transition_snapshot_id",
+                         "MSS must reverse the exact opposite pre-transition structural direction.")
+            self._event_available_by(pre_event, str(payload.get("evaluation_cutoff", "")), path + "/pre_transition_snapshot_id")
+            if _parse_utc(pre_payload.get("evaluation_cutoff")) is None or _parse_utc(pre_payload.get("evaluation_cutoff")) > _parse_utc(payload.get("evaluation_cutoff")):
+                self.add("PROTECTED", "MSS_PRE_SNAPSHOT_AFTER_CUTOFF", "domain_events",
+                         str(envelope.get("event_id", "")), path + "/pre_transition_snapshot_id",
+                         "MSS pre-transition snapshot evaluation cutoff cannot be later than MSS evaluation cutoff.")
             if pre_payload.get("active_protected_level_id") != level_id or pre_payload.get("protection_epoch_id") != payload.get("protection_epoch_id"):
                 self.add("PROTECTED", "MSS_PRE_SNAPSHOT_PROTECTION_MISMATCH", "domain_events",
                          str(envelope.get("event_id", "")), path,
@@ -1249,7 +1259,13 @@ class CrossRecordResolver:
                         self.add("PROTECTED", "MSS_ACCEPTED_TRANSITION_MISMATCH", "domain_events",
                                  str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
                                  "Accepted MSS must link to a direction-matched REVERSAL transition snapshot.")
-                    if accepted_payload.get("previous_snapshot_id") != pre_id or accepted_payload.get("controlling_break_event_id") != payload.get("source_structural_break_event_id"):
+                    if accepted_payload.get("instrument", {}).get("instrument_id") != instrument_id or accepted_payload.get("timeframe") != timeframe:
+                        self.add("PROTECTED", "MSS_ACCEPTED_SNAPSHOT_SCOPE_MISMATCH", "domain_events",
+                                 str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
+                                 "Accepted MSS snapshot must preserve the exact instrument/timeframe scope.")
+                    if (accepted_payload.get("previous_snapshot_id") != pre_id
+                        or accepted_payload.get("controlling_break_event_id") != payload.get("source_structural_break_event_id")
+                        or payload.get("source_structural_break_event_id") not in accepted_payload.get("source_break_event_ids", [])):
                         self.add("PROTECTED", "MSS_ACCEPTED_TRANSITION_LINEAGE_MISMATCH", "domain_events",
                                  str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
                                  "Accepted transition must reference the exact pre-snapshot and controlling structural break.")
@@ -1273,7 +1289,15 @@ class CrossRecordResolver:
                              "Accepted MSS must reference the exact StructuralBreak event.", "BLOCKER")
                 else:
                     break_payload = break_event.get("payload", {})
-                    if break_payload.get("source_level_id") != level_id or break_payload.get("source_swing_id") != swing_id or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id"):
+                    self._event_available_by(break_event, str(payload.get("evaluation_cutoff", "")), path + "/source_structural_break_event_id")
+                    expected_level_type = "SWING_HIGH" if expected_pre_direction == "BEARISH" else "SWING_LOW"
+                    if (break_payload.get("source_level_id") != level_id
+                        or break_payload.get("source_swing_id") != swing_id
+                        or break_payload.get("source_level_type") != expected_level_type
+                        or break_payload.get("break_direction") != payload.get("direction")
+                        or break_payload.get("instrument", {}).get("instrument_id") != instrument_id
+                        or break_payload.get("timeframe") != timeframe
+                        or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id")):
                         self.add("PROTECTED", "MSS_SOURCE_BREAK_PROTECTED_LEVEL_MISMATCH", "STRUCTURAL_BREAK", break_event_id,
                                  path + "/source_structural_break_event_id",
                                  "StructuralBreak source level/swing/candle does not match the accepted MSS evidence.")
