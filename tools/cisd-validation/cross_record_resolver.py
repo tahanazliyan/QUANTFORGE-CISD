@@ -123,6 +123,21 @@ def _scope_key(scope: dict[str, Any]) -> tuple[Any, ...]:
     )
 
 
+def _revision_identity_matches(event_identity: Any, index_identity: Any) -> bool:
+    if not isinstance(event_identity, dict) or not isinstance(index_identity, dict):
+        return False
+    identity_type = index_identity.get("identity_type")
+    identity_value = index_identity.get("identity_value")
+    if identity_type == "PROVIDER_ISSUED":
+        return event_identity == {"provider_revision_id": identity_value}
+    if identity_type == "LOCAL_MONOTONIC":
+        try:
+            expected = int(identity_value)
+        except (TypeError, ValueError):
+            return False
+        return event_identity == {"local_observation_revision": expected}
+    return False
+
 def _coverage_counts(ledger: dict[str, Any]) -> dict[str, int]:
     slots = ledger.get("expected_slots", [])
     intervals = ledger.get("non_trading_intervals", [])
@@ -964,7 +979,9 @@ class CrossRecordResolver:
                 self.add("SOURCE", "SOURCE_REVISION_INSTRUMENT_MISMATCH", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
                          "Source revision instrument_id differs from admission.")
-            if payload.get("candle_revision_id") != entry.get("candle_revision_id") or payload.get("content_hash") != entry.get("content_hash") or payload.get("source_revision_identity") != entry.get("source_revision_identity"):
+            if (payload.get("candle_revision_id") != entry.get("candle_revision_id")
+                or payload.get("content_hash") != entry.get("content_hash")
+                or not _revision_identity_matches(payload.get("source_revision_identity"), entry.get("source_revision_identity"))):
                 self.add("SOURCE", "SOURCE_REVISION_IDENTITY_MISMATCH", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
                          "Source revision ID, source revision identity or candle content hash differs from the selected index entry.")
