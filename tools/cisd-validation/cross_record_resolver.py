@@ -400,8 +400,37 @@ class CrossRecordResolver:
             target = self.by_event_typed.get(typed_key)
             if target is not None and typed_key not in self.ambiguous_event_typed_keys:
                 return target
+        else:
+            candidates = [
+                (key, value) for key, value in self.by_event_typed.items()
+                if key[1] == event_type and key[2] == record_id
+            ]
+            if len(candidates) == 1 and candidates[0][0] not in self.ambiguous_event_typed_keys:
+                return candidates[0][1]
+            if len(candidates) > 1:
+                self.add("REFERENCE", "DOMAIN_EVENT_REFERENCE_AMBIGUOUS", event_type, record_id, path,
+                         "Typed domain event ID exists in multiple dataset lineages; an exact lineage is required.")
+                return None
         self.add("REFERENCE", "DOMAIN_EVENT_REFERENCE_NOT_RESOLVED", event_type, record_id, path,
                  "Domain event reference did not resolve by its exact declared identity and lineage.", "BLOCKER")
+        return None
+
+    def resolve_profile_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
+        return self.resolve(
+            "SOURCE_CAPABILITY_PROFILE", str(reference.get("profile_id", "")),
+            str(reference.get("profile_version", "")), str(reference.get("content_hash", "")), path,
+        )
+
+    def resolve_unhashed_record_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
+        record_type = str(reference.get("record_type", ""))
+        record_id = str(reference.get("record_id", ""))
+        candidates = self.by_family_id.get((record_type, record_id), [])
+        if len(candidates) == 1:
+            return candidates[0]
+        code = "REFERENCE_NOT_FOUND" if not candidates else "REFERENCE_AMBIGUOUS"
+        self.add("REFERENCE", code, record_type, record_id, path,
+                 "Unhashed typed reference must resolve to exactly one immutable record ID.",
+                 "BLOCKER" if not candidates else "ERROR")
         return None
 
     def _resolve_policy_list(self, refs: list[dict[str, Any]], path: str) -> None:
