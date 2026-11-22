@@ -48,7 +48,9 @@
       "confirmation_time": "2026-11-21T10:10:00Z",
       "availability_time": "2026-11-21T10:10:00Z",
       "confirmation_type": "CLOSED_BAR_CLOSE",
-      "spec_version": "0.1.0"
+      "spec_version": "0.1.0",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test"
     }
   },
   {
@@ -81,7 +83,9 @@
       "reclaim_time": "2026-11-21T10:15:00Z",
       "availability_time": "2026-11-21T10:15:00Z",
       "reclaim_bars_elapsed": 1,
-      "state": "CONFIRMED"
+      "state": "CONFIRMED",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test"
     }
   },
   {
@@ -97,7 +101,10 @@
       "atr_period": 14,
       "atr_source_timeframe": "M15",
       "availability_time": "2026-11-21T10:20:00Z",
-      "qualified": true
+      "qualified": true,
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test",
+      "timeframe": "M5"
     }
   },
   {
@@ -114,7 +121,9 @@
       "width": 0.001,
       "atr_value": 0.01,
       "availability_time": "2026-11-21T10:25:00Z",
-      "lifecycle_state": "ACTIVE"
+      "lifecycle_state": "ACTIVE",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test"
     }
   },
   {
@@ -126,7 +135,10 @@
       "state": "BULLISH",
       "as_of_time": "2026-11-21T10:00:00Z",
       "availability_time": "2026-11-21T10:00:00Z",
-      "method": "CONFIRMED_MARKET_STRUCTURE"
+      "method": "CONFIRMED_MARKET_STRUCTURE",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test",
+      "structural_transition_snapshot_id": "transition-h1-test"
     }
   },
   {
