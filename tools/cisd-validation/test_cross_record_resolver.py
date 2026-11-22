@@ -1214,5 +1214,56 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         self.assertEqual(report["overall_status"], "CROSS_RECORD_VALIDATION_BLOCKED")
 
 
+    def test_context_dependency_scope_collects_payload_identity_references(self):
+        bundle = empty_bundle()
+        bundle["domain_events"] = [{
+            "envelope": {"event_id": "event-root-1"},
+            "payload": {
+                "transition_snapshot_id": "snapshot-1",
+                "structural_transition_snapshot_id": "snapshot-2",
+                "active_protected_level_id": "swing-active",
+                "protected_level_id": "swing-protected",
+                "protected_swing_id": "swing-protected",
+                "continuation_swing_id": "swing-continuation",
+                "source_swing_id": "swing-source",
+                "source_level_id": "swing-source",
+                "pre_transition_snapshot_id": "snapshot-pre",
+                "accepted_transition_snapshot_id": "snapshot-accepted",
+                "previous_snapshot_id": "snapshot-previous",
+                "controlling_break_event_id": "event-break",
+                "consuming_event_id": "event-consumer",
+                "consumed_object_id": "object-consumed",
+                "source_structural_break_event_id": "event-structural-break",
+                "source_break_event_ids": ["event-break-a", "event-break-b"],
+                "break_candle_revision_id": "revision-break",
+                "candle_revision_id": "revision-1",
+                "source_candle_revision_id": "revision-2",
+                "mss_event_id": "event-mss",
+                "sweep_event_id": "sweep-1",
+                "displacement_evidence_id": "displacement-1",
+                "fvg_event_id": "fvg-1",
+                "htf_bias_snapshot_id": "bias-1",
+                "lifecycle_transition_id": "lifecycle-1",
+                "lifecycle_event_id": "event-lifecycle",
+                "correction_event_ids": ["event-correction-1", "event-correction-2"],
+                "candidate_id": "candidate-1",
+                "expected_slot_id": "slot-1",
+                "coverage_scope_id": "scope-1",
+            },
+        }]
+        request = {"source_event_bundle_refs": [{"bundle_id": bundle["bundle_id"]}]}
+        identifiers = self.make_resolver(bundle)._context_dependency_ids({}, request, {})
+        expected = {
+            "event-root-1", "snapshot-1", "snapshot-2", "swing-active", "swing-protected",
+            "swing-continuation", "swing-source", "snapshot-pre", "snapshot-accepted",
+            "snapshot-previous", "event-break", "event-consumer", "object-consumed",
+            "event-structural-break", "event-break-a", "event-break-b", "revision-break",
+            "revision-1", "revision-2", "event-mss", "sweep-1", "displacement-1",
+            "fvg-1", "bias-1", "lifecycle-1", "event-lifecycle",
+            "event-correction-1", "event-correction-2", "candidate-1", "slot-1", "scope-1",
+        }
+        self.assertTrue(expected.issubset(identifiers), sorted(expected - identifiers))
+
+
 if __name__ == "__main__":
     unittest.main()
