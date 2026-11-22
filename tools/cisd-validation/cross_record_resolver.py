@@ -474,6 +474,81 @@ class CrossRecordResolver:
                  "Domain event reference did not resolve by its exact declared identity and lineage.", "BLOCKER")
         return None
 
+    def resolve_contract_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
+        return self.resolve(
+            "CONTRACT_ARTIFACT", str(reference.get("contract_id", "")),
+            str(reference.get("contract_version", "")), str(reference.get("content_hash", "")), path,
+        )
+
+    def resolve_source_event_bundle_reference(self, reference: dict[str, Any], path: str) -> bool:
+        if reference.get("bundle_id") != self.bundle.get("bundle_id") or reference.get("bundle_version") != self.bundle.get("bundle_version"):
+            self.add("EVENT_BUNDLE", "SOURCE_EVENT_BUNDLE_IDENTITY_MISMATCH", "source_event_bundle",
+                     str(reference.get("bundle_id", "")), path,
+                     "Version-1 transport supports only the exact top-level source-event bundle identity.", "BLOCKER")
+            return False
+        arrays = {
+            "domain_events": ("envelope", "event_id"),
+            "cisd_events": (None, "event_id"),
+            "sweep_events": (None, "sweep_id"),
+            "displacement_evidence": (None, "evidence_id"),
+            "fvg_events": (None, "fvg_id"),
+            "htf_bias_snapshots": (None, "snapshot_id"),
+        }
+        projected: dict[str, Any] = {}
+        for collection, (nested, id_field) in arrays.items():
+            records = self.bundle.get(collection, [])
+            normalized = []
+            for record in records:
+                if not isinstance(record, dict):
+                    continue
+                if nested:
+                    identity = record.get(nested, {})
+                    identity = identity if isinstance(identity, dict) else {}
+                else:
+                    identity = record
+                normalized.append((str(identity.get(id_field, "")), _canonical(record), record))
+            normalized.sort(key=lambda item: (item[0], item[1]))
+            unique_records = []
+            seen_content = set()
+            for _, canonical_record, record in normalized:
+                if canonical_record not in seen_content:
+                    unique_records.append(record)
+                    seen_content.add(canonical_record)
+            projected[collection] = unique_records
+        invalid_source_records = [
+            (collection, _record_identity(collection, record))
+            for collection in arrays
+            for record in self.bundle.get(collection, [])
+            if isinstance(record, dict) and _record_identity(collection, record) in self.invalid_record_keys
+        ]
+        if invalid_source_records:
+            self.add("EVENT_BUNDLE", "SOURCE_EVENT_BUNDLE_CONTAINS_INVALID_RECORD", "source_event_bundle",
+                     str(reference.get("bundle_id", "")), path,
+                     "Source event bundle cannot be sealed over records that failed their existing schema gate.", "BLOCKER")
+            return False
+        projection = {
+            "hash_recipe_version": "1.0.0",
+            "record_type": "SOURCE_EVENT_BUNDLE",
+            "bundle": {
+                "bundle_id": self.bundle.get("bundle_id"),
+                "bundle_version": self.bundle.get("bundle_version"),
+                **projected,
+            },
+        }
+        try:
+            expected_hash = hashlib.sha256(canonical_projection_bytes(projection)).hexdigest()
+        except Exception as exc:
+            self.add("EVENT_BUNDLE", "SOURCE_EVENT_BUNDLE_HASH_BLOCKED", "source_event_bundle",
+                     str(reference.get("bundle_id", "")), path,
+                     f"JCS source-event bundle projection failed: {type(exc).__name__}: {exc}", "BLOCKER")
+            return False
+        if reference.get("content_hash") != expected_hash:
+            self.add("EVENT_BUNDLE", "SOURCE_EVENT_BUNDLE_HASH_MISMATCH", "source_event_bundle",
+                     str(reference.get("bundle_id", "")), path,
+                     f"Declared source-event bundle digest does not match recomputed digest {expected_hash}.")
+            return False
+        return True
+
     def resolve_profile_reference(self, reference: dict[str, Any], path: str) -> dict[str, Any] | None:
         return self.resolve(
             "SOURCE_CAPABILITY_PROFILE", str(reference.get("profile_id", "")),
@@ -1022,6 +1097,8 @@ class CrossRecordResolver:
             return self.resolve_registry_reference(reference, path)
         if "policy_id" in reference:
             return self.resolve_policy_reference(reference, path)
+        if "contract_id" in reference:
+            return self.resolve_contract_reference(reference, path)
         if "manifest_id" in reference:
             return self.resolve("DATASET_MANIFEST", str(reference.get("manifest_id", "")),
                                 str(reference.get("manifest_version", "")), str(reference.get("content_hash", "")), path)
