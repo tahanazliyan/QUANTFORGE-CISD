@@ -1,6 +1,7 @@
 """Unit tests for the Phase 5B-4 typed index and fail-closed bundle gate."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import unittest
