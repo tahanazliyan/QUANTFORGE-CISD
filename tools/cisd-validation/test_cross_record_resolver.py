@@ -273,8 +273,10 @@ class CrossRecordResolverTests(unittest.TestCase):
             }],
         }
         resolver = self.make_resolver(bundle)
-        dependency_ids = resolver._context_dependency_ids({}, request, {})
+        context = {"component_resolutions": [{"component_id": "not-a-record-id"}]}
+        dependency_ids = resolver._context_dependency_ids(context, request, {})
         self.assertIn("projected-domain-event-1", dependency_ids)
+        self.assertNotIn("not-a-record-id", dependency_ids)
 
 
 def make_event(event_id, event_type, payload, lineage="lineage-1"):
