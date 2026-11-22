@@ -530,6 +530,85 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
     def make_resolver(self, bundle=None):
         return CrossRecordResolver(bundle or empty_bundle(), {}, {})
 
+    def make_c1_c2_bundle(self, model_id, include_mss=False):
+        bundle = build_model_qualified_bundle("B")
+        qualification = bundle["model_qualifications"][0]
+        qualification["model_id"] = model_id
+        qualification["displacement_evidence_id"] = "displacement-c1c2"
+        qualification["fvg_event_id"] = "fvg-c1c2"
+        qualification["htf_bias_snapshot_id"] = "bias-h1-c1c2"
+        if include_mss:
+            qualification["mss_event_id"] = "event-mss-accepted-c2"
+        else:
+            qualification.pop("mss_event_id", None)
+
+        cisd = bundle["cisd_events"][0]
+        lineage_id = qualification["dataset_lineage_id"]
+        instrument_id = cisd["instrument_id"]
+        symbol = cisd["symbol"]
+        timeframe = cisd["timeframe"]
+        cutoff = qualification["evaluation_cutoff"]
+        as_of_time = cisd["confirmation_time"]
+
+        displacement = {
+            "evidence_id": "displacement-c1c2", "symbol": symbol, "timeframe": timeframe,
+            "direction": "BULLISH", "qualified": True, "displacement_score": 1.0,
+            "availability_time": "2026-11-22T08:30:00Z",
+            "dataset_lineage_id": lineage_id, "instrument_id": instrument_id,
+        }
+        fvg = {
+            "fvg_id": "fvg-c1c2", "symbol": symbol, "timeframe": timeframe,
+            "direction": "BULLISH", "lifecycle_state": "ACTIVE",
+            "availability_time": "2026-11-22T08:30:00Z",
+            "dataset_lineage_id": lineage_id, "instrument_id": instrument_id,
+        }
+        bundle["displacement_evidence"] = [displacement]
+        bundle["fvg_events"] = [fvg]
+
+        h1_requested_scope = copy.deepcopy(bundle["validation_contexts"][0]["requested_scopes"][0])
+        h1_requested_scope["timeframe"] = "H1"
+        h1_requested_scope["market_time_start"] = "2026-11-22T00:00:00Z"
+        h1_requested_scope["market_time_end"] = "2026-11-22T10:00:00Z"
+        bundle["validation_contexts"][0]["requested_scopes"].append(copy.deepcopy(h1_requested_scope))
+        bundle["validation_context_requests"][0]["requested_scopes"].append(copy.deepcopy(h1_requested_scope))
+        h1_manifest_scope = copy.deepcopy(bundle["dataset_manifests"][0]["coverage_scopes"][0])
+        h1_manifest_scope["timeframe"] = "H1"
+        h1_manifest_scope["market_time_start"] = "2026-11-22T00:00:00Z"
+        h1_manifest_scope["market_time_end"] = "2026-11-22T10:00:00Z"
+        bundle["dataset_manifests"][0]["coverage_scopes"].append(h1_manifest_scope)
+
+        pre_snapshot_id = "snapshot-h1-pre"
+        accepted_snapshot_id = "snapshot-h1-accepted"
+        bundle["domain_events"].extend([
+            make_event("event-h1-pre", "STRUCTURAL_TRANSITION_SNAPSHOT", {
+                "transition_snapshot_id": pre_snapshot_id,
+                "instrument": {"instrument_id": instrument_id, "symbol": symbol},
+                "timeframe": "H1", "structural_direction": "BEARISH",
+                "as_of_time": "2026-11-22T07:00:00Z", "evaluation_cutoff": cutoff,
+            }, lineage_id),
+            make_event("event-h1-accepted", "STRUCTURAL_TRANSITION_SNAPSHOT", {
+                "transition_snapshot_id": accepted_snapshot_id,
+                "instrument": {"instrument_id": instrument_id, "symbol": symbol},
+                "timeframe": "H1", "structural_direction": "BULLISH",
+                "as_of_time": as_of_time, "evaluation_cutoff": cutoff,
+            }, lineage_id),
+        ])
+        bundle["htf_bias_snapshots"] = [{
+            "snapshot_id": "bias-h1-c1c2", "symbol": symbol, "timeframe": "H1",
+            "state": "BULLISH", "as_of_time": as_of_time,
+            "availability_time": "2026-11-22T09:00:00Z",
+            "method": "CONFIRMED_MARKET_STRUCTURE",
+            "dataset_lineage_id": lineage_id, "instrument_id": instrument_id,
+            "structural_transition_snapshot_id": accepted_snapshot_id,
+        }]
+        if include_mss:
+            bundle["domain_events"].append(make_event("event-mss-accepted-c2", "MSS_ROLE_ACCEPTED", {
+                "direction": "BULLISH", "evaluation_cutoff": cutoff,
+                "pre_transition_snapshot_id": pre_snapshot_id,
+                "accepted_transition_snapshot_id": accepted_snapshot_id,
+            }, lineage_id))
+        return bundle
+
     def test_active_protected_level_resolves_to_exact_swing_alias(self):
         resolver = self.make_resolver(make_mss_event_bundle())
         resolver.build_indexes()
@@ -825,6 +904,70 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         codes = {item["code"] for item in resolver.findings}
         self.assertIn("H1_BIAS_OUTSIDE_MANIFEST_SCOPE", codes)
         self.assertIn("H1_BIAS_OUTSIDE_REQUESTED_SCOPE", codes)
+
+    def test_model_c1_qualified_evidence_gate_passes_without_optional_mss(self):
+        bundle = self.make_c1_c2_bundle("C1", include_mss=False)
+        qualification = bundle["model_qualifications"][0]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertEqual(resolver.qualification_results[0]["resolver_status"], "VERIFIED")
+
+    def test_model_c2_requires_exact_accepted_h1_mss_and_projection(self):
+        bundle = self.make_c1_c2_bundle("C2", include_mss=True)
+        qualification = bundle["model_qualifications"][0]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertEqual(resolver.qualification_results[0]["resolver_status"], "VERIFIED")
+
+    def test_c1_optional_mss_reference_is_not_ignored_when_empty_or_wrong_type(self):
+        empty_bundle_case = self.make_c1_c2_bundle("C1", include_mss=False)
+        empty_bundle_case["model_qualifications"][0]["mss_event_id"] = ""
+        empty_qualification = empty_bundle_case["model_qualifications"][0]
+        empty_resolver = self.make_resolver(empty_bundle_case)
+        empty_resolver.build_indexes()
+        empty_resolver.context_results = [{
+            "context_id": empty_qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        empty_resolver.validate_qualifications()
+        self.assertIn("QUALIFICATION_MSS_EVENT_NOT_ACCEPTED", {item["code"] for item in empty_resolver.findings})
+
+        wrong_type_bundle = self.make_c1_c2_bundle("C1", include_mss=False)
+        wrong_type_bundle["model_qualifications"][0]["mss_event_id"] = "event-not-an-mss"
+        lineage_id = wrong_type_bundle["model_qualifications"][0]["dataset_lineage_id"]
+        wrong_type_bundle["domain_events"].append(make_event("event-not-an-mss", "BOS_ROLE", {}, lineage_id))
+        wrong_qualification = wrong_type_bundle["model_qualifications"][0]
+        wrong_type_resolver = self.make_resolver(wrong_type_bundle)
+        wrong_type_resolver.build_indexes()
+        wrong_type_resolver.context_results = [{
+            "context_id": wrong_qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        wrong_type_resolver.validate_qualifications()
+        self.assertIn("QUALIFICATION_MSS_EVENT_NOT_ACCEPTED", {item["code"] for item in wrong_type_resolver.findings})
+
+    def test_model_c2_without_mss_reference_is_blocked(self):
+        bundle = self.make_c1_c2_bundle("C2", include_mss=True)
+        qualification = bundle["model_qualifications"][0]
+        qualification.pop("mss_event_id", None)
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertIn("QUALIFICATION_MSS_EVENT_NOT_ACCEPTED", {item["code"] for item in resolver.findings})
 
     def test_model_a_and_b_qualified_evidence_gates_pass_end_to_end(self):
         base = Path(__file__).resolve().parent
