@@ -34,11 +34,23 @@ try {
         }
     }
 
+    $Stage = "PHASE4F_CHILD_PROCESS"
     $PowerShellExe = (Get-Command powershell.exe -ErrorAction Stop).Source
-    $Phase4FOutput = @(
-        & $PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $Phase4FRunner -RepoPath $RepoPath 2>&1
-    )
-    $ExitCodes.Phase4F_Prerequisite = $LASTEXITCODE
+
+    # Capture child PowerShell streams without allowing redirected native stderr
+    # to terminate this parent runner before its real process exit code is read.
+    $PreviousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $Phase4FOutput = @(
+            & $PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $Phase4FRunner -RepoPath $RepoPath 2>&1
+        )
+        $Phase4FProcessExit = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $PreviousErrorActionPreference
+    }
+    $ExitCodes.Phase4F_Prerequisite = $Phase4FProcessExit
     $Report.Add("=== PHASE 4F / BASELINE PREREQUISITE ===")
     $Report.Add(($Phase4FOutput | Out-String).TrimEnd())
     $Report.Add("Phase4FPrerequisiteExit: $($ExitCodes.Phase4F_Prerequisite)")
@@ -46,6 +58,7 @@ try {
         throw "PHASE4F_BASELINE_PREREQUISITE_FAILED"
     }
 
+    $Stage = "EVIDENCE_SCHEMA"
     $EvidenceSchemaOutput = @(& $Python $EvidenceSchemaValidator 2>&1)
     $ExitCodes.EvidenceSchema = $LASTEXITCODE
     $Report.Add("=== PHASE 5B-3 DRAFT 2020-12 EVIDENCE SCHEMA ===")
@@ -55,6 +68,7 @@ try {
         throw "PHASE5B3_EVIDENCE_SCHEMA_FAILED_OR_BLOCKED"
     }
 
+    $Stage = "EVIDENCE_HASH_TESTS"
     $HashTestOutput = @(
         & $Python -m unittest discover -s (Split-Path $EvidenceHashTests -Parent) -p "test_evidence_hash_contract.py" 2>&1
     )
@@ -72,7 +86,12 @@ try {
 catch {
     $ExecutionFailed = $true
     $Report.Add("")
+    $Report.Add("FAILED_STAGE: $Stage")
     $Report.Add("EXECUTION_ERROR: $($_.Exception.Message)")
+    if ($_.ScriptStackTrace) { $Report.Add("SCRIPT_STACK_TRACE: $($_.ScriptStackTrace)") }
+    if ($_.InvocationInfo -and $_.InvocationInfo.PositionMessage) {
+        $Report.Add("INVOCATION: $($_.InvocationInfo.PositionMessage)")
+    }
     $Report.Add("RESULT: PHASE5B3_VALIDATION_FAILED_OR_BLOCKED")
 }
 finally {
