@@ -160,6 +160,8 @@ class CrossRecordResolver:
         self.by_family_id: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
         self.by_event_id: dict[str, dict[str, Any]] = {}
         self.by_event_typed: dict[tuple[str, str, str], dict[str, Any]] = {}
+        self.invalid_event_ids: set[str] = set()
+        self.ambiguous_event_typed_keys: set[tuple[str, str, str]] = set()
         self.invalid_record_keys: set[tuple[str, str, str]] = set()
         self.invalid_hash_keys: set[tuple[str, str, str]] = set()
         self.duplicates: dict[tuple[str, str, str], int] = defaultdict(int)
@@ -274,6 +276,7 @@ class CrossRecordResolver:
                         if _canonical(prior_event) == _canonical(record):
                             self.duplicates[(family, record_id, version)] += 1
                             continue
+                        self.invalid_event_ids.add(record_id)
                         self.add("INDEX", "EVENT_ID_IMMUTABLE_CONFLICT", collection, record_id,
                                  f"/{collection}/{position}/envelope/event_id",
                                  "A global event_id is associated with different immutable event content.")
@@ -289,6 +292,7 @@ class CrossRecordResolver:
                             typed_key = (str(dataset_id), family, str(payload_id))
                             prior_typed = self.by_event_typed.get(typed_key)
                             if prior_typed is not None and _canonical(prior_typed) != _canonical(record):
+                                self.ambiguous_event_typed_keys.add(typed_key)
                                 self.add("INDEX", "DOMAIN_RECORD_ID_CONFLICT", collection, str(payload_id),
                                          f"/{collection}/{position}/payload/{typed[0]}",
                                          "Typed domain record ID conflicts within the same dataset lineage.")
@@ -378,12 +382,15 @@ class CrossRecordResolver:
         record_id = str(reference.get("record_id", ""))
         if exact_event_id:
             target = self.by_event_id.get(record_id)
+            if record_id in self.invalid_event_ids:
+                target = None
             if target is not None and target.get("envelope", {}).get("event_type") == event_type:
                 if dataset_lineage_id is None or target.get("envelope", {}).get("dataset_lineage_id") == dataset_lineage_id:
                     return target
         elif dataset_lineage_id is not None:
-            target = self.by_event_typed.get((dataset_lineage_id, event_type, record_id))
-            if target is not None:
+            typed_key = (dataset_lineage_id, event_type, record_id)
+            target = self.by_event_typed.get(typed_key)
+            if target is not None and typed_key not in self.ambiguous_event_typed_keys:
                 return target
         self.add("REFERENCE", "DOMAIN_EVENT_REFERENCE_NOT_RESOLVED", event_type, record_id, path,
                  "Domain event reference did not resolve by its exact declared identity and lineage.", "BLOCKER")
@@ -606,7 +613,12 @@ class CrossRecordResolver:
             try:
                 identity_findings = validate_identity_events(events)
                 for finding in identity_findings:
-                    self.add("IDENTITY", finding["code"], "domain_events", finding.get("event_id", ""),
+                    failed_event_id = finding.get("event_id", "")
+                    self.invalid_event_ids.add(failed_event_id)
+                    for event in events:
+                        if isinstance(event, dict) and isinstance(event.get("envelope"), dict) and event["envelope"].get("event_id") == failed_event_id:
+                            self.invalid_record_keys.add(_record_identity("domain_events", event))
+                    self.add("IDENTITY", finding["code"], "domain_events", failed_event_id,
                              finding.get("path", ""), finding.get("message", "Event identity failed."))
             except IdentityError as exc:
                 self.add("IDENTITY", "EVENT_IDENTITY_BLOCKED", "domain_events", "", "/domain_events", str(exc), "BLOCKER")
