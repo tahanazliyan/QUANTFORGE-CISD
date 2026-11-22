@@ -106,7 +106,7 @@
 
 **آخرین اعتبارسنجی محلی تأییدشده:** 2026-11-22  
 **Commit محلی در آخرین گزارش کاربر:** `e89c7217a03bfa16c41c7ff446c7fab8d4ed543c` — Working Tree: `CLEAN`  
-**آخرین Commit فعلی GitHub شاخه توسعه:** `3c434c85c1df4bd98c3b248db48147de5f05faa4`  
+**شاخه توسعه GitHub:** [assistant/direct-development](https://github.com/tahanazliyan/QUANTFORGE-CISD/tree/assistant/direct-development) — شامل بسته جدید Phase 5B-3 و جلوتر از نسخه محلی است.  
 **وضعیت همگام‌سازی:** نسخه محلی هنوز Phase 5B-3 را دریافت نکرده؛ اجرای Windows بسته جدید در انتظار است.
 
 ### آخرین شواهد اجرای موفق روی Windows (پیش از بسته Phase 5B-3)
@@ -160,17 +160,22 @@
 
 **عنوان:** Cross-Contract Freeze, Hash Recipes and Draft 2020-12 Schema Integration
 
-قراردادها، Hash Recipeها، Schemaهای اولیه و Fixtureها در شاخه توسعه ثبت شده‌اند؛ هنوز اجرای محلی روی Windows برای آن‌ها تأیید نشده است. دستور یکپارچه اعتبارسنجی:
+سه زیرمرحله به‌صورت مستندات، Schema، کد و Fixture در شاخه توسعه ثبت شده‌اند:
 
-1. یکسان‌سازی و Freeze نام دقیق Propertyها، Typed Referenceها، Scope Keyها و Status Vocabulary در قراردادهای Phase 5A-2a تا 5A-2e و Phase 5B-1/2.
-3. تعریف Projectionهای مستقل و نسخه‌بندی‌شده JCS/SHA-256 برای Registry Artifact، Dataset Manifest/Index/Ledger، Source Observation/Admission/Synchronization، Validation Context و ModelQualification.
-4. تهیه Known-Answer Vector برای اطمینان از بازتولید دقیق Hashها.
-5. ادغام Schemaهای بسته و Draft 2020-12 برای Registry، Manifest، Source Evidence، Context و توسعه سازگار ModelQualification.
-6. تقویت Invariantهای StructuralTransitionSnapshot، BOS، MSS و Consumption بر اساس تصمیم ProtectedLevel و Pending Evaluation.
-7. حفظ سازگاری Root Union و رکوردهای قدیمی؛ ایجاد Event Type جدید فقط در صورت اثبات نیاز فنی.
-8. افزودن Fixture و Validation Gateهای قطعی قبل از شروع پیاده‌سازی تخصصی RP-01.
+- **5B-3A — Contract Freeze:** نام فیلدها، Typed Referenceها، Statusها و مرزهای سازگاری تثبیت شده‌اند.
+- **5B-3B — Hash Recipes:** یازده Projection مستقل JCS/SHA-256، Known-Answer Vector و پیاده‌سازی اولیه نوشته شده‌اند.
+- **5B-3C — Schema Integration:** Schema شواهد مستقل و توسعه نسخه‌دار ModelQualification و StructuralTransitionSnapshot در Schema اصلی اضافه شده‌اند.
 
-**معیار خروج Phase 5B-3:** پاس‌شدن گزارش Windows برای Primary Schema، Phase 4E/4F، Evidence Schema و Hash Tests؛ سپس تکمیل Resolver معنایی و آغاز مرحله‌ای Specialist Validatorها.
+**همگام‌سازی و اعتبارسنجی یکپارچه روی Windows:**
+
+    $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+    & "$Repo\tools\local-validation\Run-Phase5B3ValidationWithClipboard.ps1" -RepoPath $Repo
+
+Runner ابتدا همگام‌سازی امن شاخه توسعه و Gateهای Primary Schema، Phase 4E و Phase 4F را اجرا می‌کند؛ سپس Evidence Schema و Hash Tests را بررسی می‌کند. تا زمان دریافت و بررسی گزارش این Runner، وضعیت کل بسته **AUTHORED / NOT LOCALLY VALIDATED** باقی می‌ماند.
+
+**معیار خروج:** Primary Schema و Evidence Schema با تمام Fixtureها معتبر باشند؛ Gateهای 4E/4F بدون Regression بمانند؛ و هر ۲۱ تست Hash موفق شوند. این مرحله هنوز جایگزین Cross-Record Semantic Resolver یا Specialist Validatorهای RP-01 تا RP-06 نیست.
+
+پس از عبور محلی از این Gate، توسعه به تکمیل Resolver و Semantic Validation بین Registry، Manifest، Source Evidence، Validation Context، ProtectedLevel و ModelQualification می‌رود؛ سپس با آماده‌شدن Context کامل، پیاده‌سازی تخصصی RP-01 شروع می‌شود.
 
 ## 8. ساختار فعلی مخزن و جهت توسعه آن
 
