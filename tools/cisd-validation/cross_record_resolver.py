@@ -1881,6 +1881,16 @@ class CrossRecordResolver:
                          base, "Qualification evaluation and availability must be known and no later than its cutoff.")
             model_id = qualification.get("model_id")
             direction = qualification.get("direction")
+            if model_id == "A" and any(qualification.get(field) is not None for field in (
+                "sweep_event_id", "displacement_evidence_id", "fvg_event_id", "htf_bias_snapshot_id", "mss_event_id"
+            )):
+                self.add("QUALIFICATION", "MODEL_A_HAS_UNEXPECTED_EVIDENCE", "MODEL_QUALIFICATION", qualification_id,
+                         base, "Model A is CISD-only and cannot carry B/C1/C2 evidence roles.")
+            if model_id == "B" and any(qualification.get(field) is not None for field in (
+                "displacement_evidence_id", "fvg_event_id", "htf_bias_snapshot_id", "mss_event_id"
+            )):
+                self.add("QUALIFICATION", "MODEL_B_HAS_UNEXPECTED_EVIDENCE", "MODEL_QUALIFICATION", qualification_id,
+                         base, "Model B requires sweep+CISD and cannot carry C1/C2-only evidence roles.")
             symbols: set[str] = set()
             instrument_ids: set[str] = set()
             cisd = self._validate_model_evidence_record("CISD_EVENT", str(qualification.get("cisd_event_id", "")),
