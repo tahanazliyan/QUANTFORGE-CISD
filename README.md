@@ -218,7 +218,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 & "$Repo\tools\local-validation\Run-Phase5B4ValidationWithClipboard.ps1"
 ```
 
-این Runner ابتدا Gateهای Phase 5B3 را دوباره اجرا می‌کند؛ سپس تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۴۴ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود.
+این Runner ابتدا شاخه `assistant/direct-development` و تمیزبودن Working Tree را کنترل می‌کند و هیچ Sync یا عملیات Git انجام نمی‌دهد؛ سپس Gateهای Phase 5B3 را دوباره اجرا می‌کند، تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۴۴ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود. پس از موفقیت همه Gateها، دو سند کنترل HERMES با Backup و Verification به‌صورت idempotent به‌روزرسانی می‌شوند.
 
 **معیار خروج:** نشانگر `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` و گزارش بدون Error/Blocker برای مسیرهای مثبت. خروجی BLOCKED برای Bundle خالی، رفتار صحیح Fail-Closed محسوب می‌شود.
 
