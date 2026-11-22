@@ -2036,6 +2036,10 @@ class CrossRecordResolver:
                                      "The exact Swing must be confirmed no later than the raw StructuralBreak candle close.")
                         break_payload = consumer_payload
                         expected_level_type = "SWING_HIGH" if break_payload.get("break_direction") == "BULLISH" else "SWING_LOW"
+                        if swing_payload.get("swing_type") != expected_level_type:
+                            self.add("CONSUMPTION", "BREAK_REFERENCE_SWING_POLARITY_MISMATCH", "SWING_CONFIRMATION",
+                                     str(payload.get("consumed_object_id", "")), path + "/consumed_object_id",
+                                     "Raw break direction must consume the matching SwingHigh or SwingLow polarity.")
                         if (break_payload.get("source_level_id") != break_payload.get("source_swing_id")
                             or break_payload.get("source_level_type") != expected_level_type
                             or swing_payload.get("instrument", {}).get("instrument_id") != break_payload.get("instrument", {}).get("instrument_id")
