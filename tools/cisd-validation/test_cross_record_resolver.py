@@ -271,21 +271,30 @@ def make_event(event_id, event_type, payload, lineage="lineage-1"):
 
 def make_bos_event_bundle():
     instrument = {"instrument_id": "instrument-1"}
-    policy = {
-        "artifact_type": "POLICY", "artifact_id": "bos-consumption-policy", "artifact_version": "1.0.0",
+    break_reference_policy = {
+        "artifact_type": "POLICY", "artifact_id": "break-reference-policy", "artifact_version": "1.0.0",
         "registry_hash_recipe_version": "1.0.0", "content_hash": "b" * 64,
         "effective_from": "2026-01-01T00:00:00Z",
         "artifact_body": {
-            "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
-            "policy_family": "CONSUMPTION", "policy_schema_version": "1.0.0",
-            "policy_body_schema_id": "qf-consumption", "policy_body_schema_version": "1.0.0",
+            "policy_id": "break-reference-policy", "policy_version": "1.0.0",
+            "policy_family": "BREAK_REFERENCE_SELECTOR", "policy_schema_version": "1.0.0",
+            "policy_body_schema_id": "qf-break-reference", "policy_body_schema_version": "1.0.0",
             "policy_body": {}, "dependency_refs": [],
         },
     }
-    policy_ref = {
-        "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
-        "policy_family": "CONSUMPTION", "content_hash": "b" * 64,
+    break_reference_policy_ref = {"policy_id": "break-reference-policy", "policy_version": "1.0.0"}
+    continuation_policy = {
+        "artifact_type": "POLICY", "artifact_id": "bos-continuation-policy", "artifact_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0", "content_hash": "c" * 64,
+        "effective_from": "2026-01-01T00:00:00Z",
+        "artifact_body": {
+            "policy_id": "bos-continuation-policy", "policy_version": "1.0.0",
+            "policy_family": "CONTINUATION_SELECTOR", "policy_schema_version": "1.0.0",
+            "policy_body_schema_id": "qf-continuation", "policy_body_schema_version": "1.0.0",
+            "policy_body": {}, "dependency_refs": [],
+        },
     }
+    continuation_policy_ref = {"policy_id": "bos-continuation-policy", "policy_version": "1.0.0"}
     protected_low = make_event("event-protected-low", "SWING_CONFIRMATION", {
         "swing_id": "swing-low-protected", "swing_type": "SWING_LOW", "instrument": instrument,
         "timeframe": "H1", "pivot_time": "2026-11-22T09:00:00Z",
@@ -335,27 +344,27 @@ def make_bos_event_bundle():
         "source_structural_break_event_id": "event-bos-break", "continuation_swing_id": "swing-high-cont",
         "pre_transition_snapshot_id": "snapshot-bos-pre", "accepted_transition_snapshot_id": "snapshot-bos-post",
         "break_candle_revision_id": "bos-candle", "evaluation_cutoff": "2026-11-22T12:00:00Z",
-        "continuation_policy_ref": policy_ref,
+        "continuation_policy_ref": continuation_policy_ref,
         "protection_update_outcome": "NO_STRENGTHENING_PROTECTED_ANCHOR",
         "previous_protected_level_id": "swing-low-protected", "new_protected_level_id": None,
     })
     consumption = make_event("event-bos-consumption", "CONSUMPTION_RECORDED", {
         "consumption_record_id": "consumption-bos-1", "consumed_object_type": "SWING",
         "consumed_object_id": "swing-high-cont", "purpose": "CONTINUATION_BOS",
-        "consuming_event_id": "event-bos-role", "policy_ref": policy_ref,
+        "consuming_event_id": "event-bos-role", "policy_ref": continuation_policy_ref,
         "directional_state_epoch_id": "direction-bos-1", "event_time": "2026-11-22T12:00:00Z",
         "reason_code": "BOS_CONTINUATION_CONSUMPTION",
     })
     last_break_consumption = make_event("event-last-break-consumption", "CONSUMPTION_RECORDED", {
         "consumption_record_id": "consumption-last-break", "consumed_object_type": "SWING",
         "consumed_object_id": "swing-high-old", "purpose": "STRUCTURAL_BREAK_REFERENCE",
-        "consuming_event_id": "event-last-break", "policy_ref": policy_ref,
+        "consuming_event_id": "event-last-break", "policy_ref": break_reference_policy_ref,
         "event_time": "2026-11-22T10:00:00Z", "reason_code": "RAW_BREAK_REFERENCE_CONSUMPTION",
     })
     bos_break_consumption = make_event("event-bos-break-consumption", "CONSUMPTION_RECORDED", {
         "consumption_record_id": "consumption-bos-break", "consumed_object_type": "SWING",
         "consumed_object_id": "swing-high-cont", "purpose": "STRUCTURAL_BREAK_REFERENCE",
-        "consuming_event_id": "event-bos-break", "policy_ref": policy_ref,
+        "consuming_event_id": "event-bos-break", "policy_ref": break_reference_policy_ref,
         "event_time": "2026-11-22T11:00:00Z", "reason_code": "RAW_BREAK_REFERENCE_CONSUMPTION",
     })
     for item, available in ((protected_low, "2026-11-22T09:15:00Z"),
@@ -371,7 +380,7 @@ def make_bos_event_bundle():
                             (consumption, "2026-11-22T12:00:00Z")):
         item["envelope"]["availability_time"] = available
     bundle = empty_bundle()
-    bundle["registry_artifacts"] = [policy]
+    bundle["registry_artifacts"] = [break_reference_policy, continuation_policy]
     bundle["domain_events"] = [
         protected_low, old_swing, continuation_high, last_break, last_break_consumption,
         bos_break, bos_break_consumption, pre, post, bos, consumption,
@@ -444,39 +453,39 @@ def make_mss_event_bundle():
         "pre_transition_snapshot_id": "snapshot-pre", "accepted_transition_snapshot_id": "snapshot-accepted",
         "break_candle_revision_id": "candle-break-1", "evaluation_cutoff": "2026-11-22T09:00:00Z",
     })
-    policy = {
-        "artifact_type": "POLICY",
-        "artifact_id": "mss-consumption-policy",
-        "artifact_version": "1.0.0",
-        "registry_hash_recipe_version": "1.0.0",
-        "content_hash": "a" * 64,
+    mss_policy = {
+        "artifact_type": "POLICY", "artifact_id": "mss-policy", "artifact_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0", "content_hash": "a" * 64,
         "effective_from": "2026-01-01T00:00:00Z",
         "artifact_body": {
-            "policy_id": "mss-consumption-policy",
-            "policy_version": "1.0.0",
-            "policy_family": "CONSUMPTION",
-            "policy_schema_version": "1.0.0",
-            "policy_body_schema_id": "qf-consumption",
-            "policy_body_schema_version": "1.0.0",
-            "policy_body": {},
-            "dependency_refs": [],
+            "policy_id": "mss-policy", "policy_version": "1.0.0",
+            "policy_family": "PROTECTED_LEVEL_SELECTOR", "policy_schema_version": "1.0.0",
+            "policy_body_schema_id": "qf-protected-level", "policy_body_schema_version": "1.0.0",
+            "policy_body": {}, "dependency_refs": [],
         },
     }
-    policy_ref = {
-        "policy_id": "mss-consumption-policy",
-        "policy_version": "1.0.0",
-        "policy_family": "CONSUMPTION",
-        "content_hash": "a" * 64,
+    mss_policy_ref = {"policy_id": "mss-policy", "policy_version": "1.0.0"}
+    break_reference_policy = {
+        "artifact_type": "POLICY", "artifact_id": "mss-break-reference-policy", "artifact_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0", "content_hash": "b" * 64,
+        "effective_from": "2026-01-01T00:00:00Z",
+        "artifact_body": {
+            "policy_id": "mss-break-reference-policy", "policy_version": "1.0.0",
+            "policy_family": "BREAK_REFERENCE_SELECTOR", "policy_schema_version": "1.0.0",
+            "policy_body_schema_id": "qf-break-reference", "policy_body_schema_version": "1.0.0",
+            "policy_body": {}, "dependency_refs": [],
+        },
     }
-    candidate["payload"]["mss_policy_ref"] = copy.deepcopy(policy_ref)
-    accepted["payload"]["mss_policy_ref"] = copy.deepcopy(policy_ref)
+    break_reference_policy_ref = {"policy_id": "mss-break-reference-policy", "policy_version": "1.0.0"}
+    candidate["payload"]["mss_policy_ref"] = copy.deepcopy(mss_policy_ref)
+    accepted["payload"]["mss_policy_ref"] = copy.deepcopy(mss_policy_ref)
     consumption = make_event("event-mss-consumption", "CONSUMPTION_RECORDED", {
         "consumption_record_id": "consumption-mss-1",
         "consumed_object_type": "PROTECTED_LEVEL",
         "consumed_object_id": "swing-high-1",
         "purpose": "PROTECTED_LEVEL_REVERSAL",
         "consuming_event_id": "event-candidate",
-        "policy_ref": policy_ref,
+        "policy_ref": mss_policy_ref,
         "directional_state_epoch_id": "direction-1",
         "protection_epoch_id": "protection-1",
         "event_time": "2026-11-22T09:00:00Z",
@@ -485,11 +494,11 @@ def make_mss_event_bundle():
     break_consumption = make_event("event-break-consumption", "CONSUMPTION_RECORDED", {
         "consumption_record_id": "consumption-break-1", "consumed_object_type": "SWING",
         "consumed_object_id": "swing-high-1", "purpose": "STRUCTURAL_BREAK_REFERENCE",
-        "consuming_event_id": "event-break", "policy_ref": policy_ref,
+        "consuming_event_id": "event-break", "policy_ref": break_reference_policy_ref,
         "event_time": "2026-11-22T08:30:00Z", "reason_code": "RAW_BREAK_REFERENCE_CONSUMPTION",
     })
     bundle = empty_bundle()
-    bundle["registry_artifacts"] = [policy]
+    bundle["registry_artifacts"] = [mss_policy, break_reference_policy]
     bundle["domain_events"] = [
         pre_snapshot, accepted_snapshot, swing_high, swing_low, structural_break,
         break_consumption, candidate, accepted, consumption,
