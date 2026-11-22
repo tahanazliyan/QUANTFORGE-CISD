@@ -146,7 +146,7 @@ class RecordProjectionTests(unittest.TestCase):
             "source_adapter_id": "adapter-test",
             "source_adapter_version": "1.0.0",
             "applicability_scope": {},
-            "supported_timeframes": ["M15", "M5"],
+            "supported_timeframes": ["M5", "M15"],
             "finality_evidence_classes": ["UNPROVEN"],
             "receipt_clock_capabilities": ["LOCAL_RECEIPT"],
             "revision_identity_capability": {},
