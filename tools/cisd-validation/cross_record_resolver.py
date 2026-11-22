@@ -1545,7 +1545,10 @@ class CrossRecordResolver:
         if available is None or evaluation_dt is None or available > evaluation_dt:
             self.add("QUALIFICATION", "MODEL_EVIDENCE_AFTER_EVALUATION_TIME", family, record_id, path,
                      "Strategy evidence must be available by the qualification evaluation_time.")
-        if record.get("direction") != direction:
+        expected_evidence_direction = (
+            "BULLISH_REVERSAL" if direction == "BULLISH" else "BEARISH_REVERSAL"
+        ) if family == "SWEEP_EVENT" else direction
+        if record.get("direction") != expected_evidence_direction:
             self.add("QUALIFICATION", "MODEL_EVIDENCE_DIRECTION_MISMATCH", family, record_id, path,
                      "Strategy evidence direction differs from the ModelQualification direction.")
         if record.get("parent_setup_id") and record.get("parent_setup_id") != qualification.get("parent_setup_id"):
@@ -1696,6 +1699,8 @@ class CrossRecordResolver:
             mss_event_id = qualification.get("mss_event_id")
             if model_id == "C2" or (model_id == "C1" and mss_event_id):
                 mss_event = self.by_event_id.get(str(mss_event_id or ""))
+                if str(mss_event_id or "") in self.invalid_event_ids:
+                    mss_event = None
                 if mss_event is None or mss_event.get("envelope", {}).get("event_type") != "MSS_ROLE_ACCEPTED":
                     self.add("QUALIFICATION", "QUALIFICATION_MSS_EVENT_NOT_ACCEPTED", "MODEL_QUALIFICATION", qualification_id,
                              base + "/mss_event_id", "C2 and optional C1 MSS must reference exact MSS_ROLE_ACCEPTED EventEnvelope.event_id.", "BLOCKER")
@@ -1710,6 +1715,16 @@ class CrossRecordResolver:
                         self.add("QUALIFICATION", "QUALIFICATION_MSS_H1_TRANSITION_MISMATCH", "MSS_ROLE_ACCEPTED",
                                  str(mss_event_id), base + "/mss_event_id",
                                  "H1 bias must project the exact accepted_transition_snapshot_id of the qualifying MSS event.")
+                    pre_snapshot = self._resolve_snapshot(str(qualification.get("dataset_lineage_id", "")),
+                        str(mss_payload.get("pre_transition_snapshot_id", "")), base + "/mss_event_id/pre_transition_snapshot_id")
+                    accepted_snapshot = self._resolve_snapshot(str(qualification.get("dataset_lineage_id", "")),
+                        str(mss_payload.get("accepted_transition_snapshot_id", "")), base + "/mss_event_id/accepted_transition_snapshot_id")
+                    if pre_snapshot is not None and pre_snapshot[1].get("timeframe") != "H1":
+                        self.add("QUALIFICATION", "QUALIFICATION_MSS_PRE_SNAPSHOT_NOT_H1", "MSS_ROLE_ACCEPTED",
+                                 str(mss_event_id), base + "/mss_event_id", "C2 MSS pre-transition snapshot must be H1.")
+                    if accepted_snapshot is not None and accepted_snapshot[1].get("timeframe") != "H1":
+                        self.add("QUALIFICATION", "QUALIFICATION_MSS_ACCEPTED_SNAPSHOT_NOT_H1", "MSS_ROLE_ACCEPTED",
+                                 str(mss_event_id), base + "/mss_event_id", "C2 MSS accepted transition snapshot must be H1.")
                     self._event_available_by(mss_event, cutoff, base + "/mss_event_id")
             elif model_id == "C2":
                 self.add("QUALIFICATION", "C2_MSS_REQUIRED", "MODEL_QUALIFICATION", qualification_id, base + "/mss_event_id",
