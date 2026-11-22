@@ -1461,9 +1461,16 @@ class CrossRecordResolver:
 
     def validate_contexts(self) -> None:
         request_use_counts: dict[str, int] = defaultdict(int)
+        seen_context_deliveries: set[tuple[tuple[str, str, str], str]] = set()
         for context in self.bundle.get("validation_contexts", []):
-            if isinstance(context, dict):
-                request_use_counts[str(context.get("context_request_id", ""))] += 1
+            if not isinstance(context, dict):
+                continue
+            identity = _record_identity("validation_contexts", context)
+            delivery_key = (identity, _canonical(context))
+            if delivery_key in seen_context_deliveries:
+                continue
+            seen_context_deliveries.add(delivery_key)
+            request_use_counts[str(context.get("context_request_id", ""))] += 1
         for request_position, request in enumerate(self.bundle.get("validation_context_requests", [])):
             if isinstance(request, dict):
                 request_id = str(request.get("context_request_id", ""))
@@ -2373,6 +2380,34 @@ class CrossRecordResolver:
                     self.add("QUALIFICATION", "QUALIFICATION_MANIFEST_CUTOFF_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
                              base + "/evaluation_cutoff", "Qualification cutoff must equal its exact Dataset Manifest cutoff.")
             if context is not None:
+                if qualification.get("decision") == "QUALIFIED":
+                    context_request = self.resolve(
+                        "VALIDATION_CONTEXT_REQUEST", str(context.get("context_request_id", "")), "",
+                        None, base + "/validation_context_ref/context_request_id",
+                    )
+                    source_bundle_refs = (
+                        context_request.get("source_event_bundle_refs", [])
+                        if context_request is not None else []
+                    )
+                    if len(source_bundle_refs) != 1:
+                        self.add(
+                            "QUALIFICATION", "QUALIFICATION_SOURCE_EVENT_BUNDLE_REQUIRED",
+                            "MODEL_QUALIFICATION", qualification_id,
+                            base + "/validation_context_ref",
+                            "A QUALIFIED ModelQualification requires exactly one source-event bundle pinned by its immutable Context Request.",
+                            "BLOCKER",
+                        )
+                    elif (
+                        source_bundle_refs[0].get("bundle_id") != self.bundle.get("bundle_id")
+                        or source_bundle_refs[0].get("bundle_version") != self.bundle.get("bundle_version")
+                    ):
+                        self.add(
+                            "QUALIFICATION", "QUALIFICATION_SOURCE_EVENT_BUNDLE_IDENTITY_MISMATCH",
+                            "MODEL_QUALIFICATION", qualification_id,
+                            base + "/validation_context_ref",
+                            "The Context Request source-event bundle must identify this exact transport bundle.",
+                            "BLOCKER",
+                        )
                 if context.get("context_hash_recipe_version") != context_ref.get("hash_recipe_version"):
                     self.add("QUALIFICATION", "QUALIFICATION_CONTEXT_RECIPE_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
                              base + "/validation_context_ref", "Context reference hash recipe version differs from the resolved Context.")
@@ -2575,9 +2610,11 @@ class CrossRecordResolver:
         self.build_indexes()
         self.validate_dataset_manifests()
         self.validate_source_evidence()
-        self.validate_contexts()
+        # Resolve all event-plane invariants before finalizing Context status.
+        # Context readiness includes the complete source-event bundle closure.
         self.validate_protected_levels()
         self.validate_bos_and_consumption()
+        self.validate_contexts()
         self.validate_qualifications()
         self.findings.sort(key=lambda item: (
             item["stage"], item["code"], item["path"], item["record_type"], item["record_id"],
