@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantforge.local/schemas/cisd-event-contracts.schema.json",
   "title": "QUANTFORGE CISD Event Contracts",
-  "description": "Draft structural contracts for point-in-time CISD research events. Cross-field temporal and price invariants are specified separately and must be enforced by validators.",
+  "description": "Draft structural contracts for point-in-time CISD research events. Cross-field temporal and price invariants are specified separately and must be enforced by validators. Phase 5B-3 preserves all legacy root branches while adding an opt-in versioned ModelQualification extension; new immutable evidence families are defined separately.",
   "type": "object",
   "$defs": {
     "UtcTimestamp": {
@@ -677,8 +677,282 @@
         },
         "configuration_hash": {
           "type": "string"
+        },
+        "qualification_schema_version": {
+          "const": "1.0.0"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "qualification_policy_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policy_id",
+            "policy_version",
+            "policy_family",
+            "content_hash"
+          ],
+          "properties": {
+            "policy_id": {
+              "$ref": "#/$defs/PolicyId"
+            },
+            "policy_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "policy_family": {
+              "type": "string",
+              "enum": [
+                "BREAK_REFERENCE_SELECTOR",
+                "PROTECTED_LEVEL_SELECTOR",
+                "CONTINUATION_SELECTOR",
+                "STRUCTURAL_TRANSITION",
+                "OBSERVABILITY_FLOOR",
+                "SOURCE_ADMISSION",
+                "FRESHNESS",
+                "AVAILABILITY_ASSUMPTION",
+                "CONSUMER_ELIGIBILITY",
+                "SOURCE_REVISION_SELECTION"
+              ]
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "dataset_manifest_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifest_id",
+            "manifest_version",
+            "content_hash"
+          ],
+          "properties": {
+            "manifest_id": {
+              "$ref": "#/$defs/NonEmptyIdentifier"
+            },
+            "manifest_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        },
+        "replay_mode": {
+          "$ref": "#/$defs/ReplayMode"
+        },
+        "validation_context_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context_id",
+            "hash_recipe_version",
+            "content_hash"
+          ],
+          "properties": {
+            "context_id": {
+              "$ref": "#/$defs/NonEmptyIdentifier"
+            },
+            "hash_recipe_version": {
+              "const": "1.0.0"
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "qualification_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "qualification_validator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pending_prerequisite_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "qualification_schema_version": {
+                "const": "1.0.0"
+              }
+            },
+            "required": [
+              "qualification_schema_version"
+            ]
+          },
+          "then": {
+            "required": [
+              "evaluation_cutoff",
+              "qualification_policy_ref",
+              "dataset_manifest_ref",
+              "dataset_lineage_id",
+              "replay_mode",
+              "validation_context_ref",
+              "qualification_hash_recipe_version",
+              "qualification_validator_version",
+              "configuration_hash",
+              "content_hash"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "A"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "B"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id",
+                    "sweep_event_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "C1"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id",
+                    "sweep_event_id",
+                    "displacement_evidence_id",
+                    "fvg_event_id",
+                    "htf_bias_snapshot_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "C2"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id",
+                    "sweep_event_id",
+                    "displacement_evidence_id",
+                    "fvg_event_id",
+                    "htf_bias_snapshot_id",
+                    "mss_event_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "enum": [
+                        "REJECTED",
+                        "INVALID"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "decision"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "reason_codes": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "PENDING"
+                    }
+                  },
+                  "required": [
+                    "decision"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "pending_prerequisite_refs"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "NonEmptyIdentifier": {
       "type": "string",
@@ -2031,9 +2305,47 @@
           },
           "then": {
             "not": {
-              "required": [
-                "active_protected_level_id"
+              "anyOf": [
+                {
+                  "required": [
+                    "active_protected_level_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "transition_kind"
+                  ]
+                },
+                {
+                  "required": [
+                    "directional_state_epoch_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "protection_epoch_id"
+                  ]
+                }
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "structural_direction": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "structural_direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
             }
           }
         }
