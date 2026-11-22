@@ -1368,6 +1368,14 @@ class CrossRecordResolver:
                         self.add("PROTECTED", "MSS_ACCEPTED_SNAPSHOT_SCOPE_MISMATCH", "domain_events",
                                  str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
                                  "Accepted MSS snapshot must preserve the exact instrument/timeframe scope.")
+                    if (
+                        accepted_payload.get("directional_state_epoch_id") == pre_payload.get("directional_state_epoch_id")
+                        or accepted_payload.get("active_protected_level_id") == pre_payload.get("active_protected_level_id")
+                        or accepted_payload.get("protection_epoch_id") == pre_payload.get("protection_epoch_id")
+                    ):
+                        self.add("PROTECTED", "MSS_ACCEPTED_REVERSAL_EPOCHS_NOT_ADVANCED", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                                 str(payload.get("accepted_transition_snapshot_id", "")), path + "/accepted_transition_snapshot_id",
+                                 "An accepted reversal must advance directional_state_epoch_id and replace the active ProtectedLevel/protection_epoch_id.")
                     if (accepted_payload.get("previous_snapshot_id") != pre_id
                         or accepted_payload.get("controlling_break_event_id") != payload.get("source_structural_break_event_id")
                         or payload.get("source_structural_break_event_id") not in accepted_payload.get("source_break_event_ids", [])):
