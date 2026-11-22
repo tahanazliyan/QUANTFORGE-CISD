@@ -26,7 +26,7 @@
 5. از خطاها و نتایج گذشته برای بهبود ابزارها، حافظه، مهارت‌ها و فرایندهای عامل‌ها استفاده کند.
 6. فقط پس از عبور از دروازه‌های فنی، آماری، امنیتی و ریسک، پیشنهاد ارتقا ارائه دهد.
 
-**وضعیت فعلی:** Phase 5B3 با موفقیت روی Windows اعتبارسنجی شده است. توسعه Phase 5B4 (Cross-Record Semantic Resolver) روی شاخه توسعه در جریان است و هنوز اعتبارسنجی محلی نشده؛ محصول معاملاتی نهایی یا سامانه آماده معامله زنده وجود ندارد.
+**وضعیت فعلی:** Phase 4F، Phase 5B3 و Phase 5B4 روی Windows اعتبارسنجی محلی موفق داشته‌اند. Phase 5B5 برای Qualification انتها‌به‌انتهای C1/C2 پیاده‌سازی شده، اما نخستین اجرای محلی آن دو شکست در مسیرهای مثبت C1 و C2 نشان داده است؛ اصلاح Fixtureها در حال آماده‌سازی است. محصول معاملاتی نهایی یا سامانه آماده معامله زنده وجود ندارد.
 
 ## 2. اصول بنیادین و غیرقابل‌مذاکره
 
@@ -91,8 +91,10 @@
 | RP-07 Phase 5A-2a…2e | Registry، Manifest، Source Admission، Context Resolver و Evidence Reconciliation | <strong>Contracts frozen; Phase 5B-3 evidence schema integration in progress</strong> |
 | RP-07 Phase 5B-1/2 | هویت Protected Level، Pending Evaluation و قرارداد C1/C2 | <strong>Decisions frozen; opt-in schema integration authored; semantic validator pending</strong> |
 | RP-07 Phase 5B-3A | Freeze واژگان، Typed Referenceها و مرز سازگاری | <strong>Contract frozen</strong> |
-| RP-07 Phase 5B-3B | یازده Hash Recipe مستقل JCS/SHA-256 و Known-Answer Vectors | <strong>Catalog, implementation and tests authored; Windows validation pending</strong> |
-| RP-07 Phase 5B-3C | Evidence Schema مستقل و توسعه سازگار ModelQualification/Snapshot | <strong>Schema and fixtures authored; Windows validation pending</strong> |
+| RP-07 Phase 5B-3B | یازده Hash Recipe مستقل JCS/SHA-256 و Known-Answer Vectors | <strong>Implemented and locally validated</strong> |
+| RP-07 Phase 5B-3C | Evidence Schema مستقل و توسعه سازگار ModelQualification/Snapshot | <strong>Implemented and locally validated</strong> |
+| RP-07 Phase 5B-4 | Cross-Record Semantic Resolver و Qualification مدل‌های A/B | <strong>Implemented and locally validated</strong> |
+| RP-07 Phase 5B-5 | End-to-end Qualification برای C1/C2 با H1 Bias و MSS | <strong>Implemented; local validation failed; remediation in progress</strong> |
 | RP-07 Specialist Validators | اعتبارسنج‌های تخصصی مستقل برای RP-01 تا RP-06 | Planned |
 | Deterministic CISD Reference Model | اجرای کامل قواعد و Replay در مدل مرجع | In progress / scope expansion required |
 | MT5 Data Adapter & EA | استخراج کنترل‌شده داده و پیاده‌سازی ماژولار Expert Advisor | Planned |
@@ -104,129 +106,81 @@
 
 ## 6. وضعیت فعلی پروژه — Snapshot
 
-**آخرین اعتبارسنجی محلی تأییدشده:** 2026-11-22  
-**Commit محلی در آخرین گزارش کاربر:** `e89c7217a03bfa16c41c7ff446c7fab8d4ed543c` — Working Tree: `CLEAN`  
-**شاخه توسعه GitHub:** [assistant/direct-development](https://github.com/tahanazliyan/QUANTFORGE-CISD/tree/assistant/direct-development) — شامل بسته جدید Phase 5B-3 و جلوتر از نسخه محلی است.  
-**وضعیت همگام‌سازی:** نسخه محلی هنوز Phase 5B-3 را دریافت نکرده؛ اجرای Windows بسته جدید در انتظار است.
+**آخرین گزارش اعتبارسنجی محلی دریافت‌شده:** 2026-11-22، ساعت 13:16:18 UTC  
+**شاخه توسعه:** `assistant/direct-development`  
+**Commit مبنای اجرای Phase 5B5:** `6220ec1a1988b7de3e917273c1b949830b2e7e8e`  
+**Working Tree در آغاز اجرای محلی:** `CLEAN`  
+**وضعیت Sync:** `SYNCED`؛ Commit محلی و شاخه GitHub یکسان بوده‌اند.
 
-### آخرین شواهد اجرای موفق روی Windows (پیش از بسته Phase 5B-3)
+### وضعیت Gateها
 
-| کنترل | نتیجه ثبت‌شده |
+| Gate | نتیجه تأییدشده |
 |---|---|
-| Sync شاخه توسعه | SYNCED — Exit 0 |
-| RFC 8785 dependency | نسخه Pin شده 0.1.4 موجود |
-| Draft 2020-12 Schema | 103 definitions |
-| Positive schema cases | 31/31 |
-| Negative schema probes | 39/39 rejected |
-| Phase 4E unit tests | 13/13 passed |
-| Phase 4E semantic smoke bundle | 6 events, 0 findings |
-| Phase 4F identity tests | 21/21 passed |
-| Phase 4F identity smoke bundle | 1 event, 0 findings |
-| Final status | `PHASE4F_IDENTITY_VALIDATION_PASSED` |
+| Phase 4F | موفق؛ Schema، Phase 4E و Identity |
+| Phase 5B3 | موفق؛ Evidence Schema و ۲۲ تست Hash |
+| Phase 5B4 | موفق؛ ۶۳/۶۳ تست Resolver، Context مثبت، Model A/B smoke و Fail-Closed |
+| Phase 5B5 | ناموفق در دو مسیر مثبت C1 و C2؛ ۹/۱۱ تست عبور کرده‌اند |
 
-این شواهد فقط همان کنترل‌های مشخص‌شده را تأیید می‌کند. این موارد هنوز اثبات نشده‌اند:
+در اجرای Phase 5B5، پیش‌نیاز Phase 5B4 مجدداً با موفقیت اجرا شد. دو مسیر مثبت C1 و C2 به دلیل خطاهای مشترک در Fixture منبع/ساختار به `CROSS_RECORD_VALIDATION_FAILED` رسیدند؛ بنابراین هنوز هیچ Qualification از نوع C1 یا C2 به‌عنوان نتیجه معتبر پذیرفته نشده است.
 
-- تکمیل اعتبارسنجی تخصصی تمام Invariantهای RP-01 تا RP-06؛
-- کامل‌بودن تاریخی داده‌های کارگزار یا اثبات Finality آن‌ها؛
-- اعتبارسنجی محلی Schemaهای جدید 5B-3 و یازده Hash Recipe افزوده‌شده؛
-- اجرای Cross-Record Resolver و Semantic Validatorهای تخصصی Phase 5؛
-- کامپایل نهایی EA در MetaEditor؛
-- صحت عملکرد در Strategy Tester یا حساب Demo؛
-- سودآوری، پایداری آماری یا آمادگی معامله زنده.
+**محدودیت مهم:** موفقیت Smoke مدل‌های A/B در Phase 5B4 فقط به همان Fixtureهای قطعی محدود است. این نتیجه اثبات انطباق تخصصی RP-01 تا RP-06، صحت داده تاریخی کارگزار، کامپایل EA، عملکرد Strategy Tester، سودآوری یا مجوز اجرای AutoTrading/live نیست.
 
-### چک‌لیست وضعیت
-
-- [x] توسعه روی شاخه مستقل `assistant/direct-development`
-- [x] حفظ جدایی شاخه توسعه از `main`
-- [x] اعتبارسنجی محلی Schema فعلی
-- [x] تست‌های Phase 4E و Semantic Bundle
-- [x] تست‌های Phase 4F و Identity Bundle
-- [x] مستندسازی تصمیم‌های Phase 5A-2 و Phase 5B-1/2
-- [x] Freeze نام فیلدها، Typed Referenceها و Statusها در Phase 5B-3A
-- [x] تعریف یازده Hash Recipe و بردارهای Domain-Separation در Phase 5B-3B
-- [x] افزودن پیاده‌سازی اولیه Hash و ۲۲ تست نوشته‌شده
-- [x] ادغام Schema مستقل Evidence و توسعه سازگار ModelQualification در Phase 5B-3C
-- [x] اجرای اعتبارسنجی یکپارچه Phase 5B-3 روی Windows — `PHASE5B3_VALIDATION_PASSED` در Commit `8eef393393a0e3f1d434ec6226fb092a70270b6a`
-- [ ] اعتبارسنجی محلی Phase 5B-4 و بررسی گزارش کامل Resolver
-- [ ] تکمیل Semantic Validatorهای تخصصی RP-01 تا RP-06
-- [ ] تکمیل و ارزیابی مستقل مدل مرجع
-- [ ] ساخت Adapter داده MT5 با شواهد کافی درباره پوشش و زمان
-- [ ] پیاده‌سازی و کامپایل مرحله‌ای EA
-- [ ] Backtest واقع‌گرایانه و ارزیابی خارج از نمونه
-- [ ] Shadow و Paper Trading
-- [ ] بررسی نهایی امنیت و ریسک
-- [ ] مجوز صریح مالک برای هرگونه معامله زنده
-
-## 7. وضعیت فعلی توسعه: Phase 5B3 تأییدشده / Phase 5B4 در حال توسعه
-
-### Phase 5B3 — تأیید محلی موفق
-
-گزارش یکپارچه‌ای که روی Windows اجرا و دریافت شد، این نتایج را ثبت کرد:
-
-| کنترل | نتیجه |
-|---|---:|
-| Primary Schema | ۱۰۳ تعریف |
-| Fixtureهای مثبت Primary | ۳۶/۳۶ |
-| Probeهای منفی Primary | ۵۲/۵۲ |
-| Evidence Schema | ۷۰ تعریف |
-| Fixtureهای مثبت Evidence | ۱۵/۱۵ |
-| Probeهای منفی Evidence | ۳۶/۳۶ |
-| Hash Recipe | ۱۱ |
-| Hash Unit Tests | ۲۲/۲۲ |
-| Phase 4E | ۱۳/۱۳ تست؛ ۶ رویداد و صفر Finding |
-| Phase 4F | ۲۱/۲۱ تست؛ ۱ رویداد و صفر Finding |
-
-**نتیجه ثبت‌شده:** `PHASE5B3_VALIDATION_PASSED`  
-**Commit تأییدشده:** `8eef393393a0e3f1d434ec6226fb092a70270b6a`
-
-این نتیجه فقط کنترل‌های بالا را تأیید می‌کند؛ اثبات کامل Invariantهای RP-01 تا RP-06، صحت Adapter داده، کامپایل EA، نتایج Strategy Tester یا سودآوری نیست.
+## 7. وضعیت توسعه: Phase 5B4 تأییدشده / Phase 5B5 در اصلاح
 
 ### Phase 5B4 — Cross-Record Semantic Resolver
 
-**وضعیت:** پیاده‌سازی و Fixtureها نوشته شده‌اند؛ اعتبارسنجی محلی Windows هنوز اجرا نشده است.
+<badge>تأیید محلی موفق</badge>
 
-زیرساخت فعلی شامل این موارد است:
+گزارش Windows در 2026-11-22، Commit مبنای `6220ec1a1988b7de3e917273c1b949830b2e7e8e` را با نتیجه `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` تأیید کرد:
 
-- قرارداد ورودی نسخه‌دار `SOURCE_EVENT_BUNDLE` و محاسبه JCS/SHA-256.
-- `ContractArtifact` با بررسی Hash دقیق بایت‌های UTF-8.
-- Resolver برای Registry، Dataset Manifest، Revision Index، Coverage Ledger، Source Admission، Source Observation و Synchronization.
-- بازسازی مستقل وضعیت Validation Context و جلوگیری از پذیرش Context ناقص یا حل‌نشده.
-- محاسبه مستقل Status هر Context بر اساس Dependency Closure خودش؛ خطای رکورد نامرتبط وضعیت Context سالم را تغییر نمی‌دهد، اما همچنان در Overall Bundle Status باقی می‌ماند.
-- کنترل ProtectedLevel به‌عنوان alias دقیق Swing، زنجیره MSS، تداوم BOS، Protection Epoch و مصرف یک‌باره.
-- دروازه‌های اولیه Model A و B و اتصال شواهد ModelQualification به Lineage، Instrument و Cutoff.
-- چرخه Consumption مطابق RP-02/RP-05: مصرف Raw Break، مصرف BOS و مصرف ProtectedLevel هنگام ثبت MSS Candidate؛ با تفکیک Market Event Time از Availability و جداسازی کلیدها بر اساس Dataset Lineage. خانواده Policy نیز برای هر Purpose به‌ترتیب از `BREAK_REFERENCE_SELECTOR`، `CONTINUATION_SELECTOR` و `PROTECTED_LEVEL_SELECTOR` resolve می‌شود.
-- الزام H1 Bias برای C1/C2 و اتصال MSS پذیرفته‌شده به Snapshot دقیق H1.
+- تست‌های Resolver: ۶۳/۶۳.
+- Context مثبت: `CROSS_RECORD_VALIDATION_PASSED`، یک Context، ۱۶ رکورد، صفر Error و Blocker.
+- Model A و Model B: هر دو `VERIFIED` فقط در Smoke Fixtureهای قطعی.
+- Empty Bundle: `CROSS_RECORD_VALIDATION_BLOCKED` با کدهای مورد انتظار `CONTEXT_REQUEST_REQUIRED` و `VALIDATION_CONTEXT_REQUIRED`.
+- اسناد کنترل HERMES با Backup و Verification به‌روزرسانی شدند.
 
-**دارایی‌های پیاده‌سازی:**
+این نتیجه، اعتبارسنجی مثبت کامل C1/C2 یا مجوز ارتقای Specialistها، کامپایل EA و معامله زنده نیست.
 
-- `tools/cisd-validation/cross_record_resolver.py`
-- `tools/cisd-validation/build_cross_record_ready_smoke_bundle.py`
-- `tools/cisd-validation/test_cross_record_resolver.py`
-- `tools/cisd-validation/cross_record_blocked_smoke_bundle.json`
-- `tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1`
-- `tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1`
-- `docs/04_SCHEMAS/RP07_PHASE_5B4_CROSS_RECORD_SEMANTIC_RESOLVER_CONTRACT.md`
-- `docs/04_SCHEMAS/RP07_PHASE_5B4B_SOURCE_BUNDLE_AND_CONTRACT_ARTIFACT_RESOLUTION.md`
-- `docs/04_SCHEMAS/RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md`
-- `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`
-- `docs/04_SCHEMAS/RP07_PHASE_5B4E_CONTEXT_FINDING_SCOPE_AND_STATUS_ISOLATION.md`
-- `docs/04_SCHEMAS/RP07_PHASE_5B4F_QUALIFICATION_TIME_AND_SCOPE_CONFORMANCE.md`
-- `docs/04_SCHEMAS/RP07_PHASE_5B4G_CONTEXT_EVENT_CLOSURE_AND_BUNDLE_PINNING.md`
+### Phase 5B5 — C1/C2 End-to-End Qualification
 
-**بسته اعتبارسنجی محلی Phase 5B4:**
+**وضعیت:** پیاده‌سازی اولیه Commit شده است؛ اجرای محلی اولیه شکست خورده و اصلاحات Fixture در دست انجام است.
 
-پس از همگام‌سازی امن شاخه توسعه، از PowerShell 7 اجرا شود:
+هدف این مرحله، اثبات زنجیره کامل شواهد و Qualification برای هر دو مدل است:
 
-```powershell
-$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
-& "$Repo\tools\local-validation\Run-Phase5B4ValidationWithClipboard.ps1"
-```
+- C1 باید بدون ارجاع MSS بتواند با Displacement، FVG فعال و H1 Bias واجد شرایط به `VERIFIED` برسد.
+- C2 باید علاوه بر الزامات C1، به رویداد دقیق `MSS_ROLE_ACCEPTED` متصل باشد؛ Candidate به‌تنهایی کافی نیست.
+- H1 Bias باید با Snapshot ساختاری H1، Instrument، Direction، زمان و Lineage دقیق هم‌راستا باشد.
+- داده H1 باید از Observation، Admission، Synchronization، Revision Index، Calendar و Coverage Ledger قابل ردیابی باشد.
+- آزمون‌های منفی باید Qualification نادرست، FVG غیرفعال، Bias ناسازگار، MSS مفقود/نامعتبر و رویداد خارج از Cutoff را رد کنند.
 
-این Runner ابتدا شاخه `assistant/direct-development` و تمیزبودن Working Tree را کنترل می‌کند؛ سپس Gateهای Phase 5B3 را دوباره اجرا می‌کند که ممکن است شاخه را با Safe Fast-Forward به‌روز کند. پس از آن Branch، HEAD و Working Tree دوباره بررسی می‌شوند و اگر Commit تغییر کرده باشد، Runner از نسخه همگام‌شده خودش دوباره اجرا می‌شود؛ حرکت دوباره شاخه در مرحله Re-entry باعث توقف Fail-Closed خواهد شد. Runner هیچ Push یا عملیات مخرب Git انجام نمی‌دهد. سپس تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۵۹ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود. پس از موفقیت همه Gateها، دو سند کنترل HERMES با Backup و Verification به‌صورت idempotent به‌روزرسانی می‌شوند.
+**نتیجه نخستین اجرای محلی در Commit `6220ec1`:**
 
-**معیار خروج:** نشانگر `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` و گزارش بدون Error/Blocker برای مسیرهای مثبت. خروجی BLOCKED برای Bundle خالی، رفتار صحیح Fail-Closed محسوب می‌شود.
+| کنترل | نتیجه |
+|---|---:|
+| پیش‌نیاز Phase 5B4 | موفق |
+| تست‌های Phase 5B4 Resolver | ۶۳/۶۳ |
+| تست‌های Phase 5B5 | ۹/۱۱ |
+| مسیر مثبت C1 | شکست |
+| مسیر مثبت C2 | شکست |
 
-این Gate هنوز اعتبارسنجی مثبت کامل C1/C2، انطباق تخصصی کامل RP-01 تا RP-06، کامپایل EA یا مجوز معامله را پوشش نمی‌دهد. وضعیت Phase 5B4 تا زمان اجرای Runner و بررسی گزارش واقعی، **AUTHORED / NOT LOCALLY VALIDATED** باقی می‌ماند.
+یافته‌های مشترک شامل ناسازگاری مصرف‌کننده Structural Break، مقدار Decimal غیرCanonical در Fixture، نبود Schedule تقویمی H1 و ارجاع Sync به Revision Index قدیمی بود. اصلاحات باید در سطح Fixture و بدون تضعیف قواعد Resolver انجام شوند.
+
+**دارایی‌های Phase 5B5:**
+
+- `tools/cisd-validation/build_c1_c2_e2e_smoke_bundle.py`
+- `tools/cisd-validation/test_phase5b5_c1_c2_e2e.py`
+- `tools/local-validation/Run-Phase5B5ValidationWithClipboard.ps1`
+
+**معیار خروج:** اجرای مجدد پیش‌نیاز Phase 5B4 بدون Regression، عبور ۱۱/۱۱ تست Phase 5B5، و عبور مستقل Bundleهای C1 و C2 با `CROSS_RECORD_VALIDATION_PASSED` و Qualification Status برابر `VERIFIED`، بدون Error یا Blocker.
+
+تا پیش از تحقق معیار فوق، Phase 5B5 در وضعیت **IMPLEMENTED / NOT LOCALLY VALIDATED** باقی می‌ماند. حتی پس از عبور نیز این Gate به‌تنهایی انطباق RP-01 تا RP-06، کامپایل EA، Strategy Tester، AutoTrading یا معامله زنده را تأیید نمی‌کند.
+
+### مسیر بعدی پس از عبور Phase 5B5
+
+1. ممیزی انطباق تخصصی RP-01 تا RP-06 با ماتریس Invariantها و شواهد مستقل.
+2. رفع شکاف‌های باقی‌مانده و اجرای Regression یکپارچه.
+3. طراحی و اعتبارسنجی MT5 Data Adapter با قراردادهای Source/Time/Lineage.
+4. سپس ورود کنترل‌شده به پیاده‌سازی و کامپایل ماژولار EA؛ بدون فعال‌سازی معامله زنده.
 
 ## 8. ساختار فعلی مخزن و جهت توسعه آن
 

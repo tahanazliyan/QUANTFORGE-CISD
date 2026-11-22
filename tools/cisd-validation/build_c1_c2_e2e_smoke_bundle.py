@@ -106,7 +106,7 @@ def _refresh_source_event_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
 
 
 def _add_h1_source_scope(bundle: dict[str, Any]) -> dict[str, Any]:
-    """Add three fully admitted H1 bars and their complete immutable source chain."""
+    """Add two fully admitted H1 bars and their complete immutable source chain."""
     base_profile = bundle["source_capability_profiles"][0]
     h1_profile = copy.deepcopy(base_profile)
     h1_profile["profile_id"] = "profile-h1-test"
@@ -260,6 +260,16 @@ def _add_h1_source_scope(bundle: dict[str, Any]) -> dict[str, Any]:
         "content_hash": index_record["content_hash"],
     }
 
+    # The M5 synchronization assessment must pin the same combined immutable
+    # Revision Index that the expanded Manifest now references.
+    base_sync = copy.deepcopy(base_sync)
+    base_sync["source_revision_snapshot_ref"] = copy.deepcopy(index_ref)
+    base_sync = _seal("SOURCE_SYNCHRONIZATION_ASSESSMENT", base_sync)
+    base_sync_ref = _evidence_ref(
+        "SOURCE_SYNCHRONIZATION_ASSESSMENT", "sync-test", base_sync,
+        "synchronization_hash_recipe_version"
+    )
+
     sync = copy.deepcopy(base_sync)
     sync.update({
         "assessment_id": "sync-h1-test",
@@ -333,7 +343,9 @@ def _add_h1_source_scope(bundle: dict[str, Any]) -> dict[str, Any]:
     })
     manifest["coverage_scopes"].append(h1_scope)
     manifest["source_revision_index_ref"] = copy.deepcopy(index_ref)
-    manifest["synchronization_evidence_refs"].append(copy.deepcopy(sync_ref))
+    manifest["synchronization_evidence_refs"] = [
+        copy.deepcopy(base_sync_ref), copy.deepcopy(sync_ref)
+    ]
     manifest = _seal("DATASET_MANIFEST", manifest)
     manifest_ref = {
         "manifest_id": manifest["manifest_id"],
@@ -344,7 +356,7 @@ def _add_h1_source_scope(bundle: dict[str, Any]) -> dict[str, Any]:
     bundle["source_capability_profiles"].append(h1_profile)
     bundle["source_observations"].extend(h1_observations)
     bundle["source_admission_assessments"].extend(h1_admissions)
-    bundle["source_synchronization_assessments"].append(sync)
+    bundle["source_synchronization_assessments"] = [base_sync, sync]
     bundle["source_revision_indexes"] = [index_record]
     bundle["coverage_ledgers"].append(ledger)
     bundle["dataset_manifests"] = [manifest]
@@ -367,11 +379,14 @@ def _add_h1_source_scope(bundle: dict[str, Any]) -> dict[str, Any]:
     context["source_revision_index_ref"] = copy.deepcopy(index_ref)
     context["coverage_ledger_refs"].append(copy.deepcopy(ledger_ref))
     context["source_admission_evidence_refs"].extend(copy.deepcopy(h1_admission_refs))
-    context["source_synchronization_evidence_refs"].append(copy.deepcopy(sync_ref))
+    context["source_synchronization_evidence_refs"] = [
+        copy.deepcopy(base_sync_ref), copy.deepcopy(sync_ref)
+    ]
 
     component_updates = {
         "dataset-manifest": manifest_ref,
         "source-revision-index": index_ref,
+        "source-synchronization": base_sync_ref,
     }
     for component in context["component_resolutions"]:
         if component["component_id"] in component_updates:
@@ -502,7 +517,7 @@ def _build_h1_structure(bundle: dict[str, Any], model_id: str) -> str:
             "source_level_id": "swing-low-initial-h1",
             "source_swing_id": "swing-low-initial-h1",
             "source_level_type": "SWING_LOW",
-            "source_level_price": "1.100",
+            "source_level_price": "1.1",
             "break_candle_revision_id": H1_BARS[0][2],
             "break_candle_close_time": H1_INITIAL_BREAK_CLOSE,
             "break_close_price": "1.099",

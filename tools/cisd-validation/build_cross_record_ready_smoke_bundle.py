@@ -114,6 +114,12 @@ def build_bundle() -> dict[str, Any]:
         "local_close": "23:59",
         "boundary_convention": "[open,close)",
     }]
+    calendar["artifact_body"]["timeframe_schedules"].append({
+        "timeframe": "H1",
+        "rule_id": "h1-bars",
+        "rule_version": "1.0.0",
+        "bar_alignment_rule": "UTC-aligned one-hour bars",
+    })
     calendar = _seal("REGISTRY_ARTIFACT", calendar)
     calendar_ref = _artifact_ref(calendar)
 
