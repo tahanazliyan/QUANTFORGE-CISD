@@ -82,8 +82,8 @@ A declared READY status is never trusted. The resolver recomputes readiness. Inc
 - UNKNOWN pending snapshots cannot expose active ProtectedLevel identity or epochs.
 - MSS must reference the exact pre-transition snapshot, active protected Swing, protection epoch, StructuralBreak event and break-candle revision.
 - MSS_ROLE_ACCEPTED must resolve its exact MSS candidate and exact REVERSAL transition snapshot; the accepted snapshot must link to the exact pre-snapshot and controlling break.
-- BOS preserves direction and directional_state_epoch_id. A protection update must change the exact active Swing identity and protection_epoch_id; no-update/ambiguous outcomes cannot silently change either.
-- ConsumptionRecorded purpose, consumer event family, consumed object identity and epoch must agree. Duplicate consumption in the same purpose/epoch is rejected.
+- BOS preserves direction and directional_state_epoch_id. Its pre-snapshot controlling StructuralBreak must resolve exactly; the continuation Swing pivot must be strictly after that controlling break close, and the BOS break candle must close strictly after the continuation Swing confirmation. A protection update must change the exact active Swing identity and protection_epoch_id; no-update/ambiguous outcomes cannot silently change either.
+- Every BOS_ROLE requires exactly one CONTINUATION_BOS ConsumptionRecorded record; every MSS_ROLE_ACCEPTED requires exactly one PROTECTED_LEVEL_REVERSAL record. Purpose, consumer event family, consumed object identity, event time and exact epoch must agree. Duplicate consumption in the same purpose/epoch is rejected.
 
 The resolver checks referential and temporal consistency; RP-04/RP-05 specialists remain responsible for proving anchor selection, continuation eligibility, strengthening and the full normative geometry.
 
