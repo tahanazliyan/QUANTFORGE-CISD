@@ -1517,6 +1517,211 @@ class CrossRecordResolver:
                 self.add("CONTEXT", code, "VALIDATION_CONTEXT", context_id, base + "/context_status",
                          f"Declared context_status {context.get('context_status')} differs from recomputed status {expected_status}.")
 
+    def _validate_model_evidence_record(self, family: str, record_id: str, qualification: dict[str, Any],
+                                         manifest: dict[str, Any], cutoff: str, evaluation_time: str,
+                                         direction: str, symbols: set[str], path: str) -> dict[str, Any] | None:
+        record = self.resolve(family, record_id, "", None, path)
+        if record is None:
+            return None
+        lineage = qualification.get("dataset_lineage_id")
+        if record.get("dataset_lineage_id") != lineage:
+            self.add("QUALIFICATION", "MODEL_EVIDENCE_LINEAGE_MISMATCH", family, record_id, path,
+                     "Strategy evidence dataset_lineage_id must equal its exact ModelQualification lineage.")
+        instrument_id = record.get("instrument_id")
+        if not instrument_id:
+            self.add("QUALIFICATION", "MODEL_EVIDENCE_INSTRUMENT_UNVERIFIED", family, record_id, path,
+                     "Legacy strategy evidence without canonical instrument_id cannot support QUALIFIED status.", "BLOCKER")
+        scopes = manifest.get("coverage_scopes", [])
+        scope_matches = [item for item in scopes if item.get("instrument_id") == instrument_id and item.get("timeframe") == record.get("timeframe")]
+        if not scope_matches:
+            self.add("QUALIFICATION", "MODEL_EVIDENCE_OUTSIDE_MANIFEST_SCOPE", family, record_id, path,
+                     "Strategy evidence instrument/timeframe is not covered by the exact Dataset Manifest.")
+        available = _parse_utc(record.get("availability_time"))
+        cutoff_dt = _parse_utc(cutoff)
+        evaluation_dt = _parse_utc(evaluation_time)
+        if available is None or cutoff_dt is None or available > cutoff_dt:
+            self.add("QUALIFICATION", "MODEL_EVIDENCE_AFTER_CUTOFF", family, record_id, path,
+                     "Strategy evidence availability must be known and no later than the qualification cutoff.")
+        if available is None or evaluation_dt is None or available > evaluation_dt:
+            self.add("QUALIFICATION", "MODEL_EVIDENCE_AFTER_EVALUATION_TIME", family, record_id, path,
+                     "Strategy evidence must be available by the qualification evaluation_time.")
+        if record.get("direction") != direction:
+            self.add("QUALIFICATION", "MODEL_EVIDENCE_DIRECTION_MISMATCH", family, record_id, path,
+                     "Strategy evidence direction differs from the ModelQualification direction.")
+        if record.get("parent_setup_id") and record.get("parent_setup_id") != qualification.get("parent_setup_id"):
+            self.add("QUALIFICATION", "MODEL_EVIDENCE_PARENT_SETUP_MISMATCH", family, record_id, path,
+                     "Strategy evidence parent_setup_id differs from the qualification parent setup.")
+        if record.get("symbol"):
+            symbols.add(str(record.get("symbol")))
+        return record
+
+    def _validate_h1_bias_projection(self, bias: dict[str, Any], dataset_lineage_id: str,
+                                     instrument_id: str, direction: str, cutoff: str, path: str) -> dict[str, Any] | None:
+        if bias.get("timeframe") != "H1" or bias.get("state") != direction or bias.get("method") != "CONFIRMED_MARKET_STRUCTURE":
+            self.add("QUALIFICATION", "H1_BIAS_NOT_ELIGIBLE", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "C1/C2 requires an eligible direction-aligned H1 confirmed-market-structure bias snapshot.")
+        if bias.get("dataset_lineage_id") != dataset_lineage_id or bias.get("instrument_id") != instrument_id:
+            self.add("QUALIFICATION", "H1_BIAS_SCOPE_MISMATCH", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "H1 bias dataset lineage and canonical instrument must match the qualification evidence.")
+        available = _parse_utc(bias.get("availability_time"))
+        cutoff_dt = _parse_utc(cutoff)
+        if available is None or cutoff_dt is None or available > cutoff_dt:
+            self.add("QUALIFICATION", "H1_BIAS_AFTER_CUTOFF", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "H1 bias snapshot availability must be known and no later than qualification cutoff.")
+        snapshot_id = bias.get("structural_transition_snapshot_id")
+        if not snapshot_id:
+            self.add("QUALIFICATION", "H1_BIAS_TRANSITION_LINK_MISSING", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path + "/structural_transition_snapshot_id",
+                     "H1 bias snapshot must identify the exact StructuralTransitionSnapshot it projects.", "BLOCKER")
+            return None
+        resolved = self._resolve_snapshot(dataset_lineage_id, str(snapshot_id), path + "/structural_transition_snapshot_id")
+        if resolved is None:
+            return None
+        event, payload = resolved
+        if payload.get("instrument", {}).get("instrument_id") != instrument_id or payload.get("timeframe") != "H1":
+            self.add("QUALIFICATION", "H1_BIAS_TRANSITION_SCOPE_MISMATCH", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                     str(snapshot_id), path + "/structural_transition_snapshot_id",
+                     "Projected structural transition must match the canonical instrument and H1 timeframe.")
+        if payload.get("structural_direction") != direction or payload.get("as_of_time") != bias.get("as_of_time"):
+            self.add("QUALIFICATION", "H1_BIAS_TRANSITION_STATE_MISMATCH", "STRUCTURAL_TRANSITION_SNAPSHOT",
+                     str(snapshot_id), path + "/structural_transition_snapshot_id",
+                     "H1 bias state/as_of_time must exactly project the linked structural transition snapshot.")
+        self._event_available_by(event, cutoff, path + "/structural_transition_snapshot_id")
+        return event
+
+    def validate_qualifications(self) -> None:
+        for position, qualification in enumerate(self.bundle.get("model_qualifications", [])):
+            if not isinstance(qualification, dict):
+                continue
+            identity = _record_identity("model_qualifications", qualification)
+            if self.index.get(identity) is not qualification:
+                continue
+            qualification_id = str(qualification.get("qualification_id", ""))
+            base = f"/model_qualifications/{position}"
+            if "qualification_schema_version" not in qualification:
+                self.qualification_results.append({"qualification_id": qualification_id, "resolver_status": "LEGACY_UNVERIFIED"})
+                continue
+            finding_start = len(self.findings)
+            cutoff = str(qualification.get("evaluation_cutoff", ""))
+            evaluation_time = str(qualification.get("evaluation_time", ""))
+            manifest_ref = qualification.get("dataset_manifest_ref", {})
+            manifest = self.resolve("DATASET_MANIFEST", str(manifest_ref.get("manifest_id", "")),
+                                    str(manifest_ref.get("manifest_version", "")), str(manifest_ref.get("content_hash", "")),
+                                    base + "/dataset_manifest_ref")
+            context_ref = qualification.get("validation_context_ref", {})
+            context = self.resolve("VALIDATION_CONTEXT", str(context_ref.get("context_id", "")), "",
+                                   str(context_ref.get("content_hash", "")), base + "/validation_context_ref")
+            policy_ref = qualification.get("qualification_policy_ref", {})
+            policy = self._validate_policy_effective(policy_ref, cutoff, base + "/qualification_policy_ref")
+            if policy_ref.get("policy_family") != "MODEL_QUALIFICATION":
+                self.add("QUALIFICATION", "QUALIFICATION_POLICY_FAMILY_INVALID", "MODEL_QUALIFICATION", qualification_id,
+                         base + "/qualification_policy_ref", "ModelQualification requires a MODEL_QUALIFICATION policy.")
+            if manifest is not None:
+                if qualification.get("dataset_lineage_id") != manifest.get("dataset_lineage_id") or qualification.get("replay_mode") != manifest.get("lineage_mode"):
+                    self.add("QUALIFICATION", "QUALIFICATION_MANIFEST_LINEAGE_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
+                             base, "Qualification dataset lineage/replay mode differs from its exact Dataset Manifest.")
+                if cutoff != manifest.get("evaluation_cutoff"):
+                    self.add("QUALIFICATION", "QUALIFICATION_MANIFEST_CUTOFF_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
+                             base + "/evaluation_cutoff", "Qualification cutoff must equal its exact Dataset Manifest cutoff.")
+            if context is not None:
+                if context.get("context_hash_recipe_version") != context_ref.get("hash_recipe_version"):
+                    self.add("QUALIFICATION", "QUALIFICATION_CONTEXT_RECIPE_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
+                             base + "/validation_context_ref", "Context reference hash recipe version differs from the resolved Context.")
+                if context.get("context_status") != "VALIDATION_CONTEXT_READY":
+                    self.add("QUALIFICATION", "QUALIFICATION_CONTEXT_NOT_READY", "MODEL_QUALIFICATION", qualification_id,
+                             base + "/validation_context_ref", "A QUALIFIED decision requires a READY Validation Context.", "BLOCKER")
+                if context.get("dataset_lineage_id") != qualification.get("dataset_lineage_id") or context.get("evaluation_cutoff") != cutoff or context.get("replay_mode") != qualification.get("replay_mode"):
+                    self.add("QUALIFICATION", "QUALIFICATION_CONTEXT_SCOPE_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
+                             base + "/validation_context_ref", "Qualification lineage, replay mode and cutoff must match the exact Validation Context.")
+            if qualification.get("decision") != "QUALIFIED":
+                self.qualification_results.append({"qualification_id": qualification_id, "model_id": qualification.get("model_id"),
+                                                   "resolver_status": "NOT_QUALIFIED", "declared_decision": qualification.get("decision")})
+                continue
+            if manifest is None or context is None:
+                self.add("QUALIFICATION", "QUALIFICATION_PREREQUISITE_UNRESOLVED", "MODEL_QUALIFICATION", qualification_id,
+                         base, "QUALIFIED decision has unresolved manifest or Validation Context prerequisite.", "BLOCKER")
+                self.qualification_results.append({"qualification_id": qualification_id, "model_id": qualification.get("model_id"), "resolver_status": "BLOCKED"})
+                continue
+            cutoff_dt = _parse_utc(cutoff)
+            eval_dt = _parse_utc(evaluation_time)
+            qual_available = _parse_utc(qualification.get("availability_time"))
+            if cutoff_dt is None or eval_dt is None or qual_available is None or eval_dt > cutoff_dt or qual_available > cutoff_dt:
+                self.add("QUALIFICATION", "QUALIFICATION_TIME_CUTOFF_INVALID", "MODEL_QUALIFICATION", qualification_id,
+                         base, "Qualification evaluation and availability must be known and no later than its cutoff.")
+            model_id = qualification.get("model_id")
+            direction = qualification.get("direction")
+            symbols: set[str] = set()
+            cisd = self._validate_model_evidence_record("CISD_EVENT", str(qualification.get("cisd_event_id", "")),
+                qualification, manifest, cutoff, evaluation_time, direction, symbols, base + "/cisd_event_id")
+            sweep = None
+            if model_id in {"B", "C1", "C2"}:
+                sweep = self._validate_model_evidence_record("SWEEP_EVENT", str(qualification.get("sweep_event_id", "")),
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, base + "/sweep_event_id")
+                if sweep is not None:
+                    expected_sweep_direction = "BULLISH_REVERSAL" if direction == "BULLISH" else "BEARISH_REVERSAL"
+                    if sweep.get("direction") != expected_sweep_direction:
+                        self.add("QUALIFICATION", "SWEEP_DIRECTION_MAPPING_MISMATCH", "SWEEP_EVENT",
+                                 str(sweep.get("sweep_id", "")), base + "/sweep_event_id",
+                                 "Sweep reversal direction does not map to the ModelQualification direction.")
+            if model_id in {"C1", "C2"}:
+                displacement = self._validate_model_evidence_record("DISPLACEMENT_EVIDENCE", str(qualification.get("displacement_evidence_id", "")),
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, base + "/displacement_evidence_id")
+                if displacement is not None and displacement.get("qualified") is not True:
+                    self.add("QUALIFICATION", "DISPLACEMENT_NOT_QUALIFIED", "DISPLACEMENT_EVIDENCE",
+                             str(displacement.get("evidence_id", "")), base + "/displacement_evidence_id",
+                             "C1/C2 requires displacement evidence with qualified=true.")
+                fvg = self._validate_model_evidence_record("FVG_EVENT", str(qualification.get("fvg_event_id", "")),
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, base + "/fvg_event_id")
+                if fvg is not None and fvg.get("lifecycle_state") != "ACTIVE":
+                    self.add("QUALIFICATION", "FVG_NOT_ACTIVE", "FVG_EVENT", str(fvg.get("fvg_id", "")),
+                             base + "/fvg_event_id", "C1/C2 requires an ACTIVE FVG at the qualification cutoff.")
+                bias = self.resolve("HTF_BIAS_SNAPSHOT", str(qualification.get("htf_bias_snapshot_id", "")), "", None,
+                                    base + "/htf_bias_snapshot_id")
+                if bias is not None:
+                    if bias.get("timeframe") != "H1":
+                        self.add("QUALIFICATION", "C1_C2_HTF_BIAS_NOT_H1", "HTF_BIAS_SNAPSHOT",
+                                 str(bias.get("snapshot_id", "")), base + "/htf_bias_snapshot_id",
+                                 "C1/C2 requires H1 bias; H4 remains descriptive only.")
+                    if cisd is not None and cisd.get("instrument_id"):
+                        self._validate_h1_bias_projection(bias, str(qualification.get("dataset_lineage_id", "")),
+                            str(cisd.get("instrument_id")), str(direction), cutoff, base + "/htf_bias_snapshot_id")
+                    if bias.get("symbol"):
+                        symbols.add(str(bias.get("symbol")))
+            if len(symbols) > 1:
+                self.add("QUALIFICATION", "MODEL_EVIDENCE_SYMBOL_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
+                         base, "All symbol-bearing evidence records must identify the same descriptive symbol.")
+            mss_event_id = qualification.get("mss_event_id")
+            if model_id == "C2" or (model_id == "C1" and mss_event_id):
+                mss_event = self.by_event_id.get(str(mss_event_id or ""))
+                if mss_event is None or mss_event.get("envelope", {}).get("event_type") != "MSS_ROLE_ACCEPTED":
+                    self.add("QUALIFICATION", "QUALIFICATION_MSS_EVENT_NOT_ACCEPTED", "MODEL_QUALIFICATION", qualification_id,
+                             base + "/mss_event_id", "C2 and optional C1 MSS must reference exact MSS_ROLE_ACCEPTED EventEnvelope.event_id.", "BLOCKER")
+                elif context is not None:
+                    mss_payload = mss_event.get("payload", {})
+                    if mss_event.get("envelope", {}).get("dataset_lineage_id") != qualification.get("dataset_lineage_id") or mss_payload.get("direction") != direction:
+                        self.add("QUALIFICATION", "QUALIFICATION_MSS_SCOPE_OR_DIRECTION_MISMATCH", "MSS_ROLE_ACCEPTED",
+                                 str(mss_event_id), base + "/mss_event_id", "Accepted MSS must match qualification lineage and direction.")
+                    bias_id = qualification.get("htf_bias_snapshot_id")
+                    bias = self.resolve("HTF_BIAS_SNAPSHOT", str(bias_id or ""), "", None, base + "/htf_bias_snapshot_id")
+                    if bias is not None and bias.get("structural_transition_snapshot_id") != mss_payload.get("accepted_transition_snapshot_id"):
+                        self.add("QUALIFICATION", "QUALIFICATION_MSS_H1_TRANSITION_MISMATCH", "MSS_ROLE_ACCEPTED",
+                                 str(mss_event_id), base + "/mss_event_id",
+                                 "H1 bias must project the exact accepted_transition_snapshot_id of the qualifying MSS event.")
+                    self._event_available_by(mss_event, cutoff, base + "/mss_event_id")
+            elif model_id == "C2":
+                self.add("QUALIFICATION", "C2_MSS_REQUIRED", "MODEL_QUALIFICATION", qualification_id, base + "/mss_event_id",
+                         "C2 requires an accepted H1 MSS event.", "BLOCKER")
+            new_findings = self.findings[finding_start:]
+            resolver_status = "VERIFIED" if not new_findings else (
+                "BLOCKED" if any(item["severity"] == "BLOCKER" for item in new_findings) else "FAILED"
+            )
+            self.qualification_results.append({"qualification_id": qualification_id, "model_id": model_id,
+                                               "resolver_status": resolver_status, "declared_decision": "QUALIFIED",
+                                               "finding_count": len(new_findings)})
+
     def run(self) -> dict[str, Any]:
         self.validate_envelope()
         self.validate_records()
@@ -1562,6 +1767,7 @@ class CrossRecordResolver:
         self.validate_source_evidence()
         self.validate_contexts()
         self.validate_protected_levels()
+        self.validate_qualifications()
         self.findings.sort(key=lambda item: (
             item["stage"], item["code"], item["path"], item["record_type"], item["record_id"],
             _canonical(item["related_refs"]), item["message"],
