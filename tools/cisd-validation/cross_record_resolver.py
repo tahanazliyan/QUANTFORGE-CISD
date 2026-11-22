@@ -1176,7 +1176,11 @@ class CrossRecordResolver:
 
     def validate_protected_levels(self) -> None:
         for position, event in enumerate(self.bundle.get("domain_events", [])):
-            if not isinstance(event, dict) or event.get("envelope", {}).get("event_type") != "STRUCTURAL_TRANSITION_SNAPSHOT":
+            if not isinstance(event, dict) or not isinstance(event.get("envelope"), dict) or not isinstance(event.get("payload"), dict):
+                continue
+            if _record_identity("domain_events", event) in self.invalid_record_keys:
+                continue
+            if event["envelope"].get("event_type") != "STRUCTURAL_TRANSITION_SNAPSHOT":
                 continue
             envelope = event.get("envelope", {})
             payload = event.get("payload", {})
@@ -1199,7 +1203,9 @@ class CrossRecordResolver:
                     f"/domain_events/{position}/payload/active_protected_level_id")
 
         for position, event in enumerate(self.bundle.get("domain_events", [])):
-            if not isinstance(event, dict):
+            if not isinstance(event, dict) or not isinstance(event.get("envelope"), dict) or not isinstance(event.get("payload"), dict):
+                continue
+            if _record_identity("domain_events", event) in self.invalid_record_keys:
                 continue
             event_type = event.get("envelope", {}).get("event_type")
             if event_type not in {"MSS_CANDIDATE", "MSS_ROLE_ACCEPTED"}:
