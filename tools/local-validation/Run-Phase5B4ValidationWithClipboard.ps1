@@ -1,6 +1,8 @@
 #requires -Version 7.0
 [CmdletBinding()]
-param()
+param(
+    [switch]$PostSyncReentry
+)
 
 $ErrorActionPreference = "Stop"
 
@@ -122,6 +124,28 @@ if ($GitBranchAfterPrerequisite.ExitCode -ne 0 -or
     exit 1
 }
 $GitCommit = $GitHeadAfterPrerequisite.Output.Trim().ToLowerInvariant()
+if ($GitCommit -ne $InitialGitCommit) {
+    if ($PostSyncReentry) {
+        $Report.Add("InitialCommitBeforePrerequisite: $InitialGitCommit")
+        $Report.Add("CommitAfterPrerequisite: $GitCommit")
+        $Report.Add("RESULT: PHASE5B4_REPOSITORY_MOVED_DURING_REENTRY")
+        $Final = $Report -join [Environment]::NewLine
+        $Final | Write-Host
+        $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+        try { Set-Clipboard -Value $Final } catch {}
+        exit 1
+    }
+
+    Write-Host "Development branch advanced during Phase 5B3 synchronization. Restarting Phase 5B4 from the updated runner and exact commit." -ForegroundColor Yellow
+    $CurrentPowerShell = (Get-Process -Id $PID).Path
+    $Reentry = Invoke-NativeCapture {
+        & $CurrentPowerShell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -PostSyncReentry
+    }
+    if (-not [string]::IsNullOrWhiteSpace($Reentry.Output)) {
+        $Reentry.Output | Write-Host
+    }
+    exit $Reentry.ExitCode
+}
 $Report.Add("InitialCommitBeforePrerequisite: $InitialGitCommit")
 $Report.Add("ValidatedCommitAfterPrerequisite: $GitCommit")
 
