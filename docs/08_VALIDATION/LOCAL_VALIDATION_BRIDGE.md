@@ -136,8 +136,9 @@ The complete report is written to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP0
 
 Windows PowerShell orchestration hardening (awaiting target-machine confirmation):
 - `Sync-Repository.ps1` temporarily uses non-terminating error preference only around native Git invocation and decides success from Git's actual `$LASTEXITCODE`; this prevents redirected Git stderr from pre-empting exit-code handling.
-- The Phase 5B-3 parent runner applies the same scoped protection while capturing the child `powershell.exe` process, then checks the child's process exit code.
-- Phase 4F and Phase 5B-3 reports now identify the failed orchestration stage and include available invocation/stack details.
+- The Phase 4F and Phase 5B-3 runners use a shared-pattern native-process capture helper for Git, Python, and child PowerShell invocations. Native stdout/stderr is collected while PowerShell error promotion is temporarily disabled only for the process call; the actual process exit code is then authoritative.
+- This distinction matters for Python `unittest`, which normally writes its progress and summary to stderr even when tests pass. Redirecting that stream must not be mistaken for a test failure or interrupt exit-code capture.
+- Phase 4F and Phase 5B-3 reports identify the failed orchestration stage and include available invocation/stack details.
 - These are diagnostic/orchestration corrections only. They do not change schema semantics or count as validation evidence until the integrated runner passes on Windows.
 
 Current branch-authored expectations are 103 primary-schema definitions with 36 positive fixtures and 52 negative probes; 70 definitions in the separate evidence schema with 15 positive fixtures and 36 negative probes; and 22 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
