@@ -90,9 +90,9 @@ def _record_identity(collection: str, record: dict[str, Any]) -> tuple[str, str,
         envelope = record.get("envelope", {})
         record_id = envelope.get("event_id", "")
         family = str(envelope.get("event_type", family))
-        version = str(envelope.get("identity_recipe_version", ""))
+        version = ""
     elif collection == "model_qualifications":
-        version = str(record.get("qualification_schema_version", "LEGACY"))
+        version = ""
     elif collection == "dataset_manifests":
         version = str(record.get("manifest_version", ""))
     elif collection == "source_revision_indexes":
@@ -101,8 +101,12 @@ def _record_identity(collection: str, record: dict[str, Any]) -> tuple[str, str,
         version = str(record.get("ledger_version", ""))
     elif collection == "source_capability_profiles":
         version = str(record.get("profile_version", ""))
+    elif collection == "registry_artifacts":
+        version = str(record.get("artifact_version", ""))
     else:
-        version = str(record.get("record_schema_version", record.get("context_schema_version", "")))
+        # Source evidence and context records have one immutable ID; schema
+        # version is metadata, not a second identity namespace.
+        version = ""
     return family, str(record_id), version
 
 
