@@ -1960,11 +1960,9 @@ class CrossRecordResolver:
                 "PROTECTED_LEVEL_REVERSAL": "PROTECTED_LEVEL_SELECTOR",
             }
             expected_policy_family = expected_policy_families[purpose]
-            if policy_ref.get("policy_family") != expected_policy_family:
-                self.add("CONSUMPTION", "CONSUMPTION_POLICY_FAMILY_INVALID", "CONSUMPTION_RECORDED",
-                         str(envelope.get("event_id", "")), path + "/policy_ref",
-                         f"{purpose} must pin its exact {expected_policy_family} policy family.")
-            self._validate_policy_effective(policy_ref, event_time_text, path + "/policy_ref")
+            self._validate_policy_effective(
+                policy_ref, event_time_text, path + "/policy_ref", expected_policy_family
+            )
 
             if expected_object_type == "SWING":
                 swing = self._resolve_typed_event(dataset_id, "SWING_CONFIRMATION",
