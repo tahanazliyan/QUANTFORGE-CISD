@@ -1091,5 +1091,93 @@
         ]
       }
     }
+  },
+  {
+    "case_id": "ModelQualification.v1.c2.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "C2",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "sweep_event_id": "sweep-event-001",
+      "displacement_evidence_id": "displacement-001",
+      "fvg_event_id": "fvg-001",
+      "htf_bias_snapshot_id": "h1-bias-001",
+      "mss_event_id": "qf-cisd:mss-role-accepted:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "CONSUMER_ELIGIBILITY",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  {
+    "case_id": "StructuralTransitionSnapshot.unknown.pending.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-transition-unknown-pending-001",
+        "event_type": "STRUCTURAL_TRANSITION_SNAPSHOT",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:01Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "transition_snapshot_id": "transition-snapshot-unknown-001",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "H1",
+        "structural_direction": "UNKNOWN",
+        "as_of_time": "2026-11-21T11:00:00Z",
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "transition_policy_ref": {
+          "policy_id": "structural-transition",
+          "policy_version": "1.0.0"
+        },
+        "source_break_event_ids": [
+          "event-structural-break-bear-001"
+        ],
+        "previous_snapshot_id": "transition-snapshot-bull-001",
+        "controlling_break_event_id": "event-structural-break-bear-001",
+        "reason_codes": [
+          "PENDING_PROTECTED_LEVEL_SELECTION"
+        ]
+      }
+    }
   }
 ]
