@@ -16,6 +16,7 @@ New-Item -ItemType Directory -Force -Path $ReportDir | Out-Null
 
 $Report = [System.Collections.Generic.List[string]]::new()
 $ExecutionFailed = $false
+$Stage = "BOOTSTRAP"
 $ExitCodes = [ordered]@{
     Phase4F_Prerequisite = 99
     EvidenceSchema = 99
