@@ -94,7 +94,7 @@ Exclude `index_hash_recipe_version`, `content_hash`, storage-only chunk boundari
 ### 4.4 Coverage Ledger
 
 Include:
-- `ledger_id`, `ledger_version`, `ledger_schema_version`, `coverage_scope`, `expected_slot_generator_version`;
+- `ledger_id`, `ledger_version`, `ledger_schema_version`, `coverage_scope` (identity-only; omits the manifest-side `coverage_ledger_ref`), `expected_slot_generator_version`;
 - `expected_slots`, `non_trading_intervals`, `accounting_status`, `source_data_status`, `coverage_counts`.
 
 Exclude `ledger_hash_recipe_version`, `content_hash`, storage-only chunk metadata and `recorded_at`.
@@ -128,7 +128,7 @@ Include:
 - `source_feed_id`, `source_lineage_id`, `instrument_id`, `timeframe`, `bar_key`;
 - `calendar_artifact_ref`, `instrument_specification_artifact_ref`, `source_admission_policy_ref`, `source_capability_profile_ref`;
 - `availability_basis`, optional `availability_assumption_policy_ref`, optional `availability_time`, optional `receipt_evidence_ref`;
-- `market_bar_closure_outcome`, `source_finality_class`, `finality_outcome`, `synchronization_assessment_ref`;
+- `market_bar_closure_outcome`, `source_finality_class`, `finality_outcome`, `synchronization_assessment_ref` (typed record ID reference; destination hash is resolved and verified independently to avoid a projection cycle);
 - `evaluation_cutoff`, `assessment_time`, `decision`, `reason_codes`, `validator_version`.
 
 Exclude `admission_hash_recipe_version`, `content_hash`, `recorded_at`.
