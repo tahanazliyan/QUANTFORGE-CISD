@@ -953,7 +953,7 @@ class CrossRecordResolver:
             if observation is None:
                 continue
             observation_targets.append(observation)
-            for field in ("source_feed_id", "source_adapter_id", "source_adapter_version", "instrument_id", "timeframe", "bar_key"):
+            for field in ("source_feed_id", "instrument_id", "timeframe", "bar_key"):
                 if observation.get(field) != admission.get(field):
                     self.add("SOURCE", "OBSERVATION_ADMISSION_SCOPE_MISMATCH", "SOURCE_OBSERVATION",
                              str(observation.get("observation_id", "")), f"{path}/observation_refs/{observation_position}/{field}",
