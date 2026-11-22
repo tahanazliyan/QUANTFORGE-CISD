@@ -1327,7 +1327,9 @@ class CrossRecordResolver:
                 str(payload.get("evaluation_cutoff", "")), path + "/mss_policy_ref")
             break_event_id = str(payload.get("source_structural_break_event_id", ""))
             break_event = self.by_event_id.get(break_event_id)
-            if break_event is None or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
+            if (break_event is None
+                or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK"
+                or break_event.get("envelope", {}).get("dataset_lineage_id") != dataset_id):
                 self.add("PROTECTED", "MSS_SOURCE_BREAK_NOT_RESOLVED", "STRUCTURAL_BREAK", break_event_id,
                          path + "/source_structural_break_event_id",
                          "MSS candidate/accepted role must reference the exact StructuralBreak event.", "BLOCKER")
@@ -1711,7 +1713,9 @@ class CrossRecordResolver:
                          "Same-direction BOS must preserve instrument, timeframe and directional-state epoch.")
             break_id = str(payload.get("source_structural_break_event_id", ""))
             break_event = self.by_event_id.get(break_id)
-            if break_event is None or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
+            if (break_event is None
+                or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK"
+                or break_event.get("envelope", {}).get("dataset_lineage_id") != dataset_id):
                 self.add("BOS", "BOS_SOURCE_BREAK_NOT_RESOLVED", "BOS_ROLE", str(envelope.get("event_id", "")),
                          path + "/source_structural_break_event_id", "BOS must reference an exact StructuralBreak event.", "BLOCKER")
             else:
@@ -1756,7 +1760,9 @@ class CrossRecordResolver:
                                  "The BOS break candle must close strictly after the exact continuation Swing is confirmed.")
             controlling_break_id = str(pre_payload.get("controlling_break_event_id") or "")
             controlling_break = self.by_event_id.get(controlling_break_id)
-            if controlling_break is None or controlling_break.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
+            if (controlling_break is None
+                or controlling_break.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK"
+                or controlling_break.get("envelope", {}).get("dataset_lineage_id") != dataset_id):
                 self.add("BOS", "BOS_PRE_SNAPSHOT_CONTROLLING_BREAK_UNRESOLVED", "STRUCTURAL_TRANSITION_SNAPSHOT",
                          str(pre_payload.get("transition_snapshot_id", "")), path + "/pre_transition_snapshot_id",
                          "The pre-BOS snapshot must resolve its exact controlling StructuralBreak.", "BLOCKER")
