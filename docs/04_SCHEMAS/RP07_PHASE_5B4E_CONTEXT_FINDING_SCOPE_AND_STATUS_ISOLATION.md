@@ -24,7 +24,7 @@ For each Validation Context, the resolver computes a dependency identifier set f
 - the exact Dataset Manifest;
 - the Context's registry, policy, revision-index, coverage-ledger, admission, synchronization, RP-06 and contract references;
 - the exact Replay Manifest reference, where present;
-- the complete source-event bundle(s) explicitly referenced by that request.
+- the complete source-event bundle(s) explicitly referenced by that request, including all six arrays in the SOURCE_EVENT_BUNDLE v1.0.0 projection.
 
 The resolver recursively collects typed identifier fields ending in _id from those immutable inputs. A finding is relevant to the Context if at least one of the following holds:
 
@@ -63,7 +63,7 @@ The Phase 5B-4 suite includes both directions of the scoping rule:
 1. An unrelated ERROR finding must not poison a valid READY Context.
 2. An ERROR finding on the exact referenced Dataset Manifest must make that Context INVALID.
 
-The suite currently contains 46 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
+The suite currently contains 47 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
 
 ## 6. Acceptance boundary
 
