@@ -162,12 +162,15 @@ The runner does not synchronize or push Git. It:
 3. Builds and resolves a positive READY Validation Context bundle.
 4. Builds and resolves positive Model A and Model B qualification bundles.
 5. Runs the intentionally empty bundle and requires the resolver to return BLOCKED, not PASSED.
+6. After all gates pass, safely backs up and updates both HERMES control documents with the verified commit and report IDs; the update is idempotent.
 
 Expected terminal marker on success: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED`.
 
 Reports and generated fixtures are written under:
 
 `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07-Phase5B4`
+
+The control-document updater is `tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1`; it creates timestamped backups and verifies both writes. If either control document is absent, the update is reported as skipped rather than inventing a replacement.
 
 This runner validates the implemented Context, Model A/B and fail-closed paths only. It does not claim full C1/C2 positive integration, RP-01..RP-06 specialist conformance, MetaEditor compilation, Strategy Tester performance or trading authorization. The Phase 5B4 local validation status remains NOT_EXECUTED until the user runs this runner and its report is reviewed.
 
