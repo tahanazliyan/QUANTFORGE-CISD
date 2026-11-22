@@ -1,7 +1,7 @@
 # Local Validation Bridge — Architecture and Operating Contract
 
-**Status:** ACTIVE — LOCAL SCHEMA VALIDATION BRIDGE EXECUTED  
-**Implementation status:** CREATED — FULL LOCAL ORCHESTRATOR EXECUTED ON WINDOWS; SCHEMA PASSED; COMPILE GATE BLOCKED AS EXPECTED BECAUSE EA SOURCE IS NOT YET CREATED  
+**Status:** ACTIVE — PHASE 5B3 LOCAL VALIDATION PASSED; PHASE 5B4 IMPLEMENTATION AUTHORED / LOCAL VALIDATION PENDING  
+**Implementation status:** Phase 5B3 integrated validation passed on Windows at commit `8eef393393a0e3f1d434ec6226fb092a70270b6a`. Phase 5B4 resolver, positive/negative smoke fixtures and runner are authored on `assistant/direct-development`; no Phase 5B4 Windows result is claimed yet. EA compilation remains a separate future gate because the EA source is not yet created.  
 **Branch:** assistant/direct-development  
 **Owner:** Project owner  
 **Purpose:** Establish a safe, repeatable path from GitHub source to local MQL5 compilation evidence.
@@ -101,9 +101,9 @@ Any future background runner must use a narrow job allowlist, explicit local app
 
 - Repository scripts: CREATED.
 - Schema-first validation gate: CREATED; Phase 4B, 4C and 4D Draft 2020-12 validation executed on Windows. Latest Phase 4D result: 103 definitions, 31/31 positive fixtures, 39/39 negative probes; `SCHEMA_VALIDATION_PASSED`.
-- Schema fixtures: the last Windows-confirmed baseline contained 31 positive fixtures and 39 negative probes. The current development branch has 36 positive fixtures and 52 negative probes after the Phase 5B-3 additions; these new counts are pending a fresh Windows run.
-- Phase 4E semantic validator, coherent bundle and unit tests: CREATED / INTEGRATED; user-provided Windows report at commit `e89c7217...` confirmed 13/13 unit tests and the six-event bundle with zero findings. The latest Phase 5B-3 schema changes have not yet been re-run locally.
-- Phase 4F canonical identity: CREATED / INTEGRATED; the same user-provided report confirmed 21/21 tests and one-event identity bundle with zero findings. New Phase 5B-3 files remain pending.
+- Schema fixtures: Phase 5B3 Windows report confirmed Primary Schema 103 definitions, 36/36 positive fixtures and 52/52 negative probes; Evidence Schema 70 definitions, 15/15 positive fixtures and 36/36 negative probes.
+- Phase 4E semantic validator, coherent bundle and unit tests: Windows-confirmed in the Phase 5B3 integrated run; 13/13 tests and six-event bundle with zero findings.
+- Phase 4F canonical identity: Windows-confirmed in the Phase 5B3 integrated run; 21/21 tests and one-event identity bundle with zero findings.
 - Path configuration: UPDATED in repository; not yet executed on Windows.
 - Documentation: CREATED / UPDATED.
 - Full Windows `Run-LocalValidation.ps1` orchestration: EXECUTED for Phase 4C. Isolated interpreter identified as `ISOLATED_SCHEMA_VENV`; schema validation PASSED (87 definitions, 24/24 positive fixtures, 31/31 negative probes). Phase 4D direct schema validator separately PASSED (103 definitions, 31/31 positive fixtures, 39/39 negative probes). Compile adapter correctly reported `BLOCKED_SOURCE_NOT_CREATED`; no MetaEditor compile was attempted. The first orchestration run exposed a PowerShell status-mapping defect, now corrected in the development branch.
@@ -144,3 +144,30 @@ Windows PowerShell orchestration hardening (awaiting target-machine confirmation
 Current branch-authored expectations are 103 primary-schema definitions with 36 positive fixtures and 52 negative probes; 70 definitions in the separate evidence schema with 15 positive fixtures and 36 negative probes; and 22 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
 
 A Phase 5B-3 pass establishes only these schema and deterministic content-hash gates. It does not prove cross-record references semantically correct, resolve authoritative source/calendar/policy providers, execute RP-01..RP-06 specialist validators, compile the MQL5 EA, run Strategy Tester, establish profitability, or authorize live trading.
+
+## 10. Phase 5B4 Cross-Record Resolver
+
+The Phase 5B4 runner is `tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1`.
+
+Run it from PowerShell 7 after the normal safe synchronization has completed and the working tree is clean:
+
+```powershell
+$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+& "$Repo\tools\local-validation\Run-Phase5B4ValidationWithClipboard.ps1"
+```
+
+The runner does not synchronize or push Git. It:
+1. Re-runs the complete Phase 5B3 prerequisite chain.
+2. Runs `test_cross_record_resolver.py`.
+3. Builds and resolves a positive READY Validation Context bundle.
+4. Builds and resolves positive Model A and Model B qualification bundles.
+5. Runs the intentionally empty bundle and requires the resolver to return BLOCKED, not PASSED.
+
+Expected terminal marker on success: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED`.
+
+Reports and generated fixtures are written under:
+
+`%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07-Phase5B4`
+
+This runner validates the implemented Context, Model A/B and fail-closed paths only. It does not claim full C1/C2 positive integration, RP-01..RP-06 specialist conformance, MetaEditor compilation, Strategy Tester performance or trading authorization. The Phase 5B4 local validation status remains NOT_EXECUTED until the user runs this runner and its report is reviewed.
+
