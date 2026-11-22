@@ -181,6 +181,7 @@ class CrossRecordResolverTests(unittest.TestCase):
             "content_hash": hashlib.sha256(content.encode("utf-8")).hexdigest(),
         }
         resolver = self.make_resolver()
+        self.assertEqual(record["content_hash"], "d327f2dae3af0b1ba93ae4eba71e33a25ee9043dbcd05b81369c53caac955550")
         self.assertTrue(resolver._validate_contract_artifact(record, "RP01", 0))
         self.assertEqual(resolver.findings, [])
 
@@ -211,6 +212,7 @@ class CrossRecordResolverTests(unittest.TestCase):
             }
             return hashlib.sha256(canonical_projection_bytes(projection)).hexdigest()
         digest = expected_hash(events)
+        self.assertEqual(digest, "980c3165bc16871ed25ebaa8e79d2d3ffbb7703ff7d95829d0397fb7a6cf32d6")
         reference = {"bundle_id": "cross-record-test", "bundle_version": "1.0.0", "content_hash": digest}
         first_bundle = empty_bundle()
         first_bundle["domain_events"] = events
