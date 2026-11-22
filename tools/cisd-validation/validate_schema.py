@@ -89,6 +89,12 @@ def main() -> int:
         ("TransitionSnapshot.UNKNOWN.reject_transition_kind", 32, lambda e: e["payload"].update(transition_kind="REVERSAL")),
         ("TransitionSnapshot.UNKNOWN.reject_empty_reason_codes", 32, lambda e: e["payload"].update(reason_codes=[])),
         ("TransitionSnapshot.NEUTRAL.reject_active_protected_level", 32, lambda e: e["payload"].update(structural_direction="NEUTRAL", active_protected_level_id="must-not-exist")),
+        ("CISDEvent.reject_empty_dataset_lineage", 2, lambda e: e.update(dataset_lineage_id="")),
+        ("CISDEvent.reject_empty_instrument_id", 2, lambda e: e.update(instrument_id="")),
+        ("SweepEvent.reject_empty_instrument_id", 4, lambda e: e.update(instrument_id="")),
+        ("DisplacementEvidence.reject_invalid_timeframe", 5, lambda e: e.update(timeframe="H5")),
+        ("FVGEvent.reject_empty_dataset_lineage", 6, lambda e: e.update(dataset_lineage_id="")),
+        ("HTFBiasSnapshot.reject_empty_transition_snapshot_id", 7, lambda e: e.update(structural_transition_snapshot_id="")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
