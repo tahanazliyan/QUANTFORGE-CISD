@@ -193,6 +193,7 @@
 - بازسازی مستقل وضعیت Validation Context و جلوگیری از پذیرش Context ناقص یا حل‌نشده.
 - کنترل ProtectedLevel به‌عنوان alias دقیق Swing، زنجیره MSS، تداوم BOS، Protection Epoch و مصرف یک‌باره.
 - دروازه‌های اولیه Model A و B و اتصال شواهد ModelQualification به Lineage، Instrument و Cutoff.
+- چرخه Consumption مطابق RP-02/RP-05: مصرف Raw Break، مصرف BOS و مصرف ProtectedLevel هنگام ثبت MSS Candidate؛ با تفکیک Market Event Time از Availability و جداسازی کلیدها بر اساس Dataset Lineage.
 - الزام H1 Bias برای C1/C2 و اتصال MSS پذیرفته‌شده به Snapshot دقیق H1.
 
 **دارایی‌های پیاده‌سازی:**
@@ -206,6 +207,7 @@
 - `docs/04_SCHEMAS/RP07_PHASE_5B4_CROSS_RECORD_SEMANTIC_RESOLVER_CONTRACT.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4B_SOURCE_BUNDLE_AND_CONTRACT_ARTIFACT_RESOLUTION.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md`
+- `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`
 
 **بسته اعتبارسنجی محلی Phase 5B4:**
 
@@ -216,7 +218,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 & "$Repo\tools\local-validation\Run-Phase5B4ValidationWithClipboard.ps1"
 ```
 
-این Runner ابتدا Gateهای Phase 5B3 را دوباره اجرا می‌کند؛ سپس تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند.
+این Runner ابتدا Gateهای Phase 5B3 را دوباره اجرا می‌کند؛ سپس تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۳۹ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود.
 
 **معیار خروج:** نشانگر `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` و گزارش بدون Error/Blocker برای مسیرهای مثبت. خروجی BLOCKED برای Bundle خالی، رفتار صحیح Fail-Closed محسوب می‌شود.
 
@@ -249,6 +251,7 @@ QUANTFORGE-CISD/
 │   │   ├── RP07_PHASE_5B4_CROSS_RECORD_SEMANTIC_RESOLVER_CONTRACT.md
 │   │   ├── RP07_PHASE_5B4B_SOURCE_BUNDLE_AND_CONTRACT_ARTIFACT_RESOLUTION.md
 │   │   ├── RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md
+│   │   ├── RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md
 │   │   ├── CISD_EVENT_INVARIANTS.md
 │   │   └── RP07_PHASE_* contracts and decisions
 │   ├── 08_VALIDATION/                             [EXISTS]
