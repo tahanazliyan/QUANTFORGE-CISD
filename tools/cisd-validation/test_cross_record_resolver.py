@@ -712,6 +712,52 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver.validate_contexts()
         self.assertEqual(resolver.context_results[0]["resolver_status"], "VALIDATION_CONTEXT_INVALID")
 
+    def test_qualification_evaluation_and_decision_availability_may_follow_cutoff(self):
+        bundle = build_model_qualified_bundle("A")
+        qualification = bundle["model_qualifications"][0]
+        qualification["evaluation_time"] = "2026-11-22T10:01:00Z"
+        qualification["availability_time"] = "2026-11-22T10:01:01Z"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertNotIn("QUALIFICATION_TIME_CUTOFF_INVALID", {item["code"] for item in resolver.findings})
+        self.assertNotIn("QUALIFICATION_AVAILABILITY_PRECEDES_EVALUATION", {item["code"] for item in resolver.findings})
+        self.assertEqual(resolver.qualification_results[0]["resolver_status"], "VERIFIED")
+
+    def test_qualification_decision_availability_cannot_precede_evaluation(self):
+        bundle = build_model_qualified_bundle("A")
+        qualification = bundle["model_qualifications"][0]
+        qualification["evaluation_time"] = "2026-11-22T09:00:02Z"
+        qualification["availability_time"] = "2026-11-22T09:00:01Z"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertIn("QUALIFICATION_AVAILABILITY_PRECEDES_EVALUATION", {item["code"] for item in resolver.findings})
+
+    def test_qualified_model_evidence_must_share_one_ltf_timeframe(self):
+        bundle = build_model_qualified_bundle("B")
+        qualification = bundle["model_qualifications"][0]
+        bundle["sweep_events"][0]["timeframe"] = "M15"
+        additional_scope = copy.deepcopy(bundle["dataset_manifests"][0]["coverage_scopes"][0])
+        additional_scope["timeframe"] = "M15"
+        bundle["dataset_manifests"][0]["coverage_scopes"].append(additional_scope)
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.context_results = [{
+            "context_id": qualification["validation_context_ref"]["context_id"],
+            "resolver_status": "VALIDATION_CONTEXT_READY",
+        }]
+        resolver.validate_qualifications()
+        self.assertIn("MODEL_EVIDENCE_TIMEFRAME_MISMATCH", {item["code"] for item in resolver.findings})
+
     def test_model_a_and_b_qualified_evidence_gates_pass_end_to_end(self):
         base = Path(__file__).resolve().parent
         evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
