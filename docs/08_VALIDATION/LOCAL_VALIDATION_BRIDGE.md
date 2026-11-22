@@ -134,6 +134,6 @@ The Phase 5B-3-specific gates are then:
 
 The complete report is written to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_Phase5B3_Validation_Latest.txt` and copied to Clipboard.
 
-Current branch-authored expectations are 103 primary-schema definitions with 33 positive fixtures and 48 negative probes; 70 definitions in the separate evidence schema with 13 positive fixtures and 28 negative probes; and 21 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
+Current branch-authored expectations are 103 primary-schema definitions with 33 positive fixtures and 48 negative probes; 70 definitions in the separate evidence schema with 13 positive fixtures and 28 negative probes; and 22 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
 
 A Phase 5B-3 pass establishes only these schema and deterministic content-hash gates. It does not prove cross-record references semantically correct, resolve authoritative source/calendar/policy providers, execute RP-01..RP-06 specialist validators, compile the MQL5 EA, run Strategy Tester, establish profitability, or authorize live trading.
