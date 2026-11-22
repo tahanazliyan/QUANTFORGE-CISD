@@ -749,7 +749,12 @@
           {
             "component_id": "dataset-manifest",
             "status": "RESOLVED",
-            "reason_codes": []
+            "reason_codes": [],
+            "resolved_ref": {
+              "manifest_id": "manifest-test",
+              "manifest_version": "1.0.0",
+              "content_hash": "6666666666666666666666666666666666666666666666666666666666666666"
+            }
           }
         ],
         "context_status": "VALIDATION_CONTEXT_READY",
