@@ -56,6 +56,11 @@ class EvidenceIntegrityTests(unittest.TestCase):
         o["source_capability_profile_ref"]["content_hash"]="f"*64
         o["content_hash"]="0"*64; o["content_hash"]=compute_record_content_hash("SOURCE_OBSERVATION",o)
         self.assertIn("REFERENCE_HASH_MISMATCH",self.codes(validate_evidence_bundle(records,payloads)))
+    def test_reference_hash_recipe_version_mismatch(self):
+        records,payloads=fixture(); o=records[1]["record"]
+        o["source_capability_profile_ref"]["hash_recipe_version"]="9.9.9"
+        o["content_hash"]="0"*64; o["content_hash"]=compute_record_content_hash("SOURCE_OBSERVATION",o)
+        self.assertIn("REFERENCE_HASH_RECIPE_UNSUPPORTED",self.codes(validate_evidence_bundle(records,payloads)))
     def test_duplicate_profile_is_ambiguous(self):
         records,payloads=fixture(); records.append({"record_type":"SOURCE_CAPABILITY_PROFILE","record":dict(records[0]["record"])})
         codes=self.codes(validate_evidence_bundle(records,payloads))

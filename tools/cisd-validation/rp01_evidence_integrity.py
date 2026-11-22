@@ -5,9 +5,9 @@ import re
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 try:
-    from evidence_hash_contract import EvidenceHashError, RECIPES, verify_record_content_hash
+    from evidence_hash_contract import EvidenceHashError, HASH_RECIPE_VERSION, RECIPES, verify_record_content_hash
 except ImportError:
-    from .evidence_hash_contract import EvidenceHashError, RECIPES, verify_record_content_hash
+    from .evidence_hash_contract import EvidenceHashError, HASH_RECIPE_VERSION, RECIPES, verify_record_content_hash
 
 HEX = re.compile(r"^[0-9a-f]{64}$")
 IDS = {
@@ -56,6 +56,9 @@ def resolve(ref, typ, store, findings, path, idf, vf=None, typef="record_type", 
     if vf and ver is not None and str(target.get(target_vf or vf))!=str(ver):
         findings.append(F("REFERENCE_VERSION_MISMATCH",path,"Referenced version differs.")); return None
     if hashed:
+        if "hash_recipe_version" in ref and ref.get("hash_recipe_version") != HASH_RECIPE_VERSION:
+            findings.append(F("REFERENCE_HASH_RECIPE_UNSUPPORTED",path,"Reference hash recipe version is not supported."))
+            return None
         h=ref.get("content_hash")
         if not isinstance(h,str) or not HEX.fullmatch(h):
             findings.append(F("REFERENCE_HASH_INVALID",path,"Reference content_hash is not lowercase SHA-256.")); return None
