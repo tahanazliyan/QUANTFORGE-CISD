@@ -176,8 +176,6 @@ def build_bundle() -> dict[str, Any]:
         "observation_id": "obs-test",
         "source_feed_id": FEED_ID,
         "source_endpoint_id": "endpoint-test",
-        "source_adapter_id": "adapter-test",
-        "source_adapter_version": "1.0.0",
         "source_capability_profile_ref": copy.deepcopy(profile_ref),
         "instrument_id": INSTRUMENT_ID,
         "provider_symbol": "TEST",
