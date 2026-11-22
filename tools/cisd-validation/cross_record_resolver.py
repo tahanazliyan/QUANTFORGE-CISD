@@ -123,19 +123,24 @@ def _scope_key(scope: dict[str, Any]) -> tuple[Any, ...]:
     )
 
 
-def _revision_identity_matches(event_identity: Any, index_identity: Any) -> bool:
-    if not isinstance(event_identity, dict) or not isinstance(index_identity, dict):
+def _revision_identity_matches(event_identity: Any, index_identity: Any, profile: Any) -> bool:
+    if not isinstance(event_identity, dict) or not isinstance(index_identity, dict) or not isinstance(profile, dict):
         return False
+    capability = profile.get("revision_identity_capability", {})
     identity_type = index_identity.get("identity_type")
     identity_value = index_identity.get("identity_value")
     if identity_type == "PROVIDER_ISSUED":
-        return event_identity == {"provider_revision_id": identity_value}
+        return capability.get("provider_revision_id_available") is True and event_identity == {"provider_revision_id": identity_value}
     if identity_type == "LOCAL_MONOTONIC":
         try:
             expected = int(identity_value)
         except (TypeError, ValueError):
             return False
-        return event_identity == {"local_observation_revision": expected}
+        return (
+            bool(capability.get("local_allocator_id"))
+            and capability.get("allocator_version") == index_identity.get("allocator_version")
+            and event_identity == {"local_observation_revision": expected}
+        )
     return False
 
 def _coverage_counts(ledger: dict[str, Any]) -> dict[str, int]:
@@ -998,7 +1003,7 @@ class CrossRecordResolver:
                          "Source revision must preserve the exact historical Instrument Specification version and tick size.")
             if (payload.get("candle_revision_id") != entry.get("candle_revision_id")
                 or payload.get("content_hash") != entry.get("content_hash")
-                or not _revision_identity_matches(payload.get("source_revision_identity"), entry.get("source_revision_identity"))):
+                or not _revision_identity_matches(payload.get("source_revision_identity"), entry.get("source_revision_identity"), profile)):
                 self.add("SOURCE", "SOURCE_REVISION_IDENTITY_MISMATCH", "SOURCE_CANDLE_REVISION",
                          str(revision_ref.get("record_id", "")), path + "/source_revision_ref",
                          "Source revision ID, source revision identity or candle content hash differs from the selected index entry.")
