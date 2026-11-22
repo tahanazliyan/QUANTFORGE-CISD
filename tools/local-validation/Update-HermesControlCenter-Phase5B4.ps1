@@ -44,6 +44,19 @@ $Marker
 تکمیل بسته‌های مثبت/منفی C1 و C2، سپس ممیزی تخصصی RP-01 تا RP-06 و در نهایت طراحی/اعتبارسنجی Adapter داده MT5. هیچ‌یک از نتایج این مرحله مجوز اجرای معامله نیست.
 "@
 
+function Read-TextWithDetectedEncoding {
+    param([Parameter(Mandatory)][string]$Path)
+    $Reader = [System.IO.StreamReader]::new($Path, [System.Text.Encoding]::UTF8, $true)
+    try {
+        $Content = $Reader.ReadToEnd()
+        $Encoding = $Reader.CurrentEncoding
+    }
+    finally {
+        $Reader.Dispose()
+    }
+    [pscustomobject]@{ Content = $Content; Encoding = $Encoding }
+}
+
 $Targets = @($MasterPath, $ChecklistPath)
 $Backups = @{}
 foreach ($Target in $Targets) {
@@ -54,19 +67,18 @@ foreach ($Target in $Targets) {
 }
 
 try {
-    $Encoding = [System.Text.UTF8Encoding]::new($false)
     foreach ($Target in $Targets) {
-        $Current = [System.IO.File]::ReadAllText($Target)
-        if ($Current.Contains($Marker)) {
+        $ReadResult = Read-TextWithDetectedEncoding -Path $Target
+        if ($ReadResult.Content.Contains($Marker)) {
             Write-Output "ALREADY_RECORDED: $Target"
             continue
         }
-        $Updated = $Current.TrimEnd() + [Environment]::NewLine + [Environment]::NewLine + $Section + [Environment]::NewLine
-        [System.IO.File]::WriteAllText($Target, $Updated, $Encoding)
+        $Updated = $ReadResult.Content.TrimEnd() + [Environment]::NewLine + [Environment]::NewLine + $Section + [Environment]::NewLine
+        [System.IO.File]::WriteAllText($Target, $Updated, $ReadResult.Encoding)
     }
 
     foreach ($Target in $Targets) {
-        $Verified = [System.IO.File]::ReadAllText($Target)
+        $Verified = (Read-TextWithDetectedEncoding -Path $Target).Content
         if (-not $Verified.Contains($Marker) -or -not $Verified.Contains($CommitSha.ToLowerInvariant())) {
             throw "Control document verification failed: $Target"
         }
