@@ -1440,9 +1440,13 @@ class CrossRecordResolver:
             if isinstance(reference, dict) and reference.get("bundle_id")
         }
         if referenced_bundle_ids:
-            for source_bundle in self.bundle.get("source_event_bundles", []):
-                if isinstance(source_bundle, dict) and str(source_bundle.get("bundle_id", "")) in referenced_bundle_ids:
-                    visit(source_bundle)
+            # SOURCE_EVENT_BUNDLE v1.0.0 is a projection over these exact
+            # top-level arrays, not a separate stored collection.
+            for collection in (
+                "domain_events", "cisd_events", "sweep_events",
+                "displacement_evidence", "fvg_events", "htf_bias_snapshots",
+            ):
+                visit(self.bundle.get(collection, []))
         return identifiers
 
     def validate_contexts(self) -> None:
