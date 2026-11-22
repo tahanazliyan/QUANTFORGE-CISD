@@ -100,12 +100,17 @@ if ($Phase5B3.ExitCode -ne 0 -or $Phase5B3.Output -notmatch "PHASE5B3_VALIDATION
 }
 
 # 2. Run the focused cross-record resolver unit suite.
+$ExpectedUnitTestCount = 39
 $UnitTests = Invoke-NativeCapture { & $Python -m unittest discover -s $TestDir -p "test_cross_record_resolver.py" }
+$UnitTestMatch = [regex]::Match($UnitTests.Output, "(?m)^Ran\s+(?<count>\d+)\s+tests?\s+in\s+")
+$UnitTestCount = if ($UnitTestMatch.Success) { [int]$UnitTestMatch.Groups["count"].Value } else { 0 }
 $Report.Add("")
 $Report.Add("=== CROSS-RECORD RESOLVER UNIT TESTS ===")
 $Report.Add("ExitCode: $($UnitTests.ExitCode)")
+$Report.Add("ExpectedTestCount: $ExpectedUnitTestCount")
+$Report.Add("ExecutedTestCount: $UnitTestCount")
 $Report.Add($UnitTests.Output)
-if ($UnitTests.ExitCode -ne 0 -or $UnitTests.Output -notmatch "OK") {
+if ($UnitTests.ExitCode -ne 0 -or $UnitTestCount -ne $ExpectedUnitTestCount -or $UnitTests.Output -notmatch "(?m)^OK\s*$") {
     $Report.Add("RESULT: PHASE5B4_UNIT_TESTS_FAILED")
     $Final = $Report -join [Environment]::NewLine
     $Final | Write-Host
