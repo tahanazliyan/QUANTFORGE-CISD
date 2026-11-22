@@ -76,6 +76,15 @@ def main() -> int:
         ("Reevaluation.reject_missing_trigger", 29, lambda e: e["payload"].pop("trigger_event_id")),
         ("Replay.reject_corrected_without_corrections", 30, lambda e: e["payload"].pop("correction_event_ids")),
         ("Replay.reject_as_known_with_corrections", 30, lambda e: e["payload"].update(replay_mode="AS_KNOWN_AT_TIME")),
+        ("ModelQualification.v1.reject_C2_without_accepted_MSS_reference", 31, lambda e: e.pop("mss_event_id")),
+        ("ModelQualification.v1.reject_pending_without_prerequisite", 31, lambda e: e.update(decision="PENDING")),
+        ("ModelQualification.v1.reject_rejected_without_reason", 31, lambda e: e.update(decision="REJECTED", reason_codes=[])),
+        ("ModelQualification.v1.reject_missing_context_hash", 31, lambda e: e.pop("validation_context_ref")),
+        ("TransitionSnapshot.UNKNOWN.reject_protection_epoch", 32, lambda e: e["payload"].update(protection_epoch_id="must-not-exist")),
+        ("TransitionSnapshot.UNKNOWN.reject_directional_epoch", 32, lambda e: e["payload"].update(directional_state_epoch_id="must-not-exist")),
+        ("TransitionSnapshot.UNKNOWN.reject_transition_kind", 32, lambda e: e["payload"].update(transition_kind="REVERSAL")),
+        ("TransitionSnapshot.UNKNOWN.reject_empty_reason_codes", 32, lambda e: e["payload"].update(reason_codes=[])),
+        ("TransitionSnapshot.NEUTRAL.reject_active_protected_level", 32, lambda e: e["payload"].update(structural_direction="NEUTRAL", active_protected_level_id="must-not-exist")),
     ]
     negative_passed = 0
     for probe_name, fixture_index, mutate in negative_probes:
