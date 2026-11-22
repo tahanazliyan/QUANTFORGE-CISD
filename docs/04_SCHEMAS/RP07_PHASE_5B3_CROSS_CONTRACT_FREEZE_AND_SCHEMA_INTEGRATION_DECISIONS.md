@@ -81,6 +81,17 @@ The existing Phase 4B/4D `PolicyReference(policy_id, policy_version)` remains un
 
 Every reference resolves to exactly one immutable record with the declared hash. A bare lineage ID, event ID, path, filename or mutable database key is not a substitute for a content-addressed reference where a hash-bearing reference is required.
 
+The evidence schema uses constrained reference subfamilies rather than accepting any record token in every relationship:
+- Observation references resolve only to SOURCE_OBSERVATION records.
+- Admission references resolve only to SOURCE_ADMISSION_ASSESSMENT records.
+- Synchronization evidence references resolve only to SOURCE_SYNCHRONIZATION_ASSESSMENT records.
+- A Source Admission's synchronization pointer is a typed RecordReference containing record_type and record_id only; the resolver fetches the immutable target and verifies its content hash independently. This is intentional to keep the content-hash dependency graph acyclic.
+- Validation Context RP-06 evidence references are restricted to the seven RP-06 event families and use exact event IDs. ModelQualification is not an upstream RP-06 event.
+- A ContextComponentReference can resolve approved upstream artifacts, dataset/index/ledger, source evidence, capability profiles or DomainEvent records. It cannot resolve the Context itself or a ModelQualification that depends on that Context.
+- ModelQualificationReference is a distinct downstream reference type and must not be included in the Validation Context it points back to.
+
+No content-hash projection may contain its own digest, and no upstream hash may depend transitively on a downstream record that itself includes the upstream hash. A detected cycle is a semantic integrity failure and blocks context readiness.
+
 ### 3.3 Record type tokens
 
 The following source evidence `record_type` tokens are frozen:
