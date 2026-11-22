@@ -335,7 +335,18 @@ Phase 5 does not authorize:
 - Phase 5A automated traceability audit: LOCALLY VALIDATED ON WINDOWS; result `PHASE5A_TRACEABILITY_AUDIT_PASSED`, generated `2026-11-22T14:16:59.4907872Z` UTC, audited commit `5d9506f6b9f95200db053eaeaf0735d4ea8a43ff`, 7/7 tests, zero findings. Scope is structural only; 12 evidence gaps remain OPEN.
 - Phase 4E/4F: locally validated; see the Phase 5A matrix execution inventory for exact user-reported counts and scope.
 - Phase 5B3/5B4/5B5: locally validated for their declared schema/hash, generic cross-record and C1/C2 fixture scopes; none is a substitute for RP specialist semantic validation.
-- RP-01 through RP-06 specialist implementation: NOT STARTED; next package is RP-01 Source Evidence & Swing.
+- RP-01 Source & Swing: Phase 5B6 increment 1 authored; target-Windows validation pending; full admission policy interpreter and authoritative source/registry evidence remain open. RP-02 through RP-06 specialist implementation: NOT STARTED.
 - Existing legacy reference model: PRESERVED / OUTSIDE RP SPECIALIST SCOPE.
 - `main`: UNCHANGED.
 - Live trading authorization: NOT_GRANTED.
+
+
+### Phase 5B6 — RP-01 implementation increment 1 (2026-11-22)
+
+- Status: IMPLEMENTATION AUTHORED / TARGET-WINDOWS VALIDATION PENDING.
+- Module: `tools/cisd-validation/rp01_source_swing.py`.
+- Tests: `tools/cisd-validation/test_rp01_source_swing.py` (24 authored test methods).
+- Runner: `tools/local-validation/Run-Phase5B_RP01SourceSwingValidationWithClipboard.ps1`.
+- Scope: source-admission evidence preflight; OHLC and exact tick checks; seven-revision source-window integrity; per-revision historical calendar/specification binding; independent strict SwingHigh/Low recomputation; dual-pivot; point-in-time availability and cutoff.
+- Explicit limitation: SOURCE_ADMISSION policy body interpretation, raw-payload/admission hash verification, actual registry/calendar resolution, source-specific finality proof, synchronization range reconciliation, correction dependency closure and MT5/provider acquisition are not implemented in this increment.
+- No provider or broker has been selected. All twelve Phase 5A evidence gaps remain open. Authored tests are not considered passed until the local Windows report is inspected.

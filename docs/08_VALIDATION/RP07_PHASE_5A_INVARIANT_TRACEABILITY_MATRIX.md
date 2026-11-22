@@ -258,7 +258,7 @@ No later validator may upgrade an earlier failure or blocked prerequisite. A blo
 | Primary schema regression after Phase 5B-3 | 103 definitions; 36/36 positive fixtures and 58/58 negative probes passed on Windows. |
 | Phase 5B4 cross-record evidence resolver | IMPLEMENTED; 63/63 unit tests passed; positive context had one context/16 records/zero errors or blockers; Model A/B smoke VERIFIED; empty bundle failed closed as expected. |
 | Phase 5B5 C1/C2 cross-record qualification | IMPLEMENTED; 11/11 tests passed; independent C1 and C2 full resolver runs both `CROSS_RECORD_VALIDATION_PASSED` / `VERIFIED`, zero findings/errors/blockers. |
-| RP-01 Source & Swing specialist validator | NOT STARTED; next specialist implementation work package after Phase 5A audit execution. |
+| RP-01 Source & Swing specialist validator | Phase 5B6 increment 1 IMPLEMENTATION AUTHORED; source-admission evidence preflight and deterministic seven-candle geometry added; 24 authored tests; target-Windows execution PENDING. Full source policy interpretation, raw evidence hash verification, registry/calendar resolution, correction closure and authoritative source evidence remain OPEN. |
 | RP-02 Break Reference specialist validator | NOT STARTED. |
 | RP-03 Directional Authority specialist validator | NOT STARTED. |
 | RP-04 Protected Structure specialist validator | NOT STARTED. |
@@ -323,3 +323,25 @@ Scope boundary: this audit checks traceability completeness and gap-register int
 - Local report: `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation\\RP07-Phase5A\\RP07_Phase5A_TraceabilityAudit_Latest.txt`.
 
 **Acceptance boundary:** this is a structural traceability/documentation audit only. It confirms that invariant rows and the evidence-gap register are structurally linked and that the expected authority/schema baselines are present. It does not resolve any of the 12 evidence gaps, establish source truth, execute RP-01..RP-06 semantic validators, or qualify any specialist. All 12 gaps remain OPEN. The next work package is RP-01 Source Evidence & Swing Specialist, beginning with source admission and deterministic seven-candle Swing reconstruction.
+
+
+## 19. Phase 5B6 — RP-01 Source & Swing implementation increment 1
+
+**Status:** IMPLEMENTATION AUTHORED / TARGET-WINDOWS VALIDATION PENDING.
+
+Implementation:
+- `tools/cisd-validation/rp01_source_swing.py`
+- `tools/cisd-validation/test_rp01_source_swing.py`
+- `tools/local-validation/Run-Phase5B_RP01SourceSwingValidationWithClipboard.ps1`
+
+The initial implementation adds:
+1. Source-admission evidence preflight with fail-closed handling for unresolved source profile, SOURCE_ADMISSION policy, calendar, historical specification, finality, availability and synchronization requirements.
+2. OHLC envelope checks and exact Decimal tick alignment; binary floating-point prices are not accepted.
+3. Seven unique source revisions in exact canonical 3-left / pivot / 3-right order.
+4. Per-revision resolution of historical Calendar and Instrument Specification artifacts; no assumption that one current tick size or calendar version applies to all seven bars.
+5. Independent strict SwingHigh and SwingLow recomputation, including two distinct outputs when one outside candle is the unique strict maximum and minimum.
+6. Availability no earlier than the latest source availability, third-right close and evaluation completion; cutoff violations block output.
+
+**Evidence boundary:** 23 unit tests are authored but have not yet been executed on the target Windows environment. The Source Admission function is an evidence preflight, not a complete policy interpreter: it requires a trusted, exact policy decision supplied by the upstream policy resolver and does not independently recompute provider finality, raw payload bytes/hash, or registry artifact hashes. The Swing evaluator likewise consumes caller-resolved calendar/specification artifacts and exact per-revision ADMITTED decisions; it does not itself implement timezone/DST or expected-slot generation.
+
+**Open obligations:** policy-body grammar/interpreter, cryptographic verification and exact linking of observation/admission records, full synchronization/range reconciliation, calendar/registry resolvers, source-specific capability profile approval, correction/dependency closure and real source evidence. GAP-01 through GAP-12 remain OPEN. No provider is selected and no MT5 acquisition adapter is implemented.

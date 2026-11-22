@@ -124,6 +124,7 @@
 | Phase 5B3 | Evidence Schema: ۱۵/۱۵ Positive و ۳۷/۳۷ Negative؛ تست‌های JCS/SHA-256: ۲۲/۲۲؛ `PHASE5B3_VALIDATION_PASSED` |
 | Phase 5B4 | Resolver: ۶۳/۶۳؛ Context مثبت: ۱ Context و ۱۶ رکورد، صفر Error/Blocker؛ Model A و B هر دو `VERIFIED`؛ Empty Bundle با کدهای مورد انتظار Fail-Closed شد |
 | Phase 5B5 | آزمون‌های End-to-End: **۱۱/۱۱**؛ C1 و C2 هر دو مستقل `CROSS_RECORD_VALIDATION_PASSED` و Qualification برابر `VERIFIED`؛ صفر Error/Blocker |
+| Phase 5B6 / RP-01 | پیاده‌سازی اولیه Source Admission evidence preflight و بازسازی هندسه Swing هفت‌کندلی؛ **۲۴ آزمون authored**؛ اجرای Windows هنوز در انتظار است؛ سیاست Source Admission و شواهد واقعی منبع هنوز کامل/تأیید نشده‌اند |
 | Phase 5A | آزمون‌های Traceability: **۷/۷**؛ Invariantها: ۵۲؛ Gapها: ۱۲؛ لینک‌های Gap↔Invariant: ۴۲؛ Finding: **۰**؛ `PHASE5A_TRACEABILITY_AUDIT_PASSED` |
 
 ### شناسه شواهد اعتبارسنجی
@@ -138,7 +139,7 @@
 | Phase 5B5 Model C2 | `qf-cisd-cross-record:sha256:beb8b6009c81b8c188e596029163c8dcad98f7812065d8a89e67eec8098e6e4c` |
 
 **معنای تأیید:** Gateهای Phase 5B5 صحت مسیرهای اعتبارسنجی قطعی و Qualification Fixtureهای C1/C2 را نشان می‌دهند. Gate جدید Phase 5A فقط ساختار Traceability، پوشش ۵۲ Invariant و اتصال ۱۲ Gap را ممیزی می‌کند. `VERIFIED` در Phase 5B5 به معنی تأیید مستقل انطباق متخصص‌ها، مزیت آماری استراتژی یا مجوز استفاده معاملاتی نیست؛ ممیزی Phase 5A نیز هیچ‌یک از ۱۲ Gap را نمی‌بندد.
-## 7. وضعیت توسعه: Phase 5B4 و Phase 5B5 تأییدشده
+## 7. وضعیت توسعه: Phase 5B4 و Phase 5B5 تأییدشده؛ RP-01 در حال پیاده‌سازی
 
 ### Phase 5B4 — Cross-Record Semantic Resolver
 
@@ -421,3 +422,26 @@ QUANTFORGE-CISD/
 **اصل نهایی QUANTFORGE:** ما فقط یک سیستم تولیدکننده سیگنال نمی‌سازیم؛ سازمانی می‌سازیم که بتواند شواهد را جمع‌آوری کند، تصمیم را توضیح دهد، خطای خود را کشف کند، از تجربه یاد بگیرد و هیچ‌گاه سرعت یا سود احتمالی را بالاتر از صحت، امنیت و کنترل ریسک قرار ندهد.
 
 </div>
+
+
+### Phase 5B6 — RP-01 Source Evidence & Swing (increment 1)
+
+**وضعیت:** IMPLEMENTATION AUTHORED / TARGET-WINDOWS VALIDATION PENDING
+
+فایل‌های افزوده‌شده:
+- `tools/cisd-validation/rp01_source_swing.py`
+- `tools/cisd-validation/test_rp01_source_swing.py`
+- `tools/local-validation/Run-Phase5B_RP01SourceSwingValidationWithClipboard.ps1`
+- `docs/08_VALIDATION/RP07_PHASE_5B6_RP01_SOURCE_SWING_IMPLEMENTATION.md`
+
+دامنه این increment:
+- preflight شواهد Source Admission با fail-closed؛
+- کنترل OHLC و tick alignment با Decimal؛
+- الزام به هفت Revision یکتا و ترتیب 3-left / pivot / 3-right؛
+- اتصال جداگانه هر کندل به Calendar و Instrument Specification تاریخی خودش؛
+- بازسازی مستقل SwingHigh و SwingLow و پشتیبانی از dual-pivot؛
+- محاسبه availability بدون backdating و کنترل cutoff.
+
+**محدودیت مهم:** این مرحله هنوز policy-body interpreter برای SOURCE_ADMISSION، اعتبارسنجی cryptographic raw-payload/admission references، resolver واقعی Calendar/Timezone/Registry، و Adapter منبع واقعی را پیاده‌سازی نمی‌کند. بنابراین preflight فقط وقتی می‌تواند جلو برود که caller نتیجه سیاست دقیق و artifactهای immutable را از مسیر معتبر resolve کرده باشد؛ در غیر این صورت BLOCKED می‌ماند. هیچ Vendor/Feed انتخاب نشده است.
+
+**آزمون‌ها:** ۲۴ تست نوشته شده‌اند؛ تا زمان دریافت گزارش PowerShell، هیچ‌کدام را اجراشده یا Passed اعلام نمی‌کنیم. ۱۲ Evidence Gap همچنان OPEN باقی می‌مانند.
