@@ -1221,137 +1221,6 @@
       ],
       "additionalProperties": false
     },
-    "AcquisitionObservation": {
-      "type": "object",
-      "properties": {
-        "observation_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "record_schema_version": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "observation_hash_recipe_version": {
-          "const": "1.0.0"
-        },
-        "source_feed_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "source_endpoint_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "source_adapter_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "source_adapter_version": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "source_capability_profile_ref": {
-          "$ref": "#/$defs/SourceCapabilityProfileReference"
-        },
-        "instrument_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "provider_symbol": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "timeframe": {
-          "$ref": "#/$defs/Timeframe"
-        },
-        "bar_key": {
-          "$ref": "#/$defs/RawTimestampKey"
-        },
-        "raw_payload_ref": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "raw_payload_hash": {
-          "$ref": "#/$defs/Sha256"
-        },
-        "acquisition_attempt_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "correlation_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "acquisition_started_at": {
-          "$ref": "#/$defs/CanonicalUtcTimestamp"
-        },
-        "acquisition_completed_at": {
-          "$ref": "#/$defs/CanonicalUtcTimestamp"
-        },
-        "observed_receipt_time": {
-          "$ref": "#/$defs/CanonicalUtcTimestamp"
-        },
-        "clock_provenance": {
-          "$ref": "#/$defs/ClockProvenance"
-        },
-        "provider_publication_time": {
-          "$ref": "#/$defs/CanonicalUtcTimestamp"
-        },
-        "response_status": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "transport_status": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "source_error_codes": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Identifier"
-          },
-          "uniqueItems": true
-        },
-        "raw_finality_indicators": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/RawIndicator"
-          }
-        },
-        "raw_readiness_indicators": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/RawIndicator"
-          }
-        },
-        "provider_revision_id": {
-          "$ref": "#/$defs/Identifier"
-        },
-        "content_hash": {
-          "$ref": "#/$defs/Sha256"
-        },
-        "recorded_at": {
-          "$ref": "#/$defs/CanonicalUtcTimestamp"
-        }
-      },
-      "required": [
-        "observation_id",
-        "record_schema_version",
-        "observation_hash_recipe_version",
-        "source_feed_id",
-        "source_endpoint_id",
-        "source_adapter_id",
-        "source_adapter_version",
-        "source_capability_profile_ref",
-        "instrument_id",
-        "provider_symbol",
-        "timeframe",
-        "bar_key",
-        "raw_payload_ref",
-        "raw_payload_hash",
-        "acquisition_attempt_id",
-        "correlation_id",
-        "acquisition_started_at",
-        "acquisition_completed_at",
-        "clock_provenance",
-        "response_status",
-        "transport_status",
-        "source_error_codes",
-        "raw_finality_indicators",
-        "raw_readiness_indicators",
-        "content_hash",
-        "recorded_at"
-      ],
-      "additionalProperties": false
-    },
     "SourceCapabilityProfile": {
       "type": "object",
       "properties": {
@@ -2813,6 +2682,137 @@
         "bundle_id",
         "bundle_version",
         "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceObservation": {
+      "type": "object",
+      "properties": {
+        "observation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "record_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "observation_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_endpoint_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_capability_profile_ref": {
+          "$ref": "#/$defs/SourceCapabilityProfileReference"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "provider_symbol": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_key": {
+          "$ref": "#/$defs/RawTimestampKey"
+        },
+        "raw_payload_ref": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "raw_payload_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "acquisition_attempt_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "correlation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "acquisition_started_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "acquisition_completed_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "observed_receipt_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "clock_provenance": {
+          "$ref": "#/$defs/ClockProvenance"
+        },
+        "provider_publication_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "response_status": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "transport_status": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_error_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "raw_finality_indicators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawIndicator"
+          }
+        },
+        "raw_readiness_indicators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawIndicator"
+          }
+        },
+        "provider_revision_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "observation_id",
+        "record_schema_version",
+        "observation_hash_recipe_version",
+        "source_feed_id",
+        "source_endpoint_id",
+        "source_adapter_id",
+        "source_adapter_version",
+        "source_capability_profile_ref",
+        "instrument_id",
+        "provider_symbol",
+        "timeframe",
+        "bar_key",
+        "raw_payload_ref",
+        "raw_payload_hash",
+        "acquisition_attempt_id",
+        "correlation_id",
+        "acquisition_started_at",
+        "acquisition_completed_at",
+        "clock_provenance",
+        "response_status",
+        "transport_status",
+        "source_error_codes",
+        "raw_finality_indicators",
+        "raw_readiness_indicators",
+        "content_hash",
+        "recorded_at"
       ],
       "additionalProperties": false
     }
