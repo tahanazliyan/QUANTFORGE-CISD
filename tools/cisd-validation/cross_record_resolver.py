@@ -1428,13 +1428,27 @@ class CrossRecordResolver:
             "source_observation_id", "synchronization_assessment_id", "consumption_record_id",
             "swing_id", "structural_break_id", "mss_candidate_id", "mss_role_id",
             "bos_role_id", "cisd_event_id", "calendar_id", "instrument_specification_id",
+            "transition_snapshot_id", "structural_transition_snapshot_id",
+            "active_protected_level_id", "protected_level_id", "protected_swing_id",
+            "continuation_swing_id", "source_swing_id", "source_level_id",
+            "pre_transition_snapshot_id", "accepted_transition_snapshot_id",
+            "previous_snapshot_id", "controlling_break_event_id", "consuming_event_id",
+            "consumed_object_id", "source_structural_break_event_id", "source_break_event_ids",
+            "break_candle_revision_id", "candle_revision_id", "source_candle_revision_id",
+            "mss_event_id", "sweep_event_id", "displacement_evidence_id", "fvg_event_id",
+            "htf_bias_snapshot_id", "lifecycle_transition_id", "lifecycle_event_id",
+            "correction_event_id", "correction_event_ids", "source_event_id", "source_event_ids",
+            "candidate_id", "expected_slot_id", "coverage_scope_id",
         }
 
         def visit(value: Any) -> None:
             if isinstance(value, dict):
                 for key, item in value.items():
-                    if key in reference_id_fields and isinstance(item, str) and item:
-                        identifiers.add(item)
+                    if key in reference_id_fields:
+                        if isinstance(item, str) and item:
+                            identifiers.add(item)
+                        elif isinstance(item, list):
+                            identifiers.update(child for child in item if isinstance(child, str) and child)
                     visit(item)
             elif isinstance(value, list):
                 for item in value:
