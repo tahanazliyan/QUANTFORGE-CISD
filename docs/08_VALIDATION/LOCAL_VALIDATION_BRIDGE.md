@@ -158,7 +158,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 
 The runner does not synchronize or push Git. It:
 1. Re-runs the complete Phase 5B3 prerequisite chain.
-2. Runs `test_cross_record_resolver.py` and requires exactly 39 executed tests; a successful exit code with undiscovered tests is rejected.
+2. Runs `test_cross_record_resolver.py` and requires exactly 44 executed tests; a successful exit code with undiscovered tests is rejected.
 3. Builds and resolves a positive READY Validation Context bundle.
 4. Builds and resolves positive Model A and Model B qualification bundles.
 5. Runs the intentionally empty bundle and requires the resolver to return BLOCKED, not PASSED.
@@ -170,7 +170,7 @@ Reports and generated fixtures are written under:
 
 `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07-Phase5B4`
 
-The control-document updater is `tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1`; it creates timestamped backups and verifies both writes. If either control document is absent, the update is reported as skipped rather than inventing a replacement. The 39-test suite includes adversarial checks for MSS-candidate consumption while acceptance is pending, raw-break consumption after bar close, replay-lineage isolation, applicable epoch keys, exact consumption policy family and point-in-time ordering. The controlling decision is `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`.
+The control-document updater is `tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1`; it creates timestamped backups and verifies both writes. If either control document is absent, the update is reported as skipped rather than inventing a replacement. The 44-test suite includes adversarial checks for MSS-candidate consumption while acceptance is pending, raw-break consumption after bar close, replay-lineage isolation, applicable epoch keys, purpose-specific selector policy family and point-in-time ordering. The controlling decision is `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`.
 
 This runner validates the implemented Context, Model A/B and fail-closed paths only. It does not claim full C1/C2 positive integration, RP-01..RP-06 specialist conformance, MetaEditor compilation, Strategy Tester performance or trading authorization. The Phase 5B4 local validation status remains NOT_EXECUTED until the user runs this runner and its report is reviewed.
 
