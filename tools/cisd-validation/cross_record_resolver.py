@@ -468,10 +468,11 @@ class CrossRecordResolver:
         if target is None:
             return None
         body = target.get("artifact_body", {})
+        reference_family = reference.get("policy_family")
         if not isinstance(body, dict) or (
             body.get("policy_id") != reference.get("policy_id")
             or body.get("policy_version") != reference.get("policy_version")
-            or body.get("policy_family") != reference.get("policy_family")
+            or (reference_family is not None and body.get("policy_family") != reference_family)
         ):
             self.add("REFERENCE", "POLICY_REFERENCE_IDENTITY_MISMATCH", "POLICY",
                      str(reference.get("policy_id", "")), path,
@@ -643,10 +644,16 @@ class CrossRecordResolver:
                          str(artifact.get("artifact_id", "")), path,
                          "Calendar artifact does not declare a schedule for the selected timeframe.")
 
-    def _validate_policy_effective(self, reference: dict[str, Any], at_time: str, path: str) -> None:
+    def _validate_policy_effective(self, reference: dict[str, Any], at_time: str, path: str,
+                                   expected_family: str | None = None) -> None:
         artifact = self.resolve_policy_reference(reference, path)
         if artifact is None:
             return
+        body = artifact.get("artifact_body", {})
+        if expected_family is not None and body.get("policy_family") != expected_family:
+            self.add("REGISTRY", "POLICY_FAMILY_MISMATCH", "POLICY",
+                     str(reference.get("policy_id", "")), path,
+                     f"Resolved policy must belong to the exact {expected_family} family.")
         instant = _parse_utc(at_time)
         start = _parse_utc(artifact.get("effective_from"))
         end = _parse_utc(artifact.get("effective_to")) if artifact.get("effective_to") else None
@@ -1330,7 +1337,7 @@ class CrossRecordResolver:
                 path + "/protected_level_id")
             self._event_available_by(event, str(payload.get("evaluation_cutoff", "")), path)
             self._validate_policy_effective(payload.get("mss_policy_ref", {}),
-                str(payload.get("evaluation_cutoff", "")), path + "/mss_policy_ref")
+                str(payload.get("evaluation_cutoff", "")), path + "/mss_policy_ref", "PROTECTED_LEVEL_SELECTOR")
             break_event_id = str(payload.get("source_structural_break_event_id", ""))
             break_event = self.by_event_id.get(break_event_id)
             if (break_event is None
@@ -1863,7 +1870,7 @@ class CrossRecordResolver:
                          "BOS accepted snapshot must identify the exact controlling break event.")
             self._event_available_by(event, str(payload.get("evaluation_cutoff", "")), path)
             self._validate_policy_effective(payload.get("continuation_policy_ref", {}),
-                str(payload.get("evaluation_cutoff", "")), path + "/continuation_policy_ref")
+                str(payload.get("evaluation_cutoff", "")), path + "/continuation_policy_ref", "CONTINUATION_SELECTOR")
 
         consumption_keys: dict[tuple[str, str, str, str, str], str] = {}
         consumption_by_consumer: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
