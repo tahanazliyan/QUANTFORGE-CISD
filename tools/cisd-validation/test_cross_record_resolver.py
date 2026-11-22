@@ -9,7 +9,7 @@ from pathlib import Path
 from collections import defaultdict
 
 from evidence_hash_contract import canonical_projection_bytes
-from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key
+from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key, _revision_identity_matches
 from build_cross_record_ready_smoke_bundle import build_bundle, build_model_qualified_bundle
 
 
@@ -37,6 +37,38 @@ def empty_bundle():
         "htf_bias_snapshots": [],
         "contract_artifacts": [],
     }
+
+
+class RevisionIdentityNormalizationTests(unittest.TestCase):
+    def test_provider_issued_identity_requires_declared_provider_capability(self):
+        index_identity = {"identity_type": "PROVIDER_ISSUED", "identity_value": "provider-r7"}
+        self.assertTrue(_revision_identity_matches(
+            {"provider_revision_id": "provider-r7"}, index_identity,
+            {"revision_identity_capability": {"provider_revision_id_available": True}},
+        ))
+        self.assertFalse(_revision_identity_matches(
+            {"provider_revision_id": "provider-r7"}, index_identity,
+            {"revision_identity_capability": {"provider_revision_id_available": False}},
+        ))
+
+    def test_local_monotonic_identity_requires_exact_allocator_and_canonical_counter(self):
+        profile = {"revision_identity_capability": {
+            "provider_revision_id_available": False,
+            "local_allocator_id": "adapter-counter-1",
+            "allocator_version": "2.1.0",
+        }}
+        index_identity = {
+            "identity_type": "LOCAL_MONOTONIC",
+            "identity_value": "42",
+            "allocator_version": "2.1.0",
+        }
+        self.assertTrue(_revision_identity_matches({"local_observation_revision": 42}, index_identity, profile))
+        self.assertFalse(_revision_identity_matches({"local_observation_revision": 42}, {
+            **index_identity, "allocator_version": "2.2.0"
+        }, profile))
+        self.assertFalse(_revision_identity_matches({"local_observation_revision": 42}, {
+            **index_identity, "identity_value": "042"
+        }, profile))
 
 
 class CrossRecordResolverTests(unittest.TestCase):
