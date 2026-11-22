@@ -443,8 +443,8 @@
           "source_feed_id": "feed-test"
         },
         "supported_timeframes": [
-          "M5",
-          "M15"
+          "M15",
+          "M5"
         ],
         "finality_evidence_classes": [
           "PROVIDER_EXPLICIT_FINALITY"
