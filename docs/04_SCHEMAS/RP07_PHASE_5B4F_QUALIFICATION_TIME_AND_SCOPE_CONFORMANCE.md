@@ -79,7 +79,7 @@ A later decision availability is not itself a cutoff violation.
 
 ## 6. Deterministic tests and acceptance boundary
 
-The Phase 5B-4 suite currently contains 62 discoverable unit tests. Added cases cover:
+The Phase 5B-4 suite currently contains 63 discoverable unit tests. Added cases cover:
 - evaluation and decision availability after cutoff while all evidence remains available by cutoff;
 - rejection when decision availability precedes evaluation completion;
 - mixed LTF evidence timeframes;
