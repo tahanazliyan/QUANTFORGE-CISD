@@ -298,8 +298,7 @@ def make_bos_event_bundle():
         "source_structural_break_event_id": "event-bos-break", "continuation_swing_id": "swing-high-cont",
         "pre_transition_snapshot_id": "snapshot-bos-pre", "accepted_transition_snapshot_id": "snapshot-bos-post",
         "break_candle_revision_id": "bos-candle", "evaluation_cutoff": "2026-11-22T12:00:00Z",
-        "continuation_policy_ref": {"policy_id": "continuation-policy", "policy_version": "1.0.0",
-            "policy_family": "CONTINUATION_SELECTION", "content_hash": "c" * 64},
+        "continuation_policy_ref": policy_ref,
         "protection_update_outcome": "NO_STRENGTHENING_PROTECTED_ANCHOR",
         "previous_protected_level_id": "swing-low-protected", "new_protected_level_id": None,
     })
@@ -396,6 +395,8 @@ def make_mss_event_bundle():
         "policy_family": "PROTECTED_LEVEL_SELECTOR",
         "content_hash": "a" * 64,
     }
+    candidate["payload"]["mss_policy_ref"] = copy.deepcopy(policy_ref)
+    accepted["payload"]["mss_policy_ref"] = copy.deepcopy(policy_ref)
     consumption = make_event("event-mss-consumption", "CONSUMPTION_RECORDED", {
         "consumption_record_id": "consumption-mss-1",
         "consumed_object_type": "PROTECTED_LEVEL",
