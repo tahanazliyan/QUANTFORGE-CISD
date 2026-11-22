@@ -1137,6 +1137,23 @@ class CrossRecordResolver:
                             self.add("CONTEXT", "REPLAY_MANIFEST_CONTEXT_MISMATCH", "REPLAY_MANIFEST",
                                      str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref",
                                      "Replay Manifest mode, output lineage and cutoff must match the Context.")
+                        parent_lineage = manifest.get("parent_dataset_lineage_id")
+                        if parent_lineage and parent_lineage not in replay_payload.get("input_dataset_lineage_ids", []):
+                            self.add("CONTEXT", "REPLAY_PARENT_LINEAGE_MISMATCH", "REPLAY_MANIFEST",
+                                     str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref",
+                                     "Corrected replay must explicitly consume the Manifest parent dataset lineage.")
+                        if replay_payload.get("contract_refs"):
+                            self.add("CONTEXT", "REPLAY_CONTRACT_REFERENCE_CATALOG_UNAVAILABLE", "REPLAY_MANIFEST",
+                                     str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref/contract_refs",
+                                     "Replay Manifest contract references cannot be verified without an immutable Contract Artifact catalog.", "BLOCKER")
+                        for policy_position, policy_ref in enumerate(replay_payload.get("policy_refs", [])):
+                            self._validate_policy_effective(policy_ref, context.get("evaluation_cutoff", ""),
+                                f"{base}/replay_manifest_ref/policy_refs/{policy_position}")
+                        for correction_position, correction_event_id in enumerate(replay_payload.get("correction_event_ids", [])):
+                            self.resolve_event_reference(
+                                {"record_type": "SOURCE_CORRECTION", "record_id": correction_event_id},
+                                str(context.get("dataset_lineage_id", "")), exact_event_id=True,
+                                path=f"{base}/replay_manifest_ref/correction_event_ids/{correction_position}")
             elif replay_ref is not None:
                 replay_event = self.resolve_event_reference(replay_ref, str(context.get("dataset_lineage_id", "")),
                                                              path=base + "/replay_manifest_ref")
@@ -1170,15 +1187,29 @@ class CrossRecordResolver:
                              component_path + "/resolved_ref", "Non-RESOLVED component cannot claim a resolved target.")
 
             nonresolved_components = [item for item in context.get("component_resolutions", []) if item.get("status") != "RESOLVED"]
-            scope_incomplete = any(item.get("source_data_status") != "COMPLETE" for item in self.index.values() if item.get("ledger_id") in {ref.get("ledger_id") for ref in expected_ledger_refs})
-            blockers_present = any(item["severity"] == "BLOCKER" and item.get("record_id") in {context_id, request_id, ""} for item in self.findings)
-            if nonresolved_components or blockers_present:
-                if context.get("context_status") == "VALIDATION_CONTEXT_READY":
-                    self.add("CONTEXT", "FALSE_VALIDATION_CONTEXT_READY", "VALIDATION_CONTEXT", context_id,
-                             base + "/context_status", "Context claims READY while required components or dependencies remain unresolved.")
-            elif context.get("context_status") != "VALIDATION_CONTEXT_READY":
-                self.add("CONTEXT", "VALIDATION_CONTEXT_STATUS_MISMATCH", "VALIDATION_CONTEXT", context_id,
-                         base + "/context_status", "All declared components resolve but context_status is not READY; recompute status after all gates.")
+            incomplete_components = [item for item in nonresolved_components if item.get("status") == "INCOMPLETE_SCOPE"]
+            expected_ledgers = []
+            for ledger_ref in expected_ledger_refs:
+                ledger_target = self.resolve("COVERAGE_LEDGER", str(ledger_ref.get("ledger_id", "")),
+                    str(ledger_ref.get("ledger_version", "")), str(ledger_ref.get("content_hash", "")), base + "/coverage_ledger_refs")
+                if ledger_target is not None:
+                    expected_ledgers.append(ledger_target)
+            scope_incomplete = any(ledger.get("source_data_status") != "COMPLETE" for ledger in expected_ledgers)
+            context_findings = [item for item in self.findings if item.get("record_id") in {context_id, request_id, ""}]
+            all_integrity_findings = [item for item in self.findings if item["severity"] == "ERROR"]
+            all_blockers = [item for item in self.findings if item["severity"] == "BLOCKER"]
+            if all_integrity_findings:
+                expected_status = "VALIDATION_CONTEXT_INVALID"
+            elif all_blockers or any(item.get("status") == "BLOCKED_DEPENDENCY" for item in nonresolved_components):
+                expected_status = "VALIDATION_CONTEXT_BLOCKED"
+            elif scope_incomplete or incomplete_components:
+                expected_status = "VALIDATION_CONTEXT_INCOMPLETE"
+            else:
+                expected_status = "VALIDATION_CONTEXT_READY"
+            if context.get("context_status") != expected_status:
+                code = "FALSE_VALIDATION_CONTEXT_READY" if context.get("context_status") == "VALIDATION_CONTEXT_READY" else "VALIDATION_CONTEXT_STATUS_MISMATCH"
+                self.add("CONTEXT", code, "VALIDATION_CONTEXT", context_id, base + "/context_status",
+                         f"Declared context_status {context.get('context_status')} differs from recomputed status {expected_status}.")
 
     def run(self) -> dict[str, Any]:
         self.validate_envelope()
