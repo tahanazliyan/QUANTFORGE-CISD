@@ -18,6 +18,7 @@ except ImportError:
 
 from evidence_hash_contract import EvidenceHashError, verify_record_content_hash
 from identity_contract import IdentityError, strict_json_loads, validate_identity_events
+from validate_semantics import SemanticValidator
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE_SCHEMA_PATH = ROOT / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json"
@@ -1116,8 +1117,15 @@ class CrossRecordResolver:
                 self.resolve_content_reference(reference, f"{base}/source_admission_evidence_refs/{ref_position}")
 
             for ref_position, reference in enumerate(context.get("rp06_evidence_refs", [])):
-                self.resolve_event_reference(reference, str(context.get("dataset_lineage_id", "")),
-                                              exact_event_id=True, path=f"{base}/rp06_evidence_refs/{ref_position}")
+                rp06_event = self.resolve_event_reference(reference, str(context.get("dataset_lineage_id", "")),
+                                                          exact_event_id=True, path=f"{base}/rp06_evidence_refs/{ref_position}")
+                if rp06_event is not None:
+                    available_at = _parse_utc(rp06_event.get("envelope", {}).get("availability_time"))
+                    cutoff = _parse_utc(context.get("evaluation_cutoff"))
+                    if available_at is None or cutoff is None or available_at > cutoff:
+                        self.add("RP06", "RP06_EVIDENCE_AFTER_CUTOFF", "domain_events",
+                                 str(reference.get("record_id", "")), f"{base}/rp06_evidence_refs/{ref_position}",
+                                 "RP-06 event availability must be known and no later than the exact Context cutoff.")
 
             replay_ref = context.get("replay_manifest_ref")
             request_replay_ref = request.get("replay_manifest_ref")
@@ -1239,6 +1247,16 @@ class CrossRecordResolver:
                              finding.get("path", ""), finding.get("message", "Event identity failed."))
             except IdentityError as exc:
                 self.add("IDENTITY", "EVENT_IDENTITY_BLOCKED", "domain_events", "", "/domain_events", str(exc), "BLOCKER")
+
+        if isinstance(events, list) and events:
+            semantic_report = SemanticValidator(
+                {"bundle_id": self.bundle.get("bundle_id", ""), "bundle_version": self.bundle.get("bundle_version", ""), "events": events},
+                self.event_schema,
+            ).run()
+            for finding in semantic_report.get("findings", []):
+                self.add("PHASE4E", finding.get("code", "SEMANTIC_FINDING"), "domain_events",
+                         finding.get("event_id", ""), finding.get("path", ""),
+                         finding.get("message", "Phase 4E prerequisite semantic finding."))
 
         self.build_indexes()
         self.validate_dataset_manifests()
