@@ -156,7 +156,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 & "$Repo\tools\local-validation\Run-Phase5B4ValidationWithClipboard.ps1"
 ```
 
-The runner does not synchronize or push Git. The resolver's consumption lifecycle and timestamp rules are specified in `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`. It:
+The Phase 5B4 runner itself does not push Git. Its Phase 5B3 prerequisite performs the established safe synchronization and may fast-forward the local branch. After that prerequisite, Phase 5B4 re-reads branch, HEAD and working-tree state. If the commit moved, it restarts from the newly synchronized runner script; a second movement during re-entry fails closed. Only the stable post-sync commit is tested and recorded in the HERMES control documents. The resolver's consumption lifecycle and timestamp rules are specified in `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`. It:
 1. Re-runs the complete Phase 5B3 prerequisite chain.
 2. Runs `test_cross_record_resolver.py` and requires exactly 44 executed tests; a successful exit code with undiscovered tests is rejected.
 3. Builds and resolves a positive READY Validation Context bundle.
