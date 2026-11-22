@@ -223,6 +223,124 @@ class CrossRecordResolverTests(unittest.TestCase):
         self.assertTrue(first.resolve_source_event_bundle_reference(reference, "/test/source_bundle"))
         self.assertTrue(second.resolve_source_event_bundle_reference(reference, "/test/source_bundle"))
 
+def make_event(event_id, event_type, payload, lineage="lineage-1"):
+    return {
+        "envelope": {
+            "event_id": event_id, "event_type": event_type,
+            "dataset_lineage_id": lineage, "availability_time": "2026-11-22T09:00:00Z",
+        },
+        "payload": payload,
+    }
+
+
+def make_mss_event_bundle():
+    instrument = {"instrument_id": "instrument-1"}
+    pre_snapshot = make_event("event-pre", "STRUCTURAL_TRANSITION_SNAPSHOT", {
+        "transition_snapshot_id": "snapshot-pre", "instrument": instrument, "timeframe": "H1",
+        "structural_direction": "BEARISH", "as_of_time": "2026-11-22T08:00:00Z",
+        "evaluation_cutoff": "2026-11-22T09:00:00Z", "transition_kind": "INITIALIZATION",
+        "source_break_event_ids": [], "directional_state_epoch_id": "direction-1",
+        "protection_epoch_id": "protection-1", "active_protected_level_id": "swing-high-1",
+        "reason_codes": [],
+    })
+    accepted_snapshot = make_event("event-accepted-snapshot", "STRUCTURAL_TRANSITION_SNAPSHOT", {
+        "transition_snapshot_id": "snapshot-accepted", "instrument": instrument, "timeframe": "H1",
+        "structural_direction": "BULLISH", "as_of_time": "2026-11-22T09:00:00Z",
+        "evaluation_cutoff": "2026-11-22T09:00:00Z", "transition_kind": "REVERSAL",
+        "source_break_event_ids": ["event-break"], "previous_snapshot_id": "snapshot-pre",
+        "controlling_break_event_id": "event-break", "directional_state_epoch_id": "direction-2",
+        "protection_epoch_id": "protection-2", "active_protected_level_id": "swing-low-1",
+        "reason_codes": [],
+    })
+    swing_high = make_event("event-swing-high", "SWING_CONFIRMATION", {
+        "swing_id": "swing-high-1", "swing_type": "SWING_HIGH", "instrument": instrument, "timeframe": "H1",
+    })
+    swing_low = make_event("event-swing-low", "SWING_CONFIRMATION", {
+        "swing_id": "swing-low-1", "swing_type": "SWING_LOW", "instrument": instrument, "timeframe": "H1",
+    })
+    structural_break = make_event("event-break", "STRUCTURAL_BREAK", {
+        "structural_break_id": "break-1", "instrument": instrument, "timeframe": "H1",
+        "break_direction": "BULLISH", "source_level_id": "swing-high-1",
+        "source_swing_id": "swing-high-1", "source_level_type": "SWING_HIGH",
+        "break_candle_revision_id": "candle-break-1",
+    })
+    candidate = make_event("event-candidate", "MSS_CANDIDATE", {
+        "mss_candidate_id": "mss-candidate-1", "direction": "BULLISH",
+        "source_structural_break_event_id": "event-break", "protected_level_id": "swing-high-1",
+        "protected_swing_id": "swing-high-1", "protection_epoch_id": "protection-1",
+        "pre_transition_snapshot_id": "snapshot-pre", "break_candle_revision_id": "candle-break-1",
+        "evaluation_cutoff": "2026-11-22T09:00:00Z",
+    })
+    accepted = make_event("event-mss-accepted", "MSS_ROLE_ACCEPTED", {
+        "mss_role_id": "mss-role-1", "mss_candidate_id": "mss-candidate-1", "direction": "BULLISH",
+        "source_structural_break_event_id": "event-break", "protected_level_id": "swing-high-1",
+        "protected_swing_id": "swing-high-1", "protection_epoch_id": "protection-1",
+        "pre_transition_snapshot_id": "snapshot-pre", "accepted_transition_snapshot_id": "snapshot-accepted",
+        "break_candle_revision_id": "candle-break-1", "evaluation_cutoff": "2026-11-22T09:00:00Z",
+    })
+    bundle = empty_bundle()
+    bundle["domain_events"] = [pre_snapshot, accepted_snapshot, swing_high, swing_low, structural_break, candidate, accepted]
+    return bundle
+
+    def test_active_protected_level_resolves_to_exact_swing_alias(self):
+        resolver = self.make_resolver(make_mss_event_bundle())
+        resolver.build_indexes()
+        result = resolver._validate_protected_swing("lineage-1", "instrument-1", "H1", "BEARISH",
+            "swing-high-1", "protection-1", "2026-11-22T09:00:00Z", "/test/protected")
+        self.assertIsNotNone(result)
+        self.assertEqual(resolver.findings, [])
+
+    def test_protected_level_rejects_wrong_swing_polarity(self):
+        resolver = self.make_resolver(make_mss_event_bundle())
+        resolver.build_indexes()
+        resolver._validate_protected_swing("lineage-1", "instrument-1", "H1", "BULLISH",
+            "swing-high-1", "protection-1", "2026-11-22T09:00:00Z", "/test/protected")
+        self.assertIn("PROTECTED_SWING_POLARITY_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_accepted_mss_requires_exact_candidate_break_and_snapshot_chain(self):
+        resolver = self.make_resolver(make_mss_event_bundle())
+        resolver.build_indexes()
+        resolver.validate_protected_levels()
+        self.assertEqual(resolver.findings, [])
+
+    def test_accepted_mss_rejects_protected_level_alias_mismatch(self):
+        bundle = make_mss_event_bundle()
+        bundle["domain_events"][-1]["payload"]["protected_level_id"] = "wrong-level"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_protected_levels()
+        self.assertIn("MSS_PROTECTED_LEVEL_SWING_ALIAS_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_h1_bias_requires_exact_structural_transition_projection(self):
+        bundle = make_mss_event_bundle()
+        bundle["htf_bias_snapshots"] = [{
+            "snapshot_id": "bias-1", "symbol": "EURUSD", "timeframe": "H1", "state": "BULLISH",
+            "as_of_time": "2026-11-22T09:00:00Z", "availability_time": "2026-11-22T09:00:00Z",
+            "method": "CONFIRMED_MARKET_STRUCTURE", "dataset_lineage_id": "lineage-1",
+            "instrument_id": "instrument-1", "structural_transition_snapshot_id": "snapshot-accepted",
+        }]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        bias = resolver.index[("HTF_BIAS_SNAPSHOT", "bias-1", "")]
+        self.assertIsNotNone(resolver._validate_h1_bias_projection(bias, "lineage-1", "instrument-1",
+            "BULLISH", "2026-11-22T09:00:00Z", "/test/bias"))
+        self.assertEqual(resolver.findings, [])
+
+    def test_legacy_strategy_evidence_without_lineage_is_not_qualified(self):
+        record = {
+            "event_id": "cisd-1", "symbol": "EURUSD", "timeframe": "M5", "direction": "BULLISH",
+            "availability_time": "2026-11-22T08:00:00Z", "instrument_id": "instrument-1",
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["cisd_events"] = [record]
+        resolver.build_indexes()
+        qualification = {"dataset_lineage_id": "lineage-1", "parent_setup_id": "setup-1"}
+        manifest = {"coverage_scopes": [{"instrument_id": "instrument-1", "timeframe": "M5"}]}
+        symbols, instruments = set(), set()
+        resolver._validate_model_evidence_record("CISD_EVENT", "cisd-1", qualification, manifest,
+            "2026-11-22T09:00:00Z", "2026-11-22T08:30:00Z", "BULLISH", symbols, instruments, "/test/cisd")
+        self.assertIn("MODEL_EVIDENCE_LINEAGE_MISMATCH", {item["code"] for item in resolver.findings})
+
     def test_empty_bundle_cannot_pass_vacuously(self):
         resolver = self.make_resolver()
         report = resolver.run()
