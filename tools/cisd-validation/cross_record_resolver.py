@@ -237,6 +237,15 @@ class CrossRecordResolver:
         self.validate_records()
         self.validate_hashes()
 
+        if not self.bundle.get("validation_context_requests"):
+            self.add("CONTEXT", "CONTEXT_REQUEST_REQUIRED", "validation_context_requests", "",
+                     "/validation_context_requests",
+                     "A cross-record validation bundle must contain at least one explicit Context Request.", "BLOCKER")
+        if not self.bundle.get("validation_contexts"):
+            self.add("CONTEXT", "VALIDATION_CONTEXT_REQUIRED", "validation_contexts", "",
+                     "/validation_contexts",
+                     "A cross-record validation bundle must contain at least one sealed Validation Context.", "BLOCKER")
+
         # Event identity is independently verified using the frozen Phase 4F recipe.
         events = self.bundle.get("domain_events", [])
         if isinstance(events, list) and events:
