@@ -51,7 +51,7 @@ Then validate the Draft 2020-12 schema and smoke fixtures:
 python tools/cisd-validation/validate_schema.py
 ```
 
-The validator checks the Draft 2020-12 schema, fifteen positive fixtures (nine legacy records plus six new domain-event records), and twenty-two negative probes that must be rejected. These are authored cases; they are not claimed as executed until a local validation report is captured.
+The validator checks the Draft 2020-12 schema, thirty-three positive fixtures (legacy records, domain events, and Phase 5B versioned records), and forty-eight negative probes that must be rejected. These are authored cases; they are not claimed as executed until a local validation report is captured.
 
 ## Important limitations
 
@@ -101,3 +101,21 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 The runner synchronizes only `assistant/direct-development`, uses the isolated `schema-venv`, installs the hash-pinned `rfc8785==0.1.4` dependency only if absent, then runs schema validation, Phase 4E tests/bundle, Phase 4F tests and the Phase 4F identity smoke bundle. Reports are written to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation` and copied to Clipboard.
 
 **Status:** implementation and authored tests exist; target-Windows execution is pending. Do not claim JCS conformance or event identity verification passed until the complete local report is inspected.
+
+
+## RP-07 Phase 5B-3 immutable evidence schema and content hashes
+
+Phase 5B-3 keeps the existing 16-branch `DomainEventRecord` union and Phase 4F event identity recipe unchanged. New Registry, Dataset, source-observation/admission/synchronization, and Validation Context records are defined in the separate `docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json` Draft 2020-12 schema. New ModelQualification records use an opt-in versioned extension on the existing root record; legacy qualification records remain readable.
+
+The evidence schema validator checks 13 authored positive record fixtures and 28 authored negative probes. The evidence hash module defines eleven separate JCS/SHA-256 content-hash projections. Its 21 unit tests include eleven recipe-domain known-answer vectors, per-family projection allowlist checks, immutable-field inclusion/exclusion, unknown-member rejection, strict JSON input handling, and array/set ordering behavior.
+
+Run the integrated Phase 5B-3 validation from PowerShell:
+
+```powershell
+$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+& "$Repo\tools\local-validation\Run-Phase5B3ValidationWithClipboard.ps1" -RepoPath $Repo
+```
+
+The runner calls the Phase 4F baseline first (safe branch synchronization, primary schema, Phase 4E and Phase 4F checks), then validates the separate evidence schema and runs the evidence content-hash tests. It saves the complete report to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_Phase5B3_Validation_Latest.txt` and copies it to the Clipboard.
+
+**Execution status:** Phase 5B-3 schema fixtures and 21 hash tests are authored and committed; Windows execution of this new batch is pending. Do not mark it locally validated until the resulting report is inspected. Schema validity and content-hash integrity do not replace cross-record semantic verification, RP-01..RP-06 specialists, strategy qualification, MetaEditor compilation, Strategy Tester, broker validation, or trading authorization.
