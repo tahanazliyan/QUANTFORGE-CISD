@@ -322,12 +322,6 @@
             }
           ],
           "expected_slot_generator_version": "slotgen-1.0.0",
-          "coverage_ledger_ref": {
-            "ledger_id": "ledger-test",
-            "ledger_version": "1.0.0",
-            "hash_recipe_version": "1.0.0",
-            "content_hash": "5555555555555555555555555555555555555555555555555555555555555555"
-          },
           "coverage_counts": {
             "expected_slot_count": 1,
             "admitted_revision_count": 1,
@@ -532,9 +526,7 @@
         "finality_outcome": "FINALITY_ESTABLISHED",
         "synchronization_assessment_ref": {
           "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
-          "record_id": "sync-test",
-          "hash_recipe_version": "1.0.0",
-          "content_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+          "record_id": "sync-test"
         },
         "evaluation_cutoff": "2026-11-22T10:00:00Z",
         "assessment_time": "2026-11-22T10:00:00Z",
