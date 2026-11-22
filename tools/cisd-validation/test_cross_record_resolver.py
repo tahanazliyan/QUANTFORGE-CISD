@@ -9,7 +9,7 @@ from collections import defaultdict
 
 from evidence_hash_contract import canonical_projection_bytes
 from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key
-from build_cross_record_ready_smoke_bundle import build_bundle
+from build_cross_record_ready_smoke_bundle import build_bundle, build_model_qualified_bundle
 
 
 def empty_bundle():
@@ -355,6 +355,20 @@ def make_mss_event_bundle():
         self.assertEqual(report["summary_counts"]["blockers"], 0, codes)
         self.assertEqual(report["context_results"][0]["resolver_status"], "VALIDATION_CONTEXT_READY", codes)
         self.assertEqual(report["context_results"][0]["declared_status"], "VALIDATION_CONTEXT_READY", codes)
+
+    def test_model_a_and_b_qualified_evidence_gates_pass_end_to_end(self):
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+        for model_id in ("A", "B"):
+            with self.subTest(model_id=model_id):
+                report = CrossRecordResolver(build_model_qualified_bundle(model_id), evidence_schema, event_schema).run()
+                codes = [item["code"] for item in report["findings"]]
+                self.assertEqual(report["overall_status"], "CROSS_RECORD_VALIDATION_PASSED", codes)
+                self.assertEqual(report["summary_counts"]["errors"], 0, codes)
+                self.assertEqual(report["summary_counts"]["blockers"], 0, codes)
+                self.assertEqual(report["qualification_results"][0]["model_id"], model_id)
+                self.assertEqual(report["qualification_results"][0]["resolver_status"], "VERIFIED", codes)
 
     def test_empty_bundle_cannot_pass_vacuously(self):
         resolver = self.make_resolver()
