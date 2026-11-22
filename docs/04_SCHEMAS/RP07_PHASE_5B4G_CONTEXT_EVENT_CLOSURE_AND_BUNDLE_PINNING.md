@@ -55,15 +55,20 @@ Byte-equivalent deliveries with the same immutable Validation Context typed key 
 
 Two non-identical Context records under the same immutable key remain an immutable-key conflict. Two distinct Context identities consuming the same request remain a request-use-count violation. This does not weaken duplicate conflict detection or allow first/last-wins resolution.
 
-## 5. Required deterministic tests
+## 5. Decision G4G-D4 — Dependency closure includes typed payload identities
+
+The Context dependency identifier set must include every recognized stable record-reference identity used by the DomainEvent and strategy evidence contracts, not only EventEnvelope.event_id. This includes transition_snapshot_id, structural_transition_snapshot_id, active/protected Swing and ProtectedLevel IDs, pre/post/previous snapshot IDs, controlling/source break event IDs, consuming event IDs, consumed object IDs, candle revision IDs, strategy evidence IDs, lifecycle/correction IDs, and array-valued event references such as source_break_event_ids. Array-valued identity references are collected element-by-element. Scope labels such as instrument_id and dataset_lineage_id remain excluded.
+
+## 6. Required deterministic tests
 
 - A finding emitted by a late ProtectedLevel/event-plane stage and tied to a referenced source-event bundle record changes that Context from READY to INVALID.
 - An unrelated event-plane finding outside the Context dependency closure does not poison that Context.
 - A QUALIFIED Model A/B/C1/C2 record cannot be VERIFIED when its Context Request has zero Source Event Bundle references.
 - A Context Request with exactly one correct bundle pin continues to resolve.
 - Exact duplicate Context delivery remains idempotent for request-use counting.
+- Context dependency closure includes payload-level structural identities and array-valued event references.
 - Conflicting duplicate Context content and distinct Contexts sharing one request remain blocked.
 
-## 6. Acceptance boundary
+## 7. Acceptance boundary
 
 The implementation is authored on `assistant/direct-development`; local Windows validation remains pending. These rules do not prove full RP-01..RP-06 specialist correctness, grant ModelQualification beyond the deterministic evidence checks, authorize trading, or change `main`.
