@@ -2329,6 +2329,7 @@ class CrossRecordResolver:
                      str(snapshot_id), path + "/structural_transition_snapshot_id",
                      "Projected H1 transition evaluation cutoff cannot be later than the qualification cutoff.")
         self._event_available_by(event, cutoff, path + "/structural_transition_snapshot_id")
+        self._event_available_by(event, evaluation_time, path + "/structural_transition_snapshot_id")
         return event
 
     def validate_qualifications(self) -> None:
@@ -2469,7 +2470,7 @@ class CrossRecordResolver:
                 self.add("QUALIFICATION", "MODEL_EVIDENCE_TIMEFRAME_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
                          base, "CISD, Sweep, Displacement and FVG evidence must share one compatible setup timeframe; H1 bias/MSS is a separate structural role.")
             mss_event_id = qualification.get("mss_event_id")
-            if model_id == "C2" or (model_id == "C1" and mss_event_id):
+            if model_id == "C2" or (model_id == "C1" and "mss_event_id" in qualification and mss_event_id is not None):
                 mss_event = self.by_event_id.get(str(mss_event_id or ""))
                 if str(mss_event_id or "") in self.invalid_event_ids:
                     mss_event = None
