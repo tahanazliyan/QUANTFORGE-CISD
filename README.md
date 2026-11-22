@@ -173,6 +173,8 @@
 
 Runner ابتدا همگام‌سازی امن شاخه توسعه و Gateهای Primary Schema، Phase 4E و Phase 4F را اجرا می‌کند؛ سپس Evidence Schema و Hash Tests را بررسی می‌کند. تا زمان دریافت و بررسی گزارش این Runner، وضعیت کل بسته **AUTHORED / NOT LOCALLY VALIDATED** باقی می‌ماند.
 
+**تعداد Fixtureها و تست‌های نوشته‌شده (هنوز اجرا/تأیید محلی نشده):** Schema اصلی ۱۰۳ تعریف، ۳۶ مورد مثبت و ۵۲ Probe منفی؛ Schema شواهد ۷۰ تعریف، ۱۲ خانواده، ۱۵ مورد مثبت و ۳۶ Probe منفی؛ ۱۱ Hash Recipe و ۲۲ تست واحد.
+
 **معیار خروج:** Primary Schema و Evidence Schema با تمام Fixtureها معتبر باشند؛ Gateهای 4E/4F بدون Regression بمانند؛ و هر ۲۲ تست Hash موفق شوند. این مرحله هنوز جایگزین Cross-Record Semantic Resolver یا Specialist Validatorهای RP-01 تا RP-06 نیست.
 
 پس از عبور محلی از این Gate، توسعه به تکمیل Resolver و Semantic Validation بین Registry، Manifest، Source Evidence، Validation Context، ProtectedLevel و ModelQualification می‌رود؛ سپس با آماده‌شدن Context کامل، پیاده‌سازی تخصصی RP-01 شروع می‌شود.
