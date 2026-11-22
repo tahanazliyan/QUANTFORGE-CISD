@@ -183,7 +183,8 @@ Index entries use the canonical ordering in Phase 5A-2b: source/feed, instrument
 
 The logical Coverage Ledger binds:
 - `ledger_id`, `ledger_version`, `ledger_schema_version`, `ledger_hash_recipe_version`;
-- exact coverage scope and `expected_slot_generator_version`;
+- `coverage_scope` as an identity-only scope projection that deliberately omits `coverage_ledger_ref` (the containing Dataset Manifest CoverageScope carries that reference). This prevents a self-referential content-hash cycle;
+- exact coverage scope identity and `expected_slot_generator_version`;
 - `expected_slots`;
 - `non_trading_intervals`;
 - `accounting_status`, `source_data_status` and recomputable `coverage_counts`;
@@ -257,7 +258,7 @@ A profile states documented adapter/source capabilities. It does not by itself p
 - `market_bar_closure_outcome`
 - `source_finality_class`
 - `finality_outcome`
-- `synchronization_assessment_ref`
+- `synchronization_assessment_ref` as a typed `RecordReference(record_type, record_id)` without an embedded content hash. The resolver independently resolves the exact record ID, fetches the immutable destination record and verifies its stored content hash. This avoids a hash cycle where Synchronization refers to the Source Revision Index and the Index contains the Admission content hash;
 - `evaluation_cutoff`
 - `assessment_time`
 - `decision`
