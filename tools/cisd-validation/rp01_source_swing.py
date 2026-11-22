@@ -342,14 +342,14 @@ def evaluate_source_admission(candle: Mapping[str, Any], observation: Mapping[st
         findings.append(_finding("SOURCE_SYNCHRONIZATION_NOT_READY", "context.synchronization_readiness",
                                  "Required source scope is not READY_FOR_SCOPE."))
 
+    # Keep the policy gate diagnostically independent from other evidence gates.
+    # A missing interpreter decision must remain visible even when another input is invalid.
+    if context.get("source_admission_policy_decision") != "ALLOW":
+        findings.append(_finding("SOURCE_ADMISSION_POLICY_DECISION_UNRESOLVED",
+                                 "context.source_admission_policy_decision",
+                                 "Exact SOURCE_ADMISSION policy interpreter must return ALLOW."))
     if findings:
         return "BLOCKED" if any(f.severity == "BLOCKER" for f in findings) else "REJECTED", tuple(sorted(set(findings)))
-    # Policy-body interpretation is deliberately delegated; this function only admits
-    # when the caller supplies a verified policy decision from the exact policy artifact.
-    if context.get("source_admission_policy_decision") != "ALLOW":
-        return "BLOCKED", (_finding("SOURCE_ADMISSION_POLICY_DECISION_UNRESOLVED",
-                                    "context.source_admission_policy_decision",
-                                    "Exact SOURCE_ADMISSION policy interpreter must return ALLOW."),)
     return "ADMISSION_PREFLIGHT_PASSED", ()
 
 
@@ -387,23 +387,37 @@ def evaluate_swing_window(candles: Sequence[Mapping[str, Any]], context: Mapping
     if len(validated) == 7:
         opens = [v["open"] for v in validated]
         closes = [v["close"] for v in validated]
-        if any(opens[i] >= opens[i + 1] for i in range(6)):
-            findings.append(_finding("SWING_WINDOW_ORDER_INVALID", "candles",
-                                     "Seven bars must be in strictly increasing market-time order."))
+        # _validate_candle records timestamp findings but deliberately returns the
+        # partially parsed record for aggregate diagnostics. Never compare unresolved
+        # datetime values: malformed timestamps must fail closed, not raise TypeError.
+        boundaries_resolved = all(isinstance(value, datetime) for value in (*opens, *closes))
+        if not boundaries_resolved:
+            findings.append(_finding("SWING_WINDOW_TIME_BOUNDARY_UNRESOLVED", "candles",
+                                     "All seven bar-open and bar-close timestamps must parse before ordering checks."))
+        else:
+            if any(opens[i] >= opens[i + 1] for i in range(6)):
+                findings.append(_finding("SWING_WINDOW_ORDER_INVALID", "candles",
+                                         "Seven bars must be in strictly increasing market-time order."))
+            if any(closes[i] > opens[i + 1] for i in range(6)):
+                findings.append(_finding("SWING_WINDOW_TIME_OVERLAP", "candles",
+                                         "Adjacent source bar intervals must not overlap."))
         calendar_map = context.get("calendar_resolutions")
         if not isinstance(calendar_map, Mapping):
             calendar_map = {}
-        expected_opens = [calendar_map.get(c.get("candle_revision_id"), {}).get("expected_bar_open_time") for c in candles]
-        expected_closes = [calendar_map.get(c.get("candle_revision_id"), {}).get("expected_bar_close_time") for c in candles]
+        expected_opens = []
+        expected_closes = []
+        for candle in candles:
+            resolution = calendar_map.get(candle.get("candle_revision_id"))
+            if not isinstance(resolution, Mapping):
+                resolution = {}
+            expected_opens.append(resolution.get("expected_bar_open_time"))
+            expected_closes.append(resolution.get("expected_bar_close_time"))
         if any(value is None for value in expected_opens) or [c.get("bar_open_time") for c in candles] != expected_opens:
             findings.append(_finding("SWING_WINDOW_CALENDAR_CONTINUITY_UNPROVEN", "candles",
                                      "Exact per-candle expected open sequence from pinned calendar artifacts is required."))
         if any(value is None for value in expected_closes) or [c.get("bar_close_time") for c in candles] != expected_closes:
             findings.append(_finding("SWING_WINDOW_CALENDAR_CLOSE_SEQUENCE_MISMATCH", "candles",
                                      "Exact per-candle expected close sequence from pinned calendar artifacts is required."))
-        if any(closes[i] > opens[i + 1] for i in range(6)):
-            findings.append(_finding("SWING_WINDOW_TIME_OVERLAP", "candles",
-                                     "Adjacent source bar intervals must not overlap."))
 
     if findings:
         return SwingEvaluation("BLOCKED", (), tuple(sorted(set(findings))))

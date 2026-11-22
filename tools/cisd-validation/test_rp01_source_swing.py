@@ -7,8 +7,8 @@ from rp01_source_swing import evaluate_source_admission, evaluate_swing_window
 
 
 def make_context():
-    opens = [f"2026-01-05T0{9+i}:00:00Z" for i in range(7)]
-    closes = [f"2026-01-05T0{10+i}:00:00Z" for i in range(7)]
+    opens = [f"2026-01-05T{9+i:02d}:00:00Z" for i in range(7)]
+    closes = [f"2026-01-05T{10+i:02d}:00:00Z" for i in range(7)]
     return {
         "source_feed_id": "TEST_FEED",
         "instrument_id": "TEST_SYMBOL",
@@ -48,8 +48,8 @@ def make_context():
 def make_candles():
     highs = ["10.5", "11.0", "11.5", "13.0", "12.0", "11.5", "11.0"]
     lows = ["9.5", "9.0", "8.5", "7.0", "8.0", "8.5", "9.0"]
-    opens = [f"2026-01-05T0{9+i}:00:00Z" for i in range(7)]
-    closes = [f"2026-01-05T0{10+i}:00:00Z" for i in range(7)]
+    opens = [f"2026-01-05T{9+i:02d}:00:00Z" for i in range(7)]
+    closes = [f"2026-01-05T{10+i:02d}:00:00Z" for i in range(7)]
     candles = []
     for i in range(7):
         candles.append({
@@ -116,6 +116,14 @@ class RP01SourceSwingTests(unittest.TestCase):
         result = evaluate_swing_window(self.candles, self.context)
         self.assertEqual(result.status, "BLOCKED")
         self.assertIn("SWING_WINDOW_REVISION_DUPLICATE", {x.code for x in result.findings})
+
+    def test_invalid_bar_timestamp_blocks_without_runtime_error(self):
+        self.candles[6]["bar_open_time"] = "2026-01-05T015:00:00Z"
+        result = evaluate_swing_window(self.candles, self.context)
+        self.assertEqual(result.status, "BLOCKED")
+        codes = {x.code for x in result.findings}
+        self.assertIn("SOURCE_TIMESTAMP_INVALID", codes)
+        self.assertIn("SWING_WINDOW_TIME_BOUNDARY_UNRESOLVED", codes)
 
     def test_out_of_order_market_time_rejected(self):
         self.candles[4]["bar_open_time"] = self.candles[3]["bar_open_time"]
