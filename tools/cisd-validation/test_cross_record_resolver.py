@@ -96,6 +96,40 @@ class CrossRecordResolverTests(unittest.TestCase):
         self.assertEqual(resolver.findings[-1]["severity"], "BLOCKER")
         self.assertEqual(resolver.findings[-1]["code"], "REFERENCE_NOT_FOUND")
 
+    def test_content_reference_requires_exact_recipe_and_digest(self):
+        record = {
+            "observation_id": "observation-1",
+            "observation_hash_recipe_version": "1.0.0",
+            "content_hash": "a" * 64,
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["source_observations"] = [record]
+        resolver.build_indexes()
+        reference = {
+            "record_type": "SOURCE_OBSERVATION",
+            "record_id": "observation-1",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "a" * 64,
+        }
+        self.assertIs(resolver.resolve_content_reference(reference, "/test/observation"), record)
+
+    def test_domain_event_can_resolve_by_typed_payload_id_or_event_id(self):
+        event = {
+            "envelope": {
+                "event_id": "event-1",
+                "event_type": "MSS_ROLE_ACCEPTED",
+                "dataset_lineage_id": "lineage-1",
+            },
+            "payload": {"mss_role_id": "mss-role-1"},
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        typed_ref = {"record_type": "MSS_ROLE_ACCEPTED", "record_id": "mss-role-1"}
+        event_ref = {"record_type": "MSS_ROLE_ACCEPTED", "record_id": "event-1"}
+        self.assertIs(resolver.resolve_event_reference(typed_ref, "lineage-1"), event)
+        self.assertIs(resolver.resolve_event_reference(event_ref, "lineage-1", exact_event_id=True), event)
+
     def test_empty_bundle_cannot_pass_vacuously(self):
         resolver = self.make_resolver()
         report = resolver.run()
