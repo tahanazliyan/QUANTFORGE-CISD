@@ -237,6 +237,94 @@ def make_event(event_id, event_type, payload, lineage="lineage-1"):
     }
 
 
+def make_bos_event_bundle():
+    instrument = {"instrument_id": "instrument-1"}
+    policy = {
+        "artifact_type": "POLICY", "artifact_id": "bos-consumption-policy", "artifact_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0", "content_hash": "b" * 64,
+        "effective_from": "2026-01-01T00:00:00Z",
+        "artifact_body": {
+            "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
+            "policy_family": "CONSUMPTION", "policy_schema_version": "1.0.0",
+            "policy_body_schema_id": "qf-consumption", "policy_body_schema_version": "1.0.0",
+            "policy_body": {}, "dependency_refs": [],
+        },
+    }
+    policy_ref = {
+        "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
+        "policy_family": "CONSUMPTION", "content_hash": "b" * 64,
+    }
+    protected_low = make_event("event-protected-low", "SWING_CONFIRMATION", {
+        "swing_id": "swing-low-protected", "swing_type": "SWING_LOW", "instrument": instrument,
+        "timeframe": "H1", "pivot_time": "2026-11-22T09:00:00Z",
+        "confirmation_time": "2026-11-22T09:15:00Z",
+    })
+    continuation_high = make_event("event-continuation-high", "SWING_CONFIRMATION", {
+        "swing_id": "swing-high-cont", "swing_type": "SWING_HIGH", "instrument": instrument,
+        "timeframe": "H1", "pivot_time": "2026-11-22T10:15:00Z",
+        "confirmation_time": "2026-11-22T10:30:00Z",
+    })
+    last_break = make_event("event-last-break", "STRUCTURAL_BREAK", {
+        "structural_break_id": "last-break-1", "instrument": instrument, "timeframe": "H1",
+        "break_direction": "BULLISH", "source_level_id": "swing-high-old",
+        "source_swing_id": "swing-high-old", "source_level_type": "SWING_HIGH",
+        "break_candle_revision_id": "last-break-candle", "break_candle_close_time": "2026-11-22T10:00:00Z",
+    })
+    bos_break = make_event("event-bos-break", "STRUCTURAL_BREAK", {
+        "structural_break_id": "bos-break-1", "instrument": instrument, "timeframe": "H1",
+        "break_direction": "BULLISH", "source_level_id": "swing-high-cont",
+        "source_swing_id": "swing-high-cont", "source_level_type": "SWING_HIGH",
+        "break_candle_revision_id": "bos-candle", "break_candle_close_time": "2026-11-22T11:00:00Z",
+    })
+    pre = make_event("event-bos-pre", "STRUCTURAL_TRANSITION_SNAPSHOT", {
+        "transition_snapshot_id": "snapshot-bos-pre", "instrument": instrument, "timeframe": "H1",
+        "structural_direction": "BULLISH", "as_of_time": "2026-11-22T10:00:00Z",
+        "evaluation_cutoff": "2026-11-22T10:00:00Z", "transition_kind": "CONTINUATION",
+        "source_break_event_ids": ["event-last-break"], "controlling_break_event_id": "event-last-break",
+        "directional_state_epoch_id": "direction-bos-1", "protection_epoch_id": "protection-bos-1",
+        "active_protected_level_id": "swing-low-protected", "reason_codes": [],
+    })
+    post = make_event("event-bos-post", "STRUCTURAL_TRANSITION_SNAPSHOT", {
+        "transition_snapshot_id": "snapshot-bos-post", "instrument": instrument, "timeframe": "H1",
+        "structural_direction": "BULLISH", "as_of_time": "2026-11-22T11:00:00Z",
+        "evaluation_cutoff": "2026-11-22T12:00:00Z", "transition_kind": "CONTINUATION",
+        "source_break_event_ids": ["event-bos-break"], "previous_snapshot_id": "snapshot-bos-pre",
+        "controlling_break_event_id": "event-bos-break", "directional_state_epoch_id": "direction-bos-1",
+        "protection_epoch_id": "protection-bos-1", "active_protected_level_id": "swing-low-protected",
+        "reason_codes": [],
+    })
+    bos = make_event("event-bos-role", "BOS_ROLE", {
+        "bos_role_id": "bos-role-1", "direction": "BULLISH",
+        "source_structural_break_event_id": "event-bos-break", "continuation_swing_id": "swing-high-cont",
+        "pre_transition_snapshot_id": "snapshot-bos-pre", "accepted_transition_snapshot_id": "snapshot-bos-post",
+        "break_candle_revision_id": "bos-candle", "evaluation_cutoff": "2026-11-22T12:00:00Z",
+        "continuation_policy_ref": {"policy_id": "continuation-policy", "policy_version": "1.0.0",
+            "policy_family": "CONTINUATION_SELECTION", "content_hash": "c" * 64},
+        "protection_update_outcome": "NO_STRENGTHENING_PROTECTED_ANCHOR",
+        "previous_protected_level_id": "swing-low-protected", "new_protected_level_id": None,
+    })
+    consumption = make_event("event-bos-consumption", "CONSUMPTION_RECORDED", {
+        "consumption_record_id": "consumption-bos-1", "consumed_object_type": "SWING",
+        "consumed_object_id": "swing-high-cont", "purpose": "CONTINUATION_BOS",
+        "consuming_event_id": "event-bos-role", "policy_ref": policy_ref,
+        "directional_state_epoch_id": "direction-bos-1", "event_time": "2026-11-22T12:00:00Z",
+        "reason_code": "BOS_CONTINUATION_CONSUMPTION",
+    })
+    for item, available in ((protected_low, "2026-11-22T09:15:00Z"),
+                            (continuation_high, "2026-11-22T10:30:00Z"),
+                            (last_break, "2026-11-22T10:00:00Z"),
+                            (bos_break, "2026-11-22T11:00:00Z"),
+                            (pre, "2026-11-22T10:00:00Z"),
+                            (post, "2026-11-22T11:00:00Z"),
+                            (bos, "2026-11-22T12:00:00Z"),
+                            (consumption, "2026-11-22T12:00:00Z")):
+        item["envelope"]["availability_time"] = available
+    bundle = empty_bundle()
+    bundle["registry_artifacts"] = [policy]
+    bundle["domain_events"] = [protected_low, continuation_high, last_break, bos_break, pre, post, bos, consumption]
+    return bundle
+
+
 def make_mss_event_bundle():
     instrument = {"instrument_id": "instrument-1"}
     pre_snapshot = make_event("event-pre", "STRUCTURAL_TRANSITION_SNAPSHOT", {
@@ -337,6 +425,30 @@ def make_mss_event_bundle():
         resolver._validate_protected_swing("lineage-1", "instrument-1", "H1", "BULLISH",
             "swing-high-1", "protection-1", "2026-11-22T09:00:00Z", "/test/protected")
         self.assertIn("PROTECTED_SWING_POLARITY_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_bos_continuation_and_consumption_chain_passes(self):
+        resolver = self.make_resolver(make_bos_event_bundle())
+        resolver.build_indexes()
+        resolver.validate_protected_levels()
+        resolver.validate_bos_and_consumption()
+        self.assertEqual(resolver.findings, [])
+
+    def test_bos_rejects_continuation_swing_before_controlling_break(self):
+        bundle = make_bos_event_bundle()
+        continuation = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-continuation-high")
+        continuation["payload"]["pivot_time"] = "2026-11-22T09:50:00Z"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("BOS_CONTINUATION_SWING_NOT_AFTER_CONTROLLING_BREAK", {item["code"] for item in resolver.findings})
+
+    def test_bos_without_consumption_is_blocked(self):
+        bundle = make_bos_event_bundle()
+        bundle["domain_events"] = [event for event in bundle["domain_events"] if event["envelope"]["event_type"] != "CONSUMPTION_RECORDED"]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("CONSUMER_MISSING_REQUIRED_CONSUMPTION", {item["code"] for item in resolver.findings})
 
     def test_accepted_mss_requires_exact_candidate_break_and_snapshot_chain(self):
         resolver = self.make_resolver(make_mss_event_bundle())
