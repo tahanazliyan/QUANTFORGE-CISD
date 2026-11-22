@@ -245,14 +245,14 @@ def make_bos_event_bundle():
         "effective_from": "2026-01-01T00:00:00Z",
         "artifact_body": {
             "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
-            "policy_family": "CONSUMPTION", "policy_schema_version": "1.0.0",
+            "policy_family": "CONTINUATION_SELECTOR", "policy_schema_version": "1.0.0",
             "policy_body_schema_id": "qf-consumption", "policy_body_schema_version": "1.0.0",
             "policy_body": {}, "dependency_refs": [],
         },
     }
     policy_ref = {
         "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
-        "policy_family": "CONSUMPTION", "content_hash": "b" * 64,
+        "policy_family": "CONTINUATION_SELECTOR", "content_hash": "b" * 64,
     }
     protected_low = make_event("event-protected-low", "SWING_CONFIRMATION", {
         "swing_id": "swing-low-protected", "swing_type": "SWING_LOW", "instrument": instrument,
@@ -382,7 +382,7 @@ def make_mss_event_bundle():
         "artifact_body": {
             "policy_id": "mss-consumption-policy",
             "policy_version": "1.0.0",
-            "policy_family": "CONSUMPTION",
+            "policy_family": "CONTINUATION_SELECTOR",
             "policy_schema_version": "1.0.0",
             "policy_body_schema_id": "qf-consumption",
             "policy_body_schema_version": "1.0.0",
@@ -393,7 +393,7 @@ def make_mss_event_bundle():
     policy_ref = {
         "policy_id": "mss-consumption-policy",
         "policy_version": "1.0.0",
-        "policy_family": "CONSUMPTION",
+        "policy_family": "CONTINUATION_SELECTOR",
         "content_hash": "a" * 64,
     }
     consumption = make_event("event-mss-consumption", "CONSUMPTION_RECORDED", {
