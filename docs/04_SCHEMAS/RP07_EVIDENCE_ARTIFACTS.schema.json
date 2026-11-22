@@ -167,7 +167,19 @@
           "$ref": "#/$defs/Identifier"
         },
         "policy_family": {
-          "$ref": "#/$defs/Identifier"
+          "type": "string",
+          "enum": [
+            "BREAK_REFERENCE_SELECTOR",
+            "PROTECTED_LEVEL_SELECTOR",
+            "CONTINUATION_SELECTOR",
+            "STRUCTURAL_TRANSITION",
+            "OBSERVABILITY_FLOOR",
+            "SOURCE_ADMISSION",
+            "FRESHNESS",
+            "AVAILABILITY_ASSUMPTION",
+            "CONSUMER_ELIGIBILITY",
+            "SOURCE_REVISION_SELECTION"
+          ]
         },
         "content_hash": {
           "$ref": "#/$defs/Sha256"
@@ -837,14 +849,14 @@
         "calendar_artifact_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/RegistryArtifactReference"
+            "$ref": "#/$defs/CalendarArtifactReference"
           },
           "minItems": 1
         },
         "instrument_specification_artifact_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/RegistryArtifactReference"
+            "$ref": "#/$defs/InstrumentSpecificationArtifactReference"
           },
           "minItems": 1
         },
@@ -1573,6 +1585,9 @@
         },
         "recorded_at": {
           "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "availability_assumption_policy_ref": {
+          "$ref": "#/$defs/PolicyArtifactReference"
         }
       },
       "required": [
@@ -1688,6 +1703,24 @@
                 "const": "CLOSED"
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time",
+              "availability_assumption_policy_ref"
+            ]
           }
         }
       ]
@@ -1924,7 +1957,7 @@
         "source_event_bundle_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/RecordReference"
+            "$ref": "#/$defs/EventBundleReference"
           }
         },
         "requested_market_time_interval": {
@@ -2280,14 +2313,14 @@
         "calendar_artifact_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/RegistryArtifactReference"
+            "$ref": "#/$defs/CalendarArtifactReference"
           },
           "minItems": 1
         },
         "instrument_specification_artifact_refs": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/RegistryArtifactReference"
+            "$ref": "#/$defs/InstrumentSpecificationArtifactReference"
           },
           "minItems": 1
         },
@@ -2714,6 +2747,74 @@
           }
         }
       }
+    },
+    "CalendarArtifactReference": {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "const": "CALENDAR"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "artifact_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "artifact_id",
+        "artifact_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "InstrumentSpecificationArtifactReference": {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "const": "INSTRUMENT_SPECIFICATION"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "artifact_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "artifact_id",
+        "artifact_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "EventBundleReference": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "bundle_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "bundle_id",
+        "bundle_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
     }
   }
 }
