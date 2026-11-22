@@ -1834,10 +1834,24 @@ class CrossRecordResolver:
                     self.add("BOS", "BOS_PROTECTION_UPDATE_IDENTITY_INVALID", "BOS_ROLE",
                              str(envelope.get("event_id", "")), path,
                              "A protection update must change the active ProtectedLevel identity and protection epoch.")
-                self._validate_protected_swing(dataset_id, str(pre_payload.get("instrument", {}).get("instrument_id", "")),
+                new_protected_swing = self._validate_protected_swing(dataset_id, str(pre_payload.get("instrument", {}).get("instrument_id", "")),
                     str(pre_payload.get("timeframe", "")), direction, str(new_id or ""),
                     str(post_payload.get("protection_epoch_id", "")), str(payload.get("evaluation_cutoff", "")),
                     path + "/new_protected_level_id")
+                if new_protected_swing is not None and continuation is not None and break_event is not None:
+                    new_swing_payload = new_protected_swing.get("payload", {})
+                    new_pivot_dt = _parse_utc(new_swing_payload.get("pivot_time"))
+                    continuation_pivot_dt = _parse_utc(swing_payload.get("pivot_time"))
+                    new_confirmation_dt = _parse_utc(new_swing_payload.get("confirmation_time"))
+                    bos_break_close_dt = _parse_utc(break_event.get("payload", {}).get("break_candle_close_time"))
+                    if new_pivot_dt is None or continuation_pivot_dt is None or new_pivot_dt <= continuation_pivot_dt:
+                        self.add("BOS", "BOS_PROTECTION_UPDATE_SWING_NOT_AFTER_CONTINUATION_PIVOT", "SWING_CONFIRMATION",
+                                 str(new_id), path + "/new_protected_level_id",
+                                 "Strengthening protection Swing pivot must be strictly after the continuation pivot.")
+                    if new_confirmation_dt is None or bos_break_close_dt is None or new_confirmation_dt >= bos_break_close_dt:
+                        self.add("BOS", "BOS_PROTECTION_UPDATE_SWING_NOT_CONFIRMED_BEFORE_BREAK", "SWING_CONFIRMATION",
+                                 str(new_id), path + "/new_protected_level_id",
+                                 "Strengthening protection Swing must be confirmed strictly before the BOS break candle closes.")
             else:
                 if new_id is not None or post_payload.get("active_protected_level_id") != previous_id or post_payload.get("protection_epoch_id") != previous_epoch:
                     self.add("BOS", "BOS_NO_UPDATE_CHANGED_PROTECTION", "BOS_ROLE",
