@@ -252,7 +252,7 @@ No later validator may upgrade an earlier failure or blocked prerequisite. A blo
 | Phase 5B-1 ProtectedLevel/pending-evaluation decisions | CONTRACT BASELINE FROZEN; opt-in StructuralTransitionSnapshot shape constraints added; cross-record proof pending |
 | Phase 5B-2 ModelQualification/C1-C2 evidence contract | CONTRACT BASELINE FROZEN; opt-in versioned ModelQualification schema and hash recipe added; semantic evidence-resolution validator pending |
 | Phase 5B-3A Cross-contract field/reference/status freeze | DOCUMENTED / COMMITTED; Windows validation pending |
-| Phase 5B-3B eleven JCS/SHA-256 evidence recipes | CATALOG AND REFERENCE IMPLEMENTATION COMMITTED; 11 domain KAT vectors and 21 authored unit tests; Windows validation pending |
+| Phase 5B-3B eleven JCS/SHA-256 evidence recipes | CATALOG AND REFERENCE IMPLEMENTATION COMMITTED; 11 domain KAT vectors and 22 authored unit tests; Windows validation pending |
 | Phase 5B-3C Evidence artifact schema | 70 definitions / 12 record-family branches / 13 positive fixtures / 28 negative probes authored; Windows validation pending |
 | Primary schema regression baseline after Phase 5B-3 | 103 definitions / 33 positive fixtures / 48 negative probes authored; Windows validation pending |
 | Cross-record semantic resolver for 5A-2/5B evidence | NOT IMPLEMENTED |
