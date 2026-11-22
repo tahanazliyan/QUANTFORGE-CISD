@@ -63,7 +63,7 @@ The Phase 5B-4 suite includes both directions of the scoping rule:
 1. An unrelated ERROR finding must not poison a valid READY Context.
 2. An ERROR finding on the exact referenced Dataset Manifest must make that Context INVALID.
 
-The suite currently contains 47 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
+The suite currently contains 48 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
 
 ## 6. Acceptance boundary
 
