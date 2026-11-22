@@ -210,6 +210,7 @@
 - `docs/04_SCHEMAS/RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4E_CONTEXT_FINDING_SCOPE_AND_STATUS_ISOLATION.md`
+- `docs/04_SCHEMAS/RP07_PHASE_5B4F_QUALIFICATION_TIME_AND_SCOPE_CONFORMANCE.md`
 
 **بسته اعتبارسنجی محلی Phase 5B4:**
 
@@ -220,7 +221,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 & "$Repo\tools\local-validation\Run-Phase5B4ValidationWithClipboard.ps1"
 ```
 
-این Runner ابتدا شاخه `assistant/direct-development` و تمیزبودن Working Tree را کنترل می‌کند؛ سپس Gateهای Phase 5B3 را دوباره اجرا می‌کند که ممکن است شاخه را با Safe Fast-Forward به‌روز کند. پس از آن Branch، HEAD و Working Tree دوباره بررسی می‌شوند و اگر Commit تغییر کرده باشد، Runner از نسخه همگام‌شده خودش دوباره اجرا می‌شود؛ حرکت دوباره شاخه در مرحله Re-entry باعث توقف Fail-Closed خواهد شد. Runner هیچ Push یا عملیات مخرب Git انجام نمی‌دهد. سپس تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۴۸ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود. پس از موفقیت همه Gateها، دو سند کنترل HERMES با Backup و Verification به‌صورت idempotent به‌روزرسانی می‌شوند.
+این Runner ابتدا شاخه `assistant/direct-development` و تمیزبودن Working Tree را کنترل می‌کند؛ سپس Gateهای Phase 5B3 را دوباره اجرا می‌کند که ممکن است شاخه را با Safe Fast-Forward به‌روز کند. پس از آن Branch، HEAD و Working Tree دوباره بررسی می‌شوند و اگر Commit تغییر کرده باشد، Runner از نسخه همگام‌شده خودش دوباره اجرا می‌شود؛ حرکت دوباره شاخه در مرحله Re-entry باعث توقف Fail-Closed خواهد شد. Runner هیچ Push یا عملیات مخرب Git انجام نمی‌دهد. سپس تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۵۴ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود. پس از موفقیت همه Gateها، دو سند کنترل HERMES با Backup و Verification به‌صورت idempotent به‌روزرسانی می‌شوند.
 
 **معیار خروج:** نشانگر `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` و گزارش بدون Error/Blocker برای مسیرهای مثبت. خروجی BLOCKED برای Bundle خالی، رفتار صحیح Fail-Closed محسوب می‌شود.
 
@@ -255,6 +256,7 @@ QUANTFORGE-CISD/
 │   │   ├── RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md
 │   │   ├── RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md
 │   │   ├── RP07_PHASE_5B4E_CONTEXT_FINDING_SCOPE_AND_STATUS_ISOLATION.md
+│   │   ├── RP07_PHASE_5B4F_QUALIFICATION_TIME_AND_SCOPE_CONFORMANCE.md
 │   │   ├── CISD_EVENT_INVARIANTS.md
 │   │   └── RP07_PHASE_* contracts and decisions
 │   ├── 08_VALIDATION/                             [EXISTS]
