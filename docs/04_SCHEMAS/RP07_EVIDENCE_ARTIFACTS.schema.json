@@ -169,16 +169,17 @@
         "policy_family": {
           "type": "string",
           "enum": [
-            "BREAK_REFERENCE_SELECTOR",
-            "PROTECTED_LEVEL_SELECTOR",
-            "CONTINUATION_SELECTOR",
-            "STRUCTURAL_TRANSITION",
-            "OBSERVABILITY_FLOOR",
-            "SOURCE_ADMISSION",
-            "FRESHNESS",
             "AVAILABILITY_ASSUMPTION",
+            "BREAK_REFERENCE_SELECTOR",
             "CONSUMER_ELIGIBILITY",
-            "SOURCE_REVISION_SELECTION"
+            "CONTINUATION_SELECTOR",
+            "FRESHNESS",
+            "MODEL_QUALIFICATION",
+            "OBSERVABILITY_FLOOR",
+            "PROTECTED_LEVEL_SELECTOR",
+            "SOURCE_ADMISSION",
+            "SOURCE_REVISION_SELECTION",
+            "STRUCTURAL_TRANSITION"
           ]
         },
         "content_hash": {
@@ -730,16 +731,17 @@
         "policy_family": {
           "type": "string",
           "enum": [
-            "BREAK_REFERENCE_SELECTOR",
-            "PROTECTED_LEVEL_SELECTOR",
-            "CONTINUATION_SELECTOR",
-            "STRUCTURAL_TRANSITION",
-            "OBSERVABILITY_FLOOR",
-            "SOURCE_ADMISSION",
-            "FRESHNESS",
             "AVAILABILITY_ASSUMPTION",
+            "BREAK_REFERENCE_SELECTOR",
             "CONSUMER_ELIGIBILITY",
-            "SOURCE_REVISION_SELECTION"
+            "CONTINUATION_SELECTOR",
+            "FRESHNESS",
+            "MODEL_QUALIFICATION",
+            "OBSERVABILITY_FLOOR",
+            "PROTECTED_LEVEL_SELECTOR",
+            "SOURCE_ADMISSION",
+            "SOURCE_REVISION_SELECTION",
+            "STRUCTURAL_TRANSITION"
           ]
         },
         "policy_schema_version": {
