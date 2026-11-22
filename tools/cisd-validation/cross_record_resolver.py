@@ -537,6 +537,12 @@ class CrossRecordResolver:
             self._resolve_registry_list(manifest.get("instrument_specification_artifact_refs", []), base + "/instrument_specification_artifact_refs")
             self._validate_policy_effective(manifest.get("availability_basis_policy_ref", {}), manifest.get("evaluation_cutoff", ""), base + "/availability_basis_policy_ref")
             self._validate_policy_effective(manifest.get("source_revision_selection_policy_ref", {}), manifest.get("evaluation_cutoff", ""), base + "/source_revision_selection_policy_ref")
+            if manifest.get("availability_basis_policy_ref", {}).get("policy_family") != "AVAILABILITY_ASSUMPTION":
+                self.add("DATASET", "MANIFEST_AVAILABILITY_POLICY_FAMILY_INVALID", "DATASET_MANIFEST", manifest_id,
+                         base + "/availability_basis_policy_ref", "Manifest requires an AVAILABILITY_ASSUMPTION policy.")
+            if manifest.get("source_revision_selection_policy_ref", {}).get("policy_family") != "SOURCE_REVISION_SELECTION":
+                self.add("DATASET", "MANIFEST_REVISION_POLICY_FAMILY_INVALID", "DATASET_MANIFEST", manifest_id,
+                         base + "/source_revision_selection_policy_ref", "Manifest requires a SOURCE_REVISION_SELECTION policy.")
             self.resolve("COVERAGE_LEDGER", str(manifest.get("coverage_ledger_ref", {}).get("ledger_id", "")),
                          str(manifest.get("coverage_ledger_ref", {}).get("ledger_version", "")),
                          str(manifest.get("coverage_ledger_ref", {}).get("content_hash", "")),
@@ -715,7 +721,16 @@ class CrossRecordResolver:
         profile = self.resolve_profile_reference(profile_ref, path + "/source_capability_profile_ref")
         self.resolve_registry_reference(admission.get("calendar_artifact_ref", {}), path + "/calendar_artifact_ref")
         self.resolve_registry_reference(admission.get("instrument_specification_artifact_ref", {}), path + "/instrument_specification_artifact_ref")
-        self.resolve_policy_reference(admission.get("source_admission_policy_ref", {}), path + "/source_admission_policy_ref")
+        self._validate_policy_effective(admission.get("source_admission_policy_ref", {}), admission.get("evaluation_cutoff", ""), path + "/source_admission_policy_ref")
+        if admission.get("source_admission_policy_ref", {}).get("policy_family") != "SOURCE_ADMISSION":
+            self.add("SOURCE", "SOURCE_ADMISSION_POLICY_FAMILY_INVALID", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                     path + "/source_admission_policy_ref", "Source admission requires a SOURCE_ADMISSION policy.")
+        if admission.get("calendar_artifact_ref") != entry.get("calendar_artifact_ref"):
+            self.add("SOURCE", "ADMISSION_CALENDAR_REFERENCE_MISMATCH", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                     path + "/calendar_artifact_ref", "Admission and selected revision must use the same exact Calendar Artifact.")
+        if admission.get("instrument_specification_artifact_ref") != entry.get("instrument_specification_artifact_ref"):
+            self.add("SOURCE", "ADMISSION_INSTRUMENT_SPEC_REFERENCE_MISMATCH", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
+                     path + "/instrument_specification_artifact_ref", "Admission and selected revision must use the same exact Instrument Specification.")
         if profile is not None:
             if profile.get("source_feed_id") != admission.get("source_feed_id"):
                 self.add("SOURCE", "CAPABILITY_PROFILE_SCOPE_MISMATCH", "SOURCE_CAPABILITY_PROFILE",
@@ -832,6 +847,7 @@ class CrossRecordResolver:
         elif basis == "SIMULATED_BAR_CLOSE":
             policy_ref = admission.get("availability_assumption_policy_ref", {})
             policy = self.resolve_policy_reference(policy_ref, path + "/availability_assumption_policy_ref")
+            self._validate_policy_effective(policy_ref, admission.get("evaluation_cutoff", ""), path + "/availability_assumption_policy_ref")
             if policy_ref.get("policy_family") != "AVAILABILITY_ASSUMPTION":
                 self.add("SOURCE", "AVAILABILITY_ASSUMPTION_POLICY_FAMILY_INVALID", "SOURCE_ADMISSION_ASSESSMENT", assessment_id,
                          path + "/availability_assumption_policy_ref", "SIMULATED_BAR_CLOSE requires an AVAILABILITY_ASSUMPTION policy.")
