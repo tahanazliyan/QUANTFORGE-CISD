@@ -346,15 +346,17 @@ def make_mss_event_bundle():
     })
     swing_high = make_event("event-swing-high", "SWING_CONFIRMATION", {
         "swing_id": "swing-high-1", "swing_type": "SWING_HIGH", "instrument": instrument, "timeframe": "H1",
+        "pivot_time": "2026-11-22T07:00:00Z", "confirmation_time": "2026-11-22T07:15:00Z",
     })
     swing_low = make_event("event-swing-low", "SWING_CONFIRMATION", {
         "swing_id": "swing-low-1", "swing_type": "SWING_LOW", "instrument": instrument, "timeframe": "H1",
+        "pivot_time": "2026-11-22T08:00:00Z", "confirmation_time": "2026-11-22T08:15:00Z",
     })
     structural_break = make_event("event-break", "STRUCTURAL_BREAK", {
         "structural_break_id": "break-1", "instrument": instrument, "timeframe": "H1",
         "break_direction": "BULLISH", "source_level_id": "swing-high-1",
         "source_swing_id": "swing-high-1", "source_level_type": "SWING_HIGH",
-        "break_candle_revision_id": "candle-break-1",
+        "break_candle_revision_id": "candle-break-1", "break_candle_close_time": "2026-11-22T08:30:00Z",
     })
     candidate = make_event("event-candidate", "MSS_CANDIDATE", {
         "mss_candidate_id": "mss-candidate-1", "direction": "BULLISH",
