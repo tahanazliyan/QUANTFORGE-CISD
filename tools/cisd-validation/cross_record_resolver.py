@@ -1707,7 +1707,9 @@ class CrossRecordResolver:
             pre_event, pre_payload = pre
             post_event, post_payload = post
             self._event_available_by(pre_event, str(payload.get("evaluation_cutoff", "")), path + "/pre_transition_snapshot_id")
-            if _parse_utc(pre_payload.get("evaluation_cutoff")) is None or _parse_utc(pre_payload.get("evaluation_cutoff")) > _parse_utc(payload.get("evaluation_cutoff")):
+            pre_snapshot_cutoff_dt = _parse_utc(pre_payload.get("evaluation_cutoff"))
+            bos_cutoff_dt = _parse_utc(payload.get("evaluation_cutoff"))
+            if pre_snapshot_cutoff_dt is None or bos_cutoff_dt is None or pre_snapshot_cutoff_dt > bos_cutoff_dt:
                 self.add("BOS", "BOS_PRE_SNAPSHOT_AFTER_CUTOFF", "STRUCTURAL_TRANSITION_SNAPSHOT",
                          str(payload.get("pre_transition_snapshot_id", "")), path + "/pre_transition_snapshot_id",
                          "Pre-BOS snapshot evaluation cutoff cannot be later than the BOS cutoff.")
