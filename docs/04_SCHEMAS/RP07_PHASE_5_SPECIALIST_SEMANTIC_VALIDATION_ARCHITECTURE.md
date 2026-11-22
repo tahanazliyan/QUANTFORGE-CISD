@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-5-SPECIALIST-SEMANTIC-ARCH-001`
 - Version: 0.1.0
-- Status: ARCHITECTURE BASELINE DECIDED / IMPLEMENTATION NOT STARTED
+- Status: ARCHITECTURE BASELINE DECIDED / TRACEABILITY AUDIT AUTHORED / SPECIALIST IMPLEMENTATION NOT STARTED
 - Branch: `assistant/direct-development`
 - Date: 2026-11-21
 - Dependencies: RP-01 through RP-06 canonical decision records; RP-07 Phases 1–4F
@@ -328,12 +328,14 @@ Phase 5 does not authorize:
 - MQL5 EA implementation, Strategy Tester claims, broker connectivity or order execution;
 - live trading, AutoTrading, capital allocation or production deployment.
 
-## 11. Initial status
+## 11. Current status — 2026-11-22
 
 - RP-07 Phase 5 architecture: DECIDED / DOCUMENTED.
-- Phase 5A: NOT_STARTED.
-- RP-01 through RP-06 specialist implementation: NOT_STARTED.
-- Existing Phase 4E/4F gates: retain their independently reported PASS status.
+- Phase 5A traceability baseline: AUTHORED; 52 RP-01..RP-06 invariants and 12 explicitly cross-linked evidence gaps are recorded.
+- Phase 5A automated traceability audit: IMPLEMENTED / TARGET-WINDOWS EXECUTION PENDING; do not mark the Phase 5A exit checkbox complete until the local audit runner passes.
+- Phase 4E/4F: locally validated; see the Phase 5A matrix execution inventory for exact user-reported counts and scope.
+- Phase 5B3/5B4/5B5: locally validated for their declared schema/hash, generic cross-record and C1/C2 fixture scopes; none is a substitute for RP specialist semantic validation.
+- RP-01 through RP-06 specialist implementation: NOT STARTED.
 - Existing legacy reference model: PRESERVED / OUTSIDE RP SPECIALIST SCOPE.
 - `main`: UNCHANGED.
 - Live trading authorization: NOT_GRANTED.
