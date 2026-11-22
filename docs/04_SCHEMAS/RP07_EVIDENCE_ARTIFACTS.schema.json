@@ -1503,7 +1503,7 @@
           ]
         },
         "synchronization_assessment_ref": {
-          "$ref": "#/$defs/RecordReference"
+          "$ref": "#/$defs/SynchronizationRecordReference"
         },
         "evaluation_cutoff": {
           "$ref": "#/$defs/CanonicalUtcTimestamp"
@@ -3313,6 +3313,22 @@
           "$ref": "#/$defs/DomainEventReference"
         }
       ]
+    },
+    "SynchronizationRecordReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_SYNCHRONIZATION_ASSESSMENT"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
     }
   }
 }
