@@ -2004,6 +2004,12 @@ class CrossRecordResolver:
 
             consumer_available_text = str(consumer.get("envelope", {}).get("availability_time", "") or "")
             consumer_available = _parse_utc(consumer_available_text)
+            if expected_type == "STRUCTURAL_BREAK":
+                break_close_dt = _parse_utc(consumer_payload.get("break_candle_close_time"))
+                if consumer_available is None or break_close_dt is None or consumer_available < break_close_dt:
+                    self.add("CONSUMPTION", "RAW_BREAK_AVAILABLE_BEFORE_BAR_CLOSE", "STRUCTURAL_BREAK",
+                             consumer_id, path + "/consuming_event_id",
+                             "A StructuralBreak cannot become available before its exact break candle has closed.")
             consumption_available = _parse_utc(envelope.get("availability_time"))
             if (consumer_available is None or consumption_available is None
                 or consumption_available < consumer_available):
