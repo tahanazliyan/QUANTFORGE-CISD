@@ -88,9 +88,11 @@
 | RP-07 Phase 4E | اعتبارسنجی معنایی بین رکوردها | <strong>Implemented and locally validated</strong> |
 | RP-07 Phase 4F | JCS و بررسی هویت Canonical Event | <strong>Implemented and locally validated</strong> |
 | RP-07 Phase 5A | ماتریس ردیابی Invariantها و ممیزی Registry/Dataset | <strong>Contract/audit baseline established</strong> |
-| RP-07 Phase 5A-2a…2e | Registry، Manifest، Source Admission، Context Resolver و Evidence Reconciliation | <strong>Contracts documented; integration/implementation pending</strong> |
-| RP-07 Phase 5B-1/2 | هویت Protected Level، Pending Evaluation و قرارداد C1/C2 | <strong>Decisions documented; schema/validator integration pending</strong> |
-| RP-07 Phase 5B-3 | Freeze بین قراردادها، Hash Recipes و Schema Integration | <strong>Next</strong> |
+| RP-07 Phase 5A-2a…2e | Registry، Manifest، Source Admission، Context Resolver و Evidence Reconciliation | <strong>Contracts frozen; Phase 5B-3 evidence schema integration in progress</strong> |
+| RP-07 Phase 5B-1/2 | هویت Protected Level، Pending Evaluation و قرارداد C1/C2 | <strong>Decisions frozen; opt-in schema integration authored; semantic validator pending</strong> |
+| RP-07 Phase 5B-3A | Freeze واژگان، Typed Referenceها و مرز سازگاری | <strong>Contract frozen</strong> |
+| RP-07 Phase 5B-3B | یازده Hash Recipe مستقل JCS/SHA-256 و Known-Answer Vectors | <strong>Catalog, implementation and tests authored; Windows validation pending</strong> |
+| RP-07 Phase 5B-3C | Evidence Schema مستقل و توسعه سازگار ModelQualification/Snapshot | <strong>Schema and fixtures authored; Windows validation pending</strong> |
 | RP-07 Specialist Validators | اعتبارسنج‌های تخصصی مستقل برای RP-01 تا RP-06 | Planned |
 | Deterministic CISD Reference Model | اجرای کامل قواعد و Replay در مدل مرجع | In progress / scope expansion required |
 | MT5 Data Adapter & EA | استخراج کنترل‌شده داده و پیاده‌سازی ماژولار Expert Advisor | Planned |
@@ -102,12 +104,12 @@
 
 ## 6. وضعیت فعلی پروژه — Snapshot
 
-**آخرین اعتبارسنجی محلی گزارش‌شده:** 2026-11-22  
-**شاخه توسعه:** `assistant/direct-development`  
-**Commit همگام‌شده:** `e89c7217a03bfa16c41c7ff446c7fab8d4ed543c`  
-**Working Tree در گزارش محلی:** `CLEAN`
+**آخرین اعتبارسنجی محلی تأییدشده:** 2026-11-22  
+**Commit محلی در آخرین گزارش کاربر:** `e89c7217a03bfa16c41c7ff446c7fab8d4ed543c` — Working Tree: `CLEAN`  
+**آخرین Commit فعلی GitHub شاخه توسعه:** `3c434c85c1df4bd98c3b248db48147de5f05faa4`  
+**وضعیت همگام‌سازی:** نسخه محلی هنوز Phase 5B-3 را دریافت نکرده؛ اجرای Windows بسته جدید در انتظار است.
 
-### شواهد اجرای موفق روی Windows
+### آخرین شواهد اجرای موفق روی Windows (پیش از بسته Phase 5B-3)
 
 | کنترل | نتیجه ثبت‌شده |
 |---|---|
@@ -126,8 +128,8 @@
 
 - تکمیل اعتبارسنجی تخصصی تمام Invariantهای RP-01 تا RP-06؛
 - کامل‌بودن تاریخی داده‌های کارگزار یا اثبات Finality آن‌ها؛
-- اجرای کامل Hash Recipeهای Registry و Dataset Manifest؛
-- تکمیل Schema و Validatorهای Phase 5؛
+- اعتبارسنجی محلی Schemaهای جدید 5B-3 و یازده Hash Recipe افزوده‌شده؛
+- اجرای Cross-Record Resolver و Semantic Validatorهای تخصصی Phase 5؛
 - کامپایل نهایی EA در MetaEditor؛
 - صحت عملکرد در Strategy Tester یا حساب Demo؛
 - سودآوری، پایداری آماری یا آمادگی معامله زنده.
@@ -140,9 +142,11 @@
 - [x] تست‌های Phase 4E و Semantic Bundle
 - [x] تست‌های Phase 4F و Identity Bundle
 - [x] مستندسازی تصمیم‌های Phase 5A-2 و Phase 5B-1/2
-- [ ] Freeze نام فیلدها، Typed Referenceها و Statusها در Phase 5B-3
-- [ ] تعریف و آزمون Hash Recipeهای مستقل برای Artifactها و رکوردها
-- [ ] ادغام Schemaهای جدید Draft 2020-12
+- [x] Freeze نام فیلدها، Typed Referenceها و Statusها در Phase 5B-3A
+- [x] تعریف یازده Hash Recipe و بردارهای Domain-Separation در Phase 5B-3B
+- [x] افزودن پیاده‌سازی اولیه Hash و ۲۱ تست نوشته‌شده
+- [x] ادغام Schema مستقل Evidence و توسعه سازگار ModelQualification در Phase 5B-3C
+- [ ] اجرای اعتبارسنجی محلی Windows برای بسته Phase 5B-3
 - [ ] تکمیل Semantic Validatorهای تخصصی RP-01 تا RP-06
 - [ ] تکمیل و ارزیابی مستقل مدل مرجع
 - [ ] ساخت Adapter داده MT5 با شواهد کافی درباره پوشش و زمان
@@ -152,21 +156,21 @@
 - [ ] بررسی نهایی امنیت و ریسک
 - [ ] مجوز صریح مالک برای هرگونه معامله زنده
 
-## 7. گام توسعه بعدی: RP-07 Phase 5B-3
+## 7. گام فعلی: اعتبارسنجی RP-07 Phase 5B-3
 
 **عنوان:** Cross-Contract Freeze, Hash Recipes and Draft 2020-12 Schema Integration
 
-دامنه کار بعدی:
+قراردادها، Hash Recipeها، Schemaهای اولیه و Fixtureها در شاخه توسعه ثبت شده‌اند؛ هنوز اجرای محلی روی Windows برای آن‌ها تأیید نشده است. دستور یکپارچه اعتبارسنجی:
 
 1. یکسان‌سازی و Freeze نام دقیق Propertyها، Typed Referenceها، Scope Keyها و Status Vocabulary در قراردادهای Phase 5A-2a تا 5A-2e و Phase 5B-1/2.
-2. تعریف Projectionهای مستقل و نسخه‌بندی‌شده JCS/SHA-256 برای Registry Artifact، Dataset Manifest/Index/Ledger، Source Observation/Admission/Synchronization، Validation Context و ModelQualification.
-3. تهیه Known-Answer Vector برای اطمینان از بازتولید دقیق Hashها.
-4. ادغام Schemaهای بسته و Draft 2020-12 برای Registry، Manifest، Source Evidence، Context و توسعه سازگار ModelQualification.
-5. تقویت Invariantهای StructuralTransitionSnapshot، BOS، MSS و Consumption بر اساس تصمیم ProtectedLevel و Pending Evaluation.
-6. حفظ سازگاری Root Union و رکوردهای قدیمی؛ ایجاد Event Type جدید فقط در صورت اثبات نیاز فنی.
-7. افزودن Fixture و Validation Gateهای قطعی قبل از شروع پیاده‌سازی تخصصی RP-01.
+3. تعریف Projectionهای مستقل و نسخه‌بندی‌شده JCS/SHA-256 برای Registry Artifact، Dataset Manifest/Index/Ledger، Source Observation/Admission/Synchronization، Validation Context و ModelQualification.
+4. تهیه Known-Answer Vector برای اطمینان از بازتولید دقیق Hashها.
+5. ادغام Schemaهای بسته و Draft 2020-12 برای Registry، Manifest، Source Evidence، Context و توسعه سازگار ModelQualification.
+6. تقویت Invariantهای StructuralTransitionSnapshot، BOS، MSS و Consumption بر اساس تصمیم ProtectedLevel و Pending Evaluation.
+7. حفظ سازگاری Root Union و رکوردهای قدیمی؛ ایجاد Event Type جدید فقط در صورت اثبات نیاز فنی.
+8. افزودن Fixture و Validation Gateهای قطعی قبل از شروع پیاده‌سازی تخصصی RP-01.
 
-**معیار خروج:** قراردادهای متقاطع بدون تناقض، Hash Recipeهای قابل بازتولید، Schemaهای معتبر و Fixtureهای مثبت/منفی؛ سپس آغاز مرحله‌ای Specialist Validatorها.
+**معیار خروج Phase 5B-3:** پاس‌شدن گزارش Windows برای Primary Schema، Phase 4E/4F، Evidence Schema و Hash Tests؛ سپس تکمیل Resolver معنایی و آغاز مرحله‌ای Specialist Validatorها.
 
 ## 8. ساختار فعلی مخزن و جهت توسعه آن
 
@@ -189,6 +193,9 @@ QUANTFORGE-CISD/
 │   ├── 04_REQUIREMENTS/                           [EXISTS]
 │   ├── 04_SCHEMAS/                                [EXISTS]
 │   │   ├── CISD_EVENT_CONTRACTS.schema.json
+│   │   ├── RP07_EVIDENCE_ARTIFACTS.schema.json
+│   │   ├── RP07_PHASE_5B3_CROSS_CONTRACT_FREEZE_AND_SCHEMA_INTEGRATION_DECISIONS.md
+│   │   ├── RP07_PHASE_5B3B_CANONICAL_HASH_RECIPE_CATALOG.md
 │   │   ├── CISD_EVENT_INVARIANTS.md
 │   │   └── RP07_PHASE_* contracts and decisions
 │   ├── 08_VALIDATION/                             [EXISTS]
@@ -205,11 +212,14 @@ QUANTFORGE-CISD/
 │   │   ├── validate_schema.py
 │   │   ├── validate_semantics.py
 │   │   ├── validate_identity.py
+│   │   ├── validate_evidence_schema.py
+│   │   ├── evidence_hash_contract.py
 │   │   └── tests and smoke bundles
 │   └── local-validation/                          [EXISTS]
 │       ├── Sync-Repository.ps1
 │       ├── Run-LocalValidation.ps1
-│       └── Run-Phase4FIdentityValidationWithClipboard.ps1
+│       ├── Run-Phase4FIdentityValidationWithClipboard.ps1
+│       └── Run-Phase5B3ValidationWithClipboard.ps1
 ├── src/                                           [PLANNED]
 │   ├── MQL5/                                      [PLANNED]
 │   ├── adapters/                                  [PLANNED]
@@ -333,6 +343,9 @@ QUANTFORGE-CISD/
 | [RP-07 Schema Gap Analysis](docs/04_SCHEMAS/RP07_SCHEMA_GAP_ANALYSIS.md) | شکاف‌های قرارداد و Schema |
 | [RP-07 Phase 5 Specialist Architecture](docs/04_SCHEMAS/RP07_PHASE_5_SPECIALIST_SEMANTIC_VALIDATION_ARCHITECTURE.md) | معماری اعتبارسنج‌های تخصصی |
 | [Phase 5A Invariant Traceability Matrix](docs/08_VALIDATION/RP07_PHASE_5A_INVARIANT_TRACEABILITY_MATRIX.md) | ردیابی Invariantها |
+| [Phase 5B-3 Cross-Contract Freeze](docs/04_SCHEMAS/RP07_PHASE_5B3_CROSS_CONTRACT_FREEZE_AND_SCHEMA_INTEGRATION_DECISIONS.md) | واژگان، ارجاع‌ها و سازگاری قراردادهای جدید |
+| [Phase 5B-3B Hash Recipe Catalog](docs/04_SCHEMAS/RP07_PHASE_5B3B_CANONICAL_HASH_RECIPE_CATALOG.md) | Projectionهای مستقل JCS/SHA-256 |
+| [RP-07 Evidence Artifact Schema](docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json) | Schema مستقل رکوردهای شواهد و Context |
 | [Local Validation Guide](docs/08_VALIDATION/LOCAL_VALIDATION_BRIDGE.md) | اجرای اعتبارسنجی محلی |
 | [Local Control Center Requirements](docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md) | نیازمندی‌های مرکز کنترل محلی |
 | [Future System Vision](docs/assets/QUANTFORGE_FUTURE_SYSTEM_VISION.svg) | تصویر مفهومی معماری هدف |
