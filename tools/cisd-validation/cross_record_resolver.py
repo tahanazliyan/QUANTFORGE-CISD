@@ -958,6 +958,228 @@ class CrossRecordResolver:
                     self._validate_admission_record(admission, manifest, index_record, scope, entry,
                         f"/source_admission_assessments/{admission.get('assessment_id', '')}")
 
+    def _resolve_context_component(self, reference: dict[str, Any], dataset_lineage_id: str, path: str) -> dict[str, Any] | None:
+        if "artifact_type" in reference:
+            return self.resolve_registry_reference(reference, path)
+        if "policy_id" in reference:
+            return self.resolve_policy_reference(reference, path)
+        if "manifest_id" in reference:
+            return self.resolve("DATASET_MANIFEST", str(reference.get("manifest_id", "")),
+                                str(reference.get("manifest_version", "")), str(reference.get("content_hash", "")), path)
+        if "index_id" in reference:
+            return self.resolve("SOURCE_REVISION_INDEX", str(reference.get("index_id", "")),
+                                str(reference.get("index_version", "")), str(reference.get("content_hash", "")), path)
+        if "ledger_id" in reference:
+            return self.resolve("COVERAGE_LEDGER", str(reference.get("ledger_id", "")),
+                                str(reference.get("ledger_version", "")), str(reference.get("content_hash", "")), path)
+        if "profile_id" in reference:
+            return self.resolve_profile_reference(reference, path)
+        if "record_type" in reference and "hash_recipe_version" in reference:
+            return self.resolve_content_reference(reference, path)
+        if "record_type" in reference and "record_id" in reference:
+            return self.resolve_event_reference(reference, dataset_lineage_id, exact_event_id=True, path=path)
+        self.add("CONTEXT", "CONTEXT_COMPONENT_REFERENCE_TYPE_UNSUPPORTED", "validation_contexts", "", path,
+                 "Context component reference does not match any approved typed reference family.", "BLOCKER")
+        return None
+
+    def _reference_set(self, values: list[dict[str, Any]]) -> set[str]:
+        return {_canonical(item) for item in values}
+
+    def validate_contexts(self) -> None:
+        for context_position, context in enumerate(self.bundle.get("validation_contexts", [])):
+            if not isinstance(context, dict):
+                continue
+            context_identity = _record_identity("validation_contexts", context)
+            if self.index.get(context_identity) is not context:
+                continue
+            context_id = str(context.get("context_id", ""))
+            base = f"/validation_contexts/{context_position}"
+            request_id = str(context.get("context_request_id", ""))
+            request = self.resolve("VALIDATION_CONTEXT_REQUEST", request_id, "", None, base + "/context_request_id")
+            if request is None:
+                continue
+            request_manifest_ref = request.get("dataset_manifest_ref", {})
+            context_manifest_ref = context.get("dataset_manifest_ref", {})
+            if request_manifest_ref != context_manifest_ref:
+                self.add("CONTEXT", "CONTEXT_REQUEST_MANIFEST_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/dataset_manifest_ref", "Context and request must reference the exact same manifest identity/version/hash.")
+            manifest = self.resolve("DATASET_MANIFEST", str(context_manifest_ref.get("manifest_id", "")),
+                                    str(context_manifest_ref.get("manifest_version", "")),
+                                    str(context_manifest_ref.get("content_hash", "")), base + "/dataset_manifest_ref")
+            if manifest is None:
+                continue
+            exact_fields = (
+                "dataset_lineage_id", "replay_mode", "evaluation_cutoff", "requested_scopes",
+                "specialist_id", "consumer_profile_id", "required_invariant_ids",
+            )
+            for field in exact_fields:
+                if context.get(field) != request.get(field):
+                    self.add("CONTEXT", "CONTEXT_REQUEST_FIELD_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                             base + "/" + field, f"Context field {field} differs from its immutable request.")
+            if context.get("resolver_version") != request.get("resolver_version"):
+                self.add("CONTEXT", "CONTEXT_RESOLVER_VERSION_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/resolver_version", "Context resolver version differs from its immutable request.")
+            if context.get("dataset_lineage_id") != manifest.get("dataset_lineage_id") or request.get("dataset_lineage_id") != manifest.get("dataset_lineage_id"):
+                self.add("CONTEXT", "CONTEXT_DATASET_LINEAGE_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/dataset_lineage_id", "Request, Context and Dataset Manifest lineage IDs must be identical.")
+            if context.get("lineage_mode") != manifest.get("lineage_mode"):
+                self.add("CONTEXT", "CONTEXT_LINEAGE_MODE_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/lineage_mode", "Context lineage_mode differs from its exact Dataset Manifest.")
+            if context.get("replay_mode") != manifest.get("lineage_mode"):
+                self.add("CONTEXT", "CONTEXT_REPLAY_LINEAGE_MODE_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/replay_mode", "Replay mode must match the Dataset Manifest lineage mode.")
+            if context.get("evaluation_cutoff") != manifest.get("evaluation_cutoff"):
+                self.add("CONTEXT", "CONTEXT_MANIFEST_CUTOFF_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/evaluation_cutoff", "Context cutoff differs from the exact Dataset Manifest cutoff.")
+
+            requested_scope_keys = {_canonical(item) for item in request.get("requested_scopes", [])}
+            manifest_scope_keys = {
+                _canonical({key: scope.get(key) for key in (
+                    "source_feed_id", "instrument_id", "timeframe", "market_time_start",
+                    "market_time_end", "interval_convention"
+                )}) for scope in manifest.get("coverage_scopes", [])
+            }
+            if not requested_scope_keys.issubset(manifest_scope_keys):
+                self.add("CONTEXT", "REQUESTED_SCOPE_NOT_IN_MANIFEST", "VALIDATION_CONTEXT_REQUEST", request_id,
+                         base + "/requested_scopes", "Every requested scope must be wholly represented by an exact Manifest CoverageScope.")
+            interval = request.get("requested_market_time_interval", {})
+            interval_start = _parse_utc(interval.get("market_time_start"))
+            interval_end = _parse_utc(interval.get("market_time_end"))
+            for scope in request.get("requested_scopes", []):
+                start = _parse_utc(scope.get("market_time_start"))
+                end = _parse_utc(scope.get("market_time_end"))
+                if None in (start, end, interval_start, interval_end) or start < interval_start or end > interval_end:
+                    self.add("CONTEXT", "REQUESTED_SCOPE_OUTSIDE_MARKET_INTERVAL", "VALIDATION_CONTEXT_REQUEST", request_id,
+                             base + "/requested_market_time_interval", "Requested market-time interval must contain every requested scope.")
+                    break
+
+            index_ref = manifest.get("source_revision_index_ref", {})
+            if context.get("source_revision_index_ref") != index_ref:
+                self.add("CONTEXT", "CONTEXT_REVISION_INDEX_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/source_revision_index_ref", "Context must reference the exact Manifest Source Revision Index.")
+            expected_ledger_refs = [scope.get("coverage_ledger_ref", {}) for scope in manifest.get("coverage_scopes", [])]
+            if self._reference_set(context.get("coverage_ledger_refs", [])) != self._reference_set(expected_ledger_refs):
+                self.add("CONTEXT", "CONTEXT_COVERAGE_LEDGER_SET_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/coverage_ledger_refs", "Context Coverage Ledger references must exactly match Manifest scope ledgers.")
+            expected_registry_refs = list(manifest.get("calendar_artifact_refs", [])) + list(manifest.get("instrument_specification_artifact_refs", []))
+            for scope in manifest.get("coverage_scopes", []):
+                expected_registry_refs.extend(scope.get("calendar_artifact_refs", []))
+                expected_registry_refs.extend(scope.get("instrument_specification_artifact_refs", []))
+            expected_registry_set = self._reference_set(expected_registry_refs)
+            context_registry_set = self._reference_set(context.get("resolved_registry_artifact_refs", []))
+            if not expected_registry_set.issubset(context_registry_set):
+                self.add("CONTEXT", "CONTEXT_REGISTRY_SET_INCOMPLETE", "VALIDATION_CONTEXT", context_id,
+                         base + "/resolved_registry_artifact_refs", "Context omits one or more Registry Artifacts required by the exact Manifest scopes.")
+            for ref_position, reference in enumerate(context.get("resolved_registry_artifact_refs", [])):
+                self.resolve_registry_reference(reference, f"{base}/resolved_registry_artifact_refs/{ref_position}")
+
+            required_policies = list(request.get("required_policy_refs", [])) + [
+                manifest.get("availability_basis_policy_ref", {}), manifest.get("source_revision_selection_policy_ref", {})
+            ]
+            context_policy_set = self._reference_set(context.get("resolved_policy_refs", []))
+            if not self._reference_set(required_policies).issubset(context_policy_set):
+                self.add("CONTEXT", "CONTEXT_POLICY_SET_INCOMPLETE", "VALIDATION_CONTEXT", context_id,
+                         base + "/resolved_policy_refs", "Context omits one or more required exact Policy Artifacts.")
+            for policy_position, reference in enumerate(context.get("resolved_policy_refs", [])):
+                self._validate_policy_effective(reference, context.get("evaluation_cutoff", ""),
+                                                f"{base}/resolved_policy_refs/{policy_position}")
+
+            for reference in request.get("required_contract_refs", []):
+                self.add("CONTEXT", "CONTRACT_REFERENCE_CATALOG_UNAVAILABLE", "VALIDATION_CONTEXT_REQUEST", request_id,
+                         base + "/required_contract_refs",
+                         "Phase 5B-3 defines ContractReference but no immutable Contract Artifact family/catalog exists yet.", "BLOCKER")
+            for reference in request.get("source_event_bundle_refs", []):
+                self.add("CONTEXT", "SOURCE_EVENT_BUNDLE_CATALOG_UNAVAILABLE", "VALIDATION_CONTEXT_REQUEST", request_id,
+                         base + "/source_event_bundle_refs",
+                         "Source event bundle identity/hash is declared but no bundle-content registry or hash recipe is available to resolve it.", "BLOCKER")
+
+            expected_sync_refs = manifest.get("synchronization_evidence_refs", [])
+            if self._reference_set(context.get("source_synchronization_evidence_refs", [])) != self._reference_set(expected_sync_refs):
+                self.add("CONTEXT", "CONTEXT_SYNCHRONIZATION_SET_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/source_synchronization_evidence_refs", "Context synchronization evidence must exactly match Manifest synchronization evidence.")
+            for ref_position, reference in enumerate(context.get("source_synchronization_evidence_refs", [])):
+                self.resolve_content_reference(reference, f"{base}/source_synchronization_evidence_refs/{ref_position}")
+
+            expected_admission_refs = []
+            index_record = self.resolve("SOURCE_REVISION_INDEX", str(index_ref.get("index_id", "")),
+                                        str(index_ref.get("index_version", "")), str(index_ref.get("content_hash", "")),
+                                        base + "/source_revision_index_ref")
+            if index_record is not None:
+                expected_admission_refs = [
+                    entry.get("source_admission_ref") for entry in index_record.get("entries", [])
+                    if entry.get("selection_disposition") == "SELECTED" and entry.get("source_admission_ref")
+                ]
+            if not self._reference_set(expected_admission_refs).issubset(self._reference_set(context.get("source_admission_evidence_refs", []))):
+                self.add("CONTEXT", "CONTEXT_ADMISSION_SET_INCOMPLETE", "VALIDATION_CONTEXT", context_id,
+                         base + "/source_admission_evidence_refs", "Context omits one or more selected revision admission assessments.")
+            for ref_position, reference in enumerate(context.get("source_admission_evidence_refs", [])):
+                self.resolve_content_reference(reference, f"{base}/source_admission_evidence_refs/{ref_position}")
+
+            for ref_position, reference in enumerate(context.get("rp06_evidence_refs", [])):
+                self.resolve_event_reference(reference, str(context.get("dataset_lineage_id", "")),
+                                              exact_event_id=True, path=f"{base}/rp06_evidence_refs/{ref_position}")
+
+            replay_ref = context.get("replay_manifest_ref")
+            request_replay_ref = request.get("replay_manifest_ref")
+            if replay_ref != request_replay_ref:
+                self.add("CONTEXT", "CONTEXT_REPLAY_MANIFEST_REFERENCE_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/replay_manifest_ref", "Context and request must use the exact same Replay Manifest reference.")
+            if context.get("replay_mode") == "CORRECTED_DATASET":
+                if not isinstance(replay_ref, dict):
+                    self.add("CONTEXT", "CORRECTED_REPLAY_MANIFEST_REQUIRED", "VALIDATION_CONTEXT", context_id,
+                             base + "/replay_manifest_ref", "CORRECTED_DATASET requires an exact Replay Manifest reference.", "BLOCKER")
+                else:
+                    replay_event = self.resolve_event_reference(replay_ref, str(context.get("dataset_lineage_id", "")),
+                                                                 path=base + "/replay_manifest_ref")
+                    if replay_event is not None:
+                        replay_payload = replay_event.get("payload", {})
+                        if replay_payload.get("replay_mode") != "CORRECTED_DATASET" or replay_payload.get("output_dataset_lineage_id") != context.get("dataset_lineage_id") or replay_payload.get("evaluation_cutoff") != context.get("evaluation_cutoff"):
+                            self.add("CONTEXT", "REPLAY_MANIFEST_CONTEXT_MISMATCH", "REPLAY_MANIFEST",
+                                     str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref",
+                                     "Replay Manifest mode, output lineage and cutoff must match the Context.")
+            elif replay_ref is not None:
+                replay_event = self.resolve_event_reference(replay_ref, str(context.get("dataset_lineage_id", "")),
+                                                             path=base + "/replay_manifest_ref")
+                if replay_event is not None and replay_event.get("payload", {}).get("replay_mode") != "AS_KNOWN_AT_TIME":
+                    self.add("CONTEXT", "AS_KNOWN_REPLAY_MANIFEST_MODE_MISMATCH", "REPLAY_MANIFEST",
+                             str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref",
+                             "AS_KNOWN_AT_TIME Context cannot reference a corrected replay manifest.")
+
+            component_ids = [item.get("component_id") for item in context.get("component_resolutions", [])]
+            if len(component_ids) != len(set(component_ids)):
+                self.add("CONTEXT", "DUPLICATE_CONTEXT_COMPONENT_ID", "VALIDATION_CONTEXT", context_id,
+                         base + "/component_resolutions", "Context component_id values must be unique.")
+            if not context.get("component_resolutions"):
+                self.add("CONTEXT", "CONTEXT_COMPONENTS_EMPTY", "VALIDATION_CONTEXT", context_id,
+                         base + "/component_resolutions", "A sealed context must contain at least one component resolution.", "BLOCKER")
+            for component_position, component in enumerate(context.get("component_resolutions", [])):
+                component_path = f"{base}/component_resolutions/{component_position}"
+                if component.get("status") == "RESOLVED":
+                    resolved_ref = component.get("resolved_ref")
+                    if not isinstance(resolved_ref, dict):
+                        self.add("CONTEXT", "RESOLVED_COMPONENT_REFERENCE_MISSING", "VALIDATION_CONTEXT", context_id,
+                                 component_path + "/resolved_ref", "RESOLVED component must include an exact typed resolved_ref.")
+                    else:
+                        self._resolve_context_component(resolved_ref, str(context.get("dataset_lineage_id", "")),
+                                                        component_path + "/resolved_ref")
+                elif not component.get("reason_codes"):
+                    self.add("CONTEXT", "UNRESOLVED_COMPONENT_REASON_MISSING", "VALIDATION_CONTEXT", context_id,
+                             component_path + "/reason_codes", "Non-RESOLVED component must include at least one reason code.")
+                elif component.get("resolved_ref") is not None:
+                    self.add("CONTEXT", "UNRESOLVED_COMPONENT_HAS_TARGET", "VALIDATION_CONTEXT", context_id,
+                             component_path + "/resolved_ref", "Non-RESOLVED component cannot claim a resolved target.")
+
+            nonresolved_components = [item for item in context.get("component_resolutions", []) if item.get("status") != "RESOLVED"]
+            scope_incomplete = any(item.get("source_data_status") != "COMPLETE" for item in self.index.values() if item.get("ledger_id") in {ref.get("ledger_id") for ref in expected_ledger_refs})
+            blockers_present = any(item["severity"] == "BLOCKER" and item.get("record_id") in {context_id, request_id, ""} for item in self.findings)
+            if nonresolved_components or blockers_present:
+                if context.get("context_status") == "VALIDATION_CONTEXT_READY":
+                    self.add("CONTEXT", "FALSE_VALIDATION_CONTEXT_READY", "VALIDATION_CONTEXT", context_id,
+                             base + "/context_status", "Context claims READY while required components or dependencies remain unresolved.")
+            elif context.get("context_status") != "VALIDATION_CONTEXT_READY":
+                self.add("CONTEXT", "VALIDATION_CONTEXT_STATUS_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/context_status", "All declared components resolve but context_status is not READY; recompute status after all gates.")
+
     def run(self) -> dict[str, Any]:
         self.validate_envelope()
         self.validate_records()
@@ -991,6 +1213,7 @@ class CrossRecordResolver:
         self.build_indexes()
         self.validate_dataset_manifests()
         self.validate_source_evidence()
+        self.validate_contexts()
         self.findings.sort(key=lambda item: (
             item["stage"], item["code"], item["path"], item["record_type"], item["record_id"],
             _canonical(item["related_refs"]), item["message"],
