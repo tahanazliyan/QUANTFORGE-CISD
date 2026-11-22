@@ -1,0 +1,195 @@
+#requires -Version 7.0
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = "Stop"
+
+$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+$Python = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\schema-venv\Scripts\python.exe"
+$ValidationDir = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\validation\RP07-Phase5B4"
+$ReportPath = Join-Path $ValidationDir "RP07_Phase5B4_Validation_Latest.txt"
+$ReadyBundlePath = Join-Path $ValidationDir "cross_record_ready_smoke_bundle.json"
+$ReadyReportPath = Join-Path $ValidationDir "cross_record_ready_smoke_report.json"
+$BlockedReportPath = Join-Path $ValidationDir "cross_record_blocked_smoke_report.json"
+
+$Phase5B3Runner = Join-Path $Repo "tools\local-validation\Run-Phase5B3ValidationWithClipboard.ps1"
+$Resolver = Join-Path $Repo "tools\cisd-validation\cross_record_resolver.py"
+$Builder = Join-Path $Repo "tools\cisd-validation\build_cross_record_ready_smoke_bundle.py"
+$BlockedBundle = Join-Path $Repo "tools\cisd-validation\cross_record_blocked_smoke_bundle.json"
+$TestDir = Join-Path $Repo "tools\cisd-validation"
+
+function Invoke-NativeCapture {
+    param([Parameter(Mandatory)][scriptblock]$Command)
+
+    $PreviousPreference = $ErrorActionPreference
+    $Output = @()
+    $ExitCode = 999
+    try {
+        $ErrorActionPreference = "Continue"
+        $Output = @(& $Command 2>&1)
+        $ExitCode = $LASTEXITCODE
+    }
+    catch {
+        $Output += $_
+        $ExitCode = 998
+    }
+    finally {
+        $ErrorActionPreference = $PreviousPreference
+    }
+
+    [pscustomobject]@{
+        ExitCode = $ExitCode
+        Output = ($Output | Out-String).TrimEnd()
+    }
+}
+
+if (-not (Test-Path -LiteralPath $Repo -PathType Container)) {
+    throw "QUANTFORGE repository not found: $Repo"
+}
+if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
+    throw "Isolated Python executable not found: $Python"
+}
+foreach ($Path in @($Phase5B3Runner, $Resolver, $Builder, $BlockedBundle)) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "Required Phase 5B4 file not found: $Path"
+    }
+}
+
+New-Item -ItemType Directory -Path $ValidationDir -Force | Out-Null
+
+$Report = [System.Collections.Generic.List[string]]::new()
+$Report.Add("=== QUANTFORGE CISD - RP07 PHASE 5B4 VALIDATION ===")
+$Report.Add("GeneratedAt: $([DateTime]::UtcNow.ToString('o'))")
+$Report.Add("Repository: $Repo")
+$Report.Add("PowerShell: $($PSVersionTable.PSVersion)")
+$Report.Add("Python: $Python")
+$Report.Add("")
+
+# 1. Re-run the complete Phase 5B3 prerequisite chain.
+$PowerShell51 = (Get-Command powershell.exe -ErrorAction Stop).Source
+$Phase5B3 = Invoke-NativeCapture { & $PowerShell51 -NoProfile -ExecutionPolicy Bypass -File $Phase5B3Runner }
+$Report.Add("=== PHASE 5B3 PREREQUISITE ===")
+$Report.Add("ExitCode: $($Phase5B3.ExitCode)")
+$Report.Add($Phase5B3.Output)
+if ($Phase5B3.ExitCode -ne 0 -or $Phase5B3.Output -notmatch "PHASE5B3_VALIDATION_PASSED") {
+    $Report.Add("RESULT: PHASE5B4_BLOCKED_BY_PHASE5B3")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+
+# 2. Run the focused cross-record resolver unit suite.
+$UnitTests = Invoke-NativeCapture { & $Python -m unittest discover -s $TestDir -p "test_cross_record_resolver.py" }
+$Report.Add("")
+$Report.Add("=== CROSS-RECORD RESOLVER UNIT TESTS ===")
+$Report.Add("ExitCode: $($UnitTests.ExitCode)")
+$Report.Add($UnitTests.Output)
+if ($UnitTests.ExitCode -ne 0 -or $UnitTests.Output -notmatch "OK") {
+    $Report.Add("RESULT: PHASE5B4_UNIT_TESTS_FAILED")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+
+# 3. Build and validate a positive, fully linked Validation Context fixture.
+$Build = Invoke-NativeCapture { & $Python $Builder --output $ReadyBundlePath }
+$Report.Add("")
+$Report.Add("=== POSITIVE CONTEXT FIXTURE BUILD ===")
+$Report.Add("ExitCode: $($Build.ExitCode)")
+$Report.Add($Build.Output)
+if ($Build.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $ReadyBundlePath -PathType Leaf)) {
+    $Report.Add("RESULT: PHASE5B4_POSITIVE_FIXTURE_BUILD_FAILED")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+
+$ReadyRun = Invoke-NativeCapture { & $Python $Resolver --bundle $ReadyBundlePath --report $ReadyReportPath }
+$Report.Add("")
+$Report.Add("=== POSITIVE CROSS-RECORD CONTEXT RESOLUTION ===")
+$Report.Add("ExitCode: $($ReadyRun.ExitCode)")
+$Report.Add($ReadyRun.Output)
+if ($ReadyRun.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $ReadyReportPath -PathType Leaf)) {
+    $Report.Add("RESULT: PHASE5B4_POSITIVE_CONTEXT_RESOLUTION_FAILED")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+
+$ReadyResult = Get-Content -LiteralPath $ReadyReportPath -Raw -Encoding utf8 | ConvertFrom-Json
+if ($ReadyResult.overall_status -ne "CROSS_RECORD_VALIDATION_PASSED" -or
+    $ReadyResult.summary_counts.errors -ne 0 -or
+    $ReadyResult.summary_counts.blockers -ne 0 -or
+    $ReadyResult.context_results.Count -ne 1 -or
+    $ReadyResult.context_results[0].resolver_status -ne "VALIDATION_CONTEXT_READY") {
+    $Report.Add("READY_SMOKE_STATUS: $($ReadyResult.overall_status)")
+    $Report.Add("READY_SMOKE_FINDINGS: $($ReadyResult.findings | ConvertTo-Json -Depth 12 -Compress)")
+    $Report.Add("RESULT: PHASE5B4_POSITIVE_CONTEXT_ASSERTION_FAILED")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+$Report.Add("READY_SMOKE_STATUS: $($ReadyResult.overall_status)")
+$Report.Add("READY_CONTEXT_COUNT: $($ReadyResult.summary_counts.context_count)")
+$Report.Add("READY_RECORD_COUNT: $($ReadyResult.summary_counts.records)")
+$Report.Add("READY_REPORT_ID: $($ReadyResult.report_id)")
+
+# 4. Verify the resolver fails closed on the intentionally empty bundle.
+$BlockedRun = Invoke-NativeCapture { & $Python $Resolver --bundle $BlockedBundle --report $BlockedReportPath }
+$Report.Add("")
+$Report.Add("=== FAIL-CLOSED EMPTY BUNDLE SMOKE ===")
+$Report.Add("ExitCode: $($BlockedRun.ExitCode) (expected 1)")
+if ($BlockedRun.ExitCode -ne 1 -or -not (Test-Path -LiteralPath $BlockedReportPath -PathType Leaf)) {
+    $Report.Add($BlockedRun.Output)
+    $Report.Add("RESULT: PHASE5B4_FAIL_CLOSED_SMOKE_FAILED")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+
+$BlockedResult = Get-Content -LiteralPath $BlockedReportPath -Raw -Encoding utf8 | ConvertFrom-Json
+$BlockedCodes = @($BlockedResult.findings | ForEach-Object { $_.code })
+$RequiredBlockedCodes = @("CONTEXT_REQUEST_REQUIRED", "VALIDATION_CONTEXT_REQUIRED")
+$MissingBlockedCodes = @($RequiredBlockedCodes | Where-Object { $_ -notin $BlockedCodes })
+if ($BlockedResult.overall_status -ne "CROSS_RECORD_VALIDATION_BLOCKED" -or
+    $BlockedResult.summary_counts.errors -ne 0 -or
+    $MissingBlockedCodes.Count -gt 0) {
+    $Report.Add("BLOCKED_SMOKE_STATUS: $($BlockedResult.overall_status)")
+    $Report.Add("BLOCKED_SMOKE_CODES: $($BlockedCodes -join ',')")
+    $Report.Add("RESULT: PHASE5B4_FAIL_CLOSED_ASSERTION_FAILED")
+    $Final = $Report -join [Environment]::NewLine
+    $Final | Write-Host
+    $Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+    try { Set-Clipboard -Value $Final } catch {}
+    exit 1
+}
+$Report.Add("BLOCKED_SMOKE_STATUS: $($BlockedResult.overall_status)")
+$Report.Add("BLOCKED_SMOKE_CODES: $($BlockedCodes -join ',')")
+$Report.Add("BLOCKED_SMOKE_REPORT_ID: $($BlockedResult.report_id)")
+
+$Report.Add("")
+$Report.Add("RESULT: PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED")
+$Report.Add("NOTE: This validates the deterministic Context resolver path and fail-closed behavior. It does not authorize specialist qualification or trading.")
+
+$Final = $Report -join [Environment]::NewLine
+$Final | Write-Host
+$Final | Set-Content -LiteralPath $ReportPath -Encoding utf8
+try {
+    Set-Clipboard -Value $Final
+    Write-Host "`nREPORT COPIED." -ForegroundColor Green
+}
+catch {}
+
+exit 0
