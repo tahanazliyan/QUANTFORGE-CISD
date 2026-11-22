@@ -18,11 +18,11 @@ It does not introduce a new consumption purpose, alter a selector, or change any
 
 Each emitted consumer record requires exactly one matching ConsumptionRecorded event in the same dataset/replay lineage:
 
-| Purpose | Exact consumer event | Consumed object | Applicable epoch |
-|---|---|---|---|
-| `STRUCTURAL_BREAK_REFERENCE` | `STRUCTURAL_BREAK` | Exact `source_swing_id` as `SWING` | None |
-| `CONTINUATION_BOS` | `BOS_ROLE` | Exact `continuation_swing_id` as `SWING` | `directional_state_epoch_id` |
-| `PROTECTED_LEVEL_REVERSAL` | `MSS_CANDIDATE` | Exact `protected_level_id` as `PROTECTED_LEVEL` | `protection_epoch_id` |
+| Purpose | Exact consumer event | Consumed object | Applicable epoch | Required policy family |
+|---|---|---|---|---|
+| `STRUCTURAL_BREAK_REFERENCE` | `STRUCTURAL_BREAK` | Exact `source_swing_id` as `SWING` | None | `BREAK_REFERENCE_SELECTOR` |
+| `CONTINUATION_BOS` | `BOS_ROLE` | Exact `continuation_swing_id` as `SWING` | `directional_state_epoch_id` | `CONTINUATION_SELECTOR` |
+| `PROTECTED_LEVEL_REVERSAL` | `MSS_CANDIDATE` | Exact `protected_level_id` as `PROTECTED_LEVEL` | `protection_epoch_id` | `PROTECTED_LEVEL_SELECTOR` |
 
 The mapping is normative for the resolver:
 
@@ -81,8 +81,9 @@ For `CONTINUATION_BOS` and `PROTECTED_LEVEL_REVERSAL`:
 
 ## 5. Policy and lineage controls
 
-- Every ConsumptionRecorded event must resolve an exact immutable Policy Artifact whose family is `CONSUMPTION`.
-- The policy must be effective at the consumer event time specified above.
+- Every ConsumptionRecorded event must resolve an exact immutable Policy Artifact from the purpose-specific family in the table: `BREAK_REFERENCE_SELECTOR`, `CONTINUATION_SELECTOR` or `PROTECTED_LEVEL_SELECTOR`.
+- Event payloads use the compact `policy_id` + `policy_version` reference defined by the event contract. The resolver must resolve that exact immutable registry key, reject conflicting ID/version content, verify the purpose-specific family and enforce the policy effective interval. If a reference also supplies a content hash, it must match the resolved artifact.
+- The policy must be effective at the consumer event time specified above; no generic `CONSUMPTION` policy family is introduced.
 - Consumer, consumed object and consumption record must share the exact dataset lineage.
 - A cross-lineage reference is BLOCKED; it is never repaired by selecting an ID match from another replay.
 - Exact duplicate facts remain idempotent only when the complete immutable content is identical. Conflicting content or duplicate purpose/object/epoch facts are not silently merged.
@@ -103,7 +104,7 @@ The Phase 5B-4 unit suite includes explicit tests for:
 10. Rejection of a raw break whose source Swing was not confirmed by the break close.
 11. Rejection of a pending MSS candidate whose exact source StructuralBreak cannot be resolved.
 
-The local runner additionally requires the exact expected unit-test count; a successful `unittest` exit code with undiscovered test methods is insufficient.
+The local runner additionally requires the exact expected unit-test count of 44; a successful `unittest` exit code with undiscovered test methods is insufficient.
 
 ## 7. Acceptance boundary
 
