@@ -191,6 +191,7 @@
 - `ContractArtifact` با بررسی Hash دقیق بایت‌های UTF-8.
 - Resolver برای Registry، Dataset Manifest، Revision Index، Coverage Ledger، Source Admission، Source Observation و Synchronization.
 - بازسازی مستقل وضعیت Validation Context و جلوگیری از پذیرش Context ناقص یا حل‌نشده.
+- محاسبه مستقل Status هر Context بر اساس Dependency Closure خودش؛ خطای رکورد نامرتبط وضعیت Context سالم را تغییر نمی‌دهد، اما همچنان در Overall Bundle Status باقی می‌ماند.
 - کنترل ProtectedLevel به‌عنوان alias دقیق Swing، زنجیره MSS، تداوم BOS، Protection Epoch و مصرف یک‌باره.
 - دروازه‌های اولیه Model A و B و اتصال شواهد ModelQualification به Lineage، Instrument و Cutoff.
 - چرخه Consumption مطابق RP-02/RP-05: مصرف Raw Break، مصرف BOS و مصرف ProtectedLevel هنگام ثبت MSS Candidate؛ با تفکیک Market Event Time از Availability و جداسازی کلیدها بر اساس Dataset Lineage. خانواده Policy نیز برای هر Purpose به‌ترتیب از `BREAK_REFERENCE_SELECTOR`، `CONTINUATION_SELECTOR` و `PROTECTED_LEVEL_SELECTOR` resolve می‌شود.
@@ -208,6 +209,7 @@
 - `docs/04_SCHEMAS/RP07_PHASE_5B4B_SOURCE_BUNDLE_AND_CONTRACT_ARTIFACT_RESOLUTION.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md`
+- `docs/04_SCHEMAS/RP07_PHASE_5B4E_CONTEXT_FINDING_SCOPE_AND_STATUS_ISOLATION.md`
 
 **بسته اعتبارسنجی محلی Phase 5B4:**
 
@@ -218,7 +220,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 & "$Repo\tools\local-validation\Run-Phase5B4ValidationWithClipboard.ps1"
 ```
 
-این Runner ابتدا شاخه `assistant/direct-development` و تمیزبودن Working Tree را کنترل می‌کند و هیچ Sync یا عملیات Git انجام نمی‌دهد؛ سپس Gateهای Phase 5B3 را دوباره اجرا می‌کند، تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۴۴ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود. پس از موفقیت همه Gateها، دو سند کنترل HERMES با Backup و Verification به‌صورت idempotent به‌روزرسانی می‌شوند.
+این Runner ابتدا شاخه `assistant/direct-development` و تمیزبودن Working Tree را کنترل می‌کند؛ سپس Gateهای Phase 5B3 را دوباره اجرا می‌کند که ممکن است شاخه را با Safe Fast-Forward به‌روز کند. پس از آن Branch، HEAD و Working Tree دوباره بررسی می‌شوند و اگر Commit تغییر کرده باشد، Runner از نسخه همگام‌شده خودش دوباره اجرا می‌شود؛ حرکت دوباره شاخه در مرحله Re-entry باعث توقف Fail-Closed خواهد شد. Runner هیچ Push یا عملیات مخرب Git انجام نمی‌دهد. سپس تست‌های Resolver، یک Context مثبت READY، دو مسیر مثبت Model A و Model B و یک Bundle عمداً ناقص با نتیجه مورد انتظار BLOCKED را بررسی می‌کند. مجموعه تست Resolver در وضعیت فعلی ۴۶ تست قابل‌کشف دارد و Runner تعداد اجراشده را دقیقاً کنترل می‌کند؛ بنابراین پیام کلی `OK` بدون اجرای تمام تست‌ها پذیرفته نمی‌شود. پس از موفقیت همه Gateها، دو سند کنترل HERMES با Backup و Verification به‌صورت idempotent به‌روزرسانی می‌شوند.
 
 **معیار خروج:** نشانگر `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` و گزارش بدون Error/Blocker برای مسیرهای مثبت. خروجی BLOCKED برای Bundle خالی، رفتار صحیح Fail-Closed محسوب می‌شود.
 
