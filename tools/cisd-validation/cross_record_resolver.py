@@ -101,8 +101,6 @@ def _record_identity(collection: str, record: dict[str, Any]) -> tuple[str, str,
         version = str(record.get("ledger_version", ""))
     elif collection == "source_capability_profiles":
         version = str(record.get("profile_version", ""))
-    elif collection == "registry_artifacts":
-        version = str(record.get("artifact_version", ""))
     else:
         # Source evidence and context records have one immutable ID; schema
         # version is metadata, not a second identity namespace.
