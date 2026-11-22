@@ -673,14 +673,18 @@ def build_model_qualified_bundle(model_id: str) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the positive Phase 5B-4 Context resolver smoke bundle.")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--model", choices=("context", "A", "B"), default="context")
     args = parser.parse_args()
-    bundle = build_bundle()
+    bundle = build_bundle() if args.model == "context" else build_model_qualified_bundle(args.model)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(bundle, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"READY_SMOKE_BUNDLE_WRITTEN: {args.output}")
     print(f"bundle_id: {bundle['bundle_id']}")
     print(f"source_event_count: {len(bundle['domain_events'])}")
     print(f"contract_artifact_count: {len(bundle['contract_artifacts'])}")
+    print(f"model_qualification_count: {len(bundle['model_qualifications'])}")
+    if bundle["model_qualifications"]:
+        print(f"model_id: {bundle['model_qualifications'][0]['model_id']}")
     return 0
 
 
