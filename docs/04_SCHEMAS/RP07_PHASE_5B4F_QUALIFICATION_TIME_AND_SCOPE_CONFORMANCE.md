@@ -79,13 +79,16 @@ A later decision availability is not itself a cutoff violation.
 
 ## 6. Deterministic tests and acceptance boundary
 
-The Phase 5B-4 suite currently contains 54 discoverable unit tests. Added cases cover:
+The Phase 5B-4 suite currently contains 58 discoverable unit tests. Added cases cover:
 - evaluation and decision availability after cutoff while all evidence remains available by cutoff;
 - rejection when decision availability precedes evaluation completion;
 - mixed LTF evidence timeframes;
 - evidence outside requested scope;
 - CISD confirmation time outside the requested interval;
-- H1 bias without a requested H1 scope.
+- H1 bias without a requested H1 scope;
+- positive C1 qualification without optional MSS;
+- positive C2 qualification with the exact accepted H1 MSS event and transition projection;
+- rejection of empty/wrong-type optional C1 MSS and missing C2 MSS.
 
 The tests are authored but have not yet been executed on the user's Windows environment. Phase 5B-4 remains NOT LOCALLY VALIDATED until the integrated Windows runner passes and its report is reviewed.
 
