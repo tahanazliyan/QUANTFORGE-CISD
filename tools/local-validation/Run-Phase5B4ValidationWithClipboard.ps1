@@ -164,6 +164,8 @@ $Report.Add("READY_RECORD_COUNT: $($ReadyResult.summary_counts.records)")
 $Report.Add("READY_REPORT_ID: $($ReadyResult.report_id)")
 
 # 4. Validate complete Model A and Model B qualification paths.
+$ModelAReportId = ""
+$ModelBReportId = ""
 foreach ($Model in @("A", "B")) {
     $ModelBundlePath = if ($Model -eq "A") { $ModelABundlePath } else { $ModelBBundlePath }
     $ModelReportPath = if ($Model -eq "A") { $ModelAReportPath } else { $ModelBReportPath }
@@ -210,6 +212,7 @@ foreach ($Model in @("A", "B")) {
     $Report.Add("MODEL_$($Model)_STATUS: $($ModelResult.overall_status)")
     $Report.Add("MODEL_$($Model)_QUALIFICATION: $($ModelResult.qualification_results[0].resolver_status)")
     $Report.Add("MODEL_$($Model)_REPORT_ID: $($ModelResult.report_id)")
+    if ($Model -eq "A") { $ModelAReportId = $ModelResult.report_id } else { $ModelBReportId = $ModelResult.report_id }
 }
 
 # 5. Verify the resolver fails closed on the intentionally empty bundle.
@@ -251,7 +254,7 @@ $Report.Add("")
 $Report.Add("=== HERMES CONTROL DOCUMENT UPDATE ===")
 $CurrentPowerShell = (Get-Process -Id $PID).Path
 $ControlUpdate = Invoke-NativeCapture {
-    & $CurrentPowerShell -NoProfile -ExecutionPolicy Bypass -File $ControlDocUpdater -CommitSha $GitCommit -ValidationReportPath $ReportPath -ContextReportId $ReadyResult.report_id -ModelAReportId $ModelAReportPath -ModelBReportId $ModelBReportPath
+    & $CurrentPowerShell -NoProfile -ExecutionPolicy Bypass -File $ControlDocUpdater -CommitSha $GitCommit -ValidationReportPath $ReportPath -ContextReportId $ReadyResult.report_id -ModelAReportId $ModelAReportId -ModelBReportId $ModelBReportId
 }
 $Report.Add("ExitCode: $($ControlUpdate.ExitCode)")
 $Report.Add($ControlUpdate.Output)
