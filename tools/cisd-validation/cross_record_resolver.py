@@ -1320,6 +1320,17 @@ class CrossRecordResolver:
                                  "StructuralBreak source level/swing/candle does not match the accepted MSS evidence.")
 
     def validate_contexts(self) -> None:
+        request_use_counts: dict[str, int] = defaultdict(int)
+        for context in self.bundle.get("validation_contexts", []):
+            if isinstance(context, dict):
+                request_use_counts[str(context.get("context_request_id", ""))] += 1
+        for request_position, request in enumerate(self.bundle.get("validation_context_requests", [])):
+            if isinstance(request, dict):
+                request_id = str(request.get("context_request_id", ""))
+                if request_use_counts.get(request_id, 0) != 1:
+                    self.add("CONTEXT", "CONTEXT_REQUEST_USE_COUNT_INVALID", "VALIDATION_CONTEXT_REQUEST", request_id,
+                             f"/validation_context_requests/{request_position}",
+                             "Each immutable Context Request must be consumed by exactly one sealed Validation Context.", "BLOCKER")
         for context_position, context in enumerate(self.bundle.get("validation_contexts", [])):
             if not isinstance(context, dict):
                 continue
@@ -1572,18 +1583,6 @@ class CrossRecordResolver:
                 "resolver_status": expected_status,
             })
 
-        request_use_counts: dict[str, int] = defaultdict(int)
-        for context in self.bundle.get("validation_contexts", []):
-            if isinstance(context, dict):
-                request_use_counts[str(context.get("context_request_id", ""))] += 1
-        for request_position, request in enumerate(self.bundle.get("validation_context_requests", [])):
-            if not isinstance(request, dict):
-                continue
-            request_id = str(request.get("context_request_id", ""))
-            if request_use_counts.get(request_id, 0) != 1:
-                self.add("CONTEXT", "CONTEXT_REQUEST_USE_COUNT_INVALID", "VALIDATION_CONTEXT_REQUEST", request_id,
-                         f"/validation_context_requests/{request_position}",
-                         "Each immutable Context Request must be consumed by exactly one sealed Validation Context.", "BLOCKER")
 
     def validate_bos_and_consumption(self) -> None:
         events = self.bundle.get("domain_events", [])
