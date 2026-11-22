@@ -251,6 +251,14 @@ The raw payload is retained outside the record or by immutable content-addressed
 
 A profile states documented adapter/source capabilities. It does not by itself prove any particular observation final or ready.
 
+Source availability/finality shape rules are frozen:
+- `UNKNOWN` forbids `availability_time`, `receipt_evidence_ref` and `availability_assumption_policy_ref`.
+- `OBSERVED_RECEIPT` requires `availability_time` and exact receipt observation reference; it forbids an availability-assumption policy.
+- `SIMULATED_BAR_CLOSE` requires `availability_time` and a hash-bearing `AVAILABILITY_ASSUMPTION` Policy Artifact reference; it forbids a receipt observation reference.
+- `ADMITTED` requires market bar closure `CLOSED`, finality outcome `FINALITY_ESTABLISHED`, and an availability basis other than `UNKNOWN`.
+- `UNPROVEN` source finality cannot produce `FINALITY_ESTABLISHED`; `CONFLICTED` source finality requires `FINALITY_CONFLICTED`.
+- `REJECTED`, `PENDING` and `QUARANTINED` decisions require at least one reason code.
+
 **Source Admission Assessment** canonical identity:
 - `assessment_id`
 - `record_schema_version`
@@ -409,6 +417,10 @@ The schema will enforce shape-level conditions; the specialist validator remains
 - Consumption purpose/type/epoch combinations are schema-conditioned and are additionally cross-record validated.
 
 A pending UNKNOWN snapshot is not NEUTRAL, does not preserve a broken old protection as active, cannot be accepted MSS or C2 evidence, and does not create a new directional-state epoch.
+
+Source synchronization bounds follow the returned-row count: `returned_bounds` is required when `returned_count > 0` and forbidden when `returned_count = 0`. A zero-row query is valid evidence and must not fabricate first/last returned bar timestamps.
+
+A `VALIDATION_CONTEXT_READY` snapshot requires at least one component resolution and every included component must have status `RESOLVED`. Any missing, ambiguous, scope-mismatched, hash-mismatched, unsupported or blocked component prevents READY; the resolver must not upgrade component status based on downstream policy.
 
 ## 7. Canonical ordering, decimal and time rules
 
