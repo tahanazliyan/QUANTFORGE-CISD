@@ -237,8 +237,6 @@ def build_bundle() -> dict[str, Any]:
         "source_revision_ref": {"record_type": "SOURCE_CANDLE_REVISION", "record_id": "revision-test"},
         "source_feed_id": FEED_ID,
         "source_lineage_id": SOURCE_LINEAGE_ID,
-        "source_adapter_id": "adapter-test",
-        "source_adapter_version": "1.0.0",
         "instrument_id": INSTRUMENT_ID,
         "timeframe": TIMEFRAME,
         "bar_key": copy.deepcopy(observation["bar_key"]),
