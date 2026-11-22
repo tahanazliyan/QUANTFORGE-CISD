@@ -251,6 +251,7 @@ A profile states documented adapter/source capabilities. It does not by itself p
 - `source_admission_policy_ref`
 - `source_capability_profile_ref`
 - `availability_basis`
+- optional `availability_assumption_policy_ref` (required when basis is `SIMULATED_BAR_CLOSE`)
 - optional `availability_time`
 - optional `receipt_evidence_ref`
 - `market_bar_closure_outcome`
@@ -293,6 +294,10 @@ Observation, admission and synchronization remain distinct record families. They
 
 The immutable request uses:
 - `context_request_id`
+- `context_request_schema_version`
+- `context_request_hash_recipe_version`
+- `content_hash`
+- `recorded_at`
 - `dataset_lineage_id`
 - `dataset_manifest_ref`
 - optional `replay_manifest_ref`
@@ -304,7 +309,7 @@ The immutable request uses:
 - `required_invariant_ids`
 - `required_policy_refs`
 - `required_contract_refs`
-- `source_event_bundle_refs`
+- `source_event_bundle_refs` (each contains `bundle_id`, `bundle_version`, and `content_hash`)
 - `requested_market_time_interval`
 - `validation_run_id`
 - `resolver_version`
