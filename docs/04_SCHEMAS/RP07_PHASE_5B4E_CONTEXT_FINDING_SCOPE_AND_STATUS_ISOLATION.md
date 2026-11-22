@@ -32,7 +32,7 @@ The resolver recursively collects only recognized typed record-reference ID fiel
 2. Its record_id belongs to the Context's dependency identifier set.
 3. It is an unscoped bundle-wide prerequisite failure (BUNDLE, SCHEMA, HASH, IDENTITY, INDEX or Phase 4E prerequisite integrity).
 
-Findings on unrelated records are excluded from that Context's status calculation. They remain in the global report and continue to affect overall_status.
+Findings on unrelated records are excluded from that Context's status calculation. They remain in the global report and continue to affect overall_status. The resolver must execute ProtectedLevel, MSS, BOS and Consumption cross-record checks before finalizing Context status; findings from those event-plane stages are included whenever their records belong to the Context's exact source-event dependency closure.
 
 ## 3. Status derivation
 
@@ -63,7 +63,7 @@ The Phase 5B-4 suite includes both directions of the scoping rule:
 1. An unrelated ERROR finding must not poison a valid READY Context.
 2. An ERROR finding on the exact referenced Dataset Manifest must make that Context INVALID.
 
-The suite currently contains 59 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
+The suite currently contains 62 discoverable unit tests. The local PowerShell runner enforces the exact expected count, in addition to checking the unittest exit code and success marker.
 
 ## 6. Acceptance boundary
 
