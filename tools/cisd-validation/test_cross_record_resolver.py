@@ -245,14 +245,14 @@ def make_bos_event_bundle():
         "effective_from": "2026-01-01T00:00:00Z",
         "artifact_body": {
             "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
-            "policy_family": "CONTINUATION_SELECTOR", "policy_schema_version": "1.0.0",
+            "policy_family": "CONSUMPTION", "policy_schema_version": "1.0.0",
             "policy_body_schema_id": "qf-consumption", "policy_body_schema_version": "1.0.0",
             "policy_body": {}, "dependency_refs": [],
         },
     }
     policy_ref = {
         "policy_id": "bos-consumption-policy", "policy_version": "1.0.0",
-        "policy_family": "CONTINUATION_SELECTOR", "content_hash": "b" * 64,
+        "policy_family": "CONSUMPTION", "content_hash": "b" * 64,
     }
     protected_low = make_event("event-protected-low", "SWING_CONFIRMATION", {
         "swing_id": "swing-low-protected", "swing_type": "SWING_LOW", "instrument": instrument,
@@ -263,6 +263,11 @@ def make_bos_event_bundle():
         "swing_id": "swing-high-cont", "swing_type": "SWING_HIGH", "instrument": instrument,
         "timeframe": "H1", "pivot_time": "2026-11-22T10:15:00Z",
         "confirmation_time": "2026-11-22T10:30:00Z",
+    })
+    old_swing = make_event("event-old-swing", "SWING_CONFIRMATION", {
+        "swing_id": "swing-high-old", "swing_type": "SWING_HIGH", "instrument": instrument,
+        "timeframe": "H1", "pivot_time": "2026-11-22T09:30:00Z",
+        "confirmation_time": "2026-11-22T09:50:00Z",
     })
     last_break = make_event("event-last-break", "STRUCTURAL_BREAK", {
         "structural_break_id": "last-break-1", "instrument": instrument, "timeframe": "H1",
@@ -309,10 +314,25 @@ def make_bos_event_bundle():
         "directional_state_epoch_id": "direction-bos-1", "event_time": "2026-11-22T12:00:00Z",
         "reason_code": "BOS_CONTINUATION_CONSUMPTION",
     })
+    last_break_consumption = make_event("event-last-break-consumption", "CONSUMPTION_RECORDED", {
+        "consumption_record_id": "consumption-last-break", "consumed_object_type": "SWING",
+        "consumed_object_id": "swing-high-old", "purpose": "STRUCTURAL_BREAK_REFERENCE",
+        "consuming_event_id": "event-last-break", "policy_ref": policy_ref,
+        "event_time": "2026-11-22T10:00:00Z", "reason_code": "RAW_BREAK_REFERENCE_CONSUMPTION",
+    })
+    bos_break_consumption = make_event("event-bos-break-consumption", "CONSUMPTION_RECORDED", {
+        "consumption_record_id": "consumption-bos-break", "consumed_object_type": "SWING",
+        "consumed_object_id": "swing-high-cont", "purpose": "STRUCTURAL_BREAK_REFERENCE",
+        "consuming_event_id": "event-bos-break", "policy_ref": policy_ref,
+        "event_time": "2026-11-22T11:00:00Z", "reason_code": "RAW_BREAK_REFERENCE_CONSUMPTION",
+    })
     for item, available in ((protected_low, "2026-11-22T09:15:00Z"),
+                            (old_swing, "2026-11-22T09:50:00Z"),
                             (continuation_high, "2026-11-22T10:30:00Z"),
-                            (last_break, "2026-11-22T10:00:00Z"),
+                            (last_break, "2026-11-22T10:05:00Z"),
+                            (last_break_consumption, "2026-11-22T10:06:00Z"),
                             (bos_break, "2026-11-22T11:00:00Z"),
+                            (bos_break_consumption, "2026-11-22T11:01:00Z"),
                             (pre, "2026-11-22T10:00:00Z"),
                             (post, "2026-11-22T11:00:00Z"),
                             (bos, "2026-11-22T12:00:00Z"),
@@ -320,7 +340,10 @@ def make_bos_event_bundle():
         item["envelope"]["availability_time"] = available
     bundle = empty_bundle()
     bundle["registry_artifacts"] = [policy]
-    bundle["domain_events"] = [protected_low, continuation_high, last_break, bos_break, pre, post, bos, consumption]
+    bundle["domain_events"] = [
+        protected_low, old_swing, continuation_high, last_break, last_break_consumption,
+        bos_break, bos_break_consumption, pre, post, bos, consumption,
+    ]
     return bundle
 
 
@@ -381,7 +404,7 @@ def make_mss_event_bundle():
         "artifact_body": {
             "policy_id": "mss-consumption-policy",
             "policy_version": "1.0.0",
-            "policy_family": "PROTECTED_LEVEL_SELECTOR",
+            "policy_family": "CONSUMPTION",
             "policy_schema_version": "1.0.0",
             "policy_body_schema_id": "qf-consumption",
             "policy_body_schema_version": "1.0.0",
@@ -392,7 +415,7 @@ def make_mss_event_bundle():
     policy_ref = {
         "policy_id": "mss-consumption-policy",
         "policy_version": "1.0.0",
-        "policy_family": "PROTECTED_LEVEL_SELECTOR",
+        "policy_family": "CONSUMPTION",
         "content_hash": "a" * 64,
     }
     candidate["payload"]["mss_policy_ref"] = copy.deepcopy(policy_ref)
@@ -402,18 +425,29 @@ def make_mss_event_bundle():
         "consumed_object_type": "PROTECTED_LEVEL",
         "consumed_object_id": "swing-high-1",
         "purpose": "PROTECTED_LEVEL_REVERSAL",
-        "consuming_event_id": "event-mss-accepted",
+        "consuming_event_id": "event-candidate",
         "policy_ref": policy_ref,
         "directional_state_epoch_id": "direction-1",
         "protection_epoch_id": "protection-1",
         "event_time": "2026-11-22T09:00:00Z",
-        "reason_code": "MSS_ACCEPTED_CONSUMPTION",
+        "reason_code": "MSS_CANDIDATE_PROTECTED_LEVEL_CONSUMPTION",
+    })
+    break_consumption = make_event("event-break-consumption", "CONSUMPTION_RECORDED", {
+        "consumption_record_id": "consumption-break-1", "consumed_object_type": "SWING",
+        "consumed_object_id": "swing-high-1", "purpose": "STRUCTURAL_BREAK_REFERENCE",
+        "consuming_event_id": "event-break", "policy_ref": policy_ref,
+        "event_time": "2026-11-22T08:30:00Z", "reason_code": "RAW_BREAK_REFERENCE_CONSUMPTION",
     })
     bundle = empty_bundle()
     bundle["registry_artifacts"] = [policy]
-    bundle["domain_events"] = [pre_snapshot, accepted_snapshot, swing_high, swing_low, structural_break, candidate, accepted, consumption]
+    bundle["domain_events"] = [
+        pre_snapshot, accepted_snapshot, swing_high, swing_low, structural_break,
+        break_consumption, candidate, accepted, consumption,
+    ]
     return bundle
 
+
+class CrossRecordResolverDomainTests(unittest.TestCase):
     def test_active_protected_level_resolves_to_exact_swing_alias(self):
         resolver = self.make_resolver(make_mss_event_bundle())
         resolver.build_indexes()
@@ -558,6 +592,142 @@ def make_mss_event_bundle():
         second = self.make_resolver().run()
         self.assertEqual(first["report_id"], second["report_id"])
         self.assertEqual(first["findings"], second["findings"])
+
+
+    def test_protected_level_consumption_is_owned_by_mss_candidate(self):
+        bundle = make_mss_event_bundle()
+        consumption = next(event for event in bundle["domain_events"]
+                           if event["envelope"]["event_type"] == "CONSUMPTION_RECORDED"
+                           and event["payload"]["purpose"] == "PROTECTED_LEVEL_REVERSAL")
+        self.assertEqual(consumption["payload"]["consuming_event_id"], "event-candidate")
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_protected_levels()
+        resolver.validate_bos_and_consumption()
+        self.assertEqual(resolver.findings, [])
+
+    def test_pending_mss_candidate_consumes_protection_without_accepted_role(self):
+        bundle = make_mss_event_bundle()
+        bundle["domain_events"] = [
+            event for event in bundle["domain_events"]
+            if event["envelope"]["event_type"] != "MSS_ROLE_ACCEPTED"
+            and event["payload"].get("transition_snapshot_id") != "snapshot-accepted"
+        ]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_protected_levels()
+        resolver.validate_bos_and_consumption()
+        self.assertEqual(resolver.findings, [])
+
+    def test_accepted_mss_cannot_be_the_protected_level_consumption_consumer(self):
+        bundle = make_mss_event_bundle()
+        consumption = next(event for event in bundle["domain_events"]
+                           if event["envelope"]["event_type"] == "CONSUMPTION_RECORDED"
+                           and event["payload"]["purpose"] == "PROTECTED_LEVEL_REVERSAL")
+        consumption["payload"]["consuming_event_id"] = "event-mss-accepted"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        codes = {item["code"] for item in resolver.findings}
+        self.assertIn("CONSUMING_EVENT_TYPE_MISMATCH", codes)
+        self.assertIn("CONSUMER_MISSING_REQUIRED_CONSUMPTION", codes)
+
+    def test_raw_structural_break_requires_reference_consumption(self):
+        bundle = make_bos_event_bundle()
+        bundle["domain_events"] = [
+            event for event in bundle["domain_events"]
+            if not (event["envelope"]["event_type"] == "CONSUMPTION_RECORDED"
+                    and event["payload"]["purpose"] == "STRUCTURAL_BREAK_REFERENCE")
+        ]
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        missing = [item for item in resolver.findings
+                   if item["code"] == "CONSUMER_MISSING_REQUIRED_CONSUMPTION"]
+        self.assertEqual(len(missing), 2)
+
+    def test_raw_break_consumption_can_be_available_after_market_bar_close(self):
+        resolver = self.make_resolver(make_bos_event_bundle())
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertEqual(resolver.findings, [])
+
+    def test_consumption_uniqueness_is_isolated_by_dataset_lineage(self):
+        bundle = make_bos_event_bundle()
+        original_swing = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-old-swing")
+        original_break = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-last-break")
+        original_consumption = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-last-break-consumption")
+        second_swing = copy.deepcopy(original_swing)
+        second_swing["envelope"]["event_id"] = "event-old-swing-lineage-2"
+        second_swing["envelope"]["dataset_lineage_id"] = "lineage-2"
+        second_break = copy.deepcopy(original_break)
+        second_break["envelope"]["event_id"] = "event-last-break-lineage-2"
+        second_break["envelope"]["dataset_lineage_id"] = "lineage-2"
+        second_break["payload"]["structural_break_id"] = "last-break-lineage-2"
+        second_consumption = copy.deepcopy(original_consumption)
+        second_consumption["envelope"]["event_id"] = "event-last-break-consumption-lineage-2"
+        second_consumption["envelope"]["dataset_lineage_id"] = "lineage-2"
+        second_consumption["payload"]["consumption_record_id"] = "consumption-last-break-lineage-2"
+        second_consumption["payload"]["consuming_event_id"] = "event-last-break-lineage-2"
+        bundle["domain_events"].extend([second_swing, second_break, second_consumption])
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertNotIn("DUPLICATE_CONSUMPTION_IN_EPOCH", {item["code"] for item in resolver.findings})
+
+    def test_raw_break_reference_uniqueness_ignores_directional_epoch(self):
+        bundle = make_bos_event_bundle()
+        first_consumption = next(event for event in bundle["domain_events"]
+                                 if event["envelope"]["event_id"] == "event-last-break-consumption")
+        first_consumption["payload"]["directional_state_epoch_id"] = "epoch-A"
+        first_break = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-last-break")
+        second_break = copy.deepcopy(first_break)
+        second_break["envelope"]["event_id"] = "event-last-break-duplicate"
+        second_break["payload"]["structural_break_id"] = "last-break-duplicate"
+        second_break["payload"]["break_candle_revision_id"] = "last-break-candle-duplicate"
+        second_break["payload"]["break_candle_close_time"] = "2026-11-22T10:30:00Z"
+        second_break["envelope"]["availability_time"] = "2026-11-22T10:35:00Z"
+        second_consumption = copy.deepcopy(first_consumption)
+        second_consumption["envelope"]["event_id"] = "event-last-break-consumption-duplicate"
+        second_consumption["envelope"]["availability_time"] = "2026-11-22T10:36:00Z"
+        second_consumption["payload"]["consumption_record_id"] = "consumption-last-break-duplicate"
+        second_consumption["payload"]["consuming_event_id"] = "event-last-break-duplicate"
+        second_consumption["payload"]["directional_state_epoch_id"] = "epoch-B"
+        second_consumption["payload"]["event_time"] = "2026-11-22T10:30:00Z"
+        bundle["domain_events"].extend([second_break, second_consumption])
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("DUPLICATE_CONSUMPTION_IN_EPOCH", {item["code"] for item in resolver.findings})
+
+    def test_consumption_requires_consumption_policy_family(self):
+        bundle = make_bos_event_bundle()
+        record = next(event for event in bundle["domain_events"]
+                      if event["envelope"]["event_id"] == "event-bos-consumption")
+        record["payload"]["policy_ref"]["policy_family"] = "CONTINUATION_SELECTION"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("CONSUMPTION_POLICY_FAMILY_INVALID", {item["code"] for item in resolver.findings})
+
+    def test_consumption_availability_cannot_precede_consumer_availability(self):
+        bundle = make_bos_event_bundle()
+        record = next(event for event in bundle["domain_events"]
+                      if event["envelope"]["event_id"] == "event-last-break-consumption")
+        record["envelope"]["availability_time"] = "2026-11-22T10:04:00Z"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("CONSUMPTION_AVAILABILITY_PRECEDES_CONSUMER", {item["code"] for item in resolver.findings})
+
+    def test_raw_break_rejects_swing_confirmed_after_break_close(self):
+        bundle = make_bos_event_bundle()
+        swing = next(event for event in bundle["domain_events"] if event["envelope"]["event_id"] == "event-old-swing")
+        swing["payload"]["confirmation_time"] = "2026-11-22T10:01:00Z"
+        resolver = self.make_resolver(bundle)
+        resolver.build_indexes()
+        resolver.validate_bos_and_consumption()
+        self.assertIn("BREAK_REFERENCE_SWING_NOT_CONFIRMED_BY_BREAK", {item["code"] for item in resolver.findings})
 
 
 if __name__ == "__main__":
