@@ -202,6 +202,7 @@
 - `tools/cisd-validation/test_cross_record_resolver.py`
 - `tools/cisd-validation/cross_record_blocked_smoke_bundle.json`
 - `tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1`
+- `tools/local-validation/Update-HermesControlCenter-Phase5B4.ps1`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4_CROSS_RECORD_SEMANTIC_RESOLVER_CONTRACT.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4B_SOURCE_BUNDLE_AND_CONTRACT_ARTIFACT_RESOLUTION.md`
 - `docs/04_SCHEMAS/RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md`
