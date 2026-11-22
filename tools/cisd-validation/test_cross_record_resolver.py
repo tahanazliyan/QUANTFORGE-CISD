@@ -259,6 +259,24 @@ class CrossRecordResolverTests(unittest.TestCase):
         self.assertTrue(first.resolve_source_event_bundle_reference(reference, "/test/source_bundle"))
         self.assertTrue(second.resolve_source_event_bundle_reference(reference, "/test/source_bundle"))
 
+
+    def test_context_dependency_scope_includes_source_event_bundle_projection(self):
+        bundle = empty_bundle()
+        bundle["domain_events"] = [
+            {"envelope": {"event_id": "projected-domain-event-1"}},
+        ]
+        request = {
+            "source_event_bundle_refs": [{
+                "bundle_id": "cross-record-test",
+                "bundle_version": "1.0.0",
+                "content_hash": "0" * 64,
+            }],
+        }
+        resolver = self.make_resolver(bundle)
+        dependency_ids = resolver._context_dependency_ids({}, request, {})
+        self.assertIn("projected-domain-event-1", dependency_ids)
+
+
 def make_event(event_id, event_type, payload, lineage="lineage-1"):
     return {
         "envelope": {
