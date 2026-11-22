@@ -1,0 +1,320 @@
+"""RP-07 Phase 5B-4 deterministic cross-record resolver (read-only)."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+try:
+    import jsonschema
+except ImportError:
+    print("CROSS_RECORD_VALIDATION_BLOCKED: jsonschema dependency missing")
+    raise SystemExit(2)
+
+from evidence_hash_contract import EvidenceHashError, verify_record_content_hash
+from identity_contract import IdentityError, strict_json_loads, validate_identity_events
+
+ROOT = Path(__file__).resolve().parents[2]
+EVIDENCE_SCHEMA_PATH = ROOT / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json"
+EVENT_SCHEMA_PATH = ROOT / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json"
+DEFAULT_BUNDLE = Path(__file__).resolve().parent / "cross_record_smoke_bundle.json"
+RESOLVER_ID = "QUANTFORGE_CISD_RP07_PHASE_5B4"
+RESOLVER_VERSION = "0.1.0"
+
+COLLECTIONS = {
+    "registry_artifacts": ("REGISTRY_ARTIFACT", "artifact_id"),
+    "dataset_manifests": ("DATASET_MANIFEST", "manifest_id"),
+    "source_revision_indexes": ("SOURCE_REVISION_INDEX", "index_id"),
+    "coverage_ledgers": ("COVERAGE_LEDGER", "ledger_id"),
+    "source_observations": ("SOURCE_OBSERVATION", "observation_id"),
+    "source_capability_profiles": ("SOURCE_CAPABILITY_PROFILE", "profile_id"),
+    "source_admission_assessments": ("SOURCE_ADMISSION_ASSESSMENT", "assessment_id"),
+    "source_synchronization_assessments": ("SOURCE_SYNCHRONIZATION_ASSESSMENT", "assessment_id"),
+    "validation_context_requests": ("VALIDATION_CONTEXT_REQUEST", "context_request_id"),
+    "validation_contexts": ("VALIDATION_CONTEXT", "context_id"),
+    "domain_events": ("DOMAIN_EVENT", "event_id"),
+    "model_qualifications": ("MODEL_QUALIFICATION", "qualification_id"),
+}
+
+HASH_COLLECTIONS = {
+    "registry_artifacts": "REGISTRY_ARTIFACT",
+    "dataset_manifests": "DATASET_MANIFEST",
+    "source_revision_indexes": "SOURCE_REVISION_INDEX",
+    "coverage_ledgers": "COVERAGE_LEDGER",
+    "source_observations": "SOURCE_OBSERVATION",
+    "source_capability_profiles": "SOURCE_CAPABILITY_PROFILE",
+    "source_admission_assessments": "SOURCE_ADMISSION_ASSESSMENT",
+    "source_synchronization_assessments": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+    "validation_context_requests": "VALIDATION_CONTEXT_REQUEST",
+    "validation_contexts": "VALIDATION_CONTEXT",
+    "model_qualifications": "MODEL_QUALIFICATION",
+}
+
+EVIDENCE_COLLECTIONS = tuple(name for name in COLLECTIONS if name not in {"domain_events", "model_qualifications"})
+REQUIRED_BUNDLE_MEMBERS = frozenset({"bundle_id", "bundle_version", "generated_at", *COLLECTIONS})
+EVENT_ID_FIELDS = {
+    "SOURCE_CANDLE_REVISION": ("candle_revision_id", "SOURCE_CANDLE_REVISION"),
+    "SOURCE_CORRECTION": ("correction_record_id", "SOURCE_CORRECTION"),
+    "SWING_CONFIRMATION": ("swing_id", "SWING_CONFIRMATION"),
+    "STRUCTURAL_BREAK": ("structural_break_id", "STRUCTURAL_BREAK"),
+    "STRUCTURAL_TRANSITION_SNAPSHOT": ("transition_snapshot_id", "STRUCTURAL_TRANSITION_SNAPSHOT"),
+    "BOS_ROLE": ("bos_role_id", "BOS_ROLE"),
+    "MSS_CANDIDATE": ("mss_candidate_id", "MSS_CANDIDATE"),
+    "MSS_ROLE_ACCEPTED": ("mss_role_id", "MSS_ROLE_ACCEPTED"),
+    "CONSUMPTION_RECORDED": ("consumption_record_id", "CONSUMPTION_RECORDED"),
+    "LIFECYCLE_TRANSITION": ("lifecycle_record_id", "LIFECYCLE_TRANSITION"),
+    "FRESHNESS_ASSESSMENT": ("freshness_assessment_id", "FRESHNESS_ASSESSMENT"),
+    "CONSUMER_ELIGIBILITY_DECISION": ("eligibility_decision_id", "CONSUMER_ELIGIBILITY_DECISION"),
+    "DEPENDENCY_EDGE_RECORDED": ("dependency_edge_id", "DEPENDENCY_EDGE_RECORDED"),
+    "INVALIDATION_RECORDED": ("invalidation_record_id", "INVALIDATION_RECORDED"),
+    "REEVALUATION_RECORDED": ("reevaluation_record_id", "REEVALUATION_RECORDED"),
+    "REPLAY_MANIFEST": ("replay_manifest_id", "REPLAY_MANIFEST"),
+}
+
+
+def _canonical(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _record_identity(collection: str, record: dict[str, Any]) -> tuple[str, str, str]:
+    family, id_field = COLLECTIONS[collection]
+    record_id = record.get(id_field, "")
+    if collection == "registry_artifacts":
+        family = str(record.get("artifact_type", family))
+        version = str(record.get("artifact_version", ""))
+    elif collection == "domain_events":
+        envelope = record.get("envelope", {})
+        record_id = envelope.get("event_id", "")
+        family = str(envelope.get("event_type", family))
+        version = str(envelope.get("identity_recipe_version", ""))
+    elif collection == "model_qualifications":
+        version = str(record.get("qualification_schema_version", "LEGACY"))
+    elif collection == "dataset_manifests":
+        version = str(record.get("manifest_version", ""))
+    elif collection == "source_revision_indexes":
+        version = str(record.get("index_version", ""))
+    elif collection == "coverage_ledgers":
+        version = str(record.get("ledger_version", ""))
+    elif collection == "source_capability_profiles":
+        version = str(record.get("profile_version", ""))
+    else:
+        version = str(record.get("record_schema_version", record.get("context_schema_version", "")))
+    return family, str(record_id), version
+
+
+class CrossRecordResolver:
+    """Read-only report generator. It never changes source records."""
+
+    def __init__(self, bundle: dict[str, Any], evidence_schema: dict[str, Any], event_schema: dict[str, Any]):
+        self.bundle = bundle
+        self.evidence_schema = evidence_schema
+        self.event_schema = event_schema
+        self.findings: list[dict[str, Any]] = []
+        self.index: dict[tuple[str, str], dict[str, Any]] = {}
+        self.duplicates: dict[tuple[str, str], int] = defaultdict(int)
+        self.legacy_qualifications: list[str] = []
+        self._evidence_validator = jsonschema.Draft202012Validator(evidence_schema, format_checker=jsonschema.FormatChecker())
+        self._event_validator = jsonschema.Draft202012Validator(event_schema, format_checker=jsonschema.FormatChecker())
+
+    def add(self, stage: str, code: str, collection: str, record_id: str, path: str, message: str,
+            severity: str = "ERROR", related_refs: list[dict[str, str]] | None = None) -> None:
+        self.findings.append({
+            "stage": stage, "severity": severity, "code": code,
+            "record_type": collection, "record_id": record_id,
+            "path": path, "related_refs": related_refs or [], "message": message,
+        })
+
+    def _schema_errors(self, validator: Any, record: dict[str, Any], collection: str, record_id: str, index: int) -> bool:
+        errors = sorted(
+            validator.iter_errors(record),
+            key=lambda error: (tuple(str(part) for part in error.absolute_path), error.validator or "", error.message),
+        )
+        for error in errors:
+            self.add("SCHEMA", "SCHEMA_PREREQUISITE_FAILED", collection, record_id,
+                     f"/{collection}/{index}/" + "/".join(map(str, error.absolute_path)), error.message)
+        return not errors
+
+    def validate_envelope(self) -> bool:
+        if not isinstance(self.bundle, dict):
+            self.add("BUNDLE", "BUNDLE_NOT_OBJECT", "bundle", "", "/", "Bundle root must be an object.")
+            return False
+        missing = sorted(REQUIRED_BUNDLE_MEMBERS - set(self.bundle))
+        unknown = sorted(set(self.bundle) - REQUIRED_BUNDLE_MEMBERS)
+        for key in missing:
+            self.add("BUNDLE", "BUNDLE_MEMBER_MISSING", "bundle", "", f"/{key}", "Required bundle member is missing.")
+        for key in unknown:
+            self.add("BUNDLE", "BUNDLE_UNKNOWN_MEMBER", "bundle", "", f"/{key}", "Unknown bundle member is forbidden.")
+        for collection in COLLECTIONS:
+            if collection in self.bundle and not isinstance(self.bundle[collection], list):
+                self.add("BUNDLE", "BUNDLE_COLLECTION_NOT_ARRAY", collection, "", f"/{collection}", "Collection must be an array.")
+        if not isinstance(self.bundle.get("bundle_id"), str) or not self.bundle.get("bundle_id", "").strip():
+            self.add("BUNDLE", "BUNDLE_ID_INVALID", "bundle", "", "/bundle_id", "bundle_id must be a non-empty string.")
+        if self.bundle.get("bundle_version") != "1.0.0":
+            self.add("BUNDLE", "BUNDLE_VERSION_UNSUPPORTED", "bundle", "", "/bundle_version", "Only bundle_version 1.0.0 is supported.", "BLOCKER")
+        return not any(item["stage"] == "BUNDLE" for item in self.findings)
+
+    def validate_records(self) -> None:
+        for collection, (family, id_field) in COLLECTIONS.items():
+            records = self.bundle.get(collection, [])
+            if not isinstance(records, list):
+                continue
+            for position, record in enumerate(records):
+                if not isinstance(record, dict):
+                    self.add("SCHEMA", "RECORD_NOT_OBJECT", collection, "", f"/{collection}/{position}", "Record must be an object.")
+                    continue
+                record_id = str(record.get(id_field, ""))
+                if collection == "domain_events":
+                    envelope = record.get("envelope", {})
+                    record_id = str(envelope.get("event_id", "")) if isinstance(envelope, dict) else ""
+                    self._schema_errors(self._event_validator, record, collection, record_id, position)
+                elif collection == "model_qualifications":
+                    self._schema_errors(self._event_validator, record, collection, record_id, position)
+                else:
+                    self._schema_errors(self._evidence_validator, record, collection, record_id, position)
+
+    def validate_hashes(self) -> None:
+        for collection, record_type in HASH_COLLECTIONS.items():
+            for position, record in enumerate(self.bundle.get(collection, [])):
+                if not isinstance(record, dict):
+                    continue
+                record_id = _record_identity(collection, record)[1]
+                if collection == "model_qualifications" and "qualification_schema_version" not in record:
+                    self.legacy_qualifications.append(record_id)
+                    continue
+                try:
+                    valid, stored, expected = verify_record_content_hash(record_type, record)
+                except EvidenceHashError as exc:
+                    code = str(exc).split(":", 1)[0]
+                    self.add("HASH", code, collection, record_id, f"/{collection}/{position}", str(exc),
+                             "BLOCKER" if "UNSUPPORTED" in code else "ERROR")
+                    continue
+                if not valid:
+                    self.add("HASH", "CONTENT_HASH_MISMATCH", collection, record_id,
+                             f"/{collection}/{position}/content_hash",
+                             f"Stored digest {stored} does not match recomputed digest {expected}.")
+
+    def build_indexes(self) -> None:
+        for collection, (default_family, id_field) in COLLECTIONS.items():
+            for position, record in enumerate(self.bundle.get(collection, [])):
+                if not isinstance(record, dict):
+                    continue
+                family, record_id, version = _record_identity(collection, record)
+                if not record_id:
+                    self.add("INDEX", "RECORD_ID_MISSING", collection, "", f"/{collection}/{position}/{id_field}",
+                             "Stable typed record identifier is missing.")
+                    continue
+                key = (family, record_id)
+                prior = self.index.get(key)
+                if prior is None:
+                    self.index[key] = record
+                    continue
+                if _canonical(prior) == _canonical(record):
+                    self.duplicates[key] += 1
+                    continue
+                self.add("INDEX", "IMMUTABLE_KEY_CONFLICT", collection, record_id,
+                         f"/{collection}/{position}/{id_field}",
+                         f"Typed key {family}:{record_id} has non-identical immutable content.")
+
+    def resolve(self, family: str, record_id: str, expected_hash: str | None = None,
+                path: str = "") -> dict[str, Any] | None:
+        target = self.index.get((family, record_id))
+        if target is None:
+            self.add("REFERENCE", "REFERENCE_NOT_FOUND", family, record_id, path,
+                     f"No exact target exists for {family}:{record_id}.", "BLOCKER")
+            return None
+        if expected_hash is not None and target.get("content_hash") != expected_hash:
+            self.add("REFERENCE", "REFERENCE_HASH_MISMATCH", family, record_id, path,
+                     "Reference content_hash does not equal the resolved immutable target hash.")
+            return None
+        return target
+
+    def run(self) -> dict[str, Any]:
+        self.validate_envelope()
+        self.validate_records()
+        self.validate_hashes()
+
+        # Event identity is independently verified using the frozen Phase 4F recipe.
+        events = self.bundle.get("domain_events", [])
+        if isinstance(events, list) and events:
+            try:
+                identity_findings = validate_identity_events(events)
+                for finding in identity_findings:
+                    self.add("IDENTITY", finding["code"], "domain_events", finding.get("event_id", ""),
+                             finding.get("path", ""), finding.get("message", "Event identity failed."))
+            except IdentityError as exc:
+                self.add("IDENTITY", "EVENT_IDENTITY_BLOCKED", "domain_events", "", "/domain_events", str(exc), "BLOCKER")
+
+        self.build_indexes()
+        self.findings.sort(key=lambda item: (
+            item["stage"], item["code"], item["path"], item["record_type"], item["record_id"],
+            _canonical(item["related_refs"]), item["message"],
+        ))
+        errors = sum(1 for item in self.findings if item["severity"] == "ERROR")
+        blockers = sum(1 for item in self.findings if item["severity"] == "BLOCKER")
+        if errors:
+            status = "CROSS_RECORD_VALIDATION_FAILED"
+        elif blockers:
+            status = "CROSS_RECORD_VALIDATION_BLOCKED"
+        else:
+            status = "CROSS_RECORD_VALIDATION_PASSED"
+        result_core = {
+            "bundle_id": self.bundle.get("bundle_id", ""),
+            "resolver_id": RESOLVER_ID,
+            "resolver_version": RESOLVER_VERSION,
+            "overall_status": status,
+            "findings": self.findings,
+            "summary_counts": {
+                "collections": len(COLLECTIONS),
+                "records": sum(len(self.bundle.get(name, [])) for name in COLLECTIONS if isinstance(self.bundle.get(name), list)),
+                "indexed_records": len(self.index),
+                "exact_duplicates": sum(self.duplicates.values()),
+                "legacy_unverified_qualifications": len(self.legacy_qualifications),
+                "errors": errors,
+                "blockers": blockers,
+            },
+        }
+        digest = hashlib.sha256(_canonical(result_core).encode("utf-8")).hexdigest()
+        return {"report_id": f"qf-cisd-cross-record:sha256:{digest}", "report_version": "1.0.0", **result_core}
+
+
+def load_json(path: Path) -> Any:
+    return strict_json_loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="RP-07 Phase 5B-4 read-only cross-record resolver.")
+    parser.add_argument("--bundle", type=Path, default=DEFAULT_BUNDLE)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    try:
+        bundle = load_json(args.bundle)
+        evidence_schema = load_json(EVIDENCE_SCHEMA_PATH)
+        event_schema = load_json(EVENT_SCHEMA_PATH)
+        jsonschema.Draft202012Validator.check_schema(evidence_schema)
+        jsonschema.Draft202012Validator.check_schema(event_schema)
+    except (OSError, UnicodeError, ValueError, IdentityError) as exc:
+        print(f"CROSS_RECORD_VALIDATION_BLOCKED: {type(exc).__name__}: {exc}")
+        return 2
+    except Exception as exc:
+        print(f"CROSS_RECORD_VALIDATION_BLOCKED: prerequisite load failed: {type(exc).__name__}: {exc}")
+        return 2
+
+    try:
+        report = CrossRecordResolver(bundle, evidence_schema, event_schema).run()
+    except Exception as exc:
+        print(f"CROSS_RECORD_VALIDATION_BLOCKED: resolver execution failed: {type(exc).__name__}: {exc}")
+        return 2
+    rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
+    print(rendered)
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(rendered + "\n", encoding="utf-8")
+    return 0 if report["overall_status"] == "CROSS_RECORD_VALIDATION_PASSED" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
