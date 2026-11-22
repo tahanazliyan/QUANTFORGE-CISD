@@ -109,6 +109,11 @@ def link_records(store,findings):
                 if o:
                     scope_equal(r,o,("source_feed_id","instrument_id","timeframe"),findings,f"{p}/OBS[{i}]")
                     if r.get("bar_key")!=o.get("bar_key"): findings.append(F("CROSS_RECORD_SCOPE_MISMATCH",f"{p}.observation_refs[{i}].bar_key","Bar keys differ."))
+            receipt=resolve(r.get("receipt_evidence_ref"),"SOURCE_OBSERVATION",store,findings,p+".receipt_evidence_ref","record_id",typevalue="SOURCE_OBSERVATION")
+            if receipt:
+                scope_equal(r,receipt,("source_feed_id","instrument_id","timeframe"),findings,p+"/RECEIPT")
+                if r.get("bar_key")!=receipt.get("bar_key"):
+                    findings.append(F("CROSS_RECORD_SCOPE_MISMATCH",p+".receipt_evidence_ref.bar_key","Receipt evidence bar key differs."))
             prof=profile_ref(r.get("source_capability_profile_ref"),store,findings,p+".source_capability_profile_ref")
             if prof:
                 scope_equal(r,prof,("source_feed_id",),findings,p+"/PROFILE")

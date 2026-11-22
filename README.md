@@ -372,7 +372,7 @@ QUANTFORGE-CISD/
 |---|---|
 | [AI Trading Company Research & Architecture](docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md) | پژوهش سازمان چندعاملی، نقش‌ها، خودبهبودسازی و امنیت |
 | [Technical Decision Authority](docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md) | مرز اختیار تصمیم‌های فنی و سرمایه |
-| [Development & Validation Governance](docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md) | گردش توسعه مستقیم و اعتبارسنجی |
+| [Development & Validation Governance](docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md) | گردش توسعه، دروازه‌های کیفیت و تحویل پایدار بین نشست‌ها |
 | [Arena Mission 1 Brief](docs/00_CONTROL_CENTER/ARENA_MISSION_1_BRIEF.md) | محدوده مأموریت مستندسازی اولیه |
 | [CISD Strategy Specification](docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md) | مشخصات استراتژی |
 | [CISD Requirements Traceability](docs/03_STRATEGY/CISD_REQUIREMENTS_TRACEABILITY.md) | ارتباط نیازمندی‌ها و شواهد |

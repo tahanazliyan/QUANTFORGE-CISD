@@ -143,3 +143,22 @@ The controlling policy is:
 - `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`
 
 Decision statuses must distinguish DECIDED, SPECIFIED, IMPLEMENTED, VALIDATED, EMPIRICALLY_SUPPORTED, RELEASE_ELIGIBLE, OWNER_AUTHORIZED, DEFERRED and SUPERSEDED. A decision is not considered tested merely because it was documented or committed.
+
+
+## 10. Durable session handoff and repository state
+
+The repository, not conversational memory or a chat summary, is the durable source of truth for project decisions, implementation status and validation evidence.
+
+At the end of each substantial development session, update the affected project documents and record a handoff containing:
+
+- active branch and exact HEAD commit;
+- working-tree state and changed paths;
+- decisions made, with rationale and affected contracts;
+- implementation status separately from validation status;
+- exact validation command, environment, execution time, exit code, test counts and final marker when executed;
+- tests not run, unresolved evidence gaps, blockers and explicit scope limitations;
+- the next concrete action and its prerequisites.
+
+At the start of a later session, inspect the current repository state and the latest verified report before continuing. Do not infer that a previously planned action completed, and do not ask the owner to repeat information already present in current project records.
+
+Use the project's status vocabulary consistently. A file committed to GitHub is IMPLEMENTED/AUTHORED only; it becomes VALIDATED only after the required test output has been observed and reviewed. A local validation report must identify the exact commit it tested.
