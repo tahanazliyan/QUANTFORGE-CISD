@@ -21,7 +21,7 @@ from identity_contract import IdentityError, strict_json_loads, validate_identit
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE_SCHEMA_PATH = ROOT / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json"
 EVENT_SCHEMA_PATH = ROOT / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json"
-DEFAULT_BUNDLE = Path(__file__).resolve().parent / "cross_record_smoke_bundle.json"
+DEFAULT_BUNDLE = Path(__file__).resolve().parent / "cross_record_blocked_smoke_bundle.json"
 RESOLVER_ID = "QUANTFORGE_CISD_RP07_PHASE_5B4"
 RESOLVER_VERSION = "0.1.0"
 
