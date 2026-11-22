@@ -134,6 +134,12 @@ The Phase 5B-3-specific gates are then:
 
 The complete report is written to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_Phase5B3_Validation_Latest.txt` and copied to Clipboard.
 
+Windows PowerShell orchestration hardening (awaiting target-machine confirmation):
+- `Sync-Repository.ps1` temporarily uses non-terminating error preference only around native Git invocation and decides success from Git's actual `$LASTEXITCODE`; this prevents redirected Git stderr from pre-empting exit-code handling.
+- The Phase 5B-3 parent runner applies the same scoped protection while capturing the child `powershell.exe` process, then checks the child's process exit code.
+- Phase 4F and Phase 5B-3 reports now identify the failed orchestration stage and include available invocation/stack details.
+- These are diagnostic/orchestration corrections only. They do not change schema semantics or count as validation evidence until the integrated runner passes on Windows.
+
 Current branch-authored expectations are 103 primary-schema definitions with 36 positive fixtures and 52 negative probes; 70 definitions in the separate evidence schema with 15 positive fixtures and 36 negative probes; and 22 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
 
 A Phase 5B-3 pass establishes only these schema and deterministic content-hash gates. It does not prove cross-record references semantically correct, resolve authoritative source/calendar/policy providers, execute RP-01..RP-06 specialist validators, compile the MQL5 EA, run Strategy Tester, establish profitability, or authorize live trading.
