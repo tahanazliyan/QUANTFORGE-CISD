@@ -107,7 +107,7 @@ The runner synchronizes only `assistant/direct-development`, uses the isolated `
 
 Phase 5B-3 keeps the existing 16-branch `DomainEventRecord` union and Phase 4F event identity recipe unchanged. New Registry, Dataset, source-observation/admission/synchronization, and Validation Context records are defined in the separate `docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json` Draft 2020-12 schema. New ModelQualification records use an opt-in versioned extension on the existing root record; legacy qualification records remain readable.
 
-The evidence schema validator checks 13 authored positive record fixtures and 28 authored negative probes. The evidence hash module defines eleven separate JCS/SHA-256 content-hash projections. Its 21 unit tests include eleven recipe-domain known-answer vectors, per-family projection allowlist checks, immutable-field inclusion/exclusion, unknown-member rejection, strict JSON input handling, and array/set ordering behavior.
+The evidence schema validator checks 13 authored positive record fixtures and 28 authored negative probes. The evidence hash module defines eleven separate JCS/SHA-256 content-hash projections. Its 22 unit tests include eleven recipe-domain known-answer vectors, per-family projection allowlist checks, immutable-field inclusion/exclusion, unknown-member rejection, strict JSON input handling, and array/set ordering behavior.
 
 Run the integrated Phase 5B-3 validation from PowerShell:
 
@@ -118,4 +118,4 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 
 The runner calls the Phase 4F baseline first (safe branch synchronization, primary schema, Phase 4E and Phase 4F checks), then validates the separate evidence schema and runs the evidence content-hash tests. It saves the complete report to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_Phase5B3_Validation_Latest.txt` and copies it to the Clipboard.
 
-**Execution status:** Phase 5B-3 schema fixtures and 21 hash tests are authored and committed; Windows execution of this new batch is pending. Do not mark it locally validated until the resulting report is inspected. Schema validity and content-hash integrity do not replace cross-record semantic verification, RP-01..RP-06 specialists, strategy qualification, MetaEditor compilation, Strategy Tester, broker validation, or trading authorization.
+**Execution status:** Phase 5B-3 schema fixtures and 22 hash tests are authored and committed; Windows execution of this new batch is pending. Do not mark it locally validated until the resulting report is inspected. Schema validity and content-hash integrity do not replace cross-record semantic verification, RP-01..RP-06 specialists, strategy qualification, MetaEditor compilation, Strategy Tester, broker validation, or trading authorization.
