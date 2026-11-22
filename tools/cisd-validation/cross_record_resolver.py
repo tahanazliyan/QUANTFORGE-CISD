@@ -16,7 +16,7 @@ except ImportError:
     print("CROSS_RECORD_VALIDATION_BLOCKED: jsonschema dependency missing")
     raise SystemExit(2)
 
-from evidence_hash_contract import EvidenceHashError, verify_record_content_hash
+from evidence_hash_contract import EvidenceHashError, canonical_projection_bytes, verify_record_content_hash
 from identity_contract import IdentityError, strict_json_loads, validate_identity_events
 from validate_semantics import SemanticValidator
 
@@ -40,6 +40,12 @@ COLLECTIONS = {
     "validation_contexts": ("VALIDATION_CONTEXT", "context_id"),
     "domain_events": ("DOMAIN_EVENT", "event_id"),
     "model_qualifications": ("MODEL_QUALIFICATION", "qualification_id"),
+    "cisd_events": ("CISD_EVENT", "event_id"),
+    "sweep_events": ("SWEEP_EVENT", "sweep_id"),
+    "displacement_evidence": ("DISPLACEMENT_EVIDENCE", "evidence_id"),
+    "fvg_events": ("FVG_EVENT", "fvg_id"),
+    "htf_bias_snapshots": ("HTF_BIAS_SNAPSHOT", "snapshot_id"),
+    "contract_artifacts": ("CONTRACT_ARTIFACT", "contract_id"),
 }
 
 HASH_RECIPE_FIELDS = {
@@ -155,6 +161,8 @@ def _record_identity(collection: str, record: dict[str, Any]) -> tuple[str, str,
         version = str(record.get("ledger_version", ""))
     elif collection == "source_capability_profiles":
         version = str(record.get("profile_version", ""))
+    elif collection == "contract_artifacts":
+        version = str(record.get("contract_version", ""))
     else:
         # Source evidence and context records have one immutable ID; schema
         # version is metadata, not a second identity namespace.
