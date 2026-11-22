@@ -563,6 +563,113 @@ def build_bundle() -> dict[str, Any]:
     return bundle
 
 
+def build_model_qualified_bundle(model_id: str) -> dict[str, Any]:
+    if model_id not in {"A", "B"}:
+        raise ValueError("The positive smoke builder currently supports Model A and Model B only.")
+    bundle = build_bundle()
+    evidence_cases = _load_json(HERE / "evidence_schema_smoke_cases.json")["cases"]
+    event_cases = _load_json(HERE / "schema_smoke_cases.json")
+
+    availability_policy = next(item for item in bundle["registry_artifacts"] if item["artifact_id"] == "availability-test")
+    model_policy = copy.deepcopy(availability_policy)
+    model_policy["artifact_id"] = "model-qualification-test"
+    model_policy["artifact_body"].update({
+        "policy_id": "model-qualification-test",
+        "policy_family": "MODEL_QUALIFICATION",
+        "policy_body_schema_id": "qf-model-qualification",
+        "policy_body": {"qualification_mode": "EXACT_EVIDENCE_GATES"},
+    })
+    model_policy = _seal("REGISTRY_ARTIFACT", model_policy)
+    model_policy_ref = _policy_ref(model_policy)
+    bundle["registry_artifacts"].append(model_policy)
+
+    request = bundle["validation_context_requests"][0]
+    request["required_policy_refs"].append(copy.deepcopy(model_policy_ref))
+    context = bundle["validation_contexts"][0]
+    context["resolved_policy_refs"].append(copy.deepcopy(model_policy_ref))
+    context["component_resolutions"].append(_component("policy-model-qualification", model_policy_ref))
+
+    cisd = _event_case(event_cases, "CISDEvent.valid")
+    cisd.update({
+        "event_id": "cisd-001", "symbol": "TEST", "timeframe": TIMEFRAME, "direction": "BULLISH",
+        "availability_time": "2026-11-22T08:00:00Z", "confirmation_time": "2026-11-22T08:00:00Z",
+        "dataset_lineage_id": LINEAGE_ID, "instrument_id": INSTRUMENT_ID,
+    })
+    bundle["cisd_events"] = [cisd]
+
+    evidence_ids = {"cisd_event_id": "cisd-001"}
+    if model_id == "B":
+        sweep = _event_case(event_cases, "SweepEvent.valid")
+        sweep.update({
+            "sweep_id": "sweep-001", "symbol": "TEST", "timeframe": TIMEFRAME,
+            "direction": "BULLISH_REVERSAL", "penetration_time": "2026-11-22T08:00:00Z",
+            "reclaim_time": "2026-11-22T08:05:00Z", "availability_time": "2026-11-22T08:05:00Z",
+            "dataset_lineage_id": LINEAGE_ID, "instrument_id": INSTRUMENT_ID,
+        })
+        bundle["sweep_events"] = [sweep]
+        evidence_ids["sweep_event_id"] = "sweep-001"
+
+    source_event_arrays = {
+        name: bundle[name] for name in (
+            "domain_events", "cisd_events", "sweep_events", "displacement_evidence", "fvg_events", "htf_bias_snapshots"
+        )
+    }
+    source_event_projection = {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "SOURCE_EVENT_BUNDLE",
+        "bundle": {
+            "bundle_id": bundle["bundle_id"],
+            "bundle_version": bundle["bundle_version"],
+            **source_event_arrays,
+        },
+    }
+    source_bundle_ref = {
+        "bundle_id": bundle["bundle_id"],
+        "bundle_version": bundle["bundle_version"],
+        "content_hash": hashlib.sha256(canonical_projection_bytes(source_event_projection)).hexdigest(),
+    }
+    request["source_event_bundle_refs"] = [source_bundle_ref]
+    request = _seal("VALIDATION_CONTEXT_REQUEST", request)
+    bundle["validation_context_requests"][0] = request
+
+    context = _seal("VALIDATION_CONTEXT", context)
+    bundle["validation_contexts"][0] = context
+    context_ref = {
+        "context_id": context["context_id"],
+        "hash_recipe_version": context["context_hash_recipe_version"],
+        "content_hash": context["content_hash"],
+    }
+    manifest = bundle["dataset_manifests"][0]
+    manifest_ref = {
+        "manifest_id": manifest["manifest_id"],
+        "manifest_version": manifest["manifest_version"],
+        "content_hash": manifest["content_hash"],
+    }
+    qualification_case = "ModelQualification.v1.a.valid" if model_id == "A" else "ModelQualification.v1.b.valid"
+    qualification = _event_case(event_cases, qualification_case)
+    qualification.update({
+        "qualification_id": f"qualification-{model_id.lower()}-test",
+        "parent_setup_id": "setup-test",
+        "model_id": model_id,
+        "direction": "BULLISH",
+        "evaluation_time": "2026-11-22T09:00:00Z",
+        "availability_time": "2026-11-22T09:00:01Z",
+        "decision": "QUALIFIED",
+        "reason_codes": [],
+        "configuration_hash": "sha256:" + ("b" * 64),
+        "evaluation_cutoff": CUTOFF,
+        "qualification_policy_ref": copy.deepcopy(model_policy_ref),
+        "dataset_manifest_ref": copy.deepcopy(manifest_ref),
+        "dataset_lineage_id": LINEAGE_ID,
+        "replay_mode": "AS_KNOWN_AT_TIME",
+        "validation_context_ref": context_ref,
+        **evidence_ids,
+    })
+    qualification = _seal("MODEL_QUALIFICATION", qualification)
+    bundle["model_qualifications"] = [qualification]
+    return bundle
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the positive Phase 5B-4 Context resolver smoke bundle.")
     parser.add_argument("--output", type=Path, required=True)
