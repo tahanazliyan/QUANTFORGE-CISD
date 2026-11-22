@@ -790,15 +790,17 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver.validate_bos_and_consumption()
         self.assertIn("DUPLICATE_CONSUMPTION_IN_EPOCH", {item["code"] for item in resolver.findings})
 
-    def test_consumption_requires_consumption_policy_family(self):
+    def test_consumption_requires_purpose_specific_policy_family(self):
         bundle = make_bos_event_bundle()
         record = next(event for event in bundle["domain_events"]
                       if event["envelope"]["event_id"] == "event-bos-consumption")
-        record["payload"]["policy_ref"]["policy_family"] = "CONTINUATION_SELECTION"
+        record["payload"]["policy_ref"] = {
+            "policy_id": "break-reference-policy", "policy_version": "1.0.0",
+        }
         resolver = self.make_resolver(bundle)
         resolver.build_indexes()
         resolver.validate_bos_and_consumption()
-        self.assertIn("CONSUMPTION_POLICY_FAMILY_INVALID", {item["code"] for item in resolver.findings})
+        self.assertIn("POLICY_FAMILY_MISMATCH", {item["code"] for item in resolver.findings})
 
     def test_consumption_availability_cannot_precede_consumer_availability(self):
         bundle = make_bos_event_bundle()
