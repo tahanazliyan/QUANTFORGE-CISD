@@ -382,7 +382,7 @@ def make_mss_event_bundle():
         "artifact_body": {
             "policy_id": "mss-consumption-policy",
             "policy_version": "1.0.0",
-            "policy_family": "CONTINUATION_SELECTOR",
+            "policy_family": "PROTECTED_LEVEL_SELECTOR",
             "policy_schema_version": "1.0.0",
             "policy_body_schema_id": "qf-consumption",
             "policy_body_schema_version": "1.0.0",
@@ -393,7 +393,7 @@ def make_mss_event_bundle():
     policy_ref = {
         "policy_id": "mss-consumption-policy",
         "policy_version": "1.0.0",
-        "policy_family": "CONTINUATION_SELECTOR",
+        "policy_family": "PROTECTED_LEVEL_SELECTOR",
         "content_hash": "a" * 64,
     }
     consumption = make_event("event-mss-consumption", "CONSUMPTION_RECORDED", {
