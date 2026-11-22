@@ -2,7 +2,7 @@
 
 - Decision Record ID: `QF-CISD-RP07-PHASE-5B3B-HASH-RECIPES-001`
 - Version: 0.1.0
-- Status: RECIPE CATALOG FROZEN / REFERENCE IMPLEMENTATION AND VECTORS IN PROGRESS
+- Status: RECIPE CATALOG FROZEN / 11 RECIPES + KAT VECTORS + REFERENCE IMPLEMENTATION + 22 TESTS AUTHORED / WINDOWS VALIDATION PENDING
 - Branch: `assistant/direct-development`
 - Date: 2026-11-22
 - Dependencies: Phase 4F identity recipe 1.0.0; Phase 5B-3A cross-contract freeze
@@ -255,9 +255,12 @@ A valid digest is an integrity check only. Downstream family validators still es
 - Common JCS/SHA-256 envelope: DEFINED.
 - Logical set ordering: DEFINED.
 - Domain-separation known-answer vectors: AUTHORED.
-- Reference implementation and automated tests: NEXT IMPLEMENTATION SUBSTEP.
-- Per-family Draft 2020-12 schemas: NEXT IMPLEMENTATION SUBSTEP.
+- Reference implementation: COMMITTED in `tools/cisd-validation/evidence_hash_contract.py` with 11 distinct family projections.
+- Domain-separation known-answer vectors: 11 authored vectors in `evidence_hash_known_answer_vectors.json`.
+- Automated tests: 22 authored unit tests, including all-family projection checks and zero-row synchronization.
+- Windows execution of the hash test suite: PENDING.
+- Per-family Draft 2020-12 schema integration: COMMITTED separately in `RP07_EVIDENCE_ARTIFACTS.schema.json`; 70 definitions and 12 root families, Windows validation pending.
 - Cross-record semantic enforcement: NOT IMPLEMENTED.
-- Windows validation of Phase 5B-3: NOT EXECUTED.
+- Windows validation of Phase 5B-3: NOT EXECUTED; the new content-hash code and fixture suite remain unverified locally.
 - Main branch: UNCHANGED.
 - Live trading authorization: NOT GRANTED.
