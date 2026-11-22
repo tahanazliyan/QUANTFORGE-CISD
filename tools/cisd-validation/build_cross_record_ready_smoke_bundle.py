@@ -11,6 +11,7 @@ from typing import Any
 
 from evidence_hash_contract import canonical_projection_bytes, compute_record_content_hash
 from identity_contract import expected_event_id
+from cross_record_resolver import RESOLVER_VERSION
 
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +27,6 @@ CUTOFF = "2026-11-22T10:00:00Z"
 RECORDED_AT = CUTOFF
 BUNDLE_ID = "bundle-test"
 BUNDLE_VERSION = "1.0.0"
-RESOLVER_VERSION = "0.1.0"
 CANDLE_CONTENT_HASH = "a" * 64
 
 
