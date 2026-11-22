@@ -127,6 +127,7 @@ def _record_identity(collection: str, record: dict[str, Any]) -> tuple[str, str,
         version = str(record.get("artifact_version", ""))
     elif collection == "domain_events":
         envelope = record.get("envelope", {})
+        envelope = envelope if isinstance(envelope, dict) else {}
         record_id = envelope.get("event_id", "")
         family = str(envelope.get("event_type", family))
         version = ""
@@ -159,6 +160,8 @@ class CrossRecordResolver:
         self.by_family_id: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
         self.by_event_id: dict[str, dict[str, Any]] = {}
         self.by_event_typed: dict[tuple[str, str, str], dict[str, Any]] = {}
+        self.invalid_record_keys: set[tuple[str, str, str]] = set()
+        self.invalid_hash_keys: set[tuple[str, str, str]] = set()
         self.duplicates: dict[tuple[str, str, str], int] = defaultdict(int)
         self.legacy_qualifications: list[str] = []
         self._evidence_validator = jsonschema.Draft202012Validator(evidence_schema, format_checker=jsonschema.FormatChecker())
@@ -214,18 +217,27 @@ class CrossRecordResolver:
                 if collection == "domain_events":
                     envelope = record.get("envelope", {})
                     record_id = str(envelope.get("event_id", "")) if isinstance(envelope, dict) else ""
-                    self._schema_errors(self._event_validator, record, collection, record_id, position)
+                    valid = self._schema_errors(self._event_validator, record, collection, record_id, position)
                 elif collection == "model_qualifications":
-                    self._schema_errors(self._event_validator, record, collection, record_id, position)
+                    valid = self._schema_errors(self._event_validator, record, collection, record_id, position)
                 else:
-                    self._schema_errors(self._evidence_validator, record, collection, record_id, position)
+                    valid = self._schema_errors(self._evidence_validator, record, collection, record_id, position)
+                try:
+                    identity_key = _record_identity(collection, record)
+                    if not valid:
+                        self.invalid_record_keys.add(identity_key)
+                except Exception:
+                    pass
 
     def validate_hashes(self) -> None:
         for collection, record_type in HASH_COLLECTIONS.items():
             for position, record in enumerate(self.bundle.get(collection, [])):
                 if not isinstance(record, dict):
                     continue
-                record_id = _record_identity(collection, record)[1]
+                identity_key = _record_identity(collection, record)
+                record_id = identity_key[1]
+                if identity_key in self.invalid_record_keys:
+                    continue
                 if collection == "model_qualifications" and "qualification_schema_version" not in record:
                     self.legacy_qualifications.append(record_id)
                     continue
@@ -235,11 +247,13 @@ class CrossRecordResolver:
                     code = str(exc).split(":", 1)[0]
                     self.add("HASH", code, collection, record_id, f"/{collection}/{position}", str(exc),
                              "BLOCKER" if "UNSUPPORTED" in code else "ERROR")
+                    self.invalid_hash_keys.add(identity_key)
                     continue
                 if not valid:
                     self.add("HASH", "CONTENT_HASH_MISMATCH", collection, record_id,
                              f"/{collection}/{position}/content_hash",
                              f"Stored digest {stored} does not match recomputed digest {expected}.")
+                    self.invalid_hash_keys.add(identity_key)
 
     def build_indexes(self) -> None:
         for collection, (default_family, id_field) in COLLECTIONS.items():
@@ -247,6 +261,9 @@ class CrossRecordResolver:
                 if not isinstance(record, dict):
                     continue
                 family, record_id, version = _record_identity(collection, record)
+                identity_key = (family, record_id, version)
+                if identity_key in self.invalid_record_keys or identity_key in self.invalid_hash_keys:
+                    continue
                 if not record_id:
                     self.add("INDEX", "RECORD_ID_MISSING", collection, "", f"/{collection}/{position}/{id_field}",
                              "Stable typed record identifier is missing.")
@@ -384,6 +401,9 @@ class CrossRecordResolver:
         """Reconcile manifest scope, revision index and immutable coverage ledgers."""
         for manifest_position, manifest in enumerate(self.bundle.get("dataset_manifests", [])):
             if not isinstance(manifest, dict):
+                continue
+            manifest_identity = _record_identity("dataset_manifests", manifest)
+            if self.index.get(manifest_identity) is not manifest:
                 continue
             manifest_id = str(manifest.get("manifest_id", ""))
             base = f"/dataset_manifests/{manifest_position}"
