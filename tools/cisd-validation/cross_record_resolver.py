@@ -1350,9 +1350,9 @@ class CrossRecordResolver:
                 if context.get(field) != request.get(field):
                     self.add("CONTEXT", "CONTEXT_REQUEST_FIELD_MISMATCH", "VALIDATION_CONTEXT", context_id,
                              base + "/" + field, f"Context field {field} differs from its immutable request.")
-            if context.get("resolver_version") != request.get("resolver_version"):
+            if context.get("resolver_version") != request.get("resolver_version") or request.get("resolver_version") != RESOLVER_VERSION:
                 self.add("CONTEXT", "CONTEXT_RESOLVER_VERSION_MISMATCH", "VALIDATION_CONTEXT", context_id,
-                         base + "/resolver_version", "Context resolver version differs from its immutable request.")
+                         base + "/resolver_version", "Context/request resolver version must equal the executing frozen resolver version.")
             if context.get("dataset_lineage_id") != manifest.get("dataset_lineage_id") or request.get("dataset_lineage_id") != manifest.get("dataset_lineage_id"):
                 self.add("CONTEXT", "CONTEXT_DATASET_LINEAGE_MISMATCH", "VALIDATION_CONTEXT", context_id,
                          base + "/dataset_lineage_id", "Request, Context and Dataset Manifest lineage IDs must be identical.")
@@ -1401,9 +1401,9 @@ class CrossRecordResolver:
                 expected_registry_refs.extend(scope.get("instrument_specification_artifact_refs", []))
             expected_registry_set = self._reference_set(expected_registry_refs)
             context_registry_set = self._reference_set(context.get("resolved_registry_artifact_refs", []))
-            if not expected_registry_set.issubset(context_registry_set):
-                self.add("CONTEXT", "CONTEXT_REGISTRY_SET_INCOMPLETE", "VALIDATION_CONTEXT", context_id,
-                         base + "/resolved_registry_artifact_refs", "Context omits one or more Registry Artifacts required by the exact Manifest scopes.")
+            if expected_registry_set != context_registry_set:
+                self.add("CONTEXT", "CONTEXT_REGISTRY_SET_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/resolved_registry_artifact_refs", "Context Registry Artifact set must exactly equal the Manifest's global and scope artifact references.")
             for ref_position, reference in enumerate(context.get("resolved_registry_artifact_refs", [])):
                 self.resolve_registry_reference(reference, f"{base}/resolved_registry_artifact_refs/{ref_position}")
 
@@ -1456,9 +1456,9 @@ class CrossRecordResolver:
                     entry.get("source_admission_ref") for entry in index_record.get("entries", [])
                     if entry.get("selection_disposition") == "SELECTED" and entry.get("source_admission_ref")
                 ]
-            if not self._reference_set(expected_admission_refs).issubset(self._reference_set(context.get("source_admission_evidence_refs", []))):
-                self.add("CONTEXT", "CONTEXT_ADMISSION_SET_INCOMPLETE", "VALIDATION_CONTEXT", context_id,
-                         base + "/source_admission_evidence_refs", "Context omits one or more selected revision admission assessments.")
+            if self._reference_set(expected_admission_refs) != self._reference_set(context.get("source_admission_evidence_refs", [])):
+                self.add("CONTEXT", "CONTEXT_ADMISSION_SET_MISMATCH", "VALIDATION_CONTEXT", context_id,
+                         base + "/source_admission_evidence_refs", "Context admission evidence set must exactly equal all selected Revision Index admission references.")
             for ref_position, reference in enumerate(context.get("source_admission_evidence_refs", [])):
                 self.resolve_content_reference(reference, f"{base}/source_admission_evidence_refs/{ref_position}")
 
@@ -1496,10 +1496,13 @@ class CrossRecordResolver:
                             self.add("CONTEXT", "REPLAY_PARENT_LINEAGE_MISMATCH", "REPLAY_MANIFEST",
                                      str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref",
                                      "Corrected replay must explicitly consume the Manifest parent dataset lineage.")
-                        if replay_payload.get("contract_refs"):
-                            self.add("CONTEXT", "REPLAY_CONTRACT_REFERENCE_CATALOG_UNAVAILABLE", "REPLAY_MANIFEST",
-                                     str(replay_ref.get("record_id", "")), base + "/replay_manifest_ref/contract_refs",
-                                     "Replay Manifest contract references cannot be verified without an immutable Contract Artifact catalog.", "BLOCKER")
+                        request_contract_set = self._reference_set(required_contract_refs)
+                        for contract_position, contract_ref in enumerate(replay_payload.get("contract_refs", [])):
+                            self.resolve_contract_reference(contract_ref, f"{base}/replay_manifest_ref/contract_refs/{contract_position}")
+                            if _canonical(contract_ref) not in request_contract_set:
+                                self.add("CONTEXT", "REPLAY_CONTRACT_NOT_IN_CONTEXT_REQUEST", "REPLAY_MANIFEST",
+                                         str(replay_ref.get("record_id", "")), f"{base}/replay_manifest_ref/contract_refs/{contract_position}",
+                                         "Every Replay Manifest contract reference must also be pinned by the immutable Context Request.", "BLOCKER")
                         for policy_position, policy_ref in enumerate(replay_payload.get("policy_refs", [])):
                             self._validate_policy_effective(policy_ref, context.get("evaluation_cutoff", ""),
                                 f"{base}/replay_manifest_ref/policy_refs/{policy_position}")
@@ -1568,6 +1571,19 @@ class CrossRecordResolver:
                 "declared_status": context.get("context_status"),
                 "resolver_status": expected_status,
             })
+
+        request_use_counts: dict[str, int] = defaultdict(int)
+        for context in self.bundle.get("validation_contexts", []):
+            if isinstance(context, dict):
+                request_use_counts[str(context.get("context_request_id", ""))] += 1
+        for request_position, request in enumerate(self.bundle.get("validation_context_requests", [])):
+            if not isinstance(request, dict):
+                continue
+            request_id = str(request.get("context_request_id", ""))
+            if request_use_counts.get(request_id, 0) != 1:
+                self.add("CONTEXT", "CONTEXT_REQUEST_USE_COUNT_INVALID", "VALIDATION_CONTEXT_REQUEST", request_id,
+                         f"/validation_context_requests/{request_position}",
+                         "Each immutable Context Request must be consumed by exactly one sealed Validation Context.", "BLOCKER")
 
     def validate_bos_and_consumption(self) -> None:
         events = self.bundle.get("domain_events", [])
