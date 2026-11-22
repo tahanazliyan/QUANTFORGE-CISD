@@ -15,6 +15,7 @@ $ReportPath = Join-Path $ReportDir "RP07_Phase5B3_Validation_Latest.txt"
 New-Item -ItemType Directory -Force -Path $ReportDir | Out-Null
 
 $Report = [System.Collections.Generic.List[string]]::new()
+$ExecutionFailed = $false
 $ExitCodes = [ordered]@{
     Phase4F_Prerequisite = 99
     EvidenceSchema = 99
@@ -69,6 +70,7 @@ try {
     $Report.Add("RESULT: PHASE5B3_VALIDATION_PASSED")
 }
 catch {
+    $ExecutionFailed = $true
     $Report.Add("")
     $Report.Add("EXECUTION_ERROR: $($_.Exception.Message)")
     $Report.Add("RESULT: PHASE5B3_VALIDATION_FAILED_OR_BLOCKED")
@@ -93,7 +95,7 @@ finally {
     Write-Host "CLIPBOARD_STATUS: $ClipboardStatus"
     Write-Host "REPORT_FILE: $ReportPath"
 
-    if (($ExitCodes.Values | Where-Object { $_ -ne 0 }).Count -eq 0) {
+    if ((-not $ExecutionFailed) -and (($ExitCodes.Values | Where-Object { $_ -ne 0 }).Count -eq 0)) {
         exit 0
     }
     exit 1
