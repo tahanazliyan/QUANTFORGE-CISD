@@ -101,7 +101,7 @@ Any future background runner must use a narrow job allowlist, explicit local app
 
 - Repository scripts: CREATED.
 - Schema-first validation gate: CREATED; Phase 4B, 4C and 4D Draft 2020-12 validation executed on Windows. Latest Phase 4D result: 103 definitions, 31/31 positive fixtures, 39/39 negative probes; `SCHEMA_VALIDATION_PASSED`.
-- Schema fixtures: the last Windows-confirmed baseline contained 31 positive fixtures and 39 negative probes. The current development branch has 33 positive fixtures and 49 negative probes after the Phase 5B-3 additions; these new counts are pending a fresh Windows run.
+- Schema fixtures: the last Windows-confirmed baseline contained 31 positive fixtures and 39 negative probes. The current development branch has 36 positive fixtures and 52 negative probes after the Phase 5B-3 additions; these new counts are pending a fresh Windows run.
 - Phase 4E semantic validator, coherent bundle and unit tests: CREATED / INTEGRATED; user-provided Windows report at commit `e89c7217...` confirmed 13/13 unit tests and the six-event bundle with zero findings. The latest Phase 5B-3 schema changes have not yet been re-run locally.
 - Phase 4F canonical identity: CREATED / INTEGRATED; the same user-provided report confirmed 21/21 tests and one-event identity bundle with zero findings. New Phase 5B-3 files remain pending.
 - Path configuration: UPDATED in repository; not yet executed on Windows.
@@ -134,6 +134,6 @@ The Phase 5B-3-specific gates are then:
 
 The complete report is written to `%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07_Phase5B3_Validation_Latest.txt` and copied to Clipboard.
 
-Current branch-authored expectations are 103 primary-schema definitions with 33 positive fixtures and 49 negative probes; 70 definitions in the separate evidence schema with 13 positive fixtures and 36 negative probes; and 22 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
+Current branch-authored expectations are 103 primary-schema definitions with 36 positive fixtures and 52 negative probes; 70 definitions in the separate evidence schema with 15 positive fixtures and 36 negative probes; and 22 evidence-hash unit tests. These are authored test counts, **not execution results**. The integrated Phase 5B-3 Windows run has not yet been supplied.
 
 A Phase 5B-3 pass establishes only these schema and deterministic content-hash gates. It does not prove cross-record references semantically correct, resolve authoritative source/calendar/policy providers, execute RP-01..RP-06 specialist validators, compile the MQL5 EA, run Strategy Tester, establish profitability, or authorize live trading.
