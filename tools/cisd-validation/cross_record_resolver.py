@@ -2166,7 +2166,8 @@ class CrossRecordResolver:
 
     def _validate_model_evidence_record(self, family: str, record_id: str, qualification: dict[str, Any],
                                          manifest: dict[str, Any], cutoff: str, evaluation_time: str,
-                                         direction: str, symbols: set[str], instrument_ids: set[str], path: str) -> dict[str, Any] | None:
+                                         direction: str, symbols: set[str], instrument_ids: set[str],
+                                         timeframes: set[str], path: str) -> dict[str, Any] | None:
         record = self.resolve(family, record_id, "", None, path)
         if record is None:
             return None
@@ -2180,6 +2181,9 @@ class CrossRecordResolver:
                      "Legacy strategy evidence without canonical instrument_id cannot support QUALIFIED status.", "BLOCKER")
         else:
             instrument_ids.add(str(instrument_id))
+        timeframe = record.get("timeframe")
+        if timeframe:
+            timeframes.add(str(timeframe))
         scopes = manifest.get("coverage_scopes", [])
         scope_matches = [item for item in scopes if item.get("instrument_id") == instrument_id and item.get("timeframe") == record.get("timeframe")]
         if not scope_matches:
@@ -2208,7 +2212,8 @@ class CrossRecordResolver:
         return record
 
     def _validate_h1_bias_projection(self, bias: dict[str, Any], dataset_lineage_id: str,
-                                     instrument_id: str, direction: str, cutoff: str, path: str) -> dict[str, Any] | None:
+                                     instrument_id: str, direction: str, cutoff: str,
+                                     evaluation_time: str, path: str) -> dict[str, Any] | None:
         if bias.get("timeframe") != "H1" or bias.get("state") != direction or bias.get("method") != "CONFIRMED_MARKET_STRUCTURE":
             self.add("QUALIFICATION", "H1_BIAS_NOT_ELIGIBLE", "HTF_BIAS_SNAPSHOT",
                      str(bias.get("snapshot_id", "")), path,
@@ -2220,10 +2225,19 @@ class CrossRecordResolver:
         available = _parse_utc(bias.get("availability_time"))
         as_of = _parse_utc(bias.get("as_of_time"))
         cutoff_dt = _parse_utc(cutoff)
+        evaluation_dt = _parse_utc(evaluation_time)
         if available is None or as_of is None or cutoff_dt is None or available > cutoff_dt or as_of > cutoff_dt:
             self.add("QUALIFICATION", "H1_BIAS_AFTER_CUTOFF", "HTF_BIAS_SNAPSHOT",
                      str(bias.get("snapshot_id", "")), path,
-                     "H1 bias snapshot availability must be known and no later than qualification cutoff.")
+                     "H1 bias availability and as_of_time must be known and no later than qualification cutoff.")
+        if available is None or evaluation_dt is None or available > evaluation_dt:
+            self.add("QUALIFICATION", "H1_BIAS_AFTER_EVALUATION_TIME", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "H1 bias evidence must be available no later than qualification evaluation_time.")
+        if as_of is None or evaluation_dt is None or as_of > evaluation_dt:
+            self.add("QUALIFICATION", "H1_BIAS_AS_OF_AFTER_EVALUATION_TIME", "HTF_BIAS_SNAPSHOT",
+                     str(bias.get("snapshot_id", "")), path,
+                     "H1 bias as_of_time cannot be later than qualification evaluation_time.")
         snapshot_id = bias.get("structural_transition_snapshot_id")
         if not snapshot_id:
             self.add("QUALIFICATION", "H1_BIAS_TRANSITION_LINK_MISSING", "HTF_BIAS_SNAPSHOT",
@@ -2313,9 +2327,12 @@ class CrossRecordResolver:
             cutoff_dt = _parse_utc(cutoff)
             eval_dt = _parse_utc(evaluation_time)
             qual_available = _parse_utc(qualification.get("availability_time"))
-            if cutoff_dt is None or eval_dt is None or qual_available is None or eval_dt > cutoff_dt or qual_available > cutoff_dt:
+            if cutoff_dt is None or eval_dt is None or qual_available is None:
                 self.add("QUALIFICATION", "QUALIFICATION_TIME_CUTOFF_INVALID", "MODEL_QUALIFICATION", qualification_id,
-                         base, "Qualification evaluation and availability must be known and no later than its cutoff.")
+                         base, "Qualification cutoff, evaluation_time and decision availability_time must be valid timestamps.")
+            elif qual_available < eval_dt:
+                self.add("QUALIFICATION", "QUALIFICATION_AVAILABILITY_PRECEDES_EVALUATION", "MODEL_QUALIFICATION", qualification_id,
+                         base + "/availability_time", "Decision availability_time cannot precede completed evaluation_time. The decision may become available after the evidence cutoff.")
             model_id = qualification.get("model_id")
             direction = qualification.get("direction")
             if model_id == "A" and any(qualification.get(field) is not None for field in (
@@ -2330,12 +2347,13 @@ class CrossRecordResolver:
                          base, "Model B requires sweep+CISD and cannot carry C1/C2-only evidence roles.")
             symbols: set[str] = set()
             instrument_ids: set[str] = set()
+            timeframes: set[str] = set()
             cisd = self._validate_model_evidence_record("CISD_EVENT", str(qualification.get("cisd_event_id", "")),
-                qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, base + "/cisd_event_id")
+                qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/cisd_event_id")
             sweep = None
             if model_id in {"B", "C1", "C2"}:
                 sweep = self._validate_model_evidence_record("SWEEP_EVENT", str(qualification.get("sweep_event_id", "")),
-                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, base + "/sweep_event_id")
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/sweep_event_id")
                 if sweep is not None:
                     expected_sweep_direction = "BULLISH_REVERSAL" if direction == "BULLISH" else "BEARISH_REVERSAL"
                     if sweep.get("direction") != expected_sweep_direction:
@@ -2344,13 +2362,13 @@ class CrossRecordResolver:
                                  "Sweep reversal direction does not map to the ModelQualification direction.")
             if model_id in {"C1", "C2"}:
                 displacement = self._validate_model_evidence_record("DISPLACEMENT_EVIDENCE", str(qualification.get("displacement_evidence_id", "")),
-                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, base + "/displacement_evidence_id")
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/displacement_evidence_id")
                 if displacement is not None and displacement.get("qualified") is not True:
                     self.add("QUALIFICATION", "DISPLACEMENT_NOT_QUALIFIED", "DISPLACEMENT_EVIDENCE",
                              str(displacement.get("evidence_id", "")), base + "/displacement_evidence_id",
                              "C1/C2 requires displacement evidence with qualified=true.")
                 fvg = self._validate_model_evidence_record("FVG_EVENT", str(qualification.get("fvg_event_id", "")),
-                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, base + "/fvg_event_id")
+                    qualification, manifest, cutoff, evaluation_time, direction, symbols, instrument_ids, timeframes, base + "/fvg_event_id")
                 if fvg is not None and fvg.get("lifecycle_state") != "ACTIVE":
                     self.add("QUALIFICATION", "FVG_NOT_ACTIVE", "FVG_EVENT", str(fvg.get("fvg_id", "")),
                              base + "/fvg_event_id", "C1/C2 requires an ACTIVE FVG at the qualification cutoff.")
@@ -2365,7 +2383,8 @@ class CrossRecordResolver:
                                  "C1/C2 requires H1 bias; H4 remains descriptive only.")
                     if cisd is not None and cisd.get("instrument_id"):
                         self._validate_h1_bias_projection(bias, str(qualification.get("dataset_lineage_id", "")),
-                            str(cisd.get("instrument_id")), str(direction), cutoff, base + "/htf_bias_snapshot_id")
+                            str(cisd.get("instrument_id")), str(direction), cutoff, evaluation_time,
+                            base + "/htf_bias_snapshot_id")
                     if bias.get("symbol"):
                         symbols.add(str(bias.get("symbol")))
             if len(symbols) > 1:
@@ -2374,6 +2393,9 @@ class CrossRecordResolver:
             if len(instrument_ids) > 1:
                 self.add("QUALIFICATION", "MODEL_EVIDENCE_INSTRUMENT_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
                          base, "All strategy evidence records must identify the same canonical instrument.")
+            if len(timeframes) > 1:
+                self.add("QUALIFICATION", "MODEL_EVIDENCE_TIMEFRAME_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
+                         base, "CISD, Sweep, Displacement and FVG evidence must share one compatible setup timeframe; H1 bias/MSS is a separate structural role.")
             mss_event_id = qualification.get("mss_event_id")
             if model_id == "C2" or (model_id == "C1" and mss_event_id):
                 mss_event = self.by_event_id.get(str(mss_event_id or ""))
@@ -2419,6 +2441,7 @@ class CrossRecordResolver:
                         self.add("QUALIFICATION", "QUALIFICATION_MSS_CUTOFF_MISMATCH", "MSS_ROLE_ACCEPTED",
                                  str(mss_event_id), base + "/mss_event_id", "Accepted MSS evaluation cutoff must equal qualification cutoff.")
                     self._event_available_by(mss_event, cutoff, base + "/mss_event_id")
+                    self._event_available_by(mss_event, evaluation_time, base + "/mss_event_id")
             elif model_id == "C2":
                 self.add("QUALIFICATION", "C2_MSS_REQUIRED", "MODEL_QUALIFICATION", qualification_id, base + "/mss_event_id",
                          "C2 requires an accepted H1 MSS event.", "BLOCKER")
