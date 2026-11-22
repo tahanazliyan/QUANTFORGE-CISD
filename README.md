@@ -245,6 +245,9 @@ QUANTFORGE-CISD/
 │   │   ├── RP07_EVIDENCE_ARTIFACTS.schema.json
 │   │   ├── RP07_PHASE_5B3_CROSS_CONTRACT_FREEZE_AND_SCHEMA_INTEGRATION_DECISIONS.md
 │   │   ├── RP07_PHASE_5B3B_CANONICAL_HASH_RECIPE_CATALOG.md
+│   │   ├── RP07_PHASE_5B4_CROSS_RECORD_SEMANTIC_RESOLVER_CONTRACT.md
+│   │   ├── RP07_PHASE_5B4B_SOURCE_BUNDLE_AND_CONTRACT_ARTIFACT_RESOLUTION.md
+│   │   ├── RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md
 │   │   ├── CISD_EVENT_INVARIANTS.md
 │   │   └── RP07_PHASE_* contracts and decisions
 │   ├── 08_VALIDATION/                             [EXISTS]
@@ -263,6 +266,9 @@ QUANTFORGE-CISD/
 │   │   ├── validate_identity.py
 │   │   ├── validate_evidence_schema.py
 │   │   ├── evidence_hash_contract.py
+│   │   ├── cross_record_resolver.py
+│   │   ├── build_cross_record_ready_smoke_bundle.py
+│   │   ├── test_cross_record_resolver.py
 │   │   └── tests and smoke bundles
 │   └── local-validation/                          [EXISTS]
 │       ├── Sync-Repository.ps1
