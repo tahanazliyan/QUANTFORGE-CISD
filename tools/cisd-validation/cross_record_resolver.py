@@ -1579,6 +1579,12 @@ class CrossRecordResolver:
             if post_payload.get("previous_snapshot_id") != pre_payload.get("transition_snapshot_id"):
                 self.add("BOS", "BOS_SNAPSHOT_CHAIN_MISMATCH", "BOS_ROLE", str(envelope.get("event_id", "")), path,
                          "BOS accepted snapshot must reference its exact pre-transition snapshot.")
+            if (pre_payload.get("instrument", {}).get("instrument_id") != post_payload.get("instrument", {}).get("instrument_id")
+                or pre_payload.get("timeframe") != post_payload.get("timeframe")
+                or pre_payload.get("directional_state_epoch_id") != post_payload.get("directional_state_epoch_id")):
+                self.add("BOS", "BOS_SNAPSHOT_SCOPE_OR_DIRECTIONAL_EPOCH_MISMATCH", "BOS_ROLE",
+                         str(envelope.get("event_id", "")), path,
+                         "Same-direction BOS must preserve instrument, timeframe and directional-state epoch.")
             break_id = str(payload.get("source_structural_break_event_id", ""))
             break_event = self.by_event_id.get(break_id)
             if break_event is None or break_event.get("envelope", {}).get("event_type") != "STRUCTURAL_BREAK":
@@ -1586,7 +1592,11 @@ class CrossRecordResolver:
                          path + "/source_structural_break_event_id", "BOS must reference an exact StructuralBreak event.", "BLOCKER")
             else:
                 break_payload = break_event.get("payload", {})
-                if break_payload.get("break_direction") != direction or break_payload.get("source_level_id") != payload.get("continuation_swing_id") or break_payload.get("source_swing_id") != payload.get("continuation_swing_id") or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id"):
+                self._event_available_by(break_event, str(payload.get("evaluation_cutoff", "")), path + "/source_structural_break_event_id")
+                if (break_payload.get("break_direction") != direction
+                    or break_payload.get("source_level_id") != payload.get("continuation_swing_id")
+                    or break_payload.get("source_swing_id") != payload.get("continuation_swing_id")
+                    or break_payload.get("break_candle_revision_id") != payload.get("break_candle_revision_id")):
                     self.add("BOS", "BOS_BREAK_REFERENCE_MISMATCH", "STRUCTURAL_BREAK", break_id, path,
                              "BOS source break must match direction, exact continuation Swing and break candle.")
             continuation = self._resolve_typed_event(dataset_id, "SWING_CONFIRMATION",
@@ -1598,6 +1608,11 @@ class CrossRecordResolver:
                     self.add("BOS", "BOS_CONTINUATION_SWING_POLARITY_MISMATCH", "SWING_CONFIRMATION",
                              str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id",
                              "BOS continuation swing polarity does not match its direction.")
+                if (swing_payload.get("instrument", {}).get("instrument_id") != pre_payload.get("instrument", {}).get("instrument_id")
+                    or swing_payload.get("timeframe") != pre_payload.get("timeframe")):
+                    self.add("BOS", "BOS_CONTINUATION_SWING_SCOPE_MISMATCH", "SWING_CONFIRMATION",
+                             str(payload.get("continuation_swing_id", "")), path + "/continuation_swing_id",
+                             "Continuation Swing must match the exact pre-transition instrument/timeframe.")
                 self._event_available_by(continuation, str(payload.get("evaluation_cutoff", "")), path)
             previous_id = pre_payload.get("active_protected_level_id")
             previous_epoch = pre_payload.get("protection_epoch_id")
@@ -1621,6 +1636,10 @@ class CrossRecordResolver:
                     self.add("BOS", "BOS_NO_UPDATE_CHANGED_PROTECTION", "BOS_ROLE",
                              str(envelope.get("event_id", "")), path,
                              "NO_STRENGTHENING or AMBIGUOUS outcome cannot change active ProtectedLevel or protection epoch.")
+            if post_payload.get("controlling_break_event_id") != break_id or break_id not in post_payload.get("source_break_event_ids", []):
+                self.add("BOS", "BOS_ACCEPTED_SNAPSHOT_BREAK_LINK_MISMATCH", "BOS_ROLE",
+                         str(envelope.get("event_id", "")), path + "/accepted_transition_snapshot_id",
+                         "BOS accepted snapshot must identify the exact controlling break event.")
             self._event_available_by(event, str(payload.get("evaluation_cutoff", "")), path)
 
         consumption_keys: dict[tuple[str, str, str, str], str] = {}
