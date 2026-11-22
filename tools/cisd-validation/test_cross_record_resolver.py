@@ -4,7 +4,7 @@ from __future__ import annotations
 import unittest
 from collections import defaultdict
 
-from cross_record_resolver import CrossRecordResolver
+from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key
 
 
 def empty_bundle():
@@ -30,6 +30,39 @@ def empty_bundle():
 class CrossRecordResolverTests(unittest.TestCase):
     def make_resolver(self, bundle=None):
         return CrossRecordResolver(bundle or empty_bundle(), {}, {})
+
+    def test_coverage_counts_are_recomputed_from_slot_and_closure_records(self):
+        ledger = {
+            "expected_slots": [
+                {"disposition": "ADMITTED_REVISION"},
+                {"disposition": "MISSING"},
+                {"disposition": "UNAVAILABLE"},
+                {"disposition": "QUARANTINED"},
+                {"disposition": "UNRESOLVED"},
+            ],
+            "non_trading_intervals": [
+                {"disposition": "SCHEDULED_CLOSURE"},
+                {"disposition": "EVIDENCED_EXCEPTIONAL_CLOSURE"},
+                {"disposition": "UNRESOLVED_NON_TRADING_INTERVAL"},
+            ],
+        }
+        self.assertEqual(_coverage_counts(ledger), {
+            "expected_slot_count": 5, "admitted_revision_count": 1, "missing_count": 1,
+            "unavailable_count": 1, "quarantined_count": 1, "unresolved_count": 1,
+            "scheduled_closure_count": 1, "exceptional_closure_count": 1,
+            "unresolved_non_trading_interval_count": 1,
+        })
+
+    def test_coverage_scope_key_ignores_asserted_counts(self):
+        first = {
+            "source_feed_id": "feed-1", "instrument_id": "instrument-1", "timeframe": "M5",
+            "market_time_start": "2026-11-22T00:00:00Z", "market_time_end": "2026-11-22T00:05:00Z",
+            "interval_convention": "[start,end)", "calendar_artifact_refs": [],
+            "instrument_specification_artifact_refs": [], "coverage_counts": {"expected_slot_count": 1},
+        }
+        second = dict(first)
+        second["coverage_counts"] = {"expected_slot_count": 999}
+        self.assertEqual(_scope_key(first), _scope_key(second))
 
     def test_exact_duplicate_typed_key_is_idempotent(self):
         record = {
