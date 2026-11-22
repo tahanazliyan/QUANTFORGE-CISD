@@ -1424,7 +1424,7 @@
           ]
         },
         "synchronization_assessment_ref": {
-          "$ref": "#/$defs/SourceEvidenceReference"
+          "$ref": "#/$defs/RecordReference"
         },
         "evaluation_cutoff": {
           "$ref": "#/$defs/CanonicalUtcTimestamp"
@@ -2365,7 +2365,7 @@
           "const": "1.0.0"
         },
         "coverage_scope": {
-          "$ref": "#/$defs/CoverageScope"
+          "$ref": "#/$defs/CoverageScopeIdentity"
         },
         "expected_slot_generator_version": {
           "$ref": "#/$defs/Identifier"
@@ -2815,6 +2815,62 @@
         "raw_readiness_indicators",
         "content_hash",
         "recorded_at"
+      ],
+      "additionalProperties": false
+    },
+    "CoverageScopeIdentity": {
+      "type": "object",
+      "properties": {
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "market_time_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "market_time_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "interval_convention": {
+          "const": "[start,end)"
+        },
+        "calendar_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CalendarArtifactReference"
+          },
+          "minItems": 1
+        },
+        "instrument_specification_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InstrumentSpecificationArtifactReference"
+          },
+          "minItems": 1
+        },
+        "expected_slot_generator_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "coverage_counts": {
+          "$ref": "#/$defs/CoverageCounts"
+        }
+      },
+      "required": [
+        "source_feed_id",
+        "instrument_id",
+        "timeframe",
+        "market_time_start",
+        "market_time_end",
+        "interval_convention",
+        "calendar_artifact_refs",
+        "instrument_specification_artifact_refs",
+        "expected_slot_generator_version",
+        "coverage_counts"
       ],
       "additionalProperties": false
     }
