@@ -2,7 +2,7 @@
 
 - Decision Record ID: \`QF-CISD-RP07-PHASE-5A2E-EVIDENCE-RECONCILIATION-001\`
 - Version: 0.1.0
-- Status: CONTRACT AUDIT RECONCILED / IMPLEMENTATION GAPS REMAIN / RP-01 SPECIALIST BLOCKED
+- Status: CONTRACT AUDIT RECONCILED / FOLLOW-ON DECISIONS RECORDED / IMPLEMENTATION GAPS REMAIN
 - Branch: \`assistant/direct-development\`
 - Date: 2026-11-22
 - Dependencies: Phase 5A invariant traceability matrix; Phase 5A-2 audit; Phase 5A-2a through 5A-2d contracts; RP-01 through RP-06 canonical decision records
@@ -164,3 +164,16 @@ The next work package is **Phase 5B — Contract Freeze and Machine-Readable Evi
 
 The initial Phase 5B scope should not yet implement a broker-specific MT5 adapter. It should first produce schemas, canonical identity/hash vectors and fixtures that can be validated independently of a live broker connection.
 
+
+
+## 10. Follow-on Phase 5B decisions
+
+The initial 5A-2e reconciliation left GAP-07, GAP-08 and GAP-09 open at contract level. Those decisions have since been resolved by the following records on \`assistant/direct-development\`:
+
+- **Phase 5B-1** — \`RP07_PHASE_5B1_PROTECTED_LEVEL_IDENTITY_AND_PENDING_EVALUATION_DECISIONS.md\`
+  - GAP-07 resolved: ProtectedLevelId is a typed semantic alias whose value equals the exact source SwingId; the active role is established by the immutable StructuralTransitionSnapshot/protection epoch. No separate ProtectedLevel entity/event is added.
+  - GAP-08 resolved: pending/incomplete protection is represented by an appended UNKNOWN StructuralTransitionSnapshot carrying exact break, prior snapshot where present, policy, cutoff and reason. Candidate outcomes are deterministically recomputed from complete immutable context; no new event family is added.
+- **Phase 5B-2** — \`RP07_PHASE_5B2_MODEL_QUALIFICATION_AND_C1_C2_EVIDENCE_CONTRACT.md\`
+  - GAP-09 resolved: preserve the existing root ModelQualification record; C2's \`mss_event_id\` must resolve to an accepted \`MSS_ROLE_ACCEPTED\` event linked to the exact H1 transition projected by the qualification's H1 bias snapshot.
+
+These decisions close the corresponding architecture questions only. Their schema integration, cross-record semantic enforcement, identity/hash recipes, deterministic fixtures and local Windows execution remain pending. The earlier GAP table above is retained as the 5A-2e snapshot and must be read together with these superseding decision records.
