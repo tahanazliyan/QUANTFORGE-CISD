@@ -68,13 +68,13 @@ class CrossRecordResolverTests(unittest.TestCase):
 
     def test_reference_hash_must_match_exact_target(self):
         resolver = self.make_resolver()
-        resolver.index[("CALENDAR", "calendar-1")] = {"content_hash": "a" * 64}
-        self.assertIsNone(resolver.resolve("CALENDAR", "calendar-1", "b" * 64, "/test/ref"))
+        resolver.index[("CALENDAR", "calendar-1", "1.0.0")] = {"content_hash": "a" * 64}
+        self.assertIsNone(resolver.resolve("CALENDAR", "calendar-1", "1.0.0", "b" * 64, "/test/ref"))
         self.assertEqual(resolver.findings[-1]["code"], "REFERENCE_HASH_MISMATCH")
 
     def test_missing_reference_is_blocked_not_guessed(self):
         resolver = self.make_resolver()
-        self.assertIsNone(resolver.resolve("POLICY", "policy-missing", "c" * 64, "/test/policy"))
+        self.assertIsNone(resolver.resolve("POLICY", "policy-missing", "1.0.0", "c" * 64, "/test/policy"))
         self.assertEqual(resolver.findings[-1]["severity"], "BLOCKER")
         self.assertEqual(resolver.findings[-1]["code"], "REFERENCE_NOT_FOUND")
 
