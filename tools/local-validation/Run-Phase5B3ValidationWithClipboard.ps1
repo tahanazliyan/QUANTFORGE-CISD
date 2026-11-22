@@ -17,6 +17,31 @@ New-Item -ItemType Directory -Force -Path $ReportDir | Out-Null
 $Report = [System.Collections.Generic.List[string]]::new()
 $ExecutionFailed = $false
 $Stage = "BOOTSTRAP"
+
+function Invoke-NativeCapture {
+    param(
+        [Parameter(Mandatory = $true)][string]$ExecutablePath,
+        [string[]]$Arguments = @()
+    )
+
+    # Native stderr is captured without allowing PowerShell 5.1 to terminate
+    # orchestration before the child process exit code is recorded.
+    $PreviousPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $NativeOutput = @(& $ExecutablePath @Arguments 2>&1)
+        $NativeExitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $PreviousPreference
+    }
+
+    return [PSCustomObject]@{
+        ExitCode = $NativeExitCode
+        Output = @($NativeOutput)
+    }
+}
+
 $ExitCodes = [ordered]@{
     Phase4F_Prerequisite = 99
     EvidenceSchema = 99
@@ -38,20 +63,9 @@ try {
     $Stage = "PHASE4F_CHILD_PROCESS"
     $PowerShellExe = (Get-Command powershell.exe -ErrorAction Stop).Source
 
-    # Capture child PowerShell streams without allowing redirected native stderr
-    # to terminate this parent runner before its real process exit code is read.
-    $PreviousErrorActionPreference = $ErrorActionPreference
-    try {
-        $ErrorActionPreference = "Continue"
-        $Phase4FOutput = @(
-            & $PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $Phase4FRunner -RepoPath $RepoPath 2>&1
-        )
-        $Phase4FProcessExit = $LASTEXITCODE
-    }
-    finally {
-        $ErrorActionPreference = $PreviousErrorActionPreference
-    }
-    $ExitCodes.Phase4F_Prerequisite = $Phase4FProcessExit
+    $Phase4FResult = Invoke-NativeCapture -ExecutablePath $PowerShellExe -Arguments @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $Phase4FRunner, "-RepoPath", $RepoPath)
+    $Phase4FOutput = $Phase4FResult.Output
+    $ExitCodes.Phase4F_Prerequisite = $Phase4FResult.ExitCode
     $Report.Add("=== PHASE 4F / BASELINE PREREQUISITE ===")
     $Report.Add(($Phase4FOutput | Out-String).TrimEnd())
     $Report.Add("Phase4FPrerequisiteExit: $($ExitCodes.Phase4F_Prerequisite)")
@@ -60,8 +74,9 @@ try {
     }
 
     $Stage = "EVIDENCE_SCHEMA"
-    $EvidenceSchemaOutput = @(& $Python $EvidenceSchemaValidator 2>&1)
-    $ExitCodes.EvidenceSchema = $LASTEXITCODE
+    $EvidenceSchemaResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @($EvidenceSchemaValidator)
+    $EvidenceSchemaOutput = $EvidenceSchemaResult.Output
+    $ExitCodes.EvidenceSchema = $EvidenceSchemaResult.ExitCode
     $Report.Add("=== PHASE 5B-3 DRAFT 2020-12 EVIDENCE SCHEMA ===")
     $Report.Add(($EvidenceSchemaOutput | Out-String).TrimEnd())
     $Report.Add("EvidenceSchemaExit: $($ExitCodes.EvidenceSchema)")
@@ -70,10 +85,10 @@ try {
     }
 
     $Stage = "EVIDENCE_HASH_TESTS"
-    $HashTestOutput = @(
-        & $Python -m unittest discover -s (Split-Path $EvidenceHashTests -Parent) -p "test_evidence_hash_contract.py" 2>&1
-    )
-    $ExitCodes.EvidenceHashTests = $LASTEXITCODE
+    $EvidenceTestDir = Split-Path $EvidenceHashTests -Parent
+    $HashTestResult = Invoke-NativeCapture -ExecutablePath $Python -Arguments @("-m", "unittest", "discover", "-s", $EvidenceTestDir, "-p", "test_evidence_hash_contract.py")
+    $HashTestOutput = $HashTestResult.Output
+    $ExitCodes.EvidenceHashTests = $HashTestResult.ExitCode
     $Report.Add("=== PHASE 5B-3 JCS / SHA-256 EVIDENCE HASH TESTS ===")
     $Report.Add(($HashTestOutput | Out-String).TrimEnd())
     $Report.Add("EvidenceHashTestsExit: $($ExitCodes.EvidenceHashTests)")
