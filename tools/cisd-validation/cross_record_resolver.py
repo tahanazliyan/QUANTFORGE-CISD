@@ -1944,9 +1944,16 @@ class CrossRecordResolver:
                 if context.get("context_hash_recipe_version") != context_ref.get("hash_recipe_version"):
                     self.add("QUALIFICATION", "QUALIFICATION_CONTEXT_RECIPE_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
                              base + "/validation_context_ref", "Context reference hash recipe version differs from the resolved Context.")
-                if qualification.get("decision") == "QUALIFIED" and context.get("context_status") != "VALIDATION_CONTEXT_READY":
+                resolved_context_result = next(
+                    (item for item in self.context_results if item.get("context_id") == context.get("context_id")), None
+                )
+                if qualification.get("decision") == "QUALIFIED" and (
+                    context.get("context_status") != "VALIDATION_CONTEXT_READY"
+                    or resolved_context_result is None
+                    or resolved_context_result.get("resolver_status") != "VALIDATION_CONTEXT_READY"
+                ):
                     self.add("QUALIFICATION", "QUALIFICATION_CONTEXT_NOT_READY", "MODEL_QUALIFICATION", qualification_id,
-                             base + "/validation_context_ref", "A QUALIFIED decision requires a READY Validation Context.", "BLOCKER")
+                             base + "/validation_context_ref", "A QUALIFIED decision requires the independently recomputed Validation Context status to be READY.", "BLOCKER")
                 if context.get("dataset_lineage_id") != qualification.get("dataset_lineage_id") or context.get("evaluation_cutoff") != cutoff or context.get("replay_mode") != qualification.get("replay_mode"):
                     self.add("QUALIFICATION", "QUALIFICATION_CONTEXT_SCOPE_MISMATCH", "MODEL_QUALIFICATION", qualification_id,
                              base + "/validation_context_ref", "Qualification lineage, replay mode and cutoff must match the exact Validation Context.")
