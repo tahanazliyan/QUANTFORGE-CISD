@@ -563,7 +563,11 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
 
     def test_bos_without_consumption_is_blocked(self):
         bundle = make_bos_event_bundle()
-        bundle["domain_events"] = [event for event in bundle["domain_events"] if event["envelope"]["event_type"] != "CONSUMPTION_RECORDED"]
+        bundle["domain_events"] = [
+            event for event in bundle["domain_events"]
+            if not (event["envelope"]["event_type"] == "CONSUMPTION_RECORDED"
+                    and event["payload"].get("purpose") == "PROTECTED_LEVEL_REVERSAL")
+        ]
         resolver = self.make_resolver(bundle)
         resolver.build_indexes()
         resolver.validate_bos_and_consumption()
