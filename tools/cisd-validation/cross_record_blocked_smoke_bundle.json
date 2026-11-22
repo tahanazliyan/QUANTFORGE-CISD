@@ -13,5 +13,11 @@
   "validation_context_requests": [],
   "validation_contexts": [],
   "domain_events": [],
-  "model_qualifications": []
+  "model_qualifications": [],
+  "cisd_events": [],
+  "sweep_events": [],
+  "displacement_evidence": [],
+  "fvg_events": [],
+  "htf_bias_snapshots": [],
+  "contract_artifacts": []
 }
