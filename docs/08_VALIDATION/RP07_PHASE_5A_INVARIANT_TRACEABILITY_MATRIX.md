@@ -1,0 +1,274 @@
+# RP-07 Phase 5A — Invariant Traceability Matrix
+
+- Decision Record ID: `QF-CISD-RP07-PHASE-5A-TRACEABILITY-001`
+- Version: 0.1.0
+- Status: INITIAL TRACEABILITY BASELINE / SCHEMA RECONCILIATION IN PROGRESS / NOT AN IMPLEMENTATION ACCEPTANCE
+- Branch: `assistant/direct-development`
+- Date: 2026-11-22
+- Dependencies: RP-01 through RP-06 canonical decision records; RP-07 Phases 1–4F
+- Companion architecture: `docs/04_SCHEMAS/RP07_PHASE_5_SPECIALIST_SEMANTIC_VALIDATION_ARCHITECTURE.md`
+- Schema: `docs/04_SCHEMAS/CISD_EVENT_CONTRACTS.schema.json`
+
+## 1. Purpose
+
+This matrix converts the decided RP-01 through RP-06 rules into independently auditable validation obligations. It connects each invariant to:
+
+1. its normative authority;
+2. the evidence required to recompute or verify it;
+3. the current JSON Schema representation;
+4. the responsible specialist validator;
+5. deterministic test families; and
+6. the current evidence-sufficiency disposition.
+
+A rule marked DECIDED is a settled semantic rule. It does not imply that the current schema, event bundle, registry or validator contains enough evidence to prove that rule. Likewise, a schema field mapping does not prove semantic correctness.
+
+This document is a traceability baseline, not approval to change canonical RP-01..RP-06 semantics or begin live trading implementation.
+
+## 2. Normative authority and precedence
+
+| Domain | Normative authority | Specialist owner |
+|---|---|---|
+| RP-01 Source evidence and Swing | `SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md`; `SWING_CONFIRMATION_CONTRACT.md` | Source & Swing Validator |
+| RP-02 Break reference | `RP02_BREAK_REFERENCE_DECISIONS.md`; `STRUCTURAL_BREAK_EVENT_CONTRACT.md` | Break Reference Validator |
+| RP-03 Directional authority | `RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md`; `STRUCTURAL_TRANSITION_STATE_MACHINE_CONTRACT.md` | Directional Authority Validator |
+| RP-04 Protected structure | `RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md` | Protected Structure Validator |
+| RP-05 Continuation/BOS/MSS/consumption | `RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md` | Continuation/BOS/MSS Validator |
+| RP-06 Lifecycle/freshness/correction/replay | `RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md`; Phase 4D and 4E contracts | Lifecycle/Replay Validator |
+
+Precedence:
+1. DECIDED RP-01..RP-06 decision records and their normative contracts.
+2. RP-07 schema serialization; schema shape cannot override domain semantics.
+3. Phase 4E generic cross-record integrity and Phase 4F identity verification.
+4. Draft catalogues such as `CISD_EVENT_INVARIANTS.md` and the reference-model coverage matrix are supporting catalogues, not independent authorities where they conflict with a DECIDED record.
+5. Historical proposals, old code, examples and test expectations cannot silently supersede canonical decisions.
+
+No validator may invent a missing threshold, fallback, tie-break, ordering rule or selector policy.
+
+## 3. Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| DECIDED | Canonical semantic rule is settled. |
+| FIELD_MAPPED | Current schema contains an identifiable field or record mapping; semantic proof may still be required. |
+| PARTIAL_MAPPING | Some evidence is represented, but at least one proof input or auditable relationship is not yet established. |
+| EVIDENCE_GAP | The required fact or authoritative artifact is not demonstrated as present or resolvable in the current event bundle/registry contract. |
+| TEST_DESIGN_PENDING | Required deterministic tests have not yet been fully specified. |
+| BLOCKED | A required authority, source, policy, registry or dataset completeness fact is missing or ambiguous. |
+| VERIFIED | Reserved for a completed implementation with actual target-environment execution evidence and independent review. It is not assigned in this initial matrix. |
+
+A status can contain more than one label where appropriate, for example `DECIDED / PARTIAL_MAPPING / TEST_DESIGN_PENDING`.
+
+## 4. Schema map baseline
+
+The current schema is Draft 2020-12 with 103 definitions and a root `oneOf` containing nine legacy records plus `DomainEventRecord`. The domain-event union contains 16 event types:
+
+- `SOURCE_CANDLE_REVISION`
+- `SOURCE_CORRECTION`
+- `SWING_CONFIRMATION`
+- `STRUCTURAL_BREAK`
+- `STRUCTURAL_TRANSITION_SNAPSHOT`
+- `BOS_ROLE`
+- `MSS_CANDIDATE`
+- `MSS_ROLE_ACCEPTED`
+- `CONSUMPTION_RECORDED`
+- `LIFECYCLE_TRANSITION`
+- `FRESHNESS_ASSESSMENT`
+- `CONSUMER_ELIGIBILITY_DECISION`
+- `DEPENDENCY_EDGE_RECORDED`
+- `INVALIDATION_RECORDED`
+- `REEVALUATION_RECORDED`
+- `REPLAY_MANIFEST`
+
+Common paths:
+- Root union: `# /oneOf` (JSON Pointer without the display space: `#/oneOf`).
+- Domain event union: `#/$defs/DomainEventRecord/oneOf`.
+- Envelope: `#/$defs/EventEnvelope`.
+- Source candle: `#/$defs/SourceCandleRevisionPayload`.
+- Source correction: `#/$defs/SourceCorrectionPayload`.
+- Swing: `#/$defs/SwingConfirmationPayload`.
+- Raw break: `#/$defs/StructuralBreakPayload`.
+- Direction snapshot: `#/$defs/StructuralTransitionSnapshotPayload`.
+- BOS/MSS/consumption: `#/$defs/BOSRolePayload`, `#/$defs/MSSCandidatePayload`, `#/$defs/MSSRoleAcceptedPayload`, `#/$defs/ConsumptionRecordedPayload`.
+- RP-06 records: `#/$defs/LifecycleTransitionPayload`, `#/$defs/FreshnessAssessmentPayload`, `#/$defs/ConsumerEligibilityDecisionPayload`, `#/$defs/DependencyEdgeRecordedPayload`, `#/$defs/InvalidationRecordedPayload`, `#/$defs/ReevaluationRecordedPayload`, `#/$defs/ReplayManifestPayload`.
+
+The source inspection used for this reconciliation was the development-branch schema at the Phase 4F baseline. Exact property paths below are JSON Pointers relative to the named definition.
+
+## 5. RP-01 — Source evidence and Swing invariants
+
+| Invariant ID | Normative rule | Minimum proof evidence | Current schema mapping | Owner / required test families | Disposition |
+|---|---|---|---|---|---|
+| RP01-SRC-001 | Logical candle identity is source/feed + canonical instrument + timeframe + bar open time. | Resolved source/feed identity, instrument ID, timeframe, bar-open time and source lineage. | `SourceCandleRevisionPayload`: `source_feed_id`, `instrument.instrument_id`, `timeframe`, `bar_open_time`; event envelope `source_lineage_id`. | Source & Swing; duplicate logical-key, source mismatch, identity collision. | DECIDED / FIELD_MAPPED |
+| RP01-SRC-002 | A source revision is immutable; material changes create a new revision. | Distinct revision IDs, canonical content and recomputed content hash; persisted prior revision. | `candle_revision_id`, `source_revision_identity`, `content_hash`; `SourceCorrectionPayload` old/new IDs and hashes. | Source & Swing; duplicate delivery, same-ID changed-content, append-only correction. | DECIDED / PARTIAL_MAPPING |
+| RP01-SRC-003 | Exactly one provider revision ID or local monotonic observation revision is used. | One valid identity alternative and monotonicity within the logical candle key. | `#/$defs/SourceRevisionIdentity/oneOf`. | Source & Swing; each branch positive, both/neither rejected, monotonic sequence. | DECIDED / FIELD_MAPPED |
+| RP01-SRC-004 | OHLC envelope is valid and exact tick alignment uses the applicable historical tick size. | OHLC, historical tick size/specification version, exact decimal arithmetic. | `SourceCandleOHLC`; `SourceInstrumentSpecificationSnapshot.specification_version`, `tick_size`. | Source & Swing; OHLC permutations, exact tick boundaries, non-finite/decimal rejection. | DECIDED / PARTIAL_MAPPING |
+| RP01-SRC-005 | Bar boundaries conform to the applicable versioned market/session calendar. | Resolvable calendar implementation/version, instrument/session applicability, open/close boundary validation. | `calendar_reference.calendar_id`, `calendar_version`; `bar_open_time`, `bar_close_time`. | Source & Swing; session boundaries, holiday/weekend, DST, invalid boundary. | DECIDED / PARTIAL_MAPPING |
+| RP01-SRC-006 | Only closed candles may be used; forming/current bars are ineligible. | Authoritative bar-closure fact or a source contract that proves closure at the evaluation cutoff. | `bar_close_time` exists; no explicit `is_closed` property in the inspected `SourceCandleRevisionPayload`. | Source & Swing; forming bar, close-boundary equality, late/incomplete feed cases. | DECIDED / EVIDENCE_GAP |
+| RP01-SRC-007 | A Swing window has exactly seven unique candle revisions, in canonical market-time order, with pivot at index 3. | Seven resolved revisions and exact sequence ordering. | `SwingConfirmationPayload.source_window_candle_revision_ids` min/max 7, unique; `pivot_window_index=3`; left/right count const 3. | Source & Swing; cardinality, duplicate, order, pivot membership. | DECIDED / FIELD_MAPPED |
+| RP01-SRC-008 | All seven revisions share instrument, timeframe, source lineage and dataset context. | Resolved event records and envelope lineage for every member. | Swing payload instrument/timeframe; Swing event envelope requires source and dataset lineage; candle events carry source lineage. | Source & Swing; mixed instrument/timeframe/provider/dataset. | DECIDED / PARTIAL_MAPPING |
+| RP01-SRC-009 | Seven bars are valid, strictly ordered and calendar-contiguous; legitimate closures are not gaps. | Complete calendar sequence and all actual source bars; proof no expected bar is absent. | Seven revision IDs and calendar reference are represented; completeness of the source sequence is not self-proving in the Swing payload. | Source & Swing; missing, duplicate, out-of-order, valid closure, repaired gap. | DECIDED / EVIDENCE_GAP |
+| RP01-SWG-001 | SwingHigh is the unique strict maximum High in the seven-bar window. | All seven resolved High values and exact decimal comparison. | `swing_type=SWING_HIGH`, `pivot_price`, `pivot_candle_revision_id`, source-window IDs. | Source & Swing; unique max, equal-high tie, non-max pivot. | DECIDED / FIELD_MAPPED |
+| RP01-SWG-002 | SwingLow is the unique strict minimum Low in the seven-bar window. | All seven resolved Low values and exact decimal comparison. | Same Swing payload fields; `swing_type=SWING_LOW`. | Source & Swing; unique min, equal-low tie, non-min pivot. | DECIDED / FIELD_MAPPED |
+| RP01-SWG-003 | High and Low predicates are independent; one outside candle may emit two distinct Swing records. | Same exact window, separate high/low recomputations, distinct IDs, no inferred intrabar order. | `swing_type`, `swing_id`, shared source-window IDs; no explicit paired-event relation. | Source & Swing; dual-pivot, one-sided tie, no OHLC intrabar ordering. | DECIDED / PARTIAL_MAPPING |
+| RP01-SWG-004 | Pivot price/time equal the pivot source candle's High/Low and close time. | Resolved pivot revision and exact value/time comparison. | `pivot_price`, `pivot_time`, `pivot_candle_revision_id`; source OHLC and bar times. | Source & Swing; mismatched price/time, tick representation. | DECIDED / FIELD_MAPPED |
+| RP01-SWG-005 | Confirmation time is the third right-side candle close; availability is no earlier than all required source availability, confirmation and computation completion. | Rightmost source revision, its close time, each source availability and actual evaluation completion. | `confirmation_candle_revision_id`, `confirmation_time`; envelope availability fields. | Source & Swing; early confirmation, late source, simulated/unknown basis, no backdating. | DECIDED / PARTIAL_MAPPING |
+| RP01-SRC-007 | OBSERVED_RECEIPT requires observed receipt timestamps; SIMULATED_BAR_CLOSE is an explicit assumption; UNKNOWN cannot qualify point-in-time decisions. | Envelope basis/time, source receipt time, assumption policy, cutoff and data admission. | `EventEnvelope.availability_basis`, conditional `availability_time` and `availability_assumption_ref`; source/correction payload receipt timestamps required by event wrapper when OBSERVED_RECEIPT. | Source & Swing + Lifecycle/Replay; missing receipt, fabricated UNKNOWN time, simulated assumption, cutoff. | DECIDED / FIELD_MAPPED |
+| RP01-SRC-008 | Corrections append new revisions and affect only actual dependent descendants. | Original/corrected revision resolution, logical-key equality, differing hashes, exact dependency closure. | `SourceCorrectionPayload`; Phase 4D dependency/invalidation records. | Source & Swing + Lifecycle/Replay; same-key correction, wrong-key rejection, direct/transitive dependency scope. | DECIDED / PARTIAL_MAPPING |
+
+## 6. RP-02 — Break-reference invariants
+
+| Invariant ID | Normative rule | Minimum proof evidence | Current schema mapping | Owner / required test families | Disposition |
+|---|---|---|---|---|---|
+| RP02-BR-001 | Raw break-reference, protected-level and continuation-level selectors are independent policies. | Exact policy IDs/versions and registry artifacts; selector family must not alias another. | `StructuralBreakPayload.selection_policy_ref`; PolicyReference type. Protected/continuation selector policies are represented in their role payloads/snapshots where present. | Break Reference; policy alias rejection and cross-purpose isolation. | DECIDED / PARTIAL_MAPPING |
+| RP02-BR-002 | Candidate must match instrument/timeframe/source lineage, side, confirmation, availability, integrity and strict pivot-before-break ordering. | Full eligible Swing set, exact break candle, cutoff, lineage and lifecycle/invalidation state. | `StructuralBreakPayload` links source Swing, break candle, instrument/timeframe, cutoff and policy refs. | Break Reference; each eligibility gate independently tested. | DECIDED / PARTIAL_MAPPING |
+| RP02-BR-003 | Newest eligible candidate is ranked by pivot-candle market time, not confirmation or arrival time. | Complete candidate set and pivot market times. | Source Swing refs and selection policy ref; no explicit persisted candidate-set snapshot. | Break Reference; pivot-vs-confirmation ordering and late arrival. | DECIDED / EVIDENCE_GAP |
+| RP02-BR-004 | Ambiguous maximal pivot-time identity fails closed; no arbitrary tie-break. | All maximal-time candidates and their distinct identities. | No dedicated selector-result/candidate-set payload in current 16-event union. | Break Reference; same-time collision, ID/arrival-order permutation. | DECIDED / PARTIAL_MAPPING |
+| RP02-BR-005 | Select newest eligible first, then check purpose-scoped consumption; consumed newest yields no fallback. | Candidate ranking result, consumption facts available by cutoff and lineage. | `ConsumptionRecordedPayload` with consumed object, purpose and lineage/epoch fields; break payload links exact Swing. | Break Reference; consumed newest/no older fallback, late consumption, replay idempotency. | DECIDED / PARTIAL_MAPPING |
+| RP02-BR-006 | Structural break is strict closed-bar Close > SwingHigh or Close < SwingLow; equality/wick-only is not a break. | Exact selected level price and exact closed break candle Close. | `StructuralBreakPayload.source_level_price`, `break_close_price`, `comparison_operator`, break candle revision ID; direction-conditioned schema constraints. | Break Reference; equality, one-tick crossing, wick-only, wrong side/operator. | DECIDED / FIELD_MAPPED |
+
+## 7. RP-03 — Directional-authority invariants
+
+| Invariant ID | Normative rule | Minimum proof evidence | Current schema mapping | Owner / required test families | Disposition |
+|---|---|---|---|---|---|
+| RP03-DIR-001 | One Structural Transition authority per instrument/timeframe stream; HTF Bias is a projection, not a second engine. | Ordered immutable snapshots and exact source snapshot references for any projection. | `StructuralTransitionSnapshotPayload`; legacy HTF bias remains a separate compatibility record and requires cross-record specialist reconciliation. | Directional Authority; duplicate authority, projection mismatch. | DECIDED / PARTIAL_MAPPING |
+| RP03-DIR-002 | Direction domain is UNKNOWN/NEUTRAL/BULLISH/BEARISH/CONFLICTED; lifecycle/freshness/eligibility are separate. | Typed direction and independently typed lifecycle/freshness/eligibility records. | `StructuralDirection`; Phase 4D typed enums and payloads. | Directional Authority; enum separation and invalid mixed-state cases. | DECIDED / FIELD_MAPPED |
+| RP03-DIR-003 | Raw break alone cannot change direction; reversal requires strict closed-bar break of exact active Protected Level and RP-04 acceptance. | Pre-state snapshot, exact active protected identity, break, opposite anchor completeness and accepted transition. | `StructuralBreakPayload`; `StructuralTransitionSnapshotPayload` controlling break, active protected level, epochs, transition kind. | Directional Authority; raw break without transition, wrong protected ID, incomplete reversal. | DECIDED / PARTIAL_MAPPING |
+| RP03-DIR-004 | Opposing same-timeframe breaks on one OHLC candle are unordered and yield CONFLICTED. | Exact same break-candle identity and opposing valid break records; no authoritative tick ordering. | Snapshot direction enum and source break event IDs; semantic validator must compare break-candle identity. | Directional Authority; same-candle opposing breaks, arrival-order permutations. | DECIDED / PARTIAL_MAPPING |
+| RP03-DIR-005 | H1 and H4 are independent streams; H1 is mandatory Model C1/C2 gate; H4 is secondary and no default veto. | Timeframe-specific snapshots and qualification references. | Snapshot timeframe; legacy `ModelQualification` root branch; current domain union has no dedicated C1/C2 qualification event. | Directional Authority; H1 missing, H4 disagreement, no H4 veto, no cross-timeframe mixing. | DECIDED / EVIDENCE_GAP |
+| RP03-DIR-006 | Market sequence ordering, not arrival/insertion/ID order, governs state transitions. | Canonical timeframe bar identity/order and same-candle conflict treatment. | Break candle revision IDs and close times; exact canonical sequence may require calendar resolution. | Directional Authority; late arrival, same-time conflict, distinct-bar ordering. | DECIDED / PARTIAL_MAPPING |
+
+## 8. RP-04 — Protected-structure invariants
+
+| Invariant ID | Normative rule | Minimum proof evidence | Current schema mapping | Owner / required test families | Disposition |
+|---|---|---|---|---|---|
+| RP04-PROT-001 | Bullish break protection is SwingLow strictly after source SwingHigh pivot and strictly before break candle; bearish is mirrored. | Exact source Swing, break candle and every candidate Swing in bounded interval. | Snapshot `active_protected_level_id`; StructuralBreak source Swing; policy refs. No dedicated Protected-Level selection event/payload in the 16-event union. | Protected Structure; interval boundaries, wrong-side, wrong-lineage. | DECIDED / PARTIAL_MAPPING |
+| RP04-PROT-002 | Select newest eligible candidate by pivot time; ambiguity or missing candidate fails closed; no fallback. | Complete bounded candidate set, cutoff and exact selector policy. | Selected active protected level ID and transition policy are represented; candidate set and selector outcome are not explicitly serialized. | Protected Structure; newest candidate, tie ambiguity, no fallback, late candidate. | DECIDED / EVIDENCE_GAP |
+| RP04-PROT-003 | Directional state is accepted only with complete opposite-side protection. | Exact break, selected protected anchor, all source dependencies and accepted transition. | Direction snapshot requires active protected level, protection epoch, directional epoch and transition kind for BULLISH/BEARISH. | Protected Structure; break-only initialization, complete/incomplete anchor. | DECIDED / PARTIAL_MAPPING |
+| RP04-PROT-004 | BULLISH has exactly one active Protected Low; BEARISH exactly one active Protected High; UNKNOWN/NEUTRAL/CONFLICTED cannot publish active directional protection. | Protected-level type, direction, cardinality and lifecycle at snapshot cutoff. | Snapshot stores one `active_protected_level_id`; type/cardinality requires resolving the referenced protected-level object. | Protected Structure; wrong-side protection, missing/duplicate active level, non-directional state. | DECIDED / PARTIAL_MAPPING |
+| RP04-PROT-005 | UNKNOWN vs NEUTRAL uses the versioned observability floor (at least two eligible highs and two eligible lows in valid continuous segment). | Complete admitted source segment and four distinct confirmed/available Swing identities by cutoff. | Snapshot direction and reason codes; observability policy ref may be referenced, but the complete source segment is not embedded. | Protected Structure; 2+2 boundary, missing one side, invalid segment, late swing. | DECIDED / EVIDENCE_GAP |
+| RP04-PROT-006 | If active protection is broken but opposite protection is incomplete, current evaluation is UNKNOWN/pending; old historical snapshots remain immutable. | Prior snapshot, exact break, candidate anchor search result and pending evaluation record. | Snapshot can represent UNKNOWN and source breaks; no dedicated pending transition-evaluation event is present in the 16-event union. | Protected Structure; incomplete reversal, ambiguous anchor, old snapshot immutability. | DECIDED / EVIDENCE_GAP |
+
+## 9. RP-05 — Continuation, BOS, MSS and consumption invariants
+
+| Invariant ID | Normative rule | Minimum proof evidence | Current schema mapping | Owner / required test families | Disposition |
+|---|---|---|---|---|---|
+| RP05-CONT-001 | Continuation selector is independent; selects newest eligible same-direction extension Swing after the controlling break under strict price/time rules. | Prior controlling break, exact candidate set, source lineage, cutoff and policy version. | `BOSRolePayload` links continuation Swing and policy; no selector-result/candidate-set event. | Continuation/BOS/MSS; temporal/price eligibility, wrong selector, ambiguity. | DECIDED / PARTIAL_MAPPING |
+| RP05-BOS-001 | BOS requires active same direction, exact selected continuation level, strict closed-bar break, point-in-time eligibility and unused purpose/epoch. | Pre-state snapshot, selected Swing, break candle, source break, consumption ledger and policy. | `BOSRolePayload`; `StructuralBreakPayload`; `ConsumptionRecordedPayload`. | Continuation/BOS/MSS; bullish/bearish, equality, wick-only, wrong level, already consumed. | DECIDED / PARTIAL_MAPPING |
+| RP05-BOS-002 | BOS preserves direction and directional_state_epoch_id; it is not MSS or reversal. | Pre/post snapshots and epoch identity comparison. | Snapshot `directional_state_epoch_id`, `protection_epoch_id`, `transition_kind`; BOS payload pre/post snapshot refs. | Continuation/BOS/MSS; same-direction BOS epoch stability and role separation. | DECIDED / FIELD_MAPPED |
+| RP05-BOS-003 | Protection may strengthen after BOS only from eligible anchors in strict interval and cannot weaken; no candidate retains prior protection. | Old/new protected IDs/prices, candidate set, BOS and cutoff. | BOS payload optional old/new protected level IDs; snapshot active protected level and protection epoch. | Continuation/BOS/MSS; monotonic strengthening, no-anchor retention, ambiguity. | DECIDED / PARTIAL_MAPPING |
+| RP05-MSS-001 | MSS candidate is strict closed-bar break of exact active Protected Level against current direction. | Pre-state snapshot, exact active protected identity/epoch and break candle. | `MSSCandidatePayload` links protected level/Swing, protection epoch, pre-transition snapshot and source break. | Continuation/BOS/MSS; wrong/nonactive level, equality, wick-only. | DECIDED / FIELD_MAPPED |
+| RP05-MSS-002 | MSS is accepted only with complete RP-04 opposite protection and accepted opposite transition; otherwise candidate cannot satisfy C2. | Candidate, opposite anchor, accepted transition and exact post snapshot. | `MSSRoleAcceptedPayload` links candidate and pre/accepted snapshots; semantic cross-record proof required. | Continuation/BOS/MSS; accepted vs pending, missing protection, wrong transition. | DECIDED / PARTIAL_MAPPING |
+| RP05-MSS-003 | Displacement is independent of MSS; it is a separate Model C requirement. | Separate displacement evidence and model qualification evidence. | Legacy `DisplacementEvidence` and `ModelQualification` root branches; no new domain event type for qualification in current union. | Continuation/BOS/MSS; MSS without displacement, Model C gate enforcement. | DECIDED / PARTIAL_MAPPING |
+| RP05-CONS-001 | Consumption is append-only, purpose-scoped and epoch-scoped; no time/retest/reclaim re-arm. | Exact consumed object, purpose, consuming event, applicable epoch, lineage and availability. | `ConsumptionRecordedPayload` with conditional object-type and epoch requirements. | Continuation/BOS/MSS; duplicate purpose/epoch, independent purposes, no re-arm, corrected replay. | DECIDED / FIELD_MAPPED |
+| RP05-MODEL-001 | C1 MSS optional; C2 requires accepted H1 MSS aligned with setup and exact H1 transition used by mandatory H1 bias gate. | Full ModelQualification, H1 bias projection, accepted MSS, setup direction and common lineage/cutoff. | Legacy `ModelQualification` root branch; no domain qualification event in 16-event union. | Continuation/BOS/MSS; C1 optional MSS, C2 exact H1 linkage, H4 not substituting. | DECIDED / EVIDENCE_GAP |
+
+## 10. RP-06 — Lifecycle, freshness, dependency, correction and replay invariants
+
+| Invariant ID | Normative rule | Minimum proof evidence | Current schema mapping | Owner / required test families | Disposition |
+|---|---|---|---|---|---|
+| RP06-LIFE-001 | Lifecycle, freshness and consumer eligibility are independent dimensions. | Separate append-only typed records and no cross-domain enum substitution. | LifecycleTransitionPayload, FreshnessAssessmentPayload, ConsumerEligibilityDecisionPayload. | Lifecycle/Replay; invalid enum crossover, historical state preservation. | DECIDED / FIELD_MAPPED |
+| RP06-FRESH-001 | No universal TTL; freshness policy is versioned and scoped; unknown/unapproved threshold fails closed. | Resolvable policy artifact, source health, instrument/timeframe/evidence class/consumer/cutoff. | FreshnessAssessmentPayload policy_ref, cutoff, state and evidence IDs. | Lifecycle/Replay; missing policy, UNKNOWN, FRESH/STALE boundary, consumer scope. | DECIDED / PARTIAL_MAPPING |
+| RP06-AVAIL-001 | UNKNOWN availability cannot qualify; SIMULATED_BAR_CLOSE remains an explicit assumption, not observed receipt. | Envelope basis, assumption reference, all required evidence availability and consumer cutoff. | EventEnvelope conditional availability rules; eligibility payload evidence IDs/cutoff. | Lifecycle/Replay; UNKNOWN ELIGIBLE rejection, simulated/observed distinction. | DECIDED / FIELD_MAPPED |
+| RP06-DEP-001 | Dependency graph is explicit, directed, acyclic and lineage-consistent. | Resolved typed upstream/downstream refs, edge time, policy and dataset/replay lineage. | DependencyEdgeRecordedPayload upstream/downstream RecordReference and policy. | Lifecycle/Replay; self-edge, cycle, cross-lineage, duplicate edge. | DECIDED / PARTIAL_MAPPING |
+| RP06-INV-001 | Invalidation references the actual causal path and affects only true descendants. | Cause/target refs and ordered dependency edge path; full dependency graph. | InvalidationRecordedPayload cause_ref, target_ref, dependency_edge_ids and affected boundary. | Lifecycle/Replay; valid path, wrong path, unrelated descendant, incomplete closure. | DECIDED / FIELD_MAPPED |
+| RP06-REVAL-001 | Reevaluation is append-only; prior results remain immutable; no backdating. | Trigger, target refs, prior/result refs and evaluation cutoff. | ReevaluationRecordedPayload trigger_event_id, target_refs, prior_result_refs, resulting_record_refs, cutoff. | Lifecycle/Replay; append-only, reference resolution, late trigger. | DECIDED / FIELD_MAPPED |
+| RP06-REPLAY-001 | AS_KNOWN_AT_TIME and CORRECTED_DATASET are distinct immutable lineages. | Manifest mode, input/output lineage, correction selection, cutoff and parent lineage. | ReplayManifestPayload with replay_mode, input/output dataset lineage, correction IDs and parent manifest. | Lifecycle/Replay; mode mismatch, correction IDs, output lineage collision. | DECIDED / PARTIAL_MAPPING |
+| RP06-REPLAY-002 | Replay must preserve policy/contract/calendar/source revision selection and deterministic scope. | Resolvable immutable policy/contract/calendar artifacts and complete dataset manifest/content identity. | ReplayManifestPayload contract_refs, policy_refs, source revision selection policy, window and cutoff; source candles carry calendar references. | Lifecycle/Replay; missing registry artifact, changed policy, incomplete input set, reproducibility. | DECIDED / EVIDENCE_GAP |
+| RP06-TIME-001 | Late evidence cannot rewrite an earlier as-known decision or be backdated. | Actual availability and prior evaluation cutoffs across all dependencies. | Envelope availability, payload market/confirmation times, eligibility/replay cutoffs. | Lifecycle/Replay; late arrival, cutoff boundary, replay determinism. | DECIDED / PARTIAL_MAPPING |
+
+## 11. Cross-cutting identity and event-integrity invariants
+
+| Invariant ID | Rule | Mapping / owner | Disposition |
+|---|---|---|---|
+| RP07-ID-001 | Canonical identity projection is versioned, deterministic and excludes delivery/host/recording noise as defined by Phase 4F. | Phase 4F identity recipe and envelope; Identity gate before all specialists. | IMPLEMENTED BASELINE / LOCAL PHASE 4F EXECUTION REPORTED; not a specialist semantic pass. |
+| RP07-ID-002 | Duplicate event ID with identical canonical projection is idempotent; same ID with changed projection is conflict/quarantine. | Phase 4F identity validator and event index. | IMPLEMENTED BASELINE / LOCAL PHASE 4F EXECUTION REPORTED. |
+| RP07-ENV-001 | Exact event discriminator, closed envelope/payload and known event types are prerequisites. | DomainEventRecord and 16 typed event wrappers. | IMPLEMENTED SCHEMA BASELINE / LOCAL SCHEMA EXECUTION REPORTED. |
+| RP07-SEM-001 | Generic Phase 4E checks consistency; specialist validators independently recompute domain truth. | Phase 4E validator followed by RP-01..RP-06 specialists. | ARCHITECTURE DECIDED / SPECIALIST IMPLEMENTATION NOT STARTED. |
+
+## 12. Consolidated evidence-gap register
+
+These are not all confirmed schema defects. Each is a question of whether the fact is represented, externally resolvable, or reproducibly derivable from the declared immutable dataset.
+
+| Gap ID | Evidence question | Why it matters | Initial disposition | Required resolution |
+|---|---|---|---|---|
+| GAP-01 | How is a source candle authoritatively known to be closed? | A bar_close_time alone is not proof that a provider supplied a final, non-forming revision. | EVIDENCE_GAP | Define the source-feed closure/admission contract and test forming/final revisions. Add a field only if the fact cannot be derived authoritatively. |
+| GAP-02 | Can every calendar_id/version resolve to immutable rules including sessions, holidays and DST? | Seven bars cannot be proven contiguous without the actual calendar artifact. | BLOCKED pending registry inspection | Define a versioned calendar registry artifact and deterministic resolver. |
+| GAP-03 | Can every instrument specification version resolve to historical tick-size rules and effective interval? | Exact tick alignment must use the specification applicable to each historical candle, not current terminal settings. | BLOCKED pending registry inspection | Define immutable instrument-spec registry and effective-time resolution. |
+| GAP-04 | Does the dataset prove complete source coverage for a selector's candidate universe? | Newest-eligible selection is not reproducible if the bundle omits candidate events or source intervals. | EVIDENCE_GAP | Define dataset completeness manifest/coverage proof; do not infer completeness from a list of records. |
+| GAP-05 | Are all policy_refs resolvable to immutable policy content, version and effective scope? | Policy IDs without retrievable policy bodies cannot reproduce selector or freshness decisions. | BLOCKED pending registry inspection | Define policy registry resolution and hash/version pinning. |
+| GAP-06 | Are selector candidate sets and typed outcomes auditable? | RP-02/RP-04/RP-05 require newest/ambiguity/no-fallback semantics. Recomputing from a complete bundle may suffice; otherwise selection evidence is incomplete. | PARTIAL_MAPPING | Decide whether deterministic recomputation from a proven-complete bundle is the sole audit method or whether selector-result records are required. |
+| GAP-07 | Is a ProtectedLevel object resolvable from active_protected_level_id? | Snapshot stores an ID, but the current 16-event union has no dedicated protected-level selection event/payload. | EVIDENCE_GAP | Inspect the complete definition/registry model; add a typed immutable record only if no canonical object exists. |
+| GAP-08 | Is there a persisted pending protection evaluation for RP-04 incomplete initialization/reversal? | Snapshot direction UNKNOWN and reason codes alone may not retain exact selector outcome/candidate context. | EVIDENCE_GAP | Decide whether a typed pending-evaluation record is required or deterministic reconstruction is sufficient. |
+| GAP-09 | Where are C1/C2 qualification records serialized in the new event architecture? | RP-05 C2 requires exact H1 transition/MSS linkage and point-in-time evidence; legacy ModelQualification remains a root record. | PARTIAL_MAPPING | Reconcile legacy ModelQualification with DomainEventRecord lineage and specialist validation context. |
+| GAP-10 | Does replay manifest pin the complete dataset content and calendar/timezone scope? | A lineage ID and time window alone may not prove identical replay inputs. | EVIDENCE_GAP | Reconcile RP-06 manifest decision with ReplayManifestPayload and external dataset manifest registry. |
+| GAP-11 | Is actual source receipt evidence auditable beyond a timestamp value? | OBSERVED_RECEIPT must mean observed receipt, not merely an asserted timestamp. | PARTIAL_MAPPING | Define ingestion receipt provenance and admission evidence; preserve source receipt identity/time. |
+| GAP-12 | Is source/feed health and synchronization coverage represented for every relevant interval? | An outage or incomplete history must block dependent qualification and must not be mistaken for an empty market sequence. | EVIDENCE_GAP | Define source-health/synchronization evidence contract or trusted external registry feed. |
+
+## 13. Test design baseline
+
+Every specialist invariant must have, where applicable:
+
+1. Positive canonical fixture.
+2. Negative fixture that violates exactly one predicate.
+3. Boundary fixture for strict/inclusive/time/price/cardinality edges.
+4. Ambiguity fixture for non-unique maximal candidates or unordered evidence.
+5. Late-arrival fixture proving cutoff behavior.
+6. Correction fixture proving append-only and dependency-scoped impact.
+7. Replay fixture proving as-known/corrected lineage separation.
+8. Determinism fixture with permuted event delivery order but identical canonical inputs.
+
+Tests must assert stable machine-readable finding codes and deterministic ordering. A passing JSON Schema test is not a substitute for specialist semantic recomputation.
+
+## 14. Required specialist execution order
+
+1. Strict JSON parsing.
+2. Draft 2020-12 schema validation.
+3. Phase 4F identity verification.
+4. Phase 4E generic cross-record validation.
+5. Immutable validation context construction and registry resolution.
+6. RP-06 admission preflight: lineage, availability, cutoff, correction status and required freshness.
+7. RP-01 Source & Swing validation.
+8. RP-02 Break Reference validation.
+9. RP-03 Directional Authority validation.
+10. RP-04 Protected Structure validation.
+11. RP-05 Continuation/BOS/MSS/consumption validation.
+12. RP-06 lifecycle/correction/replay closure.
+13. Integrated deterministic report.
+
+No later validator may upgrade an earlier failure or blocked prerequisite. A blocked result is not a pass and is not proof that the market event is false.
+
+## 15. Current implementation/evidence status
+
+| Gate | Status |
+|---|---|
+| RP-01..RP-06 semantic decisions | DECIDED |
+| Phase 4A–4D schema integration | INTEGRATED |
+| Phase 4E generic semantic validator | Implemented; local Windows execution reported passed |
+| Phase 4F canonical identity validator | Implemented; local Windows execution reported passed |
+| Phase 5 specialist architecture | DECIDED |
+| Phase 5A traceability matrix | INITIAL BASELINE |
+| Registry/data-completeness contracts | OPEN EVIDENCE AUDIT |
+| RP-01 specialist validator/reference model | NOT STARTED |
+| RP-02..RP-06 specialist validators | NOT STARTED |
+| Specialist deterministic test suites | NOT STARTED |
+| MQL5 EA compilation / Strategy Tester | NOT ESTABLISHED |
+| Broker execution / profitability | NOT ESTABLISHED |
+| Live-trading authorization | NOT GRANTED |
+
+The reported local Phase 4E/4F success validates those specific gates only. It does not verify RP-01..RP-06 market-structure semantics or Phase 5.
+
+## 16. Next work package
+
+**Phase 5A-2 — Registry and Dataset Completeness Contract Audit**
+
+Before implementing RP-01, inspect and decide:
+1. source-feed closure/admission evidence;
+2. immutable market-calendar registry;
+3. historical instrument-specification registry;
+4. dataset completeness and source-health/synchronization evidence;
+5. immutable policy registry and content pinning;
+6. ProtectedLevel object resolution and pending protection evaluation representation;
+7. C1/C2 ModelQualification serialization and lineage.
+
+The output of Phase 5A-2 is a gap disposition: reuse an existing authoritative artifact, derive deterministically from complete evidence, or propose the smallest necessary schema/contract extension. No field is added merely to make the schema look more complete.
+
+Only after these blockers are resolved will the RP-01 specialist validator and its deterministic fixtures be specified and implemented.
