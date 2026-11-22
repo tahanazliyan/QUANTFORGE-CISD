@@ -761,6 +761,57 @@
         "content_hash": "7777777777777777777777777777777777777777777777777777777777777777",
         "recorded_at": "2026-11-22T10:00:00Z"
       }
+    },
+    {
+      "case_id": "SourceSynchronizationAssessment.zero_returned_records.valid",
+      "record_type": "SourceSynchronizationAssessment",
+      "record": {
+        "assessment_id": "sync-empty-range-test",
+        "record_schema_version": "1.0.0",
+        "synchronization_hash_recipe_version": "1.0.0",
+        "source_feed_id": "feed-test",
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "source_adapter_id": "adapter-test",
+        "source_adapter_version": "1.0.0",
+        "instrument_id": "instrument-test",
+        "provider_symbol": "TEST",
+        "timeframe": "M5",
+        "requested_range": {
+          "market_time_start": "2026-11-21T10:00:00Z",
+          "market_time_end": "2026-11-21T10:05:00Z",
+          "interval_convention": "[start,end)"
+        },
+        "acquisition_attempt_refs": [
+          "attempt-1"
+        ],
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "source_revision_snapshot_ref": {
+          "index_id": "index-test",
+          "index_version": "1.0.0",
+          "hash_recipe_version": "1.0.0",
+          "content_hash": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "expected_count": 0,
+        "returned_count": 0,
+        "missing_ranges": [],
+        "readiness_outcome": "NOT_READY",
+        "reason_codes": [
+          "NO_DATA_RETURNED"
+        ],
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "validator_version": "sync-validator-1.0.0",
+        "content_hash": "8888888888888888888888888888888888888888888888888888888888888888",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
     }
   ]
 }
