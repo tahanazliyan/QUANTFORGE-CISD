@@ -648,7 +648,7 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver.build_indexes()
         bias = resolver.index[("HTF_BIAS_SNAPSHOT", "bias-1", "")]
         self.assertIsNotNone(resolver._validate_h1_bias_projection(bias, "lineage-1", "instrument-1",
-            "BULLISH", "2026-11-22T09:00:00Z", "/test/bias"))
+            "BULLISH", "2026-11-22T09:00:00Z", "2026-11-22T09:00:00Z", "/test/bias"))
         self.assertEqual(resolver.findings, [])
 
     def test_legacy_strategy_evidence_without_lineage_is_not_qualified(self):
@@ -661,9 +661,10 @@ class CrossRecordResolverDomainTests(unittest.TestCase):
         resolver.build_indexes()
         qualification = {"dataset_lineage_id": "lineage-1", "parent_setup_id": "setup-1"}
         manifest = {"coverage_scopes": [{"instrument_id": "instrument-1", "timeframe": "M5"}]}
-        symbols, instruments = set(), set()
+        symbols, instruments, timeframes = set(), set(), set()
         resolver._validate_model_evidence_record("CISD_EVENT", "cisd-1", qualification, manifest,
-            "2026-11-22T09:00:00Z", "2026-11-22T08:30:00Z", "BULLISH", symbols, instruments, "/test/cisd")
+            "2026-11-22T09:00:00Z", "2026-11-22T08:30:00Z", "BULLISH",
+            symbols, instruments, timeframes, "/test/cisd")
         self.assertIn("MODEL_EVIDENCE_LINEAGE_MISMATCH", {item["code"] for item in resolver.findings})
 
     def test_positive_end_to_end_context_bundle_passes(self):
