@@ -58,8 +58,7 @@
 | MT5 Adapter / EA / Strategy Tester | هنوز شروع یا تأیید نشده |
 | AutoTrading / Live | غیرفعال و بدون مجوز |
 
-**Remote HEAD مشاهده‌شده در شاخه توسعه:**  
-257e9d1c177360121b11acd15b07a0c1ac31f847 (پروتکل عملیاتی و Handoff به‌روزشده؛ snapshot پیش از اصلاحات مستنداتی بعدی.)
+**HEAD فعلی شاخه توسعه:** برای SHA زنده و وضعیت آخرین همگام‌سازی محلی، به [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) مراجعه کنید؛ این README عمداً SHA متغیر را تکرار نمی‌کند.
 
 این SHA وضعیت Remote GitHub در زمان آخرین بررسی را مشخص می‌کند؛ وضعیت Working Tree محلی فقط با اجرای Sync و بررسی Git روی Windows قابل تأیید است.
 

@@ -8,9 +8,11 @@
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Last verified remote/local-synced HEAD: `70f26ba3570b3cada311721eca36e5883aa79fbc`
-- Local working tree at reported sync: CLEAN
-- Last safe sync: `SYNCED`, no pending changes, branch already up to date.
+- Last verified local Windows sync HEAD: `70f26ba3570b3cada311721eca36e5883aa79fbc`
+- Local working tree at that sync: CLEAN
+- Remote branch HEAD before this handoff refresh: `1252933d56463f6b15dfd81273a828d5452013ba`
+- Documentation commits after the user's local sync have not yet been synced to Windows.
+- Last safe sync result: `SYNCED`, clean working tree at `70f26ba3570b3cada311721eca36e5883aa79fbc`.
 
 ## 1. هدف و مرجعیت
 
@@ -92,7 +94,7 @@ Increment 2 پس از عبور از تست‌های Windows وارد مرحله 
 2. Read `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`.
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
-5. Inspect commits after `70f26ba3570b3cada311721eca36e5883aa79fbc`.
+5. Inspect commits after the local sync baseline `70f26ba3570b3cada311721eca36e5883aa79fbc`; the remote documentation HEAD observed before this handoff refresh was `1252933d56463f6b15dfd81273a828d5452013ba`.
 6. Read Increment 2 specification, implementation and tests before defining next work.
 7. Continue from the next action in Section 3; do not repeat completed 41-test validation without a regression trigger.
 
