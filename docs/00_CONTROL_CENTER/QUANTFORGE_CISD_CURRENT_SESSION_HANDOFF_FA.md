@@ -6,6 +6,7 @@
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
 - Remote HEAD at handoff creation: `426c392af412f1d5a48497b8e40a7dfdcd426703`
+- Continuity-system commit created from that baseline: `6cfaca4be3642ce894b450633eeb6ad214efcdc2`
 
 ## 1. هدف این فایل
 

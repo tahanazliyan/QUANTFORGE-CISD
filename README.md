@@ -59,7 +59,7 @@
 | AutoTrading / Live | غیرفعال و بدون مجوز |
 
 **Remote HEAD مشاهده‌شده در شاخه توسعه:**  
-5c043dbc6978444d52023b6860ce0e242b42e345
+6cfaca4be3642ce894b450633eeb6ad214efcdc2
 
 این SHA وضعیت Remote GitHub در زمان آخرین بررسی را مشخص می‌کند؛ وضعیت Working Tree محلی فقط با اجرای Sync و بررسی Git روی Windows قابل تأیید است.
 
