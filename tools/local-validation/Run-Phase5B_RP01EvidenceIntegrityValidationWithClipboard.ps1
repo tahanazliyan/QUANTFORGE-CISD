@@ -17,7 +17,7 @@ foreach ($Path in @($Python, $SyncScript)) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Required file not found: $Path" }
 }
 foreach ($Suite in $TestSuites) {
-    $TestPath = Join-Path $Repo ("tools\\cisd-validation\\" + $Suite.Pattern)
+    $TestPath = Join-Path $Repo ("tools\cisd-validation\" + $Suite.Pattern)
     if (-not (Test-Path -LiteralPath $TestPath -PathType Leaf)) {
         throw "Required RP-01 test module not found: $TestPath"
     }
