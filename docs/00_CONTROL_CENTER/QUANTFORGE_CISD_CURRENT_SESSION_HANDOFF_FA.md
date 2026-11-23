@@ -1,20 +1,20 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.2
+- Version: 1.2.3
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest verified remote branch HEAD before this Handoff update: `54e194cede1fe3b4681158e8046ac04313012bce`
+- Latest verified remote branch HEAD before this Handoff update: `dfefa8761ee317b799d035ff540f7a4e83058489`
 - Latest owner-reported local diagnostic: `2026-11-23T06:43:38.6050099Z`
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
 - Local HEAD was exactly one commit behind remote HEAD. GitHub compare confirms the only intervening commit changed this Handoff file (12 additions, 2 deletions); no implementation or runner source changes are between those commits.
 - Local runner source inspected by owner reports ExpectedTests=27 for Swing and ExpectedTests=16 for Evidence Integrity; this matches the remote runner contract (43 aggregate).
-- The diagnostic report tail still contains an earlier failed-run record with ExpectedTests=14. Treat that report tail as stale: the runner throws from its mismatch guard before reaching the final Set-Content operation, so the failed attempt does not replace the report with its current run.
+- The diagnostic report records the in-memory runner configuration used by that invocation: ExpectedTests=14, ObservedTests=16. The inspected on-disk runner source after the invocation shows ExpectedTests=16. The most consistent explanation is that the invocation loaded the older runner script, then its internal Safe Sync updated the script on disk while the already-running PowerShell process continued with its previously loaded `$TestSuites` values. The catch block writes the failed-run report, so the 14/16 report is not stale; it accurately records the older in-memory configuration. This execution-order explanation is strongly supported by the source/report contrast, though a fresh run is still required to confirm the fix.
 - Current post-review-fix validation remains NOT ESTABLISHED: no 43/43 final marker has yet been reported.
 - Latest review-fix implementation commit: `9c91e5c847bc2609a5633a39e7c106a29315bd98` (`fix(rp01): honor identifier-only synchronization references`).
 
@@ -64,10 +64,10 @@
 - Remote branch HEAD at diagnostic: `54e194cede1fe3b4681158e8046ac04313012bce`.
 - GitHub compare confirms remote is one commit ahead and the only intervening file is this Handoff; therefore the implementation and local runner source at local HEAD are not behind the review-fix implementation/runner changes.
 - Owner-provided local runner source lines 12-13 explicitly specify 27 Swing tests and 16 Evidence Integrity tests; lines 82-86 specify aggregate 43 and the review-fix marker. This is consistent with the remote runner contract.
-- The report tail includes an earlier failed attempt with ExpectedTests=14 and ObservedTests=16. It is stale rather than evidence of the current runner's expectation: the runner throws at the mismatch guard before reaching the final report write, leaving the previous report content intact.
-- The earlier 14-vs-16 mismatch is therefore explained by a prior runner invocation/version; the current inspected local runner source has the correct expected count of 16.
+- The report records ExpectedTests=14 and ObservedTests=16, while the local runner file inspected after execution contains ExpectedTests=16. The runner's `catch` block explicitly writes the failed report, so this is not a stale report. The likely cause is self-update timing: PowerShell loaded the old runner version before its internal Safe Sync replaced the file on disk; the running process retained the old in-memory expectation values.
+- The 14-vs-16 mismatch is therefore most likely explained by an old in-memory script version during the same invocation, followed by Safe Sync updating the on-disk runner to the correct 16-test expectation.
 - The 16 Evidence Integrity tests shown in the diagnostic output all report `ok`; the 27 Swing tests also report `ok`. However, the runner's official aggregate gate and final marker have not been completed in the current post-fix run. **43/43 remains NOT ESTABLISHED.**
-- No manual patch is indicated. The next action is to run the official repository runner once; it should perform its own safe sync (bringing the local branch forward by the Handoff-only commit), then execute the official 27+16 gate. Preserve the report and full console output.
+- No manual patch is indicated. The next action is to invoke the now-updated official runner again; it should load the 27+16 expectations before its Safe Sync and then execute the official aggregate gate. Preserve the report and full console output. Preserve the report and full console output.
 
 ## 3. وضعیت فنی و اقدام بعدی
 
