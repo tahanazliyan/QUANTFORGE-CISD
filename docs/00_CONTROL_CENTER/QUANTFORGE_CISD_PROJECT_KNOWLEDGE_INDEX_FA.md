@@ -1,0 +1,109 @@
+# QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
+
+- Document ID: QF-CISD-KNOWLEDGE-INDEX-001
+- Version: 1.0.0
+- Status: ACTIVE
+- Updated: 2026-11-23
+- Branch: `assistant/direct-development`
+
+## 1. مأموریت
+
+این سند نقشه راه‌یابی به دانش پایدار پروژه است. هدف آن این نیست که محتوای اسناد دیگر را دوباره بنویسد؛ هدف این است که مشخص کند هر نوع اطلاعات کجا ثبت می‌شود، کدام سند مرجع است و هنگام انتقال بین اتاق‌های ChatGPT چگونه از گم‌شدن یا تکرار اطلاعات جلوگیری می‌شود.
+
+**قاعده پایه:** GitHub منبع حقیقت پایدار پروژه است؛ اتاق‌های گفتگو فقط محیط‌های موقت پژوهش و اجرا هستند.
+
+## 2. سلسله‌مراتب اعتبار
+
+1. تصمیم‌های صریح و اسناد normative مصوب پروژه.
+2. قراردادها، schemaها و requirements نسخه‌بندی‌شده.
+3. ماتریس traceability و invariantها.
+4. کد و تست‌های متناظر؛ کد به‌تنهایی قانون مفقود را تصویب نمی‌کند.
+5. گزارش‌های واقعی اعتبارسنجی که Commit و دامنه آزموده‌شده را مشخص می‌کنند.
+6. تاریخچه مکالمات و پیشنهادها؛ منبع بازیابی زمینه، نه مرجع مستقل تصویب.
+
+مکالمه جدید، خلاصه قدیمی یا handoff نمی‌تواند بدون بررسی، وضعیت یک قاعده یا Gate را ارتقا دهد.
+
+## 3. نقشه اسناد canonical
+
+| نوع اطلاعات | محل canonical | قاعده ثبت |
+|---|---|---|
+| معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
+| اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
+| گردش‌کار توسعه، تست، commit و Gateها | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | فرایندهای عملیاتی پایدار |
+| تعریف استراتژی و قواعد بازار | `docs/03_STRATEGY/` | هر قاعده در سند دامنه‌ای خودش؛ از تکرار در handoff پرهیز شود |
+| نیازمندی‌ها و الزامات | `docs/04_REQUIREMENTS/` | شناسه پایدار، معیار پذیرش و منبع |
+| schemaها و قراردادهای داده | `docs/04_SCHEMAS/` | ساختار و semantics رسمی هر artifact |
+| گزارش پیاده‌سازی و اعتبارسنجی | `docs/08_VALIDATION/` | Commit دقیق، فرمان، محیط، خروجی و محدودیت |
+| راهنمای اجرای محلی | `tools/local-validation/README_FA.md` و runner متناظر | دستور اجرایی واقعی و قابل تکرار |
+| بازیابی ۱۸ مکالمه تاریخی CISD | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md` | کار مستقل و در انتظار دریافت Export |
+| نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
+| وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
+| تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
+
+اگر برای یک موضوع سند canonical وجود ندارد، پیش از ساخت فایل جدید، پوشه مربوطه و اسناد موجود بررسی می‌شوند. فایل جدید فقط وقتی ایجاد می‌شود که مرز موضوعی و مالکیت اطلاعات روشن باشد.
+
+## 4. وضعیت‌های ثبت اطلاعات
+
+برای ادعاها و یافته‌های استخراج‌شده از گفتگو از وضعیت‌های زیر استفاده می‌شود:
+
+- `CONFIRMED`: با منبع معتبر و اسناد مصوب سازگار و شواهد کافی دارد.
+- `PROPOSED`: پیشنهاد یا فرضیه است و هنوز تصویب نشده.
+- `SUPERSEDED`: با تصمیم بعدی جایگزین شده؛ برای ردیابی تاریخی حفظ می‌شود.
+- `OPEN`: حل‌نشده یا فاقد اطلاعات کافی.
+- `CONFLICT`: منابع یا تصمیم‌ها ناسازگارند و باید حل تعارض شوند.
+
+وضعیت‌های چرخه مهندسی مانند `IMPLEMENTED` و `VALIDATED` جدا از وضعیت اعتبار یک ادعای پژوهشی هستند. ثبت یک قانون در متن به معنی پیاده‌سازی یا عبور از تست نیست.
+
+## 5. قواعد جلوگیری از تکرار
+
+1. هر قاعده، تصمیم یا قرارداد فقط یک محل canonical دارد.
+2. README، Knowledge Index و Handoff فقط خلاصه مدیریتی و لینک می‌دهند؛ متن کامل قاعده را کپی نمی‌کنند.
+3. Handoff وضعیت فعلی و اقدام بعدی را ثبت می‌کند، نه تاریخچه کامل پروژه را.
+4. Handoff Log فقط عنوان اتاق، تاریخ، commit، اسناد تغییرکرده و مقصد بعدی را ثبت می‌کند.
+5. اگر یک موضوع در چند اتاق ادامه یافت، شناسه موضوع/تصمیم حفظ می‌شود؛ فایل جدید برای همان محتوا ساخته نمی‌شود.
+6. اصلاح یک تصمیم، سند canonical را به‌روزرسانی می‌کند و در صورت نیاز سابقه قبلی را با برچسب SUPERSEDED نگه می‌دارد.
+7. قبل از ایجاد هر فایل، نام، موضوع و محتوای اسناد موجود بررسی می‌شود.
+8. محتوای خام مکالمه در چند سند کپی نمی‌شود؛ فقط گزاره‌های پالایش‌شده با منبع مکالمه و پیام/زمان ثبت می‌شوند.
+
+## 6. پروتکل شروع و پایان هر اتاق
+
+### شروع اتاق جدید
+
+1. این Index را بخوان.
+2. Current Session Handoff را بخوان.
+3. HEAD واقعی شاخه `assistant/direct-development` را از GitHub بررسی کن.
+4. وضعیت آخرین گزارش محلی را از handoff و سند validation بخوان؛ planned را executed فرض نکن.
+5. فقط یک work package فعال را ادامه بده.
+
+### پایان اتاق / انتقال به اتاق بعدی
+
+1. یافته‌های تأییدشده را در سند canonical مربوط ثبت کن.
+2. Current Session Handoff را با HEAD جدید، وضعیت واقعی تست‌ها، blockers و next action جایگزین کن.
+3. یک ردیف metadata به Session Handoff Log اضافه کن.
+4. لینک سه سند continuity و دستور شروع را در پیام پایانی به کاربر بده.
+5. هیچ داده محرمانه یا خام غیرضروری را در GitHub ثبت نکن.
+
+انتقال می‌تواند پیش از رسیدن به حد نهایی context انجام شود؛ شماره اتاق‌ها صرفاً نام‌گذاری است و milestone فنی محسوب نمی‌شود.
+
+## 7. مرز امنیت اطلاعات
+
+این مخزن برای دانش مهندسی پروژه است، نه مخزن اسرار یا آرشیو کامل زندگی شخصی.
+
+**هرگز ثبت نشود:** رمز عبور، API key، access token، private key، recovery code، session cookie، شناسه حساب شخصی، داده پرداخت یا اطلاعات شخصی نامرتبط.
+
+آرشیو کامل Export و فایل خام مکالمات محلی و خصوصی باقی می‌مانند. فقط یافته‌های مرتبط با پروژه پس از پالایش و بررسی در GitHub ثبت می‌شوند.
+
+## 8. وضعیت اولیه
+
+- Active branch: `assistant/direct-development`
+- Remote HEAD هنگام ایجاد این سند: `426c392af412f1d5a48497b8e40a7dfdcd426703`
+- Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
+- Expected next room: «ادامه تحقیق استراتژی CISD (3)»
+- Historical Export: requested; archive not yet received.
+- Estimated room for historical archive analysis: room 6, subject to actual context and progress.
+- Active technical work package: RP-01 Phase 5B6 Increment 2 local validation.
+- Current local validation status: NOT EXECUTED in the current handoff; previous attempt failed before the runner started because the local script path was not found by PowerShell.
+
+---
+
+این سند صرفاً فهرست و سیاست نگهداری دانش است و جایگزین هیچ سند normative یا گزارش اعتبارسنجی نمی‌شود.

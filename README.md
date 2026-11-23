@@ -88,7 +88,7 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 - Commitها تا checkpoint اعتبارسنجی محلی به‌صورت تجمیعی نگه داشته شوند.
 - یک گزارش کامل و یک handoff دقیق جایگزین کپی‌کردن پراکنده خروجی‌ها شود.
 
-## اسناد مرجع
+## تداوم دانش و انتقال بین اتاق‌های گفتگو\n\nبرای جلوگیری از گم‌شدن تصمیم‌ها یا تکرار پژوهش هنگام انتقال بین اتاق‌های ChatGPT، این سه سند عملیاتی را ببینید:\n\n- [Project Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) — نقشه اسناد مرجع و قواعد جلوگیری از تکرار.\n- [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) — وضعیت جاری و اقدام بعدی؛ در هر انتقال به‌روزرسانی می‌شود.\n- [Session Handoff Log](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md) — تاریخچه فشرده انتقال‌ها، بدون کپی محتوای اسناد.\n\n## اسناد مرجع
 
 | سند | کاربرد |
 |---|---|

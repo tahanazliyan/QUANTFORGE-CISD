@@ -191,3 +191,41 @@ Hermes has been discontinued and is outside the active QUANTFORGE-CISD scope.
 - Hermes-related helper scripts are retired and must not be recreated as project dependencies.
 - Durable handoff, decisions, roadmap and validation state belong in this repository.
 - General lessons about traceability, evidence provenance, checklists, versioning and controlled change remain applicable only where represented by active governance documents.
+
+
+## 13. Chat-room continuity, project knowledge index and deduplication
+
+ChatGPT conversation rooms are temporary workspaces, not independent sources of truth. Moving to a new room must not reset project decisions, repeat completed research, or create parallel copies of specifications.
+
+The following repository records form the continuity layer:
+
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`: canonical document map, authority rules, classification and deduplication policy.
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`: the single rolling operational handoff. Update it before a planned room transition and after material progress.
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md`: append-only, concise index of room transitions and handoff revisions. It points to canonical records and does not repeat their contents.
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md`: separate pending task for recovering the 18 historical CISD conversations from the user's ChatGPT export.
+
+### Required transition protocol
+
+1. Before ending a substantial room or moving to its successor, inspect the current branch HEAD and the latest validation report.
+2. Update the affected canonical domain document(s) first. A strategy definition belongs in the strategy specification; a schema rule belongs in its schema/contract; a test result belongs in validation evidence. Do not place full domain content in a chat summary.
+3. Update the rolling Current Session Handoff with the exact remote HEAD, known local-validation state, active work package, completed work, open blockers, next command and explicit scope limitations.
+4. Append one short metadata entry to the Session Handoff Log: room label, date, handoff revision/commit, canonical documents touched and next room. Do not copy the handoff body into the log.
+5. The first action in the successor room is to read the Knowledge Index and Current Session Handoff, inspect the live GitHub branch HEAD, then continue from the recorded next action. Do not assume the previous room's planned actions were executed.
+6. The room number is a navigation aid, not a technical milestone. If context lasts longer or shorter than expected, transition when necessary; the planned historical-export analysis room is an estimate, not a hard dependency.
+7. At the start and end of each room, check for duplicate claims and reconcile status changes in the canonical source. Preserve superseded decisions as traceable history rather than silently deleting or repeating them.
+
+### Information classification and security
+
+- Store durable project knowledge, technical decisions, evidence references, test outcomes and non-secret operational handoff details.
+- Never commit passwords, API keys, access tokens, private keys, recovery codes, session cookies, personal account identifiers, or unrelated sensitive personal information.
+- Raw ChatGPT export archives and raw conversation dumps remain local/private unless the owner explicitly chooses a secure handling method. The repository receives only reviewed, project-relevant findings and provenance references.
+- If a conversation contains a credential or secret, redact it from all handoff and canonical documents; do not preserve it merely for continuity.
+
+### Single-source and duplication rules
+
+- Each fact or rule has one canonical home. Other documents link to it and summarize only what their audience needs.
+- The Knowledge Index is a directory, not a second specification.
+- The Current Session Handoff is a temporary operational snapshot, not a second roadmap or decision ledger.
+- The Session Handoff Log is an append-only navigation/audit trail, not a transcript.
+- Chat-derived claims remain PROPOSED/OPEN/CONFLICT until reconciled with approved sources and evidence. A chat statement alone does not promote a rule to DECIDED or VALIDATED.
+- When a fact changes, update its canonical home and the affected status/pointer; do not create a competing "latest" copy.
