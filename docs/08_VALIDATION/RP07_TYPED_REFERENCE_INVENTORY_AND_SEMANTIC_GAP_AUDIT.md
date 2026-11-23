@@ -182,13 +182,81 @@ The current resolver has exact typed-event resolution by event family, record ID
 
 **Disposition:** PARTIAL INVENTORY. The next generic-reference pass must enumerate every schema property/consumer pair, confirm its exact resolver path and lineage rule, and add tests only where an approved contract supplies semantics. No generic fallback or inferred hash recipe is allowed.
 
+
+### 3.1 Provenance schema consumer inventory
+
+The current RP07_EVIDENCE_ARTIFACTS.schema.json defines $defs/Provenance with:
+
+- required authority_name and source_reference;
+- optional authority_evidence_ref, publication_time, acquired_at, and publisher_version;
+- authority_evidence_ref is only an Identifier, not a typed/hash-bearing evidence reference.
+
+The exact schema consumers are:
+
+| Consumer path | Meaning / current boundary |
+|---|---|
+| RegistryArtifactBase.provenance | Common provenance for Calendar, Instrument Specification and Policy registry artifacts. |
+| SourceCapabilityProfile.approval_provenance | Approval provenance for a source capability profile. |
+| DatasetManifest.provenance | Producer, creation context, source publication/acquisition and authority evidence for a dataset manifest. |
+
+Phase 5A-2a requires registry provenance to cover issuer/source, publication/version, acquisition and authority evidence. It separately requires provenance for the market schedule/publisher and for timezone database provenance. Phase 5A-2b requires Dataset Manifest provenance and explicitly states that content integrity does not prove publisher authority.
+
+The inspected generic resolver has no consumer-specific resolution path for Provenance.authority_evidence_ref. It therefore does not establish:
+- which immutable record family is the authority target;
+- the exact target identity/version and content-hash recipe;
+- issuer-to-authority binding or delegation;
+- signature/authentication verification, key identity or revocation semantics;
+- publication/receipt availability and evaluation-cutoff eligibility.
+
+**Disposition:** OPEN / opaque authority identifier. Preserve it as unresolved evidence metadata; do not silently reinterpret it as SourceEvidenceReference, RegistryArtifactReference, RecordReference or a cryptographic signature object.
+
+### 4.1 Calendar closure field-by-field inventory
+
+The schema has three distinct paths with different structural roles:
+
+| Schema path | Structural rule | Contract role | Resolver status |
+|---|---|---|---|
+| CalendarArtifactBody.scheduled_closures[].provenance_ref | Required Identifier within each CalendarClosure. | Provenance pointer attached to a calendar closure record. | No typed target, version/hash or authority resolution contract. |
+| CalendarArtifactBody.exceptional_closure_evidence_refs[] | Optional array of Identifier values. | Calendar-level references for exceptional closure evidence. | No target family, exact identity tuple, hash or applicability resolver. |
+| CoverageLedger.non_trading_intervals[].closure_evidence_ref | Required only when disposition is EVIDENCED_EXCEPTIONAL_CLOSURE; prohibited for SCHEDULED_CLOSURE. | Exact evidence pointer for a particular non-trading interval. | No contract mapping this pointer to the calendar-level list or to an immutable evidence target. |
+
+These fields MUST NOT be collapsed into one interchangeable reference type. In particular:
+- CalendarClosure.provenance_ref is not proven to be the same thing as an exceptional-closure evidence record.
+- Membership in exceptional_closure_evidence_refs does not by itself bind a particular ledger interval.
+- A NonTradingInterval.closure_evidence_ref string does not prove authority, exact effective interval, timezone/calendar applicability or point-in-time availability.
+- Scheduled closures and evidenced exceptional closures remain distinct dispositions; a source-data gap cannot be promoted to a closure.
+
+Phase 5A-2a requires authoritative support for exceptional closures and provenance/effective dates for exceptions. Phase 5A-2b requires an exact resolvable evidence reference and applicability interval, and states that unresolved intervals block the affected scope.
+
+**Disposition:** OPEN. Before implementation, a normative contract must define (a) target family and immutable identity, (b) evidence content/hash recipe, (c) issuing authority and authenticity/verification basis, (d) calendar/instrument/feed/timezone applicability, (e) effective interval and boundary convention, and (f) publication/receipt/availability and cutoff semantics. It must also explicitly define whether and how the three paths relate; no implicit equality or list-membership inference is permitted.
+
+### 5.1 Generic consumer-to-resolver inventory (current inspected schema)
+
+| Reference family | Exact schema consumer(s) | Current resolver path | Constraints / disposition |
+|---|---|---|---|
+| RecordReference | ValidationContextRequest.replay_manifest_ref; ValidationContext.replay_manifest_ref; DatasetManifest.correction_set_refs[] | Replay is resolved as a typed domain event in the Context dataset lineage; correction-set entries are constrained to SOURCE_CORRECTION and resolved in the declared parent/input lineage. | Not a universal family-agnostic fallback. Unsupported correction record types are rejected; duplicate refs, missing parent lineage, feed mismatch, receipt/availability and cutoff failures are reported. |
+| DomainEventReference | Only through ContextComponentReference.oneOf | Context component dispatch resolves by exact event family + record ID + dataset lineage; ambiguous lineage-free resolution fails. | Keep exact event-family and lineage checks. No generic event-ID-only acceptance. |
+| RP06EventReference | ValidationContext.rp06_evidence_refs[] | Exact RP-06 event-ID resolution with declared dataset lineage; availability must be known and no later than Context cutoff. | Separate from ordinary DomainEventReference resolution; RP-06 dependency closure semantics remain the RP-06 specialist's responsibility. |
+| ContextComponentReference | ComponentResolution.resolved_ref | Dispatched by exact typed shape to registry, policy, manifest, revision index, coverage ledger, source profile, content-addressed evidence, domain event or contract resolution. | Unsupported typed shapes fail closed. A RESOLVED component must carry a typed target that re-resolves; non-RESOLVED components cannot claim one. |
+| SynchronizationRecordReference | SourceAdmissionAssessment.synchronization_assessment_ref | resolve_unhashed_record_reference requires exactly one record for the declared family/ID, followed by feed/instrument/timeframe/index/scope/readiness checks. | This is a dedicated exact-unique record path, not permission to use unhashed references as a generic substitute for typed/hash-bearing refs. |
+| Content-addressed typed references | Context component references and dedicated evidence-reference arrays | resolve_content_reference requires exact family, record ID, declared hash recipe and matching target content hash; unique match required. | Existing recipe registry is authoritative; unknown recipes/families do not receive inferred hashes. |
+| Registry / Policy / Contract / Manifest / Index / Ledger references | Dedicated fields in Context, Manifest, Replay and registry consumers | Dedicated resolvers bind exact immutable IDs/versions and required hashes; policy resolution additionally checks body identity/family. | Keep family-specific scope/effective-time checks. |
+
+Source inspection confirms that the current cross_record_resolver.py already implements several of these exact paths. The audit does not authorize replacing them with one generic resolver or broadening accepted record_type values.
+
+### 5.2 Confirmed non-resolution boundaries
+
+The current generic resolver does not resolve the opaque authority/closure identifiers listed in §§3.1 and 4.1. The existence of resolve_unhashed_record_reference does not close these gaps: its current observed consumer is the dedicated synchronization-assessment reference, where the expected record family and follow-on scope checks are known.
+
+No new implementation is justified until the relevant target grammar and authority contract are frozen.
+
 ## 6. Work package sequence
 
 1. Implement and test the dedicated RP-01 SourceCorrection endpoint validator against the existing Phase 4B / 5A-2b contracts.
 2. Keep correction provenance trust OPEN until a target-family and authority-verification contract is approved.
-3. Audit and formalize authority/provenance evidence references without conflating integrity with issuer authenticity.
-4. Audit CalendarClosure, exceptional-closure and NonTradingInterval evidence references and freeze their target/hash/time semantics.
-5. Complete the generic RecordReference / DomainEventReference / RP06EventReference consumer-to-resolver matrix.
+3. Freeze a source-neutral authority-evidence target/verification contract for the three Provenance consumers before implementing a resolver.
+4. Freeze the distinct CalendarClosure, exceptional-closure-list and NonTradingInterval evidence relationships, including target/hash/authority/scope/effective-time/cutoff semantics.
+5. Complete and maintain the consumer-to-resolver matrix; preserve existing exact lineage-specific resolver paths and fail-closed unsupported references.
 
 ## 7. Evidence and limitations
 
