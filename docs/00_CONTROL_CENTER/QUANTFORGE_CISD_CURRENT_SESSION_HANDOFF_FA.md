@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.3
+- Version: 1.3.4
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -9,7 +9,7 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
-- Latest verified remote branch HEAD before the typed-reference audit documentation checkpoint: `a080504fa369ff054ae8111703d0a919c470d2b5`.
+- Remote branch HEAD verified at the start of this documentation increment: `eb5fdddf411643c2eeb01289b3c903ddd28590d8` (parent of this increment; verify the live ref for the resulting HEAD).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
@@ -150,6 +150,15 @@ Read-only source inspection on branch assistant/direct-development confirms:
 
 
 
+### Additional schema and contract cross-check — authority/approval and timezone provenance
+
+- The same generic `$defs/Provenance` object is used by `RegistryArtifactBase.provenance`, `SourceCapabilityProfile.approval_provenance` and `DatasetManifest.provenance`; the roles are not semantically interchangeable.
+- Phase 5A-2a requires authority/approval provenance for registry Policy artifacts. Phase 5A-2c requires an approval-provenance object on SourceCapabilityProfile, but its own implementation sequence still lists the immutable profile grammar and approval provenance as work to be defined. The schema's shared Provenance object requires only `authority_name` and `source_reference`; `authority_evidence_ref` is optional and opaque.
+- Source finality classes do not authenticate the profile approver or prove external publisher authority. The project-internal Technical Decision Authority delegation is not an external publisher credential.
+- CalendarTimezone pins timezone database release and artifact hash, but the inspected schema does not carry explicit timezone-database publisher/acquisition provenance. A hash establishes byte identity, not publisher authenticity. Whether a separate evidence record supplies that provenance remains unspecified.
+- CalendarSessionWindow local endpoints have a strict HH:MM grammar and [open,close) convention; CalendarClosure local_start/local_end are generic Identifiers, while NonTradingInterval endpoints are UTC timestamps. No deterministic local-to-UTC closure derivation is frozen.
+- See audit §§3.3–3.4 and 4.3. All these items remain OPEN; no resolver or new target family was implemented.
+
 ### Additional schema findings
 
 - The inspected 70-definition RP-07 evidence-artifact schema contains no dedicated AuthorityEvidence record family. SourceEvidenceReference excludes an external issuer-authority proof; no existing target family is approved for Provenance.authority_evidence_ref.
@@ -186,8 +195,8 @@ Recommended design: first define a weighted, evidence-backed gate model for stag
 
 1. SourceCorrection endpoint semantics: resolve دقیق Original/Corrected Revision، تطبیق logical key/source lineage و تطبیق Hashها؛ در RP-01 specialist validator.
 2. Correction provenance trust: target family و authority/admission grammar برای `correction_provenance.provenance_reference` هنوز تعریف نشده است.
-3. `Provenance.authority_evidence_ref` و `CalendarClosure.provenance_ref` فاقد target-family/hash/authority-verification contract هستند.
-4. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` فاقد قرارداد target/hash/time هستند.
+3. `Provenance.authority_evidence_ref` و `CalendarClosure.provenance_ref` فاقد target-family/hash/authority-verification contract هستند؛ approval semantics مربوط به SourceCapabilityProfile و Policy provenance نیز هنوز کامل نیست.
+4. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` فاقد قرارداد target/hash/time هستند؛ CalendarClosure local-time grammar و timezone-database publisher provenance نیز بازند.
 5. Generic RecordReference و خانواده‌های باقی‌مانده replay/event هنوز نیازمند ماتریس کامل consumer-to-resolver هستند.
 
 ### RP-01 SourceCorrection specialist — IMPLEMENTED / WINDOWS VALIDATED 63/63
@@ -236,7 +245,7 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
 5. Read `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` and the Phase 4B / 5A-2b / 5B4 contracts.
-6. Continue formalization of the unresolved provenance-authority and calendar exceptional-closure target contracts; do not implement a resolver until identity, authority, hash, scope and cutoff semantics are frozen. Separately design the evidence-backed weighted progress model for the README without publishing an ungrounded percentage.
+7. Continue formalization of the shared Provenance consumers, SourceCapabilityProfile approval semantics, timezone-database provenance and CalendarClosure local-time/effective-interval grammar; do not implement a resolver until identity, authority, hash, scope, temporal applicability and cutoff semantics are frozen. Then define the evidence-backed weighted progress model for the README without publishing an ungrounded percentage.
 
 ## 7. Mandatory per-response continuity
 

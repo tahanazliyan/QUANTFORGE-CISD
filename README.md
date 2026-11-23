@@ -60,7 +60,7 @@
 | RP-01 SourceCorrection Specialist | 20/20 تست محلی موفق |
 | RP-01 Aggregate | **63/63** روی Commit a9ddd3835c72bdeb883ba65b453e9a3f6af5456b؛ Safe Sync برابر SYNCED و Working Tree برابر CLEAN طبق گزارش مالک |
 | RP-01 remaining semantic work | Source Admission policy-body interpretation، provenance authority، provider finality/receipt، calendar/coverage semantics و کامل‌بودن Context همچنان باز هستند |
-| Typed Reference Audit | Provenance و سه مسیر Calendar Closure تفکیک شده‌اند؛ authority/closure target grammar و resolver contract هنوز OPEN |
+| Typed Reference Audit | سه مصرف‌کننده Provenance، approval provenance پروفایل منبع، timezone-data provenance و سه مسیر Calendar Closure تفکیک شده‌اند؛ target/authority/hash/time grammar و resolver contract همچنان OPEN |
 | Source Provider / Feed / Broker | هنوز انتخاب نشده |
 | MT5 Adapter / EA / Strategy Tester | هنوز شروع یا تأیید نشده |
 | AutoTrading / Live | غیرفعال و بدون مجوز |
@@ -73,10 +73,11 @@
 
 ادامه ممیزی Typed Reference در دو مسیر وابسته:
 
-1. formalization قرارداد target و authority برای Provenance.authority_evidence_ref؛
-2. formalization رابطه و semantics سه مسیر Calendar Closure؛
-3. تکمیل consumer-to-resolver matrix بدون گسترش fallback عمومی؛
-4. تعریف مدل وزنی و شواهد‌محور پیشرفت مراحل A تا H، پیش از انتشار درصد کل.
+1. formalization قرارداد authority/approval برای سه مصرف‌کننده Provenance، به‌ویژه SourceCapabilityProfile؛
+2. تعیین اینکه provenance مستقل publisher/acquisition برای timezone database چگونه اثبات و resolve می‌شود؛
+3. formalization رابطه سه مسیر Calendar Closure و grammar زمان محلی، DST و تبدیل قطعی به UTC؛
+4. تکمیل consumer-to-resolver matrix بدون گسترش fallback عمومی؛
+5. تعریف مدل وزنی و شواهد‌محور پیشرفت مراحل A تا H، پیش از انتشار درصد کل.
 
 تا زمان تصویب target grammar و قراردادهای Authority/Closure، پیاده‌سازی Resolver جدید ممنوع است.
 

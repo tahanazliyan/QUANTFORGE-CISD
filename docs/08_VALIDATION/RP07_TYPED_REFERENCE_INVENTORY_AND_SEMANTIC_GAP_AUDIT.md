@@ -157,6 +157,32 @@ Phase 5A-2a requires registry provenance to represent issuer/source references, 
 
 **Disposition:** OPEN. A content hash of the containing artifact binds the declared provenance fields but does not prove the external publisher's authority. No target family or cryptographic trust mechanism is inferred.
 
+### 3.3 Cross-contract approval/provenance inventory
+
+The same generic `$defs/Provenance` object is reused across three materially different roles; the role-specific contracts do not yet provide a separate approval-evidence grammar:
+
+| Consumer | Normative source | What is established | What remains unspecified |
+|---|---|---|---|
+| `RegistryArtifactBase.provenance` | Phase 5A-2a §§3, 4 and 6 | Registry artifact provenance must carry issuer/source, publication/version, acquisition details and authority evidence; Policy artifacts explicitly require authority/approval provenance. | Authority target family, issuer/delegation binding, authenticated approval identity, verification procedure and point-in-time authority validity. |
+| `SourceCapabilityProfile.approval_provenance` | Phase 5A-2c §§3, 5 and 13 | The schema requires an approval-provenance object; source capability profiles declare feed/adapter/scope/finality/receipt/revision/synchronization capabilities. Phase 5A-2c lists defining the immutable profile grammar and approval provenance as a future contract step. | The approval grammar is not frozen. The shared Provenance object does not identify an approver credential, approval record family, signature, trust root, delegation chain, revocation state or effective approval interval. |
+| `DatasetManifest.provenance` | Phase 5A-2b §§3, 8 and 12 | Manifest provenance records producer/creation context, source publication/acquisition references and authority evidence; the contract explicitly says content integrity does not prove publisher authority. | Independent evidence that the named producer/publisher was authorized for the declared source, dataset and time scope. |
+
+The schema requires only `authority_name` and `source_reference` inside Provenance. `authority_evidence_ref` is optional and remains an opaque Identifier. Requiring the outer `approval_provenance` object on SourceCapabilityProfile does not make its inner authority proof resolvable or authentic.
+
+The Phase 5A-2c finality classes (`PROVIDER_EXPLICIT_FINALITY`, `APPROVED_ADAPTER_RULE`, `UNPROVEN`, `CONFLICTED`) classify the strength/status of source-finality evidence. They do not themselves authenticate who approved a Source Capability Profile or establish that the provider is entitled to issue the asserted data. Source finality, acquisition receipt and publisher/approver authority remain separate proof dimensions.
+
+The project-internal Technical Decision Authority policy delegates technical design/implementation decisions to the project technical lead. That internal delegation is not an external provider, calendar publisher or timezone-data publisher credential and cannot satisfy any of the three provenance consumers.
+
+**Disposition:** OPEN. Preserve one shared provenance data structure for now, but do not infer a universal approval object or implement verification from its current fields. A future source-neutral contract must explicitly define role-specific subject/scope and authority binding while retaining distinct consumer semantics.
+
+### 3.4 Timezone database identity versus provenance
+
+The `CalendarTimezone` schema pins `iana_timezone`, `tzdb_release`, `tzdb_artifact_hash`, resolver identity/version and ambiguous/nonexistent local-time rules. Phase 5A-2a also requires the market schedule and its publisher/authority to have provenance separate from the timezone rule set.
+
+The inspected `CalendarTimezone` object has no explicit source/publisher/acquisition-provenance reference for the timezone database artifact. Its cryptographic hash identifies the pinned bytes; by itself it does not establish who published those bytes, how they were acquired, or whether the publisher/source was authoritative. The inspected contract does not fully specify whether this provenance is supplied by a separate evidence record or by another governed artifact.
+
+**Disposition:** OPEN / contract clarification required. Do not conflate timezone-data byte identity with timezone-data publisher authenticity, and do not reuse market-calendar publisher provenance as timezone-database provenance without an explicit contract.
+
 ## 4. Calendar and non-trading closure evidence
 
 The schema currently exposes three distinct identifier paths:
@@ -167,6 +193,14 @@ The schema currently exposes three distinct identifier paths:
 The Phase 5A-2a contract requires authoritative evidence for exceptional closures; the Phase 5A-2b contract distinguishes scheduled closures from evidenced exceptional closures and unresolved non-trading intervals. Neither contract, as currently frozen, defines an exact target-family/hash contract connecting these three fields.
 
 **Disposition:** OPEN. Do not assume the three fields share one target family or that a generic record ID alone proves a closure. A future contract must define target identity, source authority, effective interval, timezone/calendar scope, evidence hash and cutoff semantics before resolver implementation.
+
+### 4.3 Calendar closure time grammar cross-check
+
+The schema already gives `CalendarSessionWindow.local_open` and `local_close` a strict `HH:MM` grammar and fixes their boundary convention to `[open,close)`. By contrast, `CalendarClosure.local_start` and `local_end` remain generic `Identifier` values. `NonTradingInterval.interval_start` and `interval_end` are canonical UTC timestamps.
+
+These three representations are not self-bridging. The current contract/schema does not define how a closure endpoint is encoded as a local date plus wall-clock time, how it binds to the containing CalendarTimezone, how ambiguous/nonexistent DST endpoints are resolved, or how the exact UTC interval is derived and compared with a CoverageLedger interval. The session-window `HH:MM` grammar cannot simply be copied to closure endpoints because closures may span dates.
+
+**Disposition:** OPEN. The calendar contract must define a date-aware local endpoint grammar, timezone binding, DST fold/gap policy, interval boundaries and deterministic UTC derivation before closure resolution is implemented. Do not parse the current Identifier values heuristically.
 
 ## 5. Generic, domain-event and RP-06 references — initial map
 
@@ -279,8 +313,8 @@ No new implementation is justified until the relevant target grammar and authori
 
 1. Implement and test the dedicated RP-01 SourceCorrection endpoint validator against the existing Phase 4B / 5A-2b contracts.
 2. Keep correction provenance trust OPEN until a target-family and authority-verification contract is approved.
-3. Freeze a source-neutral authority-evidence target/verification contract for the three Provenance consumers before implementing a resolver.
-4. Freeze the distinct CalendarClosure, exceptional-closure-list and NonTradingInterval evidence relationships, including target/hash/authority/scope/effective-time/cutoff semantics.
+3. Freeze a source-neutral authority-evidence target/verification contract for the three Provenance consumers; explicitly resolve SourceCapabilityProfile approval semantics and timezone-database publisher provenance before implementing a resolver.
+4. Freeze the distinct CalendarClosure, exceptional-closure-list and NonTradingInterval evidence relationships, including target/hash/authority/scope/effective-time/cutoff semantics; separately freeze CalendarClosure local-time grammar and UTC applicability derivation.
 5. Complete and maintain the consumer-to-resolver matrix; preserve existing exact lineage-specific resolver paths and fail-closed unsupported references.
 
 ## 7. Evidence and limitations
