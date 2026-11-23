@@ -1,131 +1,109 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
-- Branch: `assistant/direct-development`
-- Remote HEAD at handoff creation: `426c392af412f1d5a48497b8e40a7dfdcd426703`
-- Continuity-system commit created from that baseline: `6cfaca4be3642ce894b450633eeb6ad214efcdc2`
-
-## 1. هدف این فایل
-
-این فایل snapshot عملیاتی و قابل جایگزینی برای انتقال بین اتاق‌های ChatGPT است. این فایل منبع اصلی تعریف استراتژی، schema، تصمیم یا معماری نیست؛ برای جزئیات به اسناد canonical ارجاع بده.
-
-## 2. موقعیت گفتگو و برنامه انتقال
-
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
-- Further rooms may be (4), (5), and beyond if required.
-- Historical ChatGPT Export analysis is tentatively expected around room (6), but this is an estimate—not a deadline or dependency.
-- The project must continue on the current roadmap while the Export is being prepared.
-
-## 3. Current repository state
-
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Remote HEAD verified: `426c392af412f1d5a48497b8e40a7dfdcd426703`
-- Main: protected; do not modify or merge without explicit owner authorization.
-- Local Windows working-tree state: UNKNOWN until safe sync is run.
-- Hermes: discontinued; no active dependency or control documents.
+- Last verified remote/local-synced HEAD: `70f26ba3570b3cada311721eca36e5883aa79fbc`
+- Local working tree at reported sync: CLEAN
+- Last safe sync: `SYNCED`, no pending changes, branch already up to date.
 
-## 4. Active work package
+## 1. هدف و مرجعیت
 
-**RP-01 — RP-07 Phase 5B6 Increment 2: Evidence Integrity & Typed Linking**
+این فایل snapshot عملیاتی قابل جایگزینی است؛ منبع تعریف استراتژی، schema یا معماری نیست. هر اتاق جدید ابتدا باید سند `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را بخواند و سپس BOOT SEQUENCE را اجرا کند.
 
-Canonical implementation description:
+## 2. آخرین رخداد معتبر — RP-01 Phase 5B6 Increment 2
+
+- Result: `RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED`
+- GeneratedAt: `2026-11-23T06:26:57.5122494Z`
+- Tested branch: `assistant/direct-development`
+- Tested commit: `70f26ba3570b3cada311721eca36e5883aa79fbc`
+- Repository sync: `SYNCED`
+- Working tree: `CLEAN`
+- Python runtime: `3.14.7`
+- PowerShell: `7.7.0`
+- `test_rp01_source_swing.py`: 27/27 passed
+- `test_rp01_evidence_integrity.py`: 14/14 passed
+- Total: **41/41 passed**
+- Both test suite exit codes: 0
+- Report final marker: `RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED`
+
+### Validated scope
+
+- RP-01 source-admission preflight;
+- seven-candle Swing geometry;
+- exact raw-payload byte hashing;
+- existing content-hash recipes;
+- implemented typed-link and selected cross-record scope checks.
+
+### Explicit limitations
+
+این گزارش موارد زیر را تأیید نمی‌کند:
+- SOURCE_ADMISSION policy-body interpretation؛
+- complete Validation Context resolution؛
+- provider finality proof؛
+- EA compilation یا MT5 adapter؛
+- Strategy Tester، AutoTrading یا live-trading authorization.
+
+Increment 2 اکنون در دامنه فوق `VALIDATED` است؛ این وضعیت به سایر دامنه‌ها یا GAPها تعمیم داده نمی‌شود.
+
+## 3. وضعیت فنی و اقدام بعدی
+
+Increment 2 پس از عبور از تست‌های Windows وارد مرحله review می‌شود.
+
+**Next action:**
+1. بازبینی کد `rp01_evidence_integrity.py`، suite مربوط و قراردادهای schema مرتبط در برابر specification مصوب.
+2. تهیه inventory از typed reference familyهایی که هنوز پیاده‌سازی نشده‌اند یا پوشش کامل ندارند.
+3. تفکیک مواردی که semantics دقیق آن‌ها در schema/contract مصوب است از موارد مبهم یا فاقد قرارداد.
+4. تعریف بسته بعدی فقط برای مواردی که قرارداد آن‌ها کافی و قابل آزمون است؛ ابهام‌ها به‌صورت OPEN/GAP باقی بمانند.
+5. SOURCE_ADMISSION policy-body formalization را به‌عنوان کار مستقل و بدون اختراع grammar دنبال کن.
+
+مرجع implementation specification:
 `docs/08_VALIDATION/RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md`
 
-Expected local suites:
-- `test_rp01_source_swing.py`: 27 tests
-- `test_rp01_evidence_integrity.py`: 14 tests
-- Total expected: 41 tests
+هیچ مرحله بعدی به‌صورت خودکار مجاز به ساخت Policy Interpreter، انتخاب Provider یا آغاز EA نیست.
 
-Expected marker:
-`RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED`
+## 4. وضعیت پایدار پروژه
 
-### Latest local attempt
+- Active branch: `assistant/direct-development`
+- Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
+- Local Windows sync و 41/41 test checkpoint در گزارش بالا موفق‌اند.
+- Hermes: discontinued؛ خارج از معماری و گردش‌کار فعال.
+- No provider/feed or broker selected.
+- GAP-01 through GAP-12 remain OPEN unless separately closed with evidence.
+- No approved provider-specific finality grammar or capability profile.
+- No MT5 acquisition adapter, EA, Strategy Tester, AutoTrading or live-trading authorization.
 
-The owner attempted to launch the runner, but PowerShell returned a command-not-found error. The runner did not start; therefore this is **NOT EXECUTED**, not a test failure and not a PASS.
+## 5. Historical ChatGPT export
 
-The latest runner on GitHub includes:
-- test-module existence preflight;
-- correct unittest summary-count regex;
-- expected branch and clean working-tree checks;
-- safe sync invocation;
-- report file and Clipboard output.
+- Export request submitted; archive receipt status must be rechecked from user-provided evidence.
+- Target: 18 conversations listed in `QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md`.
+- Raw export remains local/private.
+- Historical chat is discovery evidence, not normative authority.
+- No architecture change from unreviewed conversation claims.
 
-## 5. Next action — safe sync, verify path, run validation
+## 6. Required start sequence for successor room
 
-Run the following exact PowerShell 7 block. Do not append a trailing backslash to any line.
+1. Read `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md`.
+2. Read `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`.
+3. Read this Current Session Handoff.
+4. Verify live GitHub HEAD on `assistant/direct-development`.
+5. Inspect commits after `70f26ba3570b3cada311721eca36e5883aa79fbc`.
+6. Read Increment 2 specification, implementation and tests before defining next work.
+7. Continue from the next action in Section 3; do not repeat completed 41-test validation without a regression trigger.
 
-```powershell
-$ErrorActionPreference = "Stop"
-$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
-$Sync = Join-Path $Repo "tools\local-validation\Sync-Repository.ps1"
-$Runner = Join-Path $Repo "tools\local-validation\Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1"
+## 7. Mandatory per-response continuity
 
-if (-not (Test-Path -LiteralPath $Sync -PathType Leaf)) {
-    throw "Safe sync script not found: $Sync"
-}
+Every project-related assistant response must execute the PER-RESPONSE CHECKPOINT in the AI Operating Protocol:
+- detect durable changes;
+- update canonical documents where required;
+- update this handoff whenever project state changes;
+- aggregate related changes and verify the resulting Commit/HEAD;
+- append Session Handoff Log only on an actual room transition;
+- end the response with `HANDOFF_UPDATED`, `NO_PERSISTENT_CHANGE`, or `UPDATE_BLOCKED`.
 
-& $Sync
-# Sync-Repository.ps1 throws on failure; do not inspect LASTEXITCODE for a PowerShell script invocation.
-
-if (-not (Test-Path -LiteralPath $Runner -PathType Leaf)) {
-    throw "Validation runner not found after sync: $Runner"
-}
-
-& $Runner
-```
-
-The sync script refuses to overwrite a dirty local working tree. If it stops for that reason, inspect local changes; do not delete or reset them to force sync.
-
-Expected report:
-`%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07-Phase5B-RP01\RP07_Phase5B_RP01_EvidenceIntegrity_Latest.txt`
-
-Send the complete report after execution. Do not infer success from the script existing or from GitHub commit status.
-
-## 6. Historical conversation recovery — pending parallel track
-
-The user requested ChatGPT account data export and received confirmation that preparation has started.
-
-- Target conversations: 18, enumerated in `QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md`.
-- Export archive: NOT YET RECEIVED.
-- Extraction: PENDING.
-- Historical analysis: PENDING.
-- Architecture changes based solely on unrecovered history: NOT AUTHORIZED.
-
-When the ZIP arrives, extract only the 18 requested conversation IDs from `conversations.json` using PowerShell 7. Keep the full archive and raw conversations local/private. Analyze the selected conversations chronologically, build a source-linked Decision Ledger, classify claims as CONFIRMED / PROPOSED / SUPERSEDED / OPEN / CONFLICT, and reconcile them against current normative documents before changing architecture.
-
-## 7. Critical project constraints
-
-- GitHub is the durable source of truth.
-- RP-01 to RP-06 are normative market-structure workstreams; RP-07 carries evidence/schema/validation contracts.
-- Evidence integrity, source provenance, time correctness and deterministic semantics precede EA work.
-- GAP-01 through GAP-12 remain OPEN until independently evidenced closed.
-- No provider or broker selected.
-- No SOURCE_ADMISSION policy grammar may be invented; formalize exact approved grammar before interpreter implementation.
-- No MT5 acquisition adapter, EA, Strategy Tester, AutoTrading or live execution authorization yet.
-- Never claim local validation passed without the actual report and exact tested commit.
-
-## 8. Required reading at the start of the next room
-
-1. `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`
-2. This file.
-3. `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`
-4. `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`
-5. Active RP-01 Increment 2 validation specification.
-6. Latest local report, if one has been generated.
-
-Then verify current GitHub branch HEAD before acting. If it differs from the HEAD above, inspect the intervening commits and use the live repository state.
-
-## 9. Update rules
-
-At the end of each substantial room:
-- update canonical documents only where facts or decisions changed;
-- replace this handoff with the latest operational snapshot;
-- append one concise entry to `QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md`;
-- update the Knowledge Index only if canonical ownership or document map changed.
-
-Do not paste full domain specifications or repeated summaries into this handoff.
+Do not claim a handoff update unless the GitHub write and resulting branch HEAD have been verified.

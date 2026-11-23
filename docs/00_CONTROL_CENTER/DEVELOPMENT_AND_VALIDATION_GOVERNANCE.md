@@ -229,3 +229,24 @@ The following repository records form the continuity layer:
 - The Session Handoff Log is an append-only navigation/audit trail, not a transcript.
 - Chat-derived claims remain PROPOSED/OPEN/CONFLICT until reconciled with approved sources and evidence. A chat statement alone does not promote a rule to DECIDED or VALIDATED.
 - When a fact changes, update its canonical home and the affected status/pointer; do not create a competing "latest" copy.
+
+
+## 14. Mandatory per-response persistence and AI entrypoint
+
+The mandatory bootstrap and response-checkpoint protocol is defined in:
+
+- `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md`
+
+This document is the first-read entrypoint for every ChatGPT room and every assistant instance working on this repository. It defines the ordered boot sequence, repository knowledge tree, authority boundaries, and mandatory PER-RESPONSE CHECKPOINT.
+
+### Required behavior
+
+1. Every project-related assistant response must end with a continuity checkpoint; this is not limited to room transitions.
+2. When the user supplies a new report, decision, commit, defect, or other durable project fact, update its canonical document and the rolling Current Session Handoff before declaring the response complete.
+3. Aggregate related document updates into a coherent commit. Verify the new branch HEAD before reporting success.
+4. If no durable state changed, do not create a noise commit; explicitly report `NO_PERSISTENT_CHANGE`.
+5. Append to Session Handoff Log only for an actual room transition or a meaningful continuity milestone, never as a per-message transcript.
+6. If a required update cannot be completed, report `UPDATE_BLOCKED` and identify the exact unpersisted state.
+7. The successor room must begin with the entrypoint BOOT SEQUENCE and verify the live branch HEAD.
+
+The three allowed checkpoint outcomes are `HANDOFF_UPDATED`, `NO_PERSISTENT_CHANGE`, and `UPDATE_BLOCKED`. A successful status may only be reported after the GitHub commit and resulting branch HEAD are verified.

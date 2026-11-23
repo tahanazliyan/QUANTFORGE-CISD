@@ -42,6 +42,13 @@
 
 اگر برای یک موضوع سند canonical وجود ندارد، پیش از ساخت فایل جدید، پوشه مربوطه و اسناد موجود بررسی می‌شوند. فایل جدید فقط وقتی ایجاد می‌شود که مرز موضوعی و مالکیت اطلاعات روشن باشد.
 
+
+## 3.1. نقطه ورود اجباری هوش مصنوعی
+
+- `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md`: نقطه ورود همه اتاق‌ها و نسخه‌های دستیار؛ شامل BOOT SEQUENCE، معماری درختی، کنترل پایان هر پاسخ و انتقال اتاق.
+- این سند باید پیش از Knowledge Index و Handoff در هر اتاق جدید خوانده شود.
+- هر پاسخ مرتبط با پروژه باید از PER-RESPONSE CHECKPOINT عبور کند؛ جزئیات در سند نقطه ورود.
+
 ## 4. وضعیت‌های ثبت اطلاعات
 
 برای ادعاها و یافته‌های استخراج‌شده از گفتگو از وضعیت‌های زیر استفاده می‌شود:
@@ -69,11 +76,18 @@
 
 ### شروع اتاق جدید
 
-1. این Index را بخوان.
-2. Current Session Handoff را بخوان.
+1. ابتدا `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را بخوان و BOOT SEQUENCE را اجرا کن.
+2. این Index را بخوان.
+3. Current Session Handoff را بخوان.
 3. HEAD واقعی شاخه `assistant/direct-development` را از GitHub بررسی کن.
 4. وضعیت آخرین گزارش محلی را از handoff و سند validation بخوان؛ planned را executed فرض نکن.
 5. فقط یک work package فعال را ادامه بده.
+
+### پایان هر پاسخ مرتبط با پروژه
+
+1. PER-RESPONSE CHECKPOINT در سند نقطه ورود را اجرا کن.
+2. در صورت تغییر پایدار، سند canonical و Handoff را پیش از ارسال پاسخ به‌روزرسانی و Commit/HEAD را تأیید کن.
+3. اگر تغییری رخ نداده، از Commit بی‌دلیل خودداری و وضعیت `NO_PERSISTENT_CHANGE` را در پایان پاسخ اعلام کن.
 
 ### پایان اتاق / انتقال به اتاق بعدی
 
@@ -101,8 +115,8 @@
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)»
 - Historical Export: requested; archive not yet received.
 - Estimated room for historical archive analysis: room 6, subject to actual context and progress.
-- Active technical work package: RP-01 Phase 5B6 Increment 2 local validation.
-- Current local validation status: NOT EXECUTED in the current handoff; previous attempt failed before the runner started because the local script path was not found by PowerShell.
+- Active technical work package: RP-01 Phase 5B6 Increment 2 post-validation review and next-increment planning.
+- Latest local validation: PASSED, 41/41 tests, report generated 2026-11-23T06:26:57.5122494Z; see Current Session Handoff.
 
 ---
 

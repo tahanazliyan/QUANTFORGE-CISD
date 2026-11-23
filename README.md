@@ -52,14 +52,14 @@
 | Phase 5B5 C1/C2 | 11/11 آزمون End-to-End؛ فقط Qualification قطعی Fixtureها |
 | Phase 5A Traceability | 52 Invariant، 12 Evidence Gap باز، صفر Finding |
 | RP-01 Phase 5B6 Increment 1 | 27/27 تست محلی موفق روی Commit 540459e |
-| RP-01 Phase 5B6 Increment 2 | کد و 14 تست نوشته شده؛ Windows validation pending |
+| RP-01 Phase 5B6 Increment 2 | 41/41 تست تجمیعی محلی موفق؛ scope محدود به integrity و typed-linkهای پیاده‌سازی‌شده |
 | RP-01 Increment 2 checkpoint | 41 تست مورد انتظار در مجموع |
 | Source Provider / Broker | هنوز انتخاب نشده |
 | MT5 Adapter / EA / Strategy Tester | هنوز شروع یا تأیید نشده |
 | AutoTrading / Live | غیرفعال و بدون مجوز |
 
 **Remote HEAD مشاهده‌شده در شاخه توسعه:**  
-6cfaca4be3642ce894b450633eeb6ad214efcdc2
+70f26ba3570b3cada311721eca36e5883aa79fbc (پیش از بسته مستندسازی پروتکل عملیاتی جدید؛ SHA نهایی پس از Commit جدید در Handoff ثبت می‌شود.)
 
 این SHA وضعیت Remote GitHub در زمان آخرین بررسی را مشخص می‌کند؛ وضعیت Working Tree محلی فقط با اجرای Sync و بررسی Git روی Windows قابل تأیید است.
 
@@ -87,6 +87,12 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 - authored به معنی tested نیست؛ committed به معنی validated نیست.
 - Commitها تا checkpoint اعتبارسنجی محلی به‌صورت تجمیعی نگه داشته شوند.
 - یک گزارش کامل و یک handoff دقیق جایگزین کپی‌کردن پراکنده خروجی‌ها شود.
+
+## نقطه ورود و پروتکل عملیاتی هوش مصنوعی
+
+**شروع اجباری هر اتاق جدید:** [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md)
+
+این سند ترتیب راه‌اندازی، معماری درختی دانش، مرز اختیار و کنترل اجباری پایان هر پاسخ پروژه را تعریف می‌کند.
 
 ## تداوم دانش و انتقال بین اتاق‌های گفتگو\n\nبرای جلوگیری از گم‌شدن تصمیم‌ها یا تکرار پژوهش هنگام انتقال بین اتاق‌های ChatGPT، این سه سند عملیاتی را ببینید:\n\n- [Project Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) — نقشه اسناد مرجع و قواعد جلوگیری از تکرار.\n- [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) — وضعیت جاری و اقدام بعدی؛ در هر انتقال به‌روزرسانی می‌شود.\n- [Session Handoff Log](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md) — تاریخچه فشرده انتقال‌ها، بدون کپی محتوای اسناد.\n\n## اسناد مرجع
 

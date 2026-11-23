@@ -26,3 +26,12 @@
   - `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`
   - `QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`
   - `QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md`
+
+
+### 2026-11-23 — Progress checkpoint in «ادامه تحقیق استراتژی CISD (2)»
+
+- User-provided Windows report confirms RP-01 Phase 5B6 Increment 2 local validation: 41/41 tests passed on `70f26ba3570b3cada311721eca36e5883aa79fbc`; working tree clean after safe sync.
+- New mandatory AI entrypoint and per-response continuity protocol established.
+- Current Session Handoff refreshed with the exact validation result, scope and next action.
+- Next expected room remains «ادامه تحقیق استراتژی CISD (3)».
+- Canonical references: AI Operating Protocol, Knowledge Index, Current Session Handoff, Increment 2 specification.
