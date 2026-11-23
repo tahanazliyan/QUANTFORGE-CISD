@@ -1,15 +1,15 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.7
+- Version: 1.2.8
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest verified remote branch HEAD before this Handoff update: `378d3591523c7011aee28f55a3eb49f5d5393884`
-- Latest owner-reported local diagnostic: `2026-11-23T06:43:38.6050099Z`
+- Latest owner-reported and Safe-Sync-verified branch HEAD at Phase 5B4 validation: `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
+- Latest owner-reported local validation: `2026-11-23T07:22:20.7602359Z`; tested commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; Safe Sync `SYNCED`; working tree `CLEAN`.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
 - Local HEAD was exactly one commit behind remote HEAD. GitHub compare confirms the only intervening commit changed this Handoff file (12 additions, 2 deletions); no implementation or runner source changes are between those commits.
@@ -91,6 +91,24 @@
 - No evidence suggests the 14 tests failed; they were never executed. The 63 discovered tests passed, but the 77-test Phase 5B4 gate remains unvalidated until the repaired file is synced and the complete runner passes.
 - Fresh-cache repeat and source inspection are diagnostics only, not validation of the code correction.
 
+## 2D. Phase 5B4 Windows implementation validation — PASSED
+
+- GeneratedAt: `2026-11-23T07:22:20.7602359Z`.
+- Safe Repository Sync: `SYNCED`; branch: `assistant/direct-development`; tested commit: `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; working tree: `CLEAN`.
+- Runtime: PowerShell `7.7.0`; Python `3.14.7` (isolated environment at `%LOCALAPPDATA%\QUANTFORGE-CISD\schema-venv`).
+- Phase 5B3 prerequisite: passed; schema positive cases 15/15, negative probes 37/37, JCS/SHA tests 22/22.
+- Phase 5B4 cross-record resolver tests: **77/77**, exit code 0; all tests discovered and executed after the corrected class boundary.
+- Positive Context fixture: `CROSS_RECORD_VALIDATION_PASSED`; 1 ready context; 16 records; zero findings, errors and blockers. Report ID: `qf-cisd-cross-record:sha256:ef9e57c047daed6d0ea2b6dc4bb7fa59aae2a2bb7220f57de0d5b05faab05100`.
+- Model A: `CROSS_RECORD_VALIDATION_PASSED`, fixture qualification `VERIFIED`; report ID: `qf-cisd-cross-record:sha256:ab0488a81992273709e2ed1a3ef1355d17a5dd74ebc589045c40e08cb2c4ed58`.
+- Model B: `CROSS_RECORD_VALIDATION_PASSED`, fixture qualification `VERIFIED`; report ID: `qf-cisd-cross-record:sha256:d9a697e6b09f5d8d9b36d597bf8d5264092453146bf546523d9827adbb02f81e`.
+- Empty-bundle fail-closed smoke: expected exit code 1; `CROSS_RECORD_VALIDATION_BLOCKED`; required codes `CONTEXT_REQUEST_REQUIRED` and `VALIDATION_CONTEXT_REQUIRED`; zero errors. Report ID: `qf-cisd-cross-record:sha256:292dfd3c865af378d3376a7a9883cdd810135863860f47caa03e802d5f90f0fc`.
+- Final marker: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED`.
+- The previous 63/77 discovery defect is now resolved by the committed class-boundary correction and confirmed by the complete 77/77 Windows run.
+
+### Validation scope and limitations
+
+This result validates the implemented RP-07 Phase 5B4 cross-record resolver against the current 77-test unit suite and the runner's deterministic ready-context, Model A/B and empty-bundle smoke fixtures. Model A/B `VERIFIED` statuses are fixture-scoped only. This does not establish provider/source authenticity or finality, close GAP-01 through GAP-12, authorize specialist promotion, EA compilation, MT5 acquisition, Strategy Tester, AutoTrading or live execution. Phase 5B4 implementation validation is passed; broader source-admission policy interpretation and unresolved typed-reference families remain separate work.
+
 ## 3. وضعیت فنی و اقدام بعدی
 
 ### Typed Reference Inventory — source audit
@@ -110,7 +128,7 @@
 
 تست‌های regression شامل 13 تست متمرکز و یک fixture یکپارچه corrected-manifest هستند. تعداد مورد انتظار تست‌های Phase 5B-4 برابر **77** است. اجرای محلی اولیه فقط 63 تست را کشف کرد؛ بررسی ساختار فایل نشان داد 14 تست جدید به‌اشتباه داخل تابع کمکی `make_bos_event_bundle` تعریف شده بودند و در discovery شرکت نمی‌کردند. اصلاح ساختاری آماده شده، اما هنوز روی Windows اجرا نشده است.
 
-وضعیت فعلی: `IMPLEMENTED / DISCOVERY FIX COMMITTED / LOCAL REVALIDATION PENDING`؛ نه PASSED و نه VALIDATED.
+وضعیت فعلی: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` روی Commit فوق؛ دامنه و محدودیت‌ها در بخش 2D ثبت شده‌اند.
 
 ### Remaining OPEN items
 
@@ -119,13 +137,9 @@
 3. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` هنوز قرارداد target/hash مشخصی ندارند.
 4. Generic RecordReference و خانواده‌های باقیمانده replay/event همچنان نیازمند inventory هستند.
 
-### Next action — local validation gate
+### Next action — continue typed-reference inventory
 
-مالک پروژه باید پس از Safe Sync، اسکریپت زیر را در Windows PowerShell 7 اجرا کند:
-
-`tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1`
-
-Runner باید زنجیره prerequisite Phase 5B3، تعداد دقیق **77** تست cross-record، positive Context fixture، Model A/B fixtures و empty-bundle fail-closed gate را اجرا کند. گزارش کامل و marker نهایی باید بازگردانده شود. تا پیش از آن هیچ نتیجه‌ای به PASSED/VALIDATED ارتقا نمی‌یابد.
+Gate محلی Phase 5B4 با 77/77 تست و تمام smoke assertions مورد انتظار عبور کرده است. کار بعدی، ادامه بررسی typed-reference inventory و قراردادهای unresolved است؛ بدون تعمیم نتیجه این runner به provider finality، policy interpretation یا مجوز اجرای معاملاتی.
 
 GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Broker انتخاب نشده و EA/MT5/Strategy Tester/AutoTrading/Live execution مجاز نیست.
 
@@ -133,8 +147,10 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 
 - Active branch: `assistant/direct-development`
 - Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
-- Local Windows post-review-fix baseline: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`; typed-reference inventory since then is source inspection only.
-- Review-fix implementation: committed; post-fix local validation reported 27+16=43 tests passed. Current typed-reference inventory has no new test execution.
+- Local Windows RP-01 Evidence Integrity baseline: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
+- Local Windows RP-07 Phase 5B4 implementation validation: 77/77 cross-record tests plus all required fixtures/smokes passed on commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
+- RP-01 review-fix implementation: committed and locally validated 43/43.
+- RP-07 Phase 5B4 corrected-manifest/correction-set resolver implementation and test-discovery fix: committed and locally validated 77/77 plus deterministic smoke gates.
 - Review-fix post-change official aggregate validation: PASSED, 43/43 on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Hermes: discontinued؛ خارج از معماری و گردش‌کار فعال.
 - No provider/feed or broker selected.
