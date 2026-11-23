@@ -8,7 +8,10 @@ $Python = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\schema-venv\Scripts\pytho
 $ValidationDir = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\validation\RP07-Phase5B-RP01"
 $ReportPath = Join-Path $ValidationDir "RP07_Phase5B_RP01_EvidenceIntegrity_Latest.txt"
 $SyncScript = Join-Path $Repo "tools\local-validation\Sync-Repository.ps1"
-$TestPatterns = @("test_rp01_source_swing.py", "test_rp01_evidence_integrity.py")
+$TestSuites = @(
+    [pscustomobject]@{ Pattern = "test_rp01_source_swing.py"; ExpectedTests = 27 },
+    [pscustomobject]@{ Pattern = "test_rp01_evidence_integrity.py"; ExpectedTests = 14 }
+)
 
 foreach ($Path in @($Python, $SyncScript)) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Required file not found: $Path" }
@@ -19,6 +22,7 @@ $Report.Add("=== QUANTFORGE CISD - RP-07 PHASE 5B6 RP-01 EVIDENCE INTEGRITY ==="
 $Report.Add("GeneratedAt: $([DateTime]::UtcNow.ToString('o'))")
 $Report.Add("Repository: $Repo")
 $Report.Add("Python: $Python")
+$Report.Add("PowerShellVersion: $($PSVersionTable.PSVersion.ToString())")
 $PreviousNativePreference = $PSNativeCommandUseErrorActionPreference
 $PSNativeCommandUseErrorActionPreference = $false
 try {
@@ -40,15 +44,37 @@ try {
         if ($Branch -ne "assistant/direct-development") { throw "Unexpected branch: $Branch" }
         if ($Status.Count -gt 0) { throw "Working tree is not clean after sync." }
 
-        foreach ($Pattern in $TestPatterns) {
+        $PythonVersionOutput = @(& $Python --version 2>&1)
+        $PythonVersionExit = $LASTEXITCODE
+        $Report.Add("PythonVersionExitCode: $PythonVersionExit")
+        foreach ($Line in $PythonVersionOutput) { $Report.Add("PythonRuntime: $Line") }
+        if ($PythonVersionExit -ne 0) { throw "Unable to query the isolated Python runtime version." }
+
+        $TotalTests = 0
+        foreach ($Suite in $TestSuites) {
+            $Pattern = $Suite.Pattern
             $Report.Add("")
             $Report.Add("=== TEST: $Pattern ===")
+            $Report.Add("ExpectedTests: $($Suite.ExpectedTests)")
             $Output = @(& $Python -m unittest discover -s (Join-Path $Repo "tools\cisd-validation") -p $Pattern -v 2>&1)
             $Exit = $LASTEXITCODE
             $Report.Add("ExitCode: $Exit")
             foreach ($Line in $Output) { $Report.Add([string]$Line) }
             if ($Exit -ne 0) { throw "Validation failed for $Pattern" }
+
+            $SummaryText = [string]::Join([Environment]::NewLine, [string[]]$Output)
+            $SummaryMatch = [regex]::Match($SummaryText, 'Ran\s+(\d+)\s+tests?')
+            if (-not $SummaryMatch.Success) { throw "Test summary count was not found for $Pattern." }
+            $ActualTests = [int]$SummaryMatch.Groups[1].Value
+            $Report.Add("ObservedTests: $ActualTests")
+            if ($ActualTests -ne $Suite.ExpectedTests) {
+                throw "Unexpected test count for $Pattern. Expected $($Suite.ExpectedTests), observed $ActualTests."
+            }
+            $TotalTests += $ActualTests
         }
+
+        if ($TotalTests -ne 41) { throw "Unexpected aggregate RP-01 test count: $TotalTests (expected 41)." }
+        $Report.Add("TOTAL_TESTS: $TotalTests/41")
         $Report.Add("")
         $Report.Add("RESULT: RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED")
         $Report.Add("SCOPE: RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, and implemented typed-link/scope checks.")

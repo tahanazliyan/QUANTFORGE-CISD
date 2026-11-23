@@ -1,6 +1,6 @@
 # QUANTFORGE-CISD — Direct Development & Independent Validation Governance
 
-**Status:** PROPOSED FOR PROJECT GOVERNANCE  
+**Status:** ACTIVE PROJECT GOVERNANCE  
 **Development branch:** assistant/direct-development  
 **Parent branch:** arena/mission-1-foundation  
 **Technical decision authority:** ChatGPT (delegated by the project owner)  
@@ -58,7 +58,7 @@ Self-review is not represented as independent third-party approval.
 
 - Use assistant/direct-development for direct project development.
 - Preserve main as the protected release baseline.
-- Keep commits small, coherent, and reviewable.
+- Group related changes into one coherent commit at the next local-validation checkpoint; avoid micro-commits while a bounded package is still being developed. Do not combine unrelated workstreams.
 - Never overwrite an existing file without fetching its current content and blob SHA first.
 - Never run concurrent writes to the same file.
 - Use Pull Requests for proposed integration into main.
@@ -162,3 +162,32 @@ At the end of each substantial development session, update the affected project 
 At the start of a later session, inspect the current repository state and the latest verified report before continuing. Do not infer that a previously planned action completed, and do not ask the owner to repeat information already present in current project records.
 
 Use the project's status vocabulary consistently. A file committed to GitHub is IMPLEMENTED/AUTHORED only; it becomes VALIDATED only after the required test output has been observed and reviewed. A local validation report must identify the exact commit it tested.
+
+
+## 11. Aggregated change packages and local-validation checkpoints
+
+The active delivery unit is a bounded validation package, not an individual file edit.
+
+1. Define one package with a clear scope, affected requirements/invariants, acceptance criteria and validation command.
+2. Accumulate related implementation, tests and documentation changes on assistant/direct-development until the package reaches a reviewable local-validation checkpoint.
+3. Before committing, inspect the full diff, file inventory, test coverage, unresolved findings and scope limitations.
+4. Create one coherent aggregate commit whose parent is the exact branch HEAD inspected for the package.
+5. Update the branch with an expected-SHA check and a normal fast-forward update. Never force-push or rewrite branch history.
+6. The local PowerShell sync must confirm the expected branch, exact resulting HEAD and clean working tree before tests begin.
+7. Execute the dedicated validation runner once for the checkpoint. Preserve its complete report and final marker.
+8. The report must identify the exact tested commit, host/runtime versions, commands, exit codes, test counts, scope and limitations.
+9. A failed checkpoint returns the package to implementation; do not mark it VALIDATED. Accumulate corrective changes into the next coherent checkpoint.
+10. Avoid re-running unrelated historical gates unless a dependency changed, a regression risk exists, or a specific audit requires it.
+
+The active RP-01 Increment 2 checkpoint combines the 27-test Source/Swing suite and the 14-test Evidence Integrity suite. The expected total is 41 tests; the runner verifies the observed count, not merely the process exit code.
+
+## 12. Retired Hermes workflow
+
+Hermes has been discontinued and is outside the active QUANTFORGE-CISD scope.
+
+- No Hermes control documents are maintained or synchronized for this repository.
+- No validation runner may update files under a Hermes directory.
+- Historical Phase 5B4/5B5 reports that mention a past Hermes update are retained only as historical execution facts.
+- Hermes-related helper scripts are retired and must not be recreated as project dependencies.
+- Durable handoff, decisions, roadmap and validation state belong in this repository.
+- General lessons about traceability, evidence provenance, checklists, versioning and controlled change remain applicable only where represented by active governance documents.

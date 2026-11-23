@@ -2,12 +2,14 @@
 
 - Document ID: QF-AI-ORG-RESEARCH-001
 - Version: 0.1.0
-- Status: RESEARCH BASELINE / ARCHITECTURE PROPOSAL / NOT AN IMPLEMENTATION AUTHORIZATION
+- Status: HISTORICAL RESEARCH RECORD / SUPERSEDED FOR ACTIVE ARCHITECTURE / NO IMPLEMENTATION AUTHORIZATION
 - Date: 2026-11-21
 - Branch: assistant/direct-development
 - Owner: Project owner
 - Technical research and architecture authority: delegated project technical lead
-- Scope: local-first AI organization, multi-agent trading research, controlled self-improvement, operational checklists and governance
+- Scope: archival research context only; no active runtime, multi-agent implementation or integration dependency
+
+> **تذکر وضعیت — 2026-11-23:** این سند فقط برای حفظ تاریخچه پژوهش نگهداری می‌شود و معماری اجرایی فعال نیست. تصمیم‌های مربوط به استفاده از Hermes و ایجاد سازمان چندعاملی، پس از توقف کامل Hermes، superseded شده‌اند. هیچ‌یک از Hermes، OpenClaw، OpenBot، Paperclip یا Arena Agent در حال حاضر runtime یا dependency مصوب QUANTFORGE-CISD نیستند. جدول نقش‌های این سند فقط می‌تواند به‌عنوان ایده مسئولیت‌های سازمانی مطالعه شود؛ نقش‌های فعال پروژه در سند معماری جدید به‌صورت حوزه مسئولیت تعریف شده‌اند. مرجع فعلی: [QUANTFORGE-CISD Engineering Architecture & Roadmap](QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md).
 
 ## 1. Purpose and status
 

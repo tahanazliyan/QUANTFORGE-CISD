@@ -22,7 +22,6 @@ $Phase5B3Runner = Join-Path $Repo "tools\local-validation\Run-Phase5B3Validation
 $Resolver = Join-Path $Repo "tools\cisd-validation\cross_record_resolver.py"
 $Builder = Join-Path $Repo "tools\cisd-validation\build_cross_record_ready_smoke_bundle.py"
 $BlockedBundle = Join-Path $Repo "tools\cisd-validation\cross_record_blocked_smoke_bundle.json"
-$ControlDocUpdater = Join-Path $Repo "tools\local-validation\Update-HermesControlCenter-Phase5B4.ps1"
 $TestDir = Join-Path $Repo "tools\cisd-validation"
 
 function Invoke-NativeCapture {
@@ -70,7 +69,7 @@ if ($GitStatus.ExitCode -ne 0 -or -not [string]::IsNullOrWhiteSpace($GitStatus.O
     throw "Working tree must be clean before Phase 5B4 validation. Review: $($GitStatus.Output)"
 }
 $InitialGitCommit = $GitHead.Output.Trim().ToLowerInvariant()
-foreach ($Path in @($Phase5B3Runner, $Resolver, $Builder, $BlockedBundle, $ControlDocUpdater)) {
+foreach ($Path in @($Phase5B3Runner, $Resolver, $Builder, $BlockedBundle)) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         throw "Required Phase 5B4 file not found: $Path"
     }
@@ -306,16 +305,8 @@ $Report.Add("BLOCKED_SMOKE_CODES: $($BlockedCodes -join ',')")
 $Report.Add("BLOCKED_SMOKE_REPORT_ID: $($BlockedResult.report_id)")
 
 $Report.Add("")
-$Report.Add("=== HERMES CONTROL DOCUMENT UPDATE ===")
-$CurrentPowerShell = (Get-Process -Id $PID).Path
-$ControlUpdate = Invoke-NativeCapture {
-    & $CurrentPowerShell -NoProfile -ExecutionPolicy Bypass -File $ControlDocUpdater -CommitSha $GitCommit -ValidationReportPath $ReportPath -ContextReportId $ReadyResult.report_id -ModelAReportId $ModelAReportId -ModelBReportId $ModelBReportId
-}
-$Report.Add("ExitCode: $($ControlUpdate.ExitCode)")
-$Report.Add($ControlUpdate.Output)
-if ($ControlUpdate.ExitCode -ne 0) {
-    $Report.Add("WARNING: Core Phase 5B4 validation passed, but HERMES control documents could not be updated.")
-}
+$Report.Add("HERMES_CONTROL_DOCUMENT_SYNC: NOT_APPLICABLE")
+$Report.Add("NOTE: Hermes has been discontinued; this validator does not access or update external Hermes files.")
 
 $Report.Add("")
 $Report.Add("VALIDATED_COMMIT: $GitCommit")

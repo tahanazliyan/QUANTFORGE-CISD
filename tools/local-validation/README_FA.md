@@ -1,8 +1,8 @@
 # QUANTFORGE-CISD — Local Validation Bridge
 
-**Status:** ACTIVE / PHASE 4E SEMANTIC VALIDATOR INTEGRATED — LOCAL EXECUTION PENDING  
+**Status:** ACTIVE / RP-01 PHASE 5B6 INCREMENT 2 — WINDOWS VALIDATION PENDING  
 **Branch:** assistant/direct-development  
-**Purpose:** Safely synchronize the private repository, validate the Draft 2020-12 event schema and fixtures, then invoke the real local MetaEditor compiler.
+**Purpose:** Safely synchronize the private repository and run the current package-specific Windows validation. MetaEditor compilation is a later, separate gate after the EA source exists.
 
 ## Safety rules
 
@@ -146,3 +146,31 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 ```
 
 This runner performs the schema and Phase 4E prerequisite gates before JCS conformance/identity tests and the dedicated identity bundle. It installs the pinned RFC 8785 dependency into the existing isolated validation virtual environment if needed. It does not compile the EA or run trading tests.
+
+
+## RP-01 Phase 5B6 Increment 2 — active local checkpoint
+
+The current checkpoint combines the existing 27-test RP-01 Source/Swing suite with 14 newly authored Evidence Integrity tests. The runner verifies the test count and records the exact repository commit and runtime details.
+
+Run in PowerShell 7:
+
+~~~powershell
+$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
+& "$Repo\tools\local-validation\Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1"
+~~~
+
+Expected acceptance:
+- Source/Swing suite: 27 tests.
+- Evidence Integrity suite: 14 tests.
+- Combined count: 41 tests.
+- Final marker: RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED.
+
+These are expected criteria, not a claim that the pending checkpoint has passed. The complete report is stored under:
+
+~~~text
+%LOCALAPPDATA%\QUANTFORGE-CISD\validation\RP07-Phase5B-RP01\RP07_Phase5B_RP01_EvidenceIntegrity_Latest.txt
+~~~
+
+The runner does not compile an EA, connect to a broker, validate provider finality, run Strategy Tester, or authorize trading. A local validation pass applies only to the implemented RP-01 preflight and integrity/linking checks.
+
+Hermes-specific control-document update utilities have been retired. No local validation script should read or write a separate Hermes control center.

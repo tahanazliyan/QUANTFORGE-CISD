@@ -1,0 +1,269 @@
+# QUANTFORGE-CISD — معماری مهندسی و نقشه‌راه توسعه شرکت
+
+- Document ID: QF-CISD-ARCH-ENG-001
+- Version: 1.0.0
+- Status: DECIDED ARCHITECTURE BASELINE / INCREMENTAL IMPLEMENTATION
+- Effective date: 2026-11-23
+- Development branch: assistant/direct-development
+- Product, capital and release authority: Project owner
+- Technical architecture and implementation authority: delegated project technical lead
+- Scope: شرکت و مخزن QUANTFORGE-CISD، از تعریف قواعد تا اعتبارسنجی و انتشار کنترل‌شده
+
+## 1. تصمیم اجرایی
+
+QUANTFORGE-CISD یک پروژه مهندسی و پژوهش تخصصی برای تعریف، پیاده‌سازی، ارزیابی و در نهایت عملیاتی‌کردن سامانه معاملاتی مبتنی بر CISD است.
+
+این پروژه در حال حاضر یک **سامانه پژوهش و اعتبارسنجی نرم‌افزاری** است؛ نه سازمان چندعاملی فعال، نه پلتفرم خودمختار هوش مصنوعی و نه اکسپرت آماده معامله.
+
+تصمیم‌های معماری قطعی:
+
+1. **یک منبع حقیقت پایدار:** مخزن GitHub و اسناد نسخه‌بندی‌شده آن مرجع تصمیم‌ها، قراردادها، کد، نقشه‌راه و وضعیت اعتبارسنجی است.
+2. **یک مسیر توسعه فعال:** شاخه assistant/direct-development؛ شاخه main خط انتشار محافظت‌شده باقی می‌ماند.
+3. **هسته قطعی و شواهد‌محور:** قواعد ساختار بازار، زمان‌مندی، هویت داده و ارزیابی باید با منطق قابل‌آزمون و خروجی بازتولیدپذیر پیاده‌سازی شوند.
+4. **تفکیک مسئولیت‌ها:** پژوهش، تعریف قاعده، داده، مهندسی، اعتبارسنجی، ارزیابی آماری، ریسک و اجرا مرزهای جدا دارند.
+5. **اعتبارسنجی قبل از توسعه معاملاتی:** ابتدا قراردادها و صحت معنایی RP-01 تا RP-06؛ سپس مدل مرجع؛ سپس پژوهش آماری؛ پس از آن اتصال MT5 و EA.
+6. **عدم خودتأییدی:** وجود کد یا عبور از تست‌های محدود، جایگزین ممیزی مستقل و شواهد تجربی نیست.
+7. **اختیار انسانی محفوظ:** مالک پروژه اختیار محصول، سرمایه، اتصال حساب واقعی، Merge به main و انتشار نهایی را حفظ می‌کند.
+
+## 2. مأموریت، خروجی و مرز محصول
+
+### مأموریت
+
+ساخت چرخه‌ای که داده بازار را با منشأ و زمان قابل اثبات دریافت کند، قواعد CISD و ساختار بازار را بدون نگاه به آینده بازسازی کند، فرضیه‌های معاملاتی را به آزمایش‌های ابطال‌پذیر تبدیل کند و فقط بر مبنای شواهد کافی به مراحل عملیاتی بعدی برود.
+
+### خروجی‌های اصلی
+
+- مشخصات رسمی و نسخه‌بندی‌شده CISD و مدل‌های معاملاتی.
+- قراردادهای داده، شواهد، رویداد، هویت و چرخه عمر.
+- مدل مرجع قطعی برای بازسازی ساختار بازار و رویدادها.
+- اعتبارسنج‌های تخصصی مستقل برای RP-01 تا RP-06.
+- ابزارهای بازپخش تاریخی، آزمایش و گزارش‌گیری بازتولیدپذیر.
+- در مراحل بعد، MT5 Data Adapter و Expert Advisor ماژولار.
+- فرایند آماری، Shadow/Paper و دروازه انتشار کنترل‌شده.
+
+### خارج از دامنه فعلی
+
+- راه‌اندازی یا نگهداری Hermes، Agent Runtime یا سازمان چندعاملی خودمختار.
+- انتخاب یا اتصال Broker و Provider داده پیش از تکمیل معیارهای پذیرش منبع.
+- اجرای AutoTrading یا معامله با سرمایه واقعی.
+- ادعای سودآوری پیش از ارزیابی آماری مستقل و واقع‌گرایانه.
+- توسعه EA موازی با حل‌نشده‌ماندن قواعد ساختار بازار و شواهد منبع.
+
+**تصمیم Hermes:** پروژه Hermes متوقف و از معماری فعال QUANTFORGE-CISD خارج است. هیچ فایل کنترل بیرونی، سرویس، مدل، Agent یا مسیر ابری/محلی Hermes نباید پیش‌نیاز، وابستگی یا مقصد به‌روزرسانی این مخزن باشد. اسناد Hermes صرفاً منبع تاریخی برای استخراج اصول عمومی و غیر اجرایی‌اند.
+
+## 3. مدل عملیاتی شرکت: مسئولیت‌ها، نه Agentهای فرضی
+
+نقش‌های زیر **حوزه‌های مسئولیت و کنترل** هستند. این جدول به معنی نصب، اجرا یا وجود Agentهای مستقل نیست.
+
+| حوزه مسئولیت | خروجی قابل تحویل | اختیار و محدودیت |
+|---|---|---|
+| مالک محصول و سرمایه | مأموریت، اولویت محصول، سرمایه و مجوز انتشار | تصمیم نهایی درباره سرمایه، حساب زنده و Merge به main |
+| رهبری فنی و معماری | نقشه‌راه، تصمیم فنی، یکپارچه‌سازی و نگهداری مخزن | اختیار تفویض‌شده فنی؛ بدون اختیار سرمایه و معامله زنده |
+| پژوهش استراتژی | فرضیه‌ها، منابع، تعریف عملیاتی و طراحی آزمایش | فرضیه را به‌جای قاعده تأییدشده معرفی نمی‌کند |
+| داده و کیفیت منبع | lineage، پوشش، revision، calendar، availability و پذیرش منبع | حق جعل دریافت، زمان‌بندی یا تکمیل داده را ندارد |
+| مهندسی کمی و نرم‌افزار | schema، مدل مرجع، ابزارها، پیاده‌سازی و تست | تغییرات نسخه‌بندی‌شده و قابل بازبینی |
+| اعتبارسنجی و ممیزی | آزمون‌های مستقل، counterexample، traceability و گزارش | نتیجه را فقط در دامنه آزموده‌شده تأیید می‌کند |
+| آمار و ارزیابی | هزینه، backtest، walk-forward، OOS و robustness | از داده holdout مهروموم‌شده برای tuning استفاده نمی‌کند |
+| ریسک و عملیات | محدودیت ریسک، reconciliation، kill switch و آمادگی اجرا | حق توقف مسیر ناایمن؛ بدون اختیار افزایش سرمایه |
+| ثبت شواهد و دانش | تصمیم‌ها، گزارش‌ها، خطاها، نسخه‌ها و handoff | تاریخچه append-only؛ بدون بازنویسی پنهانی |
+
+تا زمانی که بار کاری واقعی، معیار کیفیت و مرز دسترسی توجیه نشده، ابزار چندعاملی یا runtime جدید اضافه نمی‌شود. مسئولیت‌های بالا با فرایندها و ابزارهای فعلی پوشش داده می‌شوند.
+
+## 4. معماری منطقی سامانه
+
+وجود یک لایه در نقشه معماری به معنی تکمیل یا پیاده‌سازی آن نیست.
+
+| لایه | مسئولیت | وضعیت هدف |
+|---|---|---|
+| L0 — Governance | اختیار تصمیم، منابع مرجع، ریسک، تغییرات و انتشار | پایه مستند و فعال |
+| L1 — Strategy Specification | CISD، مدل‌ها، بازارساختار، نیازمندی‌ها و تصمیم‌های نسخه‌بندی‌شده | پایه مستند؛ بعضی جزئیات هنوز باز |
+| L2 — Source Evidence | دریافت داده خام، مشاهده منبع، capability، calendar، specification و admission | RP-01 در حال تکمیل |
+| L3 — Canonical Contracts | schema، envelope، typed identity، hash، lineage و lifecycle | بخش‌های عمده RP-07 پیاده‌سازی و اعتبارسنجی شده‌اند |
+| L4 — Deterministic Market Core | Swing، break، direction، protection، BOS/MSS، consumption و replay | اعتبارسنج‌های تخصصی هنوز در حال تکمیل |
+| L5 — Validation & Audit | schema، identity، cross-record، context، specialist و adversarial tests | Phase 4 و بعضی Gateهای Phase 5 موفق؛ RP-01 در حال توسعه |
+| L6 — Research & Statistics | آزمایش مدل‌ها، هزینه واقعی، ablation، OOS و robustness | پس از تثبیت هسته معنایی |
+| L7 — Platform Integration | adapter داده MT5، دریافت کندل، EA و ثبت اجرا | برنامه‌ریزی‌شده؛ هنوز شروع نشده |
+| L8 — Controlled Operations | Shadow، Paper، risk interlocks، incident handling و release | برنامه‌ریزی‌شده؛ غیرفعال |
+
+### جریان داده و تصمیم
+
+~~~text
+Approved Sources & Policies
+          |
+          v
+Raw Source Bytes -> SourceObservation -> Integrity / Typed Links
+          |
+          v
+Source Admission -> Calendar / Instrument Specification / Revision
+          |
+          v
+Canonical Candle Revisions -> RP-01 Swing
+          |
+          v
+RP-02 Break -> RP-03 Direction -> RP-04 Protection
+          |
+          v
+RP-05 BOS/MSS/Consumption -> RP-06 Lifecycle/Replay
+          |
+          v
+Validation Context + Specialist Validators
+          |
+          v
+Deterministic Reference Model
+          |
+          v
+Historical / Statistical Evaluation
+          |
+          v
+MT5 Adapter & EA -> Shadow -> Paper
+          |
+          v
+Independent Release Review + Explicit Owner Authorization
+~~~
+
+هیچ مرحله پایین‌دستی نمی‌تواند خطا یا وضعیت BLOCKED در پیش‌نیاز را به PASS تبدیل کند. مسیر LIVE جدا و به‌صورت پیش‌فرض بسته باقی می‌ماند.
+
+## 5. سلسله‌مراتب منابع و وضعیت حقیقت
+
+ترتیب مرجعیت پروژه:
+
+1. تصمیم‌های صریح DECIDED در اسناد RP و قراردادهای normative.
+2. قراردادهای فنی و schemaهای نسخه‌بندی‌شده که آن تصمیم‌ها را پیاده‌سازی می‌کنند.
+3. ماتریس Invariant و Requirements Traceability.
+4. کد مرجع و اعتبارسنج‌ها؛ کد نمی‌تواند به‌تنهایی یک قانون مفقود را ایجاد کند.
+5. تست‌ها و گزارش‌های اجرایی؛ هر گزارش فقط دامنه و Commit آزموده‌شده را ثابت می‌کند.
+6. گفتگوها، پیشنهادها، نمونه‌ها و منابع عمومی؛ برای بازیابی زمینه و تولید فرضیه، نه جایگزینی تصمیم مصوب.
+
+وضعیت‌های DECIDED، SPECIFIED، IMPLEMENTED، VALIDATED، EMPIRICALLY_SUPPORTED، RELEASE_ELIGIBLE و OWNER_AUTHORIZED مستقل‌اند. هیچ‌کدام از دیگری به‌صورت خودکار نتیجه نمی‌شود.
+
+## 6. نقشه‌راه اجرایی
+
+### مرحله A — تثبیت حاکمیت و قراردادهای پایه
+
+**وضعیت:** پایه مستند و در حال نگهداری.
+
+خروجی: مرجع تصمیم، مسیر توسعه، قواعد تغییر، RP-01 تا RP-06، schemaهای اصلی و Traceability.
+
+معیار خروج: هر تغییر به منبع/تصمیم، invariant، schema، تست و وضعیت شواهد متصل باشد. Gapهای باز با شناسه مشخص باقی بمانند؛ پنهان یا حدس زده نشوند.
+
+### مرحله B — تکمیل RP-01 Source Evidence & Swing
+
+**وضعیت:** در حال اجرا؛ Phase 5B6.
+
+- Increment 1: Source Admission preflight و هندسه Swing هفت‌کندلی؛ ۲۷ تست در Windows روی Commit 540459e موفق بوده است.
+- Increment 2: محاسبه SHA-256 از بایت‌های واقعی payload، استفاده مجدد از JCS/hash recipes، typed reference resolution و کنترل سازگاری scope؛ ۱۴ تست نوشته شده و اعتبارسنجی Windows هنوز انجام نشده است.
+- Increment 3: ابتدا باید گرامر رسمی و بسته SOURCE_ADMISSION Policy Body از قواعد مصوب استخراج و ثبت شود؛ سپس interpreter قطعی ساخته شود. ساخت گرامر فرضی ممنوع است.
+- Increment 4: تکمیل bindingهای context و registry، تقویم تاریخی، timezone/DST، revision lineage، synchronization و reconciliation مطابق قراردادهای مصوب.
+
+**Gate خروج:** تمام تست‌های مثبت/منفی، hash و reference controls، cutoff/availability و پذیرش منبع در دامنه مشخص باید اجرا و گزارش شوند. موارد بدون سند BLOCKED می‌مانند.
+
+### مرحله C — اعتبارسنجی تخصصی RP-02 تا RP-06
+
+به ترتیب وابستگی:
+
+1. RP-02: Break Reference و strict close-based break.
+2. RP-03: Directional Authority و transition ordering.
+3. RP-04: Protected Structure و initialization/reversal completeness.
+4. RP-05: Continuation، BOS، MSS و consumption.
+5. RP-06: lifecycle، freshness، correction، dependency invalidation و replay.
+
+**Gate خروج:** هر invariant باید به منبع normative، predicate اجرایی، آزمون مثبت، آزمون منفی، evidence input و نتیجه گزارش‌شده وصل باشد. Ambiguity و evidence gap نباید به PASS تبدیل شوند.
+
+### مرحله D — Deterministic CISD Reference Model
+
+خروجی: اجرای end-to-end و replay قطعی از داده پذیرفته‌شده تا رویدادها، state snapshots و نتیجه مدل.
+
+معیار خروج: تکرارپذیری، عدم lookahead، استقلال از ترتیب ورود داده، مدیریت correction/replay، پوشش invariantها و آزمون‌های adversarial.
+
+### مرحله E — پژوهش تاریخی و ارزیابی آماری
+
+خروجی: پروتکل داده تاریخی، هزینه معامله، baseline، ablation، train/validation/test separation، walk-forward، sealed OOS و تحلیل robustness.
+
+معیار خروج: ارزیابی مستقل روی داده دارای provenance و point-in-time integrity، با spread، commission، swap، slippage و محدودیت اجرای واقع‌بینانه. قبولی فنی به معنی سودآوری نیست.
+
+### مرحله F — MT5 Data Adapter و Expert Advisor
+
+فقط پس از تثبیت قراردادها و مدل مرجع.
+
+خروجی: adapter نسخه‌بندی‌شده و قابل آزمون، جداسازی detection/context/signal/risk/execution/persistence/UI، و حالت‌های RESEARCH و SIGNAL_ONLY پیش از هر قابلیت معاملاتی.
+
+معیار خروج: compile واقعی MetaEditor، آزمون adapter، تطبیق داده با منبع، تست‌های مالی و order lifecycle؛ هرکدام گزارش مستقل.
+
+### مرحله G — Shadow و Paper
+
+- Shadow: مشاهده و ثبت سیگنال بدون ارسال سفارش.
+- Paper: ارسال سفارش به محیط آزمایشی با accounting و هزینه‌های واقع‌گرایانه.
+- بررسی reconciliation، latency، failure handling، exposure، drawdown و kill switch.
+
+### مرحله H — بررسی انتشار محدود
+
+تنها پس از عبور از Gateهای فنی، آماری، امنیتی و عملیاتی و دریافت مجوز صریح مالک پروژه. این مرحله جزو کار فعلی نیست.
+
+## 7. موانع و عوامل اتلاف وقت که باید حذف شوند
+
+| عامل | چرا اتلاف/ریسک ایجاد می‌کند | تصمیم کنترلی |
+|---|---|---|
+| بازگرداندن Hermes یا طراحی مجدد Agent Runtime | موضوعی خارج از پروژه فعال و فاقد ارزش برای Gate فعلی | حذف کامل از مسیر توسعه |
+| چند مرکز کنترل موازی | وضعیت متناقض و نیاز به همگام‌سازی دستی | GitHub تنها منبع حقیقت |
+| تکرار خلاصه‌سازی و ممیزی کامل بدون محرک جدید | مصرف زمان بدون تغییر تصمیم یا کاهش ریسک | گزارش آخرین handoff و audit موجود ابتدا بررسی شود |
+| توسعه هم‌زمان RP، EA، مدل محلی و ابزارهای جانبی | افزایش context switching و شکست وابستگی‌ها | یک work package فعال در هر لحظه |
+| انتخاب زودهنگام Provider/Broker/Calendar | تحمیل فرض فنی قبل از evidence و requirements | معیار پذیرش منبع ابتدا؛ انتخاب بعداً |
+| ساخت Policy Interpreter بدون grammar مصوب | اختراع semantics و تولید PASS کاذب | ابتدا formalization، سپس code |
+| تست‌نویسی بدون اجرای محلی | اشتباه گرفتن authored با passed | وضعیت فقط پس از گزارش واقعی تغییر کند |
+| تفسیر VERIFIED به‌عنوان سودآوری یا آمادگی اجرا | عبور غیرمجاز از Gate | دامنه هر Qualification صریح ثبت شود |
+| Commit برای هر ویرایش کوچک | تاریخچه پرنویز و افزایش زمان بازبینی | Commit تجمیعی در checkpoint محلی |
+| ارتقای README به سند جزئیات فنی | تکرار محتوا و drift | README فقط نمای مدیریتی و لینک؛ جزئیات در سند مرجع |
+
+## 8. اهرم‌های افزایش سرعت و کیفیت
+
+1. یک هدف فعال با معیار خروج مشخص برای هر بسته توسعه.
+2. تصمیم‌های فنی توسط مسئول فنی گرفته و مستند شوند؛ پرسش‌های تخصصی غیرضروری به مالک پروژه منتقل نشوند.
+3. هر بار فقط فایل‌ها و invariants وابسته به بسته جاری تغییر کنند.
+4. از schema، hash helper، resolver، test harness و PowerShell runner موجود استفاده مجدد شود؛ ابزار موازی ساخته نشود مگر دلیل فنی روشن.
+5. تغییرات مرتبط تا رسیدن به checkpoint در یک بسته جمع شوند؛ Commit اتمی و قابل بازبینی ایجاد شود.
+6. هر checkpoint یک فرمان ثابت، یک گزارش کامل، یک marker نهایی و یک Commit دقیق داشته باشد.
+7. خطاها با severity، علت، invariant، file path و reproduction ثبت شوند؛ اصلاحات به‌جای افزودن patchهای پراکنده در همان بسته تجمیع شوند.
+8. آزمون‌های قبلاً موفق فقط در صورت تغییر dependency، regression risk یا درخواست audit مجدداً اجرا شوند.
+9. پس از هر Gate، handoff کوتاه شامل HEAD، report ID، تست‌ها، open gaps و یک اقدام بعدی باشد.
+10. تحقیق وب فقط وقتی انجام شود که منبع/استاندارد/رفتار بیرونی بتواند یک تصمیم جاری را تغییر دهد؛ جست‌وجوی کلی بدون تصمیم مصرف‌کننده متوقف شود.
+
+## 9. پروتکل توسعه، Commit و اعتبارسنجی محلی
+
+1. ابتدا HEAD شاخه توسعه و اسناد/گزارش معتبر بررسی می‌شود.
+2. یک بسته تغییر با scope، rationale، فایل‌ها، invariants و معیار پذیرش تعریف می‌شود.
+3. تغییرات مرتبط روی assistant/direct-development جمع‌آوری می‌شوند؛ از micro-commit اجتناب می‌شود.
+4. قبل از ثبت، diff کامل، وابستگی‌ها، تست‌ها، statusها و خروجی‌های مورد انتظار بازبینی می‌شوند.
+5. یک Commit تجمیعی با parent برابر HEAD مشاهده‌شده ساخته می‌شود. به‌روزرسانی شاخه با expected SHA انجام می‌شود؛ force-push و بازنویسی تاریخچه ممنوع است.
+6. اسکریپت Sync روی Windows فقط fast-forward می‌کند و باید branch، HEAD و clean working tree را تأیید کند.
+7. فرمان اعتبارسنجی همان بسته اجرا می‌شود؛ گزارش کامل ذخیره و در Clipboard کپی می‌شود.
+8. گزارش باید Commit آزموده‌شده، محیط، interpreter، command، exit code، تعداد تست، marker، scope و limitation را نشان دهد.
+9. فقط پس از بررسی گزارش، بسته VALIDATED تلقی می‌شود. اگر خطا وجود داشت، ابتدا علت‌یابی و سپس بسته اصلاحی بعدی ساخته می‌شود.
+10. main تا مجوز صریح مالک پروژه دست‌نخورده می‌ماند.
+
+## 10. وضعیت مستند در زمان تصویب این معماری
+
+- Repository: tahanazliyan/QUANTFORGE-CISD
+- Active branch: assistant/direct-development
+- Remote HEAD observed: 5c043dbc6978444d52023b6860ce0e242b42e345
+- Latest remote commit time: 2026-11-22T16:38:14Z
+- Last locally validated RP-01 increment: Increment 1, Commit 540459e390b49211cba41c7f5407a2affe7dce95, 27 tests passed.
+- Increment 2: implementation committed; 14 test methods authored; target Windows validation pending.
+- Expected combined RP-01 test count for the next local checkpoint: 41.
+- Phase 5A traceability audit: 52 invariants, 12 evidence gaps, 0 findings; evidence gaps remain open.
+- Phase 5B5 C1/C2 E2E: 11/11 tests passed for deterministic fixtures only.
+- No market-data provider or broker selected.
+- No provider-specific finality grammar or approved source capability profile.
+- SOURCE_ADMISSION policy-body grammar remains undefined and must not be invented.
+- No MT5 acquisition adapter, EA, Strategy Tester, AutoTrading or live-trading authorization.
+
+این وضعیت یک snapshot نسخه‌بندی‌شده است؛ در شروع هر بسته بعدی، HEAD و آخرین گزارش محلی دوباره بررسی می‌شوند.
+
+## 11. اسناد حاکم
+
+- Technical decision authority: TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md
+- Development workflow: DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md
+- This architecture and roadmap: QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md
+- Normative strategy and structure: RP-01…RP-06 decisions and contracts under docs/04_SCHEMAS
+- Specialist validation architecture: RP07_PHASE_5_SPECIALIST_SEMANTIC_VALIDATION_ARCHITECTURE.md
+- Invariant traceability: RP07_PHASE_5A_INVARIANT_TRACEABILITY_MATRIX.md
+- Current RP-01 implementation status: RP07_PHASE_5B6_RP01_SOURCE_SWING_IMPLEMENTATION.md and RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md
