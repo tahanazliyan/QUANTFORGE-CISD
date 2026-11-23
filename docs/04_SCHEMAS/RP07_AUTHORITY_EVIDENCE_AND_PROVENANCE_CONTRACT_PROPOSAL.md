@@ -313,3 +313,78 @@ The future contract must explicitly define how, if at all, these references conn
 - Step 1.10 Proposal Review: OPEN.
 - No Schema, Resolver, migration code, hash recipe, canonicalization or cryptographic suite was changed or approved.
 - No tests were executed. GAP-01 through GAP-12 remain OPEN.
+
+
+## 18. Step 1.9 — Failure Model (PROPOSED / NON-NORMATIVE)
+
+### Failure taxonomy (candidate, non-normative)
+
+| Domain | Candidate reason codes | Meaning |
+|---|---|---|
+| Reference / identity | `REF_TARGET_MISSING`, `REF_FAMILY_UNSUPPORTED`, `REF_AMBIGUOUS`, `REF_IDENTITY_MISMATCH`, `REF_VERSION_MISMATCH`, `REF_HASH_MISMATCH`, `REF_MUTABLE_LOCATOR`, `REF_DUPLICATE_IDENTITY` | Target absent, unsupported, non-unique, or not the exact immutable subject |
+| Integrity / signature | `INTEGRITY_UNVERIFIABLE`, `INTEGRITY_MISMATCH`, `HASH_RECIPE_UNSUPPORTED`, `SIGNATURE_INVALID`, `SIGNATURE_UNAVAILABLE`, `KEY_BINDING_UNESTABLISHED` | Byte/content integrity or cryptographic verification failure |
+| Authority / delegation | `ISSUER_UNTRUSTED`, `ISSUER_NOT_AUTHORIZED`, `ROLE_MISMATCH`, `SCOPE_MISMATCH`, `DELEGATION_MISSING`, `DELEGATION_INVALID`, `DELEGATION_EXPIRED`, `SUBDELEGATION_NOT_ALLOWED`, `KEY_REVOKED`, `TRUST_STATUS_CONFLICTED` | Identity may be known, but authority chain/role/scope is absent, invalid or conflicting |
+| Time / knowledge | `EVIDENCE_AFTER_CUTOFF`, `EFFECTIVE_INTERVAL_MISMATCH`, `REVOCATION_TIME_UNRESOLVED`, `TIMESTAMP_AUTHORITY_UNTRUSTED`, `CLOCK_PROVENANCE_UNRESOLVED` | Evidence is late, temporally inapplicable or cannot be ordered reliably |
+| Graph / lineage | `LINEAGE_MISMATCH`, `EVIDENCE_ORPHANED`, `REFERENCE_CYCLE`, `DEPENDENCY_UNAVAILABLE` | Exact identity may resolve, but required dependency graph is invalid or incomplete |
+| Consumer semantics | `CLAIM_SUBJECT_MISMATCH`, `CLAIM_TYPE_UNSUPPORTED`, `REQUIRED_EVIDENCE_ABSENT`, `CALENDAR_INTERVAL_NOT_BOUND`, `SOURCE_GAP_NOT_CLOSURE` | Evidence does not prove the precise consumer claim |
+
+Reason-code strings are candidates only. Their namespace, stability, payload schema and versioning must be reviewed in Step 1.10 / Stage 3 before normative adoption.
+
+### Proposed result axes (must remain orthogonal)
+
+- Integrity: `MATCHED / MISMATCHED / UNVERIFIABLE`.
+- Signature: `VALID / INVALID / UNAVAILABLE / UNSUPPORTED`.
+- Identity binding: `ESTABLISHED / NOT_ESTABLISHED / CONFLICTED`.
+- Issuer authorization: `AUTHORIZED / UNAUTHORIZED / INDETERMINATE`.
+- Temporal eligibility: `ELIGIBLE / INELIGIBLE / INDETERMINATE`.
+- Reference resolution: `RESOLVED / MISSING / AMBIGUOUS / UNSUPPORTED / MISMATCHED`.
+- Claim assessment: candidate `VERIFIED / REJECTED / INDETERMINATE / UNVERIFIABLE`.
+
+A valid signature must not mask an unauthorized issuer; a failed signature check must not be reported as a content-hash mismatch; and a missing artifact must not be reported as proof that the artifact is invalid. The final claim result is derived from required axes, not by collapsing them into one Boolean.
+
+### Failure handling and propagation rules
+
+1. **Fail closed at the claim boundary.** A required proof that is missing, unsupported, ambiguous, mismatched, late or outside scope cannot support the claim.
+2. **Do not globally fail unrelated claims.** Propagate a failure only along explicit required dependency edges. A failure in one optional or independent claim does not automatically invalidate another consumer.
+3. **Required dependency failure blocks the affected scope.** If a required authority/evidence dependency is unresolved, block the exact artifact, interval, feed, instrument or evaluation scope that depends on it; do not silently widen the block to unrelated scopes.
+4. **Quarantine is not acceptance.** Quarantine preserves the artifact for investigation while preventing it from satisfying a required proof. It must not be treated as a successful resolution.
+5. **No fallback by guess.** No alias, latest-version lookup, URI redirect, family substitution, legacy opaque-ID fallback or alternate hash recipe may repair a failed typed reference unless a future explicit migration contract authorizes it.
+6. **Preserve independent outcomes.** Record integrity, signature, identity, authorization, temporal eligibility and lineage separately, including when one axis is not evaluated.
+7. **Historical versus retrospective evaluation.** Evidence unavailable at the historical cutoff cannot satisfy an AS-KNOWN view. A later assessment may use later evidence only as a separately identified retrospective assessment; it must not rewrite the historical result.
+8. **Revocation is bitemporal.** Evaluate revocation effective time and revocation knowledge/availability time separately. If either is unresolved and changes the result, return indeterminate rather than guessing.
+9. **Cycles and orphan evidence.** Reject prohibited reference cycles and orphaned required evidence. Do not recursively resolve indefinitely.
+10. **Missing source data is not closure.** A data gap remains a data/coverage failure; it cannot be converted into scheduled or exceptional closure.
+
+### Consumer-specific impact
+
+- Registry Artifact: a failed publisher claim blocks reliance on that artifact only where publisher authority is required; it does not automatically invalidate unrelated Registry artifacts.
+- Source Capability Profile: failed approval proof prevents treating the profile as approved. It does not by itself prove the source data false or non-final; those are separate assessments.
+- Dataset Manifest: failed producer authority blocks acceptance of the manifest as an authenticated producer claim. It does not automatically falsify every nested observation; dependencies retain their own assessments.
+- Calendar scheduled closure: failure of its exact per-entry provenance blocks reliance on that scheduled closure where proof is required.
+- Exceptional closure list: list membership alone is not interval proof. An unbound or conflicting entry cannot authorize a specific ledger interval.
+- Coverage Ledger exceptional interval: missing/invalid exact interval evidence blocks that interval/scope; it must not be reclassified as scheduled closure.
+- Timezone data: inability to prove the exact pinned runtime data source blocks deterministic local-to-UTC resolution for the affected evaluation; no host/system/latest fallback.
+
+### Operational disposition model (candidate, not enum)
+
+- `REJECT_CLAIM`: affirmative contradiction such as invalid signature, hash mismatch, unauthorized issuer or scope mismatch.
+- `BLOCK_SCOPE`: required proof unavailable, unresolved or temporally ineligible for the affected scope.
+- `QUARANTINE`: preserve conflicting/suspicious evidence for review without allowing it to satisfy the claim.
+- `ALLOW_WITH_LIMITATION`: only where the consumer contract explicitly permits a bounded legacy/unverified mode; never inferred globally.
+- `NO_ACTION`: failure is unrelated to the evaluated claim and no dependency edge propagates it.
+
+These dispositions are not final enums or a universal policy. Step 1.10 must define precedence, required-vs-optional evidence, severity, audit payload and consumer policy ownership.
+
+
+### 18.1 Required invariants
+
+- Fail closed for the exact claim that requires failed evidence; never convert missing or unsupported proof into success.
+- Keep independent verification axes separate. A signature failure is not automatically an integrity failure; an unavailable target is not affirmative evidence of tampering.
+- Propagate failure only through explicit required dependency edges and only to the affected scope.
+- Preserve historical knowledge-cutoff results; later evidence creates a distinct retrospective assessment.
+- Do not treat source-data gaps as calendar closures.
+- Do not add a generic resolver or fallback path as a failure-recovery mechanism.
+
+### 18.2 Step 1.9 disposition
+
+Step 1.9 is COMPLETE as a proposed failure taxonomy and consumer-impact model only. Reason-code strings and result/disposition labels remain candidates pending Step 1.10 review and Stage 3 golden vectors. No Schema, resolver, cryptographic implementation, migration code or tests changed. No normative enum or universal accept/reject policy is approved.
