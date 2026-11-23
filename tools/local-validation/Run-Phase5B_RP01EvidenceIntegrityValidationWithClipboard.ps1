@@ -84,14 +84,14 @@ try {
         $Report.Add("TOTAL_TESTS: $TotalTests/63")
         $Report.Add("")
         $Report.Add("RESULT: RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED")
-        $Report.Add("SCOPE: RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, and implemented typed-link/scope checks, and schema-conformant synchronization-reference regression checks.")
+        $Report.Add("SCOPE: RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, typed-link/scope checks, synchronization-reference regressions, and SourceCorrection endpoint identity/hash/lineage/availability checks. Provenance authenticity and RP-06 dependency closure remain outside this validator.")
         $Report.Add("LIMITATION: This is not policy interpretation, full Validation Context resolution, provider finality proof, EA compilation, Strategy Tester, AutoTrading, or live-trading authorization.")
     }
     finally { Pop-Location }
 }
 catch {
     $Report.Add("")
-    $Report.Add("RESULT: RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_FAILED")
+    $Report.Add("RESULT: RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_FAILED")
     $Report.Add("EXECUTION_ERROR: $($_.Exception.Message)")
     $Final = $Report -join [Environment]::NewLine
     Set-Content -LiteralPath $ReportPath -Value $Final -Encoding utf8
