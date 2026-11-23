@@ -161,3 +161,16 @@
 - No schema/resolver implementation, identity tuple, hash recipe, canonicalization, cryptographic suite or trust anchor has been frozen.
 - Existing family-specific resolver contracts remain distinct; opaque Authority and Calendar closure references remain unresolved.
 - Completion of design documentation does not change PROJECT_PROGRESS_MODEL or any VALIDATED Gate.
+
+
+## 9. Authority / Consumer Integration checkpoint
+
+- Canonical checklist: `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`.
+- Authority proposal: `docs/04_SCHEMAS/RP07_AUTHORITY_EVIDENCE_AND_PROVENANCE_CONTRACT_PROPOSAL.md`, Steps 1.1–1.8 complete as PROPOSED / NON-NORMATIVE.
+- Typed-reference and semantic-gap audit: `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`, §§9–10.
+- Current handoff: `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`.
+- Step 1.8 establishes distinct claim subjects for Registry Artifact publication, Source Capability Profile approval, Dataset Manifest production, Calendar closure evidence and timezone runtime/publisher provenance.
+- Manifest producer authority is not blanket source authority; profile finality is not profile approval; Calendar exceptional evidence list membership is not exact ledger-interval proof.
+- Legacy identifiers and historical hashes must not be guessed, rewritten or silently reinterpreted. Registry, Manifest and Source Capability Profile hash recipes remain independently versioned.
+- Next: Stage 1 / Step 1.9 — Failure Model.
+- No Schema/Resolver implementation, test, hash recipe or project validation Gate has changed.

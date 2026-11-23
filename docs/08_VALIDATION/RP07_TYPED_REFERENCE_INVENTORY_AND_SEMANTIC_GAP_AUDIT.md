@@ -429,3 +429,48 @@ Expected outputs/reason codes remain for Stage 3. This addendum does not select 
 ### 9.6 Disposition
 
 Step 1.7 is COMPLETE as a PROPOSED / NON-NORMATIVE design inventory only. Steps 1.8–1.10 remain OPEN. No Schema or resolver implementation is authorized. No tests were executed. GAP-01 through GAP-12 remain OPEN; no provider/feed/broker or live-trading readiness is implied.
+
+
+## 10. Step 1.8 addendum — Consumer integration and migration review
+
+- Review baseline: branch `assistant/direct-development`, HEAD `b58f76dbacf75bf97580d6b0f79c487924c66bfc`.
+- Sources reviewed: current RP-07 Evidence Artifacts schema; Phase 5A-2a Registry Artifact contract; Phase 5A-2b Dataset Manifest/Coverage contract; Phase 5A-2c Source Admission/Finality contract; prior typed-reference audit and Authority proposal.
+- Audit mode: read-only source/schema/contract comparison. No implementation or test execution.
+
+### 10.1 Consumer mapping
+
+**RegistryArtifactBase.provenance**
+- Subject identity already consists of the exact artifact family/type, artifact ID, artifact version and registry content hash under its existing recipe.
+- The authority claim for publishing that artifact must bind to this exact subject.
+- Policy approval is a distinct claim from artifact publication. Calendar publisher authority is also distinct from the authority of the embedded timezone-data publisher and from any closure-specific issuer.
+- The common Provenance object cannot be presumed to encode multiple independent claims merely because it is present.
+
+**SourceCapabilityProfile.approval_provenance**
+- The approval subject is the exact profile identity/version/content hash under its own profile recipe, including source feed, adapter/version, applicability scope and capability declarations.
+- Required presence of the outer Provenance object is not equivalent to proof of authenticated approval; the inner authority evidence reference remains optional and opaque.
+- `APPROVED_ADAPTER_RULE` classifies a source-finality evidence basis. It does not prove that the Source Capability Profile was approved by an authorized issuer.
+
+**DatasetManifest.provenance**
+- Manifest producer authority binds to the exact immutable manifest snapshot.
+- It does not blanket-authenticate every nested source feed, observation, candle revision, registry artifact, policy, Source Revision Index, Coverage Ledger, synchronization assessment or correction record.
+- Each dependency keeps its own typed identity, integrity, authority and point-in-time eligibility checks. A manifest's producer claim is not source publisher authority.
+
+### 10.2 Calendar/timezone consumer edges
+
+- `CalendarClosure.provenance_ref` is associated with a scheduled closure entry in a particular Calendar artifact.
+- `exceptional_closure_evidence_refs[]` is a Calendar-level evidence list and does not prove coverage of a particular ledger interval.
+- `NonTradingInterval.closure_evidence_ref` is the exact evidence pointer for an `EVIDENCED_EXCEPTIONAL_CLOSURE` interval; it is prohibited for `SCHEDULED_CLOSURE`.
+- The relation between these three references remains unresolved and must be explicit in a future contract.
+- IANA release, downstream distribution artifact, runtime data actually loaded and market Calendar publisher remain separate provenance subjects.
+
+### 10.3 Backward compatibility and hash migration risks
+
+- Existing records must not be rewritten or reinterpreted by guessing the target family or role from opaque identifiers or descriptive names.
+- Legacy records without exact authority proof remain structurally valid where their old schema allows them, but semantically authority-unverified. This does not globally decide accept/reject; the consuming policy must do so explicitly.
+- Future typed fields require explicit schema/contract versioning and a deterministic migration policy. An invalid typed reference must not silently fall back to an opaque legacy alias.
+- Registry, Dataset Manifest and Source Capability Profile have independent hash recipes/projections. Adding hashed provenance content requires recipe versioning and known-answer vectors for each affected family; old records remain interpreted under old recipes.
+- No old hash is recalculated using a future recipe; no in-place rewrite of historical evidence is allowed.
+
+### 10.4 Step 1.8 disposition
+
+Step 1.8 is COMPLETE as PROPOSED / NON-NORMATIVE consumer mapping and migration analysis. No Schema, Resolver, hash recipe, cryptographic profile or migration code changed. No tests were run. Failure-state/reason-code taxonomy is deferred to Step 1.9. GAP-01 through GAP-12 remain OPEN.

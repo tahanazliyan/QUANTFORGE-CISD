@@ -318,3 +318,96 @@ The Authority/Provenance design sequence has completed Steps 1.1–1.7 as source
 Step 1.7 confirms that existing reference types are family-specific. Bare Identifier, RecordReference, ContractReference, RegistryArtifactReference and SourceEvidenceReference do not share one universal identity projection. The opaque authority and Calendar closure references remain unresolved. No generic resolver or new schema family is authorized at this stage.
 
 Next: Step 1.8 Consumer Integration, then Step 1.9 Failure Model and Step 1.10 Proposal Review. Stage 1 completion does not freeze the contract. Calendar Closure/local-time design, golden vectors, adversarial review, contract freeze, implementation and local validation remain downstream gates. No progress-model validation percentage or engineering Gate is advanced by this documentation/design work.
+
+
+## 12. Authority Evidence / Consumer Integration — Step 1.8 checkpoint
+
+Steps 1.1–1.8 are complete as PROPOSED / NON-NORMATIVE design work. Step 1.8 defines the consumer-specific claim boundaries and compatibility constraints:
+
+- Registry artifact publisher authority is bound to the exact immutable registry artifact. Policy approval is a distinct claim; Calendar market-schedule authority and timezone-data publisher authority are separate subjects.
+- Source Capability Profile approval must bind the exact immutable profile, including its feed, adapter, applicability scope and capability declarations. The source finality vocabulary does not authenticate the profile approver.
+- Dataset Manifest producer authority concerns issuance of the manifest itself. It does not automatically authenticate each upstream source, feed, observation, registry artifact, revision index, coverage ledger or synchronization assessment referenced by the manifest.
+- Calendar closure evidence paths and timezone provenance remain distinct and must be independently scoped and linked.
+- Existing opaque identifiers and historical records must not be silently reinterpreted. Legacy records remain readable but cannot be promoted to authority-verified solely from a non-empty identifier or structurally valid Provenance object.
+- No legacy data is rewritten in place. No universal reject-all migration rule is adopted; each consumer's eligibility policy must explicitly determine whether unverified legacy evidence is usable, quarantined or blocked.
+- Registry, Dataset Manifest and Source Capability Profile each have distinct versioned hash recipes. Changes to their hashed provenance projections require explicit recipe/schema versioning and known-answer tests; old records must continue to be interpreted under their original recipes.
+- No Schema, Resolver, hash recipe, cryptographic profile or migration code is changed or approved by this step.
+
+### 12.1 Consumer-to-claim integration matrix
+
+| Consumer / path | Claim subject | Required authority distinction | Integration constraint |
+|---|---|---|---|
+| `RegistryArtifactBase.provenance` | Exact registry artifact family + ID + version + content hash | `PUBLISH` versus any separate `APPROVE` claim | A generic source pointer is not an issuer credential; Policy approval must not be inferred from publisher identity |
+| `SourceCapabilityProfile.approval_provenance` | Exact profile ID + version + content hash under its profile recipe | `APPROVE` profile for exact feed/adapter/scope and validity | Profile finality capability labels do not prove who approved the profile |
+| `DatasetManifest.provenance` | Exact manifest ID + version + content hash | Manifest producer authority versus upstream source publisher authority | One manifest-level evidence pointer cannot be assumed to cover every nested source and dependency |
+| `CalendarClosure.provenance_ref` | Exact scheduled closure claim within exact Calendar artifact | Calendar schedule publisher/issuer authority | Keep per-closure association; do not merge with exceptional-closure interval evidence |
+| `exceptional_closure_evidence_refs[]` | Calendar-level exceptional evidence collection | Issuer authority for the declared exceptional event(s) | List membership alone does not prove exact ledger interval coverage |
+| `NonTradingInterval.closure_evidence_ref` | Exact non-trading interval and disposition | Authority for that exceptional closure over the exact UTC interval and applicable calendar/feed/timezone | Required only for `EVIDENCED_EXCEPTIONAL_CLOSURE`; prohibited for `SCHEDULED_CLOSURE` |
+| `CalendarTimezone` / tzdb provenance | Exact upstream release, distribution/runtime artifact and runtime binding | Timezone-data publisher versus Calendar publisher | tzdb publisher does not authorize market hours; runtime binding is not proven by release label alone |
+
+### 12.2 Three Provenance consumers — detailed boundary
+
+**A. RegistryArtifactBase.provenance**
+
+The registry artifact already has family-specific identity dimensions (`artifact_type`, `artifact_id`, `artifact_version`, schema version and registry content hash). An Authority claim should bind to that exact subject, not merely to `authority_name` or `source_reference`. A `PUBLISH` claim and a `APPROVE` claim are separate. This distinction is especially material for Policy artifacts, whose contract requires authority/approval provenance. For Calendar artifacts, publisher authority over the calendar body does not prove the authority of the upstream tzdb distribution nor automatically bind each exceptional closure to an exact ledger interval.
+
+**B. SourceCapabilityProfile.approval_provenance**
+
+The subject is the exact immutable Source Capability Profile, including profile ID/version/content hash, source feed, adapter identity/version, applicability scope and declared capabilities. The required outer `approval_provenance` object does not by itself prove an authenticated approver because its `authority_evidence_ref` remains optional and opaque. `APPROVED_ADAPTER_RULE` is a source-finality classification; it is not evidence that a named person or organization approved the profile. Approval validity and point-in-time availability must be checked against the profile subject and scope.
+
+**C. DatasetManifest.provenance**
+
+The manifest producer/publisher claim concerns the exact manifest snapshot and its immutable identity. It is not a blanket attestation of every upstream feed or source observation. The manifest separately references Calendar and Instrument Specification artifacts, policies, Source Revision Index, Coverage Ledger, synchronization evidence and correction records. Each dependency retains its own identity, integrity, authority and eligibility checks. A manifest producer may assert a selection/coverage statement, but that assertion is not a substitute for the underlying evidence or source publisher authority.
+
+### 12.3 Calendar and timezone integration boundaries
+
+- Scheduled closure: `CalendarClosure.provenance_ref` remains attached to that closure record within a particular Calendar artifact.
+- Exceptional closure collection: `CalendarArtifactBody.exceptional_closure_evidence_refs[]` remains a Calendar-level set/list; it does not automatically identify an exact ledger interval.
+- Interval evidence: `CoverageLedger.non_trading_intervals[].closure_evidence_ref` binds the exact exceptional interval and must be checked against its disposition, interval boundaries, calendar/feed scope and relevant cutoff.
+- The relation between the three paths is still an open contract decision. No automatic equivalence, set membership inference or interval derivation is assumed.
+- Timezone-data publisher, distribution package publisher, runtime resolver/data binding and market Calendar publisher are four distinct provenance subjects. The runtime must be tied to the exact pinned data source; the Calendar publisher's authority does not establish tzdb authenticity.
+
+### 12.4 Migration and backward-compatibility proposal
+
+1. Preserve all existing records and their original schema/hash recipe interpretation; never rewrite historical content in place.
+2. Do not infer target family, version, issuer, approval role or immutable subject from legacy `Identifier`, `authority_name` or `source_reference`.
+3. Classify legacy evidence with no resolvable exact authority proof as `UNVERIFIED / LEGACY_UNRESOLVED` at the semantic assessment layer (proposed labels only, not schema enums). Structural validity remains distinct from authority verification.
+4. Do not impose one global migration disposition. Each consumer must explicitly decide whether unverified legacy records are accepted for a bounded use, quarantined, or blocked; absence of proof must never be silently upgraded to proof.
+5. Introduce future typed references/evidence additively under explicit schema/contract versioning. A dual-read/dual-write bridge is only a candidate; it must be separately reviewed for deterministic conflict handling and must not permit fallback from an invalid typed reference to a legacy alias.
+6. Before changing any hashed projection, version the relevant recipe independently: registry artifact, Dataset Manifest and Source Capability Profile have distinct recipes. Do not recalculate old hashes using a new recipe, and do not assume a new Provenance field is outside the old projection.
+7. Preserve exact family-specific resolution behavior and dependency lineage. No generic resolver or implicit latest-version lookup is authorized.
+
+### 12.5 Compatibility and acceptance constraints
+
+- Existing valid artifacts remain verifiable under their original schema and hash recipe.
+- New typed authority references resolve to exactly one allowed target family and immutable subject.
+- A mismatch in family, subject, version, content hash, role, scope or point-in-time eligibility cannot be masked by a legacy identifier.
+- Manifest-level authority must not be substituted for upstream source authority; profile approval must not be substituted for provider finality.
+- Calendar-level exceptional evidence cannot substitute for exact interval binding.
+- tzdb release/package identity cannot substitute for runtime data binding.
+- Migration does not mutate historical records and has deterministic handling for duplicate/conflicting legacy identifiers.
+- These are proposed acceptance constraints; expected failure states and reason codes are deferred to Step 1.9 and golden vectors to Stage 3.
+
+## 13. Current disposition after Step 1.8
+
+- Steps 1.1–1.8: COMPLETE as design/inventory work, PROPOSED / NON-NORMATIVE.
+- Step 1.9 Failure Model: NEXT.
+- Step 1.10 Proposal Review: OPEN.
+- No Schema, Resolver, migration code, hash recipe, canonicalization or cryptographic implementation was changed or approved.
+- No tests were executed; GAP-01 through GAP-12 remain OPEN.
+
+
+## 12. Authority / Consumer Integration — current design checkpoint
+
+Stage 1 Steps 1.1–1.8 are complete as PROPOSED / NON-NORMATIVE design work. Step 1.8 maps:
+- Registry artifact publisher claims separately from Policy approval, Calendar publisher and timezone-data publisher claims;
+- Source Capability Profile approval to the exact immutable profile subject, independently of source-finality classification;
+- Dataset Manifest producer authority separately from all nested source and dependency evidence;
+- scheduled closure provenance, Calendar-level exceptional evidence and exact Coverage Ledger interval evidence as distinct relationships;
+- timezone upstream release, distribution publisher, runtime data binding and market Calendar publisher as separate provenance subjects.
+
+Migration rules preserve old records and their original hash recipes. Opaque identifiers are not upgraded by inference. Unverified legacy evidence stays explicitly unverified until exact target, subject, role, scope and time proof are available. No global accept/reject policy is inferred.
+
+Future changes to Registry, Manifest and Source Capability Profile hashed projections require their own versioned recipe and known-answer tests. No existing recipe may be silently reused or changed.
+
+Next: Stage 1 / Step 1.9 — Failure Model. No implementation, test, progress percentage or VALIDATED Gate is advanced by this design checkpoint.

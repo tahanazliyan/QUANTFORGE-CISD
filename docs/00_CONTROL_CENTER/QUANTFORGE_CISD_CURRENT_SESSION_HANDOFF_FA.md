@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.9
+- Version: 1.4.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -9,7 +9,7 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
-- Remote branch HEAD freshly verified for this continuation: `eecdd08b73b7802f29fdeebd9e5767ffb6a9eb86` (commit message: `docs(rp07): inventory authority provenance consumers`).
+- Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
@@ -354,5 +354,21 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - Calendar closure references remain distinct: scheduled per-closure provenance, Calendar-level exceptional evidence list and exact NonTradingInterval evidence pointer cannot be treated as interchangeable.
 - Candidate adversarial vectors have been recorded in the proposal and audit addendum.
 - No tests were run and no schema/resolver implementation was changed by this design step.
-- Next action: Step 1.8 — Consumer Integration; map the three Provenance consumers and the Calendar/timezone paths to explicit future target contracts, and assess migration/backward compatibility.
+- Next action: Step 1.9 — Failure Model; define consumer-specific fail-closed outcomes, reason-code taxonomy, ambiguity handling, trust conflicts and dependency failure propagation.
 - Local Windows working-tree state and sync status have not been re-verified in this continuation; do not infer local sync from remote HEAD.
+
+
+## 12. Authority / consumer integration continuation — Step 1.8 COMPLETE (design only)
+
+- Fresh remote branch HEAD before this documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc`.
+- Source review covered the live RP-07 schema and Phase 5A-2a/2b/2c contracts.
+- Step 1.8 maps Authority claims to the three Provenance consumers and adjacent Calendar/timezone evidence paths. All decisions remain PROPOSED / NON-NORMATIVE.
+- RegistryArtifactBase.provenance: publisher authority for the exact immutable registry artifact is distinct from any Policy approval claim and from the Calendar's embedded market-schedule and tzdb publisher evidence.
+- SourceCapabilityProfile.approval_provenance: approval must bind the exact immutable profile identity and its feed/adapter/scope/capability content. Source finality classes are not approver credentials or approval evidence.
+- DatasetManifest.provenance: authority to produce/publish the manifest is distinct from authority of every upstream source/feed and from the trust status of referenced registry, revision-index, coverage-ledger and synchronization artifacts. One manifest-level pointer must not be assumed to authenticate every nested source.
+- Calendar closure evidence and timezone data provenance remain separately scoped. Scheduled closure, Calendar-level exceptional evidence list, and interval-specific exceptional evidence are not interchangeable.
+- Migration: existing opaque identifiers and old records are not reinterpreted or rewritten. Legacy evidence remains structurally readable but authority-unverified until exact family, subject binding, version/hash and point-in-time semantics are established. No blanket decision is made that all legacy data must be rejected; consumer eligibility must decide explicitly.
+- Adding provenance fields can alter the versioned hash projections. Registry, manifest and source-capability hash recipes are independent; no existing recipe may be silently changed or reused. Any future schema/semantic expansion requires an explicit compatible versioning and known-answer-vector plan.
+- No schema, resolver, hash recipe, record or code was changed. No tests were run. This design step does not change project progress-model percentage or VALIDATED Gates.
+- Next action: Step 1.9 — Failure Model.
+- Local Windows working-tree state and sync status have not been re-verified.
