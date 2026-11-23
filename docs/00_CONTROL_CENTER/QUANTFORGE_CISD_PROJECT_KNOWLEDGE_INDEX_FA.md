@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.0.8
+- Version: 1.0.9
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -39,6 +39,7 @@
 | بازیابی ۱۸ مکالمه تاریخی CISD | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md` | کار مستقل و در انتظار دریافت Export |
 | نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
+| مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
 
 اگر برای یک موضوع سند canonical وجود ندارد، پیش از ساخت فایل جدید، پوشه مربوطه و اسناد موجود بررسی می‌شوند. فایل جدید فقط وقتی ایجاد می‌شود که مرز موضوعی و مالکیت اطلاعات روشن باشد.
@@ -112,7 +113,7 @@
 
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified RP-01 SourceCorrection validation commit: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b` (63/63).
-- Latest verified remote branch HEAD before the typed-reference audit documentation checkpoint: `a080504fa369ff054ae8111703d0a919c470d2b5`.
+- Latest verified remote branch HEAD at the start of the progress-model increment: `7c1ae88869571527dcb86e5cb1d34d43c442435c` (parent of the current documentation/model increment).
 - Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)».
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)».
 - Historical Export: requested; archive receipt still requires owner-provided evidence.
@@ -124,6 +125,7 @@
 - The initial Phase 5B4 run discovered 63/77 tests because 14 corrected-manifest tests were nested in an unreachable helper scope. The class-boundary correction was committed as `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
 - The subsequent Windows runner synchronized that exact commit and passed the complete 77/77 cross-record suite, positive Context fixture, Model A/B deterministic qualification fixtures, and empty-bundle fail-closed assertions. Final marker: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` (GeneratedAt `2026-11-23T07:22:20.7602359Z`). This validates the implemented Phase 5B4 scope only. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
 - Typed-reference audit and implementation status: `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`; RP-01 SourceCorrection specialist passed 20/20 and the aggregate RP-01 runner passed 63/63 on the exact synced commit. Provenance authority and calendar closure target grammars remain OPEN.
+- Engineering Roadmap Completion Index model 0.1.0: 19.5% at the initial evidence snapshot. Only VALIDATED gates with exact commit evidence earn credit; see PROJECT_PROGRESS_MODEL.json. Renderer unit tests are authored but not yet run on Windows.
 
 ---
 

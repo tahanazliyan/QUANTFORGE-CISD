@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.4
+- Version: 1.3.5
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -9,7 +9,7 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
-- Remote branch HEAD verified at the start of this documentation increment: `eb5fdddf411643c2eeb01289b3c903ddd28590d8` (parent of this increment; verify the live ref for the resulting HEAD).
+- Remote branch HEAD verified at the start of the progress-model increment: `7c1ae88869571527dcb86e5cb1d34d43c442435c` (parent of this increment).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
@@ -171,6 +171,18 @@ A single numerical project-completion percentage is NOT YET BASELINED. The Engin
 
 Recommended design: first define a weighted, evidence-backed gate model for stages A–H; calculate stage and overall percentages only from explicit gate states (NOT_STARTED, IN_PROGRESS, BLOCKED, VALIDATED, with evidence/commit references); then render the README bar from that single canonical model. Until the denominator and weights are frozen, do not publish an invented percentage. README remains a management view, not a second source of technical truth.
 
+## 2F. Engineering Roadmap Completion Index — model 0.1.0
+
+- Canonical model: `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json`.
+- README renderer: `tools/project-progress/render_progress.py`; dependency-free Python standard library.
+- Model and generated README index at this checkpoint: **19.5%**.
+- Stage weights A–H: 10 / 20 / 20 / 15 / 15 / 10 / 5 / 5 (sum 100).
+- Stage A: 75% of its gates validated (traceability audit, Phase 5B3 schema/hash prerequisite, Phase 5B4 resolver); governance/change-control gate remains IN_PROGRESS.
+- Stage B: 60% of its gates validated (Swing 27/27, Evidence Integrity 16/16, SourceCorrection 20/20); SOURCE_ADMISSION policy grammar, full RP-01 Context and provider/calendar semantics remain IN_PROGRESS.
+- Stages C–H are BLOCKED by the sequential roadmap dependencies and contribute zero.
+- Only a gate with status VALIDATED and exact commit/source/final-marker evidence earns credit; partial credit is prohibited. The index is not strategy readiness, profitability, release eligibility or live-trading authorization.
+- Five renderer unit tests are authored but have NOT been executed in the user's Windows environment. No new local validation is claimed.
+
 ## 3. وضعیت فنی و اقدام بعدی
 
 ### Typed Reference Inventory — source audit
@@ -245,7 +257,7 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
 5. Read `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` and the Phase 4B / 5A-2b / 5B4 contracts.
-7. Continue formalization of the shared Provenance consumers, SourceCapabilityProfile approval semantics, timezone-database provenance and CalendarClosure local-time/effective-interval grammar; do not implement a resolver until identity, authority, hash, scope, temporal applicability and cutoff semantics are frozen. Then define the evidence-backed weighted progress model for the README without publishing an ungrounded percentage.
+7. Continue formalization of the shared Provenance consumers, SourceCapabilityProfile approval semantics, timezone-database provenance and CalendarClosure local-time/effective-interval grammar; do not implement a resolver until identity, authority, hash, scope, temporal applicability and cutoff semantics are frozen. Update the canonical progress model only when new Gate evidence is reviewed, then regenerate README.
 
 ## 7. Mandatory per-response continuity
 

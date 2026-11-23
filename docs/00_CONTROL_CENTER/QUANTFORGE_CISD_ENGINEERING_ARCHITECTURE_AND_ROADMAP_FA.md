@@ -150,10 +150,11 @@ Independent Release Review + Explicit Owner Authorization
 
 **وضعیت:** در حال اجرا؛ Phase 5B6.
 
-- Increment 1: Source Admission preflight و هندسه Swing هفت‌کندلی؛ ۲۷ تست در Windows روی Commit 540459e موفق بوده است.
-- Increment 2: محاسبه SHA-256 از بایت‌های واقعی payload، استفاده مجدد از JCS/hash recipes، typed reference resolution و کنترل سازگاری scope؛ baseline پیش از review fix: ۴۱/۴۱ تست روی Commit 70f26ba3570b3cada311721eca36e5883aa79fbc؛ بازبینی بعدی الزام hash اضافی در SynchronizationRecordReference را کشف و اصلاح کرد. نسخه اصلاح‌شده هنوز منتظر ۴۳/۴۳ تست محلی Windows است.
-- Increment 3: ابتدا باید گرامر رسمی و بسته SOURCE_ADMISSION Policy Body از قواعد مصوب استخراج و ثبت شود؛ سپس interpreter قطعی ساخته شود. ساخت گرامر فرضی ممنوع است.
-- Increment 4: تکمیل bindingهای context و registry، تقویم تاریخی، timezone/DST، revision lineage، synchronization و reconciliation مطابق قراردادهای مصوب.
+- Increment 1: Source Admission preflight و هندسه Swing هفت‌کندلی؛ ۲۷/۲۷ تست در Windows در aggregate نهایی RP-01 موفق بوده است.
+- Increment 2: SHA-256 از بایت‌های واقعی payload، استفاده از JCS/hash recipes موجود، typed reference resolution و کنترل scope؛ Evidence Integrity پس از review fix با ۱۶/۱۶ تست در aggregate نهایی اعتبارسنجی شده است.
+- Increment 3: SourceCorrection endpoint specialist برای Original/Corrected Revision، identity، hash، lineage، logical key و availability/cutoff؛ ۲۰/۲۰ تست در Windows.
+- Aggregate جاری RP-01: **۶۳/۶۳** روی Commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`؛ شامل ۲۷ Swing + ۱۶ Evidence Integrity + ۲۰ SourceCorrection. Final marker: `RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED`.
+- کارهای باقیمانده در Stage B: SOURCE_ADMISSION policy-body grammar/interpreter، کامل‌بودن Validation Context، provenance/authority، provider finality/receipt و calendar/coverage semantics. گرامر فرضی ممنوع است.
 
 **Gate خروج:** تمام تست‌های مثبت/منفی، hash و reference controls، cutoff/availability و پذیرش منبع در دامنه مشخص باید اجرا و گزارش شوند. موارد بدون سند BLOCKED می‌مانند.
 
@@ -199,6 +200,15 @@ Independent Release Review + Explicit Owner Authorization
 
 تنها پس از عبور از Gateهای فنی، آماری، امنیتی و عملیاتی و دریافت مجوز صریح مالک پروژه. این مرحله جزو کار فعلی نیست.
 
+### شاخص پیشرفت نقشه‌راه
+
+وزن مراحل A تا H، Gateهای قابل‌اندازه‌گیری، وضعیت هر Gate و شواهد Commitمحور در فایل canonical زیر نگهداری می‌شوند:
+
+- `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json`
+- Renderer: `tools/project-progress/render_progress.py`
+
+README فقط بلوک تولیدشده از این مدل را نمایش می‌دهد. فقط Gateهای VALIDATED با evidence دارای Commit دقیق امتیاز می‌گیرند؛ وضعیت‌های IN_PROGRESS، BLOCKED و NOT_STARTED امتیاز ندارند. این شاخص میزان آمادگی استراتژی، سودآوری یا مجوز انتشار/معامله را نشان نمی‌دهد.
+
 ## 7. موانع و عوامل اتلاف وقت که باید حذف شوند
 
 | عامل | چرا اتلاف/ریسک ایجاد می‌کند | تصمیم کنترلی |
@@ -240,17 +250,17 @@ Independent Release Review + Explicit Owner Authorization
 9. فقط پس از بررسی گزارش، بسته VALIDATED تلقی می‌شود. اگر خطا وجود داشت، ابتدا علت‌یابی و سپس بسته اصلاحی بعدی ساخته می‌شود.
 10. main تا مجوز صریح مالک پروژه دست‌نخورده می‌ماند.
 
-## 10. وضعیت مستند در زمان تصویب این معماری
+## 10. وضعیت مستند در زمان بازبینی این نقشه‌راه
 
 - Repository: tahanazliyan/QUANTFORGE-CISD
 - Active branch: assistant/direct-development
-- Remote HEAD observed before this documentation correction: 257e9d1c177360121b11acd15b07a0c1ac31f847
-- Latest remote commit time at that observation: 2026-11-23T06:30:07Z
-- Last locally validated RP-01 baseline: Increment 2 before review fix, tested Commit 70f26ba3570b3cada311721eca36e5883aa79fbc, 41/41 combined tests passed.
-- Increment 2 review fix: schema-conformant identifier-only synchronization reference resolution corrected; 2 regression tests added. Post-fix Windows revalidation PENDING (expected 43/43).
-- Next action: Windows sync and 43-test post-fix validation; then complete schema-defined typed-link coverage inventory.
-- Phase 5A traceability audit: 52 invariants, 12 evidence gaps, 0 findings; evidence gaps remain open.
-- Phase 5B5 C1/C2 E2E: 11/11 tests passed for deterministic fixtures only.
+- Remote HEAD verified at this roadmap snapshot: 7c1ae88869571527dcb86e5cb1d34d43c442435c
+- Latest owner-reported RP-01 Windows validation: 63/63 on a9ddd3835c72bdeb883ba65b453e9a3f6af5456b; Safe Sync SYNCED; working tree CLEAN.
+- RP-07 Phase 5B4: 77/77 cross-record tests and required deterministic smoke gates passed on 7f3e1f117c1ed88cd5107e74cff768551508c1c9.
+- Phase 5B3 prerequisite in the Phase 5B4 runner: 15/15 positive schema cases, 37/37 negative probes, 22/22 JCS/SHA tests.
+- Phase 5A traceability audit: 52 invariants, 12 evidence gaps, 42 gap-to-invariant links, 0 findings; gaps remain OPEN.
+- Phase 5B5 C1/C2 E2E: 11/11 tests passed for deterministic fixtures only; no specialist RP-01..RP-06 conformance is implied.
+- Engineering Roadmap Completion Index model 0.1.0 is defined in PROJECT_PROGRESS_MODEL.json; only commit-specific VALIDATED gates earn credit.
 - No market-data provider or broker selected.
 - No provider-specific finality grammar or approved source capability profile.
 - SOURCE_ADMISSION policy-body grammar remains undefined and must not be invented.

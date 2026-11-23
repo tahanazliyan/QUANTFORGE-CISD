@@ -11,7 +11,37 @@
 
 ## وضعیت سنجش پیشرفت پروژه
 
-درصد کل پروژه تا زمان تعریف و تصویب وزن مراحل و Gateهای قابل‌اندازه‌گیری منتشر نمی‌شود. نسبت تست‌های موفق، تعداد Commitها یا تعداد فایل‌ها معیار تکمیل کل محصول نیستند. نوار درصدی پس از ایجاد مدل وزنی و شواهد‌محور مراحل A تا H، از همان منبع وضعیت تولید خواهد شد؛ تا آن زمان از نمایش عدد تخمینی خودداری می‌کنیم.
+وزن مراحل A تا H، Gateهای قابل‌اندازه‌گیری و شواهد هر Gate در فایل canonical مدل پیشرفت نگهداری می‌شوند. بلوک زیر از همان فایل تولید می‌شود؛ README منبع دوم وضعیت نیست.
+
+<!-- BEGIN GENERATED PROJECT PROGRESS -->
+> **شاخص تکمیل اعتبارسنجی‌شده نقشه‌راه مهندسی (Engineering Roadmap Completion Index): 19.5%**
+> [████░░░░░░░░░░░░░░░░]
+> فقط Gateهای VALIDATED با شواهد دارای Commit دقیق امتیاز می‌گیرند؛ IN_PROGRESS، BLOCKED و NOT_STARTED تا زمان عبور کامل از معیار پذیرش، سهم تکمیل ندارند.
+
+| مرحله | وزن نقشه‌راه | تکمیل Gateهای تأییدشده | وضعیت مرحله | سهم در شاخص کل |
+|---|---:|---:|---|---:|
+| A — حاکمیت و قراردادهای پایه | 10% | 75% | IN_PROGRESS | 7.5% |
+| B — شواهد منبع و Swing در RP-01 | 20% | 60% | IN_PROGRESS | 12.0% |
+| C — اعتبارسنجی تخصصی RP-02 تا RP-06 | 20% | 0% | BLOCKED | 0.0% |
+| D — مدل مرجع قطعی CISD | 15% | 0% | BLOCKED | 0.0% |
+| E — پژوهش تاریخی و ارزیابی آماری | 15% | 0% | BLOCKED | 0.0% |
+| F — اتصال MT5 و Expert Advisor | 10% | 0% | BLOCKED | 0.0% |
+| G — عملیات Shadow و Paper | 5% | 0% | BLOCKED | 0.0% |
+| H — ممیزی مستقل و انتشار محدود | 5% | 0% | BLOCKED | 0.0% |
+
+> مدل: 0.1.0 · وزن مراحل: 100% · مبنای شواهد اولیه: 7c1ae88869571527dcb86e5cb1d34d43c442435c
+> این شاخص، میزان آمادگی استراتژی، سودآوری، صلاحیت انتشار یا مجوز معامله زنده را اندازه‌گیری نمی‌کند.
+<!-- END GENERATED PROJECT PROGRESS -->
+
+### بازتولید و کنترل همگامی نوار پیشرفت
+
+```powershell
+python .\tools\project-progress\render_progress.py --write
+python .\tools\project-progress\render_progress.py --check
+python -m unittest discover -s tools\project-progress -p "test_*.py" -v
+```
+
+مدل مرجع: [PROJECT_PROGRESS_MODEL.json](docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json) · ابزار تولید: [render_progress.py](tools/project-progress/render_progress.py).
 
 ## مأموریت مخزن
 
@@ -73,11 +103,11 @@
 
 ادامه ممیزی Typed Reference در دو مسیر وابسته:
 
-1. formalization قرارداد authority/approval برای سه مصرف‌کننده Provenance، به‌ویژه SourceCapabilityProfile؛
-2. تعیین اینکه provenance مستقل publisher/acquisition برای timezone database چگونه اثبات و resolve می‌شود؛
+1. ادامه formalization قرارداد authority/approval برای سه مصرف‌کننده Provenance، به‌ویژه SourceCapabilityProfile؛
+2. تعیین provenance مستقل publisher/acquisition برای timezone database؛
 3. formalization رابطه سه مسیر Calendar Closure و grammar زمان محلی، DST و تبدیل قطعی به UTC؛
 4. تکمیل consumer-to-resolver matrix بدون گسترش fallback عمومی؛
-5. تعریف مدل وزنی و شواهد‌محور پیشرفت مراحل A تا H، پیش از انتشار درصد کل.
+5. به‌روزرسانی مدل پیشرفت فقط پس از دریافت و بررسی شواهد Gate جدید؛ README باید با اجرای renderer از مدل canonical بازتولید شود.
 
 تا زمان تصویب target grammar و قراردادهای Authority/Closure، پیاده‌سازی Resolver جدید ممنوع است.
 
