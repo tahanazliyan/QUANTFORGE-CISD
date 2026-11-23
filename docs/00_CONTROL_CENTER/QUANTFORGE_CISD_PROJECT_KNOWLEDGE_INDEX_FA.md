@@ -184,3 +184,13 @@
 - Failure outcomes remain orthogonal; no single Boolean conflates integrity, signature, identity, authority, time, resolution and lineage.
 - Fail-closed behavior applies to the affected claim and explicit required dependency scope, not automatically to unrelated consumers.
 - Next: Stage 1 / Step 1.10 — Proposal Review. No implementation or validation Gate advanced.
+
+
+## 11. Stage 1 Proposal Review checkpoint
+
+- Proposal Review: complete as review activity only; not a normative approval.
+- Authority Proposal: §19 contains AUTH-OPEN-01..AUTH-OPEN-12 and threat-model findings.
+- Current schema limitation: `authority_evidence_ref` remains optional opaque `Identifier`; required approval-provenance container does not guarantee a present proof reference.
+- Existing Registry Artifact and Dataset Manifest hash recipes remain separate and frozen only within their own contracts.
+- Stage 1 status: REVIEWED / EXIT BLOCKED; implementation readiness and contract freeze are not granted.
+- Next: Stage 2 / Step 2.1 Calendar closure path semantics.
