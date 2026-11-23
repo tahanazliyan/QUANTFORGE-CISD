@@ -411,3 +411,10 @@ Migration rules preserve old records and their original hash recipes. Opaque ide
 Future changes to Registry, Manifest and Source Capability Profile hashed projections require their own versioned recipe and known-answer tests. No existing recipe may be silently reused or changed.
 
 Next: Stage 1 / Step 1.9 — Failure Model. No implementation, test, progress percentage or VALIDATED Gate is advanced by this design checkpoint.
+
+
+## 14. Step 1.9 — Failure Model checkpoint
+
+Stage 1 Step 1.9 is complete as PROPOSED / NON-NORMATIVE design work. The model separates verification axes (integrity, signature, identity, authorization, temporal eligibility, resolution and lineage), defines candidate failure-code families, and limits failure propagation to explicit required dependency edges and the affected consumer scope. Consumer-specific failure consequences are documented for Registry artifacts, Source Capability Profiles, Dataset Manifests, Calendar closure evidence and timezone runtime binding.
+
+Candidate reason codes and dispositions are not frozen enums. Step 1.10 must review precedence, required/optional evidence, code stability, audit payload, threat model and acceptance criteria. No Schema, Resolver, hash recipe, canonicalization, cryptographic suite, migration code or tests changed. Next: Step 1.10 Proposal Review.
