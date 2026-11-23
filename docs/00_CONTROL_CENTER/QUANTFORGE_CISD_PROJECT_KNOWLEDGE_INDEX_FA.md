@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.0.7
+- Version: 1.0.8
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -116,7 +116,7 @@
 - Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)».
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)».
 - Historical Export: requested; archive receipt still requires owner-provided evidence.
-- RP-01 SourceCorrection endpoint specialist: IMPLEMENTED and Windows-local-validated 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Typed-reference audit now inventories Provenance and three distinct calendar closure reference paths plus the consumer-to-resolver map; authority/closure target grammars remain OPEN. See RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md §§3.1, 4.1 and 5.1.
+- RP-01 SourceCorrection endpoint specialist: IMPLEMENTED and Windows-local-validated 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Typed-reference audit now inventories Provenance and three distinct calendar closure paths, confirms no approved AuthorityEvidence target family in the inspected schema, records CalendarClosure local-time grammar gaps, and maps consumer-to-resolver behavior. See RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md §§3.1–3.2, 4.1–4.2 and 5.1.
 - Latest owner-reported RP-01 Evidence Integrity Windows validation: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Latest owner-reported RP-07 Phase 5B4 Windows implementation validation: 77/77 cross-record tests and all required deterministic smoke gates passed on commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; final marker `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED`.
 - Source audit confirms that the RP-01 evidence-integrity preflight is intentionally narrower than the existing Phase 5B-4 `cross_record_resolver.py`. The latter already handles many Dataset Manifest, revision-index, coverage, context-request/context, replay, RP-06 and component-resolution links.
