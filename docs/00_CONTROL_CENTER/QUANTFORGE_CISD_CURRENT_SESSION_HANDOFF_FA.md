@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.8
+- Version: 1.2.9
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -9,6 +9,7 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD at Phase 5B4 validation: `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
+- Latest verified remote branch HEAD before the typed-reference audit documentation checkpoint: `a080504fa369ff054ae8111703d0a919c470d2b5`.
 - Latest owner-reported local validation: `2026-11-23T07:22:20.7602359Z`; tested commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; Safe Sync `SYNCED`; working tree `CLEAN`.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
@@ -115,37 +116,38 @@ This result validates the implemented RP-07 Phase 5B4 cross-record resolver agai
 
 ماتریس اولیه Schema-to-Implementation در سند validation ثبت شده است. نتیجه معماری مهم این است که RP-01 evidence-integrity preflight از Resolver گسترده‌تر Phase 5B-4 جداست؛ قابلیت‌های موجود در `cross_record_resolver.py` نباید بی‌دلیل در RP-01 تکرار شوند.
 
-### Parent Manifest and Correction-Set Linkage — IMPLEMENTED / LOCAL VALIDATION PENDING
+### Parent Manifest and Correction-Set Linkage — IMPLEMENTED / PHASE5B4 WINDOWS VALIDATED
 
-در بسته فعلی، Resolver Phase 5B-4 تغییر کرده است:
-
+در Resolver Phase 5B-4:
 - `parent_manifest_ref` با ID/Version/Content Hash دقیق resolve می‌شود.
 - `parent_dataset_lineage_id` با Manifest والد تطبیق داده می‌شود و استفاده مجدد از Lineage والد برای خروجی اصلاح‌شده رد می‌شود.
 - هر `correction_set_refs` به رکورد تایپ‌شده `SOURCE_CORRECTION` در Lineage ورودی/والد resolve می‌شود.
-- Source Feed، source lineage، observed receipt، ترتیب receipt/availability و cutoff کنترل می‌شوند.
+- Source Feed، observed receipt، ترتیب receipt/availability و cutoff کنترل می‌شوند.
 - مجموعه event IDهای Resolve‌شده با `ReplayManifest.correction_event_ids` دقیقاً تطبیق داده می‌شود.
-- اشکال قبلی که Correction Event را در Lineage خروجی اصلاح‌شده جست‌وجو می‌کرد، اصلاح شده است؛ Correction متعلق به Lineage ورودی/والد است.
+- این بسته در Commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9` با 77/77 تست و تمام smoke gateهای Runner در Windows اعتبارسنجی شده است.
 
-تست‌های regression شامل 13 تست متمرکز و یک fixture یکپارچه corrected-manifest هستند. تعداد مورد انتظار تست‌های Phase 5B-4 برابر **77** است. اجرای محلی اولیه فقط 63 تست را کشف کرد؛ بررسی ساختار فایل نشان داد 14 تست جدید به‌اشتباه داخل تابع کمکی `make_bos_event_bundle` تعریف شده بودند و در discovery شرکت نمی‌کردند. اصلاح ساختاری آماده شده، اما هنوز روی Windows اجرا نشده است.
+**مرز مهم:** عبور Phase 5B4، اعتبارسنجی کامل semantics داخلی `SOURCE_CORRECTION` نیست. Fixture فعلی corrected-manifest، Parent/Correction-Set linkage را پوشش می‌دهد اما endpointهای واقعی Original/Corrected Revision و تطبیق Hashهای آن‌ها را Resolve نمی‌کند. این شکاف در سند `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` ثبت شده است.
 
-وضعیت فعلی: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` روی Commit فوق؛ دامنه و محدودیت‌ها در بخش 2D ثبت شده‌اند.
+تصمیم معماری بعدی: اعتبارسنجی endpointهای Correction در یک RP-01 SourceCorrection specialist validator انجام شود؛ منطق تخصصی RP-01 به Resolver عمومی Phase 5B4 منتقل نشود.
 
 ### Remaining OPEN items
 
-1. اعتبارسنجی داخلی SourceCorrection: اتصال original/corrected revision، hashهای دو endpoint و provenance خود Correction هنوز نیازمند بررسی مستقل است.
-2. `Provenance.authority_evidence_ref` و `CalendarClosure.provenance_ref` هنوز target family و grammar احراز Authority ندارند.
-3. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` هنوز قرارداد target/hash مشخصی ندارند.
-4. Generic RecordReference و خانواده‌های باقیمانده replay/event همچنان نیازمند inventory هستند.
+1. SourceCorrection endpoint semantics: resolve دقیق Original/Corrected Revision، تطبیق logical key/source lineage و تطبیق Hashها؛ در RP-01 specialist validator.
+2. Correction provenance trust: target family و authority/admission grammar برای `correction_provenance.provenance_reference` هنوز تعریف نشده است.
+3. `Provenance.authority_evidence_ref` و `CalendarClosure.provenance_ref` فاقد target-family/hash/authority-verification contract هستند.
+4. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` فاقد قرارداد target/hash/time هستند.
+5. Generic RecordReference و خانواده‌های باقی‌مانده replay/event هنوز نیازمند ماتریس کامل consumer-to-resolver هستند.
 
-### Next action — continue typed-reference inventory
+### Next action — RP-01 SourceCorrection specialist
 
-Gate محلی Phase 5B4 با 77/77 تست و تمام smoke assertions مورد انتظار عبور کرده است. کار بعدی، ادامه بررسی typed-reference inventory و قراردادهای unresolved است؛ بدون تعمیم نتیجه این runner به provider finality، policy interpretation یا مجوز اجرای معاملاتی.
+ابتدا validator مستقل SourceCorrection را بر مبنای قرارداد Phase 4B و Dataset Manifest/Source Revision Index در Phase 5A-2b طراحی و پیاده‌سازی می‌کنیم. Provenance trust و Calendar closure evidence تا زمان تعیین target grammar مستقل، fail-closed/OPEN باقی می‌مانند. جزئیات Source Contract Audit در `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` ثبت شده است.
 
 GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Broker انتخاب نشده و EA/MT5/Strategy Tester/AutoTrading/Live execution مجاز نیست.
 
 ## 4. وضعیت پایدار پروژه
 
 - Active branch: `assistant/direct-development`
+- Audit baseline before the current documentation checkpoint: `a080504fa369ff054ae8111703d0a919c470d2b5`.
 - Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
 - Local Windows RP-01 Evidence Integrity baseline: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Local Windows RP-07 Phase 5B4 implementation validation: 77/77 cross-record tests plus all required fixtures/smokes passed on commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
@@ -172,8 +174,8 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 2. Read `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`.
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
-5. Read Increment 2 specification, implementation and tests before defining next work.
-6. Post-fix 43/43 Windows checkpoint is complete; read the updated Increment 2 validation record and continue the typed-reference inventory without rerunning the same suite absent code changes.
+5. Read `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` and the Phase 4B / 5A-2b / 5B4 contracts.
+6. Continue with the dedicated RP-01 SourceCorrection specialist validator; do not rerun the 43/43 or 77/77 suites absent relevant code changes.
 
 ## 7. Mandatory per-response continuity
 

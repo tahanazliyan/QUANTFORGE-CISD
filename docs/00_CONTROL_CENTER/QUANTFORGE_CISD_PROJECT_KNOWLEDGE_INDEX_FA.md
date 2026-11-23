@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.0.3
+- Version: 1.0.4
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -34,6 +34,7 @@
 | نیازمندی‌ها و الزامات | `docs/04_REQUIREMENTS/` | شناسه پایدار، معیار پذیرش و منبع |
 | schemaها و قراردادهای داده | `docs/04_SCHEMAS/` | ساختار و semantics رسمی هر artifact |
 | گزارش پیاده‌سازی و اعتبارسنجی | `docs/08_VALIDATION/` | Commit دقیق، فرمان، محیط، خروجی و محدودیت |
+| ممیزی typed reference و شکاف semantics | `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` | تفکیک قرارداد، resolver عمومی، specialist و targetهای حل‌نشده |
 | راهنمای اجرای محلی | `tools/local-validation/README_FA.md` و runner متناظر | دستور اجرایی واقعی و قابل تکرار |
 | بازیابی ۱۸ مکالمه تاریخی CISD | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md` | کار مستقل و در انتظار دریافت Export |
 | نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
@@ -111,16 +112,18 @@
 
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified commit for the completed RP-07 Phase 5B4 local validation: `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
+- Latest verified remote branch HEAD before the typed-reference audit documentation checkpoint: `a080504fa369ff054ae8111703d0a919c470d2b5`.
 - Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)».
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)».
 - Historical Export: requested; archive receipt still requires owner-provided evidence.
-- Active technical work package: RP-01 Phase 5B6 Increment 2 typed-reference inventory plus Phase 5B-4 parent-manifest/correction-set linkage implementation; Windows local validation pending.
+- Active technical work package: initial typed-reference semantic-gap audit completed; next implement a dedicated RP-01 SourceCorrection endpoint validator. Provenance/authority and exceptional-closure target grammars remain OPEN.
 - Latest owner-reported RP-01 Evidence Integrity Windows validation: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Latest owner-reported RP-07 Phase 5B4 Windows implementation validation: 77/77 cross-record tests and all required deterministic smoke gates passed on commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; final marker `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED`.
 - Source audit confirms that the RP-01 evidence-integrity preflight is intentionally narrower than the existing Phase 5B-4 `cross_record_resolver.py`. The latter already handles many Dataset Manifest, revision-index, coverage, context-request/context, replay, RP-06 and component-resolution links.
-- Implemented and locally validated in RP-07 Phase 5B4: exact parent-manifest resolution, corrected-lineage separation, typed SOURCE_CORRECTION resolution in parent/input lineage, observed-receipt/cutoff checks, and exact Manifest-to-Replay correction-event set reconciliation. The Windows run executed all 77 tests and passed positive Context, Model A/B and empty-bundle fail-closed fixtures. Open gaps remain: SourceCorrection original/corrected revision endpoint/hash semantics; provenance/authority validation; exceptional-closure evidence target resolution; remaining generic/replay/event reference families.
+- Implemented and locally validated in RP-07 Phase 5B4: exact parent-manifest resolution, corrected-lineage separation, typed SOURCE_CORRECTION resolution in parent/input lineage, observed-receipt/cutoff checks, and exact Manifest-to-Replay correction-event set reconciliation. Windows validation passed 77/77 tests and all required smoke fixtures. This does not validate SourceCorrection's internal revision endpoints/hashes or provenance trust; those remain separate specialist work.
 - The initial Phase 5B4 run discovered 63/77 tests because 14 corrected-manifest tests were nested in an unreachable helper scope. The class-boundary correction was committed as `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
 - The subsequent Windows runner synchronized that exact commit and passed the complete 77/77 cross-record suite, positive Context fixture, Model A/B deterministic qualification fixtures, and empty-bundle fail-closed assertions. Final marker: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` (GeneratedAt `2026-11-23T07:22:20.7602359Z`). This validates the implemented Phase 5B4 scope only. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
+- Initial typed-reference audit: `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`; SourceCorrection endpoint linkage is assigned to a dedicated RP-01 specialist validator, while provenance and closure target grammars remain OPEN.
 
 ---
 

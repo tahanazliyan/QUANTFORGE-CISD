@@ -74,8 +74,8 @@ This is a source-level inventory, not a new execution or validation result. The 
 | Dataset Manifest: availability and revision-selection policies | Exact policy ID/version/family/hash; both in manifest recipe | Resolves availability policy only | Resolves both policies, checks exact family and effective interval at cutoff | COVERED in Phase 5B-4 |
 | Dataset Manifest: coverage ledger(s) | Exact ledger ID/version/hash; root ref is in recipe; per-scope ledger refs are part of CoverageScope | Not fully resolved | Resolves manifest root and per-scope ledgers; reconciles scope identity, generator version, counts, slots and selected revisions | COVERED in Phase 5B-4 |
 | Dataset Manifest: synchronization evidence | Content-addressed typed evidence ref; included in recipe | Not traversed from manifest | Uses content-reference resolution against the declared family, recipe and digest | COVERED in Phase 5B-4, subject to source-specific grammar limits |
-| Dataset Manifest: parent manifest | Exact DatasetManifestReference is schema-defined and hash-bound | Not traversed | No direct `parent_manifest_ref` resolution found in the current resolver | OPEN |
-| Dataset Manifest: correction_set_refs | Generic RecordReference array is schema-defined and hash-bound | Not traversed | Corrected replay resolves replay-manifest correction event IDs, but does not reconcile the manifest's own `correction_set_refs` set | OPEN |
+| Dataset Manifest: parent manifest | Exact DatasetManifestReference is schema-defined and hash-bound | Not traversed | Exact parent ID/version/hash resolution and parent/output lineage separation | COVERED in Phase 5B4; owner-run Windows validation passed |
+| Dataset Manifest: correction_set_refs | Generic RecordReference array is schema-defined and hash-bound | Not traversed | Exact typed SOURCE_CORRECTION resolution in parent/input lineage; availability/cutoff checks; exact Manifest-to-Replay correction-event set reconciliation | COVERED for reference/linkage layer in Phase 5B4; internal SourceCorrection endpoint semantics remain OPEN |
 | Dataset Manifest: provenance | Structured Provenance object is included in the manifest hash projection | Hash binds the declared fields only | No provenance-authority/provenance-reference validation found | OPEN; integrity is not authority verification |
 | ValidationContextRequest: manifest/replay refs | Exact manifest ref; generic typed RecordReference for replay; both hash-bound | Not resolved by this preflight | Context resolution binds request to exact manifest and replay reference, then resolves replay event under lineage | COVERED in Phase 5B-4 |
 | ValidationContextRequest: required policies/contracts | Exact typed references and request hash projection | Not resolved by this preflight | Required policies are included in exact policy-set checks; contracts are resolved and required as RESOLVED components | COVERED in Phase 5B-4 |
@@ -101,17 +101,16 @@ This is a source-level inventory, not a new execution or validation result. The 
 
 ### Open gaps to carry forward
 
-- Exact parent-manifest resolution and parent lineage/hash consistency.
-- Reconciliation of manifest-level `correction_set_refs` with the corrected dataset/replay correction identities.
-- Explicit validation of manifest `provenance` semantics and authority evidence; keep issuer authority distinct from content integrity.
-- Resolution/validation of `NonTradingInterval.closure_evidence_ref` for evidenced exceptional closures.
-- Determine, from approved normative contracts, whether these gaps belong in the Phase 5B-4 resolver or a separate Dataset Manifest integrity layer. Do not patch RP-01 preflight merely to make its coverage appear exhaustive.
-- Continue inspecting remaining generic/replay/event reference families and their exact schema/hash/transport contracts before implementation.
+- SourceCorrection internal original/corrected revision resolution, logical-key/source-lineage equality and endpoint content-hash consistency; implement in a dedicated RP-01 specialist, not the generic Phase 5B4 resolver.
+- Correction provenance trust: `correction_provenance.provenance_reference` has no frozen target-family/hash/authority grammar.
+- Explicit validation of `Provenance.authority_evidence_ref` and CalendarClosure `provenance_ref`; keep issuer authority distinct from content integrity.
+- Resolution/validation of `NonTradingInterval.closure_evidence_ref` and `CalendarArtifact.exceptional_closure_evidence_refs` for evidenced exceptional closures.
+- Complete consumer-to-resolver inventory for generic RecordReference, DomainEventReference and RP06EventReference families.
 
 No schema or implementation gap is closed by this inventory. GAP-01 through GAP-12 remain OPEN unless separately closed with their own required evidence.
 
 
-## Parent Manifest and Correction-Set Linkage — IMPLEMENTED / LOCAL VALIDATION PENDING
+## Parent Manifest and Correction-Set Linkage — IMPLEMENTED / PHASE5B4 WINDOWS VALIDATED
 
 ### Normative basis
 
@@ -137,13 +136,15 @@ The implementation follows these already-approved contracts:
 - 1 end-to-end corrected-manifest fixture test through schema, hash and Dataset Manifest validation.
 - Cross-record unit suite expected count updated from 63 to **77** in `Run-Phase5B4ValidationWithClipboard.ps1`.
 
-**Execution status: NOT EXECUTED.** These are authored tests and implementation changes only. The 77-test result, Phase 5B3 prerequisite, positive Context/Model A/Model B smoke fixtures and blocked-empty-bundle gate must be confirmed by the owner-run Windows Phase 5B4 runner before this package is marked VALIDATED.
+**Execution status: PASSED for the Phase 5B4 linkage scope.** The owner-run Windows runner synchronized commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`, executed 77/77 cross-record tests, and passed the positive Context, Model A/B and empty-bundle fail-closed smoke gates. Final marker: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED`; full evidence is recorded in `RP07_PHASE_5B4_IMPLEMENTATION_VALIDATION.md`.
+
+**Scope qualification:** the existing corrected-manifest fixture proves parent/manifest correction-set reference resolution, not the internal SourceCorrection original/corrected revision endpoints or their hash consistency. Those semantics remain OPEN and are assigned to a dedicated RP-01 specialist validator.
 
 ### Explicit remaining gaps
 
-- The SourceCorrection payload's internal original/corrected revision linkage, content-hash endpoint consistency and source-correction provenance trust still require a dedicated semantic validation pass. This package resolves the Manifest/Replay references; it does not claim the entire Phase 4B correction semantic contract is implemented.
-- `Provenance.authority_evidence_ref`, CalendarClosure `provenance_ref`, CalendarArtifact `exceptional_closure_evidence_refs`, and `NonTradingInterval.closure_evidence_ref` are still opaque identifiers without a frozen target-family/hash/authority-verification contract. Do not invent one.
-- Provenance authority authentication and exceptional closure evidence resolution remain OPEN.
-- Remaining generic RecordReference and replay/event reference families require further inventory.
+- SourceCorrection original/corrected endpoint linkage, logical-key/source-lineage equality and endpoint hash consistency require a dedicated RP-01 semantic validator.
+- Correction provenance trust remains OPEN: `provenance_reference` has no frozen target family/hash/authority-verification grammar.
+- `Provenance.authority_evidence_ref`, CalendarClosure `provenance_ref`, CalendarArtifact `exceptional_closure_evidence_refs`, and `NonTradingInterval.closure_evidence_ref` remain opaque identifiers without frozen target-family/hash/time/authority contracts. Do not invent one.
+- Remaining generic RecordReference and replay/event reference families require a complete consumer-to-resolver inventory.
 
 No GAP-01 through GAP-12 is closed by this implementation alone. No provider/feed/broker is selected and no EA, Strategy Tester, AutoTrading or live-trading authorization is implied.
