@@ -55,13 +55,23 @@
 
 این گزارش فقط baseline پیش از اصلاح Review را اعتبارسنجی کرده است. در بازبینی پس از تست، نقصی در resolution مرجع synchronization شناسایی و اصلاح شد. بنابراین نسخه فعلی کد پس از این اصلاح هنوز `NOT_REVALIDATED` است و نباید تا دریافت گزارش جدید 43/43، VALIDATED تلقی شود.
 
+## 2A. نتیجه تلاش محلی پس از Review Fix — Runner/Test Count Mismatch
+
+- User executed the local PowerShell runner on Windows; execution stopped at runner line 77.
+- Exact error: `Unexpected test count for test_rp01_evidence_integrity.py. Expected 14, observed 16.`
+- The report path was emitted: `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation\\RP07-Phase5B-RP01\\RP07_Phase5B_RP01_EvidenceIntegrity_Latest.txt`.
+- This is a runner expectation mismatch, not evidence that the 16 tests failed. Aggregate 43/43 validation is NOT established.
+- Live GitHub runner at the current branch HEAD expects 16 evidence-integrity tests, 27 Swing tests, total 43, and the review-fix marker.
+- The local runner content, local HEAD, upstream tracking state and working tree have not yet been inspected. Do not assume sync completed or manually edit files.
+- Next diagnostic: inspect local HEAD/branch/upstream/status and the exact local runner lines 8-16, 72-88; compare with origin/assistant/direct-development and capture the generated report's ending. Then repair only the identified sync/content discrepancy and rerun the official runner.
+
 ## 3. وضعیت فنی و اقدام بعدی
 
 Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح در Commit `9c91e5c847bc2609a5633a39e7c106a29315bd98` ثبت شده، اما هنوز روی Windows اجرا نشده است.
 
 **Next action:**
-1. Sync شاخه `assistant/direct-development` روی Windows.
-2. اجرای `Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1`؛ انتظار 27 تست Swing و 16 تست Evidence Integrity، مجموع 43/43.
+1. Resolve the local runner mismatch: local execution expected 14 evidence-integrity tests but observed 16; inspect local Git state and runner contents before changing or rerunning anything.
+2. Confirm local branch/HEAD/upstream and runner match the live remote runner (27 Swing + 16 Evidence Integrity = 43), then rerun the official runner.
 3. بررسی گزارش کامل و marker جدید `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED`.
 4. پس از عبور محلی، ادامه inventory کامل typed references بین Schema و implementation.
 5. تفکیک موارد دارای semantics مصوب از موارد مبهم؛ هیچ قرارداد ناقصی حدس زده نشود.
