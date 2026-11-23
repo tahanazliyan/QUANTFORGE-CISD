@@ -1,7 +1,7 @@
 # RP-07 Authority Evidence & Provenance — Contract Proposal
 
 - Document ID: QF-RP07-AUTH-PROPOSAL-001
-- Version: 0.3.0
+- Version: 0.4.0
 - Status: PROPOSED / NON-NORMATIVE
 - Date: 2026-11-23
 - Scope: Authority Evidence and Provenance consumer semantics
@@ -237,7 +237,7 @@ Membership در فهرست Calendar به‌تنهایی interval دقیق ledger
 
 این‌ها candidate vector هستند؛ expected output و reason code در Stage 3 freeze خواهند شد.
 
-## 15. Current disposition after Step 1.7
+## 15. Historical disposition after Step 1.7 (superseded by §19)
 
 - Steps 1.1–1.8: COMPLETE as design/inventory work, all PROPOSED / NON-NORMATIVE.
 - Step 1.9 Failure Model: NEXT.
@@ -306,7 +306,7 @@ The future contract must explicitly define how, if at all, these references conn
 - Historical records remain unchanged and deterministic under their original schema and hash recipe.
 - Failure states and reason codes are deferred to Step 1.9; adversarial expected outputs remain for Stage 3.
 
-## 17. Current disposition after Step 1.8
+## 17. Historical disposition after Step 1.8 (superseded by §19)
 
 - Steps 1.1–1.8: COMPLETE as PROPOSED / NON-NORMATIVE design work.
 - Step 1.9 Failure Model: NEXT.
@@ -388,3 +388,42 @@ These dispositions are not final enums or a universal policy. Step 1.10 must def
 ### 18.2 Step 1.9 disposition
 
 Step 1.9 is COMPLETE as a proposed failure taxonomy and consumer-impact model only. Reason-code strings and result/disposition labels remain candidates pending Step 1.10 review and Stage 3 golden vectors. No Schema, resolver, cryptographic implementation, migration code or tests changed. No normative enum or universal accept/reject policy is approved.
+
+
+## 19. Step 1.10 — Proposal Review and blocking decision register
+
+### Review findings and blocking decisions
+
+| ID | Decision / gap | Current disposition | Blocks |
+|---|---|---|---|
+| AUTH-OPEN-01 | Trust-anchor governance, bootstrap, rotation and emergency compromise procedure | OPEN | Authority verification |
+| AUTH-OPEN-02 | Normative issuer identity and key-binding model, including organization/person/service separation | OPEN | Identity authentication |
+| AUTH-OPEN-03 | Final role/action vocabulary and claim-type taxonomy; role inheritance is not implicit | OPEN | Authorization |
+| AUTH-OPEN-04 | Exact subject identity projection and typed-reference grammar per target family | OPEN | Reference resolution |
+| AUTH-OPEN-05 | Hash/canonicalization recipe for each newly introduced evidence family and exact projection boundaries | OPEN | Integrity implementation |
+| AUTH-OPEN-06 | Signature formats/algorithms, critical-header policy, algorithm-agility and downgrade resistance | OPEN | Signature verification |
+| AUTH-OPEN-07 | Timestamp authority trust, clock provenance, precision/uncertainty and ordering policy | OPEN | Proof-of-existence and point-in-time |
+| AUTH-OPEN-08 | Revocation/status source, freshness, effective/known time and key-compromise historical semantics | OPEN | Historical authorization |
+| AUTH-OPEN-09 | Multiple independent claims/evidence cardinality and conflict resolution for shared Provenance consumers | OPEN | Consumer integration |
+| AUTH-OPEN-10 | Required versus optional evidence and per-consumer legacy acceptance/quarantine/block policy | OPEN | Migration and runtime disposition |
+| AUTH-OPEN-11 | Stable reason-code namespace, payload schema, severity, precedence and versioning | OPEN | Deterministic findings |
+| AUTH-OPEN-12 | Audit record for verification assessment, reproducibility, evaluator version and trust-profile snapshot identity | OPEN | Auditability |
+
+### Cross-contract review findings
+
+1. The current JSON Schema keeps `Provenance.authority_evidence_ref` optional and typed only as `Identifier`. The outer `SourceCapabilityProfile.approval_provenance` object is required, but its inner authority evidence pointer is not. Therefore structural presence is not proof of authenticated approval.
+2. The schema has stronger reference patterns (`RegistryArtifactReference`, `ContractReference`, `SourceEvidenceReference`) alongside bare `Identifier` and `RecordReference`. A universal replacement type or resolver would erase family-specific semantics and is not justified.
+3. Registry Artifact and Dataset Manifest contracts already use distinct, versioned JCS/SHA-256 projections. Any new Authority Evidence, Trust Profile or Assessment family needs its own explicitly reviewed identity/hash contract; reusing a nearby recipe by resemblance is prohibited.
+4. Existing RP-01 outcomes such as `ADMITTED / REJECTED / PENDING / QUARANTINED` are source-admission-specific. RP-07 candidate claim dispositions must not silently extend or overload those enums.
+5. The current failure proposal needs explicit distinction between `NOT_EVALUATED` (not applicable/not attempted) and `UNAVAILABLE` or `UNSUPPORTED`; this is a design question, not an approved new status.
+6. A verification assessment must pin the exact Trust Profile/version/hash and evaluation cutoff used. Otherwise later trust-profile edits could change the apparent result of a historical assessment.
+7. Parser/canonicalization differential, duplicate JSON keys, Unicode normalization, algorithm downgrade, compromised trust anchors, recursive/cyclic evidence graphs and resource-exhaustion attacks require adversarial vectors.
+8. The current Proposal has stale historical disposition text in earlier sections (including §15 and §17) that does not consistently reflect Steps 1.8–1.9. This review increment must reconcile those summaries before treating the proposal as internally consistent.
+
+### Threat-model review
+
+Threat actors/cases to cover in Stage 3 include: malicious or compromised issuer; stolen/rotated/revoked signing key; malicious delegated signer; forged or replayed timestamp; substituted artifact behind mutable URI; cross-family reference confusion; duplicate/ambiguous identities; parser disagreement over canonical bytes; algorithm downgrade; late/backdated revocation; trust-profile rollback; orphan/cyclic dependency graph; and resource exhaustion through oversized or deeply nested evidence.
+
+### Review disposition
+
+Step 1.10 is COMPLETE as a review activity only. The proposal is internally reviewed and its blocking decisions and adversarial gaps are registered, but it is NOT contract-frozen and NOT implementation-ready. Stage 1 exit remains BLOCKED until the applicable decisions are resolved in the later contract-freeze process with exact schemas, threat vectors and known-answer tests. No normative trust anchor, cryptographic suite, identity projection, hash recipe, resolver behavior or universal legacy policy is approved.
