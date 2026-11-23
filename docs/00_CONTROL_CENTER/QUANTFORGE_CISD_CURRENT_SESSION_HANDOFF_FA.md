@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.5
+- Version: 1.2.6
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest verified remote branch HEAD before this Handoff update: `ab8c30461b6cfe90316a3892b03055a89485d10d`
+- Latest verified remote branch HEAD before this Handoff update: `b9174d7b83db242857f545a1f46a16951c4bd2ff`
 - Latest owner-reported local diagnostic: `2026-11-23T06:43:38.6050099Z`
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
@@ -83,37 +83,41 @@
 
 ## 3. وضعیت فنی و اقدام بعدی
 
-### Typed Reference Inventory — source audit completed (2026-11-23)
+### Typed Reference Inventory — source audit
 
-موجودی اولیه Schema-to-Implementation در سند canonical زیر ثبت شد:
-`docs/08_VALIDATION/RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md`
-بخش: `Initial Schema-to-Implementation Typed Reference Inventory`.
+ماتریس اولیه Schema-to-Implementation در سند validation ثبت شده است. نتیجه معماری مهم این است که RP-01 evidence-integrity preflight از Resolver گسترده‌تر Phase 5B-4 جداست؛ قابلیت‌های موجود در `cross_record_resolver.py` نباید بی‌دلیل در RP-01 تکرار شوند.
 
-نکته معماری کلیدی: `rp01_evidence_integrity.py` فقط preflight محدود Integrity/Typed-Link است؛ Resolver گسترده‌تر Phase 5B-4 در `cross_record_resolver.py` بخش مهمی از Dataset Manifest، Revision Index، Coverage Ledger، Validation Context، Replay، Event Bundle و RP-06 references را resolve می‌کند. بنابراین نباید نبود یک مسیر در RP-01 preflight را با نبود همان قابلیت در کل مخزن یکی دانست.
+### Parent Manifest and Correction-Set Linkage — IMPLEMENTED / LOCAL VALIDATION PENDING
 
-### Confirmed covered by existing Phase 5B-4 resolver
+در بسته فعلی، Resolver Phase 5B-4 تغییر کرده است:
 
-- Dataset Manifest: calendar/specification refs، source revision index، availability/revision-selection policies، coverage ledger و synchronization evidence.
-- ValidationContextRequest: manifest/replay binding، required policy/contract refs و source event bundle pinning.
-- ValidationContext: exact context request، manifest/lineage/cutoff/scope، replay manifest، RP-06 evidence، component resolutions و context readiness recomputation.
-- Revision index entries و Coverage Ledger: ordering/count/scope/time/cutoff/admission/selected-revision reconciliation در مسیرهای پیاده‌سازی‌شده.
-- ContractArtifact و Source Event Bundle: dedicated exact identity/hash resolution.
+- `parent_manifest_ref` با ID/Version/Content Hash دقیق resolve می‌شود.
+- `parent_dataset_lineage_id` با Manifest والد تطبیق داده می‌شود و استفاده مجدد از Lineage والد برای خروجی اصلاح‌شده رد می‌شود.
+- هر `correction_set_refs` به رکورد تایپ‌شده `SOURCE_CORRECTION` در Lineage ورودی/والد resolve می‌شود.
+- Source Feed، source lineage، observed receipt، ترتیب receipt/availability و cutoff کنترل می‌شوند.
+- مجموعه event IDهای Resolve‌شده با `ReplayManifest.correction_event_ids` دقیقاً تطبیق داده می‌شود.
+- اشکال قبلی که Correction Event را در Lineage خروجی اصلاح‌شده جست‌وجو می‌کرد، اصلاح شده است؛ Correction متعلق به Lineage ورودی/والد است.
 
-### Open gaps identified — not closed
+تست‌های regression به 13 تست متمرکز و یک fixture یکپارچه corrected-manifest گسترش یافته‌اند. تعداد مورد انتظار تست‌های Phase 5B-4 اکنون **77** است.
 
-1. `DatasetManifest.parent_manifest_ref`: در resolver فعلی مسیر مستقیم resolve پیدا نشد.
-2. `DatasetManifest.correction_set_refs`: replay-manifest correction event IDs resolve می‌شوند، اما reconciliation با correction_set_refs خود Manifest پیدا نشد.
-3. `DatasetManifest.provenance`: hash projection آن را bind می‌کند، اما provenance/authority semantics مستقلاً validate نمی‌شود.
-4. `NonTradingInterval.closure_evidence_ref`: شناسه closure evidence در Schema وجود دارد، اما مسیر resolve مستقیم در Resolver پیدا نشد.
-5. دامنه generic RecordReference و خانواده‌های replay/event باید در برابر transport/schema unions و normative contracts تکمیل شود.
+**هیچ تست محلی هنوز اجرا نشده است.** وضعیت این بسته `IMPLEMENTED / NOT_EXECUTED` است، نه PASSED یا VALIDATED.
 
-این یافته‌ها source-level audit هستند؛ تست تازه‌ای اجرا نشده و هیچ رفتار اجرایی جدیدی تأیید نشده است. نتیجه 43/43 قبلی صرفاً همان RP-01 preflight/Swing scope را پوشش می‌دهد. GAP-01 تا GAP-12 همچنان OPEN هستند.
+### Remaining OPEN items
 
-**Next action:**
-1. برای چهار شکاف بالا، قراردادهای normative مرتبط را دقیق‌تر بررسی کن؛ مشخص کن کدام لایه مالک semantics است و آیا target type/identity/hash grammar کافی و مصوب وجود دارد.
-2. ادامه موجودی generic RecordReference، replay/event refs و closure/provenance evidence را با تست‌های موجود تطبیق بده.
-3. فقط پس از تعیین owner layer و semantics قطعی، طراحی تست‌های مثبت/منفی/fail-closed را انجام بده؛ فعلاً کد را تغییر نده.
-4. پس از نهایی‌شدن inventory، یک بسته پیاده‌سازی محدود و قابل اعتبارسنجی تعریف کن؛ سپس validation محلی Windows را روی Commit دقیق اجرا کن.
+1. اعتبارسنجی داخلی SourceCorrection: اتصال original/corrected revision، hashهای دو endpoint و provenance خود Correction هنوز نیازمند بررسی مستقل است.
+2. `Provenance.authority_evidence_ref` و `CalendarClosure.provenance_ref` هنوز target family و grammar احراز Authority ندارند.
+3. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` هنوز قرارداد target/hash مشخصی ندارند.
+4. Generic RecordReference و خانواده‌های باقیمانده replay/event همچنان نیازمند inventory هستند.
+
+### Next action — local validation gate
+
+مالک پروژه باید پس از Safe Sync، اسکریپت زیر را در Windows PowerShell 7 اجرا کند:
+
+`tools/local-validation/Run-Phase5B4ValidationWithClipboard.ps1`
+
+Runner باید زنجیره prerequisite Phase 5B3، تعداد دقیق **77** تست cross-record، positive Context fixture، Model A/B fixtures و empty-bundle fail-closed gate را اجرا کند. گزارش کامل و marker نهایی باید بازگردانده شود. تا پیش از آن هیچ نتیجه‌ای به PASSED/VALIDATED ارتقا نمی‌یابد.
+
+GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Broker انتخاب نشده و EA/MT5/Strategy Tester/AutoTrading/Live execution مجاز نیست.
 
 ## 4. وضعیت پایدار پروژه
 

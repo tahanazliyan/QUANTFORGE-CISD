@@ -109,3 +109,41 @@ This is a source-level inventory, not a new execution or validation result. The 
 - Continue inspecting remaining generic/replay/event reference families and their exact schema/hash/transport contracts before implementation.
 
 No schema or implementation gap is closed by this inventory. GAP-01 through GAP-12 remain OPEN unless separately closed with their own required evidence.
+
+
+## Parent Manifest and Correction-Set Linkage — IMPLEMENTED / LOCAL VALIDATION PENDING
+
+### Normative basis
+
+The implementation follows these already-approved contracts:
+
+- Phase 5A-2b: a corrected dataset has a distinct output lineage, identifies its exact parent Manifest/lineage, pins its exact correction set, and cannot include a correction unavailable by its evaluation cutoff.
+- Phase 4E: every correction identity resolves as a typed `SOURCE_CORRECTION` record in the permitted input/correction lineage; corrected replay declares exact correction event IDs.
+- Phase 4B: source corrections retain source lineage and, for observed receipt, carry `correction_source_received_time`.
+- Phase 4D: corrected replay is immutable and isolated from its input/as-known lineage.
+
+### Implemented in `cross_record_resolver.py`
+
+1. Resolve `parent_manifest_ref` by exact Manifest ID, version and content hash.
+2. Check the declared `parent_dataset_lineage_id` against the resolved parent and reject a corrected output that reuses its parent's lineage.
+3. Resolve each Manifest `correction_set_refs` entry as exact typed `SOURCE_CORRECTION` in the declared parent/input dataset lineage.
+4. Reject wrong reference families, duplicate correction references, missing targets, source-feed mismatch, unproven/non-observed correction availability, backdated availability, and corrections whose receipt/availability exceeds the Manifest cutoff.
+5. Compare the resolved correction event IDs from the Manifest with the Replay Manifest's exact `correction_event_ids` set.
+6. Resolve each Replay correction by exact event ID and require its event type to be `SOURCE_CORRECTION` and its dataset lineage to belong to the Replay Manifest's declared input lineage set. This corrects the previous erroneous attempt to resolve source corrections against the corrected output lineage.
+
+### Regression coverage authored
+
+- 13 focused unit tests for exact parent resolution, parent-lineage integrity, correction-set typed resolution, fail-closed cases, observed-receipt/cutoff rules, and replay correction-set equality/input-lineage constraints.
+- 1 end-to-end corrected-manifest fixture test through schema, hash and Dataset Manifest validation.
+- Cross-record unit suite expected count updated from 63 to **77** in `Run-Phase5B4ValidationWithClipboard.ps1`.
+
+**Execution status: NOT EXECUTED.** These are authored tests and implementation changes only. The 77-test result, Phase 5B3 prerequisite, positive Context/Model A/Model B smoke fixtures and blocked-empty-bundle gate must be confirmed by the owner-run Windows Phase 5B4 runner before this package is marked VALIDATED.
+
+### Explicit remaining gaps
+
+- The SourceCorrection payload's internal original/corrected revision linkage, content-hash endpoint consistency and source-correction provenance trust still require a dedicated semantic validation pass. This package resolves the Manifest/Replay references; it does not claim the entire Phase 4B correction semantic contract is implemented.
+- `Provenance.authority_evidence_ref`, CalendarClosure `provenance_ref`, CalendarArtifact `exceptional_closure_evidence_refs`, and `NonTradingInterval.closure_evidence_ref` are still opaque identifiers without a frozen target-family/hash/authority-verification contract. Do not invent one.
+- Provenance authority authentication and exceptional closure evidence resolution remain OPEN.
+- Remaining generic RecordReference and replay/event reference families require further inventory.
+
+No GAP-01 through GAP-12 is closed by this implementation alone. No provider/feed/broker is selected and no EA, Strategy Tester, AutoTrading or live-trading authorization is implied.

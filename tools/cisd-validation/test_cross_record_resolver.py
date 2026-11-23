@@ -11,6 +11,7 @@ from collections import defaultdict
 from evidence_hash_contract import canonical_projection_bytes, compute_record_content_hash
 from cross_record_resolver import CrossRecordResolver, _coverage_counts, _scope_key, _revision_identity_matches
 from build_cross_record_ready_smoke_bundle import build_bundle, build_model_qualified_bundle
+from identity_contract import expected_event_id
 
 
 def empty_bundle():
@@ -525,6 +526,359 @@ def make_mss_event_bundle():
     ]
     return bundle
 
+
+    def _source_correction_event(self, event_id="event-correction-1", record_id="correction-1",
+                                 dataset_lineage_id="parent-lineage", source_feed_id="feed-1",
+                                 availability_time="2026-11-22T09:00:00Z",
+                                 received_time="2026-11-22T08:59:00Z",
+                                 availability_basis="OBSERVED_RECEIPT"):
+        return {
+            "envelope": {
+                "event_id": event_id,
+                "event_type": "SOURCE_CORRECTION",
+                "dataset_lineage_id": dataset_lineage_id,
+                "source_lineage_id": "source-lineage-1",
+                "availability_basis": availability_basis,
+                "availability_time": availability_time,
+            },
+            "payload": {
+                "correction_record_id": record_id,
+                "source_feed_id": source_feed_id,
+                "correction_source_received_time": received_time,
+            },
+        }
+
+    def test_corrected_manifest_parent_resolves_exact_identity_and_lineage(self):
+        parent = {
+            "manifest_id": "parent-manifest", "manifest_version": "1.0.0",
+            "content_hash": "a" * 64, "dataset_lineage_id": "parent-lineage",
+        }
+        child = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "dataset_lineage_id": "child-lineage", "lineage_mode": "CORRECTED_DATASET",
+            "parent_dataset_lineage_id": "parent-lineage",
+            "parent_manifest_ref": {
+                "manifest_id": "parent-manifest", "manifest_version": "1.0.0",
+                "content_hash": "a" * 64,
+            },
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["dataset_manifests"] = [parent, child]
+        resolver.build_indexes()
+        self.assertIs(resolver._resolve_manifest_parent(child, "/child"), parent)
+        self.assertEqual(resolver.findings, [])
+
+    def test_corrected_manifest_missing_parent_fails_closed(self):
+        child = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "dataset_lineage_id": "child-lineage", "lineage_mode": "CORRECTED_DATASET",
+            "parent_dataset_lineage_id": "parent-lineage",
+            "parent_manifest_ref": {
+                "manifest_id": "missing-parent", "manifest_version": "1.0.0",
+                "content_hash": "a" * 64,
+            },
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["dataset_manifests"] = [child]
+        resolver.build_indexes()
+        self.assertIsNone(resolver._resolve_manifest_parent(child, "/child"))
+        self.assertIn("REFERENCE_NOT_FOUND", {item["code"] for item in resolver.findings})
+
+    def test_corrected_manifest_parent_lineage_mismatch_is_rejected(self):
+        parent = {
+            "manifest_id": "parent-manifest", "manifest_version": "1.0.0",
+            "content_hash": "a" * 64, "dataset_lineage_id": "actual-parent-lineage",
+        }
+        child = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "dataset_lineage_id": "child-lineage", "lineage_mode": "CORRECTED_DATASET",
+            "parent_dataset_lineage_id": "declared-parent-lineage",
+            "parent_manifest_ref": {
+                "manifest_id": "parent-manifest", "manifest_version": "1.0.0",
+                "content_hash": "a" * 64,
+            },
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["dataset_manifests"] = [parent, child]
+        resolver.build_indexes()
+        resolver._resolve_manifest_parent(child, "/child")
+        self.assertIn("MANIFEST_PARENT_LINEAGE_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_corrected_manifest_must_use_distinct_parent_lineage(self):
+        parent = {
+            "manifest_id": "parent-manifest", "manifest_version": "1.0.0",
+            "content_hash": "a" * 64, "dataset_lineage_id": "same-lineage",
+        }
+        child = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "dataset_lineage_id": "same-lineage", "lineage_mode": "CORRECTED_DATASET",
+            "parent_dataset_lineage_id": "same-lineage",
+            "parent_manifest_ref": {
+                "manifest_id": "parent-manifest", "manifest_version": "1.0.0",
+                "content_hash": "a" * 64,
+            },
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["dataset_manifests"] = [parent, child]
+        resolver.build_indexes()
+        resolver._resolve_manifest_parent(child, "/child")
+        self.assertIn("CORRECTED_MANIFEST_LINEAGE_NOT_DISTINCT", {item["code"] for item in resolver.findings})
+
+    def test_manifest_correction_reference_resolves_in_exact_parent_lineage(self):
+        event = self._source_correction_event()
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CORRECTION", "record_id": "correction-1"}],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolved = resolver._resolve_manifest_correction_set(manifest, "/child")
+        self.assertEqual(resolved, {"event-correction-1"})
+        self.assertEqual(resolver.findings, [])
+
+    def test_manifest_correction_reference_rejects_wrong_record_type(self):
+        event = self._source_correction_event()
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CANDLE_REVISION", "record_id": "correction-1"}],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        self.assertIn("MANIFEST_CORRECTION_REFERENCE_TYPE_INVALID", {item["code"] for item in resolver.findings})
+
+    def test_manifest_correction_reference_missing_target_fails_closed(self):
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CORRECTION", "record_id": "missing-correction"}],
+        }
+        resolver = self.make_resolver()
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        self.assertIn("DOMAIN_EVENT_REFERENCE_NOT_RESOLVED", {item["code"] for item in resolver.findings})
+
+    def test_manifest_correction_reference_rejects_source_feed_mismatch(self):
+        event = self._source_correction_event(source_feed_id="different-feed")
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CORRECTION", "record_id": "correction-1"}],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        self.assertIn("MANIFEST_CORRECTION_SOURCE_FEED_MISMATCH", {item["code"] for item in resolver.findings})
+
+    def test_manifest_correction_reference_after_cutoff_fails_closed(self):
+        event = self._source_correction_event(
+            availability_time="2026-11-22T10:00:01Z",
+            received_time="2026-11-22T10:00:00Z",
+        )
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CORRECTION", "record_id": "correction-1"}],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        self.assertIn("MANIFEST_CORRECTION_AFTER_CUTOFF", {item["code"] for item in resolver.findings})
+
+    def test_manifest_correction_reference_requires_observed_receipt(self):
+        event = self._source_correction_event(availability_basis="SIMULATED_BAR_CLOSE")
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CORRECTION", "record_id": "correction-1"}],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        self.assertIn("MANIFEST_CORRECTION_AVAILABILITY_UNPROVEN", {item["code"] for item in resolver.findings})
+
+    def test_manifest_correction_reference_rejects_duplicate_identity(self):
+        event = self._source_correction_event()
+        reference = {"record_type": "SOURCE_CORRECTION", "record_id": "correction-1"}
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [reference, dict(reference)],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        self.assertIn("MANIFEST_CORRECTION_REFERENCE_DUPLICATE", {item["code"] for item in resolver.findings})
+
+    def test_replay_correction_set_must_match_manifest_and_input_lineage(self):
+        event = self._source_correction_event()
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CORRECTION", "record_id": "correction-1"}],
+        }
+        replay = {
+            "replay_manifest_id": "replay-1",
+            "input_dataset_lineage_ids": ["parent-lineage"],
+            "correction_event_ids": ["event-correction-1"],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        resolver._validate_replay_correction_set(manifest, replay, "/replay")
+        self.assertEqual(resolver.findings, [])
+
+    def test_replay_correction_set_mismatch_is_rejected(self):
+        event = self._source_correction_event()
+        manifest = {
+            "manifest_id": "child-manifest", "manifest_version": "1.0.0",
+            "lineage_mode": "CORRECTED_DATASET", "dataset_lineage_id": "child-lineage",
+            "parent_dataset_lineage_id": "parent-lineage", "source_feed_id": "feed-1",
+            "evaluation_cutoff": "2026-11-22T10:00:00Z",
+            "correction_set_refs": [{"record_type": "SOURCE_CORRECTION", "record_id": "correction-1"}],
+        }
+        replay = {
+            "replay_manifest_id": "replay-1",
+            "input_dataset_lineage_ids": ["different-input-lineage"],
+            "correction_event_ids": ["event-correction-1", "unlisted-event"],
+        }
+        resolver = self.make_resolver()
+        resolver.bundle["domain_events"] = [event]
+        resolver.build_indexes()
+        resolver._resolve_manifest_correction_set(manifest, "/child")
+        resolver._validate_replay_correction_set(manifest, replay, "/replay")
+        codes = {item["code"] for item in resolver.findings}
+        self.assertIn("REPLAY_CORRECTION_EVENT_NOT_RESOLVED", codes)
+        self.assertIn("REPLAY_MANIFEST_CORRECTION_SET_MISMATCH", codes)
+
+
+    def test_corrected_manifest_parent_and_correction_set_resolve_end_to_end(self):
+        bundle = build_bundle()
+        parent_manifest = bundle["dataset_manifests"][0]
+        child_manifest = copy.deepcopy(parent_manifest)
+        child_manifest.update({
+            "manifest_id": "manifest-corrected-test",
+            "manifest_version": "1.0.0",
+            "dataset_lineage_id": "dataset-lineage-corrected",
+            "lineage_mode": "CORRECTED_DATASET",
+            "parent_manifest_ref": {
+                "manifest_id": parent_manifest["manifest_id"],
+                "manifest_version": parent_manifest["manifest_version"],
+                "content_hash": parent_manifest["content_hash"],
+            },
+            "parent_dataset_lineage_id": parent_manifest["dataset_lineage_id"],
+            "correction_set_refs": [{
+                "record_type": "SOURCE_CORRECTION",
+                "record_id": "correction-record-test",
+            }],
+        })
+
+        parent_index = bundle["source_revision_indexes"][0]
+        child_index = copy.deepcopy(parent_index)
+        child_index["index_id"] = "source-index-corrected-test"
+        child_index["dataset_lineage_id"] = child_manifest["dataset_lineage_id"]
+        child_index["content_hash"] = compute_record_content_hash("SOURCE_REVISION_INDEX", child_index)
+        child_index_ref = {
+            "index_id": child_index["index_id"],
+            "index_version": child_index["index_version"],
+            "hash_recipe_version": child_index["index_hash_recipe_version"],
+            "content_hash": child_index["content_hash"],
+        }
+        child_manifest["source_revision_index_ref"] = copy.deepcopy(child_index_ref)
+
+        parent_ledger = bundle["coverage_ledgers"][0]
+        child_ledger = copy.deepcopy(parent_ledger)
+        child_ledger["ledger_id"] = "coverage-ledger-corrected-test"
+        child_ledger["content_hash"] = compute_record_content_hash("COVERAGE_LEDGER", child_ledger)
+        child_ledger_ref = {
+            "ledger_id": child_ledger["ledger_id"],
+            "ledger_version": child_ledger["ledger_version"],
+            "hash_recipe_version": child_ledger["ledger_hash_recipe_version"],
+            "content_hash": child_ledger["content_hash"],
+        }
+        child_manifest["coverage_ledger_ref"] = copy.deepcopy(child_ledger_ref)
+        for scope in child_manifest["coverage_scopes"]:
+            scope["coverage_ledger_ref"] = copy.deepcopy(child_ledger_ref)
+        child_manifest["content_hash"] = compute_record_content_hash("DATASET_MANIFEST", child_manifest)
+
+        correction_event = copy.deepcopy(bundle["domain_events"][0])
+        correction_event["envelope"]["event_type"] = "SOURCE_CORRECTION"
+        correction_event["envelope"]["availability_basis"] = "OBSERVED_RECEIPT"
+        correction_event["envelope"]["availability_time"] = "2026-11-20T00:05:00Z"
+        correction_event["envelope"]["event_id"] = "pending-correction-event-id"
+        correction_event["payload"] = {
+            "correction_record_id": "correction-record-test",
+            "source_feed_id": "feed-test",
+            "instrument": copy.deepcopy(bundle["domain_events"][0]["payload"]["instrument"]),
+            "timeframe": "M5",
+            "bar_open_time": "2026-11-20T00:00:00Z",
+            "original_revision_id": "revision-test",
+            "corrected_revision_id": "revision-corrected-test",
+            "original_content_hash": "a" * 64,
+            "corrected_content_hash": "b" * 64,
+            "correction_reason": "deterministic corrected fixture",
+            "correction_source_received_time": "2026-11-20T00:05:00Z",
+            "correction_provenance": {
+                "source_feed_id": "feed-test",
+                "provenance_reference": "fixture-source-receipt",
+            },
+        }
+        correction_event["envelope"]["event_id"] = expected_event_id(correction_event)
+
+        bundle["dataset_manifests"].append(child_manifest)
+        bundle["source_revision_indexes"].append(child_index)
+        bundle["coverage_ledgers"].append(child_ledger)
+        bundle["domain_events"].append(correction_event)
+
+        base = Path(__file__).resolve().parent
+        evidence_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "RP07_EVIDENCE_ARTIFACTS.schema.json").read_text(encoding="utf-8"))
+        event_schema = json.loads((base.parent.parent / "docs" / "04_SCHEMAS" / "CISD_EVENT_CONTRACTS.schema.json").read_text(encoding="utf-8"))
+        resolver = CrossRecordResolver(bundle, evidence_schema, event_schema)
+        resolver.validate_envelope()
+        resolver.validate_records()
+        resolver.validate_hashes()
+        resolver.build_indexes()
+        resolver.validate_dataset_manifests()
+
+        codes = {item["code"] for item in resolver.findings}
+        schema_hash_findings = [
+            item for item in resolver.findings if item["stage"] in {"SCHEMA", "HASH"}
+        ]
+        self.assertEqual(schema_hash_findings, [], resolver.findings)
+        self.assertNotIn("MANIFEST_PARENT_LINEAGE_MISMATCH", codes)
+        self.assertNotIn("CORRECTED_MANIFEST_LINEAGE_NOT_DISTINCT", codes)
+        self.assertNotIn("MANIFEST_CORRECTION_REFERENCE_TYPE_INVALID", codes)
+        self.assertNotIn("MANIFEST_CORRECTION_AVAILABILITY_UNPROVEN", codes)
+        self.assertNotIn("MANIFEST_CORRECTION_AFTER_CUTOFF", codes)
+        self.assertEqual(
+            resolver.manifest_correction_event_ids[("DATASET_MANIFEST", "manifest-corrected-test", "1.0.0")],
+            {correction_event["envelope"]["event_id"]},
+        )
 
 class CrossRecordResolverDomainTests(unittest.TestCase):
     def make_resolver(self, bundle=None):

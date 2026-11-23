@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.0.0
+- Version: 1.0.1
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -110,16 +110,16 @@
 ## 8. وضعیت جاری — 2026-11-23
 
 - Active branch: `assistant/direct-development`
-- Latest verified remote HEAD before the current documentation checkpoint: `ab8c30461b6cfe90316a3892b03055a89485d10d`.
+- Latest verified remote HEAD before the current implementation/validation checkpoint: `b9174d7b83db242857f545a1f46a16951c4bd2ff`.
 - Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)».
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)».
 - Historical Export: requested; archive receipt still requires owner-provided evidence.
-- Active technical work package: RP-01 Phase 5B6 Increment 2 typed-reference inventory and schema-to-implementation conformance audit.
+- Active technical work package: RP-01 Phase 5B6 Increment 2 typed-reference inventory plus Phase 5B-4 parent-manifest/correction-set linkage implementation; Windows local validation pending.
 - Latest owner-reported post-review-fix Windows validation: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`; this does not validate the later source-level inventory or complete Validation Context resolution.
 - Source audit confirms that the RP-01 evidence-integrity preflight is intentionally narrower than the existing Phase 5B-4 `cross_record_resolver.py`. The latter already handles many Dataset Manifest, revision-index, coverage, context-request/context, replay, RP-06 and component-resolution links.
-- Open inventory gaps: direct parent-manifest resolution; Manifest correction_set_refs reconciliation; provenance/authority validation; NonTradingInterval closure_evidence_ref resolution; remaining generic/replay/event reference families.
-- No code/schema change or new test execution was made during the inventory audit.
-- GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
+- Implemented in current unvalidated package: exact parent-manifest resolution, corrected-lineage separation, typed SOURCE_CORRECTION resolution in parent/input lineage, observed-receipt/cutoff checks, and exact Manifest-to-Replay correction-event set reconciliation. Open gaps: SourceCorrection original/corrected revision endpoint/hash semantics; provenance/authority validation; exceptional-closure evidence target resolution; remaining generic/replay/event reference families.
+- Cross-record suite expanded from 63 to 77 expected tests, including a corrected-manifest fixture. Implementation and tests are committed together; no local execution has yet been reported.
+- Phase 5B4 Windows validation is the immediate next gate; 77 tests plus prerequisite and smoke gates must pass before VALIDATED. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
 
 ---
 

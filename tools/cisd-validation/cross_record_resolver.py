@@ -210,6 +210,7 @@ class CrossRecordResolver:
         self.ambiguous_event_typed_keys: set[tuple[str, str, str]] = set()
         self.invalid_record_keys: set[tuple[str, str, str]] = set()
         self.invalid_hash_keys: set[tuple[str, str, str]] = set()
+        self.manifest_correction_event_ids: dict[tuple[str, str, str], set[str]] = {}
         self.duplicates: dict[tuple[str, str, str], int] = defaultdict(int)
         self.legacy_qualifications: list[str] = []
         self._evidence_validator = jsonschema.Draft202012Validator(evidence_schema, format_checker=jsonschema.FormatChecker())
@@ -673,6 +674,154 @@ class CrossRecordResolver:
         for index, reference in enumerate(refs):
             self.resolve_registry_reference(reference, f"{path}/{index}")
 
+    def _resolve_manifest_parent(self, manifest: dict[str, Any], path: str) -> dict[str, Any] | None:
+        reference = manifest.get("parent_manifest_ref")
+        lineage_mode = manifest.get("lineage_mode")
+        manifest_id = str(manifest.get("manifest_id", ""))
+        if not isinstance(reference, dict):
+            if lineage_mode == "CORRECTED_DATASET":
+                self.add("DATASET", "MANIFEST_PARENT_REFERENCE_REQUIRED", "DATASET_MANIFEST", manifest_id,
+                         path + "/parent_manifest_ref",
+                         "A CORRECTED_DATASET must resolve its exact parent Dataset Manifest.", "BLOCKER")
+            return None
+
+        parent = self.resolve(
+            "DATASET_MANIFEST", str(reference.get("manifest_id", "")),
+            str(reference.get("manifest_version", "")), str(reference.get("content_hash", "")),
+            path + "/parent_manifest_ref",
+        )
+        if parent is None:
+            return None
+
+        if _record_identity("dataset_manifests", parent) == _record_identity("dataset_manifests", manifest):
+            self.add("DATASET", "MANIFEST_CANNOT_PARENT_ITSELF", "DATASET_MANIFEST", manifest_id,
+                     path + "/parent_manifest_ref",
+                     "A Dataset Manifest cannot identify itself as its parent.")
+        parent_lineage = parent.get("dataset_lineage_id")
+        declared_parent_lineage = manifest.get("parent_dataset_lineage_id")
+        if declared_parent_lineage is not None and declared_parent_lineage != parent_lineage:
+            self.add("DATASET", "MANIFEST_PARENT_LINEAGE_MISMATCH", "DATASET_MANIFEST", manifest_id,
+                     path + "/parent_dataset_lineage_id",
+                     "parent_dataset_lineage_id must equal the exact resolved parent Manifest lineage.")
+        if lineage_mode == "CORRECTED_DATASET":
+            if not parent_lineage or not declared_parent_lineage:
+                self.add("DATASET", "MANIFEST_PARENT_LINEAGE_REQUIRED", "DATASET_MANIFEST", manifest_id,
+                         path + "/parent_dataset_lineage_id",
+                         "A corrected Manifest requires an exact parent dataset lineage.", "BLOCKER")
+            elif manifest.get("dataset_lineage_id") == parent_lineage:
+                self.add("DATASET", "CORRECTED_MANIFEST_LINEAGE_NOT_DISTINCT", "DATASET_MANIFEST", manifest_id,
+                         path + "/dataset_lineage_id",
+                         "A corrected Dataset Manifest must use a lineage distinct from its exact parent.")
+        return parent
+
+    def _resolve_manifest_correction_set(
+        self, manifest: dict[str, Any], path: str
+    ) -> set[str]:
+        manifest_id = str(manifest.get("manifest_id", ""))
+        lineage_mode = manifest.get("lineage_mode")
+        references = manifest.get("correction_set_refs", [])
+        declared_parent_lineage = str(manifest.get("parent_dataset_lineage_id", ""))
+        cutoff = _parse_utc(manifest.get("evaluation_cutoff"))
+        resolved_event_ids: set[str] = set()
+        seen_references: set[tuple[str, str]] = set()
+
+        if lineage_mode == "AS_KNOWN_AT_TIME" and references:
+            self.add("DATASET", "AS_KNOWN_MANIFEST_HAS_CORRECTIONS", "DATASET_MANIFEST", manifest_id,
+                     path + "/correction_set_refs",
+                     "AS_KNOWN_AT_TIME manifests cannot declare correction records.")
+        if lineage_mode == "CORRECTED_DATASET" and not references:
+            self.add("DATASET", "CORRECTED_MANIFEST_CORRECTION_SET_REQUIRED", "DATASET_MANIFEST", manifest_id,
+                     path + "/correction_set_refs",
+                     "A CORRECTED_DATASET must pin a non-empty exact correction set.", "BLOCKER")
+
+        for position, reference in enumerate(references):
+            reference_path = f"{path}/correction_set_refs/{position}"
+            record_type = str(reference.get("record_type", ""))
+            record_id = str(reference.get("record_id", ""))
+            identity = (record_type, record_id)
+            if identity in seen_references:
+                self.add("DATASET", "MANIFEST_CORRECTION_REFERENCE_DUPLICATE", "DATASET_MANIFEST", manifest_id,
+                         reference_path, "A correction reference may appear only once.")
+                continue
+            seen_references.add(identity)
+            if record_type != "SOURCE_CORRECTION":
+                self.add("DATASET", "MANIFEST_CORRECTION_REFERENCE_TYPE_INVALID", "DATASET_MANIFEST", manifest_id,
+                         reference_path, "Manifest correction_set_refs must use the SOURCE_CORRECTION record type.")
+                continue
+            if not declared_parent_lineage:
+                self.add("DATASET", "MANIFEST_CORRECTION_PARENT_LINEAGE_MISSING", "DATASET_MANIFEST", manifest_id,
+                         reference_path, "Correction records require the exact declared parent/input dataset lineage.",
+                         "BLOCKER")
+                continue
+
+            event = self.resolve_event_reference(reference, declared_parent_lineage, path=reference_path)
+            if event is None:
+                continue
+            envelope = event.get("envelope", {})
+            payload = event.get("payload", {})
+            event_id = str(envelope.get("event_id", ""))
+            if envelope.get("source_lineage_id") in (None, ""):
+                self.add("DATASET", "MANIFEST_CORRECTION_SOURCE_LINEAGE_MISSING", "SOURCE_CORRECTION", record_id,
+                         reference_path, "A source correction must retain its exact source lineage.", "BLOCKER")
+            if payload.get("source_feed_id") != manifest.get("source_feed_id"):
+                self.add("DATASET", "MANIFEST_CORRECTION_SOURCE_FEED_MISMATCH", "SOURCE_CORRECTION", record_id,
+                         reference_path, "Correction source_feed_id must match the corrected Dataset Manifest feed.")
+
+            availability_basis = envelope.get("availability_basis")
+            available_at = _parse_utc(envelope.get("availability_time"))
+            received_at = _parse_utc(payload.get("correction_source_received_time"))
+            if availability_basis != "OBSERVED_RECEIPT" or available_at is None or received_at is None:
+                self.add("DATASET", "MANIFEST_CORRECTION_AVAILABILITY_UNPROVEN", "SOURCE_CORRECTION", record_id,
+                         reference_path,
+                         "A correction included in a corrected Manifest requires observed receipt and canonical availability/receipt times.",
+                         "BLOCKER")
+            else:
+                if available_at < received_at:
+                    self.add("DATASET", "MANIFEST_CORRECTION_AVAILABILITY_BACKDATED", "SOURCE_CORRECTION", record_id,
+                             reference_path,
+                             "Correction availability_time cannot precede correction_source_received_time.")
+                if cutoff is None or available_at > cutoff or received_at > cutoff:
+                    self.add("DATASET", "MANIFEST_CORRECTION_AFTER_CUTOFF", "SOURCE_CORRECTION", record_id,
+                             reference_path,
+                             "Both observed correction availability and source receipt must be no later than the Manifest cutoff.",
+                             "BLOCKER")
+            if event_id:
+                resolved_event_ids.add(event_id)
+
+        identity = _record_identity("dataset_manifests", manifest)
+        self.manifest_correction_event_ids[identity] = resolved_event_ids
+        return resolved_event_ids
+
+    def _validate_replay_correction_set(
+        self, manifest: dict[str, Any], replay_payload: dict[str, Any], path: str
+    ) -> None:
+        manifest_identity = _record_identity("dataset_manifests", manifest)
+        expected_event_ids = self.manifest_correction_event_ids.get(manifest_identity, set())
+        declared_event_ids = replay_payload.get("correction_event_ids", [])
+        input_lineages = set(replay_payload.get("input_dataset_lineage_ids", []))
+        seen: set[str] = set()
+        for position, event_id_value in enumerate(declared_event_ids):
+            event_id = str(event_id_value)
+            item_path = f"{path}/correction_event_ids/{position}"
+            if event_id in seen:
+                self.add("CONTEXT", "REPLAY_CORRECTION_EVENT_DUPLICATE", "REPLAY_MANIFEST", 
+                         str(replay_payload.get("replay_manifest_id", "")), item_path,
+                         "Replay Manifest correction_event_ids must be unique.")
+                continue
+            seen.add(event_id)
+            event = self.by_event_id.get(event_id)
+            if (event is None
+                or event.get("envelope", {}).get("event_type") != "SOURCE_CORRECTION"
+                or event.get("envelope", {}).get("dataset_lineage_id") not in input_lineages):
+                self.add("CONTEXT", "REPLAY_CORRECTION_EVENT_NOT_RESOLVED", "REPLAY_MANIFEST",
+                         str(replay_payload.get("replay_manifest_id", "")), item_path,
+                         "Each replay correction event must resolve exactly by event_id to SOURCE_CORRECTION in a declared input lineage.",
+                         "BLOCKER")
+        if seen != expected_event_ids:
+            self.add("CONTEXT", "REPLAY_MANIFEST_CORRECTION_SET_MISMATCH", "REPLAY_MANIFEST",
+                     str(replay_payload.get("replay_manifest_id", "")), path + "/correction_event_ids",
+                     "Replay correction_event_ids must exactly equal the event identities resolved from the Dataset Manifest correction_set_refs.")
+
     def validate_dataset_manifests(self) -> None:
         """Reconcile manifest scope, revision index and immutable coverage ledgers."""
         for manifest_position, manifest in enumerate(self.bundle.get("dataset_manifests", [])):
@@ -688,6 +837,9 @@ class CrossRecordResolver:
                 self.add("DATASET", "MANIFEST_CUTOFF_INVALID", "DATASET_MANIFEST", manifest_id,
                          base + "/evaluation_cutoff", "Manifest evaluation_cutoff is not a canonical UTC timestamp.")
                 continue
+
+            self._resolve_manifest_parent(manifest, base)
+            self._resolve_manifest_correction_set(manifest, base)
 
             index_ref = manifest.get("source_revision_index_ref", {})
             index_record = self.resolve(
@@ -1696,11 +1848,9 @@ class CrossRecordResolver:
                         for policy_position, policy_ref in enumerate(replay_payload.get("policy_refs", [])):
                             self._validate_policy_effective(policy_ref, context.get("evaluation_cutoff", ""),
                                 f"{base}/replay_manifest_ref/policy_refs/{policy_position}")
-                        for correction_position, correction_event_id in enumerate(replay_payload.get("correction_event_ids", [])):
-                            self.resolve_event_reference(
-                                {"record_type": "SOURCE_CORRECTION", "record_id": correction_event_id},
-                                str(context.get("dataset_lineage_id", "")), exact_event_id=True,
-                                path=f"{base}/replay_manifest_ref/correction_event_ids/{correction_position}")
+                        self._validate_replay_correction_set(
+                            manifest, replay_payload, base + "/replay_manifest_ref"
+                        )
             elif replay_ref is not None:
                 replay_event = self.resolve_event_reference(replay_ref, str(context.get("dataset_lineage_id", "")),
                                                              path=base + "/replay_manifest_ref")
