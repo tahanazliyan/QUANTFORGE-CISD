@@ -9,6 +9,10 @@
 
 </div>
 
+## وضعیت سنجش پیشرفت پروژه
+
+درصد کل پروژه تا زمان تعریف و تصویب وزن مراحل و Gateهای قابل‌اندازه‌گیری منتشر نمی‌شود. نسبت تست‌های موفق، تعداد Commitها یا تعداد فایل‌ها معیار تکمیل کل محصول نیستند. نوار درصدی پس از ایجاد مدل وزنی و شواهد‌محور مراحل A تا H، از همان منبع وضعیت تولید خواهد شد؛ تا آن زمان از نمایش عدد تخمینی خودداری می‌کنیم.
+
 ## مأموریت مخزن
 
 این مخزن هسته پژوهش و مهندسی QUANTFORGE برای تعریف دقیق CISD و ساختار بازار، مدیریت شواهد داده، مدل مرجع قطعی، اعتبارسنجی تخصصی و در مراحل بعد، ارزیابی آماری و پیاده‌سازی کنترل‌شده MT5 است.
@@ -47,14 +51,17 @@
 
 | حوزه | وضعیت |
 |---|---|
-| RP-07 Phase 4E/4F | Gateهای قبلی محلی موفق |
-| Phase 5B3/5B4/5B5 | Gateهای قبلی محلی موفق |
-| Phase 5B5 C1/C2 | 11/11 آزمون End-to-End؛ فقط Qualification قطعی Fixtureها |
-| Phase 5A Traceability | 52 Invariant، 12 Evidence Gap باز، صفر Finding |
-| RP-01 Phase 5B6 Increment 1 | 27/27 تست محلی موفق روی Commit 540459e |
-| RP-01 Phase 5B6 Increment 2 | baseline پیش از review fix: 41/41؛ اصلاح resolver انجام شده و revalidation محلی 43/43 در انتظار است |
-| RP-01 Increment 2 checkpoint | 43 تست مورد انتظار پس از review fix |
-| Source Provider / Broker | هنوز انتخاب نشده |
+| RP-07 Phase 4E/4F | Gateهای قبلی محلی موفق؛ دامنه هر Gate در اسناد Validation ثبت شده است |
+| Phase 5B3/5B4/5B5 | Gateهای قبلی محلی موفق؛ Phase 5B4 cross-record suite برابر 77/77 به‌همراه smoke gateهای مقرر |
+| Phase 5B5 C1/C2 | 11/11 آزمون End-to-End؛ Qualification فقط برای Fixtureهای قطعی |
+| Phase 5A Traceability | 52 Invariant، 12 Evidence Gap باز؛ صفر Finding در snapshot ممیزی |
+| RP-01 Phase 5B6 / Source & Swing | 27/27 تست محلی موفق |
+| RP-01 Evidence Integrity | 16/16 تست محلی موفق |
+| RP-01 SourceCorrection Specialist | 20/20 تست محلی موفق |
+| RP-01 Aggregate | **63/63** روی Commit a9ddd3835c72bdeb883ba65b453e9a3f6af5456b؛ Safe Sync برابر SYNCED و Working Tree برابر CLEAN طبق گزارش مالک |
+| RP-01 remaining semantic work | Source Admission policy-body interpretation، provenance authority، provider finality/receipt، calendar/coverage semantics و کامل‌بودن Context همچنان باز هستند |
+| Typed Reference Audit | Provenance و سه مسیر Calendar Closure تفکیک شده‌اند؛ authority/closure target grammar و resolver contract هنوز OPEN |
+| Source Provider / Feed / Broker | هنوز انتخاب نشده |
 | MT5 Adapter / EA / Strategy Tester | هنوز شروع یا تأیید نشده |
 | AutoTrading / Live | غیرفعال و بدون مجوز |
 
@@ -64,18 +71,14 @@
 
 ## اقدام فعال بعدی
 
-برای اعتبارسنجی تجمیعی RP-01 Increment 1 و 2، در PowerShell 7 اجرا شود:
+ادامه ممیزی Typed Reference در دو مسیر وابسته:
 
-~~~powershell
-$Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
-& "$Repo\tools\local-validation\Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1"
-~~~
+1. formalization قرارداد target و authority برای Provenance.authority_evidence_ref؛
+2. formalization رابطه و semantics سه مسیر Calendar Closure؛
+3. تکمیل consumer-to-resolver matrix بدون گسترش fallback عمومی؛
+4. تعریف مدل وزنی و شواهد‌محور پیشرفت مراحل A تا H، پیش از انتشار درصد کل.
 
-اسکریپت مخزن را به‌صورت امن Sync می‌کند، branch/HEAD/clean working tree را بررسی می‌کند، دو مجموعه تست را اجرا می‌کند، گزارش را ذخیره و در Clipboard کپی می‌کند. marker مورد انتظار پس از عبور واقعی اصلاح رگرسیون:
-
-**RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED**
-
-این marker فقط RP-01 source evidence preflight، هندسه Swing و integrity/link checks پیاده‌سازی‌شده را پوشش می‌دهد؛ Policy Interpreter، انطباق کامل RP-01، Provider finality، EA، Strategy Tester یا معامله زنده را تأیید نمی‌کند.
+تا زمان تصویب target grammar و قراردادهای Authority/Closure، پیاده‌سازی Resolver جدید ممنوع است.
 
 ## اصول جلوگیری از اتلاف وقت
 
