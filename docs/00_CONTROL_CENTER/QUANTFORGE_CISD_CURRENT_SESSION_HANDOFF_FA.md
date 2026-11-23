@@ -70,9 +70,7 @@ if (-not (Test-Path -LiteralPath $Sync -PathType Leaf)) {
 }
 
 & $Sync
-if ($LASTEXITCODE -ne 0) {
-    throw "Safe repository sync failed; stop here."
-}
+# Sync-Repository.ps1 throws on failure; do not inspect LASTEXITCODE for a PowerShell script invocation.
 
 if (-not (Test-Path -LiteralPath $Runner -PathType Leaf)) {
     throw "Validation runner not found after sync: $Runner"
