@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -387,3 +387,17 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - No Schema, resolver, cryptographic implementation, migration code or tests changed in Step 1.9.
 - No local Windows sync or validation was performed by this documentation increment.
 - Next: Stage 1 / Step 1.10 — Proposal Review.
+
+
+## 13. Current handoff — Stage 1 Proposal Review complete
+
+- Verified branch before this increment: `assistant/direct-development`, HEAD `51fd4b0c264323ffe6f70d612a22896eb84497e4`.
+- Steps 1.1–1.10 are complete as design/review activities only; all Authority contract material remains PROPOSED / NON-NORMATIVE.
+- Step 1.10 reviewed the current JSON Schema and Phase 5A-2a/2b/2c boundaries. The existing `Provenance.authority_evidence_ref` remains optional opaque `Identifier`; `SourceCapabilityProfile.approval_provenance` object is required, but inner evidence pointer is optional.
+- Registry Artifact and Dataset Manifest retain separate JCS/SHA-256 recipe contracts. Do not reuse their recipes for new Authority families without an independently reviewed projection and known-answer vectors.
+- Twelve blockers AUTH-OPEN-01..AUTH-OPEN-12 are recorded in the Proposal. They cover trust-anchor governance, identity/key binding, roles/claims, typed identity projection, hash/canonicalization, cryptographic suite, timestamp/clock trust, revocation, evidence multiplicity, legacy policy, reason-code governance and immutable assessment/audit binding.
+- Threat-model cases include compromised issuer/key/trust anchor, delegation abuse, replayed timestamp, mutable URI substitution, cross-family confusion, canonicalization/parser differential, duplicate keys, Unicode normalization, algorithm downgrade, late/backdated revocation, trust rollback, cyclic/orphan evidence and resource exhaustion.
+- Review found stale historical disposition text in earlier Proposal sections; it is registered for reconciliation. No normative behavior is inferred from this handoff.
+- Stage 1 status: REVIEWED / EXIT BLOCKED. Step 1.10 review is complete; contract freeze and implementation readiness are not approved.
+- No Schema, Resolver, hash recipe, cryptographic suite, migration code or tests changed. No local Windows sync or validation was performed.
+- Next planned work: Stage 2 / Step 2.1 — Existing Calendar closure path semantics, as design-only work. AUTH-OPEN blockers remain tracked for Stage 4.
