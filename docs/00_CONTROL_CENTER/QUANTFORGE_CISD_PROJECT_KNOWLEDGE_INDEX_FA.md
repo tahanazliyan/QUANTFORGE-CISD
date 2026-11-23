@@ -207,3 +207,17 @@
 - Stage 2 is IN_PROGRESS; Step 2.1 is complete as PROPOSED / NON-NORMATIVE design review only.
 - Next: Stage 2 / Step 2.2 — Evidence identity and exact interval binding.
 - No schema/resolver implementation or validation Gate advanced by this design work.
+
+
+## 13. Stage 2 / Step 2.2 checkpoint — Evidence identity and exact interval binding
+
+- Canonical checklist: `AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`, Step 2.2.
+- Canonical proposal: `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`, §13.
+- Source/schema audit: `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`, §13.
+- Three identity layers are distinct: immutable evidence-object identity, exact Calendar/closure claim subject, and consumer-side Ledger interval binding.
+- The evidence subject must not embed the hash of a Ledger that contains its reference; Ledger identity/hash/interval are preserved in immutable assessment/audit context to avoid circular hashes.
+- Exact interval equality is the candidate safe default; any broader partition rule remains open for Step 2.5.
+- Local-time grammar, DST, boundaries and deterministic UTC derivation remain downstream Stage 2 work.
+- No target family, typed identity grammar, hash recipe, schema or resolver behavior is approved.
+- Stage 1 remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain OPEN. Stage 2 is IN_PROGRESS.
+- Next: Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.

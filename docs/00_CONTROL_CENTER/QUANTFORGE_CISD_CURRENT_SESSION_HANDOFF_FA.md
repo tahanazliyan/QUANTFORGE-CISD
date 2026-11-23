@@ -414,3 +414,18 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - Long-term company vision and the continuous professionalization principle are recorded in `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 and referenced by the Engineering Roadmap.
 - No Schema, Resolver, hash recipe or executable code changed. No local validation was run for this design step. No claim is made that the company is already incorporated/launched, that a team is active, or that any strategy is profitable.
 - Next: Stage 2 / Step 2.2 — Evidence identity and exact interval binding.
+
+
+## 2026-11-23 — Stage 2 / Step 2.2 identity-binding checkpoint
+
+- Fresh branch HEAD before this documentation package: `d4ed56cde9bd3f0f85529b6388a272a067aa073e`.
+- Stage 1 remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain OPEN.
+- Stage 2 remains IN_PROGRESS. Step 2.2 — Evidence identity and exact interval binding — completed as PROPOSED / NON-NORMATIVE design review only.
+- The schema was re-read for RegistryArtifactReference, CalendarArtifactReference, RegistryArtifactBase, CalendarClosure, CalendarArtifactBody, CoverageScopeIdentity, CoverageLedger and NonTradingInterval.
+- Design separates (1) immutable evidence-object identity, (2) exact Calendar/closure claim subject and (3) consumer-side Coverage Ledger interval binding.
+- Critical invariant recorded: do not embed the hash of a Ledger in the evidence object's signed/hashed subject when that Ledger contains the evidence reference; preserve Ledger identity/hash/interval in the verifier's immutable assessment context to avoid circular hashes.
+- Exact interval equality is the candidate safe default. Broader evidence-to-Ledger partitioning requires a later explicit rule; partial overlap or implicit widening is not proof.
+- Local endpoints remain opaque identifiers in the current schema; exact UTC binding depends on later local-time/DST/boundary steps.
+- Canonical proposal §13 and typed-reference audit §13 now contain the Step 2.2 design and Stage 3 vector families.
+- No Schema, Resolver, hash recipe, cryptographic implementation or executable code changed. No local tests or Windows validation were run.
+- Next: Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.

@@ -125,13 +125,13 @@
 
 - Stage 0 — Baseline and document control: COMPLETE.
 - Stage 1 — Authority proposal: REVIEWED / EXIT BLOCKED (Steps 1.1–1.10 design/review complete as PROPOSED / NON-NORMATIVE; 12 blocking decisions remain OPEN).
-- Stage 2 — Calendar proposal: IN_PROGRESS (Step 2.1 design review complete as PROPOSED / NON-NORMATIVE; no implementation).
+- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.2 design review complete as PROPOSED / NON-NORMATIVE; no implementation).
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** Stage 2 / Step 2.2 — Evidence identity and exact interval binding؛ طراحی مستقل و بدون Schema/Resolver implementation. AUTH-OPEN-01..12 در Stage 4 باید بسته شوند.
+**Next action:** Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics؛ طراحی مستقل و بدون Schema/Resolver implementation. AUTH-OPEN-01..12 در Stage 4 باید بسته شوند.
 
 ## 11. Step 1.9 — Failure Model checkpoint
 
@@ -175,3 +175,28 @@ Step 1.10 is complete as review only. Stage 1 is REVIEWED but not contract-froze
 - [ ] Local validation — NOT RUN.
 
 **Step 2.1 conclusion:** the three current references are not interchangeable. An evidence reference by itself does not establish authority, exact interval, Calendar/feed applicability, timezone applicability or point-in-time eligibility. A source-data gap must never be reclassified as a closure.
+
+
+## 14. Step 2.2 — Evidence identity and exact interval binding
+
+**Disposition:** [x] Design review complete — `PROPOSED / NON-NORMATIVE`.
+**Not performed:** Schema edits, resolver changes, hash/canonicalization changes, cryptographic implementation or local tests.
+
+- [x] Re-read current Registry Artifact, Calendar, CoverageScopeIdentity, CoverageLedger and NonTradingInterval schema definitions.
+- [x] Separate evidence-object identity, closure-claim subject identity and consumer-side Ledger interval binding.
+- [x] Define the minimum semantic identity dimensions without selecting a target family or field grammar.
+- [x] Bind the exceptional-closure subject conceptually to exact Calendar type/ID/version/hash, closure/event identity/type, scope and interval.
+- [x] Preserve original local endpoints and defer deterministic UTC interpretation to later timezone/DST steps.
+- [x] Define exact scope comparison for market/feed/venue/instrument/timeframe and prohibit implicit wildcard inference.
+- [x] Record candidate exact interval equality as the safe default; defer any broader partition/containment rule to Step 2.5.
+- [x] Identify and prohibit circular hash dependencies between evidence and the Ledger that references it.
+- [x] Separate point-in-time facts, cutoff, lineage, audit context and duplicate-evidence handling.
+- [x] Add Stage 3 golden-vector families for identity, subject, interval, scope, cutoff, duplication and acyclic hashes.
+- [ ] Normative identity grammar / target family / hash recipe approval — NOT AUTHORIZED.
+- [ ] Step 2.2 normative approval / contract freeze — NOT AUTHORIZED.
+- [ ] Schema or resolver implementation — NOT AUTHORIZED.
+- [ ] Local validation — NOT RUN.
+
+**Step 2.2 conclusion:** evidence-object identity, closure-claim identity and Ledger consumer binding are separate layers. The Ledger's hash must not be embedded in the evidence subject when the Ledger itself references that evidence. No hash recipe or target family is selected.
+
+**Next:** Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.

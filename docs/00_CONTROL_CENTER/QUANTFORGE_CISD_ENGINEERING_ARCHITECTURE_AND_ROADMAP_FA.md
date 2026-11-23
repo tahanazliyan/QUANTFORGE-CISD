@@ -445,3 +445,20 @@ The governing principle is: **at every step, improve the quality with which the 
 - Stage 1 remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain open and must be resolved before the later contract-freeze gate.
 
 Next: Stage 2 / Step 2.2 — Evidence identity and exact interval binding.
+
+
+## 17. Stage 2 / Step 2.2 — Evidence identity and exact interval binding
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE.
+
+- The current schema structures were re-inspected for immutable Registry/Calendar references, Calendar closure entries, CoverageScopeIdentity, CoverageLedger and NonTradingInterval.
+- The design separates immutable evidence-object identity, exact closure-claim subject identity and consumer-side Ledger interval binding.
+- The evidence subject binds to exact Calendar identity/version/hash and closure/event identity, interval, timezone and applicability scope; exact local-to-UTC proof remains dependent on later Stage 2 local-time work.
+- A critical acyclic-hash rule was added: the evidence object's signed/hashed subject must not include the hash of a Ledger that itself references the evidence. Ledger identity/hash/interval belong in consumer-side immutable assessment/audit context.
+- Exact interval equality is the candidate safe default; broader partitioning remains unresolved for Step 2.5.
+- Stage 3 vector families now include identity ambiguity/mutation, subject mismatch, interval/timezone/scope mismatch, cutoff, duplicate evidence, circular-hash and deterministic replay cases.
+- No Schema, Resolver, hash recipe, cryptographic implementation, migration or executable code changed. No local validation was run.
+
+Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Stage 2 remains IN_PROGRESS.
+
+Next: Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.

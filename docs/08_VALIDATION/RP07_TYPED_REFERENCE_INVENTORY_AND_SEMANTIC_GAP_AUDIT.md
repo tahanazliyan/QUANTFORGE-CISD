@@ -623,3 +623,59 @@ Proposed fixtures include: scheduled closure with valid per-entry provenance; ex
 - Local endpoint grammar, timezone binding, DST fold/gap policy, interval boundary semantics and deterministic local-to-UTC derivation remain later Stage 2 work.
 - AUTH-OPEN-01..AUTH-OPEN-12 remain open and continue to block Stage 1 exit, contract freeze and implementation readiness.
 - Step 2.1 is complete only as a design review. The next step is 2.2 — Evidence identity and exact interval binding.
+
+
+## 13. Stage 2 / Step 2.2 — Evidence identity and exact interval binding audit (2026-11-23)
+
+**Status:** PROPOSED / NON-NORMATIVE design review only. No schema, resolver, hash recipe, cryptographic implementation or tests changed.
+
+### 13.1 Verified existing structures
+
+- `RegistryArtifactReference` and `CalendarArtifactReference` identify a Calendar artifact using type, artifact ID, artifact version and content hash. The full Calendar artifact additionally carries schema version, Registry hash-recipe version, applicability scope, effective interval, body, provenance and recorded time.
+- `CalendarClosure` has a closure ID, opaque local start/end identifiers, reason code and required opaque `provenance_ref`.
+- `CalendarArtifactBody.exceptional_closure_evidence_refs[]` is an optional array of opaque identifiers; no per-item closure ID, event type, interval or target family is encoded.
+- `CoverageScopeIdentity` carries source feed, instrument, timeframe, UTC market-time range, `[start,end)` convention, Calendar references, Instrument Specification references and expected-slot generator version.
+- `CoverageLedger` carries ledger ID/version/schema/hash-recipe version, coverage-scope identity, non-trading intervals, content hash and recorded time.
+- `NonTradingInterval` carries interval ID, canonical UTC start/end, disposition and optional opaque closure-evidence reference. The schema conditionally requires the pointer for `EVIDENCED_EXCEPTIONAL_CLOSURE` and prohibits it for `SCHEDULED_CLOSURE`.
+- None of these structures defines the target family or immutable identity grammar of the closure evidence itself.
+
+### 13.2 Three-layer identity model proposed
+
+1. **Evidence object:** exact target family/type, stable ID/namespace, version or immutable revision, schema/format version, exact bytes/content hash and independently versioned integrity recipe, plus lineage.
+2. **Closure claim subject:** exact Calendar artifact type/ID/version/hash, Calendar schema/scope/effective interval, closure/event ID and type/revision, exact effective interval, boundary, timezone/tzdb/resolver binding, market/feed/venue/instrument/timeframe scope, issuer claim and point-in-time facts.
+3. **Consumer Ledger binding:** exact Ledger ID/version/schema/hash, coverage scope, interval ID/UTC bounds/disposition and evidence reference. This is evaluated and retained as consumer-side assessment context, not folded into the evidence object's signed/hashed subject.
+
+These are semantic dimensions only. They are not an approved identity tuple, schema shape or resolver contract.
+
+### 13.3 Critical acyclic-hash finding
+
+A closure evidence object must not include the content hash of a Coverage Ledger that itself includes the evidence reference. That would create a circular hash dependency. The exact Ledger identity/hash and interval binding belong in the verifier's immutable assessment/audit context.
+
+The Calendar artifact currently contains an opaque evidence identifier; the evidence claim may bind to the immutable Calendar artifact hash without a cycle only while the Calendar hash projection does not include the evidence object's content hash. If a future typed reference embeds that hash into the Calendar body, the relationship must be redesigned to remain acyclic. Dependency ordering and known-answer vectors are mandatory before implementation.
+
+### 13.4 Exact interval and scope requirements
+
+- Preserve original local endpoints; do not infer their grammar from opaque identifiers.
+- Bind timezone ID, pinned tzdb artifact/release/hash and resolver version.
+- Resolve local endpoints to exact UTC endpoints only after later Stage 2 local-time/DST/boundary rules are frozen.
+- Compare closure/event ID and type, exact Calendar version/hash, exact UTC interval and boundary, and feed/venue/instrument/timeframe applicability.
+- Candidate strict default is exact evidence-interval equality with the Ledger interval. Broader evidence may support multiple Ledger partitions only under an explicit future partition/no-overlap/double-counting contract. Partial overlap or implicit widening is not proof.
+- Unknown scope dimensions are not wildcards without an explicit bounded rule.
+
+### 13.5 Identity failure and audit
+
+Zero target, ambiguous target, mutable locator, unsupported family/version, identity with changed bytes/hash, wrong Calendar hash, wrong event ID/type, interval mismatch, timezone/runtime mismatch, scope mismatch or evidence after cutoff cannot satisfy the exact claim. Duplicate references to one immutable evidence object do not constitute independent corroboration.
+
+Audit context must preserve the evidence identity/hash/recipe, closure subject, Calendar identity/hash/schema/scope, original local and resolved UTC interval, timezone/tzdb/resolver, issuer/authority outcomes, all temporal facts/cutoff, exact Ledger identity/hash/scope/interval/disposition, raw reference paths, resolution candidates, lineage, evaluator version and scoped findings.
+
+### 13.6 Stage 3 vector families
+
+Add vectors for evidence ID uniqueness and mutation, mutable locator substitution, Calendar version/hash mismatch, closure/event mismatch, exact versus broad/partial interval match, timezone/tzdb/resolver mismatch, scope mismatch, evidence after cutoff, duplicate references, hash-cycle detection, acyclic Calendar linkage, lineage preservation and deterministic replay.
+
+### 13.7 Dependencies and non-decisions
+
+- No target family, typed identity grammar, hash recipe, canonicalization, signature suite, trust anchor, schema field or resolver API is selected.
+- Ledger equality versus controlled partition semantics remains open for Step 2.5.
+- Corrections/revocations and temporal precedence remain for Step 2.3 and Authority blockers.
+- Local endpoint grammar, DST, boundary and UTC derivation remain later Stage 2 work.
+- Step 2.2 is complete only as a design review; no implementation or validation gate advanced.
