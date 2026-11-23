@@ -418,3 +418,10 @@ Next: Stage 1 / Step 1.9 — Failure Model. No implementation, test, progress pe
 Stage 1 Step 1.9 is complete as PROPOSED / NON-NORMATIVE design work. The model separates verification axes (integrity, signature, identity, authorization, temporal eligibility, resolution and lineage), defines candidate failure-code families, and limits failure propagation to explicit required dependency edges and the affected consumer scope. Consumer-specific failure consequences are documented for Registry artifacts, Source Capability Profiles, Dataset Manifests, Calendar closure evidence and timezone runtime binding.
 
 Candidate reason codes and dispositions are not frozen enums. Step 1.10 must review precedence, required/optional evidence, code stability, audit payload, threat model and acceptance criteria. No Schema, Resolver, hash recipe, canonicalization, cryptographic suite, migration code or tests changed. Next: Step 1.10 Proposal Review.
+
+
+## 15. Stage 1 Proposal Review disposition
+
+Stage 1 Steps 1.1–1.10 have completed design/inventory/review activities. This is not a normative contract freeze. The review found the current schema still exposes an optional opaque `Provenance.authority_evidence_ref`, while the `SourceCapabilityProfile.approval_provenance` container is required but its inner proof pointer is optional. Existing Registry Artifact and Dataset Manifest JCS/SHA-256 recipes remain family-specific and must not be reused for new Authority families by assumption.
+
+Twelve implementation-blocking decisions AUTH-OPEN-01..AUTH-OPEN-12 and additional adversarial threat cases are registered in the Authority Proposal. Stage 1 is therefore REVIEWED / EXIT BLOCKED. Next: Stage 2 / Step 2.1 Calendar closure path semantics, design-only. Contract Freeze, Schema changes, Resolver changes and implementation remain unauthorized until their own gates pass.
