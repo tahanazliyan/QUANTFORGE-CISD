@@ -1,0 +1,134 @@
+# QUANTFORGE-CISD — Authority & Calendar Closure Work-Package Checklist
+
+- Document ID: QF-CISD-WP-AUTH-CALENDAR-001
+- Version: 1.0.0
+- Status: ACTIVE EXECUTION CHECKLIST
+- Updated: 2026-11-23
+- Branch: `assistant/direct-development`
+- Baseline HEAD: `8042d2d8332862c55cd65d22ec3baef5c9989f52`
+
+## 1. Purpose and status vocabulary
+
+این سند تنها چک‌لیست اجرایی بسته‌ی Authority Evidence / Provenance و Calendar Closure است. هر مرحله فقط با مشاهده و بررسی خروجی معیار پذیرش تیک می‌خورد.
+
+وضعیت‌ها:
+- `NOT_STARTED`
+- `IN_PROGRESS`
+- `BLOCKED`
+- `COMPLETE` — تکمیل فعالیت همین بسته؛ نه معادل تصویب normative، اجرای تست یا VALIDATED شدن Gate.
+
+## 2. Stage 0 — Baseline and document control
+
+- [x] **0.1 Repository identity:** مخزن و شاخه توسعه از GitHub شناسایی شد.
+- [x] **0.2 Remote HEAD:** HEAD ریموت `8042d2d8332862c55cd65d22ec3baef5c9989f52` بررسی شد.
+- [x] **0.3 Local sync evidence:** گزارش مالک، Fast-Forward تا همین HEAD و Working Tree پاک را ثبت کرده است.
+- [x] **0.4 Source inventory:** Handoff، Knowledge Index، Roadmap، Governance، Schema و Typed-Reference Audit بررسی شدند.
+- [x] **0.5 Ownership plan:** مالکیت چک‌لیست از Roadmap، Handoff و Index تفکیک شد.
+- [x] **0.6 Control baseline:** چک‌لیست و ارجاعات کنترلی آن آماده و در مخزن ثبت شدند.
+
+**Stage 0 acceptance:** نقطه شروع مستند، HEAD مشخص و مرجع واحد پیگیری.
+
+## 3. Stage 1 — Authority Evidence & Provenance
+
+- [ ] **1.1 Consumer semantics:** معنای مستقل `RegistryArtifactBase.provenance`، `SourceCapabilityProfile.approval_provenance` و `DatasetManifest.provenance` تعریف شود.
+- [ ] **1.2 Integrity and authenticity:** content integrity، signature/authentication و proof-of-existence تفکیک شوند.
+- [ ] **1.3 Issuer authority:** issuer identity، trust basis، role، claim type، subject و scope تعریف شوند.
+- [ ] **1.4 Delegation and key lifecycle:** delegation chain، key binding، rotation، suspension، revocation و status semantics تعریف شوند.
+- [ ] **1.5 Point-in-time:** issued/effective/published/acquired/observed/available/evaluation-cutoff و زمان اطلاع از revocation تفکیک شوند.
+- [ ] **1.6 Timezone publisher:** provenance ناشر tzdb از ناشر تقویم بازار جدا شود.
+- [ ] **1.7 Typed target and identity:** target family، immutable identity/version، scope binding و hash/canonicalization requirements تعیین شوند؛ recipe بدون تصویب و known-answer vectors حدس زده نشود.
+- [ ] **1.8 Consumer integration:** اتصال سه مصرف‌کننده و migration/backward compatibility تحلیل شود.
+- [ ] **1.9 Failure model:** fail-closed states، reason codes، ambiguity و trust conflict تعریف شوند.
+- [ ] **1.10 Proposal review:** پیش‌نویس کامل، threat model، open decisions و acceptance criteria بازبینی شود.
+
+**Stage 1 exit:** پیشنهاد کامل و بدون تناقض؛ هنوز مجوز implementation نیست.
+
+## 4. Stage 2 — Calendar Closure & Local-Time Semantics
+
+- [ ] **2.1 Existing path semantics:** سه مسیر `scheduled_closures[].provenance_ref`، `exceptional_closure_evidence_refs[]` و `non_trading_intervals[].closure_evidence_ref` جداگانه تعریف شوند.
+- [ ] **2.2 Evidence binding:** مدرک به Calendar artifact/version/hash، closure ID/type و interval دقیق متصل شود.
+- [ ] **2.3 Scope applicability:** market/venue/feed/instrument/timezone scope بر اساس نیاز مستند تعریف شود.
+- [ ] **2.4 Closure lifecycle:** scheduled، exceptional، corrected، cancelled و conflicting notices تفکیک شوند.
+- [ ] **2.5 Local-time grammar:** گرامر date-aware، precision و representation endpointها تعریف شود.
+- [ ] **2.6 Timezone binding:** timezone همان Calendar و نسخه tzdb pin شود.
+- [ ] **2.7 DST fold/gap:** رفتار زمان ambiguous و nonexistent صریح شود.
+- [ ] **2.8 Interval semantics:** boundary، start-before-end، full-day و overnight closure تعریف شوند؛ `[start,end)` فقط در محدوده‌ای اعمال شود که قرارداد موجود اجازه می‌دهد.
+- [ ] **2.9 UTC derivation:** تبدیل deterministic local-to-UTC مستقل از host timezone تعریف شود.
+- [ ] **2.10 Point-in-time:** publication، receipt، availability، cutoff، correction و revocation semantics تعریف شوند.
+- [ ] **2.11 Missing-data distinction:** source gap هرگز closure محسوب نشود.
+- [ ] **2.12 Proposal review:** تطبیق با Phase 5A-2a/2b/2c و پیش‌نویس نهایی انجام شود.
+
+**Stage 2 exit:** Calendar، scope، authority و بازه UTC قطعی و بازتولیدپذیر.
+
+## 5. Stage 3 — Golden Vectors and Adversarial Review
+
+- [ ] **3.1 Authority positive vectors:** issuer مجاز، delegation معتبر، scope منطبق و evidence قابل دسترس در cutoff.
+- [ ] **3.2 Authority negative vectors:** امضای معتبر با issuer غیرمجاز، scope اشتباه، delegation منقضی، key revoked و evidence دیررس.
+- [ ] **3.3 Point-in-time vectors:** effective/publication/acquisition/availability و knowledge time برای revocation.
+- [ ] **3.4 Regular calendar vectors:** daily، multi-day، overnight و interval boundaries.
+- [ ] **3.5 DST vectors:** ambiguous/fold، nonexistent/gap و timezone mismatch.
+- [ ] **3.6 Closure evidence vectors:** wrong calendar/version/closure ID/type/interval/scope، late evidence و contradictory notice.
+- [ ] **3.7 Missing-data vectors:** source outage نباید به scheduled یا exceptional closure تبدیل شود.
+- [ ] **3.8 Cross-contract vectors:** Authority assessment، Calendar evidence، CoverageLedger و cutoff.
+- [ ] **3.9 Determinism vectors:** نتیجه‌ی یکسان با ورودی و tzdb version یکسان در محیط‌های متفاوت.
+- [ ] **3.10 Adversarial review:** ثبت severity، counterexample، file/contract path و disposition.
+
+**Stage 3 exit:** انتظار دقیق و reason code برای تمام positive/negative/boundary vectors.
+
+## 6. Stage 4 — Contract Freeze and Implementation Readiness
+
+- [ ] **4.1 Decision register:** PROPOSED/DECIDED/OPEN/REJECTED تفکیک شوند.
+- [ ] **4.2 Identity/hash freeze:** target family، identity projection، canonicalization و hash recipe با known-answer vectors تصویب شوند.
+- [ ] **4.3 Scope/time freeze:** scope، effective-time، availability، cutoff و DST semantics قطعی شوند.
+- [ ] **4.4 Schema impact:** تغییرات Schema و compatibility مشخص شوند.
+- [ ] **4.5 Resolver impact:** ضرورت resolver جدید اثبات و resolverهای lineage-specific حفظ شوند.
+- [ ] **4.6 Migration:** رفتار داده قدیمی و version transition تعریف شود.
+- [ ] **4.7 Acceptance package:** test inventory، expected outputs، failure codes و runner requirements آماده شوند.
+- [ ] **4.8 Freeze review:** هیچ تصمیم مسدودکننده‌ی identity/authority/hash/scope/time باقی نماند.
+
+**Stage 4 exit:** قراردادهای مصوب و قابل پیاده‌سازی.
+
+## 7. Stage 5 — Implementation and Regression
+
+- [ ] **5.1 Schema:** فقط تغییرات مصوب پیاده‌سازی شوند.
+- [ ] **5.2 Typed references:** target immutable و resolver اختصاصی، فقط در صورت نیاز اثبات‌شده.
+- [ ] **5.3 Fail-closed:** unsupported، ambiguous، late، mismatched و revoked evidence رد شوند.
+- [ ] **5.4 Consumer integration:** سه Provenance consumer و مسیرهای Calendar با semantics مجزا متصل شوند.
+- [ ] **5.5 Regression:** RP-01، Phase 5B4 و مسیرهای وابسته حفظ شوند.
+- [ ] **5.6 Static/schema validation:** lint، schema، hash known-answer و deterministic vectors اجرا شوند.
+- [ ] **5.7 Diff review:** scope، امنیت، compatibility و coverage بازبینی شوند.
+
+**Stage 5 exit:** implementation کامل در scope مصوب و regression موفق.
+
+## 8. Stage 6 — Aggregated Commit and Windows Local Validation
+
+- [ ] **6.1 Pre-commit audit:** branch/HEAD، working tree، diff، generated files و secrets بررسی شوند.
+- [ ] **6.2 Aggregated commit:** یک Commit منسجم روی `assistant/direct-development`؛ بدون force-push و بدون تغییر main.
+- [ ] **6.3 Safe sync:** Windows fast-forward و branch/HEAD/CLEAN verification.
+- [ ] **6.4 Local validation:** اجرای runner همان بسته روی همان Commit.
+- [ ] **6.5 Report verification:** SHA، زمان، محیط، command، exit code، تعداد تست، marker، scope و limitation.
+- [ ] **6.6 Final checkpoint:** Handoff، Checklist و Index با نتیجه واقعی همگام شوند.
+
+**Stage 6 exit:** گزارش محلی قابل بازتولید، روی SHA دقیق، Exit Code موفق و Marker مورد انتظار.
+
+## 9. Permanent guardrails
+
+- [ ] main دست‌نخورده بماند.
+- [ ] force-push، destructive reset و history rewrite انجام نشود.
+- [ ] Provider/Feed/Broker بدون معیار و شواهد انتخاب نشود.
+- [ ] GAP-01 تا GAP-12 فقط با evidence و acceptance criteria خود بسته شوند.
+- [ ] PROJECT_PROGRESS_MODEL فقط با Gateهای VALIDATED و evidence دقیق تغییر کند.
+- [ ] موفقیت تست به معنی سودآوری، EA readiness یا مجوز live trading نیست.
+- [ ] Hermes خارج از پروژه فعال باقی بماند.
+
+## 10. Current checkpoint
+
+- Stage 0 — Baseline and document control: COMPLETE.
+- Stage 1 — Authority proposal: NOT_STARTED.
+- Stage 2 — Calendar proposal: NOT_STARTED.
+- Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
+- Stage 4 — Contract freeze: NOT_STARTED.
+- Stage 5 — Implementation/regression: NOT_STARTED.
+- Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
+
+**Next action:** شروع Stage 1 / Step 1.1 — Consumer semantics inventory.

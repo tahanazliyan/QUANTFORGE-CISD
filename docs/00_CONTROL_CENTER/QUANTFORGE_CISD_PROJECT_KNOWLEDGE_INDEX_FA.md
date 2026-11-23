@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -40,6 +40,7 @@
 | نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
+| چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
 
 اگر برای یک موضوع سند canonical وجود ندارد، پیش از ساخت فایل جدید، پوشه مربوطه و اسناد موجود بررسی می‌شوند. فایل جدید فقط وقتی ایجاد می‌شود که مرز موضوعی و مالکیت اطلاعات روشن باشد.
@@ -139,3 +140,12 @@
 - The typed-reference audit retains its historical baseline and now includes a current-HEAD delta addendum. GitHub comparison found 16 commits ahead and 0 behind; no normative RP-07 evidence schema or Phase 4B / Phase 5A-2a..2d contract changed in that interval.
 - Candidate standards reviewed but not adopted: W3C VC Data Model v2.0, RFC 7515 JWS and RFC 3161 TSP. See the typed-reference audit §8 for limitations and references.
 - Next active package: role-aware Authority Evidence/Provenance contract proposal plus separate Calendar Closure relationship/local-time grammar proposal. Resolver implementation remains blocked pending contract freeze.
+
+
+### Active execution package — Authority & Calendar Closure
+
+- Canonical step tracker: `AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`.
+- Active sequence: Authority Evidence/Provenance proposal, then Calendar Closure/local-time proposal, then Golden Vectors, adversarial review, contract freeze, implementation and local validation.
+- No AuthorityEvidence target family, cryptographic suite, hash recipe, closure target family, local-time grammar or resolver behavior is approved yet.
+- Resolver/schema implementation remains gated on exact identity, integrity, authority, scope and point-in-time semantics.
+- Documentation planning is not a validated engineering Gate; do not change the 19.5% progress index without new Gate evidence.

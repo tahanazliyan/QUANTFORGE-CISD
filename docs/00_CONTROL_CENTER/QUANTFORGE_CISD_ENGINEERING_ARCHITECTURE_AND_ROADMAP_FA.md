@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — معماری مهندسی و نقشه‌راه توسعه شرکت
 
 - Document ID: QF-CISD-ARCH-ENG-001
-- Version: 1.0.0
+- Version: 1.0.1
 - Status: DECIDED ARCHITECTURE BASELINE / INCREMENTAL IMPLEMENTATION
 - Effective date: 2026-11-23
 - Development branch: assistant/direct-development
@@ -277,3 +277,28 @@ README فقط بلوک تولیدشده از این مدل را نمایش می�
 - Specialist validation architecture: RP07_PHASE_5_SPECIALIST_SEMANTIC_VALIDATION_ARCHITECTURE.md
 - Invariant traceability: RP07_PHASE_5A_INVARIANT_TRACEABILITY_MATRIX.md
 - Current RP-01 implementation status: RP07_PHASE_5B6_RP01_SOURCE_SWING_IMPLEMENTATION.md and RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md
+
+
+## 12. بسته اجرایی فعال — Authority, Provenance و Calendar Closure
+
+**وضعیت:** PLANNED / CONTROL-DOCUMENT BASELINE ESTABLISHED. پیشنهادهای قراردادی این بسته هنوز PROPOSED هستند؛ این بخش به‌تنهایی هیچ Schema، target family یا Resolverی را تصویب نمی‌کند.
+
+چک‌لیست canonical و وضعیت گام‌به‌گام این بسته:
+`docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`
+
+دامنه:
+1. تدوین قرارداد مستقل Authority Evidence & Provenance برای تمامیت/اصالت مدرک، اختیار صادرکننده، نقش و Scope، Delegation، Revocation و Point-in-Time.
+2. تدوین قرارداد مستقل Calendar Closure Evidence و تعریف روابط سه مسیر فعلی closure reference.
+3. formalization زمان محلی، timezone binding، نسخه tzdb، DST fold/gap، بازه نیمه‌باز و تبدیل قطعی UTC.
+4. ساخت Golden Vectors، آزمون‌های adversarial و ماتریس سازگاری با قراردادهای موجود.
+5. فقط پس از Freeze قراردادها، تعیین تغییرات ضروری Schema/Resolver و آماده‌سازی بسته پیاده‌سازی.
+6. یک Commit تجمیعی روی شاخه توسعه و سپس Windows local validation روی همان SHA.
+
+مرزبندی اسناد:
+- Checklist تنها مرجع وضعیت گام‌های این بسته است.
+- Roadmap دامنه و وابستگی‌های معماری را نگه می‌دارد.
+- Handoff فقط وضعیت جاری و اقدام بعدی را خلاصه می‌کند.
+- Knowledge Index مسیر و مالکیت اسناد را ثبت می‌کند.
+- Governance و AI entrypoint بدون نیاز به تغییر باقی می‌مانند.
+- هیچ Gate در PROJECT_PROGRESS_MODEL صرفاً با تکمیل مستندات ارتقا نمی‌یابد.
+- GAP-01 تا GAP-12 باز می‌مانند مگر با شواهد و معیار پذیرش مستقل بسته شوند.

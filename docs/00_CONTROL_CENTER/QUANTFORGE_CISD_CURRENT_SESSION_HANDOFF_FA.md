@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.6
+- Version: 1.3.7
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -9,12 +9,12 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
-- Remote branch HEAD verified after progress-model implementation and owner-run Windows validation: `91ffbcd3e20615b806889f89b56a4fdee8334fd7` (before this handoff-only documentation commit).
+- Remote branch HEAD verified at the start of the current Authority/Calendar package: `8042d2d8332862c55cd65d22ec3baef5c9989f52`.
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
-- Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
-- Local HEAD was exactly one commit behind remote HEAD. GitHub compare confirms the only intervening commit changed this Handoff file (12 additions, 2 deletions); no implementation or runner source changes are between those commits.
+- Prior local diagnostic HEAD `b52d4a6f7986ca901b253f4b517b57df22be5dd9` was superseded by the owner-reported safe fast-forward to `8042d2d8332862c55cd65d22ec3baef5c9989f52`; the latest sync report recorded a CLEAN working tree.
+- The earlier one-commit-behind diagnostic is historical and superseded by the subsequent successful fast-forward.
 - Local runner source inspected by owner reports ExpectedTests=27 for Swing and ExpectedTests=16 for Evidence Integrity; this matches the remote runner contract (43 aggregate).
 - The diagnostic report records the in-memory runner configuration used by that invocation: ExpectedTests=14, ObservedTests=16. The inspected on-disk runner source after the invocation shows ExpectedTests=16. The most consistent explanation is that the invocation loaded the older runner script, then its internal Safe Sync updated the script on disk while the already-running PowerShell process continued with its previously loaded `$TestSuites` values. The catch block writes the failed-run report, so the 14/16 report is not stale; it accurately records the older in-memory configuration. This execution-order explanation is strongly supported by the source/report contrast, though a fresh run is still required to confirm the fix.
 - Post-review-fix official Windows validation: PASSED, 43/43; final marker `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED` reported at `2026-11-23T06:50:20.7288415Z` on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
@@ -300,3 +300,33 @@ Prepare a source-neutral, role-aware Authority Evidence and Provenance contract 
 In parallel, prepare (but do not implement) the Calendar Closure relationship and local-time grammar proposal. Keep resolver changes blocked until both contracts are frozen and exact target identity/hash recipes are approved.
 
 No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No EA, MT5, Strategy Tester, AutoTrading or live-execution authorization is implied.
+
+
+## 9. بسته فعال Authority Evidence & Calendar Closure — 2026-11-23
+
+### Repository baseline
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Active branch: `assistant/direct-development`.
+- Remote HEAD verified before this documentation package: `8042d2d8332862c55cd65d22ec3baef5c9989f52`.
+- Owner-reported local safe fast-forward reached the same SHA; working tree was reported CLEAN.
+- هر حرکت بعدی شاخه باید پیش از write یا اعتبارسنجی محلی بررسی شود.
+
+### Checklist state
+- Repository baseline and source-document inventory: COMPLETE.
+- Canonical document ownership and update plan: COMPLETE.
+- Authority Evidence/Provenance proposal: NOT_STARTED.
+- Calendar Closure/local-time proposal: NOT_STARTED.
+- Golden vectors and adversarial review: NOT_STARTED.
+- Contract freeze and implementation-scope review: NOT_STARTED.
+- Implementation, aggregate commit and Windows local validation: NOT_STARTED.
+
+### Technical boundaries
+- سه مصرف‌کننده Provenance و سه مسیر Calendar closure از نظر معنا مستقل باقی می‌مانند.
+- هیچ target family، hash recipe، cryptographic suite، local-time grammar یا resolver behavior جدیدی تصویب نشده است.
+- resolverهای lineage-specific و fail-closed behavior حفظ شوند.
+- GAP-01 تا GAP-12 باز هستند؛ Provider/Feed/Broker انتخاب نشده است.
+- هیچ مجوز EA، MT5، Strategy Tester، AutoTrading یا اجرای زنده صادر نشده است.
+- PROJECT_PROGRESS_MODEL بدون Gate جدید VALIDATED تغییر نمی‌کند.
+
+### Next action
+تکمیل پیشنهاد Authority Evidence & Provenance؛ سپس طراحی Calendar Closure بر مبنای مدل Authority و به‌روزرسانی همین چک‌لیست فقط با شواهد.
