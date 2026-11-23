@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.0.9
+- Version: 1.1.0
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -113,7 +113,7 @@
 
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified RP-01 SourceCorrection validation commit: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b` (63/63).
-- Latest verified remote branch HEAD at the start of the progress-model increment: `7c1ae88869571527dcb86e5cb1d34d43c442435c` (parent of the current documentation/model increment).
+- Latest verified remote branch HEAD after progress-model increment and owner-run validation: `91ffbcd3e20615b806889f89b56a4fdee8334fd7` (before the current handoff-only documentation commit).
 - Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)».
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)».
 - Historical Export: requested; archive receipt still requires owner-provided evidence.
@@ -125,8 +125,17 @@
 - The initial Phase 5B4 run discovered 63/77 tests because 14 corrected-manifest tests were nested in an unreachable helper scope. The class-boundary correction was committed as `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
 - The subsequent Windows runner synchronized that exact commit and passed the complete 77/77 cross-record suite, positive Context fixture, Model A/B deterministic qualification fixtures, and empty-bundle fail-closed assertions. Final marker: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` (GeneratedAt `2026-11-23T07:22:20.7602359Z`). This validates the implemented Phase 5B4 scope only. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
 - Typed-reference audit and implementation status: `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`; RP-01 SourceCorrection specialist passed 20/20 and the aggregate RP-01 runner passed 63/63 on the exact synced commit. Provenance authority and calendar closure target grammars remain OPEN.
-- Engineering Roadmap Completion Index model 0.1.0: 19.5% at the initial evidence snapshot. Only VALIDATED gates with exact commit evidence earn credit; see PROJECT_PROGRESS_MODEL.json. Renderer unit tests are authored but not yet run on Windows.
+- Engineering Roadmap Completion Index model 0.1.0: 19.5% at the current evidence snapshot. Only VALIDATED gates with exact commit evidence earn credit; see PROJECT_PROGRESS_MODEL.json. Owner-run Windows validation passed 6/6 renderer tests and `PROJECT_PROGRESS_README_IN_SYNC` on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 
 ---
 
 این سند صرفاً فهرست و سیاست نگهداری دانش است و جایگزین هیچ سند normative یا گزارش اعتبارسنجی نمی‌شود.
+
+
+### Progress-model validation and current audit note — 2026-11-23
+
+- Owner-run Windows renderer validation: 6/6 unit tests passed; README/model consistency check returned `PROJECT_PROGRESS_README_IN_SYNC`; tested HEAD `91ffbcd3e20615b806889f89b56a4fdee8334fd7`; working tree CLEAN.
+- This validates the progress-reporting utility only; it does not close any strategy, source-evidence, provider-finality, EA or MT5 Gate.
+- The typed-reference audit retains its historical baseline and now includes a current-HEAD delta addendum. GitHub comparison found 16 commits ahead and 0 behind; no normative RP-07 evidence schema or Phase 4B / Phase 5A-2a..2d contract changed in that interval.
+- Candidate standards reviewed but not adopted: W3C VC Data Model v2.0, RFC 7515 JWS and RFC 3161 TSP. See the typed-reference audit §8 for limitations and references.
+- Next active package: role-aware Authority Evidence/Provenance contract proposal plus separate Calendar Closure relationship/local-time grammar proposal. Resolver implementation remains blocked pending contract freeze.

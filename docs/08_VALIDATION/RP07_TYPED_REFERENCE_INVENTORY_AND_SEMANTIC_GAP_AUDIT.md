@@ -329,3 +329,55 @@ Source-level evidence inspected at the audit baseline:
 - Phase 5B6 Increment 2 typed-reference inventory.
 
 No code or test behavior changed as part of this audit. No tests were executed by this audit. The previously owner-reported Phase 5B4 Windows pass remains valid only for its recorded commit and scope. GAP-01 through GAP-12 remain OPEN; no Provider, Broker or feed is selected; no EA/MT5/Strategy Tester/AutoTrading/live-execution authorization is implied.
+
+## 8. Current-HEAD freshness check and progress-model validation — 2026-11-23
+
+This addendum preserves the original audit baseline above. It does not rewrite the historical baseline or claim that the audit itself ran at the latest commit.
+
+### 8.1 Repository delta since the audit baseline
+
+- Historical audit baseline: `a080504fa369ff054ae8111703d0a919c470d2b5`.
+- Current branch HEAD before this addendum: `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
+- GitHub comparison: 16 commits ahead, 0 behind.
+- The intervening file set is limited to README/progress-model documentation, handoff/roadmap/knowledge-index updates, the typed-reference audit itself, RP-01 SourceCorrection implementation/tests/runner, and project-progress renderer/tests.
+- No normative RP-07 evidence schema or Phase 4B / Phase 5A-2a..2d contract file changed in this interval. Therefore the authority/provenance and calendar-closure contract gaps recorded in §§3–4 remain applicable to the current source baseline.
+
+### 8.2 Owner-run project progress tool validation
+
+Owner-provided Windows report confirms:
+- branch: `assistant/direct-development`;
+- tested HEAD: `91ffbcd3e20615b806889f89b56a4fdee8334fd7`;
+- working tree: `CLEAN`;
+- renderer unit tests: 6/6 passed;
+- README/model check: `PROJECT_PROGRESS_README_IN_SYNC`;
+- final marker: `PROJECT_PROGRESS_MODEL_VALIDATION_PASSED`.
+
+This validates only the engineering progress-model renderer and its README synchronization. It does not validate any RP-01..RP-07 semantic contract, strategy behavior, provider finality, EA, MT5 integration, Strategy Tester or trading readiness.
+
+The Safe Sync output was captured as PowerShell formatting records (`FormatStartData`, `FormatEntryData`, etc.) rather than normalized text. Git branch/HEAD/working-tree checks and subsequent tests independently passed; the report-capture formatting should be corrected in the runner invocation before relying on its human-readable Sync transcript.
+
+### 8.3 External standards scan — candidate building blocks only
+
+A non-normative standards scan identified:
+- W3C Verifiable Credentials Data Model v2.0 as a model for issuer claims and machine-verifiable credential integrity. Its trust model explicitly leaves the verifier's decision about which issuers to trust, and for which purposes, outside the data model.
+- IETF RFC 7515 (JWS) as a standard representation for signed/MAC-protected content.
+- IETF RFC 3161 as a timestamp-token protocol for evidence that a datum existed before a stated time.
+
+These standards are candidate building blocks, not adopted QUANTFORGE contracts. A valid signature proves control of a signing key under a verification method; it does not independently establish that the key holder is authorized for a specific provider, calendar, dataset, feed, instrument, time interval or claim. The project must separately define trust-anchor/issuer authorization, delegation, revocation/status, scope and point-in-time validity. RFC 3161 time-stamping can support proof-of-existence but does not establish the truth or authority of the timestamped claim.
+
+References:
+- W3C VC Data Model v2.0: https://www.w3.org/TR/vc-data-model/
+- RFC 7515 (JWS): https://www.rfc-editor.org/rfc/rfc7515.html
+- RFC 3161 (TSP): https://www.rfc-editor.org/rfc/rfc3161.html
+
+### 8.4 Updated audit disposition
+
+No authority target family, cryptographic suite, trust-anchor model, closure evidence target, local closure-time grammar or resolver behavior is selected by this addendum. The next design increment remains contract-first:
+1. separate evidence integrity/authenticity from authority authorization;
+2. define role-specific subject/scope bindings for the three Provenance consumers;
+3. define timezone-data publisher provenance separately from market-calendar publisher provenance;
+4. define the three closure-reference relationships and date-aware local endpoint semantics;
+5. preserve exact lineage/cutoff behavior and existing fail-closed resolver paths.
+
+No resolver implementation is authorized by this addendum. GAP-01 through GAP-12 remain OPEN; no Provider, Broker or feed is selected; no EA/MT5/Strategy Tester/AutoTrading/live-execution authorization is implied.
+

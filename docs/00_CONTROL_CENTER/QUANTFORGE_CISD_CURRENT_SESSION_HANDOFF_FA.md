@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.5
+- Version: 1.3.6
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -9,8 +9,8 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
-- Remote branch HEAD verified at the start of the progress-model increment: `7c1ae88869571527dcb86e5cb1d34d43c442435c` (parent of this increment).
-- Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
+- Remote branch HEAD verified after progress-model implementation and owner-run Windows validation: `91ffbcd3e20615b806889f89b56a4fdee8334fd7` (before this handoff-only documentation commit).
+- Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
@@ -270,3 +270,33 @@ Every project-related assistant response must execute the PER-RESPONSE CHECKPOIN
 - end the response with `HANDOFF_UPDATED`, `NO_PERSISTENT_CHANGE`, or `UPDATE_BLOCKED`.
 
 Do not claim a handoff update unless the GitHub write and resulting branch HEAD have been verified.
+
+
+## 8. Progress-model Windows validation and current audit checkpoint — 2026-11-23
+
+Owner-provided report confirms the progress-model validation on exact commit `91ffbcd3e20615b806889f89b56a4fdee8334fd7`:
+- Branch: `assistant/direct-development`; HEAD matched the expected commit; working tree CLEAN.
+- Renderer unit tests: 6/6 passed.
+- README/model consistency: `PROJECT_PROGRESS_README_IN_SYNC`.
+- Final marker: `PROJECT_PROGRESS_MODEL_VALIDATION_PASSED`.
+
+The Safe Sync transcript appeared as PowerShell formatting objects rather than readable text. This did not invalidate the independent Git state checks or subsequent test results; normalize the Sync output capture in a future runner/reporting refinement.
+
+The engineering completion index remains 19.5% at the current evidence snapshot. No progress percentage was increased by renderer validation: it validates the progress calculation/reporting tool, not a strategy or RP-07 completion Gate.
+
+GitHub comparison from the audit's historical baseline `a080504fa369ff054ae8111703d0a919c470d2b5` to `91ffbcd3e20615b806889f89b56a4fdee8334fd7` found 16 commits ahead, 0 behind. The intervening commits did not modify the normative RP-07 evidence schema or Phase 4B / Phase 5A-2a..2d contracts; the existing authority/provenance and Calendar Closure gaps therefore remain current.
+
+External standards scan (W3C VC Data Model v2.0, RFC 7515 JWS, RFC 3161 TSP) is recorded in the typed-reference audit as candidate building blocks only. None is adopted as a project contract. Issuer trust/authorization, scope, delegation, revocation and point-in-time validity remain separate from signature integrity and timestamp proof.
+
+### Immediate next work package
+
+Prepare a source-neutral, role-aware Authority Evidence and Provenance contract proposal, including:
+1. independent proof of evidence integrity/authenticity;
+2. issuer/approver authorization and delegation under a governed trust basis;
+3. role-specific subject, feed/venue/instrument/time and effective-time scope;
+4. publication, acquisition/receipt, availability and cutoff semantics;
+5. distinct treatment for RegistryArtifactBase, SourceCapabilityProfile.approval_provenance, DatasetManifest.provenance, and timezone-database publisher provenance.
+
+In parallel, prepare (but do not implement) the Calendar Closure relationship and local-time grammar proposal. Keep resolver changes blocked until both contracts are frozen and exact target identity/hash recipes are approved.
+
+No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No EA, MT5, Strategy Tester, AutoTrading or live-execution authorization is implied.
