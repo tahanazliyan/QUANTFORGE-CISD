@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -10,7 +10,7 @@
 - Active branch: `assistant/direct-development`
 - Last verified local Windows sync HEAD: `70f26ba3570b3cada311721eca36e5883aa79fbc`
 - Local working tree at that sync: CLEAN
-- Remote branch HEAD before this handoff refresh: `1252933d56463f6b15dfd81273a828d5452013ba`
+- Remote branch HEAD before review-fix commit: `f3bd6668bc961c16a164723b8f0637a43a6cc5fa`
 - Documentation commits after the user's local sync have not yet been synced to Windows.
 - Last safe sync result: `SYNCED`, clean working tree at `70f26ba3570b3cada311721eca36e5883aa79fbc`.
 
@@ -18,7 +18,7 @@
 
 این فایل snapshot عملیاتی قابل جایگزینی است؛ منبع تعریف استراتژی، schema یا معماری نیست. هر اتاق جدید ابتدا باید سند `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را بخواند و سپس BOOT SEQUENCE را اجرا کند.
 
-## 2. آخرین رخداد معتبر — RP-01 Phase 5B6 Increment 2
+## 2. آخرین اعتبارسنجی محلی پیش از Review Fix — RP-01 Phase 5B6 Increment 2
 
 - Result: `RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED`
 - GeneratedAt: `2026-11-23T06:26:57.5122494Z`
@@ -51,18 +51,19 @@
 - EA compilation یا MT5 adapter؛
 - Strategy Tester، AutoTrading یا live-trading authorization.
 
-Increment 2 اکنون در دامنه فوق `VALIDATED` است؛ این وضعیت به سایر دامنه‌ها یا GAPها تعمیم داده نمی‌شود.
+این گزارش فقط baseline پیش از اصلاح Review را اعتبارسنجی کرده است. در بازبینی پس از تست، نقصی در resolution مرجع synchronization شناسایی و اصلاح شد. بنابراین نسخه فعلی کد پس از این اصلاح هنوز `NOT_REVALIDATED` است و نباید تا دریافت گزارش جدید 43/43، VALIDATED تلقی شود.
 
 ## 3. وضعیت فنی و اقدام بعدی
 
-Increment 2 پس از عبور از تست‌های Windows وارد مرحله review می‌شود.
+Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح روی GitHub ثبت می‌شود، اما هنوز روی Windows اجرا نشده است.
 
 **Next action:**
-1. بازبینی کد `rp01_evidence_integrity.py`، suite مربوط و قراردادهای schema مرتبط در برابر specification مصوب.
-2. تهیه inventory از typed reference familyهایی که هنوز پیاده‌سازی نشده‌اند یا پوشش کامل ندارند.
-3. تفکیک مواردی که semantics دقیق آن‌ها در schema/contract مصوب است از موارد مبهم یا فاقد قرارداد.
-4. تعریف بسته بعدی فقط برای مواردی که قرارداد آن‌ها کافی و قابل آزمون است؛ ابهام‌ها به‌صورت OPEN/GAP باقی بمانند.
-5. SOURCE_ADMISSION policy-body formalization را به‌عنوان کار مستقل و بدون اختراع grammar دنبال کن.
+1. Sync شاخه `assistant/direct-development` روی Windows.
+2. اجرای `Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1`؛ انتظار 27 تست Swing و 16 تست Evidence Integrity، مجموع 43/43.
+3. بررسی گزارش کامل و marker جدید `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED`.
+4. پس از عبور محلی، ادامه inventory کامل typed references بین Schema و implementation.
+5. تفکیک موارد دارای semantics مصوب از موارد مبهم؛ هیچ قرارداد ناقصی حدس زده نشود.
+6. SOURCE_ADMISSION policy-body formalization به‌صورت کار مستقل و بدون اختراع grammar.
 
 مرجع implementation specification:
 `docs/08_VALIDATION/RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md`
@@ -73,7 +74,7 @@ Increment 2 پس از عبور از تست‌های Windows وارد مرحله 
 
 - Active branch: `assistant/direct-development`
 - Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
-- Local Windows sync و 41/41 test checkpoint در گزارش بالا موفق‌اند.
+- Local Windows sync و 41/41 tests روی baseline پیش از Review Fix موفق‌اند؛ اصلاح جدید هنوز نیازمند اجرای 43/43 روی Windows است.
 - Hermes: discontinued؛ خارج از معماری و گردش‌کار فعال.
 - No provider/feed or broker selected.
 - GAP-01 through GAP-12 remain OPEN unless separately closed with evidence.
@@ -96,7 +97,7 @@ Increment 2 پس از عبور از تست‌های Windows وارد مرحله 
 4. Verify live GitHub HEAD on `assistant/direct-development`.
 5. Inspect commits after the local sync baseline `70f26ba3570b3cada311721eca36e5883aa79fbc`; the remote documentation HEAD observed before this handoff refresh was `1252933d56463f6b15dfd81273a828d5452013ba`.
 6. Read Increment 2 specification, implementation and tests before defining next work.
-7. Continue from the next action in Section 3; do not repeat completed 41-test validation without a regression trigger.
+7. Run the new 43-test post-fix checkpoint first; do not treat the pre-fix 41/41 report as validation of the corrected code.
 
 ## 7. Mandatory per-response continuity
 

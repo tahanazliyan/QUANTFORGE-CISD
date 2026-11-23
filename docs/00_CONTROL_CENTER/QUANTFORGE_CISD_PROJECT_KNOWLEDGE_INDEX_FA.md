@@ -115,8 +115,8 @@
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)»
 - Historical Export: requested; archive not yet received.
 - Estimated room for historical archive analysis: room 6, subject to actual context and progress.
-- Active technical work package: RP-01 Phase 5B6 Increment 2 post-validation review and next-increment planning.
-- Latest local validation: PASSED, 41/41 tests, report generated 2026-11-23T06:26:57.5122494Z; see Current Session Handoff.
+- Active technical work package: RP-01 Phase 5B6 Increment 2 schema-conformance review fix; Windows revalidation pending.
+- Latest local validation: pre-review-fix baseline PASSED, 41/41 tests at 2026-11-23T06:26:57.5122494Z; corrected resolver awaits 43/43 Windows revalidation; see Current Session Handoff.
 
 ---
 

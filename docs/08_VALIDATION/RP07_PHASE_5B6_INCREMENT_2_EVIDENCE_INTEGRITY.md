@@ -1,6 +1,9 @@
 # RP-07 Phase 5B6 Increment 2 — Evidence Integrity & Typed Linking
 
-- Status: IMPLEMENTATION AUTHORED / TARGET-WINDOWS VALIDATION PENDING
+- Status: REVIEW FIX APPLIED / TARGET-WINDOWS REVALIDATION PENDING
+- Previous local baseline: 41/41 tests passed on commit 70f26ba3570b3cada311721eca36e5883aa79fbc; this baseline predates the review fix.
+- Review correction: SynchronizationRecordReference is identifier-only in the approved schema; the resolver now performs typed ID resolution without requiring an undeclared content_hash.
+- Added regression tests: 2; expected combined suite count after correction: 43 (27 Swing + 16 evidence-integrity).
 - Branch: assistant/direct-development
 - Baseline commit: 540459e390b49211cba41c7f5407a2affe7dce95
 - Scope: RP-01 evidence integrity preflight; no source admission or trading authorization.
@@ -36,8 +39,8 @@ The module tools/cisd-validation/rp01_evidence_integrity.py:
 
 The new unit suite covers valid exact-byte payload hashing, raw-payload tampering, missing and wrong-type payloads, record content-hash tampering and malformed hashes, profile reference resolution, missing/ambiguous references, reference-hash mismatch, scope mismatch, unsupported record types, malformed envelopes, and deterministic finding order.
 
-The test suite has been authored but is not considered passed until it is executed on the target Windows environment and the complete report is reviewed.
+The original 14 evidence-integrity tests and 27 Swing tests passed on the pre-review-fix baseline (41/41). Two regression tests now cover successful resolution of a schema-conformant identifier-only synchronization reference and fail-closed behavior when its target is absent. The corrected code has not yet been revalidated on Windows; expected post-fix count is 43/43.
 
 ## Next
 
-After local validation, review and correct any defects. Then extend typed linking to the remaining schema references and add full registry/context binding only where the approved contracts specify exact semantics. SOURCE_ADMISSION policy-body formalization remains a separate subsequent increment.
+First, sync the review correction to Windows and run the updated local runner (expected 43/43). After that report is reviewed, continue the schema-to-implementation inventory for remaining typed references and add coverage only where the approved contracts specify exact semantics. SOURCE_ADMISSION policy-body formalization remains a separate subsequent increment.

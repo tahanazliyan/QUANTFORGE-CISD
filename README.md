@@ -52,8 +52,8 @@
 | Phase 5B5 C1/C2 | 11/11 آزمون End-to-End؛ فقط Qualification قطعی Fixtureها |
 | Phase 5A Traceability | 52 Invariant، 12 Evidence Gap باز، صفر Finding |
 | RP-01 Phase 5B6 Increment 1 | 27/27 تست محلی موفق روی Commit 540459e |
-| RP-01 Phase 5B6 Increment 2 | 41/41 تست تجمیعی محلی موفق؛ scope محدود به integrity و typed-linkهای پیاده‌سازی‌شده |
-| RP-01 Increment 2 checkpoint | 41 تست مورد انتظار در مجموع |
+| RP-01 Phase 5B6 Increment 2 | baseline پیش از review fix: 41/41؛ اصلاح resolver انجام شده و revalidation محلی 43/43 در انتظار است |
+| RP-01 Increment 2 checkpoint | 43 تست مورد انتظار پس از review fix |
 | Source Provider / Broker | هنوز انتخاب نشده |
 | MT5 Adapter / EA / Strategy Tester | هنوز شروع یا تأیید نشده |
 | AutoTrading / Live | غیرفعال و بدون مجوز |
@@ -71,9 +71,9 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 & "$Repo\tools\local-validation\Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1"
 ~~~
 
-اسکریپت مخزن را به‌صورت امن Sync می‌کند، branch/HEAD/clean working tree را بررسی می‌کند، دو مجموعه تست را اجرا می‌کند، گزارش را ذخیره و در Clipboard کپی می‌کند. marker مورد انتظار پس از عبور واقعی:
+اسکریپت مخزن را به‌صورت امن Sync می‌کند، branch/HEAD/clean working tree را بررسی می‌کند، دو مجموعه تست را اجرا می‌کند، گزارش را ذخیره و در Clipboard کپی می‌کند. marker مورد انتظار پس از عبور واقعی اصلاح رگرسیون:
 
-**RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED**
+**RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED**
 
 این marker فقط RP-01 source evidence preflight، هندسه Swing و integrity/link checks پیاده‌سازی‌شده را پوشش می‌دهد؛ Policy Interpreter، انطباق کامل RP-01، Provider finality، EA، Strategy Tester یا معامله زنده را تأیید نمی‌کند.
 

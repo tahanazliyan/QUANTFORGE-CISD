@@ -2,7 +2,7 @@
 import hashlib
 import unittest
 from evidence_hash_contract import compute_record_content_hash, RECIPES
-from rp01_evidence_integrity import validate_evidence_bundle
+from rp01_evidence_integrity import validate_evidence_bundle, link_records
 
 def seal(t,r):
     r[RECIPES[t].recipe_field]="1.0.0"; r["content_hash"]="0"*64
@@ -30,6 +30,60 @@ def fixture():
       "raw_finality_indicators":[],"raw_readiness_indicators":[]})
     return [{"record_type":"SOURCE_CAPABILITY_PROFILE","record":p},
             {"record_type":"SOURCE_OBSERVATION","record":o}],{"payload:o1":payload}
+
+
+def sync_link_store(include_sync=True):
+    admission = {
+        "observation_refs": [],
+        "receipt_evidence_ref": {
+            "record_type": "SOURCE_OBSERVATION",
+            "record_id": "missing-observation",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "a" * 64,
+        },
+        "source_capability_profile_ref": {
+            "profile_id": "missing-profile",
+            "profile_version": "1",
+            "content_hash": "b" * 64,
+        },
+        "calendar_artifact_ref": {
+            "artifact_type": "CALENDAR",
+            "artifact_id": "missing-calendar",
+            "artifact_version": "1",
+            "content_hash": "c" * 64,
+        },
+        "instrument_specification_artifact_ref": {
+            "artifact_type": "INSTRUMENT_SPECIFICATION",
+            "artifact_id": "missing-spec",
+            "artifact_version": "1",
+            "content_hash": "d" * 64,
+        },
+        "source_admission_policy_ref": {
+            "policy_id": "missing-policy",
+            "policy_version": "1",
+            "policy_family": "SOURCE_ADMISSION",
+            "content_hash": "e" * 64,
+        },
+        "synchronization_assessment_ref": {
+            "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+            "record_id": "sync-1",
+        },
+        "source_feed_id": "feed",
+        "instrument_id": "XAUUSD",
+        "timeframe": "M15",
+        "bar_key": {"raw_value": "2026-01-01T00:00:00Z"},
+    }
+    store = {
+        ("SOURCE_ADMISSION_ASSESSMENT", "admission-1", None): [admission],
+    }
+    if include_sync:
+        store[("SOURCE_SYNCHRONIZATION_ASSESSMENT", "sync-1", None)] = [{
+            "assessment_id": "sync-1",
+            "source_feed_id": "feed",
+            "instrument_id": "XAUUSD",
+            "timeframe": "M15",
+        }]
+    return store
 
 class EvidenceIntegrityTests(unittest.TestCase):
     def codes(self,report): return {x.code for x in report.findings}
@@ -76,6 +130,25 @@ class EvidenceIntegrityTests(unittest.TestCase):
         self.assertIn("BUNDLE_RECORD_TYPE_UNSUPPORTED",self.codes(validate_evidence_bundle([{"record_type":"NOPE","record":{}}],{})))
     def test_malformed_envelope_fails_closed(self):
         self.assertIn("BUNDLE_RECORD_INVALID",self.codes(validate_evidence_bundle([{"record_type":"SOURCE_OBSERVATION"}],{})))
+
+    def test_admission_sync_reference_resolves_without_content_hash(self):
+        findings = []
+        link_records(sync_link_store(include_sync=True), findings)
+        path = "SOURCE_ADMISSION_ASSESSMENT:admission-1.synchronization_assessment_ref"
+        self.assertFalse(any(
+            finding.path == path and finding.code.startswith("REFERENCE_")
+            for finding in findings
+        ))
+
+    def test_admission_sync_reference_missing_target_fails_closed(self):
+        findings = []
+        link_records(sync_link_store(include_sync=False), findings)
+        path = "SOURCE_ADMISSION_ASSESSMENT:admission-1.synchronization_assessment_ref"
+        self.assertTrue(any(
+            finding.path == path and finding.code == "REFERENCE_UNRESOLVED"
+            for finding in findings
+        ))
+
     def test_deterministic_findings(self):
         records,payloads=fixture(); payloads.clear()
         a=validate_evidence_bundle(records,payloads); b=validate_evidence_bundle(list(reversed(records)),payloads)

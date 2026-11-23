@@ -10,7 +10,7 @@ $ReportPath = Join-Path $ValidationDir "RP07_Phase5B_RP01_EvidenceIntegrity_Late
 $SyncScript = Join-Path $Repo "tools\local-validation\Sync-Repository.ps1"
 $TestSuites = @(
     [pscustomobject]@{ Pattern = "test_rp01_source_swing.py"; ExpectedTests = 27 },
-    [pscustomobject]@{ Pattern = "test_rp01_evidence_integrity.py"; ExpectedTests = 14 }
+    [pscustomobject]@{ Pattern = "test_rp01_evidence_integrity.py"; ExpectedTests = 16 }
 )
 
 foreach ($Path in @($Python, $SyncScript)) {
@@ -79,11 +79,11 @@ try {
             $TotalTests += $ActualTests
         }
 
-        if ($TotalTests -ne 41) { throw "Unexpected aggregate RP-01 test count: $TotalTests (expected 41)." }
-        $Report.Add("TOTAL_TESTS: $TotalTests/41")
+        if ($TotalTests -ne 43) { throw "Unexpected aggregate RP-01 test count: $TotalTests (expected 43)." }
+        $Report.Add("TOTAL_TESTS: $TotalTests/43")
         $Report.Add("")
-        $Report.Add("RESULT: RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED")
-        $Report.Add("SCOPE: RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, and implemented typed-link/scope checks.")
+        $Report.Add("RESULT: RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED")
+        $Report.Add("SCOPE: RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, and implemented typed-link/scope checks, and schema-conformant synchronization-reference regression checks.")
         $Report.Add("LIMITATION: This is not policy interpretation, full Validation Context resolution, provider finality proof, EA compilation, Strategy Tester, AutoTrading, or live-trading authorization.")
     }
     finally { Pop-Location }
@@ -102,6 +102,6 @@ finally { $PSNativeCommandUseErrorActionPreference = $PreviousNativePreference }
 $Final = $Report -join [Environment]::NewLine
 Set-Content -LiteralPath $ReportPath -Value $Final -Encoding utf8
 Set-Clipboard -Value $Final
-Write-Host "RESULT: RP01_EVIDENCE_INTEGRITY_LOCAL_VALIDATION_PASSED"
+Write-Host "RESULT: RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED"
 Write-Host "REPORT_FILE: $ReportPath"
 Write-Host "CLIPBOARD_STATUS: COPIED"

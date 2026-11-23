@@ -126,7 +126,7 @@ def link_records(store,findings):
             policy_ref(r.get("source_admission_policy_ref"),"SOURCE_ADMISSION",store,findings,p+".source_admission_policy_ref")
             if r.get("availability_assumption_policy_ref") is not None:
                 policy_ref(r["availability_assumption_policy_ref"],"AVAILABILITY_ASSUMPTION",store,findings,p+".availability_assumption_policy_ref")
-            sy=resolve(r.get("synchronization_assessment_ref"),"SOURCE_SYNCHRONIZATION_ASSESSMENT",store,findings,p+".synchronization_assessment_ref","record_id",typevalue="SOURCE_SYNCHRONIZATION_ASSESSMENT")
+            sy=resolve(r.get("synchronization_assessment_ref"),"SOURCE_SYNCHRONIZATION_ASSESSMENT",store,findings,p+".synchronization_assessment_ref","record_id",typevalue="SOURCE_SYNCHRONIZATION_ASSESSMENT",hashed=False)
             if sy: scope_equal(r,sy,("source_feed_id","instrument_id","timeframe"),findings,p+"/SYNC")
             if r.get("source_revision_ref") is not None:
                 resolve(r["source_revision_ref"],"SOURCE_CANDLE_REVISION",store,findings,p+".source_revision_ref","record_id",typevalue="SOURCE_CANDLE_REVISION",hashed=False)

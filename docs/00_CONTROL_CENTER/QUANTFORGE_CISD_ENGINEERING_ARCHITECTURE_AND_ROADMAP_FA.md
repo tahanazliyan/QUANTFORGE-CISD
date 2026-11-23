@@ -151,7 +151,7 @@ Independent Release Review + Explicit Owner Authorization
 **وضعیت:** در حال اجرا؛ Phase 5B6.
 
 - Increment 1: Source Admission preflight و هندسه Swing هفت‌کندلی؛ ۲۷ تست در Windows روی Commit 540459e موفق بوده است.
-- Increment 2: محاسبه SHA-256 از بایت‌های واقعی payload، استفاده مجدد از JCS/hash recipes، typed reference resolution و کنترل سازگاری scope؛ اعتبارسنجی Windows موفق: ۴۱/۴۱ تست تجمیعی روی Commit 70f26ba3570b3cada311721eca36e5883aa79fbc. دامنه و محدودیت‌ها در گزارش محلی و Handoff ثبت شده‌اند.
+- Increment 2: محاسبه SHA-256 از بایت‌های واقعی payload، استفاده مجدد از JCS/hash recipes، typed reference resolution و کنترل سازگاری scope؛ baseline پیش از review fix: ۴۱/۴۱ تست روی Commit 70f26ba3570b3cada311721eca36e5883aa79fbc؛ بازبینی بعدی الزام hash اضافی در SynchronizationRecordReference را کشف و اصلاح کرد. نسخه اصلاح‌شده هنوز منتظر ۴۳/۴۳ تست محلی Windows است.
 - Increment 3: ابتدا باید گرامر رسمی و بسته SOURCE_ADMISSION Policy Body از قواعد مصوب استخراج و ثبت شود؛ سپس interpreter قطعی ساخته شود. ساخت گرامر فرضی ممنوع است.
 - Increment 4: تکمیل bindingهای context و registry، تقویم تاریخی، timezone/DST، revision lineage، synchronization و reconciliation مطابق قراردادهای مصوب.
 
@@ -246,9 +246,9 @@ Independent Release Review + Explicit Owner Authorization
 - Active branch: assistant/direct-development
 - Remote HEAD observed before this documentation correction: 257e9d1c177360121b11acd15b07a0c1ac31f847
 - Latest remote commit time at that observation: 2026-11-23T06:30:07Z
-- Last locally validated RP-01 increment: Increment 2, tested Commit 70f26ba3570b3cada311721eca36e5883aa79fbc, 41/41 combined tests passed.
-- Increment 2: local Windows validation PASSED, 41/41 combined tests, tested commit 70f26ba3570b3cada311721eca36e5883aa79fbc; scope limited to implemented evidence-integrity and typed-link checks.
-- Next action: post-validation review of Increment 2 implementation/contracts and inventory remaining schema-defined typed-link coverage.
+- Last locally validated RP-01 baseline: Increment 2 before review fix, tested Commit 70f26ba3570b3cada311721eca36e5883aa79fbc, 41/41 combined tests passed.
+- Increment 2 review fix: schema-conformant identifier-only synchronization reference resolution corrected; 2 regression tests added. Post-fix Windows revalidation PENDING (expected 43/43).
+- Next action: Windows sync and 43-test post-fix validation; then complete schema-defined typed-link coverage inventory.
 - Phase 5A traceability audit: 52 invariants, 12 evidence gaps, 0 findings; evidence gaps remain open.
 - Phase 5B5 C1/C2 E2E: 11/11 tests passed for deterministic fixtures only.
 - No market-data provider or broker selected.
