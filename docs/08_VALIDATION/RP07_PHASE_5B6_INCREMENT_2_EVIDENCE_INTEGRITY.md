@@ -1,7 +1,11 @@
 # RP-07 Phase 5B6 Increment 2 — Evidence Integrity & Typed Linking
 
-- Status: REVIEW FIX APPLIED / TARGET-WINDOWS REVALIDATION PENDING
+- Status: REVIEW FIX APPLIED / TARGET-WINDOWS REVALIDATION PASSED
 - Previous local baseline: 41/41 tests passed on commit 70f26ba3570b3cada311721eca36e5883aa79fbc; this baseline predates the review fix.
+- Post-review-fix Windows validation: PASSED, 43/43 tests on repository commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`, generated `2026-11-23T06:50:20.7288415Z`.
+- Environment: Windows PowerShell 7.7.0; Python 3.14.7; official local runner; Safe Repository Sync `SYNCED`; working tree `CLEAN`.
+- Suite results: `test_rp01_source_swing.py` 27/27 (exit 0); `test_rp01_evidence_integrity.py` 16/16 (exit 0); aggregate `43/43`.
+- Final marker: `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED`.
 - Review correction: SynchronizationRecordReference is identifier-only in the approved schema; the resolver now performs typed ID resolution without requiring an undeclared content_hash.
 - Added regression tests: 2; expected combined suite count after correction: 43 (27 Swing + 16 evidence-integrity).
 - Branch: assistant/direct-development
@@ -39,8 +43,8 @@ The module tools/cisd-validation/rp01_evidence_integrity.py:
 
 The new unit suite covers valid exact-byte payload hashing, raw-payload tampering, missing and wrong-type payloads, record content-hash tampering and malformed hashes, profile reference resolution, missing/ambiguous references, reference-hash mismatch, scope mismatch, unsupported record types, malformed envelopes, and deterministic finding order.
 
-The original 14 evidence-integrity tests and 27 Swing tests passed on the pre-review-fix baseline (41/41). Two regression tests now cover successful resolution of a schema-conformant identifier-only synchronization reference and fail-closed behavior when its target is absent. The corrected code has not yet been revalidated on Windows; expected post-fix count is 43/43.
+The original 14 evidence-integrity tests and 27 Swing tests passed on the pre-review-fix baseline (41/41). Two regression tests now cover successful resolution of a schema-conformant identifier-only synchronization reference and fail-closed behavior when its target is absent. The corrected code has now passed the official Windows local runner: 27/27 Swing + 16/16 Evidence Integrity = 43/43, with both suite exit codes 0 and the final review-fix marker. The report was generated at `2026-11-23T06:50:20.7288415Z` on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 
 ## Next
 
-First, sync the review correction to Windows and run the updated local runner (expected 43/43). After that report is reviewed, continue the schema-to-implementation inventory for remaining typed references and add coverage only where the approved contracts specify exact semantics. SOURCE_ADMISSION policy-body formalization remains a separate subsequent increment.
+The post-fix Windows gate is complete (43/43). Next, continue the schema-to-implementation inventory for remaining typed references and add coverage only where the approved contracts specify exact semantics. SOURCE_ADMISSION policy-body formalization remains a separate subsequent increment.
