@@ -381,3 +381,51 @@ No authority target family, cryptographic suite, trust-anchor model, closure evi
 
 No resolver implementation is authorized by this addendum. GAP-01 through GAP-12 remain OPEN; no Provider, Broker or feed is selected; no EA/MT5/Strategy Tester/AutoTrading/live-execution authorization is implied.
 
+
+
+## 9. Step 1.7 addendum — Typed target and immutable identity review
+
+- Review branch HEAD: `eecdd08b73b7802f29fdeebd9e5767ffb6a9eb86`.
+- Reviewed schema: `docs/04_SCHEMAS/RP07_EVIDENCE_ARTIFACTS.schema.json`.
+- Reviewed proposal: `docs/04_SCHEMAS/RP07_AUTHORITY_EVIDENCE_AND_PROVENANCE_CONTRACT_PROPOSAL.md`.
+- This is a source/schema design addendum; no code, Schema, resolver or test was changed/run by this step.
+
+### 9.1 Confirmed structural distinctions
+
+`Identifier` is only a non-empty string. `RecordReference` contains a record family/type and record ID but no version/hash. Existing typed reference families vary: ContractReference binds contract ID/version/content hash; RegistryArtifactReference binds a constrained artifact family, ID/version/content hash; SourceEvidenceReference binds a constrained record family, record ID, recipe version and content hash. Other family-specific references use their own projections. Their shapes are not interchangeable and do not establish a universal identity grammar.
+
+Opaque identifiers still include:
+- `Provenance.authority_evidence_ref`;
+- `CalendarClosure.provenance_ref`;
+- `CalendarArtifactBody.exceptional_closure_evidence_refs[]`;
+- `NonTradingInterval.closure_evidence_ref`.
+
+The inspected schema has no standalone AuthorityEvidence, AuthorityTrustProfile, AuthorityVerificationAssessment or dedicated Delegation Evidence target family. `CalendarTimezone.tzdb_artifact_hash` is a digest field, not a typed reference to a timezone distribution/runtime artifact.
+
+### 9.2 Identity model boundaries
+
+Keep target family, stable ID, immutable version/revision, content digest, hash recipe/canonicalization, lineage, retrieval URI and semantic claim/scope as distinct dimensions. URI is a locator, not identity. Digest proves content equality only under its declared recipe; it does not identify semantic target family or establish authority. Lineage is a relationship graph, not a substitute for target identity. Same ID across versions and same digest across semantic families must not be silently conflated.
+
+### 9.3 Proposed fail-closed reference rules
+
+1. Dispatch only through an explicit target-family allowlist and family-specific identity projection.
+2. Reject unsupported family, cross-family substitution, ambiguous/duplicate matches, missing targets and version/digest mismatch.
+3. Treat aliases, case/normalization variants and mutable URI redirects as unresolved unless a future frozen grammar defines deterministic handling.
+4. Check lineage and scope separately after identity resolution.
+5. Reject orphan evidence and cyclic dependency references where the future graph contract prohibits cycles.
+6. Do not add a generic resolver until reference grammar, target families, exact identity projections and approved hash recipes are frozen.
+7. Never infer a hash recipe or canonicalization from a neighboring reference family.
+
+### 9.4 Calendar closure paths remain distinct
+
+The scheduled closure's per-record `provenance_ref`, Calendar-level `exceptional_closure_evidence_refs[]`, and interval-specific `closure_evidence_ref` for `EVIDENCED_EXCEPTIONAL_CLOSURE` are not interchangeable. Calendar-list membership does not prove that a particular ledger interval is covered. No implicit equality, interval binding, or authority inference is permitted. Scheduled closure remains distinct from evidenced exceptional closure; missing data is not closure.
+
+### 9.5 Stage 3 golden-vector candidates
+
+Wrong target family; same ID/different version; same digest/different semantic target; mutable URI; missing target; duplicate identity; alias/case/normalization ambiguity; unsupported target family; multiple resolution candidates; content hash mismatch; orphan evidence; reference cycle; valid identity but invalid lineage; version/hash cross-pair; and exceptional evidence listed at Calendar level but not bound to the exact ledger interval.
+
+Expected outputs/reason codes remain for Stage 3. This addendum does not select an identity tuple, URI policy, hash recipe, canonicalization, schema shape or resolver implementation.
+
+### 9.6 Disposition
+
+Step 1.7 is COMPLETE as a PROPOSED / NON-NORMATIVE design inventory only. Steps 1.8–1.10 remain OPEN. No Schema or resolver implementation is authorized. No tests were executed. GAP-01 through GAP-12 remain OPEN; no provider/feed/broker or live-trading readiness is implied.

@@ -302,3 +302,19 @@ README فقط بلوک تولیدشده از این مدل را نمایش می�
 - Governance و AI entrypoint بدون نیاز به تغییر باقی می‌مانند.
 - هیچ Gate در PROJECT_PROGRESS_MODEL صرفاً با تکمیل مستندات ارتقا نمی‌یابد.
 - GAP-01 تا GAP-12 باز می‌مانند مگر با شواهد و معیار پذیرش مستقل بسته شوند.
+
+
+## 11. Authority Evidence / Typed Identity work package — current design checkpoint
+
+The Authority/Provenance design sequence has completed Steps 1.1–1.7 as source/schema inventory and PROPOSED / NON-NORMATIVE design work:
+- consumer-specific Provenance semantics;
+- integrity vs authenticity vs proof-of-existence;
+- issuer identity, trust, role and scope;
+- delegation and key lifecycle;
+- point-in-time and knowledge-cutoff semantics;
+- timezone upstream/distribution/runtime publisher provenance;
+- typed target and immutable identity dimensions.
+
+Step 1.7 confirms that existing reference types are family-specific. Bare Identifier, RecordReference, ContractReference, RegistryArtifactReference and SourceEvidenceReference do not share one universal identity projection. The opaque authority and Calendar closure references remain unresolved. No generic resolver or new schema family is authorized at this stage.
+
+Next: Step 1.8 Consumer Integration, then Step 1.9 Failure Model and Step 1.10 Proposal Review. Stage 1 completion does not freeze the contract. Calendar Closure/local-time design, golden vectors, adversarial review, contract freeze, implementation and local validation remain downstream gates. No progress-model validation percentage or engineering Gate is advanced by this documentation/design work.

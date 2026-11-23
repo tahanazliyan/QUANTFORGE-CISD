@@ -5,7 +5,7 @@
 - Status: ACTIVE EXECUTION CHECKLIST
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
-- Baseline HEAD: `8042d2d8332862c55cd65d22ec3baef5c9989f52`
+- Baseline HEAD at this documentation increment: `eecdd08b73b7802f29fdeebd9e5767ffb6a9eb86`
 
 ## 1. Purpose and status vocabulary
 
@@ -30,13 +30,13 @@
 
 ## 3. Stage 1 — Authority Evidence & Provenance
 
-- [ ] **1.1 Consumer semantics:** معنای مستقل `RegistryArtifactBase.provenance`، `SourceCapabilityProfile.approval_provenance` و `DatasetManifest.provenance` تعریف شود.
-- [ ] **1.2 Integrity and authenticity:** content integrity، signature/authentication و proof-of-existence تفکیک شوند.
-- [ ] **1.3 Issuer authority:** issuer identity، trust basis، role، claim type، subject و scope تعریف شوند.
-- [ ] **1.4 Delegation and key lifecycle:** delegation chain، key binding، rotation، suspension، revocation و status semantics تعریف شوند.
-- [ ] **1.5 Point-in-time:** issued/effective/published/acquired/observed/available/evaluation-cutoff و زمان اطلاع از revocation تفکیک شوند.
-- [ ] **1.6 Timezone publisher:** provenance ناشر tzdb از ناشر تقویم بازار جدا شود.
-- [ ] **1.7 Typed target and identity:** target family، immutable identity/version، scope binding و hash/canonicalization requirements تعیین شوند؛ recipe بدون تصویب و known-answer vectors حدس زده نشود.
+- [x] **1.1 Consumer semantics:** معنای مستقل `RegistryArtifactBase.provenance`، `SourceCapabilityProfile.approval_provenance` و `DatasetManifest.provenance` تعریف شود.
+- [x] **1.2 Integrity and authenticity:** content integrity، signature/authentication و proof-of-existence تفکیک شوند.
+- [x] **1.3 Issuer authority:** issuer identity، trust basis، role، claim type، subject و scope تعریف شوند.
+- [x] **1.4 Delegation and key lifecycle:** delegation chain، key binding، rotation، suspension، revocation و status semantics تعریف شوند.
+- [x] **1.5 Point-in-time:** issued/effective/published/acquired/observed/available/evaluation-cutoff و زمان اطلاع از revocation تفکیک شوند.
+- [x] **1.6 Timezone publisher:** provenance ناشر tzdb از ناشر تقویم بازار جدا شود.
+- [x] **1.7 Typed target and identity:** target family، immutable identity/version، scope binding و hash/canonicalization requirements تعیین شوند؛ recipe بدون تصویب و known-answer vectors حدس زده نشود.
 - [ ] **1.8 Consumer integration:** اتصال سه مصرف‌کننده و migration/backward compatibility تحلیل شود.
 - [ ] **1.9 Failure model:** fail-closed states، reason codes، ambiguity و trust conflict تعریف شوند.
 - [ ] **1.10 Proposal review:** پیش‌نویس کامل، threat model، open decisions و acceptance criteria بازبینی شود.
@@ -124,11 +124,11 @@
 ## 10. Current checkpoint
 
 - Stage 0 — Baseline and document control: COMPLETE.
-- Stage 1 — Authority proposal: IN_PROGRESS (Step 1.1 COMPLETE; Steps 1.2–1.10 NOT_STARTED).
+- Stage 1 — Authority proposal: IN_PROGRESS (Steps 1.1–1.7 COMPLETE as PROPOSED / NON-NORMATIVE design work; Steps 1.8–1.10 OPEN).
 - Stage 2 — Calendar proposal: NOT_STARTED.
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** Stage 1 / Step 1.2 — تفکیک integrity، authenticity و proof-of-existence.
+**Next action:** Stage 1 / Step 1.8 — Consumer Integration؛ تعیین اتصال دقیق target/referenceها به سه مصرف‌کننده و تحلیل migration/backward compatibility.

@@ -1,12 +1,12 @@
 # RP-07 Authority Evidence & Provenance — Contract Proposal
 
 - Document ID: QF-RP07-AUTH-PROPOSAL-001
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: PROPOSED / NON-NORMATIVE
 - Date: 2026-11-23
 - Scope: Authority Evidence and Provenance consumer semantics
 - Baseline branch: `assistant/direct-development`
-- Baseline commit: `634ad0f863a3cfd0b205c6fc302fd1dcbd7b7d85`
+- Baseline commit for current source inspection: `eecdd08b73b7802f29fdeebd9e5767ffb6a9eb86`
 
 ## 1. Purpose and status
 
@@ -112,4 +112,137 @@ Phase 5A-2a الزام می‌کند Calendar، IANA timezone، tzdb release، e
 - This does not freeze the Authority contract or approve a target family.
 - Steps 1.2–1.10 remain OPEN.
 - No Schema, resolver, hash recipe or cryptographic implementation changed.
+- GAP-01 through GAP-12 remain OPEN.
+
+
+## 9. Step 1.2 — Integrity, authenticity and proof-of-existence (PROPOSED)
+
+سه محور مستقل‌اند و هیچ‌کدام جای دیگری را نمی‌گیرد:
+
+1. **Content integrity:** تطبیق بایت/محتوای هدف با digest تحت hash recipe مشخص. نتیجه‌ی integrity به‌تنهایی ناشر، هویت، اختیار، زمان انتشار یا حقیقت ادعا را ثابت نمی‌کند.
+2. **Authenticity / signature verification:** بررسی امضا و اتصال کلید به هویت ادعاشده. اعتبار رمزنگاری امضا به‌تنهایی اختیار issuer برای claim، artifact family یا scope موردنظر را ثابت نمی‌کند.
+3. **Proof-of-existence:** اثبات اینکه digest/محتوای دقیق حداکثر تا زمان مشخص وجود داشته است. Timestamp به‌تنهایی زمان انتشار اصلی، ناشر، اختیار یا صحت محتوا را ثابت نمی‌کند.
+
+خروجی‌های مستقل پیشنهادی و هنوز غیرنهایی:
+- Integrity: `MATCHED / MISMATCHED / UNVERIFIABLE`
+- Signature: `VALID / INVALID / UNAVAILABLE / UNSUPPORTED`
+- Identity binding: `ESTABLISHED / NOT_ESTABLISHED / CONFLICTED`
+- Issuer authorization: `AUTHORIZED / UNAUTHORIZED / INDETERMINATE`
+- Proof-of-existence: `ESTABLISHED / NOT_ESTABLISHED / INDETERMINATE`
+
+امضا باید محتوای دقیق یا digest دقیق را bind کند؛ تغییر محتوا پس از امضا verification را نامعتبر می‌کند. Timestamp نیز باید digest دقیق را bind کند. شکست یک محور نباید بدون دلیل محورهای مستقل را بازنویسی کند؛ اما مدرک ناموجود، مبهم، خارج از scope یا غیرقابل‌راستی‌آزمایی حق پشتیبانی از claim را ندارد.
+
+## 10. Step 1.3 — Issuer authority, trust, role and scope (PROPOSED)
+
+هویت حقوقی/سازمانی، واحد سازمانی، فرد/سرویس و کلید امضاکننده لایه‌های متمایزند. ناشر، امضاکننده، approver و trust anchor الزاماً یک موجودیت نیستند. `authority_name` صرفاً label توصیفی است و trust anchor محسوب نمی‌شود.
+
+واژگان اولیه‌ی Role برای تحلیل: `PUBLISH`, `APPROVE`, `ATTEST`, `SIGN`, `TIMESTAMP`, `DISTRIBUTE`. این فهرست enum مصوب نیست. `SIGN` به‌تنهایی `PUBLISH` یا `APPROVE` نمی‌دهد و `TIMESTAMP` به معنای تأیید محتوای سند نیست.
+
+Scope باید به‌صورت محدود و صریح به claim/subject و در صورت نیاز artifact family، policy family، source/feed، venue/market، instrument، timeframe، calendar، adapter و validity interval متصل شود. انتقال Role یا Scope میان familyها، wildcard گسترده، transitive trust و conflict resolution ضمنی مجاز فرض نمی‌شوند.
+
+## 11. Step 1.4 — Delegation and key lifecycle (PROPOSED)
+
+زنجیره‌ی مفهومی `Trust Anchor -> Issuer -> Delegated Unit -> Signing Service -> Exact Artifact` فقط وقتی قابل استفاده است که هر پیوند با evidence مستقل پشتیبانی شود. Delegation انتقال هویت نیست.
+
+قواعد پیشنهادی: delegator باید اختیار تفویض همان Role را داشته باشد؛ Role/Scope/validity فرزند نمی‌تواند از والد گسترده‌تر باشد؛ sub-delegation نیازمند اجازه‌ی صریح است؛ هر پیوند باید identity، signature، authority و time status مستقل داشته باشد؛ قطع یا ابهام هر پیوند لازم، زنجیره‌ی مورد استفاده را غیرقابل‌اعتماد می‌کند.
+
+چرخه‌ی کلید شامل provisioning، binding، activation، rotation، suspension، revocation و retirement است. Rotation با revocation یکی نیست. زمان امضا، زمان مؤثر لغو و زمان آگاهی از لغو مستقل‌اند. لغو delegation، key binding، key، organizational identity و سند مشخص، رویدادهای جدا هستند. واژگان وضعیت پیشنهادی `PENDING / ACTIVE / SUSPENDED / REVOKED / RETIRED / UNKNOWN` هنوز enum مصوب نیستند.
+
+## 12. Step 1.5 — Point-in-time semantics (PROPOSED)
+
+زمان‌های issuance، effective validity، publication، acquisition، observation، availability، recording، revocation-effective، revocation-known، evaluation cutoff و assessment time مستقل‌اند. به‌ویژه:
+- `published_at != acquired_at`
+- `acquired_at != recorded_at`
+- `revocation_effective_at != revocation_known_at`
+
+Historical Knowledge View فقط evidence قابل دسترس تا cutoff را می‌پذیرد؛ Retrospective Validity View می‌تواند evidence بعدی را برای ارزیابی مجدد تاریخ به کار گیرد، اما نباید assessment تاریخی را بی‌صدا بازنویسی کند. شرط‌های دقیق، clock provenance، precision، uncertainty و boundary semantics هنوز باید در مراحل بعد freeze شوند.
+
+## 13. Step 1.6 — Timezone publisher provenance (PROPOSED)
+
+چهار نقش جدا نگه داشته می‌شوند: IANA upstream release، distribution/package publisher، acquisition/verification و runtime binding واقعی. ناشر tzdb مرجع ساعات بازار نیست و ناشر Calendar بازار مرجع قواعد civil timezone نیست.
+
+Release ID، distribution artifact، downstream package و runtime TZif data هویت‌های معادل نیستند. Hash فایل اصلی، hash بسته‌ی downstream و هویت داده‌ی واقعاً مصرف‌شده توسط resolver ممکن است متفاوت باشند. نصب package pin‌شده به‌تنهایی اثبات نمی‌کند runtime همان package را مصرف کرده است. در صورت عدم اثبات runtime binding دقیق، تبدیل زمانی باید fail-closed شود. این بخش Source-Neutral باقی می‌ماند؛ هیچ publisher یا artifact format انتخاب نشده است.
+
+## 14. Step 1.7 — Typed target and immutable identity (PROPOSED)
+
+### 14.1 Verified schema inventory
+
+بررسی مستقیم `RP07_EVIDENCE_ARTIFACTS.schema.json` در branch HEAD `eecdd08b73b7802f29fdeebd9e5767ffb6a9eb86` نشان می‌دهد:
+
+- `$defs/Identifier` فقط string غیرخالی با `minLength: 1` است؛ grammar، family یا immutability را تضمین نمی‌کند.
+- `RecordReference` فقط `record_type + record_id` دارد؛ version و content hash ندارد.
+- `ContractReference` دارای contract ID، version و content hash است.
+- `RegistryArtifactReference` دارای artifact family محدود، artifact ID، artifact version و content hash است.
+- `SourceEvidenceReference` دارای record family محدود، record ID، hash recipe version و content hash است.
+- چند reference اختصاصی دیگر، مانند Dataset Manifest، Coverage Ledger، Source Capability Profile، Validation Context و سایر familyها، projectionهای خاص خود را دارند؛ بنابراین یک tuple واحد را نمی‌توان بدون بررسی contract به همه تعمیم داد.
+- `Provenance.authority_evidence_ref`، `CalendarClosure.provenance_ref`، `CalendarArtifactBody.exceptional_closure_evidence_refs[]` و `NonTradingInterval.closure_evidence_ref` همچنان opaque Identifier هستند.
+- Schema فعلی standalone target definition برای `AuthorityEvidence`، `AuthorityTrustProfile`، `AuthorityVerificationAssessment` یا یک خانواده‌ی مستقل Delegation Evidence ندارد.
+- `CalendarTimezone.tzdb_artifact_hash` یک SHA-256 string است، نه typed reference به artifact یا publisher evidence.
+
+### 14.2 Identity dimensions
+
+برای طراحی آینده، این ابعاد باید از هم جدا بمانند:
+- **Target family/type:** تعیین می‌کند کدام قرارداد و resolver اختصاصی بر هدف حاکم است.
+- **Stable target identity:** شناسه‌ی منطقی artifact/record در همان family.
+- **Immutable version/revision:** نسخه‌ی دقیق هدف؛ هویت پایدار بدون version لزوماً محتوای یکتا را مشخص نمی‌کند.
+- **Content digest:** تطبیق محتوای دقیق تحت recipe نسخه‌بندی‌شده؛ digest جایگزین family یا semantic identity نیست.
+- **Hash recipe/canonicalization:** باید از قرارداد همان target family بیاید؛ از روی SHA-256 field یا family دیگر حدس زده نمی‌شود.
+- **Lineage/provenance:** رابطه‌ی والد/فرزند، منبع و زنجیره‌ی تولید است؛ جایگزین identity نیست.
+- **Location/URI:** محل دستیابی یا retrieval است؛ URI mutable یا redirectable هویت immutable محسوب نمی‌شود.
+- **Semantic claim/scope:** ادعای مدرک و دامنه‌ی کاربرد آن است؛ با شناسه یا hash یکی نیست.
+
+### 14.3 Candidate reference model (not frozen)
+
+الگوی مفهومی پیشنهادی برای بررسی آتی یک typed reference است که حداقل target family را صریح کند و به قرارداد همان family اجازه دهد exact identity/version و integrity tuple لازم را مطالبه کند. این سند هنوز تصمیم نمی‌گیرد که همه‌ی referenceها باید یک object مشترک داشته باشند یا family-specific reference type حفظ شود؛ همچنین grammar، field names، case/normalization، canonicalization و hash recipe را freeze نمی‌کند.
+
+قاعده‌ی انتخاب: identity key به‌تنهایی برای retrieval/lineage مفید است اما برای pinning immutable content کافی نیست؛ version بدون family مبهم است؛ hash بدون family/semantic target ممکن است بایت‌های یکسان را در دو نقش معنایی متفاوت نشان دهد. بنابراین resolution باید هم family و هم projection هویت مورد انتظار همان family را بررسی کند. هیچ تضمین عمومی وجود ندارد که تمام خانواده‌ها الزاماً دقیقاً یک tuple یکسان داشته باشند.
+
+### 14.4 Resolver and fail-closed constraints
+
+- dispatch باید بر اساس target family صریح و allowlist اختصاصی باشد.
+- cross-family substitution، alias ambiguity و resolution با چند match ممنوع است.
+- reference باید به target دقیق، immutable و مطابق version/hash contract همان family resolve شود.
+- missing target، duplicate identity، mismatched version/digest، unsupported family، mutable-only URI، unresolved alias و cyclic reference باید fail-closed شوند.
+- lineage باید جداگانه بررسی شود؛ identity match به‌تنهایی اثبات نمی‌کند target در lineage مجاز consumer قرار دارد.
+- URI صرفاً retrieval locator است و نباید جای identity tuple را بگیرد.
+- resolver عمومی جدید تا زمان freeze شدن grammar، target family، identity projection و hash recipeهای مجاز پیاده‌سازی نمی‌شود.
+- هیچ hash recipe، canonicalization یا identity projection از روی الگوی family دیگر حدس زده نمی‌شود.
+
+### 14.5 Calendar closure reference boundary
+
+سه مسیر Calendar همچنان متمایزند و interchangeable نیستند:
+1. `CalendarClosure.provenance_ref`: pointer لازم روی هر scheduled closure؛
+2. `CalendarArtifactBody.exceptional_closure_evidence_refs[]`: فهرست اختیاری در سطح Calendar؛
+3. `NonTradingInterval.closure_evidence_ref`: مدرک دقیق interval برای disposition برابر `EVIDENCED_EXCEPTIONAL_CLOSURE` و ممنوع برای `SCHEDULED_CLOSURE`.
+
+Membership در فهرست Calendar به‌تنهایی interval دقیق ledger را bind نمی‌کند. رابطه‌ی این سه مسیر باید در قرارداد بعدی صریح شود؛ هیچ equality یا inference ضمنی مجاز نیست. Missing data هرگز closure نیست.
+
+### 14.6 Golden-vector candidates for Stage 3
+
+1. typed reference با target family اشتباه؛
+2. یک ID با دو version متفاوت؛
+3. یک digest با دو semantic target/family متفاوت؛
+4. URI mutable یا redirect شده با محتوای جایگزین؛
+5. target artifact مفقود؛
+6. دو target با identity ادعایی یکسان؛
+7. alias/case/normalization متفاوت برای یک رشته؛
+8. target family خارج از allowlist resolver؛
+9. چند resolution candidate و نتیجه‌ی ambiguous؛
+10. content hash mismatch تحت recipe اعلام‌شده؛
+11. orphan evidence بدون subject/target معتبر؛
+12. reference cycle در graph وابستگی؛
+13. target identity درست اما lineage نامجاز؛
+14. target version درست با hash متعلق به نسخه‌ی دیگر؛
+15. Calendar exceptional evidence در فهرست موجود است اما interval ledger را پوشش نمی‌دهد.
+
+این‌ها candidate vector هستند؛ expected output و reason code در Stage 3 freeze خواهند شد.
+
+## 15. Current disposition after Step 1.7
+
+- Steps 1.1–1.7: COMPLETE as design/inventory work, all PROPOSED / NON-NORMATIVE.
+- Step 1.8 Consumer Integration: NEXT.
+- Steps 1.9 Failure Model and 1.10 Proposal Review: OPEN.
+- No normative schema, resolver, hash recipe, canonicalization, cryptographic suite or trust anchor was changed or approved.
+- Existing family-specific resolvers and hash recipes remain authoritative only within their already defined contracts.
+- No tests were executed as part of this design increment.
 - GAP-01 through GAP-12 remain OPEN.

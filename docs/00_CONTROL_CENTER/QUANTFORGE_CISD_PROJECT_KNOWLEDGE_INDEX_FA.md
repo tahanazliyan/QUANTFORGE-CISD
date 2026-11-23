@@ -149,3 +149,15 @@
 - No AuthorityEvidence target family, cryptographic suite, hash recipe, closure target family, local-time grammar or resolver behavior is approved yet.
 - Resolver/schema implementation remains gated on exact identity, integrity, authority, scope and point-in-time semantics.
 - Documentation planning is not a validated engineering Gate; do not change the 19.5% progress index without new Gate evidence.
+
+
+## 8. Current Authority / Typed Identity design status
+
+- Canonical execution status: `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`.
+- Authority proposal: `docs/04_SCHEMAS/RP07_AUTHORITY_EVIDENCE_AND_PROVENANCE_CONTRACT_PROPOSAL.md`; Steps 1.1–1.7 are design-complete but PROPOSED / NON-NORMATIVE.
+- Typed-reference source audit: `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`, §9 records the Step 1.7 addendum.
+- Current handoff: `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`.
+- Next design step: Stage 1 / Step 1.8 — Consumer Integration.
+- No schema/resolver implementation, identity tuple, hash recipe, canonicalization, cryptographic suite or trust anchor has been frozen.
+- Existing family-specific resolver contracts remain distinct; opaque Authority and Calendar closure references remain unresolved.
+- Completion of design documentation does not change PROJECT_PROGRESS_MODEL or any VALIDATED Gate.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.8
+- Version: 1.3.9
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -9,7 +9,7 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
-- Remote branch HEAD verified at the start of the current Authority/Calendar package: `8042d2d8332862c55cd65d22ec3baef5c9989f52`.
+- Remote branch HEAD freshly verified for this continuation: `eecdd08b73b7802f29fdeebd9e5767ffb6a9eb86` (commit message: `docs(rp07): inventory authority provenance consumers`).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
@@ -338,6 +338,21 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - Source-level review completed for `$defs/Provenance` and its three consumers: RegistryArtifactBase, SourceCapabilityProfile.approval_provenance and DatasetManifest.
 - Related Phase 5A-2a, 5A-2b and 5A-2c requirements were cross-checked.
 - Non-normative proposal created: `docs/04_SCHEMAS/RP07_AUTHORITY_EVIDENCE_AND_PROVENANCE_CONTRACT_PROPOSAL.md`.
-- Checklist Step 1.1 is complete; Steps 1.2–1.10 remain open.
+- Checklist Steps 1.1–1.7 are now documented as complete design/inventory work; Steps 1.8–1.10 remain open.
 - No schema/resolver implementation, cryptographic selection, hash recipe or progress-index change was made.
 - Next action: Step 1.2 — separate content integrity, authenticity/signature verification and proof-of-existence.
+
+
+## 11. Authority / typed identity continuation — Step 1.7 COMPLETE (design only)
+
+- Fresh remote branch HEAD before this documentation update: `eecdd08b73b7802f29fdeebd9e5767ffb6a9eb86`.
+- Current schema, proposal, typed-reference audit, Checklist, Roadmap and Knowledge Index were inspected from that branch.
+- Stage 1 Steps 1.1–1.7 are complete as design/inventory work only; all remain PROPOSED / NON-NORMATIVE. They are not a normative freeze or implementation validation.
+- Step 1.7 verified the structural distinction between bare Identifier, RecordReference, ContractReference, RegistryArtifactReference, SourceEvidenceReference and other family-specific references. Exact identity, version, digest, recipe and lineage semantics are not universal.
+- Opaque references remain unresolved: Provenance.authority_evidence_ref and the three distinct Calendar closure reference paths.
+- No generic resolver, AuthorityEvidence schema family, identity tuple, hash recipe, canonicalization or cryptographic suite was selected.
+- Calendar closure references remain distinct: scheduled per-closure provenance, Calendar-level exceptional evidence list and exact NonTradingInterval evidence pointer cannot be treated as interchangeable.
+- Candidate adversarial vectors have been recorded in the proposal and audit addendum.
+- No tests were run and no schema/resolver implementation was changed by this design step.
+- Next action: Step 1.8 — Consumer Integration; map the three Provenance consumers and the Calendar/timezone paths to explicit future target contracts, and assess migration/backward compatibility.
+- Local Windows working-tree state and sync status have not been re-verified in this continuation; do not infer local sync from remote HEAD.
