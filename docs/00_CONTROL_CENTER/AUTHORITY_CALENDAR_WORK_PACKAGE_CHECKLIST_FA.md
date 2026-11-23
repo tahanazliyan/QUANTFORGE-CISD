@@ -5,7 +5,7 @@
 - Status: ACTIVE EXECUTION CHECKLIST
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
-- Baseline HEAD at this documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc`
+- Baseline HEAD before Step 1.9 documentation increment: `c7288cf5b0704a7d43d088f2e5dea9d7c3134dc9`
 
 ## 1. Purpose and status vocabulary
 
@@ -38,7 +38,7 @@
 - [x] **1.6 Timezone publisher:** provenance ناشر tzdb از ناشر تقویم بازار جدا شود.
 - [x] **1.7 Typed target and identity:** target family، immutable identity/version، scope binding و hash/canonicalization requirements تعیین شوند؛ recipe بدون تصویب و known-answer vectors حدس زده نشود.
 - [x] **1.8 Consumer integration:** اتصال سه مصرف‌کننده و migration/backward compatibility تحلیل شود.
-- [ ] **1.9 Failure model:** fail-closed states، reason codes، ambiguity و trust conflict تعریف شوند.
+- [x] **1.9 Failure model:** failure domains، orthogonal verification axes، candidate reason codes، scoped propagation و consumer-specific fail-closed dispositions تعریف شدند؛ هنوز PROPOSED / NON-NORMATIVE.
 - [ ] **1.10 Proposal review:** پیش‌نویس کامل، threat model، open decisions و acceptance criteria بازبینی شود.
 
 **Stage 1 exit:** پیشنهاد کامل و بدون تناقض؛ هنوز مجوز implementation نیست.
@@ -124,11 +124,21 @@
 ## 10. Current checkpoint
 
 - Stage 0 — Baseline and document control: COMPLETE.
-- Stage 1 — Authority proposal: IN_PROGRESS (Steps 1.1–1.8 COMPLETE as PROPOSED / NON-NORMATIVE design work; Steps 1.9–1.10 OPEN).
+- Stage 1 — Authority proposal: IN_PROGRESS (Steps 1.1–1.9 COMPLETE as PROPOSED / NON-NORMATIVE design work; Step 1.10 OPEN).
 - Stage 2 — Calendar proposal: NOT_STARTED.
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** Stage 1 / Step 1.9 — Failure Model؛ تعریف failure states، reason codes، trust conflicts، dependency failures و رفتار fail-closed هر consumer.
+**Next action:** Stage 1 / Step 1.10 — Proposal Review؛ بازبینی انسجام، threat model، decision register، reason-code governance و acceptance criteria.
+
+## 11. Step 1.9 — Failure Model checkpoint
+
+- [x] Candidate failure domains and reason-code families documented.
+- [x] Integrity, signature, identity, authorization, time, resolution and lineage outcomes kept orthogonal.
+- [x] Fail-closed behavior bounded to the affected claim and explicit required dependency scope.
+- [x] Consumer-specific consequences mapped for Registry, Source Capability Profile, Dataset Manifest, Calendar closures and timezone runtime data.
+- [ ] Step 1.10 review of reason-code stability, precedence, required/optional evidence and threat model.
+
+All labels remain PROPOSED / NON-NORMATIVE; no implementation or tests were performed.
