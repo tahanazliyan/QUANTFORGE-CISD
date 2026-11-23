@@ -39,7 +39,7 @@
 - [x] **1.7 Typed target and identity:** target family، immutable identity/version، scope binding و hash/canonicalization requirements تعیین شوند؛ recipe بدون تصویب و known-answer vectors حدس زده نشود.
 - [x] **1.8 Consumer integration:** اتصال سه مصرف‌کننده و migration/backward compatibility تحلیل شود.
 - [x] **1.9 Failure model:** failure domains، orthogonal verification axes، candidate reason codes، scoped propagation و consumer-specific fail-closed dispositions تعریف شدند؛ هنوز PROPOSED / NON-NORMATIVE.
-- [ ] **1.10 Proposal review:** پیش‌نویس کامل، threat model، open decisions و acceptance criteria بازبینی شود.
+- [x] **1.10 Proposal review:** بازبینی انسجام و threat model انجام شد؛ ۱۲ تصمیم مسدودکننده و adversarial gaps ثبت شدند. Review complete؛ Contract Freeze و Implementation Readiness هنوز BLOCKED.
 
 **Stage 1 exit:** پیشنهاد کامل و بدون تناقض؛ هنوز مجوز implementation نیست.
 
@@ -124,14 +124,14 @@
 ## 10. Current checkpoint
 
 - Stage 0 — Baseline and document control: COMPLETE.
-- Stage 1 — Authority proposal: IN_PROGRESS (Steps 1.1–1.9 COMPLETE as PROPOSED / NON-NORMATIVE design work; Step 1.10 OPEN).
+- Stage 1 — Authority proposal: REVIEWED / EXIT BLOCKED (Steps 1.1–1.10 design/review complete as PROPOSED / NON-NORMATIVE; 12 blocking decisions remain OPEN).
 - Stage 2 — Calendar proposal: NOT_STARTED.
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** Stage 1 / Step 1.10 — Proposal Review؛ بازبینی انسجام، threat model، decision register، reason-code governance و acceptance criteria.
+**Next action:** Stage 2 / Step 2.1 — Existing path semantics؛ شروع فقط به‌عنوان طراحی مستقل، بدون ادعای Contract Freeze. AUTH-OPEN-01..12 در Stage 4 باید بسته شوند.
 
 ## 11. Step 1.9 — Failure Model checkpoint
 
@@ -142,3 +142,16 @@
 - [ ] Step 1.10 review of reason-code stability, precedence, required/optional evidence and threat model.
 
 All labels remain PROPOSED / NON-NORMATIVE; no implementation or tests were performed.
+
+
+## 12. Step 1.10 — Proposal Review checkpoint
+
+- [x] Cross-step consistency review completed for Steps 1.1–1.9.
+- [x] Current Schema and Phase 5A-2a/2b/2c contract boundaries reviewed.
+- [x] Threat-model attack surfaces recorded.
+- [x] Twelve blocking decisions AUTH-OPEN-01 through AUTH-OPEN-12 registered in the Proposal.
+- [x] Stale proposal disposition summaries identified for reconciliation.
+- [ ] Contract Freeze: NOT AUTHORIZED; all applicable blockers must be resolved with evidence and acceptance vectors.
+- [ ] Implementation Readiness: BLOCKED.
+
+Step 1.10 is complete as review only. Stage 1 is REVIEWED but not contract-frozen; no normative schema or implementation authority is granted.
