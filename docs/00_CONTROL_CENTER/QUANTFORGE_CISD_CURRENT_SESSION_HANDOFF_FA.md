@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.0
+- Version: 1.2.1
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -10,8 +10,9 @@
 - Active branch: `assistant/direct-development`
 - Last verified local Windows sync HEAD: `70f26ba3570b3cada311721eca36e5883aa79fbc`
 - Local working tree at that sync: CLEAN
-- Remote branch HEAD before review-fix commit: `f3bd6668bc961c16a164723b8f0637a43a6cc5fa`
-- Documentation commits after the user's local sync have not yet been synced to Windows.
+- Latest verified remote branch HEAD: `9c91e5c847bc2609a5633a39e7c106a29315bd98`
+- Documentation and review-fix commits after the user's local sync have not yet been synced to Windows.
+- Latest review-fix commit: `9c91e5c847bc2609a5633a39e7c106a29315bd98` (`fix(rp01): honor identifier-only synchronization references`).
 - Last safe sync result: `SYNCED`, clean working tree at `70f26ba3570b3cada311721eca36e5883aa79fbc`.
 
 ## 1. هدف و مرجعیت
@@ -55,7 +56,7 @@
 
 ## 3. وضعیت فنی و اقدام بعدی
 
-Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح روی GitHub ثبت می‌شود، اما هنوز روی Windows اجرا نشده است.
+Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح در Commit `9c91e5c847bc2609a5633a39e7c106a29315bd98` ثبت شده، اما هنوز روی Windows اجرا نشده است.
 
 **Next action:**
 1. Sync شاخه `assistant/direct-development` روی Windows.
@@ -95,7 +96,7 @@ Review یک نقص schema-conformance را کشف کرده است: `Synchronizat
 2. Read `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`.
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
-5. Inspect commits after the local sync baseline `70f26ba3570b3cada311721eca36e5883aa79fbc`; the remote documentation HEAD observed before this handoff refresh was `1252933d56463f6b15dfd81273a828d5452013ba`.
+5. Inspect commits after the local sync baseline `70f26ba3570b3cada311721eca36e5883aa79fbc`; latest verified remote HEAD is `9c91e5c847bc2609a5633a39e7c106a29315bd98`.
 6. Read Increment 2 specification, implementation and tests before defining next work.
 7. Run the new 43-test post-fix checkpoint first; do not treat the pre-fix 41/41 report as validation of the corrected code.
 
