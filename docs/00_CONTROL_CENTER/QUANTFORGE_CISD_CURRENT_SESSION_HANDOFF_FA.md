@@ -1,20 +1,22 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.1
+- Version: 1.2.2
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Last verified local Windows sync HEAD: `70f26ba3570b3cada311721eca36e5883aa79fbc`
-- Local working tree at that sync: CLEAN
-- Latest verified remote branch HEAD before this Handoff refresh: `c2b3586ae0746ec4b35b0b10670414e49e29f84f` (control-plane documentation commit).
-- Documentation and review-fix commits after the user's local sync have not yet been synced to Windows.
-- This Handoff-only refresh records the branch HEAD observed immediately before its own commit; verify live HEAD again at the next session start.
-- Latest review-fix commit: `9c91e5c847bc2609a5633a39e7c106a29315bd98` (`fix(rp01): honor identifier-only synchronization references`).
-- Last safe sync result: `SYNCED`, clean working tree at `70f26ba3570b3cada311721eca36e5883aa79fbc`.
+- Latest verified remote branch HEAD before this Handoff update: `54e194cede1fe3b4681158e8046ac04313012bce`
+- Latest owner-reported local diagnostic: `2026-11-23T06:43:38.6050099Z`
+- Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
+- Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
+- Local HEAD was exactly one commit behind remote HEAD. GitHub compare confirms the only intervening commit changed this Handoff file (12 additions, 2 deletions); no implementation or runner source changes are between those commits.
+- Local runner source inspected by owner reports ExpectedTests=27 for Swing and ExpectedTests=16 for Evidence Integrity; this matches the remote runner contract (43 aggregate).
+- The diagnostic report tail still contains an earlier failed-run record with ExpectedTests=14. Treat that report tail as stale: the runner throws from its mismatch guard before reaching the final Set-Content operation, so the failed attempt does not replace the report with its current run.
+- Current post-review-fix validation remains NOT ESTABLISHED: no 43/43 final marker has yet been reported.
+- Latest review-fix implementation commit: `9c91e5c847bc2609a5633a39e7c106a29315bd98` (`fix(rp01): honor identifier-only synchronization references`).
 
 ## 1. هدف و مرجعیت
 
@@ -55,24 +57,26 @@
 
 این گزارش فقط baseline پیش از اصلاح Review را اعتبارسنجی کرده است. در بازبینی پس از تست، نقصی در resolution مرجع synchronization شناسایی و اصلاح شد. بنابراین نسخه فعلی کد پس از این اصلاح هنوز `NOT_REVALIDATED` است و نباید تا دریافت گزارش جدید 43/43، VALIDATED تلقی شود.
 
-## 2A. نتیجه تلاش محلی پس از Review Fix — Runner/Test Count Mismatch
+## 2A. تشخیص Runner/Test Count Mismatch — 2026-11-23
 
-- User executed the local PowerShell runner on Windows; execution stopped at runner line 77.
-- Exact error: `Unexpected test count for test_rp01_evidence_integrity.py. Expected 14, observed 16.`
-- The report path was emitted: `%LOCALAPPDATA%\\QUANTFORGE-CISD\\validation\\RP07-Phase5B-RP01\\RP07_Phase5B_RP01_EvidenceIntegrity_Latest.txt`.
-- This is a runner expectation mismatch, not evidence that the 16 tests failed. Aggregate 43/43 validation is NOT established.
-- Live GitHub runner at the current branch HEAD expects 16 evidence-integrity tests, 27 Swing tests, total 43, and the review-fix marker.
-- The local runner content, local HEAD, upstream tracking state and working tree have not yet been inspected. Do not assume sync completed or manually edit files.
-- Next diagnostic: inspect local HEAD/branch/upstream/status and the exact local runner lines 8-16, 72-88; compare with origin/assistant/direct-development and capture the generated report's ending. Then repair only the identified sync/content discrepancy and rerun the official runner.
+- User diagnostic generated at `2026-11-23T06:43:38.6050099Z`.
+- Local Git state: branch `assistant/direct-development`; upstream `origin/assistant/direct-development`; HEAD `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree clean.
+- Remote branch HEAD at diagnostic: `54e194cede1fe3b4681158e8046ac04313012bce`.
+- GitHub compare confirms remote is one commit ahead and the only intervening file is this Handoff; therefore the implementation and local runner source at local HEAD are not behind the review-fix implementation/runner changes.
+- Owner-provided local runner source lines 12-13 explicitly specify 27 Swing tests and 16 Evidence Integrity tests; lines 82-86 specify aggregate 43 and the review-fix marker. This is consistent with the remote runner contract.
+- The report tail includes an earlier failed attempt with ExpectedTests=14 and ObservedTests=16. It is stale rather than evidence of the current runner's expectation: the runner throws at the mismatch guard before reaching the final report write, leaving the previous report content intact.
+- The earlier 14-vs-16 mismatch is therefore explained by a prior runner invocation/version; the current inspected local runner source has the correct expected count of 16.
+- The 16 Evidence Integrity tests shown in the diagnostic output all report `ok`; the 27 Swing tests also report `ok`. However, the runner's official aggregate gate and final marker have not been completed in the current post-fix run. **43/43 remains NOT ESTABLISHED.**
+- No manual patch is indicated. The next action is to run the official repository runner once; it should perform its own safe sync (bringing the local branch forward by the Handoff-only commit), then execute the official 27+16 gate. Preserve the report and full console output.
 
 ## 3. وضعیت فنی و اقدام بعدی
 
-Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح در Commit `9c91e5c847bc2609a5633a39e7c106a29315bd98` ثبت شده، اما هنوز روی Windows اجرا نشده است.
+Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح در Commit `9c91e5c847bc2609a5633a39e7c106a29315bd98` ثبت شده است.
 
 **Next action:**
-1. Resolve the local runner mismatch: local execution expected 14 evidence-integrity tests but observed 16; inspect local Git state and runner contents before changing or rerunning anything.
-2. Confirm local branch/HEAD/upstream and runner match the live remote runner (27 Swing + 16 Evidence Integrity = 43), then rerun the official runner.
-3. بررسی گزارش کامل و marker جدید `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED`.
+1. Run the official local runner from the repository path. Do not edit the runner manually; it should safe-sync the one-commit Handoff delta and run the 27+16 suites.
+2. Return the complete console output and generated report. Confirm local branch/HEAD, clean working tree, both suite counts, aggregate `43/43`, and marker `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED`.
+3. Until that report is received, retain status `NOT_REVALIDATED`.
 4. پس از عبور محلی، ادامه inventory کامل typed references بین Schema و implementation.
 5. تفکیک موارد دارای semantics مصوب از موارد مبهم؛ هیچ قرارداد ناقصی حدس زده نشود.
 6. SOURCE_ADMISSION policy-body formalization به‌صورت کار مستقل و بدون اختراع grammar.
@@ -86,7 +90,9 @@ Review یک نقص schema-conformance را کشف کرده است: `Synchronizat
 
 - Active branch: `assistant/direct-development`
 - Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
-- Local Windows sync و 41/41 tests روی baseline پیش از Review Fix موفق‌اند؛ اصلاح جدید هنوز نیازمند اجرای 43/43 روی Windows است.
+- Local Windows baseline pre-review-fix: 41/41 passed.
+- Review-fix implementation: committed; local source runner inspected at 27+16 expected tests.
+- Review-fix post-change official aggregate validation: PENDING; do not claim 43/43 yet.
 - Hermes: discontinued؛ خارج از معماری و گردش‌کار فعال.
 - No provider/feed or broker selected.
 - GAP-01 through GAP-12 remain OPEN unless separately closed with evidence.
@@ -107,9 +113,8 @@ Review یک نقص schema-conformance را کشف کرده است: `Synchronizat
 2. Read `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`.
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
-5. Inspect commits after the local sync baseline `70f26ba3570b3cada311721eca36e5883aa79fbc`; latest verified remote HEAD before this Handoff refresh is `c2b3586ae0746ec4b35b0b10670414e49e29f84f`.
-6. Read Increment 2 specification, implementation and tests before defining next work.
-7. Run the new 43-test post-fix checkpoint first; do not treat the pre-fix 41/41 report as validation of the corrected code.
+5. Read Increment 2 specification, implementation and tests before defining next work.
+6. Run the new 43-test post-fix checkpoint first; do not treat the pre-fix 41/41 report as validation of the corrected code.
 
 ## 7. Mandatory per-response continuity
 
