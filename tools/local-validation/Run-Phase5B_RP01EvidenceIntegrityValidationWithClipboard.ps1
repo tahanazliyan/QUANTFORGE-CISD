@@ -16,6 +16,12 @@ $TestSuites = @(
 foreach ($Path in @($Python, $SyncScript)) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Required file not found: $Path" }
 }
+foreach ($Suite in $TestSuites) {
+    $TestPath = Join-Path $Repo ("tools\\cisd-validation\\" + $Suite.Pattern)
+    if (-not (Test-Path -LiteralPath $TestPath -PathType Leaf)) {
+        throw "Required RP-01 test module not found: $TestPath"
+    }
+}
 New-Item -ItemType Directory -Path $ValidationDir -Force | Out-Null
 $Report = [System.Collections.Generic.List[string]]::new()
 $Report.Add("=== QUANTFORGE CISD - RP-07 PHASE 5B6 RP-01 EVIDENCE INTEGRITY ===")
