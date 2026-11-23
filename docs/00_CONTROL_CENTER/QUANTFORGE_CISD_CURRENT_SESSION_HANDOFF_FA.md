@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.7
+- Version: 1.3.8
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -330,3 +330,14 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 
 ### Next action
 تکمیل پیشنهاد Authority Evidence & Provenance؛ سپس طراحی Calendar Closure بر مبنای مدل Authority و به‌روزرسانی همین چک‌لیست فقط با شواهد.
+
+
+## 10. Authority work progress — Step 1.1 COMPLETE
+
+- Current remote baseline before this documentation increment: `634ad0f863a3cfd0b205c6fc302fd1dcbd7b7d85`.
+- Source-level review completed for `$defs/Provenance` and its three consumers: RegistryArtifactBase, SourceCapabilityProfile.approval_provenance and DatasetManifest.
+- Related Phase 5A-2a, 5A-2b and 5A-2c requirements were cross-checked.
+- Non-normative proposal created: `docs/04_SCHEMAS/RP07_AUTHORITY_EVIDENCE_AND_PROVENANCE_CONTRACT_PROPOSAL.md`.
+- Checklist Step 1.1 is complete; Steps 1.2–1.10 remain open.
+- No schema/resolver implementation, cryptographic selection, hash recipe or progress-index change was made.
+- Next action: Step 1.2 — separate content integrity, authenticity/signature verification and proof-of-existence.

@@ -124,11 +124,11 @@
 ## 10. Current checkpoint
 
 - Stage 0 — Baseline and document control: COMPLETE.
-- Stage 1 — Authority proposal: NOT_STARTED.
+- Stage 1 — Authority proposal: IN_PROGRESS (Step 1.1 COMPLETE; Steps 1.2–1.10 NOT_STARTED).
 - Stage 2 — Calendar proposal: NOT_STARTED.
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** شروع Stage 1 / Step 1.1 — Consumer semantics inventory.
+**Next action:** Stage 1 / Step 1.2 — تفکیک integrity، authenticity و proof-of-existence.
