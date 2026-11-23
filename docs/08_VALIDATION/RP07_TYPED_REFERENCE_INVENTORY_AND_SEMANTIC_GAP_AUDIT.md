@@ -1,7 +1,7 @@
 # RP-07 Typed Reference Inventory & Semantic Gap Audit
 
 - Audit ID: QF-RP07-TYPED-REFERENCE-AUDIT-20261123-01
-- Status: SOURCECORRECTION SPECIALIST IMPLEMENTED / WINDOWS VALIDATION PENDING; PROVENANCE / CLOSURE AUDIT OPEN
+- Status: SOURCECORRECTION SPECIALIST IMPLEMENTED / WINDOWS VALIDATED 63-63; PROVENANCE / CLOSURE AUDIT OPEN
 - Audit mode: read-only source/schema/contract inspection; no implementation or test execution in this audit
 - Branch: `assistant/direct-development`
 - Branch HEAD at audit start: `a080504fa369ff054ae8111703d0a919c470d2b5`
@@ -113,7 +113,7 @@ The implementation does not impose a new \`selection_disposition\` rule; selecti
 
 The RP-01 Evidence Integrity Windows runner now includes the 20-test SourceCorrection suite alongside the existing 27 Swing and 16 Evidence Integrity tests, with an aggregate expected count of 63. New success marker: \`RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED\`.
 
-**Current status:** implementation and test files are committed, but Windows Safe Sync and local execution have not yet been reported. The expected 20/20 new suite and 63/63 aggregate are planned counts, not validation results. Provenance trust, source-admission policy interpretation, provider finality and RP-06 closure remain OPEN / outside scope.
+**Implementation status:** implementation, tests and aggregate runner are committed. Owner-provided Windows Safe Sync and local execution are now confirmed by the report recorded in §2.8. Provenance trust, source-admission policy interpretation, provider finality and RP-06 closure remain OPEN / outside scope.
 
 ### 2.6 Provenance trust remains separately OPEN
 
@@ -123,6 +123,28 @@ Therefore:
 - enforce the simple source-feed consistency check when implementing endpoint semantics;
 - do not reinterpret `provenance_reference` as `SourceEvidenceReference`, `Provenance.authority_evidence_ref` or another type without a normative contract;
 - keep trust/authenticity unresolved until a source-neutral target and verification contract is formally defined.
+
+
+### 2.8 RP-01 SourceCorrection specialist — Windows local validation PASSED
+
+Owner-provided Windows runner report:
+
+- GeneratedAt: `2026-11-23T08:05:31.4258511Z`.
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Safe Repository Sync: `SYNCED`; tested commit: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; working tree: `CLEAN`.
+- Runtime: PowerShell `7.7.0`; Python `3.14.7`.
+- `test_rp01_source_swing.py`: 27/27, exit code 0.
+- `test_rp01_evidence_integrity.py`: 16/16, exit code 0.
+- `test_rp01_source_correction.py`: 20/20, exit code 0.
+- Aggregate: **63/63**, all three suites discovered and executed.
+- Final marker: `RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED`.
+
+The 20-test SourceCorrection suite includes positive parent-to-corrected endpoint resolution and negative checks for missing/ambiguous endpoints, endpoint hash mismatch, logical-key mismatch, lineage/feed mismatch, identical revision IDs/hashes, manifest/index reference mismatch, cutoff violation and unknown endpoint availability.
+
+**Validated scope:** RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, typed-link/scope and synchronization-reference regressions, and SourceCorrection endpoint identity/hash/lineage/availability checks.
+
+**Limitations remain:** this validation does not establish provenance authenticity, RP-06 dependency closure, SOURCE_ADMISSION policy-body interpretation, full Validation Context resolution, provider finality, EA compilation, MT5 integration, Strategy Tester, AutoTrading or live-trading authorization. GAP-01 through GAP-12 remain OPEN; no Provider, Feed or Broker is selected.
 
 ## 3. Provenance and authority references
 
