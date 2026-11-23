@@ -1,7 +1,7 @@
 # RP-07 Typed Reference Inventory & Semantic Gap Audit
 
 - Audit ID: QF-RP07-TYPED-REFERENCE-AUDIT-20261123-01
-- Status: SOURCE CONTRACT AUDIT COMPLETE FOR INITIAL SOURCECORRECTION / PROVENANCE / CLOSURE PASS
+- Status: SOURCECORRECTION SPECIALIST IMPLEMENTED / WINDOWS VALIDATION PENDING; PROVENANCE / CLOSURE AUDIT OPEN
 - Audit mode: read-only source/schema/contract inspection; no implementation or test execution in this audit
 - Branch: `assistant/direct-development`
 - Branch HEAD at audit start: `a080504fa369ff054ae8111703d0a919c470d2b5`
@@ -91,6 +91,29 @@ The specialist validator's minimum proof model should:
 - preserve the existing availability/cutoff rules and leave dependency-closure/invalidation decisions to the RP-06 specialist.
 
 The validator must use the already-frozen Source Revision Index and source-revision event contracts; it must not invent a new revision identity or hash recipe.
+
+### 2.7 RP-01 SourceCorrection specialist implementation — IMPLEMENTED / LOCAL VALIDATION PENDING
+
+Implementation files:
+- \`tools/cisd-validation/rp01_source_correction.py\`
+- \`tools/cisd-validation/test_rp01_source_correction.py\`
+
+The validator accepts the exact correction event, parent Manifest and Source Revision Index, and corrected Manifest and Source Revision Index. It:
+- verifies the existing \`DATASET_MANIFEST\` and \`SOURCE_REVISION_INDEX\` hashes through \`evidence_hash_contract.py\` and frozen recipe 1.0.0;
+- checks each Manifest's exact Source Revision Index reference, dataset lineage and source feed;
+- resolves Original only in the parent index and Corrected only in the corrected-output index, requiring unique resolution;
+- compares both endpoint logical keys and source lineage with the correction payload/event;
+- compares endpoint hashes with the respective old/new correction payload hashes and requires distinct IDs and hashes;
+- preserves endpoint and correction availability/cutoff checks, including the existing availability-assumption policy reference for simulated availability;
+- keeps provenance authenticity and RP-06 dependency closure outside this specialist.
+
+The implementation intentionally does not recompute source-candle revision content hashes: the existing hash helper has no frozen SourceCandleRevision recipe, and inventing one would violate the contract boundary. It verifies endpoint hash binding from the Source Revision Index against the correction payload instead.
+
+The implementation does not impose a new \`selection_disposition\` rule; selection remains governed by the exact Source Revision Selection Policy. It also does not impose a parent-manifest lineage-mode restriction beyond the existing exact parent reference and distinct output-lineage requirements.
+
+The RP-01 Evidence Integrity Windows runner now includes the 20-test SourceCorrection suite alongside the existing 27 Swing and 16 Evidence Integrity tests, with an aggregate expected count of 63. New success marker: \`RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED\`.
+
+**Current status:** implementation and test files are committed, but Windows Safe Sync and local execution have not yet been reported. The expected 20/20 new suite and 63/63 aggregate are planned counts, not validation results. Provenance trust, source-admission policy interpretation, provider finality and RP-06 closure remain OPEN / outside scope.
 
 ### 2.6 Provenance trust remains separately OPEN
 

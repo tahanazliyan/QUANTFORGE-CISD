@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.9
+- Version: 1.3.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -10,6 +10,7 @@
 - Active branch: `assistant/direct-development`
 - Latest owner-reported and Safe-Sync-verified branch HEAD at Phase 5B4 validation: `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
 - Latest verified remote branch HEAD before the typed-reference audit documentation checkpoint: `a080504fa369ff054ae8111703d0a919c470d2b5`.
+- Latest implementation checkpoint: RP-01 SourceCorrection specialist code/tests and aggregate runner update committed on this branch; Windows local validation is PENDING.
 - Latest owner-reported local validation: `2026-11-23T07:22:20.7602359Z`; tested commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; Safe Sync `SYNCED`; working tree `CLEAN`.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
@@ -138,9 +139,17 @@ This result validates the implemented RP-07 Phase 5B4 cross-record resolver agai
 4. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` فاقد قرارداد target/hash/time هستند.
 5. Generic RecordReference و خانواده‌های باقی‌مانده replay/event هنوز نیازمند ماتریس کامل consumer-to-resolver هستند.
 
-### Next action — RP-01 SourceCorrection specialist
+### RP-01 SourceCorrection specialist — IMPLEMENTED / WINDOWS VALIDATION PENDING
 
-ابتدا validator مستقل SourceCorrection را بر مبنای قرارداد Phase 4B و Dataset Manifest/Source Revision Index در Phase 5A-2b طراحی و پیاده‌سازی می‌کنیم. Provenance trust و Calendar closure evidence تا زمان تعیین target grammar مستقل، fail-closed/OPEN باقی می‌مانند. جزئیات Source Contract Audit در `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` ثبت شده است.
+- Module: `tools/cisd-validation/rp01_source_correction.py`.
+- Tests: `tools/cisd-validation/test_rp01_source_correction.py` (20 authored tests).
+- Aggregate runner: `tools/local-validation/Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1` expects 27 Swing + 16 Evidence Integrity + 20 SourceCorrection = 63 tests.
+- New success marker: `RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED`.
+- The specialist binds exact Parent and Corrected Manifest/Index records, resolves Original only in the parent index and Corrected only in the output index, verifies existing Manifest/Index hashes, compares logical candle key/source lineage and endpoint hashes, and applies availability/cutoff checks.
+- It does not recompute SourceCandleRevision hashes because no frozen recipe exists; it does not invent selection-disposition semantics; provenance authenticity and RP-06 dependency closure remain outside scope.
+- **No local Windows execution has yet been reported.** Expected 20/20 and aggregate 63/63 are planned counts, not PASS evidence.
+
+Provenance trust and Calendar closure evidence remain OPEN pending independent target/authority grammar. The canonical audit is `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`.
 
 GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Broker انتخاب نشده و EA/MT5/Strategy Tester/AutoTrading/Live execution مجاز نیست.
 
@@ -175,7 +184,7 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
 5. Read `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` and the Phase 4B / 5A-2b / 5B4 contracts.
-6. Continue with the dedicated RP-01 SourceCorrection specialist validator; do not rerun the 43/43 or 77/77 suites absent relevant code changes.
+6. Run `tools/local-validation/Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1` after Safe Sync; verify the new 20-test suite and 63/63 aggregate on the exact synced commit. Do not claim PASS before the owner-provided Windows report.
 
 ## 7. Mandatory per-response continuity
 

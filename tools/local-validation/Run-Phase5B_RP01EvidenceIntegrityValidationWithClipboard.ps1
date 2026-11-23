@@ -6,11 +6,12 @@ $ErrorActionPreference = "Stop"
 $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD"
 $Python = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\schema-venv\Scripts\python.exe"
 $ValidationDir = Join-Path $env:LOCALAPPDATA "QUANTFORGE-CISD\validation\RP07-Phase5B-RP01"
-$ReportPath = Join-Path $ValidationDir "RP07_Phase5B_RP01_EvidenceIntegrity_Latest.txt"
+$ReportPath = Join-Path $ValidationDir "RP07_Phase5B_RP01_SourceCorrection_Latest.txt"
 $SyncScript = Join-Path $Repo "tools\local-validation\Sync-Repository.ps1"
 $TestSuites = @(
     [pscustomobject]@{ Pattern = "test_rp01_source_swing.py"; ExpectedTests = 27 },
-    [pscustomobject]@{ Pattern = "test_rp01_evidence_integrity.py"; ExpectedTests = 16 }
+    [pscustomobject]@{ Pattern = "test_rp01_evidence_integrity.py"; ExpectedTests = 16 },
+    [pscustomobject]@{ Pattern = "test_rp01_source_correction.py"; ExpectedTests = 20 }
 )
 
 foreach ($Path in @($Python, $SyncScript)) {
@@ -24,7 +25,7 @@ foreach ($Suite in $TestSuites) {
 }
 New-Item -ItemType Directory -Path $ValidationDir -Force | Out-Null
 $Report = [System.Collections.Generic.List[string]]::new()
-$Report.Add("=== QUANTFORGE CISD - RP-07 PHASE 5B6 RP-01 EVIDENCE INTEGRITY ===")
+$Report.Add("=== QUANTFORGE CISD - RP-01 SOURCECORRECTION SPECIALIST ===")
 $Report.Add("GeneratedAt: $([DateTime]::UtcNow.ToString('o'))")
 $Report.Add("Repository: $Repo")
 $Report.Add("Python: $Python")
@@ -79,10 +80,10 @@ try {
             $TotalTests += $ActualTests
         }
 
-        if ($TotalTests -ne 43) { throw "Unexpected aggregate RP-01 test count: $TotalTests (expected 43)." }
-        $Report.Add("TOTAL_TESTS: $TotalTests/43")
+        if ($TotalTests -ne 63) { throw "Unexpected aggregate RP-01 test count: $TotalTests (expected 63)." }
+        $Report.Add("TOTAL_TESTS: $TotalTests/63")
         $Report.Add("")
-        $Report.Add("RESULT: RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED")
+        $Report.Add("RESULT: RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED")
         $Report.Add("SCOPE: RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, and implemented typed-link/scope checks, and schema-conformant synchronization-reference regression checks.")
         $Report.Add("LIMITATION: This is not policy interpretation, full Validation Context resolution, provider finality proof, EA compilation, Strategy Tester, AutoTrading, or live-trading authorization.")
     }
@@ -102,6 +103,6 @@ finally { $PSNativeCommandUseErrorActionPreference = $PreviousNativePreference }
 $Final = $Report -join [Environment]::NewLine
 Set-Content -LiteralPath $ReportPath -Value $Final -Encoding utf8
 Set-Clipboard -Value $Final
-Write-Host "RESULT: RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED"
+Write-Host "RESULT: RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED"
 Write-Host "REPORT_FILE: $ReportPath"
 Write-Host "CLIPBOARD_STATUS: COPIED"
