@@ -267,3 +267,44 @@ Any adoption decision must include:
 - status: PROPOSED, ACCEPTED, REJECTED or DEFERRED.
 
 No external platform is an approved dependency until those conditions are met.
+
+
+## 15. Long-term company vision — QUANTFORGE as a continuously improving research and trading company
+
+**Status:** LONG-TERM VISION / ASPIRATIONAL TARGET. This section records the founder's intended destination; it is not a statement that the company has already been incorporated, staffed, launched or made profitable.
+
+### 15.1 Target state
+
+QUANTFORGE is intended to grow from a governed research and engineering project into an operating research-and-trading company in which:
+
+- the company has a clear operating structure, documented responsibilities, accountable human leadership and appropriately governed specialist AI/automation roles;
+- people and agents collaborate through explicit assignments, reproducible artifacts, review gates and auditable hand-offs rather than informal, untraceable activity;
+- research teams develop, test, challenge, deploy only when authorized, monitor and continuously improve multiple strategy families;
+- strategies are considered deployable only after evidence-based validation of data integrity, costs, execution assumptions, out-of-sample robustness and risk controls; profitability is a target to demonstrate, never a premise to assume;
+- research, risk, engineering, data quality, execution operations and company management remain coordinated but retain independent responsibilities and veto boundaries;
+- the founder retains company direction and capital/release authority; the technical orchestrator coordinates research and delivery but cannot independently authorize exposure of capital;
+- every accepted strategy, tool, workflow and organizational process has version history, measurable outcomes, rollback or retirement criteria and an accountable owner.
+
+### 15.2 Continuous professionalization principle
+
+**At every step, QUANTFORGE must improve the quality with which it performs the next step.**
+
+This principle applies to both the trading system and the company itself:
+1. measure the quality and outcome of the current stage;
+2. identify process, technical, research, risk or coordination weaknesses;
+3. record evidence and a falsifiable improvement proposal;
+4. implement the improvement under version control and explicit ownership;
+5. verify that the improvement works and does not weaken existing safeguards;
+6. carry the lesson into the next stage's operating standard.
+
+Growth is therefore not measured by agent count, trade count, lines of code, activity volume or optimistic return claims. It is measured by independently verified correctness, reproducibility, risk-adjusted performance, operational reliability, decision quality, accountability and the ability to learn without corrupting historical evidence.
+
+### 15.3 Staged realization
+
+The target state is pursued progressively: (a) reliable research and engineering foundations; (b) a small, role-separated research team with governed collaboration; (c) reproducible historical, out-of-sample, shadow and paper evaluation; (d) controlled strategy promotion with independent risk review and explicit founder authorization; and (e) formal company operations, staffing/agent governance, management cadence and any required legal/administrative establishment.
+
+No stage is presumed complete because it appears in this vision. Company launch, legal formation, team activation, strategy profitability and live trading each require their own evidence, approvals and operational readiness.
+
+### 15.4 Management commitment
+
+The founder and technical orchestrator are expected to continue managing the company's direction, priorities, quality and development as the organization matures. The management system itself must also be reviewed and improved at each stage. This is a durable strategic principle, not a promise of autonomous or unsupervised operation.

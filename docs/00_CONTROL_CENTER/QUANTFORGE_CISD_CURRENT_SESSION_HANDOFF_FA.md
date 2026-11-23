@@ -8,6 +8,7 @@
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
+- Fresh remote branch HEAD at the current continuation: `6feec73b730f48bfccff346aba989cc284f24b7d` (verified from the GitHub branch ref before this documentation package).
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
@@ -401,3 +402,15 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - Stage 1 status: REVIEWED / EXIT BLOCKED. Step 1.10 review is complete; contract freeze and implementation readiness are not approved.
 - No Schema, Resolver, hash recipe, cryptographic suite, migration code or tests changed. No local Windows sync or validation was performed.
 - Next planned work: Stage 2 / Step 2.1 — Existing Calendar closure path semantics, as design-only work. AUTH-OPEN blockers remain tracked for Stage 4.
+
+
+## 2026-11-23 — Stage 2 / Step 2.1 and company vision checkpoint
+
+- Fresh remote branch HEAD before this documentation package: `6feec73b730f48bfccff346aba989cc284f24b7d`.
+- Stage 1: REVIEWED / EXIT BLOCKED. Steps 1.1–1.10 are review/design activities only; AUTH-OPEN-01..12 remain OPEN. No contract freeze or implementation readiness.
+- Stage 2: IN_PROGRESS. Step 2.1 — Existing Calendar closure path semantics — completed as PROPOSED / NON-NORMATIVE design review only.
+- The three schema paths remain distinct: scheduled closure per-entry `provenance_ref`; Calendar-level optional `exceptional_closure_evidence_refs[]`; and exact Ledger interval `closure_evidence_ref` required only for `EVIDENCED_EXCEPTIONAL_CLOSURE` and prohibited for `SCHEDULED_CLOSURE`.
+- New canonical proposal: `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`. Audit addendum: `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`.
+- Long-term company vision and the continuous professionalization principle are recorded in `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 and referenced by the Engineering Roadmap.
+- No Schema, Resolver, hash recipe or executable code changed. No local validation was run for this design step. No claim is made that the company is already incorporated/launched, that a team is active, or that any strategy is profitable.
+- Next: Stage 2 / Step 2.2 — Evidence identity and exact interval binding.

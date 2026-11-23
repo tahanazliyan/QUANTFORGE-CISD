@@ -425,3 +425,23 @@ Candidate reason codes and dispositions are not frozen enums. Step 1.10 must rev
 Stage 1 Steps 1.1–1.10 have completed design/inventory/review activities. This is not a normative contract freeze. The review found the current schema still exposes an optional opaque `Provenance.authority_evidence_ref`, while the `SourceCapabilityProfile.approval_provenance` container is required but its inner proof pointer is optional. Existing Registry Artifact and Dataset Manifest JCS/SHA-256 recipes remain family-specific and must not be reused for new Authority families by assumption.
 
 Twelve implementation-blocking decisions AUTH-OPEN-01..AUTH-OPEN-12 and additional adversarial threat cases are registered in the Authority Proposal. Stage 1 is therefore REVIEWED / EXIT BLOCKED. Next: Stage 2 / Step 2.1 Calendar closure path semantics, design-only. Contract Freeze, Schema changes, Resolver changes and implementation remain unauthorized until their own gates pass.
+
+
+## 16. Long-term company vision and continuous professionalization
+
+The canonical long-term organizational vision and its staged realization are recorded in:
+`docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md`, §15.
+
+The governing principle is: **at every step, improve the quality with which the next step will be performed.** Apply it to strategy research, engineering, data governance, risk, team collaboration and company management. This is an aspirational target, not evidence that incorporation, staffing, profitability or live-trading readiness has already been achieved.
+
+### 16.1 Stage 2 / Step 2.1 — Existing Calendar closure path semantics
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE.
+
+- The three current Calendar/Coverage Ledger reference paths have been inventoried separately.
+- Their claim granularities, producer/consumer responsibilities, non-equivalence, orphan/missing/conflicting linkage cases, audit requirements and Stage 3 vector families are documented in `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`.
+- The schema and existing Phase 5A-2a/2b/2c contracts were inspected; no schema, resolver, hash recipe or executable code was changed.
+- Local-time grammar, timezone/DST endpoint policy, interval boundary and deterministic UTC derivation remain downstream Stage 2 work.
+- Stage 1 remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain open and must be resolved before the later contract-freeze gate.
+
+Next: Stage 2 / Step 2.2 — Evidence identity and exact interval binding.

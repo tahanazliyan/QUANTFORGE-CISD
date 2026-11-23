@@ -45,7 +45,7 @@
 
 ## 4. Stage 2 — Calendar Closure & Local-Time Semantics
 
-- [ ] **2.1 Existing path semantics:** سه مسیر `scheduled_closures[].provenance_ref`، `exceptional_closure_evidence_refs[]` و `non_trading_intervals[].closure_evidence_ref` جداگانه تعریف شوند.
+- [x] **2.1 Existing path semantics:** سه مسیر به‌صورت مستقل inventory و از نظر claim granularity، مسئولیت producer/consumer، عدم‌هم‌ارزی، orphan/missing/conflict، audit trace و vector families تحلیل شدند؛ فقط PROPOSED / NON-NORMATIVE.
 - [ ] **2.2 Evidence binding:** مدرک به Calendar artifact/version/hash، closure ID/type و interval دقیق متصل شود.
 - [ ] **2.3 Scope applicability:** market/venue/feed/instrument/timezone scope بر اساس نیاز مستند تعریف شود.
 - [ ] **2.4 Closure lifecycle:** scheduled، exceptional، corrected، cancelled و conflicting notices تفکیک شوند.
@@ -125,13 +125,13 @@
 
 - Stage 0 — Baseline and document control: COMPLETE.
 - Stage 1 — Authority proposal: REVIEWED / EXIT BLOCKED (Steps 1.1–1.10 design/review complete as PROPOSED / NON-NORMATIVE; 12 blocking decisions remain OPEN).
-- Stage 2 — Calendar proposal: NOT_STARTED.
+- Stage 2 — Calendar proposal: IN_PROGRESS (Step 2.1 design review complete as PROPOSED / NON-NORMATIVE; no implementation).
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** Stage 2 / Step 2.1 — Existing path semantics؛ شروع فقط به‌عنوان طراحی مستقل، بدون ادعای Contract Freeze. AUTH-OPEN-01..12 در Stage 4 باید بسته شوند.
+**Next action:** Stage 2 / Step 2.2 — Evidence identity and exact interval binding؛ طراحی مستقل و بدون Schema/Resolver implementation. AUTH-OPEN-01..12 در Stage 4 باید بسته شوند.
 
 ## 11. Step 1.9 — Failure Model checkpoint
 
@@ -155,3 +155,23 @@ All labels remain PROPOSED / NON-NORMATIVE; no implementation or tests were perf
 - [ ] Implementation Readiness: BLOCKED.
 
 Step 1.10 is complete as review only. Stage 1 is REVIEWED but not contract-frozen; no normative schema or implementation authority is granted.
+
+
+## 13. Step 2.1 — Existing Calendar closure path semantics
+
+**Disposition:** [x] Design review complete — `PROPOSED / NON-NORMATIVE`.
+**Not performed:** Schema edits, resolver changes, hash/canonicalization changes, executable implementation or local tests.
+
+- [x] Read the three schema paths and relevant Phase 5A-2a/2b/2c contract boundaries.
+- [x] Keep scheduled-closure provenance, Calendar-level exceptional evidence membership and exact Coverage Ledger interval evidence distinct.
+- [x] Record the different claim granularities and producer/consumer ownership.
+- [x] Define proposed treatment for unbound Calendar-list entries, unindexed Ledger evidence, duplicate/reused evidence and Calendar/Ledger conflicts.
+- [x] Preserve the distinction between scheduled closure, evidenced exceptional closure and unresolved non-trading interval.
+- [x] Require exact evidence/interval/scope/temporal audit trace before a closure can support coverage.
+- [x] Define Stage 3 positive, negative, boundary, conflict, cutoff and determinism vector families.
+- [x] Record dependencies on later Stage 2 work: immutable evidence identity, exact interval binding, lifecycle/correction/revocation, publisher authority, local-time grammar, timezone/DST and UTC derivation.
+- [ ] Step 2.1 normative approval / contract freeze — NOT AUTHORIZED.
+- [ ] Schema or resolver implementation — NOT AUTHORIZED.
+- [ ] Local validation — NOT RUN.
+
+**Step 2.1 conclusion:** the three current references are not interchangeable. An evidence reference by itself does not establish authority, exact interval, Calendar/feed applicability, timezone applicability or point-in-time eligibility. A source-data gap must never be reclassified as a closure.

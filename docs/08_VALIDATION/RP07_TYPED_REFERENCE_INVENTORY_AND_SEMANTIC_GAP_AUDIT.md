@@ -566,3 +566,60 @@ The Authority Proposal §19 is the review record for cross-contract consistency,
 - Parser/canonicalization differentials, duplicate JSON keys, Unicode normalization, algorithm downgrade, trust-anchor compromise, revocation rollback, graph cycles and resource exhaustion remain adversarial test requirements.
 
 Step 1.10 review is complete, but Stage 1 contract exit is BLOCKED by AUTH-OPEN-01..AUTH-OPEN-12. No schema/resolver/implementation/test changes were made.
+
+
+## 12. Stage 2 / Step 2.1 — Existing Calendar closure path semantics (2026-11-23)
+
+**Status:** PROPOSED / NON-NORMATIVE design review. Source/schema inspection only; no implementation or tests.
+
+### 12.1 Verified structural inventory
+
+| Path | Existing structural semantics | Claim granularity |
+|---|---|---|
+| `CalendarArtifactBody.scheduled_closures[].provenance_ref` | Required opaque `Identifier` on each `CalendarClosure`; the same record contains `closure_id`, `local_start`, `local_end`, `reason_code`. | Per scheduled closure entry within a particular Calendar artifact. |
+| `CalendarArtifactBody.exceptional_closure_evidence_refs[]` | Optional array of opaque `Identifier` values at Calendar-body level. | Calendar-level exceptional-evidence collection; not, by membership alone, an exact Ledger interval. |
+| `CoverageLedger.non_trading_intervals[].closure_evidence_ref` | Opaque `Identifier`; conditionally required for `EVIDENCED_EXCEPTIONAL_CLOSURE`, prohibited for `SCHEDULED_CLOSURE`. | Exact exceptional non-trading interval record, with UTC `interval_start`/`interval_end` and its disposition. |
+
+The schema also permits `UNRESOLVED_NON_TRADING_INTERVAL`; this is not evidence of closure and cannot be promoted to a successful non-trading explanation. No implicit equivalence exists among the three paths.
+
+### 12.2 Contract and ownership boundary
+
+- Phase 5A-2a owns Calendar registry artifact identity, applicability scope, effective interval, schedule publisher provenance, timezone/DST rule-set requirements and authoritative support for exceptional closures.
+- Phase 5A-2b owns expected-slot generation and Coverage Ledger accounting. It distinguishes scheduled closure, evidenced exceptional closure and missing/unavailable source data; a missing expected bar is not a closure.
+- Phase 5A-2c separates market-bar closure from provider finality, source receipt/availability and history readiness. A source response or zero returned bars cannot establish a calendar closure.
+- Calendar publisher authority, exceptional-event issuer authority, source/feed authority and timezone-data publisher authority are distinct subjects.
+- Calendar artifact producers own schedule entries and the Calendar-level evidence collection; the evidence issuer owns the underlying notice/claim; the Ledger producer owns the exact interval accounting and must preserve the exact evidence pointer and scope; downstream consumers must independently resolve all required identity, integrity, authority, temporal and lineage conditions.
+
+### 12.3 Proposed linkage and failure handling
+
+The following are design proposals, not approved enums or implementation rules:
+
+1. A scheduled closure is supported only through its own per-entry provenance relationship, evaluated against the exact Calendar artifact identity/version/hash and the closure entry identity. It must not borrow an exceptional interval pointer.
+2. Exceptional evidence must eventually bind to an immutable evidence identity and an exact closure claim: Calendar identity/version/hash, closure/event identity and type, exact effective interval and boundary, timezone, venue/market/feed/instrument applicability, issuer/role, publication/effective/receipt/availability times, evaluation cutoff and lineage.
+3. Calendar-level list membership is an index/association only until a later contract defines stronger semantics. It does not prove that a particular Ledger interval is covered.
+4. A Calendar-list evidence reference with no exact Ledger interval binding is an unbound Calendar-level claim; it cannot contribute exceptional-closure coverage to any Ledger interval.
+5. A Ledger exceptional interval with a reference absent from the Calendar-level list is an unindexed/cross-artifact linkage discrepancy. It must not be silently accepted or silently rejected as a universal rule; the affected interval remains unresolved/blocked pending the explicit reconciliation rule in Step 2.2/2.5.
+6. A reference mismatch, duplicate identity, ambiguous target, scope mismatch, interval mismatch, unavailable evidence, late evidence or contradictory notice cannot satisfy the affected closure claim. Keep the failure local to the exact required interval/scope.
+7. Reusing one evidence record across multiple intervals is permitted only if the evidence's own immutable scope explicitly covers those intervals and the later contract defines deterministic partitioning; otherwise reject double counting and overlapping attribution.
+8. A Calendar schedule that says tradable while the Ledger claims an exceptional closure, or a scheduled closure paired with an exceptional-evidence pointer, is a cross-contract conflict. Preserve both source records, record the conflict and block the affected interval/scope rather than rewriting one source to fit the other.
+9. `SCHEDULED_CLOSURE`, `EVIDENCED_EXCEPTIONAL_CLOSURE` and `UNRESOLVED_NON_TRADING_INTERVAL` remain distinct. Never convert a source-data gap, outage, partial response or zero-bar result into either closure disposition.
+
+### 12.4 Lifecycle, audit and consumer requirements
+
+- Scheduled closures are part of a versioned Calendar artifact. A correction or cancellation produces a new governed Calendar version/notice; historical artifacts and assessments are not silently rewritten.
+- Exceptional notices, corrections, withdrawals and revocations remain append-only evidence events. A later notice creates a new point-in-time assessment and does not backdate evidence availability or mutate an earlier cutoff result.
+- Every evaluation should preserve exact Calendar and Ledger identities/hashes, all three reference values and their source paths, evidence identity/hash, closure/event ID/type, exact interval/boundary/timezone/scope, issuer and verification outcomes, publication/effective/receipt/availability/known times, evaluation cutoff, resolver/evaluator version, findings/reason codes and final consumer disposition.
+- Consumers must distinguish evidence absent, target unavailable, identity ambiguous, evidence invalid, authority unresolved, temporally ineligible, scope mismatched and contradictory evidence. Candidate labels are not normative.
+- Failure propagation is limited to the exact required claim and dependent interval/scope; unrelated calendars, feeds or intervals are not globally invalidated.
+
+### 12.5 Stage 3 golden-vector families
+
+Proposed fixtures include: scheduled closure with valid per-entry provenance; exceptional closure with exact Calendar+Ledger linkage; Calendar-list-only orphan; Ledger-only unindexed evidence; wrong Calendar version/hash; wrong closure ID/type; wrong interval start/end/boundary; wrong timezone or feed/venue/instrument scope; evidence after cutoff; unavailable/ambiguous target; revoked or unauthorized issuer; conflicting schedule and Ledger; duplicate/reused evidence and overlapping intervals; scheduled disposition with forbidden evidence pointer; unresolved interval with no evidence; missing source bars/outage incorrectly proposed as closure; corrected/cancelled notice with historical versus retrospective cutoffs; and deterministic replay with the same pinned inputs.
+
+### 12.6 Explicit non-decisions and dependencies
+
+- No target record family, typed reference grammar, hash recipe, canonicalization, signature suite, trust anchor or generic resolver is selected.
+- No schema field or enum is changed or approved.
+- Local endpoint grammar, timezone binding, DST fold/gap policy, interval boundary semantics and deterministic local-to-UTC derivation remain later Stage 2 work.
+- AUTH-OPEN-01..AUTH-OPEN-12 remain open and continue to block Stage 1 exit, contract freeze and implementation readiness.
+- Step 2.1 is complete only as a design review. The next step is 2.2 — Evidence identity and exact interval binding.

@@ -41,6 +41,7 @@
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
+| چشم‌انداز بلندمدت و مدل سازمانی QUANTFORGE | `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 | هدف سازمانی، اصل حرفه‌ای‌ترشدن مستمر و تحقق مرحله‌ای؛ سند راهبردی/غیر-normative |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
 
 اگر برای یک موضوع سند canonical وجود ندارد، پیش از ساخت فایل جدید، پوشه مربوطه و اسناد موجود بررسی می‌شوند. فایل جدید فقط وقتی ایجاد می‌شود که مرز موضوعی و مالکیت اطلاعات روشن باشد.
@@ -194,3 +195,15 @@
 - Existing Registry Artifact and Dataset Manifest hash recipes remain separate and frozen only within their own contracts.
 - Stage 1 status: REVIEWED / EXIT BLOCKED; implementation readiness and contract freeze are not granted.
 - Next: Stage 2 / Step 2.1 Calendar closure path semantics.
+
+
+## 12. Current company vision and Calendar work-package checkpoint — 2026-11-23
+
+- Canonical long-term company vision: `AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15.
+- Permanent professionalization principle: at every step, improve the quality with which the next step is performed; apply measurable review and evidence to research, engineering, risk, collaboration and management.
+- This vision is aspirational. It does not assert legal incorporation, company launch, active staffing, profitable strategies or live-trading authorization.
+- Canonical Calendar closure proposal: `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`.
+- Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN.
+- Stage 2 is IN_PROGRESS; Step 2.1 is complete as PROPOSED / NON-NORMATIVE design review only.
+- Next: Stage 2 / Step 2.2 — Evidence identity and exact interval binding.
+- No schema/resolver implementation or validation Gate advanced by this design work.
