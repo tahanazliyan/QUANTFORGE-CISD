@@ -1,17 +1,17 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.0
+- Version: 1.3.1
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest owner-reported and Safe-Sync-verified branch HEAD at Phase 5B4 validation: `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
+- Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Latest verified remote branch HEAD before the typed-reference audit documentation checkpoint: `a080504fa369ff054ae8111703d0a919c470d2b5`.
-- Latest implementation checkpoint: RP-01 SourceCorrection specialist code/tests and aggregate runner update committed on this branch; Windows local validation is PENDING.
-- Latest owner-reported local validation: `2026-11-23T07:22:20.7602359Z`; tested commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; Safe Sync `SYNCED`; working tree `CLEAN`.
+- Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
+- Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
 - Local HEAD was exactly one commit behind remote HEAD. GitHub compare confirms the only intervening commit changed this Handoff file (12 additions, 2 deletions); no implementation or runner source changes are between those commits.
@@ -111,6 +111,32 @@
 
 This result validates the implemented RP-07 Phase 5B4 cross-record resolver against the current 77-test unit suite and the runner's deterministic ready-context, Model A/B and empty-bundle smoke fixtures. Model A/B `VERIFIED` statuses are fixture-scoped only. This does not establish provider/source authenticity or finality, close GAP-01 through GAP-12, authorize specialist promotion, EA compilation, MT5 acquisition, Strategy Tester, AutoTrading or live execution. Phase 5B4 implementation validation is passed; broader source-admission policy interpretation and unresolved typed-reference families remain separate work.
 
+
+## 2E. RP-01 SourceCorrection Specialist — Windows local validation PASSED
+
+Owner-provided report generated at `2026-11-23T08:05:31.4258511Z` confirms:
+
+- Safe Repository Sync: `SYNCED`.
+- Branch: `assistant/direct-development`.
+- Tested commit: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
+- Working tree: `CLEAN`.
+- Runtime: PowerShell `7.7.0`; Python `3.14.7`.
+- `test_rp01_source_swing.py`: 27/27, exit code 0.
+- `test_rp01_evidence_integrity.py`: 16/16, exit code 0.
+- `test_rp01_source_correction.py`: 20/20, exit code 0.
+- Aggregate: **63/63**.
+- Final marker: `RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED`.
+
+The previously received 43-test report was an older-runner execution and did not include SourceCorrection. The subsequent fresh invocation of the updated runner executed all three suites and produced the required 63/63 marker; this resolves the runner/report discrepancy without a code change.
+
+### Validated scope
+
+RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, typed-link/scope checks, synchronization-reference regressions, and SourceCorrection endpoint identity/hash/lineage/availability checks.
+
+### Explicit limitations
+
+This does not establish provenance authenticity, RP-06 dependency closure, SOURCE_ADMISSION policy-body interpretation, full Validation Context resolution, provider finality, EA compilation, MT5 integration, Strategy Tester, AutoTrading or live-trading authorization. GAP-01 through GAP-12 remain OPEN; no Provider, Feed or Broker is selected.
+
 ## 3. وضعیت فنی و اقدام بعدی
 
 ### Typed Reference Inventory — source audit
@@ -139,7 +165,7 @@ This result validates the implemented RP-07 Phase 5B4 cross-record resolver agai
 4. `NonTradingInterval.closure_evidence_ref` و `CalendarArtifact.exceptional_closure_evidence_refs` فاقد قرارداد target/hash/time هستند.
 5. Generic RecordReference و خانواده‌های باقی‌مانده replay/event هنوز نیازمند ماتریس کامل consumer-to-resolver هستند.
 
-### RP-01 SourceCorrection specialist — IMPLEMENTED / WINDOWS VALIDATION PENDING
+### RP-01 SourceCorrection specialist — IMPLEMENTED / WINDOWS VALIDATED 63/63
 
 - Module: `tools/cisd-validation/rp01_source_correction.py`.
 - Tests: `tools/cisd-validation/test_rp01_source_correction.py` (20 authored tests).
@@ -147,7 +173,7 @@ This result validates the implemented RP-07 Phase 5B4 cross-record resolver agai
 - New success marker: `RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED`.
 - The specialist binds exact Parent and Corrected Manifest/Index records, resolves Original only in the parent index and Corrected only in the output index, verifies existing Manifest/Index hashes, compares logical candle key/source lineage and endpoint hashes, and applies availability/cutoff checks.
 - It does not recompute SourceCandleRevision hashes because no frozen recipe exists; it does not invent selection-disposition semantics; provenance authenticity and RP-06 dependency closure remain outside scope.
-- **No local Windows execution has yet been reported.** Expected 20/20 and aggregate 63/63 are planned counts, not PASS evidence.
+- Windows Safe Sync and local execution PASSED on commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`: Swing 27/27, Evidence Integrity 16/16, SourceCorrection 20/20; aggregate 63/63. Final marker: `RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED`.
 
 Provenance trust and Calendar closure evidence remain OPEN pending independent target/authority grammar. The canonical audit is `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`.
 
@@ -160,7 +186,8 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 - Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
 - Local Windows RP-01 Evidence Integrity baseline: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Local Windows RP-07 Phase 5B4 implementation validation: 77/77 cross-record tests plus all required fixtures/smokes passed on commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
-- RP-01 review-fix implementation: committed and locally validated 43/43.
+- RP-01 review-fix implementation: committed and locally validated 43/43 on its historical tested commit.
+- RP-01 SourceCorrection specialist: committed and locally validated 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - RP-07 Phase 5B4 corrected-manifest/correction-set resolver implementation and test-discovery fix: committed and locally validated 77/77 plus deterministic smoke gates.
 - Review-fix post-change official aggregate validation: PASSED, 43/43 on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Hermes: discontinued؛ خارج از معماری و گردش‌کار فعال.
@@ -184,7 +211,7 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
 5. Read `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` and the Phase 4B / 5A-2b / 5B4 contracts.
-6. Run `tools/local-validation/Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1` after Safe Sync; verify the new 20-test suite and 63/63 aggregate on the exact synced commit. Do not claim PASS before the owner-provided Windows report.
+6. Continue the typed-reference audit from the now-validated RP-01 SourceCorrection specialist: provenance authority references, calendar exceptional-closure evidence references, and generic consumer-to-resolver inventory. Do not implement unresolved target grammars until their contracts are frozen.
 
 ## 7. Mandatory per-response continuity
 
