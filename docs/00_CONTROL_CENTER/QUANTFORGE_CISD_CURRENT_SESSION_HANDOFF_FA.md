@@ -10,8 +10,9 @@
 - Active branch: `assistant/direct-development`
 - Last verified local Windows sync HEAD: `70f26ba3570b3cada311721eca36e5883aa79fbc`
 - Local working tree at that sync: CLEAN
-- Latest verified remote branch HEAD: `9c91e5c847bc2609a5633a39e7c106a29315bd98`
+- Latest verified remote branch HEAD before this Handoff refresh: `c2b3586ae0746ec4b35b0b10670414e49e29f84f` (control-plane documentation commit).
 - Documentation and review-fix commits after the user's local sync have not yet been synced to Windows.
+- This Handoff-only refresh records the branch HEAD observed immediately before its own commit; verify live HEAD again at the next session start.
 - Latest review-fix commit: `9c91e5c847bc2609a5633a39e7c106a29315bd98` (`fix(rp01): honor identifier-only synchronization references`).
 - Last safe sync result: `SYNCED`, clean working tree at `70f26ba3570b3cada311721eca36e5883aa79fbc`.
 
@@ -96,7 +97,7 @@ Review یک نقص schema-conformance را کشف کرده است: `Synchronizat
 2. Read `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`.
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
-5. Inspect commits after the local sync baseline `70f26ba3570b3cada311721eca36e5883aa79fbc`; latest verified remote HEAD is `9c91e5c847bc2609a5633a39e7c106a29315bd98`.
+5. Inspect commits after the local sync baseline `70f26ba3570b3cada311721eca36e5883aa79fbc`; latest verified remote HEAD before this Handoff refresh is `c2b3586ae0746ec4b35b0b10670414e49e29f84f`.
 6. Read Increment 2 specification, implementation and tests before defining next work.
 7. Run the new 43-test post-fix checkpoint first; do not treat the pre-fix 41/41 report as validation of the corrected code.
 
