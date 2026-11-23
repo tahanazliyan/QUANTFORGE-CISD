@@ -1,21 +1,21 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.3
+- Version: 1.2.4
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest verified remote branch HEAD before this Handoff update: `dfefa8761ee317b799d035ff540f7a4e83058489`
+- Latest verified remote branch HEAD before this Handoff update: `7c0a2687892e6b0410d8c7ec6c73cf2c68a67b27`
 - Latest owner-reported local diagnostic: `2026-11-23T06:43:38.6050099Z`
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
 - Local HEAD was exactly one commit behind remote HEAD. GitHub compare confirms the only intervening commit changed this Handoff file (12 additions, 2 deletions); no implementation or runner source changes are between those commits.
 - Local runner source inspected by owner reports ExpectedTests=27 for Swing and ExpectedTests=16 for Evidence Integrity; this matches the remote runner contract (43 aggregate).
 - The diagnostic report records the in-memory runner configuration used by that invocation: ExpectedTests=14, ObservedTests=16. The inspected on-disk runner source after the invocation shows ExpectedTests=16. The most consistent explanation is that the invocation loaded the older runner script, then its internal Safe Sync updated the script on disk while the already-running PowerShell process continued with its previously loaded `$TestSuites` values. The catch block writes the failed-run report, so the 14/16 report is not stale; it accurately records the older in-memory configuration. This execution-order explanation is strongly supported by the source/report contrast, though a fresh run is still required to confirm the fix.
-- Current post-review-fix validation remains NOT ESTABLISHED: no 43/43 final marker has yet been reported.
+- Post-review-fix official Windows validation: PASSED, 43/43; final marker `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED` reported at `2026-11-23T06:50:20.7288415Z` on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Latest review-fix implementation commit: `9c91e5c847bc2609a5633a39e7c106a29315bd98` (`fix(rp01): honor identifier-only synchronization references`).
 
 ## 1. هدف و مرجعیت
@@ -66,20 +66,30 @@
 - Owner-provided local runner source lines 12-13 explicitly specify 27 Swing tests and 16 Evidence Integrity tests; lines 82-86 specify aggregate 43 and the review-fix marker. This is consistent with the remote runner contract.
 - The report records ExpectedTests=14 and ObservedTests=16, while the local runner file inspected after execution contains ExpectedTests=16. The runner's `catch` block explicitly writes the failed report, so this is not a stale report. The likely cause is self-update timing: PowerShell loaded the old runner version before its internal Safe Sync replaced the file on disk; the running process retained the old in-memory expectation values.
 - The 14-vs-16 mismatch is therefore most likely explained by an old in-memory script version during the same invocation, followed by Safe Sync updating the on-disk runner to the correct 16-test expectation.
-- The 16 Evidence Integrity tests shown in the diagnostic output all report `ok`; the 27 Swing tests also report `ok`. However, the runner's official aggregate gate and final marker have not been completed in the current post-fix run. **43/43 remains NOT ESTABLISHED.**
-- No manual patch is indicated. The next action is to invoke the now-updated official runner again; it should load the 27+16 expectations before its Safe Sync and then execute the official aggregate gate. Preserve the report and full console output. Preserve the report and full console output.
+- The mismatch was resolved by invoking the updated on-disk runner in a fresh PowerShell process after Safe Sync had installed it. No manual runner patch was needed.
+
+## 2B. Post-review-fix Windows validation — PASSED
+
+- GeneratedAt: `2026-11-23T06:50:20.7288415Z`.
+- Repository commit tested: `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
+- Safe Repository Sync: `SYNCED`; working tree: `CLEAN`.
+- Environment: Windows PowerShell `7.7.0`; Python `3.14.7`.
+- `test_rp01_source_swing.py`: 27/27, exit code 0.
+- `test_rp01_evidence_integrity.py`: 16/16, exit code 0.
+- Aggregate: **43/43**.
+- Final marker: `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED`.
+- Scope is limited to RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, implemented typed-link/scope checks, and schema-conformant synchronization-reference regressions.
+- Explicit limitations remain: no SOURCE_ADMISSION policy-body interpretation, complete Validation Context resolution, provider finality proof, EA compilation, Strategy Tester, AutoTrading, or live-trading authorization.
 
 ## 3. وضعیت فنی و اقدام بعدی
 
 Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح در Commit `9c91e5c847bc2609a5633a39e7c106a29315bd98` ثبت شده است.
 
 **Next action:**
-1. Run the official local runner from the repository path. Do not edit the runner manually; it should safe-sync the one-commit Handoff delta and run the 27+16 suites.
-2. Return the complete console output and generated report. Confirm local branch/HEAD, clean working tree, both suite counts, aggregate `43/43`, and marker `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED`.
-3. Until that report is received, retain status `NOT_REVALIDATED`.
-4. پس از عبور محلی، ادامه inventory کامل typed references بین Schema و implementation.
-5. تفکیک موارد دارای semantics مصوب از موارد مبهم؛ هیچ قرارداد ناقصی حدس زده نشود.
-6. SOURCE_ADMISSION policy-body formalization به‌صورت کار مستقل و بدون اختراع grammar.
+1. Continue the exhaustive schema-to-implementation inventory for typed references in the Increment 2 scope.
+2. Prioritize ValidationContextRequest links; DatasetManifest parent manifest, source revision selection policy, coverage ledger, synchronization evidence refs and correction sets; ValidationContext context_request_id, replay manifest refs, RP06 evidence refs and component resolutions; revision-index entries, provenance, generic references, replay/event refs.
+3. For each family, compare exact JSON Schema shape, hash recipe availability, resolver behavior, and existing tests. Implement only semantics explicitly defined by approved schemas/contracts; mark underspecified families OPEN rather than guessing.
+4. Keep SOURCE_ADMISSION policy-body formalization separate; do not invent grammar or build its interpreter in this increment.
 
 مرجع implementation specification:
 `docs/08_VALIDATION/RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md`
@@ -92,7 +102,7 @@ Review یک نقص schema-conformance را کشف کرده است: `Synchronizat
 - Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
 - Local Windows baseline pre-review-fix: 41/41 passed.
 - Review-fix implementation: committed; local source runner inspected at 27+16 expected tests.
-- Review-fix post-change official aggregate validation: PENDING; do not claim 43/43 yet.
+- Review-fix post-change official aggregate validation: PASSED, 43/43 on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Hermes: discontinued؛ خارج از معماری و گردش‌کار فعال.
 - No provider/feed or broker selected.
 - GAP-01 through GAP-12 remain OPEN unless separately closed with evidence.
@@ -114,7 +124,7 @@ Review یک نقص schema-conformance را کشف کرده است: `Synchronizat
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
 5. Read Increment 2 specification, implementation and tests before defining next work.
-6. Run the new 43-test post-fix checkpoint first; do not treat the pre-fix 41/41 report as validation of the corrected code.
+6. Post-fix 43/43 Windows checkpoint is complete; read the updated Increment 2 validation record and continue the typed-reference inventory without rerunning the same suite absent code changes.
 
 ## 7. Mandatory per-response continuity
 
