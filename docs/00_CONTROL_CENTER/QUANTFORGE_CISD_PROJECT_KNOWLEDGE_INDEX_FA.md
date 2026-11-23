@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.0.2
+- Version: 1.0.3
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -110,16 +110,17 @@
 ## 8. وضعیت جاری — 2026-11-23
 
 - Active branch: `assistant/direct-development`
-- Latest verified remote HEAD before the current implementation/validation checkpoint: `b9174d7b83db242857f545a1f46a16951c4bd2ff`.
+- Latest owner-reported and Safe-Sync-verified commit for the completed RP-07 Phase 5B4 local validation: `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
 - Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)».
 - Expected next room: «ادامه تحقیق استراتژی CISD (3)».
 - Historical Export: requested; archive receipt still requires owner-provided evidence.
 - Active technical work package: RP-01 Phase 5B6 Increment 2 typed-reference inventory plus Phase 5B-4 parent-manifest/correction-set linkage implementation; Windows local validation pending.
-- Latest owner-reported post-review-fix Windows validation: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`; this does not validate the later source-level inventory or complete Validation Context resolution.
+- Latest owner-reported RP-01 Evidence Integrity Windows validation: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
+- Latest owner-reported RP-07 Phase 5B4 Windows implementation validation: 77/77 cross-record tests and all required deterministic smoke gates passed on commit `7f3e1f117c1ed88cd5107e74cff768551508c1c9`; final marker `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED`.
 - Source audit confirms that the RP-01 evidence-integrity preflight is intentionally narrower than the existing Phase 5B-4 `cross_record_resolver.py`. The latter already handles many Dataset Manifest, revision-index, coverage, context-request/context, replay, RP-06 and component-resolution links.
-- Implemented in current unvalidated package: exact parent-manifest resolution, corrected-lineage separation, typed SOURCE_CORRECTION resolution in parent/input lineage, observed-receipt/cutoff checks, and exact Manifest-to-Replay correction-event set reconciliation. Open gaps: SourceCorrection original/corrected revision endpoint/hash semantics; provenance/authority validation; exceptional-closure evidence target resolution; remaining generic/replay/event reference families.
-- Cross-record suite contains 77 intended tests. The first Windows run discovered and passed only 63; a fresh-bytecode diagnostic reproduced 63. Source inspection located 14 corrected-manifest test methods nested inside the module-level `make_bos_event_bundle()` helper after its return, making them unreachable to unittest discovery. A corrective class-boundary fix has been prepared/committed; full Windows Phase 5B4 validation remains pending.
-- The 63/63 result is not a 77-test pass. Phase 5B4 may become VALIDATED only after the repaired file is synced and the complete runner reports all 77 tests and every prerequisite/smoke gate passes. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
+- Implemented and locally validated in RP-07 Phase 5B4: exact parent-manifest resolution, corrected-lineage separation, typed SOURCE_CORRECTION resolution in parent/input lineage, observed-receipt/cutoff checks, and exact Manifest-to-Replay correction-event set reconciliation. The Windows run executed all 77 tests and passed positive Context, Model A/B and empty-bundle fail-closed fixtures. Open gaps remain: SourceCorrection original/corrected revision endpoint/hash semantics; provenance/authority validation; exceptional-closure evidence target resolution; remaining generic/replay/event reference families.
+- The initial Phase 5B4 run discovered 63/77 tests because 14 corrected-manifest tests were nested in an unreachable helper scope. The class-boundary correction was committed as `7f3e1f117c1ed88cd5107e74cff768551508c1c9`.
+- The subsequent Windows runner synchronized that exact commit and passed the complete 77/77 cross-record suite, positive Context fixture, Model A/B deterministic qualification fixtures, and empty-bundle fail-closed assertions. Final marker: `PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED` (GeneratedAt `2026-11-23T07:22:20.7602359Z`). This validates the implemented Phase 5B4 scope only. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
 
 ---
 
