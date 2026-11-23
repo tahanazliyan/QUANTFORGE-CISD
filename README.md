@@ -59,7 +59,7 @@
 | AutoTrading / Live | غیرفعال و بدون مجوز |
 
 **Remote HEAD مشاهده‌شده در شاخه توسعه:**  
-70f26ba3570b3cada311721eca36e5883aa79fbc (پیش از بسته مستندسازی پروتکل عملیاتی جدید؛ SHA نهایی پس از Commit جدید در Handoff ثبت می‌شود.)
+257e9d1c177360121b11acd15b07a0c1ac31f847 (پروتکل عملیاتی و Handoff به‌روزشده؛ snapshot پیش از اصلاحات مستنداتی بعدی.)
 
 این SHA وضعیت Remote GitHub در زمان آخرین بررسی را مشخص می‌کند؛ وضعیت Working Tree محلی فقط با اجرای Sync و بررسی Git روی Windows قابل تأیید است.
 
@@ -94,7 +94,15 @@ $Repo = Join-Path $env:APPDATA "MetaQuotes\Terminal\065434634B76DD288A1DDF20131E
 
 این سند ترتیب راه‌اندازی، معماری درختی دانش، مرز اختیار و کنترل اجباری پایان هر پاسخ پروژه را تعریف می‌کند.
 
-## تداوم دانش و انتقال بین اتاق‌های گفتگو\n\nبرای جلوگیری از گم‌شدن تصمیم‌ها یا تکرار پژوهش هنگام انتقال بین اتاق‌های ChatGPT، این سه سند عملیاتی را ببینید:\n\n- [Project Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) — نقشه اسناد مرجع و قواعد جلوگیری از تکرار.\n- [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) — وضعیت جاری و اقدام بعدی؛ در هر انتقال به‌روزرسانی می‌شود.\n- [Session Handoff Log](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md) — تاریخچه فشرده انتقال‌ها، بدون کپی محتوای اسناد.\n\n## اسناد مرجع
+## تداوم دانش و انتقال بین اتاق‌های گفتگو
+
+برای جلوگیری از گم‌شدن تصمیم‌ها یا تکرار پژوهش هنگام انتقال بین اتاق‌های ChatGPT، این سه سند عملیاتی را ببینید:
+
+- [Project Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) — نقشه اسناد مرجع و قواعد جلوگیری از تکرار.
+- [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) — وضعیت جاری و اقدام بعدی؛ در هر انتقال به‌روزرسانی می‌شود.
+- [Session Handoff Log](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md) — تاریخچه فشرده انتقال‌ها، بدون کپی محتوای اسناد.
+
+## اسناد مرجع
 
 | سند | کاربرد |
 |---|---|

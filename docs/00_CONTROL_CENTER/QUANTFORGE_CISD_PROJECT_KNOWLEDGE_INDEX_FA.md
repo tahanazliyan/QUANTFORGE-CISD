@@ -79,9 +79,9 @@
 1. ابتدا `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را بخوان و BOOT SEQUENCE را اجرا کن.
 2. این Index را بخوان.
 3. Current Session Handoff را بخوان.
-3. HEAD واقعی شاخه `assistant/direct-development` را از GitHub بررسی کن.
-4. وضعیت آخرین گزارش محلی را از handoff و سند validation بخوان؛ planned را executed فرض نکن.
-5. فقط یک work package فعال را ادامه بده.
+4. HEAD واقعی شاخه `assistant/direct-development` را از GitHub بررسی کن.
+5. وضعیت آخرین گزارش محلی را از handoff و سند validation بخوان؛ planned را executed فرض نکن.
+6. فقط یک work package فعال را ادامه بده.
 
 ### پایان هر پاسخ مرتبط با پروژه
 
