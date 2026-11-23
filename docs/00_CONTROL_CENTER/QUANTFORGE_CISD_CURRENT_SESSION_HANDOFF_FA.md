@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.1
+- Version: 1.3.2
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -137,6 +137,23 @@ RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload
 
 This does not establish provenance authenticity, RP-06 dependency closure, SOURCE_ADMISSION policy-body interpretation, full Validation Context resolution, provider finality, EA compilation, MT5 integration, Strategy Tester, AutoTrading or live-trading authorization. GAP-01 through GAP-12 remain OPEN; no Provider, Feed or Broker is selected.
 
+
+## 2F. Typed-reference audit — provenance and calendar closure inventory
+
+Read-only source inspection on branch assistant/direct-development confirms:
+
+- $defs/Provenance.authority_evidence_ref is an opaque Identifier. Its three consumers are RegistryArtifactBase.provenance, SourceCapabilityProfile.approval_provenance and DatasetManifest.provenance. No target family, hash recipe or authority-authentication contract is frozen.
+- Calendar evidence has three distinct fields: CalendarClosure.provenance_ref, CalendarArtifactBody.exceptional_closure_evidence_refs[] and NonTradingInterval.closure_evidence_ref. Their structural roles differ; no contract permits treating them as interchangeable.
+- The generic resolver does not resolve these opaque provenance/closure identifiers. Exceptional closure still requires authoritative evidence and an applicable effective interval; unresolved evidence blocks the affected scope.
+- Generic reference consumers and existing resolver paths have been enumerated in the audit §5.1: RecordReference replay/correction consumers, DomainEventReference, RP06EventReference, ContextComponentReference and the dedicated SynchronizationRecordReference path.
+- Existing exact lineage-specific paths must remain intact. Unsupported typed references remain fail-closed. No new resolver implementation is authorized until the target-family, authority, hash, scope and point-in-time contracts are frozen.
+
+### README progress-indicator decision
+
+A single numerical project-completion percentage is NOT YET BASELINED. The Engineering Roadmap has eight materially different stages and the current records do not define approved stage weights or a common measurable denominator. Test-pass ratios, commit counts and file counts are not valid proxies for whole-project completion.
+
+Recommended design: first define a weighted, evidence-backed gate model for stages A–H; calculate stage and overall percentages only from explicit gate states (NOT_STARTED, IN_PROGRESS, BLOCKED, VALIDATED, with evidence/commit references); then render the README bar from that single canonical model. Until the denominator and weights are frozen, do not publish an invented percentage. README remains a management view, not a second source of technical truth.
+
 ## 3. وضعیت فنی و اقدام بعدی
 
 ### Typed Reference Inventory — source audit
@@ -211,7 +228,7 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 3. Read this Current Session Handoff.
 4. Verify live GitHub HEAD on `assistant/direct-development`.
 5. Read `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` and the Phase 4B / 5A-2b / 5B4 contracts.
-6. Continue the typed-reference audit from the now-validated RP-01 SourceCorrection specialist: provenance authority references, calendar exceptional-closure evidence references, and generic consumer-to-resolver inventory. Do not implement unresolved target grammars until their contracts are frozen.
+6. Continue formalization of the unresolved provenance-authority and calendar exceptional-closure target contracts; do not implement a resolver until identity, authority, hash, scope and cutoff semantics are frozen. Separately design the evidence-backed weighted progress model for the README without publishing an ungrounded percentage.
 
 ## 7. Mandatory per-response continuity
 
