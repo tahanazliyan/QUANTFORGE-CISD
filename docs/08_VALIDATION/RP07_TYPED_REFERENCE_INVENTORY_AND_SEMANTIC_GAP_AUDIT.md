@@ -210,6 +210,31 @@ The inspected generic resolver has no consumer-specific resolution path for Prov
 
 **Disposition:** OPEN / opaque authority identifier. Preserve it as unresolved evidence metadata; do not silently reinterpret it as SourceEvidenceReference, RegistryArtifactReference, RecordReference or a cryptographic signature object.
 
+
+### 3.2 Authority target-family availability check
+
+The inspected 70-definition RP-07 evidence-artifact schema contains no dedicated AuthorityEvidence record definition. Its SourceEvidenceReference union is limited to source observations, source admission/synchronization assessments, source capability profiles, source revision indexes, coverage ledgers and dataset manifests. RegistryArtifactReference is limited to Calendar, Instrument Specification and Policy artifacts.
+
+Accordingly, neither reference family currently supplies a normative target for an external issuer/authority proof. Reusing SourceObservation or a registry artifact as authority proof would conflate source/acquisition evidence or the governed artifact itself with independent evidence of the publisher's authority.
+
+**Disposition:** no existing target family is approved by the inspected schema. A future target may be introduced only through an explicit contract and schema change defining the authority subject, issuer/delegation relation, immutable identity, integrity recipe, authenticity verification and point-in-time applicability. No target is selected in this audit.
+
+### 4.2 Calendar local-time representation gap
+
+The current CalendarClosure schema declares local_start and local_end as generic Identifier values. The Phase 5A-2a contract requires explicit closure effective dates, provenance, timezone/DST behavior and boundary inclusion/exclusion; the Phase 5A-2b contract requires an exact applicable interval for exceptional closure evidence.
+
+The current schema shape does not itself constrain:
+- a canonical local date/time lexical grammar;
+- whether each endpoint is date-only or local wall-clock time;
+- timezone binding to the containing CalendarTimezone;
+- ambiguous/nonexistent local-time resolution at the closure endpoints;
+- interval boundary convention and validation of start-before-end;
+- deterministic conversion to the exact UTC effective interval used by a CoverageLedger NonTradingInterval.
+
+This is a schema/contract gap distinct from the opaque evidence-reference target gap. It must not be repaired by silently treating Identifier values as UTC timestamps or by relying on the host timezone.
+
+**Disposition:** OPEN. The calendar contract/schema must freeze the local-time value grammar, timezone binding, DST resolution, interval boundary semantics and canonical UTC applicability derivation before a closure resolver can be implemented.
+
 ### 4.1 Calendar closure field-by-field inventory
 
 The schema has three distinct paths with different structural roles:
