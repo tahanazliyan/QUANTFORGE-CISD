@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.4.0
+- Version: 1.5.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -372,3 +372,18 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - No schema, resolver, hash recipe, record or code was changed. No tests were run. This design step does not change project progress-model percentage or VALIDATED Gates.
 - Next action: Step 1.9 — Failure Model.
 - Local Windows working-tree state and sync status have not been re-verified.
+
+
+## 12. Current handoff — Step 1.9 complete
+
+- Remote branch: `assistant/direct-development`.
+- Verified pre-increment branch HEAD: `c7288cf5b0704a7d43d088f2e5dea9d7c3134dc9`.
+- Steps 1.1–1.9 are complete as PROPOSED / NON-NORMATIVE design work; Step 1.10 Proposal Review is next.
+- Failure Model keeps integrity, signature, identity binding, issuer authorization, temporal eligibility, reference resolution and lineage as independent axes.
+- Candidate failure domains include missing/ambiguous/wrong-family targets, identity/version/hash mismatch, unsupported hash recipe, signature/key/trust/delegation failures, role/scope mismatch, cutoff/revocation conflicts, orphan/cyclic lineage and consumer-claim mismatch.
+- Fail-closed behavior is scoped to the affected claim and explicit required dependency edges. No global cascade, guessed fallback, alias/latest lookup or generic resolver is authorized.
+- Consumer boundaries preserved: manifest producer authority is not upstream source authority; profile approval is not source finality; exceptional evidence list membership is not exact ledger-interval proof; missing source data is not closure; unverified tzdb runtime binding blocks deterministic conversion for the affected evaluation.
+- Candidate result labels, reason codes and operational dispositions are not normative enums. Step 1.10 must review precedence, stability, audit payload, required/optional evidence and threat model.
+- No Schema, resolver, cryptographic implementation, migration code or tests changed in Step 1.9.
+- No local Windows sync or validation was performed by this documentation increment.
+- Next: Stage 1 / Step 1.10 — Proposal Review.
