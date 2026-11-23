@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.3.2
+- Version: 1.3.3
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -147,6 +147,14 @@ Read-only source inspection on branch assistant/direct-development confirms:
 - The generic resolver does not resolve these opaque provenance/closure identifiers. Exceptional closure still requires authoritative evidence and an applicable effective interval; unresolved evidence blocks the affected scope.
 - Generic reference consumers and existing resolver paths have been enumerated in the audit §5.1: RecordReference replay/correction consumers, DomainEventReference, RP06EventReference, ContextComponentReference and the dedicated SynchronizationRecordReference path.
 - Existing exact lineage-specific paths must remain intact. Unsupported typed references remain fail-closed. No new resolver implementation is authorized until the target-family, authority, hash, scope and point-in-time contracts are frozen.
+
+
+
+### Additional schema findings
+
+- The inspected 70-definition RP-07 evidence-artifact schema contains no dedicated AuthorityEvidence record family. SourceEvidenceReference excludes an external issuer-authority proof; no existing target family is approved for Provenance.authority_evidence_ref.
+- CalendarClosure.local_start and local_end are generic Identifier values. The current schema does not freeze their local date/time grammar, timezone binding, DST endpoint handling, boundary convention or deterministic UTC applicability derivation.
+- These are separate gaps: authority/authenticity and temporal applicability. Neither may be inferred from a content hash or from the containing Calendar artifact.
 
 ### README progress-indicator decision
 
