@@ -552,3 +552,17 @@ These dispositions are not final enums or a universal policy. Step 1.10 must def
 ### 11.2 Disposition
 
 Step 1.9 is COMPLETE as PROPOSED / NON-NORMATIVE failure analysis. Candidate reason codes, result labels and operational dispositions require Step 1.10 review and Stage 3 expected-output vectors. No Schema, resolver, test or implementation was changed.
+
+
+## 12. Step 1.10 addendum — Proposal review findings
+
+The Authority Proposal §19 is the review record for cross-contract consistency, threat-model coverage and implementation blockers. Key source-level findings are:
+
+- `Provenance.authority_evidence_ref` is optional and only an opaque `Identifier` in the current schema.
+- `SourceCapabilityProfile.approval_provenance` is a required object, but the inner proof pointer is optional; structural presence does not prove authenticated approval.
+- Registry Artifact and Dataset Manifest hash projections are distinct family-specific contracts. New Authority evidence families require their own exact projection and known-answer vectors.
+- RP-01 admission outcomes must not be overloaded as global RP-07 claim outcomes.
+- Historical verification must bind the exact trust-profile snapshot and evaluation cutoff.
+- Parser/canonicalization differentials, duplicate JSON keys, Unicode normalization, algorithm downgrade, trust-anchor compromise, revocation rollback, graph cycles and resource exhaustion remain adversarial test requirements.
+
+Step 1.10 review is complete, but Stage 1 contract exit is BLOCKED by AUTH-OPEN-01..AUTH-OPEN-12. No schema/resolver/implementation/test changes were made.
