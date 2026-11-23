@@ -14,11 +14,11 @@ def sample_model():
         "metric_name_fa": "Engineering Roadmap Completion Index",
         "source_snapshot_commit": "c" * 40,
         "stages": [
-            {"id": "A", "weight": 60, "gates": [
+            {"id": "A", "name_fa": "Stage A", "weight": 60, "gates": [
                 {"id": "A-1", "weight": 50, "status": "VALIDATED", "evidence": [
                     {"tested_commit": "a" * 40, "source": "validation-report.md", "marker": "VALIDATION_PASSED"}]},
                 {"id": "A-2", "weight": 50, "status": "IN_PROGRESS", "evidence": []}]},
-            {"id": "B", "weight": 40, "gates": [
+            {"id": "B", "name_fa": "Stage B", "weight": 40, "gates": [
                 {"id": "B-1", "weight": 100, "status": "BLOCKED", "evidence": []}]}
         ]
     }
