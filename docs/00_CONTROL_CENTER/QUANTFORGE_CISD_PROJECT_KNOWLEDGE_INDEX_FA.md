@@ -174,3 +174,13 @@
 - Legacy identifiers and historical hashes must not be guessed, rewritten or silently reinterpreted. Registry, Manifest and Source Capability Profile hash recipes remain independently versioned.
 - Next: Stage 1 / Step 1.9 — Failure Model.
 - No Schema/Resolver implementation, test, hash recipe or project validation Gate has changed.
+
+
+## 10. Failure Model checkpoint
+
+- Canonical checklist: `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`, Steps 1.1–1.9 complete as PROPOSED / NON-NORMATIVE.
+- Authority proposal: `docs/04_SCHEMAS/RP07_AUTHORITY_EVIDENCE_AND_PROVENANCE_CONTRACT_PROPOSAL.md`, §18.
+- Typed-reference audit: `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md`, §11.
+- Failure outcomes remain orthogonal; no single Boolean conflates integrity, signature, identity, authority, time, resolution and lineage.
+- Fail-closed behavior applies to the affected claim and explicit required dependency scope, not automatically to unrelated consumers.
+- Next: Stage 1 / Step 1.10 — Proposal Review. No implementation or validation Gate advanced.
