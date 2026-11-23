@@ -139,7 +139,7 @@
 - [x] Integrity, signature, identity, authorization, time, resolution and lineage outcomes kept orthogonal.
 - [x] Fail-closed behavior bounded to the affected claim and explicit required dependency scope.
 - [x] Consumer-specific consequences mapped for Registry, Source Capability Profile, Dataset Manifest, Calendar closures and timezone runtime data.
-- [ ] Step 1.10 review of reason-code stability, precedence, required/optional evidence and threat model.
+- [x] Step 1.10 review completed; reason-code stability, precedence, required/optional evidence and threat-model blockers recorded in AUTH-OPEN-01..12.
 
 All labels remain PROPOSED / NON-NORMATIVE; no implementation or tests were performed.
 
