@@ -527,6 +527,10 @@ def make_mss_event_bundle():
     return bundle
 
 
+class CorrectedManifestResolverTests(unittest.TestCase):
+    def make_resolver(self, bundle=None):
+        return CrossRecordResolver(bundle or empty_bundle(), {}, {})
+
     def _source_correction_event(self, event_id="event-correction-1", record_id="correction-1",
                                  dataset_lineage_id="parent-lineage", source_feed_id="feed-1",
                                  availability_time="2026-11-22T09:00:00Z",

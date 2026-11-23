@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.0.1
+- Version: 1.0.2
 - Status: ACTIVE
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -118,8 +118,8 @@
 - Latest owner-reported post-review-fix Windows validation: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`; this does not validate the later source-level inventory or complete Validation Context resolution.
 - Source audit confirms that the RP-01 evidence-integrity preflight is intentionally narrower than the existing Phase 5B-4 `cross_record_resolver.py`. The latter already handles many Dataset Manifest, revision-index, coverage, context-request/context, replay, RP-06 and component-resolution links.
 - Implemented in current unvalidated package: exact parent-manifest resolution, corrected-lineage separation, typed SOURCE_CORRECTION resolution in parent/input lineage, observed-receipt/cutoff checks, and exact Manifest-to-Replay correction-event set reconciliation. Open gaps: SourceCorrection original/corrected revision endpoint/hash semantics; provenance/authority validation; exceptional-closure evidence target resolution; remaining generic/replay/event reference families.
-- Cross-record suite expanded from 63 to 77 expected tests, including a corrected-manifest fixture. Implementation and tests are committed together; no local execution has yet been reported.
-- Phase 5B4 Windows validation is the immediate next gate; 77 tests plus prerequisite and smoke gates must pass before VALIDATED. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
+- Cross-record suite contains 77 intended tests. The first Windows run discovered and passed only 63; a fresh-bytecode diagnostic reproduced 63. Source inspection located 14 corrected-manifest test methods nested inside the module-level `make_bos_event_bundle()` helper after its return, making them unreachable to unittest discovery. A corrective class-boundary fix has been prepared/committed; full Windows Phase 5B4 validation remains pending.
+- The 63/63 result is not a 77-test pass. Phase 5B4 may become VALIDATED only after the repaired file is synced and the complete runner reports all 77 tests and every prerequisite/smoke gate passes. GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
 
 ---
 

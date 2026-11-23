@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.6
+- Version: 1.2.7
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest verified remote branch HEAD before this Handoff update: `b9174d7b83db242857f545a1f46a16951c4bd2ff`
+- Latest verified remote branch HEAD before this Handoff update: `378d3591523c7011aee28f55a3eb49f5d5393884`
 - Latest owner-reported local diagnostic: `2026-11-23T06:43:38.6050099Z`
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
@@ -81,6 +81,16 @@
 - Scope is limited to RP-01 source-admission preflight, seven-candle Swing geometry, exact raw-payload byte hashing, existing content-hash recipes, implemented typed-link/scope checks, and schema-conformant synchronization-reference regressions.
 - Explicit limitations remain: no SOURCE_ADMISSION policy-body interpretation, complete Validation Context resolution, provider finality proof, EA compilation, Strategy Tester, AutoTrading, or live-trading authorization.
 
+
+## 2C. Phase 5B4 Test Discovery Diagnosis — 2026-11-23
+
+- Owner's first Windows runner report on commit `378d3591523c7011aee28f55a3eb49f5d5393884`: expected 77, executed 63, all 63 discovered tests returned OK; formal gate failed with `PHASE5B4_UNIT_TESTS_FAILED`.
+- A fresh Python bytecode-cache diagnostic repeated the result: 63 tests, exit code 0. This rules out stale `__pycache__` as the cause.
+- GitHub source inspection found 77 textual `test_...` method declarations. The 14 corrected-manifest tests (including their helper) were indented inside the module-level `make_bos_event_bundle()` function after its `return bundle`, rather than being members of a `unittest.TestCase` class. Those definitions were unreachable and not discoverable by unittest.
+- Corrective change: introduce `CorrectedManifestResolverTests(unittest.TestCase)` before the helper and 14 test methods, preserving their existing four-space class indentation and adding the class-local `make_resolver` helper. This makes the 14 tests class methods and restores the intended 77-test discovery count.
+- No evidence suggests the 14 tests failed; they were never executed. The 63 discovered tests passed, but the 77-test Phase 5B4 gate remains unvalidated until the repaired file is synced and the complete runner passes.
+- Fresh-cache repeat and source inspection are diagnostics only, not validation of the code correction.
+
 ## 3. وضعیت فنی و اقدام بعدی
 
 ### Typed Reference Inventory — source audit
@@ -98,9 +108,9 @@
 - مجموعه event IDهای Resolve‌شده با `ReplayManifest.correction_event_ids` دقیقاً تطبیق داده می‌شود.
 - اشکال قبلی که Correction Event را در Lineage خروجی اصلاح‌شده جست‌وجو می‌کرد، اصلاح شده است؛ Correction متعلق به Lineage ورودی/والد است.
 
-تست‌های regression به 13 تست متمرکز و یک fixture یکپارچه corrected-manifest گسترش یافته‌اند. تعداد مورد انتظار تست‌های Phase 5B-4 اکنون **77** است.
+تست‌های regression شامل 13 تست متمرکز و یک fixture یکپارچه corrected-manifest هستند. تعداد مورد انتظار تست‌های Phase 5B-4 برابر **77** است. اجرای محلی اولیه فقط 63 تست را کشف کرد؛ بررسی ساختار فایل نشان داد 14 تست جدید به‌اشتباه داخل تابع کمکی `make_bos_event_bundle` تعریف شده بودند و در discovery شرکت نمی‌کردند. اصلاح ساختاری آماده شده، اما هنوز روی Windows اجرا نشده است.
 
-**هیچ تست محلی هنوز اجرا نشده است.** وضعیت این بسته `IMPLEMENTED / NOT_EXECUTED` است، نه PASSED یا VALIDATED.
+وضعیت فعلی: `IMPLEMENTED / DISCOVERY FIX COMMITTED / LOCAL REVALIDATION PENDING`؛ نه PASSED و نه VALIDATED.
 
 ### Remaining OPEN items
 
