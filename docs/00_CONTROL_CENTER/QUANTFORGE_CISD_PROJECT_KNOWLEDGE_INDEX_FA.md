@@ -107,16 +107,19 @@
 
 آرشیو کامل Export و فایل خام مکالمات محلی و خصوصی باقی می‌مانند. فقط یافته‌های مرتبط با پروژه پس از پالایش و بررسی در GitHub ثبت می‌شوند.
 
-## 8. وضعیت اولیه
+## 8. وضعیت جاری — 2026-11-23
 
 - Active branch: `assistant/direct-development`
-- Remote HEAD هنگام ایجاد این سند: `426c392af412f1d5a48497b8e40a7dfdcd426703`
-- Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
-- Expected next room: «ادامه تحقیق استراتژی CISD (3)»
-- Historical Export: requested; archive not yet received.
-- Estimated room for historical archive analysis: room 6, subject to actual context and progress.
-- Active technical work package: RP-01 Phase 5B6 Increment 2 schema-conformance review fix; Windows revalidation pending.
-- Latest local validation: pre-review-fix baseline PASSED, 41/41 tests at 2026-11-23T06:26:57.5122494Z; corrected resolver awaits 43/43 Windows revalidation; see Current Session Handoff.
+- Latest verified remote HEAD before the current documentation checkpoint: `ab8c30461b6cfe90316a3892b03055a89485d10d`.
+- Current room reported by owner: «ادامه تحقیق استراتژی CISD (2)».
+- Expected next room: «ادامه تحقیق استراتژی CISD (3)».
+- Historical Export: requested; archive receipt still requires owner-provided evidence.
+- Active technical work package: RP-01 Phase 5B6 Increment 2 typed-reference inventory and schema-to-implementation conformance audit.
+- Latest owner-reported post-review-fix Windows validation: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`; this does not validate the later source-level inventory or complete Validation Context resolution.
+- Source audit confirms that the RP-01 evidence-integrity preflight is intentionally narrower than the existing Phase 5B-4 `cross_record_resolver.py`. The latter already handles many Dataset Manifest, revision-index, coverage, context-request/context, replay, RP-06 and component-resolution links.
+- Open inventory gaps: direct parent-manifest resolution; Manifest correction_set_refs reconciliation; provenance/authority validation; NonTradingInterval closure_evidence_ref resolution; remaining generic/replay/event reference families.
+- No code/schema change or new test execution was made during the inventory audit.
+- GAP-01 through GAP-12 remain OPEN; no provider, feed or broker is selected; no EA/MT5/live-trading authorization.
 
 ---
 

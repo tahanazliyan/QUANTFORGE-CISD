@@ -48,3 +48,64 @@ The original 14 evidence-integrity tests and 27 Swing tests passed on the pre-re
 ## Next
 
 The post-fix Windows gate is complete (43/43). Next, continue the schema-to-implementation inventory for remaining typed references and add coverage only where the approved contracts specify exact semantics. SOURCE_ADMISSION policy-body formalization remains a separate subsequent increment.
+
+
+## Initial Schema-to-Implementation Typed Reference Inventory — 2026-11-23
+
+### Audit boundary and method
+
+This is a source-level inventory, not a new execution or validation result. The audit compared:
+
+- `RP07_EVIDENCE_ARTIFACTS.schema.json` reference definitions and artifact properties;
+- the eleven frozen hash recipes in `evidence_hash_contract.py`;
+- the RP-01 evidence-integrity preflight in `rp01_evidence_integrity.py`;
+- the broader RP-07 Phase 5B-4 semantic resolver in `cross_record_resolver.py`;
+- the Phase 5A-2B Dataset Manifest/Coverage contract, Phase 5A-2D Validation Context Resolver contract, and Phase 5B-4B/4G addenda;
+- the existing RP-01 evidence-integrity and cross-record resolver test suites.
+
+**Important boundary:** `rp01_evidence_integrity.py` is a narrow integrity/typed-link preflight. It is not the complete resolver. The existing `cross_record_resolver.py` already implements substantial Dataset Manifest, revision-index, coverage, Validation Context, replay, event-bundle, and RP-06 linkage semantics. A missing branch in the RP-01 preflight must not be described as globally unimplemented when the Phase 5B-4 resolver supplies that behavior.
+
+### Family-level inventory
+
+| Reference family / fields | Schema and hash contract | RP-01 preflight | Phase 5B-4 resolver | Inventory result |
+|---|---|---|---|---|
+| Dataset Manifest: calendar/specification refs | Exact artifact type, ID, version and hash; included in manifest recipe | Resolves both lists | Resolves exact registry artifacts, including scope-level refs | COVERED across layers |
+| Dataset Manifest: source revision index | Exact index ID/version/hash; included in recipe | Resolves ID/version only in its limited path | Resolves exact hash/version; checks lineage, feed, count, ordering and selected revisions | COVERED in Phase 5B-4 |
+| Dataset Manifest: availability and revision-selection policies | Exact policy ID/version/family/hash; both in manifest recipe | Resolves availability policy only | Resolves both policies, checks exact family and effective interval at cutoff | COVERED in Phase 5B-4 |
+| Dataset Manifest: coverage ledger(s) | Exact ledger ID/version/hash; root ref is in recipe; per-scope ledger refs are part of CoverageScope | Not fully resolved | Resolves manifest root and per-scope ledgers; reconciles scope identity, generator version, counts, slots and selected revisions | COVERED in Phase 5B-4 |
+| Dataset Manifest: synchronization evidence | Content-addressed typed evidence ref; included in recipe | Not traversed from manifest | Uses content-reference resolution against the declared family, recipe and digest | COVERED in Phase 5B-4, subject to source-specific grammar limits |
+| Dataset Manifest: parent manifest | Exact DatasetManifestReference is schema-defined and hash-bound | Not traversed | No direct `parent_manifest_ref` resolution found in the current resolver | OPEN |
+| Dataset Manifest: correction_set_refs | Generic RecordReference array is schema-defined and hash-bound | Not traversed | Corrected replay resolves replay-manifest correction event IDs, but does not reconcile the manifest's own `correction_set_refs` set | OPEN |
+| Dataset Manifest: provenance | Structured Provenance object is included in the manifest hash projection | Hash binds the declared fields only | No provenance-authority/provenance-reference validation found | OPEN; integrity is not authority verification |
+| ValidationContextRequest: manifest/replay refs | Exact manifest ref; generic typed RecordReference for replay; both hash-bound | Not resolved by this preflight | Context resolution binds request to exact manifest and replay reference, then resolves replay event under lineage | COVERED in Phase 5B-4 |
+| ValidationContextRequest: required policies/contracts | Exact typed references and request hash projection | Not resolved by this preflight | Required policies are included in exact policy-set checks; contracts are resolved and required as RESOLVED components | COVERED in Phase 5B-4 |
+| ValidationContextRequest: source event bundle refs | Bundle ID/version/hash; request recipe includes the field | Not resolved by this preflight | Dedicated transport resolver pins exact top-level bundle identity and recomputed bundle digest; v1 rejects unsupported multi-bundle composition | COVERED in Phase 5B-4B/4G |
+| ValidationContext: context_request_id | Identifier in schema and context hash projection | Not traversed | Resolves exact request, checks one-request/one-context use and request/context field equality | COVERED in Phase 5B-4 |
+| ValidationContext: replay manifest | Generic RecordReference; conditionally required for corrected replay; hash-bound | Not traversed | Requires exact request/context agreement and resolves replay event; checks corrected/as-known mode and correction event links | COVERED in Phase 5B-4 |
+| ValidationContext: RP-06 evidence refs | Typed RP-06 event IDs; included in context recipe | Not traversed | Resolves exact event IDs in the declared lineage and checks availability against context cutoff | COVERED in Phase 5B-4 |
+| ValidationContext: component_resolutions | One-of typed resolved reference; included in context recipe | Not traversed | Enforces component completeness, unique component IDs, RESOLVED target presence, non-RESOLVED reason codes, and exact component target resolution | COVERED in Phase 5B-4 |
+| Source Revision Index entries | Entry structure is hashed as part of index recipe; selected entries require admission refs | Checks feed scope and selected admission ref only | Checks count/order, scope, time/cutoff, calendar/spec references, selected revision/admission and ledger reconciliation | COVERED in Phase 5B-4 for implemented checks |
+| Coverage Ledger expected slots | Slot arrays are hash-bound; admitted slots require candle revision ID | No ledger traversal | Recomputes counts and reconciles admitted slot revisions with selected index entries | COVERED in Phase 5B-4 |
+| Coverage Ledger non-trading intervals | Interval structure is hash-bound; exceptional closure requires `closure_evidence_ref` identifier | No ledger traversal | No direct resolution of `closure_evidence_ref` found | OPEN |
+| Generic RecordReference / DomainEventReference / RP06EventReference | Schema supplies typed record family and ID; not all families have individual evidence hash recipes | Only selected RP-01 families are resolved | Dedicated event resolver resolves by exact event type/ID and lineage; exact event-ID mode is used for RP-06 records | COVERED for supported event families; generic arbitrary record families remain constrained by the transport/schema union |
+| ContractReference and EventBundleReference | Contract and bundle identities are content-addressed; not part of the eleven evidence-record recipes | Not resolved by this preflight | Dedicated exact contract-artifact and source-event-bundle resolvers exist | COVERED in Phase 5B-4B |
+| Provenance / external authority | Provenance fields are present in schema/hash projections | No authority proof | No issuer-signature or authority proof in the inspected resolver | OPEN by design; a content hash alone does not establish publisher authority |
+
+### Confirmed implementation separation
+
+1. `rp01_evidence_integrity.py` currently handles exact raw payload bytes, evidence-record hashes, duplicate typed identities, selected profile/admission/synchronization links, and selected feed/instrument/timeframe/bar-key scope checks.
+2. `cross_record_resolver.py` is the existing broader semantic resolver. Its Dataset Manifest and Context paths cover many links absent from the RP-01 preflight; these are not to be duplicated blindly in Increment 2.
+3. The eleven content-hash recipes include `DATASET_MANIFEST`, `SOURCE_REVISION_INDEX`, `COVERAGE_LEDGER`, `VALIDATION_CONTEXT_REQUEST`, and `VALIDATION_CONTEXT`. Recipe inclusion binds the declared value but does not, by itself, resolve the referenced target or prove external authority.
+4. `RecordReference` is structurally generic. A reference must be dispatched only through a supported typed family/contract; do not infer a target record family or hash recipe from an arbitrary identifier.
+5. The existing 43/43 Windows result remains the RP-01 post-review-fix validation result. This inventory was performed by source inspection only; no tests were rerun and no implementation behavior was changed by this audit.
+
+### Open gaps to carry forward
+
+- Exact parent-manifest resolution and parent lineage/hash consistency.
+- Reconciliation of manifest-level `correction_set_refs` with the corrected dataset/replay correction identities.
+- Explicit validation of manifest `provenance` semantics and authority evidence; keep issuer authority distinct from content integrity.
+- Resolution/validation of `NonTradingInterval.closure_evidence_ref` for evidenced exceptional closures.
+- Determine, from approved normative contracts, whether these gaps belong in the Phase 5B-4 resolver or a separate Dataset Manifest integrity layer. Do not patch RP-01 preflight merely to make its coverage appear exhaustive.
+- Continue inspecting remaining generic/replay/event reference families and their exact schema/hash/transport contracts before implementation.
+
+No schema or implementation gap is closed by this inventory. GAP-01 through GAP-12 remain OPEN unless separately closed with their own required evidence.

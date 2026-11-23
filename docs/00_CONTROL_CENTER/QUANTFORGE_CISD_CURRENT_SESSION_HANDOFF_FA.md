@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.2.4
+- Version: 1.2.5
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-23
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
 - Expected successor: «ادامه تحقیق استراتژی CISD (3)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest verified remote branch HEAD before this Handoff update: `7c0a2687892e6b0410d8c7ec6c73cf2c68a67b27`
+- Latest verified remote branch HEAD before this Handoff update: `ab8c30461b6cfe90316a3892b03055a89485d10d`
 - Latest owner-reported local diagnostic: `2026-11-23T06:43:38.6050099Z`
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
 - Local HEAD at diagnostic: `b52d4a6f7986ca901b253f4b517b57df22be5dd9`; working tree: CLEAN
@@ -83,25 +83,44 @@
 
 ## 3. وضعیت فنی و اقدام بعدی
 
-Review یک نقص schema-conformance را کشف کرده است: `SynchronizationRecordReference` طبق Schema فقط `record_type` و `record_id` دارد، اما resolver قبلاً `content_hash` را نیز اجباری می‌کرد. این الزام اضافی حذف شده و دو تست رگرسیون اضافه شده‌اند. اصلاح در Commit `9c91e5c847bc2609a5633a39e7c106a29315bd98` ثبت شده است.
+### Typed Reference Inventory — source audit completed (2026-11-23)
+
+موجودی اولیه Schema-to-Implementation در سند canonical زیر ثبت شد:
+`docs/08_VALIDATION/RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md`
+بخش: `Initial Schema-to-Implementation Typed Reference Inventory`.
+
+نکته معماری کلیدی: `rp01_evidence_integrity.py` فقط preflight محدود Integrity/Typed-Link است؛ Resolver گسترده‌تر Phase 5B-4 در `cross_record_resolver.py` بخش مهمی از Dataset Manifest، Revision Index، Coverage Ledger، Validation Context، Replay، Event Bundle و RP-06 references را resolve می‌کند. بنابراین نباید نبود یک مسیر در RP-01 preflight را با نبود همان قابلیت در کل مخزن یکی دانست.
+
+### Confirmed covered by existing Phase 5B-4 resolver
+
+- Dataset Manifest: calendar/specification refs، source revision index، availability/revision-selection policies، coverage ledger و synchronization evidence.
+- ValidationContextRequest: manifest/replay binding، required policy/contract refs و source event bundle pinning.
+- ValidationContext: exact context request، manifest/lineage/cutoff/scope، replay manifest، RP-06 evidence، component resolutions و context readiness recomputation.
+- Revision index entries و Coverage Ledger: ordering/count/scope/time/cutoff/admission/selected-revision reconciliation در مسیرهای پیاده‌سازی‌شده.
+- ContractArtifact و Source Event Bundle: dedicated exact identity/hash resolution.
+
+### Open gaps identified — not closed
+
+1. `DatasetManifest.parent_manifest_ref`: در resolver فعلی مسیر مستقیم resolve پیدا نشد.
+2. `DatasetManifest.correction_set_refs`: replay-manifest correction event IDs resolve می‌شوند، اما reconciliation با correction_set_refs خود Manifest پیدا نشد.
+3. `DatasetManifest.provenance`: hash projection آن را bind می‌کند، اما provenance/authority semantics مستقلاً validate نمی‌شود.
+4. `NonTradingInterval.closure_evidence_ref`: شناسه closure evidence در Schema وجود دارد، اما مسیر resolve مستقیم در Resolver پیدا نشد.
+5. دامنه generic RecordReference و خانواده‌های replay/event باید در برابر transport/schema unions و normative contracts تکمیل شود.
+
+این یافته‌ها source-level audit هستند؛ تست تازه‌ای اجرا نشده و هیچ رفتار اجرایی جدیدی تأیید نشده است. نتیجه 43/43 قبلی صرفاً همان RP-01 preflight/Swing scope را پوشش می‌دهد. GAP-01 تا GAP-12 همچنان OPEN هستند.
 
 **Next action:**
-1. Continue the exhaustive schema-to-implementation inventory for typed references in the Increment 2 scope.
-2. Prioritize ValidationContextRequest links; DatasetManifest parent manifest, source revision selection policy, coverage ledger, synchronization evidence refs and correction sets; ValidationContext context_request_id, replay manifest refs, RP06 evidence refs and component resolutions; revision-index entries, provenance, generic references, replay/event refs.
-3. For each family, compare exact JSON Schema shape, hash recipe availability, resolver behavior, and existing tests. Implement only semantics explicitly defined by approved schemas/contracts; mark underspecified families OPEN rather than guessing.
-4. Keep SOURCE_ADMISSION policy-body formalization separate; do not invent grammar or build its interpreter in this increment.
-
-مرجع implementation specification:
-`docs/08_VALIDATION/RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md`
-
-هیچ مرحله بعدی به‌صورت خودکار مجاز به ساخت Policy Interpreter، انتخاب Provider یا آغاز EA نیست.
+1. برای چهار شکاف بالا، قراردادهای normative مرتبط را دقیق‌تر بررسی کن؛ مشخص کن کدام لایه مالک semantics است و آیا target type/identity/hash grammar کافی و مصوب وجود دارد.
+2. ادامه موجودی generic RecordReference، replay/event refs و closure/provenance evidence را با تست‌های موجود تطبیق بده.
+3. فقط پس از تعیین owner layer و semantics قطعی، طراحی تست‌های مثبت/منفی/fail-closed را انجام بده؛ فعلاً کد را تغییر نده.
+4. پس از نهایی‌شدن inventory، یک بسته پیاده‌سازی محدود و قابل اعتبارسنجی تعریف کن؛ سپس validation محلی Windows را روی Commit دقیق اجرا کن.
 
 ## 4. وضعیت پایدار پروژه
 
 - Active branch: `assistant/direct-development`
 - Main: protected؛ بدون مجوز صریح مالک تغییر نکند.
-- Local Windows baseline pre-review-fix: 41/41 passed.
-- Review-fix implementation: committed; local source runner inspected at 27+16 expected tests.
+- Local Windows post-review-fix baseline: 43/43 passed on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`; typed-reference inventory since then is source inspection only.
+- Review-fix implementation: committed; post-fix local validation reported 27+16=43 tests passed. Current typed-reference inventory has no new test execution.
 - Review-fix post-change official aggregate validation: PASSED, 43/43 on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Hermes: discontinued؛ خارج از معماری و گردش‌کار فعال.
 - No provider/feed or broker selected.
