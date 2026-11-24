@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.8.0
+- Version: 1.9.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-24
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -177,7 +177,8 @@ Recommended design: first define a weighted, evidence-backed gate model for stag
 - Canonical model: `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json`.
 - README renderer: `tools/project-progress/render_progress.py`; dependency-free Python standard library.
 - Model and generated README index at this checkpoint: **19.5%**.
-- Stage weights A–H: 10 / 20 / 20 / 15 / 15 / 10 / 5 / 5 (sum 100).- Stage A: 75% of its gates validated (traceability audit, Phase 5B3 schema/hash prerequisite, Phase 5B4 resolver); governance/change-control gate remains IN_PROGRESS.
+- Stage weights A–H: 10 / 20 / 20 / 15 / 15 / 10 / 5 / 5 (sum 100).
+- Stage A: 75% of its gates validated (traceability audit, Phase 5B3 schema/hash prerequisite, Phase 5B4 resolver); governance/change-control gate remains IN_PROGRESS.
 - Stage B: 60% of its gates validated (Swing 27/27, Evidence Integrity 16/16, SourceCorrection 20/20); SOURCE_ADMISSION policy grammar, full RP-01 Context and provider/calendar semantics remain IN_PROGRESS.
 - Stages C–H are BLOCKED by the sequential roadmap dependencies and contribute zero.
 - Only a gate with status VALIDATED and exact commit/source/final-marker evidence earns credit; partial credit is prohibited. The index is not strategy readiness, profitability, release eligibility or live-trading authorization.
@@ -510,5 +511,29 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 - Alice must review Arena output; Arena cannot approve its own work. Public Arena artifacts must contain only sanitized, allowlisted content.
 
 ### Handoff synchronization
-- This Handoff update is being prepared on a feature branch from the verified merged baseline above; it is not canonical until its own PR is merged.
-- Do not report `HANDOFF_UPDATED` until the Handoff update commit is merged into `assistant/direct-development` and the resulting branch HEAD is freshly verified.
+- PR #4 synchronization was merged into `assistant/direct-development` by merge commit `dd1cc2b1eafbb4f250bf7101bffb514710863f0c`; this was independently verified against the canonical branch.
+- This entry is historical evidence of the completed synchronization; the current Handoff version and branch state are established by the latest checkpoint below.
+
+
+---
+
+## 14. 2026-11-24 — Alice PR/Merge delegation and canonical synchronization
+
+### Verified baseline and synchronization
+- PR #4 is closed with `merged=true`; merge commit: `dd1cc2b1eafbb4f250bf7101bffb514710863f0c`.
+- A fresh GitHub compare of `assistant/direct-development` against that merge commit returned `status=identical`, `ahead_by=0`, `behind_by=0` before this checkpoint branch was created.
+- The stale pending-sync statements from the previous checkpoint have been superseded. This entry is the active synchronization record.
+- The malformed Stage A line-break in the progress snapshot has been corrected; no progress values or validation claims were changed.
+
+### Delegated PR and merge authority — QF-GOV-001
+- Taha remains Founder/CEO and final owner of product, capital, strategy semantics, risk policy and live-trading authorization.
+- Alice is delegated end-to-end technical PR lifecycle management for work within approved architecture and mission scope: prepare/delegate changes; independently inspect diffs, code, documentation, security, tests and acceptance evidence; request corrections when needed; merge eligible PRs without requesting a separate owner click; then verify the resulting canonical branch HEAD and synchronize control documents.
+- This delegation is not permission to bypass branch protection, merge without review, weaken security controls, expand permissions, expose secrets, or treat Arena self-approval as valid.
+- Owner approval remains required for changes to strategy meaning or risk rules; live trading, broker/account access or financial actions; security/permission changes that expand access or weaken controls; and material product/capital decisions outside the delegated technical scope.
+- Alice must stop and escalate if evidence is insufficient, tests fail, scope is unclear, sensitive data may be exposed, or policy/security requirements are violated. No force-push, destructive history rewrite, or branch-protection bypass.
+
+### Current next action
+- Prepare M-0003 / LOC-0 only after freshly verifying Arena repository state, latest report, branch/PR status and effective identity/permissions.
+- Resolve or tightly bound the Arena identity issue before granting broader permissions. Arena public repository output remains sanitized and allowlisted; canonical transfer remains Alice-reviewed.
+- LOC-0 remains synthetic-fixture-only and documentation/specification/prototype scope as approved. No MT5 adapter, WPF GUI, broker/account access, arbitrary shell execution, live trading, or unapproved strategy-semantic change.
+- Existing Local Validation Bridge and Product Requirements must be inspected and reconciled before designing duplicate mechanisms.
