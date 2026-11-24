@@ -250,3 +250,18 @@ This document is the first-read entrypoint for every ChatGPT room and every assi
 7. The successor room must begin with the entrypoint BOOT SEQUENCE and verify the live branch HEAD.
 
 The three allowed checkpoint outcomes are `HANDOFF_UPDATED`, `NO_PERSISTENT_CHANGE`, and `UPDATE_BLOCKED`. A successful status may only be reported after the GitHub commit and resulting branch HEAD are verified.
+
+ 
+## 11. AI workforce operating model — approved 2026-11-24
+
+The owner approved the three-role company model and the use of Arena for substantial bounded engineering/research execution. This changes the previous operational assumption that Arena is limited to small documentation experiments; it does **not** transfer technical decision authority or release authority.
+
+- Taha remains Founder, Product Owner and Capital Owner.
+- Alice (ChatGPT) remains CTO/Chief Architect and delegated technical decision authority. Alice defines architecture, decomposes work, writes mission briefs, reviews Arena output and maintains canonical project knowledge.
+- Arena is an execution employee for bounded missions: research, implementation, tests, tools, documentation and evidence production. Arena does not approve its own output, redefine normative strategy semantics without an approved brief, promote to canonical, or authorize release.
+- Arena tasks must have a mission ID, exact repository/branch scope, allowlisted paths, sanitized inputs, acceptance criteria, test/evidence requirements, limitations and stop conditions.
+- All Arena output is untrusted until reviewed. Public Arena artifacts are treated as public; private CISD source, raw MT5 account data, credentials and private conversation exports must not be placed in the public Arena repository.
+- The GitHub identity observed in M-0001 was the owner's admin identity; no separate least-privilege Arena identity was demonstrated. Do not assume independent identity from a co-author trailer. Resolve identity and permissions before expanding automated write access.
+- Owner retains product, capital, broker/account, merge-to-main, production release and live-trading authority.
+
+Canonical operating model: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
