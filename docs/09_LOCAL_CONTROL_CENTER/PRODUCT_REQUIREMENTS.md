@@ -120,3 +120,53 @@ This phase is NOT part of the initial desktop application release.
 - The CISD Reference Tests action invokes only the version-controlled allowlisted runner and retains its JSON/log evidence outside the source tree.
 - The JSON Schema action validates the Draft 2020-12 schema plus positive and negative smoke cases; missing dependencies are reported as BLOCKED.
 - No UI action can bypass Risk, Execution, or Live-activation governance in the EA project.
+
+
+---
+
+## 11. Approved architecture decisions — 2026-11-24
+
+The company operating model and Local Evidence Pipeline baseline are approved by the project owner. This section records the requirements delta; the canonical rationale and architecture are maintained in:
+
+`docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`
+
+Decision register: `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md`.
+
+### 11.1 Approved direction
+
+- Three operating pillars: AI Workforce, Local Operations, Knowledge & Evidence.
+- Three primary roles: Taha (Founder/CEO/Product & Capital Owner), Alice (CTO/Chief Architect/Technical Director), Arena (AI Engineering & Research Employee).
+- Arena may perform substantial bounded engineering and research work through mission briefs, acceptance criteria, sanitized inputs, tests and PR delivery.
+- No local AI model or AI API is a dependency of the local application.
+- First implementation candidate: PowerShell 7 orchestration + Python task scripts; C#/WPF is a later GUI shell.
+- First MT5 integration is read-only data export/inspection.
+- GitHub publication is a separate explicit allowlisted export, never an automatic arbitrary push.
+
+### 11.2 Additional first-prototype requirements
+
+The first prototype must:
+- execute only registered job IDs and versioned scripts from an explicit allowlist;
+- execute tasks sequentially unless a future dependency declaration explicitly permits safe parallel execution;
+- support synthetic fixtures without MT5 or account access;
+- capture stdout, stderr, exit code, timeout, timestamps and per-task status;
+- produce a machine-readable JSON run manifest plus human-readable Markdown report;
+- hash inputs and outputs using SHA-256 and verify hashes before export;
+- record source commit, branch, environment and tool versions;
+- keep reports outside the Git working tree by default;
+- classify missing prerequisites as BLOCKED and ambiguous results as INDETERMINATE;
+- reject unexpected output paths and exclude secrets/personal/account data;
+- require explicit review before any artifact is copied to a GitHub delivery branch.
+
+### 11.3 Explicitly out of scope for first prototype
+
+- Arbitrary shell command entry or execution of unreviewed repository scripts.
+- Broker login, account control, order placement, modification or closure.
+- AutoTrading activation or live trading.
+- Automatic Git push, PR creation/merge without a separate approved workflow.
+- Strategy Tester automation.
+- WPF GUI implementation before the CLI/PowerShell prototype is accepted.
+- Raw ChatGPT export ingestion or upload; the historical export-recovery work remains paused and untouched.
+
+### 11.4 Status
+
+This is an approved product/architecture direction, not a completed implementation. Detailed threat model, job schema, report schema and acceptance tests are required in LOC-0 before Arena receives implementation authority.
