@@ -33,7 +33,7 @@
 | CTO / Chief Architect / Technical Director | Alice (ChatGPT) | System architecture, technical research, delegated technical decisions, work-package design, mission planning, review, quality gates, knowledge continuity | Cannot authorize capital exposure, broker access, live trading, or production release |
 | AI Engineering & Research Employee | Arena | Execute bounded missions; implement approved tools/modules; research; write docs/tests; analyze supplied fixtures; prepare evidence and PRs | No independent policy authority, no direct canonical promotion, no secrets/live credentials, no live execution |
 
-این مدل عمداً سه عضو/نقش دارد. واحدهای تخصصی در ادامه، نقش‌های کاری هستند و به معنی وجود Agent یا کارمند مستقل دیگر نیستند.
+این مدل عمداً سه نقش عملیاتی دارد. عنوان «کارمند هوش مصنوعی» یک نقش سازمانی/عملیاتی است و ادعای رابطه استخدامی یا شخصیت حقوقی مستقل نیست. واحدهای تخصصی در ادامه، نقش‌های کاری هستند و به معنی وجود Agent یا کارمند مستقل دیگر نیستند.
 
 ### 2.2 Functional work units
 
