@@ -565,9 +565,10 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 - LOC-0 scope remains design/contract and synthetic-fixture-only: requirements traceability, threat model/trust boundaries, versioned job registry/allowlist, run-manifest/report contracts, positive and negative acceptance tests, and a bounded mission package. LOC-1 is the later executable PowerShell/Python prototype phase.
 
 ### Next gate
-- First obtain owner acceptance of the proposed fork-based least-privilege Arena identity route.
-- Then verify the separate identity can operate in its own fork and submit a test PR to upstream staging without upstream write permission; Alice must be able to review/merge it.
-- Only after that gate passes, finalize and launch M-0003 / LOC-0. Until then status is BLOCKED at execution authorization, not at architecture research.
+- Owner acceptance of the fork-based least-privilege route is complete (QF-SEC-002; see §16).
+- Next operational dependency: the owner/authorized operator provisions the separate GitHub account and supplies only its public username; no credentials are to be shared.
+- Alice then verifies the identity, personal fork, absence of upstream collaborator write permission, and a real cross-fork test PR to `arena-staging`; Alice reviews and merges the test PR if all checks pass.
+- M-0003 Arena execution remains BLOCKED until the account and cross-fork delivery path are verified. LOC-0 specification and synthetic mission preparation may proceed internally.
 
 
 ---
