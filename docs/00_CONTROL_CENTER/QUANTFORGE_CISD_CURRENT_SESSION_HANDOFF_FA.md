@@ -243,13 +243,13 @@ GAP-01 تا GAP-12 همچنان OPEN هستند. هیچ Provider، Feed یا Bro
 - No approved provider-specific finality grammar or capability profile.
 - No MT5 acquisition adapter, EA, Strategy Tester, AutoTrading or live-trading authorization.
 
-## 5. Historical ChatGPT export
+## 5. Historical ChatGPT export — PAUSED BY OWNER (2026-11-24)
 
-- Export request submitted; archive receipt status must be rechecked from user-provided evidence.
-- Target: 18 conversations listed in `QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md`.
-- Raw export remains local/private.
-- Historical chat is discovery evidence, not normative authority.
-- No architecture change from unreviewed conversation claims.
+- Status: `PAUSED`; do not resume, investigate, download, parse, modify, summarize, reclassify or schedule this work unless the owner explicitly reactivates it.
+- The historical recovery document and its existing contents remain untouched by the 2026-11-24 company/local-operations decision package.
+- Preserve prior recorded export-request and 18-conversation recovery context as historical state; do not infer whether the ZIP was downloaded or received.
+- Raw export remains local/private; never upload the archive or raw conversations to either GitHub repository.
+- This pause changes execution priority only; it does not delete or rewrite the historical record.
 
 ## 6. Required start sequence for successor room
 
