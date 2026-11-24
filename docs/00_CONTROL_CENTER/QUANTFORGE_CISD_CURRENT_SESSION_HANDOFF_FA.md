@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.7.0
+- Version: 1.8.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-24
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -177,8 +177,7 @@ Recommended design: first define a weighted, evidence-backed gate model for stag
 - Canonical model: `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json`.
 - README renderer: `tools/project-progress/render_progress.py`; dependency-free Python standard library.
 - Model and generated README index at this checkpoint: **19.5%**.
-- Stage weights A–H: 10 / 20 / 20 / 15 / 15 / 10 / 5 / 5 (sum 100).
-- Stage A: 75% of its gates validated (traceability audit, Phase 5B3 schema/hash prerequisite, Phase 5B4 resolver); governance/change-control gate remains IN_PROGRESS.
+- Stage weights A–H: 10 / 20 / 20 / 15 / 15 / 10 / 5 / 5 (sum 100).- Stage A: 75% of its gates validated (traceability audit, Phase 5B3 schema/hash prerequisite, Phase 5B4 resolver); governance/change-control gate remains IN_PROGRESS.
 - Stage B: 60% of its gates validated (Swing 27/27, Evidence Integrity 16/16, SourceCorrection 20/20); SOURCE_ADMISSION policy grammar, full RP-01 Context and provider/calendar semantics remain IN_PROGRESS.
 - Stages C–H are BLOCKED by the sequential roadmap dependencies and contribute zero.
 - Only a gate with status VALIDATED and exact commit/source/final-marker evidence earns credit; partial credit is prohibited. The index is not strategy readiness, profitability, release eligibility or live-trading authorization.
@@ -358,7 +357,6 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - Next action: Step 1.9 — Failure Model; define consumer-specific fail-closed outcomes, reason-code taxonomy, ambiguity handling, trust conflicts and dependency failure propagation.
 - Local Windows working-tree state and sync status have not been re-verified in this continuation; do not infer local sync from remote HEAD.
 
-
 ## 12. Authority / consumer integration continuation — Step 1.8 COMPLETE (design only)
 
 - Fresh remote branch HEAD before this documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc`.
@@ -483,3 +481,34 @@ For the next room, read in order:
 7. `LOCAL_VALIDATION_BRIDGE.md` and the active CISD work-package documents.
 
 Do not infer that this documentation PR has been merged or that any new tests have passed until GitHub and local evidence confirm it.
+
+---
+
+## 2026-11-24 — Canonical company-model PR merged; Handoff synchronization checkpoint
+
+### Verified GitHub state
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Pull request: [#3 — Company Operating Model & Local Evidence Pipeline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/3).
+- PR state: `closed`; `merged=true`.
+- Base branch: `assistant/direct-development`.
+- Feature branch: `docs/company-operating-model-and-local-evidence-pipeline`.
+- Feature head before merge: `b5f18537785996e1d6ca154686a5988c735bf360`.
+- Verified merge commit and branch HEAD immediately after merge: `afe43f765700ad82f2b23e99c9c8573fe353214b`.
+- GitHub commit object reports a verified signature (`verification.verified=true`).
+- Merge commit has the expected two parents: base `54cda685d510711977554dfa260f6a4f20d400db` and PR head `b5f18537785996e1d6ca154686a5988c735bf360`.
+
+### Canonical status
+- The company operating model, Decision Register, AI operating protocol, Governance update, Local Control Center requirements delta, Knowledge Index update and README links are now merged into `assistant/direct-development`.
+- The prior section above describing PR #3 as an unmerged proposal is a historical pre-merge snapshot. This checkpoint supersedes its pending-merge status.
+- This merge does not change `main`, implement the Local Control Center, create the MT5 adapter, implement run-manifest/report schemas, establish an Arena least-privilege identity, or authorize trading operations.
+- No tests or Windows/MT5 validation are claimed for this documentation-only merge.
+
+### Next authorized work
+- Proceed to preparation of `M-0003 — Local Evidence Pipeline Prototype: LOC-0`, but do not launch Arena until the latest Arena repository/report/branch state is freshly verified, the mission brief and allowlist are finalized, and the Arena identity/permission risk is explicitly bounded.
+- LOC-0 scope remains: reconcile the approved architecture with the existing Local Validation Bridge and Product Requirements; define threat model/trust boundaries; define Job Registry and execution allowlist; define JSON Run Manifest and Markdown report contracts; define positive/negative acceptance tests; use synthetic fixtures only.
+- No MT5 integration, WPF GUI, broker/account access, arbitrary shell execution, or live trading in M-0003.
+- Alice must review Arena output; Arena cannot approve its own work. Public Arena artifacts must contain only sanitized, allowlisted content.
+
+### Handoff synchronization
+- This Handoff update is being prepared on a feature branch from the verified merged baseline above; it is not canonical until its own PR is merged.
+- Do not report `HANDOFF_UPDATED` until the Handoff update commit is merged into `assistant/direct-development` and the resulting branch HEAD is freshly verified.
