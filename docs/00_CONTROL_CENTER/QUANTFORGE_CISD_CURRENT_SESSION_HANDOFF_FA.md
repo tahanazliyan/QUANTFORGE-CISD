@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.9.0
+- Version: 1.10.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-24
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -537,3 +537,34 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 - Resolve or tightly bound the Arena identity issue before granting broader permissions. Arena public repository output remains sanitized and allowlisted; canonical transfer remains Alice-reviewed.
 - LOC-0 remains synthetic-fixture-only and documentation/specification/prototype scope as approved. No MT5 adapter, WPF GUI, broker/account access, arbitrary shell execution, live trading, or unapproved strategy-semantic change.
 - Existing Local Validation Bridge and Product Requirements must be inspected and reconciled before designing duplicate mechanisms.
+
+
+---
+
+## 15. 2026-11-24 — Arena preflight and LOC-0 source reconciliation
+
+### Arena repository state freshly verified
+- Repository `tahanazliyan/QUANTFORGE-ARENA` is Public; GitHub metadata reports `allow_forking=true` and default branch `arena-staging`.
+- Current `arena-staging` HEAD after M-0002 post-merge bookkeeping PR #5: `b85b72db91faecbcc052f3d849455070a880ade5`; merge commit signature verified by GitHub.
+- Active Ruleset ID `27924598` targets only `refs/heads/arena-staging`; PR required; zero required approvals; review-thread resolution required; deletion and non-fast-forward blocked; no status-check rule; no bypass actors. No CI checks are configured.
+- `main` is unprotected. Existing PR #1 titled `Arena staging` is open from `arena-staging` to `main`; it is not authorized for merge. Do not merge it or promote Arena staging to `main` without a separate owner decision.
+- Latest completed mission remains M-0002. `HANDOFF/LATEST_ARENA_REPORT.md` and immutable M-0002 final report were re-read. M1-AC-07 remains NOT_TESTED; no independent least-privilege Arena identity is demonstrated.
+- Repository metadata and current-state records show the observed execution identity has owner-level Admin permission. The `arena-agent` co-author trailer is not an independent identity. No M-0003 execution has been launched.
+
+### Recommended delivery isolation — PROPOSED, not yet owner-approved
+- Because the Arena repository is public and forking is enabled, preferred least-privilege path is a separate Arena GitHub identity working only in its own fork, then opening a PR from that fork to upstream `arena-staging`.
+- Do not grant the execution identity collaborator Write/Maintain/Admin access to the upstream Arena repository. Alice reviews and merges accepted upstream PRs using the owner-controlled integration.
+- This fork workflow avoids upstream direct-write capability, including to the currently unprotected `main`. Keep the existing staging PR gate and never merge PR #1 as part of this setup.
+- This is a recommendation only. Do not configure credentials, invite collaborators, alter rulesets, or start M-0003 until the owner accepts the identity/delivery approach and the effective Arena CLI identity is verified.
+
+### LOC-0 source reconciliation — research only
+- Canonical Product Requirements: `docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md`, version 0.1; its header still says `PROPOSED`, while §11 records the approved architecture delta. LOC-0 must reconcile this status/authority presentation rather than silently changing it.
+- Existing bridge: `docs/08_VALIDATION/LOCAL_VALIDATION_BRIDGE.md`; existing scripts under `tools/local-validation/` and validators under `tools/cisd-validation/` already cover safe repository sync, schema/fixture validation, semantic tests/bundles, and MetaEditor compile gating.
+- `Run-LocalValidation.ps1` currently orchestrates existing validation and compilation after sync. LOC-0 must treat these as existing capabilities/adapters, not duplicate domain validation or create a parallel validator.
+- The current bridge does not itself establish the new general Job Registry contract or the full per-run JSON manifest/Markdown evidence pipeline. These remain LOC-0 specification gaps; no new implementation or MT5 integration is authorized.
+- LOC-0 scope remains design/contract and synthetic-fixture-only: requirements traceability, threat model/trust boundaries, versioned job registry/allowlist, run-manifest/report contracts, positive and negative acceptance tests, and a bounded mission package. LOC-1 is the later executable PowerShell/Python prototype phase.
+
+### Next gate
+- First obtain owner acceptance of the proposed fork-based least-privilege Arena identity route.
+- Then verify the separate identity can operate in its own fork and submit a test PR to upstream staging without upstream write permission; Alice must be able to review/merge it.
+- Only after that gate passes, finalize and launch M-0003 / LOC-0. Until then status is BLOCKED at execution authorization, not at architecture research.
