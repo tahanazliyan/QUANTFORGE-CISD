@@ -34,7 +34,9 @@ This decision does not authorize merging to main, live trading, broker access, o
 - Supplies missing primary source artifacts or environment-specific broker details when required.
 - Explicitly authorizes any live-trading activation and other consequential account operations.
 
-### Arena Agent — Optional independent reviewer
+### Arena Agent — AI Engineering & Research Employee
+
+Arena is an execution employee for bounded research and engineering missions, not a formally independent reviewer. Arena may implement code, tests, tools and documentation under a written mission brief. Alice reviews its deliverables; Arena must not approve its own work. The connected GitHub identity and permission model must be verified independently; the M-0001 audit observed the owner's admin identity and did not establish a separate least-privilege identity.
 - May inspect a bounded commit, specification, schema set, or pull request.
 - Must receive a precise review brief and immutable commit reference.
 - Must report findings with file paths, line references, severity, and reproducible rationale.
