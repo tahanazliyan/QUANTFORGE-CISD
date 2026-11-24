@@ -429,3 +429,57 @@ No Provider, Broker or Feed is selected. GAP-01 through GAP-12 remain OPEN. No E
 - Canonical proposal §13 and typed-reference audit §13 now contain the Step 2.2 design and Stage 3 vector families.
 - No Schema, Resolver, hash recipe, cryptographic implementation or executable code changed. No local tests or Windows validation were run.
 - Next: Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.
+
+
+---
+
+## 2026-11-24 — Company model and Local Evidence Pipeline decision checkpoint
+
+**Current continuation branch:** `docs/company-operating-model-and-local-evidence-pipeline` (documentation proposal; not yet merged).  
+**Base branch HEAD at preparation:** `54cda685d510711977554dfa260f6a4f20d400db`.
+
+### Owner-approved decisions
+
+- Three-role company model: Taha = Founder/CEO/Product & Capital Owner; Alice = CTO/Chief Architect/Technical Director; Arena = AI Engineering & Research Employee.
+- Three operating pillars: AI Workforce; Local Operations; Knowledge & Evidence.
+- Arena is approved for substantial bounded research/engineering execution, with Alice review, mission acceptance criteria and owner-controlled release boundaries.
+- Local Control Center baseline: PowerShell 7 orchestrator + Python tasks; future C#/WPF GUI shell.
+- No local AI model or AI API dependency.
+- First MT5 adapter is read-only; no trading/account-control functions.
+- Structured run reports, provenance manifest, SHA-256, sanitized allowlisted GitHub export.
+- ChatGPT data-export recovery is PAUSED by owner. Do not open, modify, summarize, reclassify or schedule that work unless owner explicitly reactivates it. Existing historical recovery documents remain unchanged.
+
+### Canonical sources
+
+- `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` — full company and architecture decision.
+- `QUANTFORGE_DECISION_REGISTER_FA.md` — stable decision IDs.
+- `PRODUCT_REQUIREMENTS.md` — approved requirements delta for the first prototype.
+- `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` — workforce and authority policy.
+
+### Current implementation status
+
+- Company model: DECIDED / documented in this PR; not an implemented corporate/legal entity.
+- Local Control Center: requirements/architecture only; no new prototype implemented by this change.
+- PowerShell/Python orchestrator: NOT IMPLEMENTED as the new one-click pipeline.
+- MT5 read-only adapter: NOT IMPLEMENTED / NOT VALIDATED.
+- Run manifest/report schema: NOT IMPLEMENTED.
+- GitHub sanitized export workflow: NOT IMPLEMENTED.
+- Arena least-privilege identity: NOT ESTABLISHED.
+- Arena M-0003 implementation mission: NOT STARTED; LOC-0 requirements reconciliation and threat model must be prepared first.
+
+### Next action
+
+Complete LOC-0: reconcile the approved architecture with the existing Local Validation Bridge and product requirements, write the threat model, job/report schemas and acceptance tests, then prepare a bounded M-0003 Arena mission using synthetic fixtures only.
+
+### Continuity
+
+For the next room, read in order:
+1. `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md`
+2. `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`
+3. This Current Session Handoff
+4. `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`
+5. `QUANTFORGE_DECISION_REGISTER_FA.md`
+6. `PRODUCT_REQUIREMENTS.md` §11
+7. `LOCAL_VALIDATION_BRIDGE.md` and the active CISD work-package documents.
+
+Do not infer that this documentation PR has been merged or that any new tests have passed until GitHub and local evidence confirm it.
