@@ -60,6 +60,14 @@ python -m unittest discover -s tools\project-progress -p "test_*.py" -v
 - شاخه فعال توسعه assistant/direct-development است؛ main تا مجوز صریح مالک پروژه محافظت می‌شود.
 - آزمون محلی، انطباق تخصصی، اعتبار تجربی و مجوز انتشار چهار وضعیت متفاوت‌اند.
 
+## مدل عملیاتی شرکت و معماری عملیات محلی
+
+مدل فعال و مصوب شرکت، نقش‌های Taha/Alice/Arena، سه ستون AI Workforce / Local Operations / Knowledge & Evidence و معماری Local Evidence Pipeline در این سند ثبت شده است:
+
+[Company Operating Model & Local Evidence Pipeline](docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) · [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md).
+
+این تصمیم‌ها هنوز به معنی پیاده‌سازی Local Control Center یا MT5 Adapter نیستند. وضعیت اجرایی و اقدام بعدی در Current Session Handoff ثبت می‌شود.
+
 ## معماری و نقشه‌راه مصوب
 
 سند اصلی معماری و نقشه‌راه:
