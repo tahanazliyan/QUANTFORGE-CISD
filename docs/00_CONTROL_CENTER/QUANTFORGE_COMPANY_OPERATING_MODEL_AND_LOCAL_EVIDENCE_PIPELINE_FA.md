@@ -1,7 +1,7 @@
 # QUANTFORGE — مدل عملیاتی شرکت، نیروی کار هوش مصنوعی و معماری عملیات محلی
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: APPROVED BASELINE / ARCHITECTURE DECISIONS
 - Decision date: 2026-11-24
 - Owner: Taha Nazliyan
@@ -181,8 +181,13 @@ Raw sensitive data is not copied into the manifest. A hash does not make sensiti
 - A separate export step selects only allowlisted, sanitized artifacts.
 - Delivery uses a dedicated feature branch and PR; no direct write to protected branches.
 - The public Arena repository must never receive private CISD source, raw MT5 account data, private conversation archives, credentials or unrestricted local reports.
-- Do not assume Arena has an independent GitHub identity; the M-0001 audit observed the owner's admin identity. Resolve least-privilege execution identity before expanding automated write permissions.
-- Owner approval remains required for consequential publication and merge.
+- **Final Arena identity decision (QF-SEC-002):** Arena operates from a dedicated GitHub identity in its own personal fork of `tahanazliyan/QUANTFORGE-ARENA`. This identity receives no upstream collaborator Write, Maintain or Admin permission and no access to the private canonical repository.
+- Arena submits cross-fork PRs to upstream `arena-staging`; Alice independently reviews and merges accepted PRs under QF-GOV-001. Arena has no direct upstream write path and cannot approve or merge its own work.
+- Preserve the upstream `arena-staging` ruleset. Do not merge the existing staging-to-`main` PR #1; `main` is outside the delivery route.
+- The M-0001 audit observed the owner's Admin identity; that identity must not be used as the Arena execution identity. Commit co-author metadata does not establish independent identity.
+- Account provisioning is performed by the owner/authorized operator through GitHub. Credentials, MFA recovery codes, tokens, cookies and private keys must never be shared in ChatGPT or committed to either repository. Only the public username is needed for integration verification.
+- Until the separate account and cross-fork PR flow are verified, Arena mission execution remains blocked. Mission briefs and sanitized synthetic fixtures may be prepared by Alice, but no Arena run is authorized.
+- Alice may merge routine technical PRs after independent review within delegated scope. Owner approval remains required for consequential publication outside the pre-approved allowlist, expanded permissions/security changes, product/capital decisions, strategy/risk semantics and live trading.
 
 ## 6. Delivery roadmap
 
