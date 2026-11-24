@@ -1,0 +1,36 @@
+# QUANTFORGE — Decision Register (Company & Local Operations)
+
+- Document ID: QF-DECISION-REGISTER-001
+- Version: 1.0.0
+- Status: ACTIVE
+- Last updated: 2026-11-24
+
+## Canonical rule
+
+This register is an index of decision IDs, not a duplicate specification. Full rationale and scope live in:
+`QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
+
+| Decision ID | Short title | Status | Canonical source |
+|---|---|---|---|
+| QF-ORG-001 | Three-role company model: Taha / Alice / Arena | DECIDED | Company Operating Model §2 |
+| QF-ORG-002 | AI Workforce / Local Operations / Knowledge & Evidence pillars | DECIDED | Company Operating Model §3 |
+| QF-ORG-003 | Arena as substantial bounded engineering/research executor | DECIDED | Company Operating Model §§2, 7 |
+| QF-ORG-004 | Alice architecture owner and reviewer; no self-approval by Arena | DECIDED | Company Operating Model §§2, 7 |
+| QF-LOC-001 | Windows Local Control Center over existing scripts | DECIDED | Company Operating Model §5 |
+| QF-LOC-002 | Python + PowerShell first; WPF later | DECIDED | Company Operating Model §§5–6 |
+| QF-LOC-003 | No local AI model or AI API dependency | DECIDED | Company Operating Model §§3, 5 |
+| QF-LOC-004 | Initial MT5 integration read-only | DECIDED | Company Operating Model §5.3 |
+| QF-EVD-001 | Structured reports and reproducibility manifest | DECIDED | Company Operating Model §5.4 |
+| QF-EVD-002 | Explicit allowlisted GitHub export through branch/PR | DECIDED | Company Operating Model §5.5 |
+| QF-SEC-001 | Sanitized task-scoped Arena inputs; no secrets/raw exports | DECIDED | Company Operating Model §7 |
+| QF-HIST-001 | ChatGPT export recovery paused; leave artifacts untouched | DECIDED | Company Operating Model §§1, 8 |
+
+## Status semantics
+
+- DECIDED: owner-approved direction or delegated technical baseline.
+- SPECIFIED: all required normative requirements/contracts have been updated.
+- IMPLEMENTED: code or executable workflow exists.
+- VALIDATED: prescribed tests have passed with recorded evidence.
+- SUPERSEDED: replaced by a later decision; retain history.
+
+A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.

@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: ACTIVE
-- Updated: 2026-11-23
+- Updated: 2026-11-24
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -41,7 +41,9 @@
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
-| چشم‌انداز بلندمدت و مدل سازمانی QUANTFORGE | `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 | هدف سازمانی، اصل حرفه‌ای‌ترشدن مستمر و تحقق مرحله‌ای؛ سند راهبردی/غیر-normative |
+| مدل عملیاتی مصوب شرکت، نیروی کار AI و Local Evidence Pipeline | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال مدل سه‌نقشی، سه ستون عملیاتی، معماری Local Control Center و مرزهای Arena/MT5 |
+| فهرست شناسه‌های تصمیم شرکت و عملیات محلی | `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | ایندکس شناسه‌های پایدار تصمیم؛ متن و rationale در سند canonical مدل عملیاتی |
+| چشم‌انداز تاریخی سازمانی QUANTFORGE | `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 | پژوهش تاریخی/غیر-normative؛ در تعارض با مدل عملیاتی جدید، سند مصوب جدیدتر مرجع فعال است |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
 
 اگر برای یک موضوع سند canonical وجود ندارد، پیش از ساخت فایل جدید، پوشه مربوطه و اسناد موجود بررسی می‌شوند. فایل جدید فقط وقتی ایجاد می‌شود که مرز موضوعی و مالکیت اطلاعات روشن باشد.
@@ -221,3 +223,13 @@
 - No target family, typed identity grammar, hash recipe, schema or resolver behavior is approved.
 - Stage 1 remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain OPEN. Stage 2 is IN_PROGRESS.
 - Next: Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.
+
+
+## 14. مدل عملیاتی شرکت و Local Evidence Pipeline — 2026-11-24
+
+- تصمیم‌های مصوب مالک با شناسه‌های `QF-ORG-001..004`, `QF-LOC-001..004`, `QF-EVD-001..002`, `QF-SEC-001` و `QF-HIST-001` در `QUANTFORGE_DECISION_REGISTER_FA.md` فهرست شده‌اند.
+- مرجع canonical rationale و معماری: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
+- نیازمندی‌های محصول مصوب برای prototype در `docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md` §11 افزوده شده‌اند.
+- نقش اجرایی گسترده Arena در `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` ثبت شده؛ این تغییر به معنی دسترسی مستقل، least-privilege identity یا مجوز انتشار نیست.
+- وضعیت اجرا: معماری و نیازمندی DECIDED؛ prototype، manifest schema و MT5 read-only adapter هنوز IMPLEMENTED/VALIDATED نیستند.
+- موضوع ChatGPT Data Export با تصمیم مالک PAUSED است؛ اسناد تاریخی آن تغییر نکرده و نباید بدون درخواست صریح دوباره فعال شود.

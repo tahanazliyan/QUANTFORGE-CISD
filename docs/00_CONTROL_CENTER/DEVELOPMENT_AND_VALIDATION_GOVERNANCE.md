@@ -13,7 +13,7 @@
 
 The primary development workflow is direct, incremental development by ChatGPT in the QUANTFORGE-CISD GitHub repository.
 
-Arena Agent is removed from the critical path for routine specification authoring and implementation. It may be used selectively as an independent reviewer, adversarial auditor, or bounded specialist—not as the default project builder.
+**Superseded on 2026-11-24:** the former reviewer-only/optional Arena operating model is replaced by the approved AI workforce model below. Arena may now execute substantial bounded engineering and research missions; it remains non-authoritative for architecture approval, self-review, canonical promotion and release.
 
 This decision does not authorize merging to main, live trading, broker access, or deployment.
 
@@ -34,12 +34,14 @@ This decision does not authorize merging to main, live trading, broker access, o
 - Supplies missing primary source artifacts or environment-specific broker details when required.
 - Explicitly authorizes any live-trading activation and other consequential account operations.
 
-### Arena Agent — Optional independent reviewer
-- May inspect a bounded commit, specification, schema set, or pull request.
-- Must receive a precise review brief and immutable commit reference.
+### Arena Agent — AI Engineering & Research Employee
+
+Arena is an execution employee for bounded research and engineering missions, not a formally independent reviewer. Arena may implement code, tests, tools and documentation under a written mission brief. Alice reviews its deliverables; Arena must not approve its own work. The connected GitHub identity and permission model must be verified independently; the M-0001 audit observed the owner's admin identity and did not establish a separate least-privilege identity.
+- Receives a written mission brief with exact scope, input allowlist, acceptance criteria, test/evidence requirements and stop conditions.
+- May research, implement, test, document and prepare PRs for bounded work packages.
 - Must report findings with file paths, line references, severity, and reproducible rationale.
-- Has no authority to silently alter accepted strategy semantics or approve its own work.
-- Is not required for routine development if direct repository work and available validation are sufficient.
+- Has no authority to silently alter accepted strategy semantics, approve its own work, merge to protected release branches or authorize live operations.
+- Alice performs technical review; this self-review is not represented as independent third-party approval.
 
 ## 3. Development and validation separation
 
@@ -250,3 +252,18 @@ This document is the first-read entrypoint for every ChatGPT room and every assi
 7. The successor room must begin with the entrypoint BOOT SEQUENCE and verify the live branch HEAD.
 
 The three allowed checkpoint outcomes are `HANDOFF_UPDATED`, `NO_PERSISTENT_CHANGE`, and `UPDATE_BLOCKED`. A successful status may only be reported after the GitHub commit and resulting branch HEAD are verified.
+
+ 
+## 11. AI workforce operating model — approved 2026-11-24
+
+The owner approved the three-role company model and the use of Arena for substantial bounded engineering/research execution. This changes the previous operational assumption that Arena is limited to small documentation experiments; it does **not** transfer technical decision authority or release authority.
+
+- Taha remains Founder, Product Owner and Capital Owner.
+- Alice (ChatGPT) remains CTO/Chief Architect and delegated technical decision authority. Alice defines architecture, decomposes work, writes mission briefs, reviews Arena output and maintains canonical project knowledge.
+- Arena is an execution employee for bounded missions: research, implementation, tests, tools, documentation and evidence production. Arena does not approve its own output, redefine normative strategy semantics without an approved brief, promote to canonical, or authorize release.
+- Arena tasks must have a mission ID, exact repository/branch scope, allowlisted paths, sanitized inputs, acceptance criteria, test/evidence requirements, limitations and stop conditions.
+- All Arena output is untrusted until reviewed. Public Arena artifacts are treated as public; private CISD source, raw MT5 account data, credentials and private conversation exports must not be placed in the public Arena repository.
+- The GitHub identity observed in M-0001 was the owner's admin identity; no separate least-privilege Arena identity was demonstrated. Do not assume independent identity from a co-author trailer. Resolve identity and permissions before expanding automated write access.
+- Owner retains product, capital, broker/account, merge-to-main, production release and live-trading authority.
+
+Canonical operating model: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.

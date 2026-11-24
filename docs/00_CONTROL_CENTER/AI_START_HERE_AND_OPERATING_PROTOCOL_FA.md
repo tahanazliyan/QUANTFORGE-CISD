@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — نقطه ورود هوش مصنوعی و پروتکل عملیاتی پایدار
 
 - Document ID: QF-CISD-AI-BOOT-001
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: ACTIVE / MANDATORY
-- Effective date: 2026-11-23
+- Effective date: 2026-11-24
 - Applies to: every ChatGPT room and every assistant instance working on this repository
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active development branch: `assistant/direct-development`
@@ -27,7 +27,8 @@
 5. Commitهای بعد از HEAD ثبت‌شده در Handoff را بررسی کن و هر تغییر جدید را پیش از ادامه بفهم.
 6. آخرین گزارش محلی و وضعیت اعتبارسنجی را با شواهد واقعی تطبیق بده. برنامه‌ریزی، وجود کد یا Commit به معنی اجرای تست نیست.
 7. سند canonical بسته فعال، Governance و تصمیم‌های مرتبط را بخوان.
-8. فقط پس از این مراحل، توسعه را ادامه بده.
+8. سند مدل عملیاتی شرکت و Decision Register را برای هر کار مرتبط با Arena، Local Control Center یا عملیات محلی بخوان.
+9. فقط پس از این مراحل، توسعه را ادامه بده.
 
 اگر هر سند یا منبعی در دسترس نبود، نبود آن را صریح اعلام کن؛ محتوای آن را حدس نزن و از روی عنوان فایل نتیجه‌گیری نکن.
 
@@ -40,6 +41,15 @@
 - فرضیه، پیشنهاد، تصمیم، پیاده‌سازی و اعتبارسنجی را از هم جدا نگه دار.
 - تمام ادعاهای اجرایی را به Commit، گزارش، تست و دامنه واقعی آن متصل کن.
 - محدودیت ابزار یا نبود شواهد را شفاف بیان کن.
+
+### مدل عملیاتی شرکت و نقش Arena — فعال از 2026-11-24
+
+- مدل مصوب سه‌نقشی: Taha = Founder/CEO/Product & Capital Owner؛ Alice = CTO/Chief Architect/Technical Director؛ Arena = AI Engineering & Research Employee.
+- سه ستون عملیاتی: AI Workforce، Local Operations، Knowledge & Evidence.
+- Arena مجاز است مأموریت‌های مهندسی و پژوهشی قابل‌توجه اما bounded اجرا کند؛ هر مأموریت باید scope، allowlist، ورودی پالایش‌شده، acceptance criteria، evidence و stop condition داشته باشد.
+- Alice مالک معماری، طراحی مأموریت و Review است؛ Arena خروجی خودش را approve نمی‌کند.
+- Arena identity مستقل یا least-privilege فرض نشود؛ ممیزی M-0001 هویت admin مالک را مشاهده کرد.
+- مرجع canonical: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` و `QUANTFORGE_DECISION_REGISTER_FA.md`.
 
 ### اختیارات محفوظ مالک پروژه
 
@@ -65,6 +75,8 @@ QUANTFORGE-CISD/
 |   |   |-- DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md
 |   |   |-- TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md
 |   |   |-- QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md
+|   |   |-- QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md
+|   |   |-- QUANTFORGE_DECISION_REGISTER_FA.md
 |   |   |-- QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md
 |   |
 |   |-- 03_STRATEGY/       [قواعد و تعاریف دامنه‌ای]
@@ -206,6 +218,8 @@ Export کامل ChatGPT و مکالمات خام خصوصی می‌مانند. �
 
 ## 11. مسیرهای مرجع
 
+- Company operating model: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`
+- Decision Register: `QUANTFORGE_DECISION_REGISTER_FA.md`
 - Knowledge Index: `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`
 - Current Handoff: `QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`
 - Handoff Log: `QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md`
@@ -214,3 +228,8 @@ Export کامل ChatGPT و مکالمات خام خصوصی می‌مانند. �
 - Technical Decision Authority: `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`
 
 **قانون نهایی:** هر اتاق جدید باید از این نقطه ورود شروع کند؛ هر پاسخ پروژه باید با کنترل تداوم تمام شود؛ و هر تغییر پایدار باید پیش از اعلام ثبت موفق، در GitHub تأیید شده باشد.
+
+
+## 12. کنترل وضعیت موضوعات متوقف‌شده
+
+اگر مالک موضوعی را PAUSED اعلام کرد، اسناد و وضعیت تاریخی آن بدون درخواست صریح مالک تغییر نکنند. آن موضوع نباید به‌صورت خودکار وارد مأموریت‌ها، برنامه بعدی یا Handoff اجرایی شود؛ فقط وضعیت PAUSED و مسیر canonical آن برای جلوگیری از فعال‌سازی تصادفی حفظ شود.
