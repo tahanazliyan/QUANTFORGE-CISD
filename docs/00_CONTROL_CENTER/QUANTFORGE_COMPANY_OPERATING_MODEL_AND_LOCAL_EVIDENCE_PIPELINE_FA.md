@@ -231,7 +231,7 @@ Create a bounded Arena mission for **LOC-0 / M-0003 — Local Evidence Pipeline 
 1. reconciling this approved architecture with the existing Local Control Center requirements and Local Validation Bridge;
 2. writing explicit acceptance criteria and a threat model;
 3. preparing synthetic fixtures and a narrow allowlist;
-4. defining a safe execution identity and review/delivery path.
+4. defining a safe execution identity, Alice's technical review procedure, and the owner-controlled delivery path; independent third-party review is sought when available but is not assumed.
 
 Do not start MT5 adapter development or GUI implementation before LOC-0 and the synthetic prototype acceptance gates are complete.
 
