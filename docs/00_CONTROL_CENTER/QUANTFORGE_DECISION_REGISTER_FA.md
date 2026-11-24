@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company & Local Operations)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: ACTIVE
 - Last updated: 2026-11-24
 
@@ -25,6 +25,7 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-SEC-001 | Sanitized task-scoped Arena inputs; no secrets/raw exports | DECIDED | Company Operating Model §7 |
 | QF-HIST-001 | ChatGPT export recovery paused; leave artifacts untouched | DECIDED | Company Operating Model §§1, 8 |
 | QF-GOV-001 | Alice delegated technical PR review/merge lifecycle within explicit owner boundaries | DECIDED | Current Session Handoff §14 |
+| QF-SEC-002 | Arena executes only from a dedicated identity's personal fork; upstream staging accepts PRs reviewed/merged by Alice | DECIDED | Company Operating Model §7; Current Session Handoff §16 |
 
 ## Status semantics
 
