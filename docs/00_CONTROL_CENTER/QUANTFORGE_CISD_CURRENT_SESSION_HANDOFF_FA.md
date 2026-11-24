@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.10.0
+- Version: 1.11.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-24
 - Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
@@ -568,3 +568,28 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 - First obtain owner acceptance of the proposed fork-based least-privilege Arena identity route.
 - Then verify the separate identity can operate in its own fork and submit a test PR to upstream staging without upstream write permission; Alice must be able to review/merge it.
 - Only after that gate passes, finalize and launch M-0003 / LOC-0. Until then status is BLOCKED at execution authorization, not at architecture research.
+
+
+---
+
+## 16. 2026-11-24 — Final Arena identity and delivery decision
+
+### Owner decision
+- Taha explicitly accepted Alice's recommended security architecture. This is now the final operating decision, not a pending proposal.
+- Arena execution must use a dedicated, separate GitHub identity controlled for the Arena agent, operating only in its own personal fork of `tahanazliyan/QUANTFORGE-ARENA`.
+- The separate identity receives no collaborator Write, Maintain or Admin access to the upstream Arena repository and no access to `QUANTFORGE-CISD`.
+- Work is delivered from the personal fork through a PR targeting upstream `arena-staging`. Alice independently reviews and merges accepted PRs under QF-GOV-001.
+- No upstream direct pushes by the Arena identity. Do not merge PR #1 from `arena-staging` to the unprotected `main`; `main` remains outside the delivery path.
+- Keep the existing `arena-staging` ruleset. No bypass, weakened controls, or broad permissions.
+
+### Identity provisioning boundary
+- A distinct GitHub account must be created and controlled by the owner/authorized operator through GitHub's normal account process. Alice cannot create or verify a human-owned GitHub account or handle its password, email verification, MFA recovery codes or session tokens.
+- Do not paste credentials, recovery codes, cookies, PATs or SSH private keys into ChatGPT or either repository.
+- The only information needed for the next integration step is the new account's public GitHub username. Then verify the fork owner and test the actual fork-to-upstream PR flow; do not infer identity from commit author/co-author metadata.
+- Until the account and cross-fork workflow are verified, M-0003 execution remains BLOCKED. Mission design and synthetic LOC-0 specification can proceed internally, but Arena is not authorized to execute.
+
+### Operational invariants
+- Public Arena repository and fork contain only sanitized, allowlisted mission inputs and outputs.
+- No private canonical CISD source, raw account/MT5 data, secrets, private conversation exports or local evidence bundles are copied to the public fork.
+- Alice is the only integration reviewer/merger on the canonical Arena staging path; Arena cannot self-approve or merge its own work.
+- PR #1 to `main` remains open/unmerged and is not part of this workflow.
