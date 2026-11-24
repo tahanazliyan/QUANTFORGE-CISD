@@ -225,7 +225,7 @@
 - Next: Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.
 
 
-## 10. مدل عملیاتی شرکت و Local Evidence Pipeline — 2026-11-24
+## 14. مدل عملیاتی شرکت و Local Evidence Pipeline — 2026-11-24
 
 - تصمیم‌های مصوب مالک با شناسه‌های `QF-ORG-001..004`, `QF-LOC-001..004`, `QF-EVD-001..002`, `QF-SEC-001` و `QF-HIST-001` در `QUANTFORGE_DECISION_REGISTER_FA.md` فهرست شده‌اند.
 - مرجع canonical rationale و معماری: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
