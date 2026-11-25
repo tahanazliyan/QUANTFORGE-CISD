@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.14.0
+- Version: 1.15.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — LOC-0 exit review and LOC-1 implementation planning»
@@ -10,6 +10,7 @@
 - Active branch: `assistant/direct-development`
 - Historical initial HEAD for the previous continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4`.
 - Fresh remote branch HEAD at the start of the current LOC-1 planning continuation: `2d9da56eebb303cbd650a0e504cb50de94917b7d` (verified from GitHub branch ref).
+- Canonical branch HEAD after LOC-1 planning PR #11 merged: `d84f51f9cc6304024a0d433a44f270909cdb24f7` (verified from GitHub branch ref).
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
@@ -760,3 +761,20 @@ Resolve and verify the dedicated Arena identity/fork delivery gate. In parallel,
 
 ### Next action
 Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, deterministic synthetic fixtures, generic LOC contract helper and Python tests. Commit task bytes before the registry pin commit. Then implement the PowerShell 7 supervisor and Windows integration tests. Do not claim VALIDATED until the user-local Windows run evidence is reviewed.
+
+
+---
+
+## 22. 2026-11-25 — LOC-1 planning PR #11 merge verification
+
+- PR #11: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/11
+- Title: docs(loc): close LOC-0 exit review and define LOC-1 plan.
+- PR state: CLOSED / MERGED.
+- PR head: 297ab00ea1fb5b1d2c9580fe44c4005c01f7f3c2.
+- Merged at: 2026-11-25T07:47:28Z.
+- Merge commit: d84f51f9cc6304024a0d433a44f270909cdb24f7.
+- Immediately after merge, assistant/direct-development pointed to the merge commit; compare returned identical (0 ahead / 0 behind).
+- Five files changed: LOC-0 specification, new LOC-1 implementation plan, Decision Register, Knowledge Index and Current Session Handoff.
+- Documentation-only PR. No LOC-1 executable code, PowerShell runner, Windows integration, or synthetic end-to-end execution was included or claimed.
+- No CI checks were configured; no automated tests were claimed for this PR.
+- Next work is LOC1-A/LOC1-B implementation in a dedicated feature branch, following the two-commit script pinning sequence.
