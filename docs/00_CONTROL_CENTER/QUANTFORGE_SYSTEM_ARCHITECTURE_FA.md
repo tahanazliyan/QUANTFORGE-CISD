@@ -1,10 +1,10 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
-- Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.0 — APPROVED BASELINE
+- Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.1 — APPROVED BASELINE
 - Technical authority: Alice (delegated CTO / Chief Architect)
 - Product, capital, account and release authority: Taha (Product Owner)
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -40,7 +40,7 @@ This architecture may decide technical structure within the approved product bou
 
 | Concern | Canonical owner | This document's role |
 |---|---|---|
-| Product identity, outcomes, scope and approved product decisions | Product Master v0.2.0 | Derives technical structure; does not redefine product intent |
+| Product identity, outcomes, scope and approved product decisions | Product Master v0.2.1 | Derives technical structure; does not redefine product intent |
 | Stable product/company decisions | Decision Register and the relevant rationale document | Records technical architecture decisions separately |
 | Company roles and local operating model | Company Operating Model v1.1.0 | Preserves role and authority boundaries |
 | CISD market semantics | CISD Strategy Specification and RP decision/contracts | Treats the current strategy document as DRAFT / NOT APPROVED |
@@ -962,7 +962,7 @@ The architecture follows the existing CISD and LOC workstreams. It does not crea
 ### 17.1 Current implementation reality
 
 At this architecture baseline:
-- Product Master: v0.2.0 APPROVED BASELINE.
+- Product Master: v0.2.1 APPROVED BASELINE.
 - Engineering architecture/roadmap: existing canonical baseline remains active.
 - LOC-0: SPECIFIED; documentation exit gates AC-001/AC-002 reviewed.
 - LOC-1: SPECIFIED / NOT IMPLEMENTED / NOT EXECUTED.
@@ -999,7 +999,7 @@ A deferred decision is not an invitation for a developer to choose an undocument
 
 | ID | Acceptance criterion | Verification |
 |---|---|---|
-| SA-AC-001 | Architecture derives from Product Master v0.2.0 and preserves QF-PROD-001..005 | Cross-document traceability review |
+| SA-AC-001 | Architecture derives from Product Master v0.2.1 and preserves QF-PROD-001..005 | Cross-document traceability review |
 | SA-AC-002 | Local-first Desktop-first deployment is explicit; cloud runtime is not required | Deployment and dependency review |
 | SA-AC-003 | Modular Monolith boundaries and dependency direction are explicit | Component/dependency review |
 | SA-AC-004 | L0–L8 mapping remains consistent with Engineering Architecture & Roadmap | Layer mapping review |
@@ -1040,7 +1040,7 @@ The architecture baseline is ready for technical review when:
 
 ## 21. References
 
-1. `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.0.
+1. `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.1.
 2. `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`.
 3. `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` v1.1.0.
 4. `QUANTFORGE_DECISION_REGISTER_FA.md` v1.5.0.
@@ -1061,3 +1061,4 @@ The architecture baseline is ready for technical review when:
 |---|---|---|
 | 0.1.0 | 2026-11-25 | Initial System Architecture baseline derived from Product Master v0.2.0; defines local-first modular monolith, L0–L8 mapping, data/evidence flow, LOC and MT5 boundaries, security and failure model. |
 | 0.1.1 | 2026-11-25 | Record six delegated technical architecture decisions QF-ARCH-001..006 as the explicit technical baseline. |
+| 0.1.2 | 2026-11-25 | Align Product Master references and acceptance traceability to Product Master v0.2.1; no architecture decision changed. |
