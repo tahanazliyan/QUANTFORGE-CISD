@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.28.4
+- Version: 1.28.5
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Arena Three-Session Build Program»
 - Expected successor: next QUANTFORGE continuation room
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest remote HEAD freshly verified after Arena privacy verification Handoff PR #25 merge: `c280defa833605f453f47a8d1631709a4016866d` (2026-11-25).
+- Latest remote HEAD freshly verified after final PR #25 merge-SHA correction Handoff PR #26 merge: `75782c1599ae9604a0c0752f3c69b3c44ae716a8` (2026-11-25).
 - Historical initial HEAD for the previous continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4`.
 - Fresh remote branch HEAD at the start of the current LOC-1 planning continuation: `2d9da56eebb303cbd650a0e504cb50de94917b7d` (verified from GitHub branch ref).
 - Canonical branch HEAD after LOC-1 planning PR #11 merged: `d84f51f9cc6304024a0d433a44f270909cdb24f7` (verified from GitHub branch ref).
@@ -1054,3 +1054,17 @@ Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, determ
 - PR #25 changed only the Current Session Handoff. The final merge SHA above supersedes any pre-merge predicted SHA shown in an earlier PR metadata snapshot.
 - Documentation-only. No runtime tests claimed. No product implementation, schema, validation, release, MT5 or trading authorization changed.
 - This Handoff update advances the document to v1.28.4 and records the exact canonical source HEAD used by the Arena Authority Pack.
+
+
+---
+
+## 28. 2026-11-25 — Final PR #25 merge-SHA correction PR #26
+
+- PR #26: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/26
+- Title: `docs(handoff): record final PR 25 merge SHA`.
+- PR state: CLOSED / MERGED.
+- Feature branch: `docs/record-pr25-merge-result`.
+- PR head: `94b73482cff4274be6374e679cf0444f50a205a3`.
+- Final squash merge commit returned by GitHub: `75782c1599ae9604a0c0752f3c69b3c44ae716a8`.
+- PR changed only this Handoff. Documentation-only; no runtime tests claimed.
+- The Handoff now records the authoritative final merge result for PR #25 and the verified source HEAD after PR #26.
