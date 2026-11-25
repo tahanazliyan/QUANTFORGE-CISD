@@ -1,7 +1,7 @@
-# QUANTFORGE — Decision Register (Company & Local Operations)
+# QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: ACTIVE
 - Last updated: 2026-11-25
 
@@ -49,6 +49,13 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-PROD-003 | Multi-strategy portfolio research and portfolio allocation are excluded from initial scope | DECIDED | Product Master Specification §14 |
 | QF-PROD-004 | Operator autonomy is staged and human-controlled; LIVE remains disabled and unauthorized by default | DECIDED | Product Master Specification §14 |
 | QF-PROD-005 | Initial users are Founder / authorized internal operators; no external customer or multi-tenant commitment | DECIDED | Product Master Specification §14 |
+| QF-ARCH-001 | Initial system style is Local-first Modular Monolith with explicit ports-and-adapters boundaries | DECIDED | System Architecture §3.4 |
+| QF-ARCH-002 | PowerShell 7 orchestrates local jobs; Python owns deterministic data/research/validation tasks; MQL5 owns MT5 integration; WPF is deferred | DECIDED | System Architecture §3.4 |
+| QF-ARCH-003 | Initial persistence uses versioned filesystem artifacts/manifests; database adoption requires measured justification | DECIDED | System Architecture §3.4 |
+| QF-ARCH-004 | Use typed in-process interfaces and versioned JSON/structured arguments across process boundaries; no local HTTP service required initially | DECIDED | System Architecture §3.4 |
+| QF-ARCH-005 | Local Control Center is an allowlisted orchestrator/presentation layer and reuses existing domain validators | DECIDED | System Architecture §3.4 |
+| QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
+
 
 ## Version History
 
@@ -56,3 +63,4 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 |---|---|---|
 | 1.4.0 | 2026-11-25 | Prior active decision register baseline. |
 | 1.5.0 | 2026-11-25 | Register five Product Owner-approved initial-scope product decisions (QF-PROD-001..005); clarify canonical rationale ownership. |
+| 1.6.0 | 2026-11-25 | Register six delegated technical architecture decisions (QF-ARCH-001..006) and identify the System Architecture as canonical technical rationale. |
