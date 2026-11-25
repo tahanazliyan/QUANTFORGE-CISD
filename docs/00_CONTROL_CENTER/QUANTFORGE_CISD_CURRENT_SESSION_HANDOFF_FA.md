@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.12.0
+- Version: 1.13.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «ادامه تحقیق استراتژی CISD (8)»
@@ -652,7 +652,7 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 
 ### Current LOC-0 state
 - Company operating model/product direction: DECIDED.
-- LOC-0 specification and acceptance contract: authored in this continuation package; pending PR review/merge.
+- LOC-0 specification and acceptance contract: merged to canonical via PR #8; specification is SPECIFIED, executable implementation is not started.
 - Threat model, job registry, manifest/report contracts and acceptance tests: specified; not implemented as executable runner code.
 - LOC-1 executable prototype: NOT STARTED.
 - Synthetic fixture validation: NOT EXECUTED.
@@ -660,8 +660,40 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 - Arena M-0003: BLOCKED pending dedicated identity and verified fork-to-upstream PR delivery.
 
 ### Next action
-1. Alice completes the LOC-0 specification/governance PR, reviews the full diff and merges only if all checks pass.
-2. After canonical merge, LOC-0 is the source for the next implementation package.
-3. Verify the dedicated Arena identity, personal fork, absence of upstream write permission and a real cross-fork test PR. Do not launch M-0003 before evidence.
-4. Begin LOC-1 only after LOC-0 contract acceptance; synthetic fixtures only.
-5. Keep ChatGPT Data Export PAUSED and untouched.
+1. Verify the dedicated Arena identity, personal fork, absence of upstream write permission and a real cross-fork test PR. Do not launch M-0003 before evidence.
+2. Begin LOC-1 planning from the merged LOC-0 contract; executable prototype remains not started and synthetic fixtures only.
+3. Before Arena executes any mission, confirm the exact mission allowlist, fork-to-upstream PR base and current security controls.
+4. Keep ChatGPT Data Export PAUSED and untouched.
+
+
+---
+
+## 19. 2026-11-25 — LOC-0 specification PR #8 merged and canonical Handoff synchronization
+
+### PR and merge verification
+- Repository: tahanazliyan/QUANTFORGE-CISD.
+- PR #8: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/8
+- Title: docs(loc-0): define local evidence pipeline specification and acceptance.
+- PR state: CLOSED; merged=true; merged_at 2026-11-25T07:18:36Z.
+- PR head: d64ab212cd099150773ba8c508bea58247e762b2.
+- Merge commit: e0e1439ea61ff6bed47126e91eff2362d5e0c82d.
+- Verified target branch assistant/direct-development points to the merge commit immediately after merge; compare against that commit returned identical (0 ahead / 0 behind).
+
+### Canonical deliverables merged
+- docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md — LOC-0 traceability, threat model, trust boundaries, Job Registry/allowlist, JSON manifest contract, Markdown report contract, status derivation, acceptance criteria and synthetic fixtures.
+- Product Requirements clarified to PowerShell 7 + Python first, WPF later; architecture direction is approved and detailed execution remains gated.
+- Governance aligned with QF-GOV-001; legacy routine-owner-click wording and obsolete Arena-as-optional-reviewer proposal superseded.
+- Decision Register, Knowledge Index, Company Operating Model, Current Session Handoff and Session Handoff Log synchronized.
+
+### Status after merge
+- LOC-0 documentation/specification: SPECIFIED / MERGED.
+- LOC-0 executable schemas and tests: NOT IMPLEMENTED / NOT EXECUTED.
+- LOC-1 PowerShell/Python prototype: NOT STARTED.
+- Synthetic fixture execution: NOT EXECUTED.
+- Arena M-0003 execution: BLOCKED pending dedicated identity and verified fork-to-upstream PR path.
+- Arena PR #1 from arena-staging to main remains OPEN and must not be merged.
+- No MT5 integration, WPF, broker/account access, arbitrary shell execution, GitHub export automation or live trading is authorized by this merge.
+- No CI checks are configured for this PR; no tests or Windows/MT5 validation are claimed.
+
+### Next step
+Resolve and verify the dedicated Arena identity/fork delivery gate. In parallel, Alice may prepare the LOC-1 implementation plan and test design against the merged LOC-0 contract, without starting execution until the security and acceptance gates are satisfied.

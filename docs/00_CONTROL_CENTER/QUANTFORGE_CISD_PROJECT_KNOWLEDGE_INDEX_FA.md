@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.4.0
+- Version: 1.5.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -240,7 +240,7 @@
 - Architecture: QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md §§5–9.
 - Product requirements: docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md; architecture direction APPROVED, detailed contract IN PROGRESS.
 - Existing implementation boundary: docs/08_VALIDATION/LOCAL_VALIDATION_BRIDGE.md and tools/local-validation/README_FA.md. These remain the domain-validation adapters for their documented tasks.
-- LOC-0 normative specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
-- LOC-0 covers traceability, threat model/trust boundaries, job registry/allowlist, JSON manifest, Markdown report, status derivation, acceptance tests and synthetic fixtures.
+- LOC-0 normative specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md; PR #8 merged at e0e1439ea61ff6bed47126e91eff2362d5e0c82d.
+- LOC-0 specification: SPECIFIED / MERGED. Executable schemas/tests and synthetic fixture execution remain NOT IMPLEMENTED / NOT EXECUTED.
 - Arena M-0003 remains BLOCKED until a dedicated identity and real fork-to-upstream PR route are verified.
 - No LOC prototype, MT5 adapter, WPF GUI, broker access or live trading is implemented by this checkpoint.
