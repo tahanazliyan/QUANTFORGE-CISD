@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.23.0
+- Version: 1.24.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Product Master Specification»
@@ -118,10 +118,28 @@
 - File Catalog updated to v0.4.0; canonical ownership now reflects Product Master and Product Decision Register responsibilities. The 131-file count remains the historical PR #13 snapshot.
 - Architecture implications are explicit in Product Master §14.1: local Windows desktop operating model, no cloud runtime dependency, no portfolio allocation, explicit mode/authorization boundaries, read-only initial MT5 and no LIVE authorization.
 - Product approval does not approve CISD strategy semantics, change LOC-1 implementation status, authorize broker/account access, change release eligibility or grant live-trading authority.
-- Pull request: [#18 — docs(product): promote Product Master to approved baseline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/18), OPEN at this checkpoint.
+- Pull request: [#18 — docs(product): promote Product Master to approved baseline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/18), CLOSED / MERGED.
 - PR #18 starts from verified base HEAD `dd74354988abd05ecca4e295a0c584e54fd99425`; it updates five canonical documentation files.
 - Documentation-only change. GitHub read-back and cross-document consistency review completed; no executable tests are applicable or claimed.
 - Next authorized work: derive `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` from Product Master v0.2.0, preserving all five decisions and existing governance/security/strategy constraints. Do not begin architecture from the superseded draft.
+
+---
+
+## 0G. Merge verification — Product Master approved baseline — 2026-11-25
+
+- PR #18: [docs(product): promote Product Master to approved baseline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/18).
+- GitHub verified: CLOSED / MERGED at `2026-11-25T09:14:54Z`.
+- Squash merge commit: `a8bab4eacef93217e840f936d454f372448e870c`.
+- Verified canonical read-back on `assistant/direct-development`:
+  - Product Master v0.2.0 — APPROVED BASELINE.
+  - Decision Register v1.5.0 — QF-PROD-001..005 all DECIDED.
+  - Knowledge Index v2.0.0.
+  - File Catalog v0.4.0.
+  - Current Session Handoff v1.23.0 before this synchronization.
+- PR #18 changed five documentation files. No executable code or strategy/schema semantics changed.
+- No executable tests were applicable or claimed; PR review and GitHub read-back/cross-document checks completed.
+- This Handoff synchronization starts from verified merge commit `a8bab4eacef93217e840f936d454f372448e870c`; version advances to 1.24.0.
+- Next authorized work: create and review `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` derived from Product Master v0.2.0. Preserve QF-PROD-001..005, read-only initial MT5, no local AI runtime dependency, no Hermes, no portfolio allocation, no external tenancy and no LIVE authorization.
 
 ---
 
