@@ -15,7 +15,7 @@ The primary development workflow is direct, incremental development by ChatGPT i
 
 **Superseded on 2026-11-24:** the former reviewer-only/optional Arena operating model is replaced by the approved AI workforce model below. Arena may now execute substantial bounded engineering and research missions; it remains non-authoritative for architecture approval, self-review, canonical promotion and release.
 
-This decision does not authorize merging to main, live trading, broker access, or deployment.
+This decision does not authorize merge to main, live trading, broker access, or deployment.
 
 ## 2. Responsibilities
 
@@ -30,7 +30,7 @@ This decision does not authorize merging to main, live trading, broker access, o
 - Never claim a test or compilation succeeded unless its output was actually observed.
 
 ### Project owner
-- Owns product objectives, financial risk appetite, capital allocation, live deployment authorization, and merging to main. Routine technical and strategy-semantic choices are delegated to ChatGPT under `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`.
+- Owns product objectives, financial risk appetite, capital allocation, live deployment authorization, and release/merge-to-main authority. Routine technical PR lifecycle management on approved development/integration branches is delegated to Alice under QF-GOV-001.
 - Supplies missing primary source artifacts or environment-specific broker details when required.
 - Explicitly authorizes any live-trading activation and other consequential account operations.
 
@@ -63,8 +63,9 @@ Self-review is not represented as independent third-party approval.
 - Group related changes into one coherent commit at the next local-validation checkpoint; avoid micro-commits while a bounded package is still being developed. Do not combine unrelated workstreams.
 - Never overwrite an existing file without fetching its current content and blob SHA first.
 - Never run concurrent writes to the same file.
-- Use Pull Requests for proposed integration into main.
-- Do not merge without explicit project-owner authorization.
+- Use feature branches and Pull Requests for bounded technical changes to approved integration branches.
+- Alice may merge eligible technical PRs after independent review within delegated scope, without a routine owner click.
+- Merge to main, production release and deployment remain owner-controlled unless separately and explicitly delegated.
 - The existing arena/mission-1-foundation branch is retained as the historical handoff branch; it is not the active development branch.
 
 ## 5. Delivery sequence
@@ -127,19 +128,19 @@ Critical risk, order lifecycle, position reconciliation, and financial arithmeti
 
 ## 8. Decision record
 
-**Proposed decision:** Use ChatGPT as the primary direct development and repository-maintenance lead; use Arena Agent only as an optional independent reviewer or bounded specialist.
+**Historical proposal — SUPERSEDED 2026-11-24:** Use ChatGPT as primary development lead and Arena only as optional reviewer/specialist. The approved current model is the three-role AI workforce in §11, with Arena as bounded execution employee and Alice as architecture owner/reviewer.
 
 **Rationale:** Reduces handoff overhead, preserves continuity across the accumulated CISD design work, and enables incremental repository changes under a single coherent architecture process.
 
-**Rejected alternative:** Making Arena Agent the default builder for all specifications and implementation. This adds a handoff layer and can introduce interpretation drift when the source material is distributed across prior project work.
+**Current control:** Arena may execute substantial bounded engineering/research missions under a written brief; Alice independently reviews its output. Arena may not approve itself or promote directly to canonical.
 
-**Safety constraint:** The development lead cannot self-authorize live deployment or merge protected release changes.
+**Safety constraint:** Alice's delegated technical merge authority applies only within approved scope and existing GitHub controls; it never authorizes live deployment, capital exposure, broker access, or merge to main.
 
 ## 9. Delegated technical decision authority
 
-The project owner has delegated technical and strategy-design decision authority to ChatGPT. ChatGPT is responsible for researching, selecting, documenting and maintaining the best-supported CISD semantics and technical architecture without requiring the owner to adjudicate specialist details.
+The project owner has delegated technical and strategy-design decision authority and eligible technical PR lifecycle management to ChatGPT/Alice. ChatGPT is responsible for researching, selecting, documenting and maintaining the best-supported CISD semantics and technical architecture without requiring the owner to adjudicate specialist details.
 
-This delegation supersedes any earlier wording in this document that could be read as requiring owner approval for each individual technical or strategy-semantic decision. It does not authorize live trading, capital exposure, production release or merging to main.
+This delegation supersedes earlier wording requiring owner approval for every routine technical decision. It does not authorize live trading, capital exposure, production release, or merge to main.
 
 The controlling policy is:
 - `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`
@@ -278,3 +279,20 @@ Alice must not request a routine owner click for an otherwise eligible technical
 Explicit owner decision remains required before: changing normative strategy semantics or risk rules; authorizing live trading, broker/account access or financial actions; expanding permissions or weakening security boundaries; changing product/capital commitments; merging to `main` or releasing/deploying to production where not already explicitly delegated; or taking any consequential action outside the approved technical scope.
 
 If GitHub permissions, rulesets, required approvals/checks, merge conflicts, or tool limitations prevent Alice from completing the merge, Alice must report the exact blocker and the minimum owner action required. A successful merge claim requires GitHub confirmation and verification of the resulting target branch HEAD. A handoff claim requires the canonical Handoff update itself to be committed and its resulting branch HEAD verified.
+
+
+## 15. Alice delegated technical PR lifecycle — QF-GOV-001 (owner-approved 2026-11-25)
+
+This section controls eligible technical PRs and supersedes conflicting historical wording in §§1–9 and the former proposal language in §8.
+
+- Alice inspects the live PR, complete diff, changed files, requirements traceability, security, tests, acceptance evidence and mergeability.
+- Alice requests changes or rejects/closes a PR when findings are unresolved, scope is unclear or evidence is insufficient.
+- When all gates pass, Alice merges directly using a repository-permitted method and expected PR head SHA; no routine owner click is requested.
+- Alice verifies merged PR metadata and target branch ref, then synchronizes canonical Handoff and related records.
+- No branch protection, required review/check, ruleset, permission boundary or security control may be bypassed.
+- No force push, destructive history rewrite, self-approval, secret publication or Arena self-approval.
+- Delegation covers approved technical integration branches and the Arena arena-staging route. It excludes main, production release, deployment and all owner-reserved boundaries.
+- Owner decision remains required for strategy semantics/risk rules, live trading, broker/account access, financial actions, permission expansion/security weakening, and material product/capital decisions.
+- If GitHub or a policy gate blocks merge, report the exact blocker and minimum required owner action.
+
+Canonical authority: QF-GOV-001 in QUANTFORGE_DECISION_REGISTER_FA.md and Current Session Handoff §17.

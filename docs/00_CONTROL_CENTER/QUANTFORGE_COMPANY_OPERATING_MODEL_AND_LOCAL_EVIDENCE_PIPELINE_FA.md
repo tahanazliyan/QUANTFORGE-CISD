@@ -232,14 +232,19 @@ As of approval:
 
 ## 9. Immediate next action
 
-Create a bounded Arena mission for **LOC-0 / M-0003 — Local Evidence Pipeline Prototype** only after:
+Prepare the LOC-0 specification and acceptance contract internally under Alice's technical ownership. Create/launch the bounded Arena mission M-0003 — Local Evidence Pipeline Prototype only after:
 1. reconciling this approved architecture with the existing Local Control Center requirements and Local Validation Bridge;
 2. writing explicit acceptance criteria and a threat model;
 3. preparing synthetic fixtures and a narrow allowlist;
-4. defining a safe execution identity, Alice's technical review procedure, and the owner-controlled delivery path; independent third-party review is sought when available but is not assumed.
+4. verifying the dedicated Arena identity, personal fork, absence of upstream write permission, and a real cross-fork PR to arena-staging; Alice's technical review/merge procedure follows QF-GOV-001.
 
 Do not start MT5 adapter development or GUI implementation before LOC-0 and the synthetic prototype acceptance gates are complete.
 
 ## 10. Change control
 
 Any change to company roles, authority boundaries, MT5 read/write scope, job execution trust model, evidence publication rules or live-operation restrictions requires a versioned decision update and corresponding governance review. Preserve prior decisions as superseded records; do not silently erase them.
+
+
+## 11. Delegated technical PR lifecycle — QF-GOV-001
+
+The owner delegated routine eligible technical PR lifecycle management to Alice. Alice independently reviews, requests corrections or rejects unsuitable work, merges eligible PRs without a routine owner click, and verifies the resulting branch ref. This does not authorize bypassing branch protection, self-approval, force-push, merge to main, live trading, broker/account access, security-boundary expansion or other owner-reserved actions. See DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md §15 and Current Session Handoff §17.
