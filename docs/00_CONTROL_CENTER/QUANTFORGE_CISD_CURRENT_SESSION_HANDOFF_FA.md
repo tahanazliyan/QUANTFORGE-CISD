@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.17.0
+- Version: 1.18.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — File Catalog post-merge completion»
@@ -14,6 +14,7 @@
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest verified `assistant/direct-development` HEAD after PR #13 merge: `65b1325fabf99686c63444dca2c943956d6dfaa9` (merge commit; PR #13 is CLOSED / MERGED).
+- Latest verified `assistant/direct-development` HEAD after Catalog completion PR #14 merge: `f53a014d5316778c6daa3a19584bba4ea1f1a947` (squash merge; PR #14 is CLOSED / MERGED).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
@@ -58,6 +59,20 @@
 - PR #14 state at this Handoff update: OPEN / NOT MERGED; base `assistant/direct-development` at `65b1325fabf99686c63444dca2c943956d6dfaa9`; reviewed candidate head before this Handoff-only commit: `e8bf6ec8cb4e8d662e5123f15328e1c0fd35acc4`.
 - Catalog completion review: exact physical groups reconciled; no missing/unlisted paths; snapshot count and self-entry corrected; documentation-only scope.
 - Next action: complete independent review of PR #14 and merge only if repository rules permit; then refresh branch HEAD and synchronize this Handoff with the actual merge commit.
+
+## 0C. تکمیل و Merge ممیزی File Catalog — 2026-11-25
+
+- Completion PR #14: [docs(catalog): complete post-merge inventory and continuity audit](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/14).
+- GitHub state verified: CLOSED / MERGED; merge method: squash.
+- PR #14 head before merge: `1520f2bb46160b70604ef97af602e2ccbc2df4e0`.
+- Merge commit and then-current `assistant/direct-development` HEAD: `f53a014d5316778c6daa3a19584bba4ea1f1a947`.
+- Canonical Catalog: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`, version 0.2.0, blob `2e3134c56e79663688961e5c35d4a5a248d7f496`.
+- Knowledge Index: version 1.8.0, blob `070bf3d8cc024c4200a329f25ba0844fffff1d37`.
+- Current Handoff before this synchronization: version 1.17.0; updated here to 1.18.0.
+- Inventory baseline remains the immutable PR #13 merge snapshot: commit `65b1325fabf99686c63444dca2c943956d6dfaa9`; tree SHA `2edae204e93abf8516b02f11864d103f85364b7f`; 131 tracked files, 13 directory entries, 144 total entries.
+- PR #14 changed documentation only. No executable tests were applicable or claimed; no strategy, schema, implementation, progress Gate or trading authorization changed.
+- The File Catalog topic is complete for the current repository snapshot. Its future-path proposals remain non-binding and must be promoted only through their own reviewed specifications/decisions.
+- Next architectural document package, if authorized: Product Master Specification and System Architecture; keep these distinct from the Catalog and preserve existing canonical ownership.
 
 ## 1. هدف و مرجعیت
 
