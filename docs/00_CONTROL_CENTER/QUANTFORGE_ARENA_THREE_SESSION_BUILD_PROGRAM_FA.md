@@ -1,7 +1,7 @@
 # QUANTFORGE — Arena Three-Session Build Program
 
 - Document ID: QF-ARENA-BUILD-PROGRAM-001
-- Version: 1.0.1
+- Version: 1.0.2
 - Status: OWNER-APPROVED EXECUTION PROGRAM / PRECONDITIONS OPEN
 - Date: 2026-11-25
 - Product authority: Taha (Product Owner)
@@ -204,3 +204,29 @@ No other completion wording may imply that the entire QUANTFORGE target architec
 - Until an independent execution identity is established, the owner-connected Agent workflow must be treated as operating with owner-level OAuth authority. Mission instructions must prohibit repository settings, collaborator, ruleset, secret, canonical-repository, and merge operations; all changes must remain feature-branch/PR scoped. The protected staging branch and current Ruleset settings must be freshly checked before M-0003.
 - **Precondition status:** repository confidentiality SATISFIED; execution identity/least-privilege verification OPEN; exact branch-protection revalidation OPEN.
 - This status update does not authorize broader access, canonical promotion, live trading, or any change to strategy approval gates.
+
+
+---
+
+## 12. Owner financial objective and execution priority — 2026-11-25
+
+The Product Owner has reaffirmed that the purpose of QUANTFORGE is to build a rigorous, independently validated research and trading-system development capability that may support improved financial outcomes, a future prop-firm evaluation, and—only if achieved—real withdrawals. This is an objective, not a profitability guarantee or a claim that the current strategy has an established edge.
+
+### 12.1 Priority sequence
+1. Complete the bounded QUANTFORGE local research/validation MVP under the existing three-session program (M-0003, M-0004, M-0005).
+2. Separately finalize and approve strategy semantics before treating any strategy as executable.
+3. Implement a reproducible backtesting and validation workflow, including realistic costs, out-of-sample evaluation, walk-forward analysis, robustness checks and forward testing as applicable.
+4. Consider a prop-firm evaluation only after predefined evidence-based readiness criteria are met; passing and withdrawals are uncertain and are not promised.
+5. Reinvest only actually received, withdrawable proceeds into optional tool upgrades (including GitHub Pro, ChatGPT Pro and Arena paid capabilities), subject to the owner's financial circumstances.
+
+### 12.2 Financial constraints and tool policy
+- The Product Owner has explicitly declined GitHub Pro and other paid upgrades for now due to current financial constraints.
+- Keep the Arena and Canonical repositories Private. Do not make either repository public to obtain free-tier features.
+- Do not purchase subscriptions, change repository visibility, weaken security controls or bypass mandatory governance gates to accelerate delivery.
+- Use currently available free capabilities and permitted read-only preparation where possible. Any blocked write-enabled mission remains BLOCKED until its mandatory controls are genuinely satisfied.
+
+### 12.3 Strategy and risk boundary
+- No system may be described as profitable, prop-ready or withdrawal-capable without reproducible evidence.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED until the formal strategy approval process is completed.
+- No live trading, broker/account access or order execution is authorized by this objective.
+- The three-session budget is for a local research/validation MVP; it is not a guarantee of completing or validating a profitable trading strategy within three sessions.
