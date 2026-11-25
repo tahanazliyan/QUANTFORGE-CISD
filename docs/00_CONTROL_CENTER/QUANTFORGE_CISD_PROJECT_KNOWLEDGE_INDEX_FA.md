@@ -238,7 +238,7 @@
 ## 15. Local Control Center — LOC-0 specification checkpoint — 2026-11-25
 
 - Architecture: QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md §§5–9.
-- Product requirements: docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md; architecture direction APPROVED, detailed contract IN PROGRESS.
+- Product requirements: docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md; architecture direction APPROVED, LOC-0 contract SPECIFIED / MERGED; LOC-1 implementation NOT STARTED.
 - Existing implementation boundary: docs/08_VALIDATION/LOCAL_VALIDATION_BRIDGE.md and tools/local-validation/README_FA.md. These remain the domain-validation adapters for their documented tasks.
 - LOC-0 normative specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md; PR #8 merged at e0e1439ea61ff6bed47126e91eff2362d5e0c82d.
 - LOC-0 specification: SPECIFIED / MERGED. Executable schemas/tests and synthetic fixture execution remain NOT IMPLEMENTED / NOT EXECUTED.
