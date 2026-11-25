@@ -12,7 +12,7 @@
 - Normative relationship: subordinate to owner authority and active governance; upstream input to the future System Architecture
 - Approval rule: Product Owner explicitly approved the five initial-scope product decisions in §14 on 2026-11-25; this version records the approved product baseline. Changes to owner-reserved decisions remain subject to explicit owner approval
 
- > **Document status notice:** Product Owner approved the five initial-scope product decisions recorded in §14 on 2026-11-25. This document is the approved product baseline for subsequent System Architecture work. It does not approve CISD strategy semantics, implementation, validation, release, broker/account access or live trading. The approved internal-product scope does not constitute a customer-facing commercial commitment.
+> **Document status notice:** Product Owner approved the five initial-scope product decisions recorded in §14 on 2026-11-25. This document is the approved product baseline for subsequent System Architecture work. It does not approve CISD strategy semantics, implementation, validation, release, broker/account access or live trading. The approved internal-product scope does not constitute a customer-facing commercial commitment.
 
 ---
 
