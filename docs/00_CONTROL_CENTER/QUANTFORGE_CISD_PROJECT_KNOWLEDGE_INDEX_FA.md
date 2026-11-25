@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.5.0
+- Version: 2.6.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -324,3 +324,15 @@
 - The authenticated GitHub identity is `tahanazliyan` with effective Admin permission. No independent least-privilege Arena Agent identity has been verified; do not infer one from a co-author trailer.
 - Exact branch protection and ruleset state must be re-fetched before M-0003. No agent may change repository settings, collaborators, rulesets, secrets, canonical repository state, or merge PRs.
 - M-0003 is not yet authorized to start until the mission package and source manifest are committed and the live baseline/access checks pass.
+
+
+## 23. Arena Authority Pack and M-0003 mission package — 2026-11-25
+
+- `QUANTFORGE-ARENA` is now verified Private; `QUANTFORGE-CISD` remains Private.
+- Arena PR #6 merged the 17-document pinned Authority Pack, source manifest, Arena Build Master Instructions, Work Package Registry and M-0003 mission brief/acceptance/state.
+- Arena PR #7 synchronized README and Current State after PR #6 merge.
+- Arena staging HEAD after PR #7: `4964e89c3d5a5c3d1a816ad4dabc95d48a88536d`.
+- The Authority Pack is pinned to canonical source commit `8dbab2b2c57125deeb71281dedfaf77d458ec1dc`; all 17 target file blob SHA-1 values were verified against source.
+- M-0003 Agent execution remains NOT STARTED. M-0003 is ready for start-of-mission preflight, not yet verified as executing.
+- Remaining preflight: fresh branch-protection/Ruleset check, actual Agent identity/permission check, and canonical source HEAD comparison.
+- No runtime tests or product implementation are claimed by the Authority Pack setup.
