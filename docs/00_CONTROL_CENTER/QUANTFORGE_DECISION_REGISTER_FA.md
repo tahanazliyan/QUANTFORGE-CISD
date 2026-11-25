@@ -1,14 +1,13 @@
 # QUANTFORGE — Decision Register (Company & Local Operations)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.4.0
+- Version: 1.5.0
 - Status: ACTIVE
 - Last updated: 2026-11-25
 
 ## Canonical rule
 
-This register is an index of decision IDs, not a duplicate specification. Full rationale and scope live in:
-`QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
+This register is an index of decision IDs, not a duplicate specification. Full rationale and scope live in their respective canonical sources: the Company Operating Model for company/operations decisions and the Product Master Specification for product decisions.
 
 | Decision ID | Short title | Status | Canonical source |
 |---|---|---|---|
@@ -29,6 +28,8 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 
 ## Status semantics
 
+Product decision records QF-PROD-001 through QF-PROD-005 were explicitly approved by the Product Owner on 2026-11-25 and are reflected in Product Master Specification v0.2.0.
+
 - DECIDED: owner-approved direction or delegated technical baseline.
 - SPECIFIED: all required normative requirements/contracts have been updated.
 - IMPLEMENTED: code or executable workflow exists.
@@ -43,3 +44,15 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-LOC-007 | LOC-1 uses the existing isolated schema Python environment and jsonschema dependency; no global-Python fallback or automatic installation | DECIDED | LOC-1 Implementation Plan §3.2 |
 | QF-LOC-008 | LOC-1 process launch is PowerShell 7 supervised, fixed-interpreter, structured-argument and no-shell; only exact registry entries execute | DECIDED | LOC-1 Implementation Plan §3.3 |
 | QF-LOC-009 | Registry script pins use script_source_commit plus exact SHA-256; the pin commit follows the script commit to avoid self-referential commit identity | DECIDED | LOC-1 Implementation Plan §4 |
+| QF-PROD-001 | QUANTFORGE initial product is internal and proprietary; commercialization is out of scope | DECIDED | Product Master Specification §14 |
+| QF-PROD-002 | Product delivery is Desktop-first and Local-first; hosted/cloud runtime dependency is deferred | DECIDED | Product Master Specification §14 |
+| QF-PROD-003 | Multi-strategy portfolio research and portfolio allocation are excluded from initial scope | DECIDED | Product Master Specification §14 |
+| QF-PROD-004 | Operator autonomy is staged and human-controlled; LIVE remains disabled and unauthorized by default | DECIDED | Product Master Specification §14 |
+| QF-PROD-005 | Initial users are Founder / authorized internal operators; no external customer or multi-tenant commitment | DECIDED | Product Master Specification §14 |
+
+## Version History
+
+| Version | Date | Change |
+|---|---|---|
+| 1.4.0 | 2026-11-25 | Prior active decision register baseline. |
+| 1.5.0 | 2026-11-25 | Register five Product Owner-approved initial-scope product decisions (QF-PROD-001..005); clarify canonical rationale ownership. |

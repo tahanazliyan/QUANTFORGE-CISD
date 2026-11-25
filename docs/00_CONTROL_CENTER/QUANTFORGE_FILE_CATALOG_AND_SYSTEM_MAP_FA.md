@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.3.0
+- Version: 0.4.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -685,8 +685,8 @@ LOC-1 می‌تواند پیش از کامل‌شدن EA ساخته شود، ز�
 | نقشه دانش و deduplication | `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` | سایر indexها |
 | وضعیت فعلی و next action | `QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | پاسخ اتاق، README |
 | تاریخچه انتقال | `QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | Handoff جاری |
-| تصمیم‌های پایدار | `QUANTFORGE_DECISION_REGISTER_FA.md` + سند rationale canonical | Handoff، Catalog |
-| تعریف محصول، outcomes و scope | `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | System Architecture، Catalog، Handoff |
+| تصمیم‌های پایدار | `QUANTFORGE_DECISION_REGISTER_FA.md` + سند rationale canonical؛ تصمیم‌های محصول QF-PROD در Product Master | Handoff، Catalog |
+| تعریف محصول، outcomes و scope | `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | System Architecture، Catalog، Handoff، Decision Register |
 | معماری کلان/roadmap | `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | Product Master، System Architecture، Catalog |
 | مدل عملیاتی/LOC | `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | LOC requirements/plan |
 | قواعد CISD | `docs/03_STRATEGY/` و تصمیم‌های RP مربوط | requirements، code، report |
@@ -884,6 +884,7 @@ acceptance_criteria:
 | 0.1.0 | 2026-11-25 | ایجاد baseline اولیه بر اساس tree پیش از افزودن Catalog؛ 130 فایل و 14 خانواده معنایی. |
 | 0.2.0 | 2026-11-25 | ممیزی پس از Merge PR #13؛ snapshot به Merge Commit `65b1325fabf99686c63444dca2c943956d6dfaa9` ارتقا یافت؛ موجودی 131 فایل/13 پوشه/144 entry شد و خود Catalog نیز به inventory افزوده شد. |
 | 0.3.0 | 2026-11-25 | ثبت Product Master Specification به‌عنوان سند canonical جدید در خانواده F01 و ماتریس مالکیت؛ baseline شمارش 131 فایل همچنان snapshot تاریخی PR #13 است و این نسخه آن را بازنویسی نمی‌کند. |
+| 0.4.0 | 2026-11-25 | ثبت وضعیت APPROVED BASELINE برای Product Master v0.2.0 و مالکیت تصمیم‌های محصول QF-PROD-001..005؛ baseline شمارش 131 فایل همچنان snapshot تاریخی PR #13 است. |
 
 ---
 

@@ -1,8 +1,8 @@
 # QUANTFORGE — Product Master Specification
 
 - Document ID: QF-PRODUCT-MASTER-001
-- Version: 0.1.1
-- Status: DRAFT / READY FOR OWNER PRODUCT REVIEW
+- Version: 0.2.0
+- Status: APPROVED BASELINE
 - Created: 2026-11-25
 - Product owner and final authority: Taha Nazliyan
 - Technical owner: Alice (CTO / Chief Architect)
@@ -10,9 +10,9 @@
 - Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`
 - Scope: product definition, value proposition, users, capabilities, lifecycle, product boundaries and acceptance
 - Normative relationship: subordinate to owner authority and active governance; upstream input to the future System Architecture
-- Approval rule: this document does not become an owner-approved product baseline until explicitly approved by the product owner
+- Approval rule: Product Owner explicitly approved the five initial-scope product decisions in §14 on 2026-11-25; this version records the approved product baseline. Changes to owner-reserved decisions remain subject to explicit owner approval
 
-> **Document status notice:** This is the first consolidated product-level specification. It formalizes the existing approved company/operating constraints and proposes a coherent product definition. Product vision, commercial packaging, customer-facing commitments and any expansion beyond the approved baseline remain subject to explicit owner approval. This document is not an architecture implementation plan, strategy approval, validation report, release authorization or trading authorization.
+> **Document status notice:** Product Owner approved the five initial-scope product decisions recorded in §14 on 2026-11-25. This document is the approved product baseline for subsequent System Architecture work. It does not approve CISD strategy semantics, implementation, validation, release, broker/account access or live trading. The approved internal-product scope does not constitute a customer-facing commercial commitment.
 
 ---
 
@@ -472,7 +472,7 @@ LOC-0/LOC-1 and the CISD RP roadmap are execution workstreams that contribute to
 
 ## 13. Product Acceptance and Definition of Done
 
-The Product Master is ready for owner approval when:
+The Product Master acceptance criteria are:
 1. product identity, mission, target outcomes and scope are explicit;
 2. approved company roles and authority limits are represented accurately;
 3. capability groups and their boundaries are defined without claiming nonexistent implementation;
@@ -502,19 +502,28 @@ The Product Master is ready for owner approval when:
 
 ---
 
-## 14. Open Product Decisions Requiring Owner Direction
+## 14. Owner-Approved Initial Product Decisions — 2026-11-25
 
-The following are intentionally not decided by this document:
+The Product Owner explicitly approved all five decisions below on 2026-11-25. They define the initial product baseline and are normative for System Architecture derivation.
 
-| Decision ID | Open question | Non-binding recommendation for owner review | Why owner decision is required |
-|---|---|---|---|
-| OPD-001 | Is QUANTFORGE intended to remain an internal proprietary platform, or may it later become a commercial product for external users? | Begin as an internal proprietary platform; defer commercialization until the internal workflow is proven | Changes licensing, tenancy, security, support and product packaging |
-| OPD-002 | What is the long-term product delivery model: desktop-only, internal platform, hosted service, or a staged combination? | Desktop-first, local-first delivery; consider hosted components only when a demonstrated need and threat model justify them | Changes distribution, infrastructure and operational obligations |
-| OPD-003 | Should multi-strategy portfolio research become a committed product capability, or remain a separately governed future candidate? | Keep portfolio/multi-strategy allocation outside the committed initial scope; preserve extension points only | Changes capital/risk and portfolio requirements |
-| OPD-004 | What level of operator autonomy is acceptable beyond read-only and non-live workflows? | Stage autonomy: read-only first, then signal-only, Shadow and Paper; no live order authority by default | Changes human approval, risk and execution boundaries |
-| OPD-005 | What is the intended external-user/customer profile, if any? | Founder/operator as the initial user; no external customer commitments in the current baseline | Required before customer-facing commitments or service-level targets |
+| Decision ID | Approved decision | Scope and interpretation |
+|---|---|---|
+| QF-PROD-001 | QUANTFORGE begins as an internal, proprietary platform | Commercialization, external licensing and customer-facing commitments are not in the initial product scope; any later transition requires a separate owner decision |
+| QF-PROD-002 | Product delivery is Desktop-first and Local-first | The initial operator experience and core workflows are local on Windows; hosted/cloud components are deferred unless a demonstrated need, threat model and explicit owner decision justify them |
+| QF-PROD-003 | Multi-strategy portfolio research and portfolio allocation are excluded from the initial scope | Initial research focuses on a strategy at a time; preserve clean extension boundaries, but do not implement portfolio allocation as part of the initial baseline |
+| QF-PROD-004 | Operator autonomy is staged and human-controlled | Progression begins with read-only, then may advance through signal-only, Shadow and Paper after their gates; LIVE order authority is not granted and remains disabled by default |
+| QF-PROD-005 | The initial user is the Founder / authorized internal operator | No external customer profile, multi-tenant model, subscription or external service commitment is included in the initial baseline |
 
-These recommendations are proposals for owner review, not decisions. No answer is inferred from the existence of technical proposals. Until the owner decides otherwise, the safe default is an owner-controlled internal platform.
+### 14.1 Consequences for System Architecture
+
+1. Prefer a local Windows desktop operating model and local evidence storage; do not introduce cloud infrastructure as a required runtime dependency.
+2. Treat external integrations as explicit adapters with bounded permissions and replaceable interfaces.
+3. Do not introduce portfolio aggregation, capital allocation across strategies or multi-tenant/customer isolation into the initial architecture.
+4. Model operating modes and authorization boundaries explicitly; read-only is the initial MT5 access boundary.
+5. Keep LIVE execution outside the initial authorized operating scope. Any future consideration requires separate product, risk, security and owner authorization.
+6. Preserve extension points where inexpensive and non-disruptive, but do not build deferred capabilities speculatively.
+
+These decisions are approved initial-scope constraints, not claims that the corresponding capabilities have been implemented or validated.
 
 ---
 
@@ -566,3 +575,4 @@ This document does not supersede specialized requirements, schemas, strategy rul
 |---|---|---|
 | 0.1.0 | 2026-11-25 | Initial consolidated Product Master draft; separates approved operating constraints from owner-reserved product decisions and establishes the baseline for subsequent System Architecture. |
 | 0.1.1 | 2026-11-25 | Clarify PAPER-mode fail-closed wording and add non-binding recommendations for the five owner-reserved product decisions. No owner decision is inferred. |
+| 0.2.0 | 2026-11-25 | Product Owner approved all five initial-scope decisions; record QF-PROD-001..005, convert §14 recommendations into normative decisions, add architecture consequences and promote document to APPROVED BASELINE. |
