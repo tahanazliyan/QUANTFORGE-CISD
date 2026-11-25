@@ -1,13 +1,14 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.27.0
+- Version: 1.28.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
-- Current ChatGPT room: «QUANTFORGE — Product Master Specification»
+- Current ChatGPT room: «QUANTFORGE — Arena Three-Session Build Program»
 - Expected successor: next QUANTFORGE continuation room
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
+- Latest remote HEAD freshly verified for this handoff update: `491435bdcf152d579775c02b211c000c0cf079a9` (2026-11-25; System Architecture merge synchronization).
 - Historical initial HEAD for the previous continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4`.
 - Fresh remote branch HEAD at the start of the current LOC-1 planning continuation: `2d9da56eebb303cbd650a0e504cb50de94917b7d` (verified from GitHub branch ref).
 - Canonical branch HEAD after LOC-1 planning PR #11 merged: `d84f51f9cc6304024a0d433a44f270909cdb24f7` (verified from GitHub branch ref).
@@ -935,3 +936,55 @@ Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, determ
 - Documentation-only PR. No LOC-1 executable code, PowerShell runner, Windows integration, or synthetic end-to-end execution was included or claimed.
 - No CI checks were configured; no automated tests were claimed for this PR.
 - Next work is LOC1-A/LOC1-B implementation in a dedicated feature branch, following the two-commit script pinning sequence.
+
+
+---
+
+## 23. 2026-11-25 — Arena three-session build program approved
+
+### 23.1 Canonical decision and current baseline
+
+- New canonical program: `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md`, v1.0.0.
+- Decision Register advanced to v1.7.0; QF-ARENA-001..005 record the Arena execution model, privacy/access preconditions, three-session cap, MVP scope and evidence-based readiness.
+- Product Master v0.2.1 and System Architecture v0.1.3 remain unchanged and authoritative.
+- Canonical source branch: `assistant/direct-development`.
+- Verified source HEAD at preparation: `491435bdcf152d579775c02b211c000c0cf079a9`.
+
+### 23.2 Verified Arena repository facts
+
+- Repository: `tahanazliyan/QUANTFORGE-ARENA`.
+- Visibility: PUBLIC at the time of inspection; do not transfer private authority documents or proprietary specifications into it.
+- Default branch: `arena-staging`.
+- Verified staging HEAD: `b85b72db91faecbcc052f3d849455070a880ade5`.
+- M-0001 and M-0002 are completed bootstrap/governance missions. M-0002 established the latest-report protocol; it did not implement the QUANTFORGE product.
+- PR #5 post-merge bookkeeping is CLOSED / MERGED; merge commit and verified staging HEAD above.
+- The public Arena repository's existing governance says it is non-canonical and that private canonical sources must not be copied into a public workspace.
+- A separate least-privilege Arena GitHub identity has not been demonstrated in the inspected handoff. Verify the actual identity and permission before granting write access.
+
+### 23.3 Owner-approved three-session plan
+
+- Hard budget: exactly three substantial Arena implementation sessions, M-0003 through M-0005.
+- M-0003: secure intake, full baseline audit, requirements-to-code mapping, dependency-ordered blueprint, repository/build foundation and first unambiguous vertical slice.
+- M-0004: highest-priority deterministic core, canonical-contract reuse, validation workflows, fixtures and automated tests.
+- M-0005: local integration, packaging, regression, hardening, traceability and final technical audit.
+- One cohesive PR per Arena session; immutable reports/evidence under each mission directory; latest-report pointer updated only after immutable evidence and final delivery identifiers exist.
+- Three sessions target a locally usable research/validation MVP. They do not guarantee completion of all future L0–L8 capabilities.
+- If readiness criteria are not met by M-0005, report PARTIAL / NOT READY or BLOCKED; do not waive requirements or claim completion.
+
+### 23.4 Mandatory scope and safety boundaries
+
+- Before transferring the Authority Pack, make `QUANTFORGE-ARENA` Private or create a separate Private execution repository and verify the metadata. `QUANTFORGE-CISD` remains Private.
+- Verify Arena's actual GitHub identity and least-privilege write access; never share credentials or grant Admin/Maintain to the execution agent.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED. Do not invent or implement unresolved strategy semantics.
+- MT5 remains read-only; LIVE remains disabled and unauthorized.
+- No broker/account access, order/trade API, AI API, local AI runtime, Hermes, portfolio allocation or multi-tenancy.
+- Arena remains non-canonical. Any promotion to the private product repository must be exact, allowlisted, independently reviewed and delivered by PR.
+- No implementation, tests, validation, release eligibility or trading authority changed by this documentation update.
+
+### 23.5 Next actions
+
+1. Complete the private-repository decision for Arena and verify GitHub visibility.
+2. Verify the actual Arena Agent identity and minimum required permission.
+3. Prepare a versioned, hash-identified Authority Pack from the current canonical source HEAD.
+4. Authorize M-0003 only after steps 1–3 pass.
+5. After each mission, independently verify PR, commit, test evidence, report and new branch HEAD before starting the next session.

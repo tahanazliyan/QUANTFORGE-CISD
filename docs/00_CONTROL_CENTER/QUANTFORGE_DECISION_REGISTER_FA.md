@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.6.0
+- Version: 1.7.0
 - Status: ACTIVE
 - Last updated: 2026-11-25
 
@@ -55,6 +55,11 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARCH-004 | Use typed in-process interfaces and versioned JSON/structured arguments across process boundaries; no local HTTP service required initially | DECIDED | System Architecture §3.4 |
 | QF-ARCH-005 | Local Control Center is an allowlisted orchestrator/presentation layer and reuses existing domain validators | DECIDED | System Architecture §3.4 |
 | QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
+| QF-ARENA-001 | Arena is a delegated, non-canonical implementation workspace; canonical specifications and release authority remain in the private product repository | DECIDED | Arena Three-Session Build Program §§1–2, 7 |
+| QF-ARENA-002 | Confidential authority documents may be transferred to Arena only after its execution repository is verified Private and access is least-privilege | DECIDED | Arena Three-Session Build Program §3 |
+| QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | DECIDED | Arena Three-Session Build Program §4, §7 |
+| QF-ARENA-004 | Three-session target is a locally usable research/validation MVP; unresolved strategy semantics, MT5 write access and LIVE trading remain unauthorized | DECIDED | Arena Three-Session Build Program §§5–6 |
+| QF-ARENA-005 | Readiness requires reproducible evidence and independent review; if criteria are unmet after M-0005, report PARTIAL / NOT READY rather than waive gates | DECIDED | Arena Three-Session Build Program §§5, 9 |
 
 
 ## Version History

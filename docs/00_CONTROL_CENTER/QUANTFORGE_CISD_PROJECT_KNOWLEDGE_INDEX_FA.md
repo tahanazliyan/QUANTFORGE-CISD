@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.3.0
+- Version: 2.4.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -302,3 +302,15 @@
 - Existing L0–L8 layer model, CISD/LOC workstreams, canonical schemas, validation tools and authority boundaries are preserved.
 - Initial MT5 access remains read-only; no local AI runtime/API dependency; Hermes excluded; no portfolio allocation or external tenancy in initial scope; LIVE remains disabled and unauthorized.
 - The architecture document defines target design only. No implementation, test execution, validation status, progress Gate or trading authorization is changed.
+
+
+## 21. Arena three-session build program — 2026-11-25
+
+- Canonical execution plan: `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md`, version 1.0.0.
+- The owner approved a maximum of three substantial Arena implementation sessions: M-0003, M-0004 and M-0005. M-0001 and M-0002 are completed bootstrap/governance missions and are not reused.
+- The target is a locally usable research/validation MVP with reproducible build/run/test evidence, not a claim that every L0–L8 future capability or live-trading system can be completed in three sessions.
+- `QUANTFORGE-ARENA` was verified Public at program preparation. Do not transfer private Product Master, System Architecture, proprietary strategy or private source materials until the Arena execution repository is verified Private. `QUANTFORGE-CISD` must remain Private.
+- Arena Agent identity and effective least-privilege permission must be verified before write-enabled execution; a co-author trailer is not proof of a separate identity.
+- Product Master v0.2.1 and System Architecture v0.1.3 remain unchanged and authoritative. CISD Strategy Specification remains DRAFT / NOT APPROVED; initial MT5 integration remains read-only; LIVE remains disabled and unauthorized; no local AI/API or Hermes dependency is permitted.
+- Every session delivers one PR, immutable mission evidence and a handoff. Arena does not self-approve or self-merge. Alice independently reviews and any canonical promotion is explicit and allowlisted.
+- Final outcome after M-0005 must be `MVP_READY_FOR_INDEPENDENT_ACCEPTANCE`, `PARTIAL_NOT_READY` or `BLOCKED`. No gate may be waived to satisfy the three-session budget.

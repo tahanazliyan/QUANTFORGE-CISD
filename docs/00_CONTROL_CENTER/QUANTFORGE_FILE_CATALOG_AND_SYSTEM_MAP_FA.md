@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.5.2
+- Version: 0.5.3
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -441,6 +441,7 @@ Explicit Owner Authorization (live path remains closed by default)
 |---|---|---|---|
 | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.2.1 | تعریف محصول، کاربران/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL BASELINE v0.1.3 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.2.1؛ مکمل Engineering Architecture و مرجع canonical معماری فنی هدف |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md` | EXISTS / OWNER-APPROVED EXECUTION PROGRAM v1.0.0 / PRECONDITIONS OPEN | برنامه اجرایی سه‌جلسه‌ای Arena، مرزهای امنیتی، M-0003..M-0005، تعریف MVP قابل استفاده و معیارهای پذیرش | مشتق از Product Master v0.2.1 و System Architecture v0.1.3؛ اجرای انتقال اسناد تا Private شدن مخزن Arena و تأیید دسترسی کم‌اختیار ممنوع است |
 | همین سند: `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | IN_PROGRESS در زمان ایجاد / سپس EXISTS | inventory، path ownership، family mapping، status، dependencies، planned file register و lifecycle | باید با tree واقعی و Knowledge Index همگام شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARCHITECTURE_DECISION_LOG.md` | PROPOSED / DEFERRED | فقط در صورت اثبات نیاز به تجمیع معماری؛ در حال حاضر Decision Register و سندهای canonical موجود را duplicate نکند | ایجاد فقط پس از audit ساختار تصمیم‌های فعلی |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_RELEASE_GOVERNANCE.md` | PROPOSED | release criteria، artifact signing، promotion، rollback و owner authorization | فقط اگر DEVELOPMENT_AND_VALIDATION_GOVERNANCE پوشش کافی ندهد |
