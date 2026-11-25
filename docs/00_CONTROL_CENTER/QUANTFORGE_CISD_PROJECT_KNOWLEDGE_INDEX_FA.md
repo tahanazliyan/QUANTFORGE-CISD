@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.8.0
+- Version: 1.9.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -28,6 +28,7 @@
 | نوع اطلاعات | محل canonical | قاعده ثبت |
 |---|---|---|
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
+| تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی DRAFT / READY FOR OWNER PRODUCT REVIEW؛ تصمیم‌های محصول محفوظ مالک باید صریحاً تأیید شوند |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
 | گردش‌کار توسعه، تست، commit و Gateها | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | فرایندهای عملیاتی پایدار |
 | تعریف استراتژی و قواعد بازار | `docs/03_STRATEGY/` | هر قاعده در سند دامنه‌ای خودش؛ از تکرار در handoff پرهیز شود |
@@ -266,3 +267,16 @@
 - Future paths remain non-binding until a separately reviewed implementation/specification change establishes their authority.
 - The CISD Strategy Specification remains DRAFT / NOT APPROVED; LOC-1 remains a plan and is not executable implementation.
 - No progress-model Gate or validation percentage changes as a result of this documentation audit.
+
+
+## 18. Product Master Specification — initial canonical draft — 2026-11-25
+
+- Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`, version 0.1.0.
+- Status: DRAFT / READY FOR OWNER PRODUCT REVIEW; it is not yet an owner-approved product baseline.
+- Ownership: product identity, outcomes, scope and reserved business/product decisions belong to the Product Master; company roles and Local Evidence decisions remain owned by the approved Company Operating Model.
+- The Product Master defines four cooperating capability groups—Research Engine, Data & Evidence Foundation, Validation & Quantitative Evaluation, and Platform Integration & Controlled Operations—plus the Control Center and cross-cutting Governance & Knowledge.
+- CISD remains the initial strategy domain. Its Strategy Specification remains DRAFT / NOT APPROVED and is not promoted by this document.
+- Initial MT5 access remains read-only; no AI model/API is a local runtime dependency; Hermes remains excluded; LIVE remains default-closed and owner-authorized only.
+- Five owner-reserved product decisions are explicitly left open: internal vs commercial product, delivery model, portfolio scope, operator autonomy, and external customer profile.
+- Future System Architecture must derive its components, interfaces and deployment boundaries from the Product Master after owner review/approval; it must not silently decide the open product questions.
+- No implementation, executable tests, strategy semantics, progress Gate, validation status or trading authority changed in this documentation package.
