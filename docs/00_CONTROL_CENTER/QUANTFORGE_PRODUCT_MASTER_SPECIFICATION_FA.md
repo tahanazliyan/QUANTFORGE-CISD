@@ -1,7 +1,7 @@
 # QUANTFORGE — Product Master Specification
 
 - Document ID: QF-PRODUCT-MASTER-001
-- Version: 0.2.0
+- Version: 0.2.1
 - Status: APPROVED BASELINE
 - Created: 2026-11-25
 - Product owner and final authority: Taha Nazliyan
@@ -9,10 +9,10 @@
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`
 - Scope: product definition, value proposition, users, capabilities, lifecycle, product boundaries and acceptance
-- Normative relationship: subordinate to owner authority and active governance; upstream input to the future System Architecture
+- Normative relationship: subordinate to owner authority and active governance; upstream product authority for the canonical System Architecture
 - Approval rule: Product Owner explicitly approved the five initial-scope product decisions in §14 on 2026-11-25; this version records the approved product baseline. Changes to owner-reserved decisions remain subject to explicit owner approval
 
-> **Document status notice:** Product Owner approved the five initial-scope product decisions recorded in §14 on 2026-11-25. This document is the approved product baseline for subsequent System Architecture work. It does not approve CISD strategy semantics, implementation, validation, release, broker/account access or live trading. The approved internal-product scope does not constitute a customer-facing commercial commitment.
+> **Document status notice:** Product Owner approved the five initial-scope product decisions recorded in §14 on 2026-11-25. This document is the approved product baseline and remains the product-level authority for the canonical System Architecture. It does not approve CISD strategy semantics, implementation, validation, release, broker/account access or live trading. The approved internal-product scope does not constitute a customer-facing commercial commitment.
 
 ---
 
@@ -481,7 +481,7 @@ The Product Master acceptance criteria are:
 6. data/evidence, security, AI-independence and fail-closed principles are explicit;
 7. product-level requirements do not contradict active governance, Company Operating Model, Product Requirements, Strategy Specification or Engineering Roadmap;
 8. unresolved business/product decisions are listed rather than silently decided;
-9. the future System Architecture can derive components and interfaces from this document without changing its product intent.
+9. the canonical System Architecture derives components and interfaces from this document without changing its approved product intent.
 
 ### 13.1 Product-level acceptance criteria
 
@@ -538,7 +538,7 @@ These decisions are approved initial-scope constraints, not claims that the corr
 | CISD trading semantics | `docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md` | Initial strategy domain; remains DRAFT / NOT APPROVED |
 | Decisions and their rationale | Decision Register and referenced canonical decision documents | Product Master records implications, not duplicate rationale |
 | File inventory and physical/semantic map | `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | Navigation and file lifecycle only |
-| System architecture | Future `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | Must derive from this Product Master after review/approval |
+| System architecture | `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | Technical architecture derived from this approved Product Master; must preserve QF-PROD-001..005 and must not claim implementation |
 | Current operational state and next action | Current Session Handoff | Snapshot only; not a product specification |
 
 This document does not supersede specialized requirements, schemas, strategy rules, governance or evidence contracts.
@@ -576,3 +576,4 @@ This document does not supersede specialized requirements, schemas, strategy rul
 | 0.1.0 | 2026-11-25 | Initial consolidated Product Master draft; separates approved operating constraints from owner-reserved product decisions and establishes the baseline for subsequent System Architecture. |
 | 0.1.1 | 2026-11-25 | Clarify PAPER-mode fail-closed wording and add non-binding recommendations for the five owner-reserved product decisions. No owner decision is inferred. |
 | 0.2.0 | 2026-11-25 | Product Owner approved all five initial-scope decisions; record QF-PROD-001..005, convert §14 recommendations into normative decisions, add architecture consequences and promote document to APPROVED BASELINE. |
+| 0.2.1 | 2026-11-25 | Update canonical relationship to the created System Architecture; clarify that Product Master remains the product-level authority and architecture is its technical derivation. No product scope decision changed. |
