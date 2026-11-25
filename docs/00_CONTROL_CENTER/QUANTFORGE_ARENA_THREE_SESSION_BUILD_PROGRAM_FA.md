@@ -1,7 +1,7 @@
 # QUANTFORGE — Arena Three-Session Build Program
 
 - Document ID: QF-ARENA-BUILD-PROGRAM-001
-- Version: 1.0.0
+- Version: 1.0.1
 - Status: OWNER-APPROVED EXECUTION PROGRAM / PRECONDITIONS OPEN
 - Date: 2026-11-25
 - Product authority: Taha (Product Owner)
@@ -189,3 +189,18 @@ No other completion wording may imply that the entire QUANTFORGE target architec
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-11-25 | Establish owner-approved three-session Arena build program, confidentiality/access preconditions, bounded local MVP definition, M-0003..M-0005 sequence, delivery controls and explicit non-authorizations. |
+
+
+---
+
+## 11. Post-approval repository security verification — 2026-11-25
+
+- The owner reported that `QUANTFORGE-ARENA` had been changed to Private.
+- GitHub repository metadata was independently re-fetched and confirmed `visibility: private`, `default_branch: arena-staging`, and `archived: false`.
+- `QUANTFORGE-CISD` was also re-fetched and remains `visibility: private`.
+- Arena staging branch name was confirmed to exist. The last verified staging HEAD at this check was `b85b72db91faecbcc052f3d849455070a880ade5`; re-fetch exact HEAD again at M-0003 start.
+- Authenticated GitHub identity is `tahanazliyan` (user id `156947853`) and the connected identity has effective repository permission `admin`. This is the owner identity, not proof of a separate Arena Agent identity.
+- No separate least-privilege Arena execution identity has been demonstrated. Do not invent one, share credentials, or assume the co-author trailer `arena-agent` is an authenticated GitHub principal.
+- Until an independent execution identity is established, the owner-connected Agent workflow must be treated as operating with owner-level OAuth authority. Mission instructions must prohibit repository settings, collaborator, ruleset, secret, canonical-repository, and merge operations; all changes must remain feature-branch/PR scoped. The protected staging branch and current Ruleset settings must be freshly checked before M-0003.
+- **Precondition status:** repository confidentiality SATISFIED; execution identity/least-privilege verification OPEN; exact branch-protection revalidation OPEN.
+- This status update does not authorize broader access, canonical promotion, live trading, or any change to strategy approval gates.

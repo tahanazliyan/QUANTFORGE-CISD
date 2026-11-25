@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.7.0
+- Version: 1.8.0
 - Status: ACTIVE
 - Last updated: 2026-11-25
 
@@ -69,3 +69,10 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.4.0 | 2026-11-25 | Prior active decision register baseline. |
 | 1.5.0 | 2026-11-25 | Register five Product Owner-approved initial-scope product decisions (QF-PROD-001..005); clarify canonical rationale ownership. |
 | 1.6.0 | 2026-11-25 | Register six delegated technical architecture decisions (QF-ARCH-001..006) and identify the System Architecture as canonical technical rationale. |
+
+
+## QF-ARENA-006 — Arena execution repository made private
+
+**Status:** VERIFIED / IMPLEMENTED  
+**Decision:** `QUANTFORGE-ARENA` may receive the versioned confidential Authority Pack only after GitHub metadata confirms Private visibility. On 2026-11-25, GitHub metadata independently confirmed `QUANTFORGE-ARENA` is Private and `QUANTFORGE-CISD` remains Private. This resolves the repository-visibility precondition only; it does not establish a separate least-privilege Arena Agent identity or verify current branch rules.  
+**Evidence:** GitHub repository metadata for `tahanazliyan/QUANTFORGE-ARENA` and `tahanazliyan/QUANTFORGE-CISD`, checked 2026-11-25.  

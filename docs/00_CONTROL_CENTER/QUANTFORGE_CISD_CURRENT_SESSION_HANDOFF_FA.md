@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.28.1
+- Version: 1.28.2
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Arena Three-Session Build Program»
@@ -1004,5 +1004,21 @@ Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, determ
 - Five documentation files changed: new Arena Three-Session Build Program v1.0.0; Decision Register v1.7.0; Knowledge Index v2.4.0; File Catalog v0.5.3; Current Session Handoff v1.28.0 (this post-merge synchronization advances it to v1.28.1).
 - PR diff and changed-file list were inspected; no unresolved review threads were present. PR was documentation-only. No runtime tests are claimed or required by this documentation change.
 - No Product Master or System Architecture content changed. No implementation, validation, progress Gate, release eligibility, broker/account access or trading authorization changed.
-- Critical precondition remains OPEN: `QUANTFORGE-ARENA` was verified Public. Do not transfer private authority documents until the execution repository is verified Private and Arena Agent identity/least-privilege access are verified.
+- Repository confidentiality precondition is now SATISFIED: GitHub metadata re-fetched 2026-11-25 confirms `QUANTFORGE-ARENA` is Private and `QUANTFORGE-CISD` remains Private. The separate least-privilege Arena Agent identity and live branch-protection revalidation remain OPEN.
 - The three-session build program is approved as a time-boxed attempt to produce a local research/validation MVP, not as a guarantee of completing all future L0–L8 or live-trading capabilities.
+
+
+---
+
+## 25. 2026-11-25 — Arena repository privacy change verified
+
+- Owner confirmed the Arena repository was changed to Private.
+- Fresh GitHub metadata check confirms `tahanazliyan/QUANTFORGE-ARENA` has `visibility=private`, default branch `arena-staging`, and is not archived.
+- Fresh GitHub metadata check confirms `tahanazliyan/QUANTFORGE-CISD` remains Private.
+- `arena-staging` branch exists. Last verified branch-tip commit remains `b85b72db91faecbcc052f3d849455070a880ade5`; M-0003 must re-fetch exact branch HEAD before any write.
+- Authenticated GitHub user is `tahanazliyan` (ID `156947853`), effective repository permission `admin`. No independent Arena Agent identity or least-privilege permission was demonstrated.
+- Do not assume `arena-agent` co-author trailer is a separate identity. Treat the owner-connected Agent workflow as owner-level authority and restrict it to mission-scoped feature-branch/PR work. It must not change repository settings, collaborators, rulesets, secrets, canonical repositories, or merge PRs.
+- Branch protection was last recorded in Arena `HANDOFF/CURRENT_STATE.md` as an active Ruleset with empty bypass list, PR-required staging updates, review-thread resolution, deletion/force-push blocks and zero required approvals. This is historical configuration evidence, not a fresh 2026-11-25 verification; re-fetch before M-0003.
+- Repository confidentiality precondition: SATISFIED. Agent identity/least privilege: OPEN. Live branch-protection verification: OPEN.
+- No code, tests, validation status, product scope, strategy approval, MT5 permission or trading authority changed.
+- Next: prepare the private, hash-identified Authority Pack and M-0003 package in Arena; only then authorize M-0003.
