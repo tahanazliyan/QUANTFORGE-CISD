@@ -1111,3 +1111,29 @@ Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, determ
 - M-0003 Agent execution remains NOT_STARTED. M-0003 is prepared and awaiting start-of-mission verification of current branch protection/Ruleset and Agent access context.
 - GitHub collaborator permission lookup for `arena-agent` returned `none`; the only authenticated identity verified is owner `tahanazliyan` with Admin permission. Do not treat the co-author label as an independent account.
 - No runtime tests, product implementation, strategy approval, MT5 write access, broker access, live trading or canonical promotion occurred during Arena PRs #6–#9.
+
+
+---
+
+## 32. 2026-11-25 — Owner financial objective and execution priority reaffirmed
+
+### Owner objective
+The Product Owner reaffirmed that QUANTFORGE should be developed as a disciplined route toward improved financial outcomes: first a technically sound and independently validated research/validation MVP; then formal strategy specification and evidence-led testing; then, only if readiness criteria are satisfied, a possible prop-firm evaluation and potential real withdrawals. No profitability, evaluation pass or withdrawal is guaranteed.
+
+### Financial/tool constraints
+- The Product Owner currently declines GitHub Pro, ChatGPT Pro and paid Arena upgrades due to financial constraints.
+- Reconsider paid tools only after actual withdrawal proceeds have been received and the expense is affordable.
+- Keep both repositories Private. No public visibility change, security downgrade or governance bypass is authorized to obtain free-tier functionality.
+- Continue with available free capabilities and read-only preparation where permitted.
+
+### Three-session execution commitment
+- Preserve the existing three-session program: M-0003 → M-0004 → M-0005.
+- M-0003 remains BLOCKED until its mandatory branch-protection and authorized-branch/session gates are resolved. No implementation writes may bypass those gates.
+- M-0004 and M-0005 remain unauthorized until the prior mission is independently reviewed and merged.
+- The three sessions target a local research/validation MVP, not a guaranteed profitable strategy or a complete live-trading system.
+
+### Trading and evidence boundaries
+- CISD Strategy Specification remains DRAFT / NOT APPROVED.
+- No strategy may be called profitable or prop-ready without reproducible backtest, out-of-sample, robustness and forward-test evidence appropriate to its scope.
+- No live trading, broker/account access or order execution is authorized.
+- Success is measured by verified functionality and, later, actual withdrawable proceeds—not code volume, simulated profits or unverified claims.
