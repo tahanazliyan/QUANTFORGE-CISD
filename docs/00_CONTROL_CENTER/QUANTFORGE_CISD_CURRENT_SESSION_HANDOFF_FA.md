@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.28.6
+- Version: 1.28.7
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Arena Three-Session Build Program»
@@ -1095,3 +1095,19 @@ Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, determ
 - M-0003 mission state remains NOT_STARTED. This is setup/authority-pack delivery, not Arena Agent implementation.
 - No product code, strategy semantics, tests, validation gates, MT5 write access, broker access or trading authorization changed.
 - Remaining M-0003 start checks: re-fetch live branch protection/Ruleset; verify Agent's actual connected identity and permission; verify canonical source HEAD against the pinned Authority Pack. No separate least-privilege Agent identity has been demonstrated.
+
+
+---
+
+## 31. 2026-11-25 — Arena Authority Pack refresh and final M-0003 setup state
+
+- Arena PR #8: https://github.com/tahanazliyan/QUANTFORGE-ARENA/pull/8 — CLOSED / MERGED.
+- PR #8 merge commit: `5741824e80ee9d591ad1b0c6dbf3cd8a8b951df1`.
+- PR #8 refreshed the exact canonical Handoff copy to v1.28.6, updated the Authority Pack manifest and pinned M-0003 to canonical source commit `1128f6c7140c65652c7c9bf54320f39e06ba11d1`.
+- Arena PR #9: https://github.com/tahanazliyan/QUANTFORGE-ARENA/pull/9 — CLOSED / MERGED.
+- PR #9 merge commit: `482559ac6bc9f0d7ba0ca0903d1b8b0e0c199560`.
+- Arena staging HEAD after PR #9: `482559ac6bc9f0d7ba0ca0903d1b8b0e0c199560`.
+- Re-fetched Arena staging files confirm the Authority Pack manifest pins source commit `1128f6c7140c65652c7c9bf54320f39e06ba11d1`, Handoff v1.28.6, and the same pin appears in M-0003 Mission Brief and Mission State.
+- M-0003 Agent execution remains NOT_STARTED. M-0003 is prepared and awaiting start-of-mission verification of current branch protection/Ruleset and Agent access context.
+- GitHub collaborator permission lookup for `arena-agent` returned `none`; the only authenticated identity verified is owner `tahanazliyan` with Admin permission. Do not treat the co-author label as an independent account.
+- No runtime tests, product implementation, strategy approval, MT5 write access, broker access, live trading or canonical promotion occurred during Arena PRs #6–#9.
