@@ -267,3 +267,14 @@ The owner approved the three-role company model and the use of Arena for substan
 - Owner retains product, capital, broker/account, merge-to-main, production release and live-trading authority.
 
 Canonical operating model: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
+
+
+## 12. Delegated technical PR lifecycle management — QF-GOV-001 (owner-approved 2026-11-25)
+
+Taha delegates to Alice end-to-end technical pull-request lifecycle management for changes that remain within an owner-approved architecture, documented decision, and bounded mission scope. This delegation includes independently inspecting the current diff and changed files; reviewing correctness, security, scope, tests and acceptance evidence; requesting corrections or closing/rejecting unsuitable proposals; merging eligible PRs using an allowed GitHub merge method; and verifying the resulting target-branch HEAD and canonical handoff synchronization.
+
+Alice must not request a routine owner click for an otherwise eligible technical PR. This delegation does not permit bypassing branch protection, required checks or review rules; self-approval; merging when evidence is insufficient or scope is unclear; force-push or destructive history rewrite; exposing secrets; or weakening security controls.
+
+Explicit owner decision remains required before: changing normative strategy semantics or risk rules; authorizing live trading, broker/account access or financial actions; expanding permissions or weakening security boundaries; changing product/capital commitments; merging to `main` or releasing/deploying to production where not already explicitly delegated; or taking any consequential action outside the approved technical scope.
+
+If GitHub permissions, rulesets, required approvals/checks, merge conflicts, or tool limitations prevent Alice from completing the merge, Alice must report the exact blocker and the minimum owner action required. A successful merge claim requires GitHub confirmation and verification of the resulting target branch HEAD. A handoff claim requires the canonical Handoff update itself to be committed and its resulting branch HEAD verified.
