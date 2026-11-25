@@ -1,7 +1,7 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
 - Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.0 — APPROVED BASELINE
@@ -112,6 +112,19 @@ This is not a single unstructured application. Module ownership, dependency dire
 Microservices, message brokers, service meshes, distributed databases and cloud orchestration would add deployment, networking, authentication, observability and failure complexity without a demonstrated multi-user or distributed-workload requirement. They conflict with the approved Desktop-first / Local-first initial product boundary.
 
 A later distributed execution model may be evaluated only through a separate architecture decision and owner-approved product change.
+
+### 3.4 Delegated technical architecture decisions
+
+The following technical decisions are selected under the active delegated technical authority. They do not change owner-reserved product or capital decisions.
+
+| Decision ID | Technical decision | Rationale / consequence |
+|---|---|---|
+| QF-ARCH-001 | Use a Local-first Modular Monolith with explicit ports-and-adapters boundaries for the initial product | Keeps modules testable and replaceable without premature distributed-system complexity |
+| QF-ARCH-002 | Assign PowerShell 7 to local orchestration, Python to deterministic data/research/validation tasks, MQL5 to MT5 platform integration, and defer C#/WPF to LOC-5 | Reuses the approved stack and separates platform/presentation concerns |
+| QF-ARCH-003 | Use versioned filesystem artifacts and manifests as the initial persistence/evidence mechanism; do not introduce a database until measured requirements justify it | Preserves reproducibility and local operation while avoiding premature storage infrastructure |
+| QF-ARCH-004 | Use typed in-process interfaces for Python modules and versioned JSON contracts with structured process arguments across LOC process boundaries; no local HTTP service is required initially | Makes boundaries explicit, inspectable and testable |
+| QF-ARCH-005 | Keep the Control Center as an allowlisted orchestrator/presentation layer that reuses existing validators and never duplicates domain logic | Preserves a single canonical implementation for CISD semantics and validation |
+| QF-ARCH-006 | Keep the initial MT5 adapter read-only and structurally separate from any order/trade API | Prevents accidental expansion of account or execution capability |
 
 ### 3.3 Dependency rule
 
@@ -1047,3 +1060,4 @@ The architecture baseline is ready for technical review when:
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-11-25 | Initial System Architecture baseline derived from Product Master v0.2.0; defines local-first modular monolith, L0–L8 mapping, data/evidence flow, LOC and MT5 boundaries, security and failure model. |
+| 0.1.1 | 2026-11-25 | Record six delegated technical architecture decisions QF-ARCH-001..006 as the explicit technical baseline. |
