@@ -51,6 +51,9 @@ Approved sequence:
 | QF-LOC-004 | LOC-R-013 | LOC-AC-017 and separate LOC-3 gate |
 | QF-LOC-005 | LOC-R-001, LOC-R-004, LOC-R-007, LOC-R-008, LOC-R-010 | LOC-AC-002 through LOC-AC-016 |
 | QF-LOC-006 | LOC-R-002, LOC-R-005, LOC-R-006, LOC-R-010, LOC-R-014 | LOC-AC-003 through LOC-AC-019 |
+| QF-LOC-007 | LOC-R-003, LOC-R-010 | LOC-AC-011, LOC-AC-013, LOC-AC-017 |
+| QF-LOC-008 | LOC-R-004, LOC-R-005, LOC-R-010, LOC-R-011 | LOC-AC-005, LOC-AC-006, LOC-AC-007, LOC-AC-014 |
+| QF-LOC-009 | LOC-R-007, LOC-R-008, LOC-R-016 | LOC-AC-004, LOC-AC-016 |
 | QF-EVD-001 | LOC-R-007, LOC-R-008, LOC-R-009, LOC-R-010 | LOC-AC-009 through LOC-AC-016, LOC-AC-018, LOC-AC-019 |
 | QF-EVD-002 | LOC-R-012, LOC-R-015 | LOC-AC-015, LOC-AC-020 |
 
@@ -174,7 +177,7 @@ Required fields:
         "executor": "python",
         "script_path": "tools/local-control-center/jobs/synthetic_evidence_check.py",
         "script_sha256": "<reviewed-64-character-sha256>",
-        "source_commit": "<40-character-commit-sha>",
+        "script_source_commit": "<40-character-commit-sha>",
         "parameter_schema": {
           "type": "object",
           "properties": {

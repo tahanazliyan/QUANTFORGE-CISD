@@ -144,7 +144,7 @@ Failure and timeout test doubles are test-harness fixtures, not normal productio
 | Process lifecycle tests | LOC-AC-007, 014 |
 | Privacy and offline tests | LOC-AC-015, 017 |
 | Lock/concurrency tests | LOC-AC-019 |
-| Export boundary tests | LOC-AC-020 (contract-only in LOC-1; no export implementation) |
+| Export boundary tests | LOC-AC-020: LOC-1 verifies export remains disabled and export_eligibility is LOCAL_ONLY; full allowlisted sanitized export/rejection testing is deferred to LOC-4 |
 | Bridge reuse inventory review | LOC-AC-002 |
 
 Negative cases include unknown job/version, duplicate registry key, wrong script hash, unknown parameter, wrong type, shell metacharacter as a value, traversal, absolute path, symlink/junction escape, undeclared output, tampered bytes, missing required evidence, contradictory report status, exit-zero with missing output, task failure, timeout, secret marker, missing isolated runtime, absent jsonschema, concurrent run and repository-local output.
