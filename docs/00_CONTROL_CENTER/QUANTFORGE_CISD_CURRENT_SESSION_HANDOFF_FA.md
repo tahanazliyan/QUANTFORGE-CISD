@@ -8,7 +8,7 @@
 - Expected successor: «ادامه تحقیق استراتژی CISD (9)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Fresh remote branch HEAD at the current continuation: `6feec73b730f48bfccff346aba989cc284f24b7d` (verified from the GitHub branch ref before this documentation package).
+- Fresh remote branch HEAD at the start of the 2026-11-25 continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4` (verified from the GitHub branch ref).
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
