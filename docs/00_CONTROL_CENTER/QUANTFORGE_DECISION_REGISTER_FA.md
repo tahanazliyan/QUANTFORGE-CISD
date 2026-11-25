@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.8.0
+- Version: 1.9.0
 - Status: ACTIVE
 - Last updated: 2026-11-25
 
@@ -76,3 +76,15 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 **Status:** VERIFIED / IMPLEMENTED  
 **Decision:** `QUANTFORGE-ARENA` may receive the versioned confidential Authority Pack only after GitHub metadata confirms Private visibility. On 2026-11-25, GitHub metadata independently confirmed `QUANTFORGE-ARENA` is Private and `QUANTFORGE-CISD` remains Private. This resolves the repository-visibility precondition only; it does not establish a separate least-privilege Arena Agent identity or verify current branch rules.  
 **Evidence:** GitHub repository metadata for `tahanazliyan/QUANTFORGE-ARENA` and `tahanazliyan/QUANTFORGE-CISD`, checked 2026-11-25.  
+
+
+| QF-FIN-001 | Evidence-led financial objective: research/validation MVP, strategy validation, conditional prop evaluation and reinvestment only from actual withdrawals | DECIDED | Arena Three-Session Build Program §12; Current Session Handoff |
+
+### QF-FIN-001 — Evidence-led financial objective and paid-tool policy (2026-11-25)
+
+- The long-term objective is to develop a robust, independently validated trading/research capability that may improve the Product Owner's financial position and may eventually support a prop-firm evaluation and real withdrawals. This is an objective, not a guarantee of profitability, passing an evaluation or receiving withdrawals.
+- Immediate engineering priority remains completion of the existing three-session local research/validation MVP: M-0003, M-0004 and M-0005.
+- Strategy semantics must be formally resolved and approved before executable strategy claims. CISD remains DRAFT / NOT APPROVED until then.
+- GitHub Pro, ChatGPT Pro and paid Arena capabilities are deferred. The Product Owner will reconsider them only after actual funds have been received from a withdrawal and the financial position permits the expense.
+- Keep repositories Private; do not make them public or bypass security/governance requirements to avoid subscription costs.
+- No live trading, broker/account access, order execution or profitability claim is authorized by this decision.
