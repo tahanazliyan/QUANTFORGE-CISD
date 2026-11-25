@@ -50,6 +50,9 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-PROD-004 | Operator autonomy is staged and human-controlled; LIVE remains disabled and unauthorized by default | DECIDED | Product Master Specification §14 |
 | QF-PROD-005 | Initial users are Founder / authorized internal operators; no external customer or multi-tenant commitment | DECIDED | Product Master Specification §14 |
 
+## Version History
 
-
-- Version 1.5.0 — 2026-11-25: Register five Product Owner-approved initial-scope product decisions (QF-PROD-001..005); clarify canonical rationale ownership.
+| Version | Date | Change |
+|---|---|---|
+| 1.4.0 | 2026-11-25 | Prior active decision register baseline. |
+| 1.5.0 | 2026-11-25 | Register five Product Owner-approved initial-scope product decisions (QF-PROD-001..005); clarify canonical rationale ownership. |
