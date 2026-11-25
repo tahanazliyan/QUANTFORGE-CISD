@@ -1,7 +1,7 @@
 # QUANTFORGE Local Control Center — Product Requirements
 
-- Status: APPROVED ARCHITECTURE BASELINE / DETAILED REQUIREMENTS IN PROGRESS
-- Version: 0.2
+- Status: APPROVED ARCHITECTURE BASELINE / LOC-0 SPECIFIED / EXECUTABLE IMPLEMENTATION NOT STARTED
+- Version: 0.3
 - Target platform: Windows 10/11 x64
 - Initial implementation: PowerShell 7 orchestration + Python task scripts; C# / WPF is a later GUI shell.
 - Relationship to repository: Orchestration/presentation layer over the existing Local Validation Bridge; not a second source of truth or validator.
@@ -174,9 +174,9 @@ This is an approved product/architecture direction, not a completed implementati
 
 ## 12. LOC-0 status and authority clarification — 2026-11-25
 
-- Product/architecture direction is APPROVED; detailed product requirements remain IN PROGRESS until the LOC-0 contract is reviewed.
+- Product/architecture direction is APPROVED; LOC-0 specification and acceptance contract are SPECIFIED and merged. Executable implementation and fixture execution remain NOT STARTED / NOT EXECUTED.
 - LOC-0 is the specification and acceptance-contract gate. LOC-1 is the first executable PowerShell/Python prototype using synthetic fixtures.
 - Existing Local Validation Bridge scripts remain authoritative for their documented CISD validation tasks. LOC-0 defines an orchestration envelope; it must not clone schema, semantic or CISD domain logic.
 - Canonical LOC-0 specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
-- The former top-level PROPOSED status is superseded by this clarification.
+- The former top-level PROPOSED status is superseded. Further LOC-1 implementation details remain gated by the synthetic prototype acceptance cycle.
 - The local app has no implicit permission to push/merge GitHub changes. Alice's QF-GOV-001 delegated technical PR workflow is a separate governance process.
