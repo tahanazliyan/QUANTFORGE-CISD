@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.1.0
+- Version: 2.2.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -28,7 +28,7 @@
 | نوع اطلاعات | محل canonical | قاعده ثبت |
 |---|---|---|
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
-| معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master؛ v0.1.1 TECHNICAL BASELINE؛ جزئیات implementation status همچنان در Handoff و شواهد |
+| معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.2.1؛ v0.1.2 TECHNICAL BASELINE؛ جزئیات implementation status همچنان در Handoff و شواهد |
 | تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.2.1، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
 | گردش‌کار توسعه، تست، commit و Gateها | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | فرایندهای عملیاتی پایدار |
@@ -294,9 +294,9 @@
 
 ## 20. System Architecture baseline — 2026-11-25
 
-- Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md`, version 0.1.1.
+- Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md`, version 0.1.2.
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM.
-- Derived from Product Master v0.2.0/v0.2.1 APPROVED BASELINE; QF-PROD-001..005 remain normative product constraints.
+- Derived from Product Master v0.2.1 APPROVED BASELINE; QF-PROD-001..005 remain normative product constraints.
 - Technical decisions QF-ARCH-001..006 are recorded as DECIDED in Decision Register v1.6.0 under delegated technical authority.
 - Architecture style: Local-first Modular Monolith with explicit ports-and-adapters boundaries; PowerShell 7 orchestration, Python deterministic tasks, MQL5 platform integration, WPF deferred; filesystem evidence/manifests initially; no database or local HTTP service dependency by default.
 - Existing L0–L8 layer model, CISD/LOC workstreams, canonical schemas, validation tools and authority boundaries are preserved.
