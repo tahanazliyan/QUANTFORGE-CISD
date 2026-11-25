@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.26.0
+- Version: 1.27.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Product Master Specification»
@@ -155,9 +155,28 @@
 - Existing canonical schemas, specialist validators, Local Validation Bridge, LOC-0/LOC-1 contracts and the Engineering Architecture & Roadmap remain authoritative for their detailed scopes; no duplicate validators or strategy semantics are introduced.
 - Canonical documents synchronized: Product Master v0.2.1; Decision Register v1.6.0; Knowledge Index v2.3.0; File Catalog v0.5.2; Current Session Handoff advances to v1.25.0.
 - CISD Strategy Specification remains DRAFT / NOT APPROVED. LOC-1 remains SPECIFIED / NOT IMPLEMENTED / NOT EXECUTED. MT5 remains read-only; no local AI runtime/API, no Hermes, no portfolio allocation, no external tenancy and no LIVE authorization.
-- Pull request: [#20 — docs(architecture): establish QUANTFORGE System Architecture baseline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/20), OPEN at this checkpoint.
+- Pull request: [#20 — docs(architecture): establish QUANTFORGE System Architecture baseline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/20), CLOSED / MERGED.
 - Documentation-only package. No executable implementation, schema semantics, validation status, progress Gate, release eligibility or trading authority changed. No executable tests are applicable or claimed.
 - Next action: complete architecture diff review, merge the architecture documentation package, then plan the first implementation increment strictly against LOC-1 and the existing RP workstream gates. Do not jump to WPF, MT5 write access, strategy implementation or LIVE.
+
+---
+
+## 0I. Merge verification — System Architecture baseline — 2026-11-25
+
+- PR #20: [docs(architecture): establish QUANTFORGE System Architecture baseline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/20).
+- GitHub verified: CLOSED / MERGED at `2026-11-25T09:26:53Z`.
+- Squash merge commit: `cc4fc7deaf7e541dcd46726a87918dd367b9ee00`.
+- Canonical read-back on `assistant/direct-development`:
+  - System Architecture v0.1.3 — TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM.
+  - Product Master v0.2.1 — APPROVED BASELINE.
+  - Decision Register v1.6.0 — QF-PROD-001..005 and QF-ARCH-001..006 recorded.
+  - Knowledge Index v2.3.0.
+  - File Catalog v0.5.2.
+  - Current Session Handoff v1.26.0 before this synchronization.
+- PR #20 changed six documentation files. No executable implementation or strategy/schema semantics changed.
+- Technical review and GitHub read-back completed; no executable tests were applicable or claimed.
+- This Handoff synchronization starts from verified merge commit `cc4fc7deaf7e541dcd46726a87918dd367b9ee00`; version advances to 1.27.0.
+- Next action: architecture baseline is now recorded. Plan the first bounded implementation work package against existing LOC-1 and active RP gates. Do not begin WPF, MT5 write access, strategy execution or LIVE. The current CISD Strategy Specification remains DRAFT / NOT APPROVED and LOC-1 remains NOT IMPLEMENTED / NOT EXECUTED.
 
 ---
 
