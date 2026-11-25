@@ -463,7 +463,7 @@ Explicit Owner Authorization (live path remains closed by default)
 
 | Planned path | Status | نقش/محتوا | شرط ایجاد |
 |---|---|---|---|
-| `docs/05_DATA_SOURCE/ SOURCE_PROVIDER_ADMISSION_POLICY.md` | PROPOSED | معیار پذیرش provider، provenance، coverage، revisions و finality | نام/مسیر نهایی پس از تصمیم؛ SOURCE_ADMISSION grammar نباید حدس زده شود |
+| `docs/05_DATA_SOURCE/SOURCE_PROVIDER_ADMISSION_POLICY.md` | PROPOSED | معیار پذیرش provider، provenance، coverage، revisions و finality | نام/مسیر نهایی پس از تصمیم؛ SOURCE_ADMISSION grammar نباید حدس زده شود |
 | `docs/05_DATA_SOURCE/INSTRUMENT_SPECIFICATION_AND_CALENDAR_POLICY.md` | PROPOSED | instrument metadata، timezone، sessions، calendar closure و local time | با RP07 calendar proposal و source policy همسو شود |
 | `docs/05_DATA_SOURCE/HISTORICAL_DATASET_LIFECYCLE.md` | PROPOSED | dataset creation, immutable manifest, correction/revision, retention | پس از مشخص شدن dataset contract |
 | `src/quantforge/data/source_registry.py` | PLANNED | provider/source registry runtime | فقط پس از approved interface و تست contract |
