@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.15.0
+- Version: 1.16.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — LOC-0 exit review and LOC-1 implementation planning»
@@ -22,6 +22,22 @@
 - The diagnostic report records the in-memory runner configuration used by that invocation: ExpectedTests=14, ObservedTests=16. The inspected on-disk runner source after the invocation shows ExpectedTests=16. The most consistent explanation is that the invocation loaded the older runner script, then its internal Safe Sync updated the script on disk while the already-running PowerShell process continued with its previously loaded `$TestSuites` values. The catch block writes the failed-run report, so the 14/16 report is not stale; it accurately records the older in-memory configuration. This execution-order explanation is strongly supported by the source/report contrast, though a fresh run is still required to confirm the fix.
 - Post-review-fix official Windows validation: PASSED, 43/43; final marker `RP01_EVIDENCE_INTEGRITY_REVIEW_FIX_LOCAL_VALIDATION_PASSED` reported at `2026-11-23T06:50:20.7288415Z` on commit `68dde4aa7bd074a6bb9fa1e9a835bf8c59034004`.
 - Latest review-fix implementation commit: `9c91e5c847bc2609a5633a39e7c106a29315bd98` (`fix(rp01): honor identifier-only synchronization references`).
+
+## 0A. بسته مستنداتی File Catalog & System Map — 2026-11-25
+
+- Canonical catalog: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`.
+- Knowledge Index updated to version 1.7.0 and now registers the catalog as the canonical inventory/system map.
+- Inventory baseline: base commit `c43ced206755e64b07668524904e613391282834`; tree `cced4a888e8cf494b429a86be7c2c91d3c67bce5`; 130 tracked files, 13 directories, 143 total tree entries; GitHub tree response reported `truncated=false`.
+- Catalog scope: 14 semantic file families; detailed inventory of existing files; planned future paths; architecture layers; dependencies/Gates; canonical ownership; status vocabulary; anti-duplication and file lifecycle rules.
+- Delivery branch: `docs/file-catalog-system-map`.
+- Pull request: [#13 — docs(architecture): add comprehensive file catalog and system map](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/13).
+- PR base: `assistant/direct-development` at `c43ced206755e64b07668524904e613391282834`.
+- PR head at creation: `956b531b6f219f9fdad9ba277242bea8db3fb847`.
+- PR state: OPEN / NOT MERGED at handoff update time.
+- Scope: documentation-only; no strategy semantics, executable code, EA, MT5 integration or LOC-1 implementation changed.
+- Validation performed: GitHub tree inventory, catalog creation/read-back, required-section checks, path typo correction, Knowledge Index registration. No executable test suite was run because the change contains documentation only.
+- Important limitation: planned paths are non-binding architecture proposals; they do not represent existing files or implementation authorization. The Strategy Specification remains DRAFT / NOT APPROVED.
+- Next action: review PR #13 for inventory accuracy and proposed future-path boundaries; merge only under the repository's established review/authority policy. After merge, refresh the base branch HEAD and update this Handoff with the actual merge SHA.
 
 ## 1. هدف و مرجعیت
 

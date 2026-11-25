@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.6.0
+- Version: 1.7.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -37,6 +37,7 @@
 | ممیزی typed reference و شکاف semantics | `docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` | تفکیک قرارداد، resolver عمومی، specialist و targetهای حل‌نشده |
 | راهنمای اجرای محلی | `tools/local-validation/README_FA.md` و runner متناظر | دستور اجرایی واقعی و قابل تکرار |
 | بازیابی ۱۸ مکالمه تاریخی CISD | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md` | کار مستقل و در انتظار دریافت Export |
+| فهرست جامع فایل‌ها، خانواده‌ها، مالکیت مسیرها و نقشه وابستگی سیستم | `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | inventory و نقشه سیستم؛ statusها و فایل‌های آینده را از فایل‌های واقعاً موجود جدا می‌کند و جایگزین اسناد canonical دامنه‌ای نیست |
 | نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
