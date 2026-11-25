@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.9.0
+- Version: 2.0.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -269,14 +269,23 @@
 - No progress-model Gate or validation percentage changes as a result of this documentation audit.
 
 
-## 18. Product Master Specification — initial canonical draft — 2026-11-25
+## 18. Product Master Specification — owner-approved baseline — 2026-11-25
 
-- Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`, version 0.1.1.
-- Status: DRAFT / READY FOR OWNER PRODUCT REVIEW; it is not yet an owner-approved product baseline.
-- Ownership: product identity, outcomes, scope and reserved business/product decisions belong to the Product Master; company roles and Local Evidence decisions remain owned by the approved Company Operating Model.
-- The Product Master defines four cooperating capability groups—Research Engine, Data & Evidence Foundation, Validation & Quantitative Evaluation, and Platform Integration & Controlled Operations—plus the Control Center and cross-cutting Governance & Knowledge.
-- CISD remains the initial strategy domain. Its Strategy Specification remains DRAFT / NOT APPROVED and is not promoted by this document.
-- Initial MT5 access remains read-only; no AI model/API is a local runtime dependency; Hermes remains excluded; LIVE remains default-closed and owner-authorized only.
-- Five owner-reserved product decisions are explicitly left open: internal vs commercial product, delivery model, portfolio scope, operator autonomy, and external customer profile.
-- Future System Architecture must derive its components, interfaces and deployment boundaries from the Product Master after owner review/approval; it must not silently decide the open product questions.
-- No implementation, executable tests, strategy semantics, progress Gate, validation status or trading authority changed in this documentation package.
+- Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`, version 0.2.0.
+- Status: APPROVED BASELINE. Product Owner explicitly approved the five initial-scope decisions on 2026-11-25.
+- Decision Register v1.5.0 records QF-PROD-001 through QF-PROD-005 as DECIDED; Product Master §14 owns their normative scope and consequences.
+- Approved direction: internal proprietary platform; Desktop-first and Local-first; no portfolio allocation in initial scope; staged human-controlled autonomy; Founder / authorized internal operator as initial user.
+- Product capability model remains four cooperating groups plus Control Center and cross-cutting Governance & Knowledge.
+- CISD remains the initial strategy domain. Its Strategy Specification remains DRAFT / NOT APPROVED and is not promoted by Product Master approval.
+- Initial MT5 access remains read-only; no local AI model/API runtime dependency; Hermes remains excluded; LIVE remains default-closed and not authorized.
+- System Architecture may now be derived from Product Master v0.2.0, while preserving these decisions and the existing strategy, LOC, security and governance boundaries.
+- Approval does not change implementation, tests, strategy semantics, progress Gates, validation, release eligibility, broker/account access or trading authority.
+
+
+## 19. Product Owner approval and architecture authorization — 2026-11-25
+
+- The Product Owner explicitly approved the five proposed initial-scope product decisions.
+- Product Master v0.2.0 is the approved product baseline; the previous v0.1.1 draft status is superseded.
+- QF-PROD-001..005 are DECIDED in Decision Register v1.5.0.
+- System Architecture work is authorized to proceed from this approved baseline. It must not introduce commercialization, cloud runtime dependency, portfolio allocation, external tenancy or live execution into the initial scope.
+- No strategy, implementation, validation, release or trading authorization is implied by Product Master approval.
