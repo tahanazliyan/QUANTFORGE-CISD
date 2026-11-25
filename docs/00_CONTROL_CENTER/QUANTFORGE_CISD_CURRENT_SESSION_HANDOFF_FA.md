@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.22.0
+- Version: 1.23.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Product Master Specification»
@@ -118,7 +118,9 @@
 - File Catalog updated to v0.4.0; canonical ownership now reflects Product Master and Product Decision Register responsibilities. The 131-file count remains the historical PR #13 snapshot.
 - Architecture implications are explicit in Product Master §14.1: local Windows desktop operating model, no cloud runtime dependency, no portfolio allocation, explicit mode/authorization boundaries, read-only initial MT5 and no LIVE authorization.
 - Product approval does not approve CISD strategy semantics, change LOC-1 implementation status, authorize broker/account access, change release eligibility or grant live-trading authority.
-- Documentation-only change. No executable tests are applicable or claimed; cross-document read-back and consistency review are required before merge.
+- Pull request: [#18 — docs(product): promote Product Master to approved baseline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/18), OPEN at this checkpoint.
+- PR #18 starts from verified base HEAD `dd74354988abd05ecca4e295a0c584e54fd99425`; it updates five canonical documentation files.
+- Documentation-only change. GitHub read-back and cross-document consistency review completed; no executable tests are applicable or claimed.
 - Next authorized work: derive `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` from Product Master v0.2.0, preserving all five decisions and existing governance/security/strategy constraints. Do not begin architecture from the superseded draft.
 
 ---
