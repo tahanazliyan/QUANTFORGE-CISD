@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.18.0
+- Version: 1.20.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — File Catalog post-merge completion»
@@ -74,6 +74,25 @@
 - The File Catalog topic is complete for the current repository snapshot. Its future-path proposals remain non-binding and must be promoted only through their own reviewed specifications/decisions.
 - Next architectural document package, if authorized: Product Master Specification and System Architecture; keep these distinct from the Catalog and preserve existing canonical ownership.
 
+## 0D. Product Master Specification — initial draft and architecture sequencing — 2026-11-25
+
+- Work branch: `docs/product-master-specification-2026-11-25`, created from verified PR #15 merge commit `8549ce5ba773d7bb42bcc23385a871aae488a071`.
+- Product Master path: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`.
+- Initial document version: 0.1.0; creation commit: `9b5fc0232c8995a80b9e4660be9e58315d31140a`.
+- Internal review refinement: Product Master v0.1.1 clarifies PAPER fail-closed wording and adds non-binding recommendations for all five owner-reserved product decisions; no owner decision is inferred.
+- Pull request: [#16 — docs(product): establish QUANTFORGE Product Master Specification](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/16), OPEN at this checkpoint.
+- Status: DRAFT / READY FOR OWNER PRODUCT REVIEW; no owner approval is inferred.
+- The document defines QUANTFORGE as an evidence-driven quantitative research and controlled trading engineering platform, with CISD as the initial strategy domain.
+- It distinguishes four product capability groups, the Control Center, and cross-cutting Governance & Knowledge; separates product outcomes from implementation claims.
+- Existing approved constraints preserved: three-role operating model; no embedded local AI model/API dependency; Hermes excluded; initial MT5 access read-only; LIVE default-closed; explicit owner authority over product, capital, account and live operation.
+- Five product/business questions remain owner-reserved and open; see Product Master §14. They must not be decided implicitly by System Architecture.
+- Knowledge Index updated to v1.9.0 and registers Product Master as the canonical product-definition owner.
+- File Catalog updated to v0.3.0 and registers the new document in F01 and the canonical ownership matrix. The 131-file inventory count remains the immutable PR #13 snapshot, not a current post-addition count.
+- Scope is documentation-only. No strategy rule, schema semantics, implementation, validation result, progress Gate or trading authorization changed. No executable tests were applicable or claimed.
+- Next action: complete internal consistency review and obtain explicit owner direction on the reserved Product Master decisions; only then derive the separate System Architecture from the approved product baseline.
+
+---
+ 
 ## 1. هدف و مرجعیت
 
 این فایل snapshot عملیاتی قابل جایگزینی است؛ منبع تعریف استراتژی، schema یا معماری نیست. هر اتاق جدید ابتدا باید سند `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را بخواند و سپس BOOT SEQUENCE را اجرا کند.
