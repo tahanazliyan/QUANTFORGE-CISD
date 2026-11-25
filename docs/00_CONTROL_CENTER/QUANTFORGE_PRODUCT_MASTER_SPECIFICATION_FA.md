@@ -1,7 +1,7 @@
 # QUANTFORGE — Product Master Specification
 
 - Document ID: QF-PRODUCT-MASTER-001
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: DRAFT / READY FOR OWNER PRODUCT REVIEW
 - Created: 2026-11-25
 - Product owner and final authority: Taha Nazliyan
@@ -372,7 +372,7 @@ The following mode model is a product-level target. Detailed state machines and 
 | BACKTEST | Evaluate historical behavior | Reproducible simulation with declared data/cost assumptions | No guarantee of future performance |
 | SIGNAL_ONLY | Emit non-executing candidate signals | Signal calculation and diagnostic output under approved specification | No order placement |
 | SHADOW | Observe live market inputs without sending orders | Compare expected behavior with observed market conditions | No broker-side trade action |
-| PAPER | Simulated or broker-designated non-live workflow | Controlled simulation and operational rehearsal | No real capital exposure unless the environment is misconfigured; fail closed on ambiguity |
+| PAPER | Simulated or broker-designated non-live workflow | Controlled simulation and operational rehearsal | No real-capital exposure; ambiguity about the environment blocks operation |
 | LIVE | Real order execution | Only under a separately approved and explicitly activated operating policy | Never enabled by default or by technical success alone |
 
 The existence of a mode in this table is not evidence that the mode is implemented or authorized. LIVE remains disabled by default and outside current authorization.
@@ -506,15 +506,15 @@ The Product Master is ready for owner approval when:
 
 The following are intentionally not decided by this document:
 
-| Decision ID | Open question | Why owner decision is required |
-|---|---|---|
-| OPD-001 | Is QUANTFORGE intended to remain an internal proprietary platform, or may it later become a commercial product for external users? | Changes licensing, tenancy, security, support and product packaging |
-| OPD-002 | What is the long-term product delivery model: desktop-only, internal platform, hosted service, or a staged combination? | Changes distribution, infrastructure and operational obligations |
-| OPD-003 | Should multi-strategy portfolio research become a committed product capability, or remain a separately governed future candidate? | Changes capital/risk and portfolio requirements |
-| OPD-004 | What level of operator autonomy is acceptable beyond read-only and non-live workflows? | Changes human approval, risk and execution boundaries |
-| OPD-005 | What is the intended external-user/customer profile, if any? | Required before customer-facing commitments or service-level targets |
+| Decision ID | Open question | Non-binding recommendation for owner review | Why owner decision is required |
+|---|---|---|---|
+| OPD-001 | Is QUANTFORGE intended to remain an internal proprietary platform, or may it later become a commercial product for external users? | Begin as an internal proprietary platform; defer commercialization until the internal workflow is proven | Changes licensing, tenancy, security, support and product packaging |
+| OPD-002 | What is the long-term product delivery model: desktop-only, internal platform, hosted service, or a staged combination? | Desktop-first, local-first delivery; consider hosted components only when a demonstrated need and threat model justify them | Changes distribution, infrastructure and operational obligations |
+| OPD-003 | Should multi-strategy portfolio research become a committed product capability, or remain a separately governed future candidate? | Keep portfolio/multi-strategy allocation outside the committed initial scope; preserve extension points only | Changes capital/risk and portfolio requirements |
+| OPD-004 | What level of operator autonomy is acceptable beyond read-only and non-live workflows? | Stage autonomy: read-only first, then signal-only, Shadow and Paper; no live order authority by default | Changes human approval, risk and execution boundaries |
+| OPD-005 | What is the intended external-user/customer profile, if any? | Founder/operator as the initial user; no external customer commitments in the current baseline | Required before customer-facing commitments or service-level targets |
 
-No answer is inferred from the existence of technical proposals. Until these decisions are made, the document's safe default is an owner-controlled internal platform.
+These recommendations are proposals for owner review, not decisions. No answer is inferred from the existence of technical proposals. Until the owner decides otherwise, the safe default is an owner-controlled internal platform.
 
 ---
 
@@ -565,3 +565,4 @@ This document does not supersede specialized requirements, schemas, strategy rul
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-11-25 | Initial consolidated Product Master draft; separates approved operating constraints from owner-reserved product decisions and establishes the baseline for subsequent System Architecture. |
+| 0.1.1 | 2026-11-25 | Clarify PAPER-mode fail-closed wording and add non-binding recommendations for the five owner-reserved product decisions. No owner decision is inferred. |
