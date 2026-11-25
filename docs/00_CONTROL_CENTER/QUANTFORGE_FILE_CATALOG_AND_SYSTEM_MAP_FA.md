@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.5.0
+- Version: 0.5.1
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -440,7 +440,7 @@ Explicit Owner Authorization (live path remains closed by default)
 | Planned path | Status | نقش/محتوا | وابستگی و معیار پذیرش |
 |---|---|---|---|
 | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.2.1 | تعریف محصول، کاربران/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL BASELINE v0.1.1 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.2.0؛ مکمل Engineering Architecture و مرجع canonical معماری فنی هدف |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL BASELINE v0.1.2 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.2.0؛ مکمل Engineering Architecture و مرجع canonical معماری فنی هدف |
 | همین سند: `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | IN_PROGRESS در زمان ایجاد / سپس EXISTS | inventory، path ownership، family mapping، status، dependencies، planned file register و lifecycle | باید با tree واقعی و Knowledge Index همگام شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARCHITECTURE_DECISION_LOG.md` | PROPOSED / DEFERRED | فقط در صورت اثبات نیاز به تجمیع معماری؛ در حال حاضر Decision Register و سندهای canonical موجود را duplicate نکند | ایجاد فقط پس از audit ساختار تصمیم‌های فعلی |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_RELEASE_GOVERNANCE.md` | PROPOSED | release criteria، artifact signing، promotion، rollback و owner authorization | فقط اگر DEVELOPMENT_AND_VALIDATION_GOVERNANCE پوشش کافی ندهد |
@@ -887,6 +887,7 @@ acceptance_criteria:
 | 0.3.0 | 2026-11-25 | ثبت Product Master Specification به‌عنوان سند canonical جدید در خانواده F01 و ماتریس مالکیت؛ baseline شمارش 131 فایل همچنان snapshot تاریخی PR #13 است و این نسخه آن را بازنویسی نمی‌کند. |
 | 0.4.0 | 2026-11-25 | ثبت وضعیت APPROVED BASELINE برای Product Master v0.2.0 و مالکیت تصمیم‌های محصول QF-PROD-001..005؛ baseline شمارش 131 فایل همچنان snapshot تاریخی PR #13 است. |
 | 0.5.0 | 2026-11-25 | ثبت System Architecture v0.1.1 به‌عنوان مرجع canonical معماری فنی و اصلاح مسیر/status Product Master؛ snapshot موجودی 131 فایل همچنان baseline تاریخی PR #13 است. |
+| 0.5.1 | 2026-11-25 | همگام‌سازی نسخه System Architecture به v0.1.2 و Product Master به v0.2.1 در Catalog؛ inventory count همچنان snapshot تاریخی PR #13 است. |
 
 ---
 
