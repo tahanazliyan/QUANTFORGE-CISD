@@ -1,7 +1,7 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.1.2
+- Version: 0.1.3
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
 - Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.1 — APPROVED BASELINE
@@ -1062,3 +1062,4 @@ The architecture baseline is ready for technical review when:
 | 0.1.0 | 2026-11-25 | Initial System Architecture baseline derived from Product Master v0.2.0; defines local-first modular monolith, L0–L8 mapping, data/evidence flow, LOC and MT5 boundaries, security and failure model. |
 | 0.1.1 | 2026-11-25 | Record six delegated technical architecture decisions QF-ARCH-001..006 as the explicit technical baseline. |
 | 0.1.2 | 2026-11-25 | Align Product Master references and acceptance traceability to Product Master v0.2.1; no architecture decision changed. |
+| 0.1.3 | 2026-11-25 | Align Decision Register reference to v1.6.0; no architecture decision changed. |
