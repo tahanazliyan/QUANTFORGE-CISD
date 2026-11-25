@@ -594,3 +594,33 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 - No private canonical CISD source, raw account/MT5 data, secrets, private conversation exports or local evidence bundles are copied to the public fork.
 - Alice is the only integration reviewer/merger on the canonical Arena staging path; Arena cannot self-approve or merge its own work.
 - PR #1 to `main` remains open/unmerged and is not part of this workflow.
+
+
+---
+
+## 17. 2026-11-25 — PR #3 merge verification and Alice PR/Merge delegation reaffirmed
+
+### Verified merge state
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- PR #3: [Company Operating Model & Local Evidence Pipeline](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/3).
+- Fresh GitHub PR response: `state=closed`, `merged=true`.
+- Base branch: `assistant/direct-development`.
+- PR head: `b5f18537785996e1d6ca154686a5988c735bf360`.
+- Merge commit: `afe43f765700ad82f2b23e99c9c8573fe353214b`.
+- The merge commit is recorded by GitHub as the PR merge commit. Subsequent canonical branch history has advanced beyond it; do not treat the merge SHA as the current branch HEAD.
+
+### Operational policy reaffirmed
+- Taha has delegated eligible technical PR lifecycle management to Alice: inspect the live PR and diff, conduct independent technical/security/scope/evidence review, request corrections or reject when necessary, merge eligible PRs without asking for a routine owner click, and verify the target branch HEAD plus canonical synchronization.
+- This supersedes the former routine workflow in which Taha was expected to perform every technical PR merge. It does not transfer product ownership, capital authority, strategy/risk semantics, security-boundary expansion, live-trading authorization, or other explicitly reserved owner decisions.
+- Alice must never bypass branch protection, required checks/reviews, or security controls. If GitHub blocks a merge or the required evidence is insufficient, stop and report the exact blocker; do not ask for a generic manual merge as a default workaround.
+- The canonical policy is recorded in `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` §12 and is governed by QF-GOV-001.
+
+### Current verified branch baseline before this checkpoint update
+- Latest branch commit observed before this checkpoint: `33459939c00e0f932c40c42f4aaee1dd965e8aa9`.
+- This SHA was observed from the latest commit listing for `assistant/direct-development`; it is a pre-update baseline, not the expected post-update HEAD.
+- Verify the final branch HEAD after the governance and Handoff commits before declaring persistence complete.
+
+### Scope and next work
+- PR #3 is merged; no new implementation or validation claim follows from that documentation merge.
+- Continue with LOC-0/M-0003 preparation only under the gates already recorded in §§15–16: inspect existing Local Validation Bridge and requirements; keep synthetic fixtures only; verify the dedicated Arena identity and fork-to-upstream PR route before launching Arena.
+- Do not activate ChatGPT export recovery; it remains PAUSED.
