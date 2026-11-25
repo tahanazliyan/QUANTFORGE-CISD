@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.24.0
+- Version: 1.25.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Product Master Specification»
@@ -140,6 +140,23 @@
 - No executable tests were applicable or claimed; PR review and GitHub read-back/cross-document checks completed.
 - This Handoff synchronization starts from verified merge commit `a8bab4eacef93217e840f936d454f372448e870c`; version advances to 1.24.0.
 - Next authorized work: create and review `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` derived from Product Master v0.2.0. Preserve QF-PROD-001..005, read-only initial MT5, no local AI runtime dependency, no Hermes, no portfolio allocation, no external tenancy and no LIVE authorization.
+
+---
+
+## 0H. System Architecture baseline created — 2026-11-25
+
+- Canonical document created: `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md`.
+- System Architecture v0.1.2 status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM.
+- Source product baseline: Product Master v0.2.1 — APPROVED BASELINE. v0.2.1 only updates the canonical relationship/reference to the System Architecture; no approved product decision changed.
+- The architecture selects a Local-first Modular Monolith with explicit ports-and-adapters boundaries, preserving the existing L0–L8 engineering layers.
+- Six delegated technical architecture decisions QF-ARCH-001..006 are recorded in Decision Register v1.6.0.
+- Architecture scope includes logical/component boundaries, dependency rules, system context, data/evidence zones, runtime/deployment, LOC, MT5 read-only boundary, security/trust zones, failure semantics, observability, verification and delivery sequence.
+- Initial stack: PowerShell 7 orchestration; Python deterministic data/research/validation tasks; MQL5 platform integration; WPF deferred until LOC-5. Initial persistence is filesystem artifacts/manifests; database adoption requires measured justification.
+- Existing canonical schemas, specialist validators, Local Validation Bridge, LOC-0/LOC-1 contracts and the Engineering Architecture & Roadmap remain authoritative for their detailed scopes; no duplicate validators or strategy semantics are introduced.
+- Canonical documents synchronized: Product Master v0.2.1; Decision Register v1.6.0; Knowledge Index v2.2.0; File Catalog v0.5.1; Current Session Handoff advances to v1.25.0.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED. LOC-1 remains SPECIFIED / NOT IMPLEMENTED / NOT EXECUTED. MT5 remains read-only; no local AI runtime/API, no Hermes, no portfolio allocation, no external tenancy and no LIVE authorization.
+- Documentation-only package. No executable implementation, schema semantics, validation status, progress Gate, release eligibility or trading authority changed. No executable tests are applicable or claimed.
+- Next action: complete architecture diff review, merge the architecture documentation package, then plan the first implementation increment strictly against LOC-1 and the existing RP workstream gates. Do not jump to WPF, MT5 write access, strategy implementation or LIVE.
 
 ---
 
