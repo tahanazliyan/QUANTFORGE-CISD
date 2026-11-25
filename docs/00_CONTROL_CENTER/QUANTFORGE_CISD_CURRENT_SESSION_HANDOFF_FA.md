@@ -1,10 +1,10 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.16.0
+- Version: 1.17.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
-- Current ChatGPT room: «QUANTFORGE — LOC-0 exit review and LOC-1 implementation planning»
+- Current ChatGPT room: «QUANTFORGE — File Catalog post-merge completion»
 - Expected successor: next QUANTFORGE continuation room
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
@@ -13,6 +13,7 @@
 - Canonical branch HEAD after LOC-1 planning PR #11 merged: `d84f51f9cc6304024a0d433a44f270909cdb24f7` (verified from GitHub branch ref).
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
+- Latest verified `assistant/direct-development` HEAD after PR #13 merge: `65b1325fabf99686c63444dca2c943956d6dfaa9` (merge commit; PR #13 is CLOSED / MERGED).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
@@ -38,6 +39,22 @@
 - Validation performed: GitHub tree inventory, catalog creation/read-back, required-section checks, path typo correction, Knowledge Index registration. No executable test suite was run because the change contains documentation only.
 - Important limitation: planned paths are non-binding architecture proposals; they do not represent existing files or implementation authorization. The Strategy Specification remains DRAFT / NOT APPROVED.
 - Next action: review PR #13 for inventory accuracy and proposed future-path boundaries; merge only under the repository's established review/authority policy. After merge, refresh the base branch HEAD and update this Handoff with the actual merge SHA.
+
+## 0B. ممیزی پس از Merge و تکمیل موجودی File Catalog — 2026-11-25
+
+- PR #13: [docs(architecture): add comprehensive file catalog and system map](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/13).
+- GitHub state verified: CLOSED / MERGED; merged at `2026-11-25T08:25:12Z`.
+- Merge commit and then-current `assistant/direct-development` HEAD: `65b1325fabf99686c63444dca2c943956d6dfaa9`.
+- Catalog refresh baseline: tree `2edae204e93abf8516b02f11864d103f85364b7f`; recursive tree `truncated=false`; 131 tracked files, 13 directory entries, 144 total tree entries.
+- The 131-file count includes the Catalog itself. The original 130-file count was the pre-Catalog baseline and is retained only as historical context.
+- Exact physical inventory reconciliation: root 2; `docs/00_CONTROL_CENTER` 16; `docs/03_STRATEGY` 2; `docs/04_REQUIREMENTS` 1; `docs/04_SCHEMAS` 48; `docs/08_VALIDATION` 10; `docs/09_LOCAL_CONTROL_CENTER` 3; `docs/assets` 1; `tools/cisd-validation` 34; `tools/local-validation` 12; `tools/project-progress` 2.
+- No missing or unlisted path was found in the 11 cataloged physical groups; the only delta from the pre-Catalog tree is the Catalog file itself.
+- Catalog updated to version 0.2.0; self-entry added; snapshot metadata and summary counts refreshed.
+- Knowledge Index updated to version 1.8.0 with this post-merge audit checkpoint.
+- This package is documentation-only. No strategy rule, schema semantics, implementation status, progress Gate, validation percentage or live-trading authority changed.
+- Strategy Specification remains DRAFT / NOT APPROVED. LOC-1 remains SPECIFIED / NOT IMPLEMENTED / NOT EXECUTED.
+- Active documentation branch for this completion increment: `docs/catalog-completion-2026-11-25`.
+- Next action: review and merge the Catalog completion PR; then refresh branch HEAD and synchronize this Handoff with the actual merge commit.
 
 ## 1. هدف و مرجعیت
 
