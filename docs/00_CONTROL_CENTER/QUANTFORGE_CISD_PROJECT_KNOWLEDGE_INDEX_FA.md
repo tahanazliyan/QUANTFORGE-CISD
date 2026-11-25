@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.0.0
+- Version: 2.1.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -28,7 +28,8 @@
 | نوع اطلاعات | محل canonical | قاعده ثبت |
 |---|---|---|
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
-| تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.2.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
+| معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master؛ v0.1.1 TECHNICAL BASELINE؛ جزئیات implementation status همچنان در Handoff و شواهد |
+| تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.2.1، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
 | گردش‌کار توسعه، تست، commit و Gateها | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | فرایندهای عملیاتی پایدار |
 | تعریف استراتژی و قواعد بازار | `docs/03_STRATEGY/` | هر قاعده در سند دامنه‌ای خودش؛ از تکرار در handoff پرهیز شود |
@@ -285,7 +286,19 @@
 ## 19. Product Owner approval and architecture authorization — 2026-11-25
 
 - The Product Owner explicitly approved the five proposed initial-scope product decisions.
-- Product Master v0.2.0 is the approved product baseline; the previous v0.1.1 draft status is superseded.
+- Product Master v0.2.1 is the approved product baseline; v0.2.1 only updates its canonical relationship to the System Architecture and does not change approved product scope.
 - QF-PROD-001..005 are DECIDED in Decision Register v1.5.0.
 - System Architecture work is authorized to proceed from this approved baseline. It must not introduce commercialization, cloud runtime dependency, portfolio allocation, external tenancy or live execution into the initial scope.
 - No strategy, implementation, validation, release or trading authorization is implied by Product Master approval.
+
+
+## 20. System Architecture baseline — 2026-11-25
+
+- Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md`, version 0.1.1.
+- Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM.
+- Derived from Product Master v0.2.0/v0.2.1 APPROVED BASELINE; QF-PROD-001..005 remain normative product constraints.
+- Technical decisions QF-ARCH-001..006 are recorded as DECIDED in Decision Register v1.6.0 under delegated technical authority.
+- Architecture style: Local-first Modular Monolith with explicit ports-and-adapters boundaries; PowerShell 7 orchestration, Python deterministic tasks, MQL5 platform integration, WPF deferred; filesystem evidence/manifests initially; no database or local HTTP service dependency by default.
+- Existing L0–L8 layer model, CISD/LOC workstreams, canonical schemas, validation tools and authority boundaries are preserved.
+- Initial MT5 access remains read-only; no local AI runtime/API dependency; Hermes excluded; no portfolio allocation or external tenancy in initial scope; LIVE remains disabled and unauthorized.
+- The architecture document defines target design only. No implementation, test execution, validation status, progress Gate or trading authorization is changed.
