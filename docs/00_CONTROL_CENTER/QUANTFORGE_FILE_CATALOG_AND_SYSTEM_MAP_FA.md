@@ -1,0 +1,885 @@
+# QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
+
+- Document ID: QF-CISD-FILE-CATALOG-001
+- Version: 0.1.0
+- Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
+- Created: 2026-11-25
+- Repository: `tahanazliyan/QUANTFORGE-CISD`
+- Inventory branch: `assistant/direct-development`
+- Inventory commit: `c43ced206755e64b07668524904e613391282834`
+- Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
+- Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
+
+> این سند «نقشه موجودی، مالکیت و وابستگی فایل‌ها» است. این سند جایگزین Strategy Specification، Requirements، Schemaها، Decision Register، Architecture/Roadmap، Validation Evidence یا Handoff نیست. برای هر موضوع، سند canonical معرفی‌شده در این فهرست مرجع معنایی باقی می‌ماند.
+
+---
+
+## 0. مأموریت، دامنه و قواعد خواندن
+
+هدف این سند آن است که هیچ فایل موجود، مسئولیت معماری، قرارداد، تصمیم، شکاف پیاده‌سازی یا خانواده موردنیاز آینده در جریان توسعه گم نشود. این فهرست هم برای انسان و هم برای عامل مهندسی آینده قابل استفاده است.
+
+### 0.1 اصول غیرقابل مذاکره
+
+1. **GitHub منبع حقیقت پایدار است.** این سند باید با HEAD واقعی شاخه توسعه تطبیق داده شود؛ SHA درج‌شده در بخش فراداده فقط snapshot زمان تهیه موجودی است.
+2. **فایل موجود با قابلیت تکمیل‌شده یکسان نیست.** وجود specification، کد، تست یا نام فایل به‌تنهایی اثبات اجرای موفق، صحت کامل یا آمادگی انتشار نیست.
+3. **هر مفهوم یک مالک canonical دارد.** اسناد دیگر باید به آن ارجاع دهند، نه اینکه نسخه موازی و مستعد drift بسازند.
+4. **ساختار فیزیکی مخزن بر هر نمودار پیشنهادی مقدم است.** نام‌گذاری یا شماره‌گذاری مسیرها بدون migration plan و بررسی لینک‌ها تغییر نمی‌کند.
+5. **پیشنهادهای آینده وضعیت مصوب ندارند.** هر فایل یا ماژول آینده تا زمان تصمیم/PR صریح، `PLANNED` یا `PROPOSED` است.
+6. **هیچ لایه پایین‌دستی Gate بالادستی را دور نمی‌زند.** مدل مرجع، backtest، MT5، EA و اجرای زنده نمی‌توانند ابهام استراتژی، داده یا قرارداد را پنهان کنند.
+7. **گزارش validation باید provenance داشته باشد:** commit آزموده‌شده، محیط، فرمان، نتیجه، دامنه، شمار تست و محدودیت.
+8. **محرمانگی:** token، credential، account identifier، داده مالی خصوصی و export خام مکالمات وارد مخزن نمی‌شوند.
+9. **این سند snapshot کامل فایل‌های قابل ردیابی Git در commit مبناست.** فایل‌های تولیدشده محلی، artifactهای خارج مخزن، داده‌های کاربر و فایل‌های ignored در این شمارش نیستند.
+10. **هر تغییر پایدار باید در همین سند منعکس شود**؛ ولی برای هر ویرایش کوچک نباید commit مستقل و پرنویز ساخته شود.
+
+### 0.2 تعریف وضعیت‌ها
+
+| Status | معنی دقیق | شرط استفاده |
+|---|---|---|
+| `EXISTS` | مسیر در snapshot مخزن وجود دارد | صرفاً موجودیت فایل/مسیر تأیید شده است |
+| `SPECIFIED` | قرارداد یا نیازمندی در سند canonical تعریف شده | به معنی کدنویسی نیست |
+| `PLANNED` | در نقشه‌راه/طرح پیاده‌سازی برای آینده ثبت شده | هنوز پیاده‌سازی نشده |
+| `IN_PROGRESS` | بسته توسعه فعال و تغییرات در جریان است | باید work package و شواهد جاری داشته باشد |
+| `IMPLEMENTED` | کد موردنظر ایجاد شده است | به‌تنهایی PASS نیست |
+| `EXECUTED` | اجرای مشخصی انجام شده است | نتیجه ممکن است PASS یا FAIL باشد |
+| `VALIDATED` | معیارهای مشخص در دامنه تعریف‌شده با شواهد قبول شده‌اند | commit و گزارش دقیق الزامی است |
+| `BLOCKED` | پیش‌نیاز/شواهد/مجوز مانع ادامه است | علت و شرط رفع ثبت شود |
+| `DEFERRED` | عمداً به مرحله بعد موکول شده | علت و trigger بازگشایی ثبت شود |
+| `SUPERSEDED` | سند/فایل با نسخه جدیدتر جایگزین شده | برای traceability حذف تاریخی نمی‌شود |
+| `PROPOSED` | پیشنهاد معماری یا محصول هنوز تصویب نشده | نباید مبنای اجرای الزام‌آور قرار گیرد |
+| `NOT_STARTED` | هنوز کار اجرایی آغاز نشده | با PLANNED اشتباه نشود |
+| `NOT_EXECUTED` | آزمون/عملیات اجرا نشده | هرگز به معنی موفقیت نیست |
+
+**تفکیک حیاتی:** وضعیت حقیقت پژوهشی (مانند CONFIRMED/PROPOSED/OPEN/CONFLICT) با چرخه عمر مهندسی (IMPLEMENTED/VALIDATED) یکی نیست. یک قاعده می‌تواند CONFIRMED ولی NOT_IMPLEMENTED باشد.
+
+### 0.3 روش اولویت‌بندی مرجعیت
+
+1. تصمیم‌های صریح و اسناد normative مصوب.
+2. قراردادها و schemaهای نسخه‌بندی‌شده.
+3. Requirements و Invariant Traceability.
+4. پیاده‌سازی مرجع و تست‌های متناظر.
+5. گزارش validation واقعی با commit و دامنه آزموده‌شده.
+6. Architecture/Roadmap و اسناد مدیریتی برای جهت‌گیری.
+7. Handoff و Session Log برای continuity.
+8. مکالمات، یادداشت‌ها و پیشنهادها صرفاً منبع بازیابی زمینه‌اند.
+
+در تعارض، سند جدیدتر صرفاً به دلیل تاریخ جدیدتر برنده نیست؛ باید authority، وضعیت تصمیم و دامنه آن بررسی شود.
+
+---
+
+## 1. Snapshot مخزن مبنا
+
+### 1.1 مشخصات
+
+| مورد | مقدار |
+|---|---|
+| Repository | `tahanazliyan/QUANTFORGE-CISD` |
+| شاخه فعال توسعه | `assistant/direct-development` |
+| شاخه انتشار | `main`؛ محافظت‌شده و تحت اختیار مالک |
+| HEAD مبنای موجودی | `c43ced206755e64b07668524904e613391282834` |
+| تاریخ commit مبنا | 2026-11-25 |
+| Tree SHA | `cced4a888e8cf494b429a86be7c2c91d3c67bce5` |
+| تعداد کل entryهای tree شامل پوشه‌ها | 143 |
+| تعداد فایل‌های قابل ردیابی | 130 |
+| تعداد پوشه‌ها | 13 |
+| Tree truncated | خیر؛ `truncated=false` |
+
+### 1.2 توزیع فایل‌های موجود
+
+| خانواده/مسیر فیزیکی | فایل |
+|---|---:|
+| ریشه مخزن | 2 |
+| `docs/00_CONTROL_CENTER/` | 15 |
+| `docs/03_STRATEGY/` | 2 |
+| `docs/04_REQUIREMENTS/` | 1 |
+| `docs/04_SCHEMAS/` | 48 |
+| `docs/08_VALIDATION/` | 10 |
+| `docs/09_LOCAL_CONTROL_CENTER/` | 3 |
+| `docs/assets/` | 1 |
+| `tools/cisd-validation/` و زیرپوشه آن | 34 |
+| `tools/local-validation/` | 12 |
+| `tools/project-progress/` | 2 |
+| **مجموع** | **130** |
+
+این اعداد شمارش snapshot مشخص‌شده‌اند؛ با هر commit ساختاری باید دوباره محاسبه شوند.
+
+---
+
+## 2. نقشه کلان محصول و سیستم
+
+### 2.1 تعریف محصول
+
+QUANTFORGE یک سامانه مهندسی و پژوهش کمی برای تعریف، بازسازی قطعی، اعتبارسنجی، ارزیابی و در مراحل بعد اجرای کنترل‌شده استراتژی معاملاتی مبتنی بر CISD است. در وضعیت فعلی، محصول **پلتفرم معاملاتی آماده یا EA عملیاتی نیست**؛ پروژه در مرحله ساخت foundation داده/قرارداد/اعتبارسنجی و Local Control Center است.
+
+چشم‌انداز محصول در چهار قابلیت مکمل دیده می‌شود:
+
+1. **Research & Deterministic Market Engine:** داده دارای provenance، مدل ساختار بازار، event lifecycle، replay، reference model و پژوهش.
+2. **Validation & Evidence Platform:** schema، semantic validators، traceability، test harness، audit، reproducible reports و evidence integrity.
+3. **Local Control Center:** محیط محلی Windows برای orchestration کنترل‌شده، repository inspection، اجرای jobهای allowlisted و مدیریت شواهد.
+4. **Trading Platform Integration:** در آینده MT5 adapter و EA، سپس Shadow/Paper و فقط پس از Gateهای جداگانه بررسی اجرای محدود.
+
+این چهار قابلیت به معنی چهار محصول مستقل یا microservice نیستند. معماری مطلوب در شروع، **Modular Monolith / Modular Toolchain با مرزهای قراردادی سخت** است؛ تقسیم سرویس‌ها فقط در صورت اثبات نیاز عملیاتی انجام می‌شود.
+
+### 2.2 لایه‌های معماری مرجع
+
+| Layer | نام | مسئولیت | وضعیت فعلی در سطح معماری |
+|---|---|---|---|
+| L0 | Governance & Product Control | authority، تصمیم، security، change/release governance | پایه مستند و فعال |
+| L1 | Strategy & Requirements | قواعد CISD، فرضیه‌ها، requirements، acceptance | پایه مستند؛ استراتژی هنوز DRAFT |
+| L2 | Source Data & Evidence | source observation، admission، revision، calendar، instrument specification | RP-01 در حال تکمیل؛ بعضی policy/evidence gaps باز |
+| L3 | Canonical Contracts & Identity | schemas، event envelope، typed identifiers، hashes، lineage، lifecycle | بخش قابل‌توجه RP-07 پیاده‌سازی/اعتبارسنجی شده |
+| L4 | Deterministic Market Core | swing، break، direction، protection، BOS/MSS، consumption، replay | specialist validationها در حال تکمیل |
+| L5 | Validation & Independent Audit | schema، semantic، cross-record، invariant، adversarial validation | ابزارهای متعدد موجود؛ پوشش کامل کل دامنه اثبات نشده |
+| L6 | Research & Quantitative Evaluation | backtest، هزینه، ablation، OOS، walk-forward، robustness | مرحله آینده؛ هنوز به‌عنوان موتور کامل موجود نیست |
+| L7 | Platform Integration | MT5 data adapter، EA، persistence، signal/risk/execution interfaces | برنامه‌ریزی‌شده؛ EA هنوز ایجاد نشده |
+| L8 | Controlled Operations | Shadow، Paper، monitoring، reconciliation، incident، release | برنامه‌ریزی‌شده؛ غیرفعال |
+
+### 2.3 جریان منطقی داده و تصمیم
+
+```text
+Approved Source Policies
+        |
+        v
+Raw Source Bytes / Source Observations
+        |
+        v
+Integrity, Identity, Typed References, Source Admission
+        |
+        v
+Calendar + Instrument Specification + Revision/Coverage
+        |
+        v
+Canonical Candle Revisions / RP-01 Swing
+        |
+        v
+RP-02 Break -> RP-03 Direction -> RP-04 Protection
+        |
+        v
+RP-05 BOS/MSS/Consumption -> RP-06 Lifecycle/Replay
+        |
+        v
+Validation Context + Specialist Validators
+        |
+        v
+Deterministic CISD Reference Model
+        |
+        v
+Historical Research / Statistical Evaluation
+        |
+        v
+MT5 Data Adapter + EA (future, gated)
+        |
+        v
+Shadow -> Paper -> Independent Release Review
+        |
+        v
+Explicit Owner Authorization (live path remains closed by default)
+```
+
+هیچ مرحله‌ای حق ندارد BLOCKED یا نامشخص بودن پیش‌نیاز را با fallback حدسی به PASS تبدیل کند.
+
+### 2.4 مرزهای فناوری
+
+| فناوری | نقش مصوب/موجود | مرز |
+|---|---|---|
+| Markdown | اسناد تصمیم، قرارداد، راهنما و گزارش | متن تکراری نباید در چند سند canonical تکثیر شود |
+| JSON / JSON Schema Draft 2020-12 | قراردادهای machine-readable و fixtures | schema syntax به‌تنهایی semantics را کامل نمی‌کند |
+| Python | validatorها، reference logic، تست و ابزارهای پژوهش/LOC | محیط و dependency باید pin/isolated باشد |
+| PowerShell 7 | orchestration محلی و Windows runnerها | arbitrary shell execution ممنوع |
+| MQL5 | آینده: MT5 adapter و EA | هنوز مجوز یا پیاده‌سازی فعلی ندارد |
+| C# / WPF | آینده: presentation shell برای Local Control Center | بعد از پذیرش CLI/PowerShell؛ در LOC-0/1 خارج دامنه |
+| GitHub | version control، review، canonical source of truth | main و release تحت اختیار مالک |
+| Local evidence storage | artifactهای validation و run خارج working tree | مسیر محلی، نه فایل canonical Git |
+| AI / API runtime | dependency محصول نیست | هیچ مدل محلی/ابری یا API شرط اجرای سامانه نیست |
+
+---
+
+## 3. خانواده‌های فایل — مدل جامع هدف
+
+این خانواده‌بندی، دسته‌بندی معنایی است و الزاماً به معنی ایجاد 14 پوشه فیزیکی جدید نیست. مسیرهای موجود تا زمان تصمیم migration حفظ می‌شوند.
+
+| ID | خانواده | هدف | Canonical owner پیشنهادی |
+|---|---|---|---|
+| F01 | Governance, Product & Architecture | اختیار، محصول، معماری، نقشه‌راه، تصمیم و continuity | `docs/00_CONTROL_CENTER/` |
+| F02 | Strategy Research & Specification | تعاریف بازار، قواعد CISD، فرضیه‌ها و strategy versions | `docs/03_STRATEGY/` |
+| F03 | Requirements & Acceptance | requirement IDs، traceability، acceptance و gates | `docs/04_REQUIREMENTS/` و traceability موجود |
+| F04 | Canonical Contracts & Schemas | event/data/evidence contracts، invariants، identity و lifecycle | `docs/04_SCHEMAS/` |
+| F05 | Source Data & Evidence Ingestion | source registry، source observations، admission، coverage و provenance | آینده؛ قراردادهای فعلی RP-01/RP-07 مرجع مقدماتی |
+| F06 | Deterministic CISD & Market Core | reference model، state machine، event generation و replay | آینده؛ ابزارهای validation موجود کپی این هسته نیستند |
+| F07 | Validation, Testing & Audit | schema/semantic/specialist validators، fixtures، test suites، reports | `tools/cisd-validation/` و `docs/08_VALIDATION/` |
+| F08 | Research, Backtesting & Statistics | historical datasets، test manifests، cost model، OOS و robustness | آینده |
+| F09 | MT5 Integration & Expert Advisor | data adapter، MQL5 EA، signal interfaces و platform contracts | آینده؛ مسیر MQL5 هنوز در tree موجود نیست |
+| F10 | Local Control Center | registry، orchestration، manifests، reports، evidence browser و UI | `docs/09_LOCAL_CONTROL_CENTER/` و آینده `tools/local-control-center/` / `apps/` |
+| F11 | Risk, Execution & Operational Safety | pre-trade risk، order state، kill switch، exposure و safety gates | آینده؛ specification جدا لازم است |
+| F12 | Shadow, Paper & Monitoring | non-live observation، simulated execution، telemetry و reconciliation | آینده |
+| F13 | Evidence, Reports & Knowledge | provenance، manifests، audit trail، progress و handoff | `docs/00_CONTROL_CENTER/`, `docs/08_VALIDATION/`, local evidence root |
+| F14 | CI, Release & Developer Tooling | GitHub workflows، lint/schema/test automation، packaging و release | موجودی فعلی محدود؛ توسعه آینده پس از policy review |
+
+### 3.1 مالکیت فایل و مرزهای عدم‌تکرار
+
+- Strategy Specification مالک معنا و قواعد استراتژی است؛ Requirements سند الزام و پذیرش است؛ Schema شکل و semantics قراردادی artifact را تعریف می‌کند.
+- Validator کد executable برای بررسی قرارداد است؛ مرجع معنا همچنان specification/schema/invariant است.
+- Reference Model باید موتور deterministic مستقل باشد؛ validator را به‌عنوان engine معاملاتی بازاستفاده نکنیم.
+- Local Control Center فقط orchestration/presentation/evidence plumbing است؛ CISD rules یا schema/semantic validator را duplicate نمی‌کند.
+- Handoff وضعیت جاری را ثبت می‌کند؛ تاریخچه کامل یا متن اسناد canonical را کپی نمی‌کند.
+- README و Knowledge Index نقش navigation و summary دارند، نه جایگزین جزئیات تخصصی.
+- فایل‌های generated reports در evidence root محلی می‌مانند مگر یک export صریح، پالایش‌شده و allowlisted تصویب شود.
+
+---
+
+## 4. فهرست تفصیلی فایل‌های موجود — 130 فایل
+
+در جدول‌های زیر هر مسیر فیزیکی snapshot مبنا ثبت شده است. توضیح مسئولیت بر اساس نام، جایگاه درخت و اسناد canonical مرتبط است؛ هرجا محتوا به‌صورت مستقیم بررسی نشده، توضیح صرفاً نقش ساختاری فایل است و نباید به‌عنوان ادعای جزئیات درونی تلقی شود.
+
+### 4.1 ریشه مخزن — 2 فایل
+
+| Path | Family | Status | مسئولیت / توضیح |
+|---|---|---|---|
+| `README.md` | F01/F13 | EXISTS | نقطه معرفی و نمای مدیریتی مخزن؛ باید خلاصه و لینک‌دهنده بماند؛ بلوک progress در صورت تولید از مدل canonical، منبع مستقل وزن‌دهی نیست. |
+| `.gitignore` | F14 | EXISTS | کنترل فایل‌های محلی/موقتی که نباید وارد version control شوند؛ هر تغییر باید با مسیرهای evidence و tooling بررسی شود. |
+
+### 4.2 Governance، معماری و continuity — `docs/00_CONTROL_CENTER/` (15 فایل)
+
+| Path | Family | Status | مالکیت/مسئولیت |
+|---|---|---|---|
+| `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` | F01 | EXISTS / ACTIVE / MANDATORY | نقطه ورود اجباری؛ Boot Sequence، نقش‌ها، PER-RESPONSE CHECKPOINT، انتقال اتاق و وضعیت‌های HANDOFF_UPDATED / NO_PERSISTENT_CHANGE / UPDATE_BLOCKED. |
+| `AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` | F01 | EXISTS / HISTORICAL | پژوهش/چشم‌انداز تاریخی؛ مرجع فعال جدیدتر در موضوعات مصوب، مدل عملیاتی شرکت و اسناد معماری جاری است. |
+| `ARENA_MISSION_1_BRIEF.md` | F01/F14 | EXISTS | مأموریت محدود Arena؛ scope، deliverable، acceptance و مرز اختیار باید با مدل عملیاتی و governance تطبیق داده شود. |
+| `AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | F01/F03 | EXISTS | چک‌لیست بسته کاری Authority و Calendar Closure؛ مرجع تیک‌زدن مراحل همان work package تا checkpoint و validation. |
+| `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | F01/F07 | EXISTS | سیاست گردش‌کار توسعه، تست، evidence و Gateهای validation؛ باید با Entry Protocol سازگار بماند. |
+| `PROJECT_PROGRESS_MODEL.json` | F01/F13 | EXISTS / CANONICAL DATA | منبع canonical وزن مراحل، Gateها، وضعیت و progress؛ نباید با README یا محاسبات دستی جایگزین شود. |
+| `QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | F01/F13 | EXISTS / ACTIVE SNAPSHOT | وضعیت جاری، آخرین commit/report، دامنه اعتبارسنجی، limitations، blocker و next action؛ سند snapshot قابل‌جایگزینی است. |
+| `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | F01 | EXISTS / DECIDED BASELINE | معماری لایه‌ای، مرز محصول، ترتیب Gateها، نقشه‌راه A-H و اصول مهندسی؛ مرجع معماری کلان جاری. |
+| `QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md` | F01/F13 | EXISTS / DEFERRED WORKSTREAM | پروتکل بازیابی دانش از مکالمات تاریخی؛ archive خام خصوصی می‌ماند و تا دریافت/بررسی evidence نباید تکمیل‌شده فرض شود. |
+| `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` | F01/F13 | EXISTS / ACTIVE | فهرست canonical اسناد و جلوگیری از duplication؛ مرجع navigation و تعیین اینکه هر موضوع کجا ثبت شود. |
+| `QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | F01/F13 | EXISTS / APPEND-ONLY | تاریخچه metadata انتقال اتاق‌ها؛ فقط ورودی‌های انتقال واقعی، نه تغییرات هر پاسخ. |
+| `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | F01/F10/F13 | EXISTS / APPROVED BASELINE | مدل سه‌نقشی، سه ستون عملیاتی، مرز Arena، معماری Local Control Center، local evidence، MT5 read-only و export policy. |
+| `QUANTFORGE_DECISION_REGISTER_FA.md` | F01 | EXISTS / ACTIVE | فهرست شناسه‌های پایدار تصمیم؛ rationale کامل در سند canonical مربوط نگهداری می‌شود. |
+| `SOURCE_RECONCILIATION_REPORT.md` | F05/F07 | EXISTS | گزارش reconciliation منبع/شواهد؛ هر نتیجه باید به ورودی، scope و evidence دقیق متصل باشد. |
+| `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | F01/F13 | EXISTS | اختیار تصمیم فنی، سطح اعتبار evidence، approval، review و تفکیک ادعا از اثبات. |
+
+### 4.3 Strategy — `docs/03_STRATEGY/` (2 فایل)
+
+| Path | Family | Status | مالکیت/مسئولیت |
+|---|---|---|---|
+| `CISD_REQUIREMENTS_TRACEABILITY.md` | F02/F03 | EXISTS | اتصال قواعد/نیازمندی‌های CISD به منبع و آزمون؛ نباید با requirements register یا invariant matrix بی‌دلیل تکرار شود. |
+| `CISD_STRATEGY_SPECIFICATION.md` | F02 | EXISTS / DRAFT / NOT APPROVED | سند مشخصات استراتژی؛ وضعیت DRAFT به معنی عدم تصویب نهایی قواعد و ممنوعیت فرض‌کردن آن به‌عنوان مجوز EA/live است. |
+
+### 4.4 Requirements — `docs/04_REQUIREMENTS/` (1 فایل)
+
+| Path | Family | Status | مسئولیت |
+|---|---|---|---|
+| `CISD_REQUIREMENTS_REGISTER.md` | F03 | EXISTS | ثبت نیازمندی‌ها و شناسه‌های قابل‌ردیابی؛ مالک requirement، rationale و acceptance باید در همین خانواده canonical باقی بماند. |
+
+### 4.5 Canonical schemas، contracts و تصمیم‌های دامنه — `docs/04_SCHEMAS/` (48 فایل)
+
+| Path | Family | Status | مسئولیت / دامنه |
+|---|---|---|---|
+| `CISD_EVENT_CONTRACTS.schema.json` | F04 | EXISTS | قرارداد machine-readable رویدادهای CISD؛ مرجع ساختاری schema. |
+| `CISD_EVENT_INVARIANTS.md` | F04/F03 | EXISTS | invariants رویدادهای CISD و قواعدی که باید به predicate/test نگاشت شوند. |
+| `HTF_STRUCTURAL_BIAS_CONTRACT.md` | F04 | EXISTS | قرارداد bias ساختاری تایم‌فریم بالاتر. |
+| `HTF_STRUCTURAL_BIAS_DECISION_PROPOSALS.md` | F04/F02 | EXISTS / PROPOSAL | پیشنهادهای تصمیم درباره HTF bias؛ تا تصویب نباید normative تلقی شود. |
+| `MARKET_STRUCTURE_EVENT_LIFECYCLE_CONTRACT.md` | F04 | EXISTS | چرخه عمر رویدادهای ساختار بازار و state transitions. |
+| `RP02_BREAK_REFERENCE_DECISIONS.md` | F04/F02 | EXISTS | تصمیم‌های reference برای break در RP-02. |
+| `RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md` | F04/F02 | EXISTS | تصمیم‌های directional authority در RP-03. |
+| `RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md` | F04/F02 | EXISTS | تصمیم‌های initialization ساختار محافظت‌شده در RP-04. |
+| `RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md` | F04/F02 | EXISTS | تصمیم‌های continuation، BOS/MSS و consumption در RP-05. |
+| `RP06_LIFECYCLE_FRESHNESS_CORRECTION_REPLAY_DECISIONS.md` | F04/F02 | EXISTS | تصمیم‌های lifecycle، freshness، correction و replay در RP-06. |
+| `RP07_AUTHORITY_EVIDENCE_AND_PROVENANCE_CONTRACT_PROPOSAL.md` | F04/F05 | EXISTS / PROPOSAL | پیشنهاد قرارداد authority evidence و provenance؛ وضعیت proposal باید حفظ شود. |
+| `RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md` | F04/F05 | EXISTS / PROPOSAL | پیشنهاد calendar closure و local-time contract؛ گرامر/semantics حل‌نشده نباید اختراع شود. |
+| `RP07_CANONICAL_EVENT_ENVELOPE_IDENTITY_ARCHITECTURE.md` | F04 | EXISTS | معماری canonical event envelope و identity. |
+| `RP07_COMMON_PRIMITIVES_AND_TYPED_IDENTIFIERS.md` | F04 | EXISTS | primitiveهای مشترک و typed identifiers. |
+| `RP07_EVIDENCE_ARTIFACTS.schema.json` | F04/F05 | EXISTS | schema artifactهای evidence. |
+| `RP07_PHASE_4B_SOURCE_AND_SWING_PAYLOAD_CONTRACTS.md` | F04/F05 | EXISTS | قرارداد payloadهای source و swing در Phase 4B. |
+| `RP07_PHASE_4C_STRUCTURAL_EVENT_PAYLOAD_CONTRACTS.md` | F04 | EXISTS | قرارداد payload رویدادهای ساختاری در Phase 4C. |
+| `RP07_PHASE_4D_LIFECYCLE_ELIGIBILITY_DEPENDENCY_REPLAY_CONTRACTS.md` | F04 | EXISTS | lifecycle، eligibility، dependency و replay contracts در Phase 4D. |
+| `RP07_PHASE_4E_CROSS_RECORD_SEMANTIC_VALIDATION_CONTRACT.md` | F04/F07 | EXISTS | قرارداد validation معنایی cross-record در Phase 4E. |
+| `RP07_PHASE_4F_CANONICAL_EVENT_IDENTITY_VERIFICATION.md` | F04/F07 | EXISTS | verification هویت canonical event در Phase 4F. |
+| `RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md` | F04/F05 | EXISTS | قرارداد immutable registry artifactها. |
+| `RP07_PHASE_5A2B_DATASET_MANIFEST_AND_SOURCE_COVERAGE_CONTRACT.md` | F04/F05 | EXISTS | dataset manifest و source coverage. |
+| `RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md` | F04/F05 | EXISTS | source admission و finality contract؛ جزئیات unresolved باید BLOCKED بمانند. |
+| `RP07_PHASE_5A2D_VALIDATION_CONTEXT_RESOLVER_CONTRACT.md` | F04/F07 | EXISTS | قرارداد resolver برای Validation Context. |
+| `RP07_PHASE_5A2E_EVIDENCE_AND_TRACEABILITY_RECONCILIATION.md` | F04/F07 | EXISTS | reconciliation شواهد و traceability. |
+| `RP07_PHASE_5A2_REGISTRY_AND_DATASET_COMPLETENESS_CONTRACT_AUDIT.md` | F04/F07 | EXISTS | audit completeness registry و dataset. |
+| `RP07_PHASE_5B1_PROTECTED_LEVEL_IDENTITY_AND_PENDING_EVALUATION_DECISIONS.md` | F04 | EXISTS | identity سطح محافظت‌شده و تصمیم‌های pending evaluation. |
+| `RP07_PHASE_5B2_MODEL_QUALIFICATION_AND_C1_C2_EVIDENCE_CONTRACT.md` | F04/F07 | EXISTS | model qualification و evidence C1/C2. |
+| `RP07_PHASE_5B3B_CANONICAL_HASH_RECIPE_CATALOG.md` | F04 | EXISTS | فهرست canonical recipeهای hash. |
+| `RP07_PHASE_5B3_CROSS_CONTRACT_FREEZE_AND_SCHEMA_INTEGRATION_DECISIONS.md` | F04 | EXISTS | تصمیم‌های freeze بین‌قراردادی و schema integration. |
+| `RP07_PHASE_5B4A_CROSS_RECORD_SEMANTIC_RESOLVER_DESIGN.md` | F04/F07 | EXISTS | طراحی resolver معنایی cross-record. |
+| `RP07_PHASE_5B4B_SOURCE_BUNDLE_AND_CONTRACT_ARTIFACT_RESOLUTION.md` | F04/F05 | EXISTS | resolution source bundle و contract artifact. |
+| `RP07_PHASE_5B4C_MODEL_EVIDENCE_LINEAGE_AND_H1_PROJECTION.md` | F04/F05 | EXISTS | lineage شواهد مدل و H1 projection. |
+| `RP07_PHASE_5B4D_CONSUMPTION_LIFECYCLE_AND_TEMPORAL_CONFORMANCE.md` | F04 | EXISTS | conformance زمانی و lifecycle مصرف. |
+| `RP07_PHASE_5B4E_CONTEXT_FINDING_SCOPE_AND_STATUS_ISOLATION.md` | F04/F07 | EXISTS | scope finding و جداسازی status در context. |
+| `RP07_PHASE_5B4F_QUALIFICATION_TIME_AND_SCOPE_CONFORMANCE.md` | F04 | EXISTS | qualification time و scope conformance. |
+| `RP07_PHASE_5B4G_CONTEXT_EVENT_CLOSURE_AND_BUNDLE_PINNING.md` | F04/F05 | EXISTS | context event closure و pinning bundle. |
+| `RP07_PHASE_5B4_CROSS_RECORD_SEMANTIC_RESOLVER_CONTRACT.md` | F04/F07 | EXISTS | قرارداد resolver معنایی cross-record. |
+| `RP07_PHASE_5_SPECIALIST_SEMANTIC_VALIDATION_ARCHITECTURE.md` | F04/F07 | EXISTS | معماری validation معنایی تخصصی. |
+| `RP07_SCHEMA_GAP_ANALYSIS.md` | F04/F07 | EXISTS | gap analysis قراردادها و schemaها. |
+| `SOURCE_EVIDENCE_FOUNDATION_DECISIONS.md` | F04/F05 | EXISTS | تصمیم‌های foundation برای source evidence. |
+| `STRUCTURAL_BREAK_EVENT_CONTRACT.md` | F04 | EXISTS | قرارداد رویداد structural break. |
+| `STRUCTURAL_DECISION_CONSOLIDATION_REGISTER.md` | F04/F02 | EXISTS | register تجمیع تصمیم‌های ساختاری. |
+| `STRUCTURAL_TRANSITION_CROSS_CONTRACT_CONSISTENCY_AUDIT.md` | F04/F07 | EXISTS | audit سازگاری cross-contract برای transitionها. |
+| `STRUCTURAL_TRANSITION_DECISION_PROPOSALS.md` | F04/F02 | EXISTS / PROPOSAL | پیشنهادهای تصمیم transition؛ تصویب‌نشده را normative نکن. |
+| `STRUCTURAL_TRANSITION_STATE_MACHINE_CONTRACT.md` | F04 | EXISTS | قرارداد state machine انتقال ساختاری. |
+| `SWING_CONFIRMATION_CONTRACT.md` | F04 | EXISTS | قرارداد تأیید Swing. |
+| `SWING_CONFIRMATION_DECISION_PROPOSALS.md` | F04/F02 | EXISTS / PROPOSAL | پیشنهادهای تصمیم swing confirmation. |
+
+> تعداد 48 فایل در این بخش باید با tree snapshot تطبیق داده شود. هر فایل proposal باید در ارجاعات مصرف‌کننده با برچسب non-normative باقی بماند تا زمان تصویب.
+
+### 4.6 Validation documentation — `docs/08_VALIDATION/` (10 فایل)
+
+| Path | Family | Status | مسئولیت |
+|---|---|---|---|
+| `CISD_REFERENCE_MODEL_COVERAGE_MATRIX.md` | F06/F07 | EXISTS | ماتریس پوشش مدل مرجع؛ پوشش برنامه‌ریزی‌شده را از coverage واقعاً آزموده‌شده جدا می‌کند. |
+| `CISD_REFERENCE_MODEL_REVIEW.md` | F06/F07 | EXISTS | گزارش review مدل مرجع؛ نباید وجود مدل کامل را صرفاً از عنوان نتیجه گرفت. |
+| `LOCAL_VALIDATION_BRIDGE.md` | F07/F10 | EXISTS / CANONICAL BRIDGE | مرجع ابزارهای validation محلی و نحوه استفاده؛ LOC باید از این bridge reuse کند و validator موازی نسازد. |
+| `RP07_PHASE_5A_INVARIANT_TRACEABILITY_MATRIX.md` | F03/F07 | EXISTS | traceability invariantهای Phase 5A. |
+| `RP07_PHASE_5B4_IMPLEMENTATION_VALIDATION.md` | F07 | EXISTS | گزارش پیاده‌سازی/اعتبارسنجی Phase 5B4؛ نتیجه فقط به commit و scope مندرج در گزارش مربوط است. |
+| `RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md` | F05/F07 | EXISTS | مستند Increment 2 برای Evidence Integrity. |
+| `RP07_PHASE_5B6_RP01_SOURCE_SWING_IMPLEMENTATION.md` | F05/F07 | EXISTS | مستند پیاده‌سازی RP-01 source/swing. |
+| `RP07_PHASE_5_INVARIANT_TRACEABILITY_MATRIX.md` | F03/F07 | EXISTS | traceability invariantهای Phase 5. |
+| `RP07_SCHEMA_VALIDATION_EVIDENCE_20261121.md` | F07/F13 | EXISTS | evidence گزارش‌شده schema validation با تاریخ در نام؛ دامنه همان گزارش ملاک است. |
+| `RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md` | F04/F07 | EXISTS | inventory typed reference و audit شکاف‌های معنایی؛ مرجع وضعیت gapها و targetهای unresolved در دامنه RP-07. |
+
+### 4.7 Local Control Center specification — `docs/09_LOCAL_CONTROL_CENTER/` (3 فایل)
+
+| Path | Family | Status | مسئولیت |
+|---|---|---|---|
+| `PRODUCT_REQUIREMENTS.md` | F10 | EXISTS / APPROVED PRODUCT BASELINE | اهداف محصول LOC، navigation، repository manager، safe update، build/validation، evidence، امنیت و فازهای توسعه. |
+| `LOC-0_SPECIFICATION_AND_ACCEPTANCE.md` | F10/F03 | EXISTS / CANONICAL SPECIFICATION | قرارداد LOC-0، requirements traceability، threat model، trust boundaries، registry/manifest/report و acceptance gates؛ specification gate است، نه executable prototype. |
+| `LOC-1_IMPLEMENTATION_PLAN.md` | F10/F14 | EXISTS / NOT YET IMPLEMENTED | طرح اجرایی prototype مصنوعی PowerShell 7 + Python؛ مسیر فایل‌های آینده، pinning، run lifecycle و acceptance. LOC-1 plan وجود دارد ولی پیاده‌سازی آن را اثبات نمی‌کند. |
+
+### 4.8 Asset — `docs/assets/` (1 فایل)
+
+| Path | Family | Status | مسئولیت |
+|---|---|---|---|
+| `QUANTFORGE_FUTURE_SYSTEM_VISION.svg` | F01/F13 | EXISTS | دارایی بصری چشم‌انداز سیستم؛ نمای مفهومی است و نباید از آن وضعیت اجرایی اجزا استنتاج شود. |
+
+### 4.9 CISD validation implementation — `tools/cisd-validation/` (34 فایل)
+
+| Path | Family | Status | مسئولیت |
+|---|---|---|---|
+| `README.md` | F07 | EXISTS | راهنمای ابزارهای validation و قراردادهای اجرای آن‌ها. |
+| `Run-CISDReferenceTests.ps1` | F07 | EXISTS | runner مرجع تست‌های CISD؛ دامنه واقعی اجرا باید از گزارش خروجی خوانده شود. |
+| `audit_phase5a_traceability.py` | F07 | EXISTS | ابزار audit traceability برای Phase 5A. |
+| `build_c1_c2_e2e_smoke_bundle.py` | F07 | EXISTS | ساخت smoke bundle برای مسیر end-to-end C1/C2. |
+| `build_cross_record_ready_smoke_bundle.py` | F07 | EXISTS | ساخت bundle مثبت cross-record READY. |
+| `cross_record_blocked_smoke_bundle.json` | F07 | EXISTS / FIXTURE | fixture منفی/blocked برای resolver cross-record. |
+| `cross_record_resolver.py` | F07 | EXISTS | resolver معنایی cross-record؛ validator است نه reference trading engine. |
+| `evidence_hash_contract.py` | F04/F07 | EXISTS | پیاده‌سازی hash contract برای evidence artifactها. |
+| `evidence_hash_known_answer_vectors.json` | F07 | EXISTS / FIXTURE | known-answer vectors برای hash tests. |
+| `evidence_schema_smoke_cases.json` | F07 | EXISTS / FIXTURE | نمونه‌های مثبت/منفی smoke برای evidence schema. |
+| `identity_contract.py` | F04/F07 | EXISTS | helper/contract منطق identity. |
+| `identity_smoke_bundle.json` | F07 | EXISTS / FIXTURE | fixture smoke برای identity. |
+| `reference_model.py` | F06/F07 | EXISTS | ابزار/مدل مرجع در دامنه تستی تعریف‌شده؛ وضعیت و coverage آن باید از review و test evidence خوانده شود، نه از نام فایل. |
+| `requirements-identity.txt` | F14 | EXISTS | dependency pin/constraint برای مسیر identity. |
+| `requirements-schema.txt` | F14 | EXISTS | dependencyهای schema validation؛ محیط اجرا باید مطابق راهنمای local bridge باشد. |
+| `rp01_evidence_integrity.py` | F05/F07 | EXISTS | specialist validator برای evidence integrity در RP-01. |
+| `rp01_source_correction.py` | F05/F07 | EXISTS | specialist validator برای SourceCorrection. |
+| `rp01_source_swing.py` | F05/F07 | EXISTS | specialist validator برای source/swing در RP-01. |
+| `semantic_smoke_bundle.json` | F07 | EXISTS / FIXTURE | fixture semantic smoke. |
+| `schema_smoke_cases.json` | F07 | EXISTS / FIXTURE | fixtureهای مثبت/منفی schema validation. |
+| `test_cross_record_resolver.py` | F07 | EXISTS | آزمون resolver cross-record، شامل رفتارهای مثبت و منفی تعریف‌شده. |
+| `test_evidence_hash_contract.py` | F07 | EXISTS | تست hash contract و known-answer vectors. |
+| `test_identity_contract.py` | F07 | EXISTS | تست identity contract. |
+| `test_phase5a_traceability_audit.py` | F07 | EXISTS | تست audit traceability Phase 5A. |
+| `test_phase5b5_c1_c2_e2e.py` | F07 | EXISTS | تست end-to-end smoke مربوط به C1/C2. |
+| `test_rp01_evidence_integrity.py` | F07 | EXISTS | تست specialist evidence integrity. |
+| `test_rp01_source_correction.py` | F07 | EXISTS | تست specialist SourceCorrection. |
+| `test_rp01_source_swing.py` | F07 | EXISTS | تست specialist source/swing. |
+| `test_validate_semantics.py` | F07 | EXISTS | تست semantic validation. |
+| `tests/test_reference_model.py` | F06/F07 | EXISTS | تست‌های مدل مرجع در زیرپوشه tests. |
+| `validate_evidence_schema.py` | F07 | EXISTS | اعتبارسنج schema evidence و smoke cases. |
+| `validate_identity.py` | F07 | EXISTS | validator هویت. |
+| `validate_schema.py` | F07 | EXISTS | validator schemaهای CISD؛ مرجع اجرا از Local Validation Bridge. |
+| `validate_semantics.py` | F07 | EXISTS | validator معنایی CISD؛ نباید با LOC دوباره پیاده‌سازی شود. |
+
+### 4.10 Local Validation Bridge implementation — `tools/local-validation/` (12 فایل)
+
+| Path | Family | Status | مسئولیت |
+|---|---|---|---|
+| `README_FA.md` | F07/F10 | EXISTS | راهنمای فارسی sync/validation محلی، prerequisiteها و گردش‌کار اجرا. |
+| `Run-LocalValidation.ps1` | F07/F10 | EXISTS | orchestrator موجود local validation؛ wrapper مرکب است و نباید بدون تحلیل side effect به‌عنوان job عمومی LOC اجرا شود. |
+| `Run-Phase4FIdentityValidationWithClipboard.ps1` | F07 | EXISTS | runner validation هویت Phase 4F با capture گزارش/clipboard. |
+| `Run-Phase5AClosureValidationWithClipboard.ps1` | F07 | EXISTS | runner validation closure مربوط به Phase 5A. |
+| `Run-Phase5B3ValidationWithClipboard.ps1` | F07 | EXISTS | runner integrated validation Phase 5B3. |
+| `Run-Phase5B4ValidationWithClipboard.ps1` | F07 | EXISTS | runner validation Phase 5B4. |
+| `Run-Phase5B5ValidationWithClipboard.ps1` | F07 | EXISTS | runner validation Phase 5B5. |
+| `Run-Phase5B_RP01EvidenceIntegrityValidationWithClipboard.ps1` | F07 | EXISTS | runner RP-01 Evidence Integrity. |
+| `Run-Phase5B_RP01SourceSwingValidationWithClipboard.ps1` | F07 | EXISTS | runner RP-01 Source/Swing. |
+| `Run-SchemaValidationWithClipboard.ps1` | F07 | EXISTS | runner schema/semantic report capture؛ نام legacy ممکن است دامنه واقعی را کامل منعکس نکند. |
+| `Sync-Repository.ps1` | F14/F10 | EXISTS | safe repository synchronization؛ state-changing و باید با policy خود اجرا شود. |
+| `compile_ea.py` | F09/F07 | EXISTS / BLOCKED UNTIL EA SOURCE | adapter/ابزار compile؛ وجود آن به معنی وجود EA source یا اجرای موفق compile نیست. |
+
+### 4.11 Project progress — `tools/project-progress/` (2 فایل)
+
+| Path | Family | Status | مسئولیت |
+|---|---|---|---|
+| `render_progress.py` | F01/F13 | EXISTS | renderer مدل پیشرفت canonical به خروجی نمایشی README. |
+| `test_render_progress.py` | F07 | EXISTS | تست renderer پیشرفت. |
+
+---
+
+## 5. فهرست فایل‌های آینده و ساختار هدف
+
+این بخش **catalog برنامه‌ریزی‌شده** است، نه ادعای وجود فایل‌ها. فایل‌های جدید فقط با یک work package، مالک canonical، dependency، acceptance criteria و تصمیم ایجاد می‌شوند. پیش از ساخت هر مسیر باید tree و Knowledge Index دوباره بررسی شوند تا فایل موجود دوباره ساخته نشود.
+
+### 5.1 خانواده F01 — Governance, Product & Architecture
+
+| Planned path | Status | نقش/محتوا | وابستگی و معیار پذیرش |
+|---|---|---|---|
+| `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION.md` | PLANNED | تعریف محصول، کاربران/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | با Architecture، Product Requirements، Decision Register و Strategy status همسو؛ بدون تصویب قواعد معاملاتی جدید |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE.md` | PLANNED | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مکمل Engineering Architecture؛ باید تفاوت architecture vision و implementation status را نشان دهد |
+| همین سند: `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | IN_PROGRESS در زمان ایجاد / سپس EXISTS | inventory، path ownership، family mapping، status، dependencies، planned file register و lifecycle | باید با tree واقعی و Knowledge Index همگام شود |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_ARCHITECTURE_DECISION_LOG.md` | PROPOSED / DEFERRED | فقط در صورت اثبات نیاز به تجمیع معماری؛ در حال حاضر Decision Register و سندهای canonical موجود را duplicate نکند | ایجاد فقط پس از audit ساختار تصمیم‌های فعلی |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_RELEASE_GOVERNANCE.md` | PROPOSED | release criteria، artifact signing، promotion، rollback و owner authorization | فقط اگر DEVELOPMENT_AND_VALIDATION_GOVERNANCE پوشش کافی ندهد |
+
+### 5.2 خانواده F02 — Strategy Research & Specification
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md` | EXISTS / DRAFT | مرجع فعلی است؛ نسخه دوم موازی ساخته نشود | ارتقا فقط با formal review و approval |
+| `docs/03_STRATEGY/CISD_MARKET_STRUCTURE_MODEL.md` | PROPOSED | مدل مفهومی و state semantics بازار در صورت نبود مرجع واحد | ابتدا محتوای RP-02 تا RP-06 و موجودی schemaها reconcile شود |
+| `docs/03_STRATEGY/CISD_SIGNAL_AND_SETUP_MODEL.md` | PROPOSED | تعریف setup، signal eligibility و separation بین context/trigger | تا زمانی که استراتژی تصویب نشده صرفاً proposal |
+| `docs/03_STRATEGY/CISD_STRATEGY_VERSIONING_AND_CHANGELOG.md` | PROPOSED | تغییرات نسخه‌ای قواعد و compatibility | فقط در صورت نیاز واقعی به تاریخچه نسخه مستقل از Git |
+
+### 5.3 خانواده F03 — Requirements & Acceptance
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/04_REQUIREMENTS/CISD_REQUIREMENTS_REGISTER.md` | EXISTS | register فعلی؛ duplicate نشود | فقط توسعه در همان فایل |
+| `docs/04_REQUIREMENTS/QUANTFORGE_PRODUCT_REQUIREMENTS.md` | PROPOSED | requirements سطح محصول فراتر از LOC | پس از Product Master و تعیین مالکیت نیازمندی |
+| `docs/04_REQUIREMENTS/CISD_ACCEPTANCE_AND_RELEASE_GATES.md` | PROPOSED | تجمیع Gateهای acceptance اگر اسناد فعلی پراکنده و غیرقابل ردیابی باشند | نباید gateهای موجود در LOC-0 و governance را کپی کند |
+
+### 5.4 خانواده F04 — Canonical Contracts & Schemas
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/04_SCHEMAS/` schemaهای موجود | EXISTS | مالکیت canonical schemaها | فایل جدید فقط برای artifact contract جدید و مصوب |
+| `docs/04_SCHEMAS/SCHEMA_VERSIONING_AND_COMPATIBILITY_POLICY.md` | PROPOSED | versioning، compatibility، deprecation و migration | بررسی نیاز موجود در schema governance قبل از ایجاد |
+| `docs/04_SCHEMAS/CANONICAL_EVENT_CATALOG.md` | PROPOSED | index رویدادها و links به payload contracts | فقط index؛ متن schema را کپی نکند |
+| `schemas/` در ریشه | DEFERRED | محل مشترک runtime schemas در صورت نیاز tooling/build | تا زمانی که canonical schemaها در docs هستند و import path مشخص نشده، پوشه جدید نساز |
+
+### 5.5 خانواده F05 — Source Data & Evidence Ingestion
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/05_DATA_SOURCE/ SOURCE_PROVIDER_ADMISSION_POLICY.md` | PROPOSED | معیار پذیرش provider، provenance، coverage، revisions و finality | نام/مسیر نهایی پس از تصمیم؛ SOURCE_ADMISSION grammar نباید حدس زده شود |
+| `docs/05_DATA_SOURCE/INSTRUMENT_SPECIFICATION_AND_CALENDAR_POLICY.md` | PROPOSED | instrument metadata، timezone، sessions، calendar closure و local time | با RP07 calendar proposal و source policy همسو شود |
+| `docs/05_DATA_SOURCE/HISTORICAL_DATASET_LIFECYCLE.md` | PROPOSED | dataset creation, immutable manifest, correction/revision, retention | پس از مشخص شدن dataset contract |
+| `src/quantforge/data/source_registry.py` | PLANNED | provider/source registry runtime | فقط پس از approved interface و تست contract |
+| `src/quantforge/data/source_admission.py` | PLANNED | source admission logic | formal grammar و policy body باید approved باشد |
+| `src/quantforge/data/canonical_candles.py` | PLANNED | candle revision normalization and point-in-time access | schema، timezone و correction semantics باید کامل باشد |
+| `src/quantforge/data/dataset_manifest.py` | PLANNED | dataset provenance/coverage manifest | بر مبنای contract canonical؛ از ساخت schema موازی پرهیز |
+| `tests/data/` | PLANNED | source, coverage, calendar, revision tests | positive, negative, adversarial fixtures |
+
+### 5.6 خانواده F06 — Deterministic CISD & Market Core
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `src/quantforge/core/events.py` | PLANNED | typed domain events و event envelope adapter | قرارداد event و identity باید stable باشد |
+| `src/quantforge/core/market_state.py` | PLANNED | state representation و transitions | state machine normative و traceable |
+| `src/quantforge/core/swing_engine.py` | PLANNED | deterministic swing calculations | RP-01 approved semantics و fixtures |
+| `src/quantforge/core/break_engine.py` | PLANNED | break reference/confirmation | RP-02 gate |
+| `src/quantforge/core/directional_authority.py` | PLANNED | direction resolution | RP-03 gate |
+| `src/quantforge/core/protected_structure.py` | PLANNED | protected structure initialization/reversal | RP-04 gate |
+| `src/quantforge/core/continuation_engine.py` | PLANNED | BOS/MSS/consumption | RP-05 gate |
+| `src/quantforge/core/lifecycle_engine.py` | PLANNED | freshness, invalidation, correction, replay | RP-06 gate |
+| `src/quantforge/core/reference_model.py` | PLANNED | end-to-end deterministic reference model | specialist rules validated؛ independent oracle tests |
+| `src/quantforge/core/replay.py` | PLANNED | replay and deterministic event reconstruction | correction/ordering/time invariants |
+| `tests/core/` | PLANNED | golden vectors, property tests, metamorphic/adversarial tests | no-lookahead، determinism، correction/replay coverage |
+
+**مرز مهم:** فایل فعلی `tools/cisd-validation/reference_model.py` در family validation inventory شده است. مسیر آینده `src/quantforge/core/reference_model.py` صرفاً طرح مقصد است؛ قبل از ایجاد باید معلوم شود آیا همان فایل موجود قابل ارتقاست یا انتقال/migration ارزش دارد. کپی موازی ممنوع.
+
+### 5.7 خانواده F07 — Validation, Testing & Audit
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `tools/cisd-validation/` | EXISTS | validatorهای فعلی؛ canonical اجرا و تست در دامنه موجود | ابزارهای موازی نساز |
+| `tests/` در ریشه | DEFERRED | تست‌های cross-package فقط در صورت نیاز واقعی به package layout | تست‌های موجود فعلاً کنار ابزار مالک باقی می‌مانند |
+| `docs/08_VALIDATION/QUANTFORGE_VALIDATION_STRATEGY.md` | PROPOSED | test pyramid، validator independence، evidence policy | فقط در صورت عدم پوشش کافی در governance و bridge |
+| `tools/validation-reporting/` | DEFERRED | reporting مشترک، اگر runnerهای فعلی تکرار واقعی و پرهزینه نشان دهند | ابتدا refactor حداقلی و test |
+| `tests/fixtures/` | DEFERRED | shared fixtures cross-module | ownership و fixture versioning مشخص شود |
+
+### 5.8 خانواده F08 — Research, Backtesting & Statistics
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/06_RESEARCH/RESEARCH_PROTOCOL.md` | PROPOSED | research question، preregistration، hypothesis falsification و anti-overfit | بعد از stable reference model |
+| `docs/06_RESEARCH/BACKTEST_AND_COST_MODEL_SPECIFICATION.md` | PROPOSED | spread، commission، swap، slippage، execution assumptions و fill model | نیازمند data source و broker assumptions شفاف |
+| `docs/06_RESEARCH/WALK_FORWARD_AND_OOS_POLICY.md` | PROPOSED | train/validation/test split، sealed OOS و walk-forward | قبل از هر optimization |
+| `src/quantforge/research/backtest_engine.py` | PLANNED | event-driven backtest | reference model + execution assumptions validated |
+| `src/quantforge/research/cost_model.py` | PLANNED | explicit transaction costs | source/broker-specific input contracts |
+| `src/quantforge/research/metrics.py` | PLANNED | return/risk/performance statistics | metric definitions + tests |
+| `src/quantforge/research/walk_forward.py` | PLANNED | walk-forward orchestration | OOS governance |
+| `src/quantforge/research/robustness.py` | PLANNED | sensitivity, ablation, robustness | protocol and reproducibility |
+| `tests/research/` | PLANNED | synthetic known-answer tests and anti-lookahead tests | independent reference cases |
+
+### 5.9 خانواده F09 — MT5 Integration & Expert Advisor
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `MQL5/Experts/QUANTFORGE-CISD/QUANTFORGE-CISD.mq5` | PLANNED | EA entry point | مراحل A-D/E و compile gate؛ فعلاً EA source وجود ندارد |
+| `MQL5/Include/QUANTFORGE/Domain/` | PLANNED | MQL5 domain types / contracts | قراردادهای cross-language و parity tests |
+| `MQL5/Include/QUANTFORGE/Adapters/MT5DataAdapter.mqh` | PLANNED | دریافت/نرمال‌سازی داده MT5 | ابتدا read-only adapter و data quality gate |
+| `MQL5/Include/QUANTFORGE/Signals/` | PLANNED | signal detection interfaces | signal از risk و execution جدا بماند |
+| `MQL5/Include/QUANTFORGE/Risk/` | PLANNED | risk checks و sizing interfaces | risk specification و tests قبل از سفارش |
+| `MQL5/Include/QUANTFORGE/Execution/` | PLANNED | order lifecycle و broker adapter | فقط بعد از owner-approved execution gate |
+| `MQL5/Include/QUANTFORGE/Persistence/` | PLANNED | state persistence/recovery | restart/reconciliation contract |
+| `MQL5/Include/QUANTFORGE/UI/` | PLANNED | chart panel و diagnostics | presentation only؛ نباید domain logic را در UI قرار دهد |
+| `tests/mt5/` | PLANNED | adapter parity, compile, Strategy Tester smoke | MetaEditor و terminal test evidence |
+| `tools/mt5/` | DEFERRED | automation scripts برای compile/test/export | allowlist و threat model |
+
+MQL5 EA و MT5 integration در وضعیت فعلی شروع نشده‌اند. وجود `tools/local-validation/compile_ea.py` فقط ابزار compile adapter را نشان می‌دهد، نه EA source یا compile success.
+
+### 5.10 خانواده F10 — Local Control Center
+
+**تصمیم معماری جاری:** LOC-0 specification موجود است؛ LOC-1 طرح اجرایی synthetic-only است. اولین پیاده‌سازی باید CLI/PowerShell + Python باشد. WPF به مرحله بعد موکول است.
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `tools/local-control-center/Run-LocalControlCenter.ps1` | PLANNED / LOC-1 | PowerShell 7 entry point/process supervisor | LOC-1 plan؛ explicit invocation |
+| `tools/local-control-center/loc_contracts.py` | PLANNED / LOC-1 | generic LOC contracts helper؛ registry/params/manifest/task result | هیچ CISD domain rule در این ماژول کپی نشود |
+| `tools/local-control-center/registry/jobs.json` | PLANNED / LOC-1 | versioned exact allowlist | script hash + source commit pin |
+| `tools/local-control-center/schemas/job-registry.schema.json` | PLANNED / LOC-1 | closed registry schema | Draft 2020-12 و positive/negative tests |
+| `tools/local-control-center/schemas/run-manifest.schema.json` | PLANNED / LOC-1 | run evidence manifest schema | manifest machine-readable source of truth |
+| `tools/local-control-center/schemas/task-request.schema.json` | PLANNED / LOC-1 | structured task request | closed schema، no arbitrary command/path |
+| `tools/local-control-center/schemas/task-result.schema.json` | PLANNED / LOC-1 | task result contract | status/exit/artifact consistency |
+| `tools/local-control-center/jobs/synthetic_evidence_check.py` | PLANNED / LOC-1 | تنها job مجاز prototype | deterministic، synthetic-only، no network/MT5 |
+| `tools/local-control-center/fixtures/synthetic/` | PLANNED / LOC-1 | deterministic synthetic JSON/binary inputs | بدون حساب/داده واقعی |
+| `tools/local-control-center/tests/` | PLANNED / LOC-1 | Python contract و Windows PowerShell integration tests | acceptance suite و fail-closed negatives |
+| `tools/local-control-center/README.md` | PLANNED / LOC-1 | setup/run/output/troubleshooting | commandها دقیق و reproducible |
+| `apps/local-control-center/` | DEFERRED / LOC-5 | C#/WPF GUI shell | فقط بعد از پذیرش CLI/operations |
+| `apps/local-control-center/QUANTFORGE.ControlCenter.sln` | DEFERRED / LOC-5 | WPF solution | GUI implementation gate |
+| `apps/local-control-center/src/` | DEFERRED / LOC-5 | UI/presentation components | هیچ domain/validation duplication |
+| `apps/local-control-center/tests/` | DEFERRED / LOC-5 | UI/integration tests | automation و accessibility requirements |
+
+#### LOC-1 invariants که باید همراه فایل‌ها حفظ شوند
+
+- PowerShell 7؛ بدون fallback خاموش به Windows PowerShell 5.1.
+- Python از isolated interpreter مشخص؛ بدون global-Python fallback و بدون auto-install.
+- فقط job ID/version ثبت‌شده؛ executor enum و path دقیق.
+- sequential default؛ stop-on-failure و prerequisite gates.
+- script SHA-256 pin و `script_source_commit` با two-commit pinning برای جلوگیری از self-reference.
+- اجرای process با structured arguments؛ بدون shell command concatenation یا user-supplied executable path.
+- stdout/stderr capture هم‌زمان، exit code، timeout، cancellation و process-tree termination.
+- output root خارج repository در:
+  `%LOCALAPPDATA%\QUANTFORGE-CISD\local-control-center\runs`
+- manifest authoritative؛ report.md projection؛ checksum sidecar non-self-referential.
+- fail-closed برای unknown/malformed/ambiguous/timeout/incomplete/tampered.
+- no WPF، MT5، broker، Strategy Tester، GitHub export یا live trading در LOC-1.
+- LOC-1 sandbox سیستم‌عامل نیست؛ باید unelevated اجرا شود و محدودیت شبکه/دسترسی بیش‌ازحد ادعا نشود.
+
+### 5.11 خانواده F11 — Risk, Execution & Operational Safety
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/07_EXECUTION/RISK_MODEL_SPECIFICATION.md` | PROPOSED | account/equity risk، sizing، limits، drawdown و exposure | strategy + instrument contract + cost model |
+| `docs/07_EXECUTION/ORDER_LIFECYCLE_AND_RECONCILIATION.md` | PROPOSED | order state machine، retries، partial fills، broker reconciliation | پیش از هر execution implementation |
+| `docs/07_EXECUTION/FAILSAFE_AND_KILL_SWITCH_POLICY.md` | PROPOSED | fail-closed، global stop، disconnect، stale data و emergency response | safety review و owner approval |
+| `src/quantforge/risk/pre_trade_checks.py` | PLANNED | deterministic pre-trade controls | risk spec approved + tests |
+| `src/quantforge/execution/order_state.py` | PLANNED | platform-neutral order lifecycle model | order contract approved |
+| `tests/risk/` | PLANNED | boundary, overflow, exposure, failure tests | independent negative cases |
+
+هیچ‌یک از این مسیرها در snapshot مبنا موجود نیستند؛ اجرای live به‌طور پیش‌فرض بسته است.
+
+### 5.12 خانواده F12 — Shadow, Paper & Monitoring
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/08_OPERATIONS/SHADOW_AND_PAPER_PROTOCOL.md` | PROPOSED | Shadow/Paper، evidence، acceptance و stop criteria | reference model + risk + platform adapters |
+| `docs/08_OPERATIONS/INCIDENT_AND_RECOVERY_RUNBOOK.md` | PROPOSED | incident classes، response، recovery و audit | operational threat model |
+| `src/quantforge/operations/monitoring.py` | PLANNED | health/latency/staleness metrics | telemetry contracts |
+| `src/quantforge/operations/reconciliation.py` | PLANNED | internal vs platform state reconciliation | order lifecycle contract |
+| `tests/operations/` | PLANNED | failure injection و recovery | simulated incidents |
+
+### 5.13 خانواده F13 — Evidence, Reports & Knowledge
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `docs/08_VALIDATION/` | EXISTS | مالک گزارش‌های validation و audit | هر report باید commit/scope/limitations داشته باشد |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | EXISTS | snapshot جاری | به‌روزرسانی فقط هنگام تغییر پایدار |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | EXISTS | append-only transfer metadata | فقط انتقال واقعی |
+| `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` | EXISTS | source of truth برای progress | وزن/Gateها فقط از این مدل |
+| Local evidence root | EXISTS BY POLICY / OUTSIDE GIT | گزارش‌ها، manifests، logs، hashes | مسیرهای دقیق در LOC specification و local bridge |
+| `docs/08_VALIDATION/EVIDENCE_RETENTION_AND_EXPORT_POLICY.md` | PROPOSED | retention، redaction، export classification | فقط اگر governance فعلی پوشش کافی ندارد |
+
+### 5.14 خانواده F14 — CI, Release & Developer Tooling
+
+| Planned path | Status | نقش/محتوا | شرط ایجاد |
+|---|---|---|---|
+| `.github/workflows/` | DEFERRED | CI برای schema/test/lint و documentation checks | threat review، permission minimization و owner-approved policy |
+| `pyproject.toml` | PROPOSED | Python package/tooling config | پس از تعیین package boundaries و dependency policy |
+| `ruff.toml` یا تنظیمات lint در pyproject | PROPOSED | lint/static quality | انتخاب یک محل canonical؛ نه دو تنظیم موازی |
+| `mypy.ini` یا تنظیم type checking | PROPOSED | static typing checks | پس از تثبیت Python module architecture |
+| `tools/release/` | DEFERRED | packaging, checksums, release manifests | release governance و owner approval |
+| `CHANGELOG.md` | PROPOSED | release-level user-facing changes | فقط در صورت نیاز نسخه‌گذاری محصول؛ Git history و Decision Register جایگزین معنایی آن نیستند |
+
+---
+
+## 6. Dependency Map و ترتیب ساخت
+
+### 6.1 ترتیب وابستگی محصول
+
+| Gate/Phase | ورودی لازم | خروجی | چیزی که هنوز مجاز نیست |
+|---|---|---|---|
+| G0 Governance | authority، source of truth، change policy | کنترل پایدار توسعه | انتشار main بدون مجوز |
+| G1 Strategy & Requirements | strategy rules، source refs، requirement IDs | specification قابل‌آزمون | پیاده‌سازی قواعد مبهم |
+| G2 Source & Contracts | source admission، identity، calendar، schema، lineage | canonical data/evidence | backtest با داده فاقد provenance |
+| G3 RP-01..RP-06 | contracts و invariants | specialist validators و reference semantics | ادعای هسته کامل بدون coverage |
+| G4 Deterministic Reference Model | specialist semantics و replay | end-to-end deterministic model | نتیجه‌گیری سودآوری |
+| G5 Research & Statistics | model، datasets، costs، OOS protocol | empirical evidence | tuning روی sealed OOS |
+| G6 MT5 Integration | validated model و platform contract | read-only adapter سپس signal-capable EA | سفارش زنده |
+| G7 Risk/Shadow/Paper | execution/risk contracts | non-live operational evidence | عبور خودکار به live |
+| G8 Release Review | فنی + آماری + امنیت + عملیات | release eligibility recommendation | live authorization بدون مالک |
+
+### 6.2 Dependency graph
+
+```mermaid
+flowchart TD
+  G0[Governance & Authority] --> G1[Strategy & Requirements]
+  G1 --> G2[Source Evidence & Contracts]
+  G2 --> G3[RP-01 to RP-06 Validation]
+  G3 --> G4[Deterministic Reference Model]
+  G4 --> G5[Research & Statistical Evaluation]
+  G5 --> G6[MT5 Adapter & EA]
+  G6 --> G7[Risk / Shadow / Paper]
+  G7 --> G8[Independent Release Review]
+  G8 --> G9[Explicit Owner Authorization]
+  G0 --> LOC0[Local Control Center LOC-0]
+  LOC0 --> LOC1[LOC-1 Synthetic CLI]
+  LOC1 --> LOC2[Evidence Hardening]
+  LOC2 --> LOC3[Read-only MT5 Adapter]
+  LOC3 --> LOC4[Explicit Evidence Export]
+  LOC4 --> LOC5[WPF Shell]
+  LOC5 --> LOC6[Research / Tester Adapters]
+```
+
+LOC roadmap مسیر عملیاتی جدا اما مکمل است. LOC نمی‌تواند Gateهای دامنه معاملاتی را جایگزین کند.
+
+### 6.3 دو مسیر که نباید با هم اشتباه شوند
+
+- **CISD product path:** semantics -> data -> reference model -> research -> MT5 -> risk/operations.
+- **Local Control Center path:** requirements/threat model -> synthetic CLI -> manifest/evidence -> read-only adapters -> explicit export -> WPF.
+
+LOC-1 می‌تواند پیش از کامل‌شدن EA ساخته شود، زیرا prototype آن synthetic-only است؛ اما حق ندارد اجرای EA یا اعتبار استراتژی را ادعا کند.
+
+---
+
+## 7. ماتریس مالکیت canonical و جلوگیری از duplication
+
+| موضوع | Canonical owner | اسنادی که فقط ارجاع می‌دهند |
+|---|---|---|
+| Boot / per-response checkpoint | `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` | Handoff، README، این Catalog |
+| نقشه دانش و deduplication | `QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` | سایر indexها |
+| وضعیت فعلی و next action | `QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | پاسخ اتاق، README |
+| تاریخچه انتقال | `QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | Handoff جاری |
+| تصمیم‌های پایدار | `QUANTFORGE_DECISION_REGISTER_FA.md` + سند rationale canonical | Handoff، Catalog |
+| معماری کلان/roadmap | `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | Product Master، System Architecture، Catalog |
+| مدل عملیاتی/LOC | `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | LOC requirements/plan |
+| قواعد CISD | `docs/03_STRATEGY/` و تصمیم‌های RP مربوط | requirements، code، report |
+| requirements | `docs/04_REQUIREMENTS/` و traceability مربوط | strategy، test report |
+| schema/contracts | `docs/04_SCHEMAS/` | validator README، report |
+| validation evidence | `docs/08_VALIDATION/` و local evidence root | Handoff فقط خلاصه |
+| اجرای local | `tools/local-validation/` و در آینده LOC registry/runner | UI آینده |
+| وزن progress | `PROJECT_PROGRESS_MODEL.json` | README rendered output |
+| LOC acceptance | `LOC-0_SPECIFICATION_AND_ACCEPTANCE.md` | LOC-1 plan، future app |
+
+اگر مالکیت یک موضوع مبهم شد، ابتدا Knowledge Index و Decision Register اصلاح/تکمیل شوند؛ فایل جدید صرفاً برای رفع ابهام ایجاد نشود.
+
+---
+
+## 8. وضعیت واقعی پروژه در snapshot مبنا
+
+### 8.1 تأییدشده در ساختار مخزن
+
+- Governance، Knowledge Index، Handoff، Decision Register و Architecture/Roadmap وجود دارند.
+- Strategy Specification وجود دارد اما DRAFT / NOT APPROVED است.
+- Requirements register و traceability اسناد وجود دارند.
+- خانواده گسترده schema و RP-07 contractها وجود دارند.
+- ابزارهای Python validation و PowerShell local validation موجودند.
+- LOC Product Requirements و LOC-0 specification وجود دارند.
+- LOC-1 implementation plan وجود دارد، اما خودش تصریح می‌کند که implementation هنوز انجام نشده است.
+- مسیر EA source در tree مبنا وجود ندارد.
+- مسیرهای `src/`، `MQL5/`، `apps/`، `tests/` در ریشه در tree مبنا وجود ندارند.
+- مسیرهای آینده در بخش 5 صرفاً طرح و catalog هستند.
+
+### 8.2 ادعاهایی که این snapshot ثابت نمی‌کند
+
+- تکمیل همه قواعد CISD یا تصویب Strategy Specification.
+- تکمیل همه RP-01..RP-06.
+- وجود reference model end-to-end production-ready.
+- وجود dataset تاریخی پذیرفته‌شده و point-in-time clean.
+- سودآوری، robustness یا آمادگی تجاری استراتژی.
+- وجود EA، compile موفق، Strategy Tester، demo/broker validation یا live readiness.
+- وجود LOC-1 executable prototype، WPF desktop app یا اجرای موفق synthetic acceptance.
+- وجود CI pipeline فعال یا release package.
+
+### 8.3 وضعیت گیت‌ها
+
+| Area | Status | Next evidence needed |
+|---|---|---|
+| Governance & source of truth | ACTIVE / EXISTS | حفظ consistency و Handoff |
+| Strategy specification | DRAFT / NOT APPROVED | حل ambiguity، formal review و approval |
+| Requirements/traceability | EXISTS / INCREMENTAL | تکمیل trace به invariants و acceptance |
+| RP-07 contracts | SUBSTANTIAL / INCREMENTAL | رفع gapهای باقیمانده و conformance |
+| RP-01 source/swing | IMPLEMENTED IN PART / reported aggregate evidence exists | بررسی آخرین validation report و branch HEAD تازه |
+| RP-02..RP-06 | CONTRACT/DECISION WORK EXISTS; completion must be assessed per Gate | specialist validation و evidence هر RP |
+| Reference Model | PARTIAL TOOLING / NOT CLAIMED COMPLETE | coverage review و end-to-end deterministic replay |
+| Historical research | NOT_STARTED AS FULL ENGINE | accepted dataset، cost model، protocol |
+| MT5/EA | NOT_STARTED | مراحل بالادستی + separate adapter/compile gate |
+| Risk/Execution | NOT_SPECIFIED AS COMPLETE | formal spec و independent tests |
+| Shadow/Paper | NOT_STARTED | EA + risk + monitoring |
+| LOC-0 | SPECIFIED; documentation gates reviewed | هیچ‌کدام از اینها LOC executable نیست |
+| LOC-1 | PLANNED / NOT IMPLEMENTED | synthetic-only CLI implementation and Windows acceptance |
+| WPF | DEFERRED | LOC-1 accepted and UI requirements |
+| CI/Release | LIMITED / NOT ESTABLISHED AS FULL PIPELINE | policy, workflows, security review |
+
+---
+
+## 9. File Lifecycle و قواعد ایجاد/تغییر
+
+### 9.1 پیش از ساخت فایل جدید
+
+1. مسیر و نام در tree واقعی branch بررسی شود.
+2. Knowledge Index برای canonical owner بررسی شود.
+3. Decision Register و اسناد معماری/requirements مرتبط خوانده شوند.
+4. مشخص شود فایل جدید یک مفهوم مستقل دارد یا duplicate یک سند موجود است.
+5. برای فایل، حداقل metadata ثبت شود: ID، Version، Status، Owner، Scope، Parent/Source، Dependencies و Acceptance.
+6. status مناسب تعیین شود؛ PLANNED با IMPLEMENTED یا VALIDATED اشتباه نشود.
+7. فایل در یک PR کوچک و reviewable اضافه شود.
+
+### 9.2 Metadata پیشنهادی برای اسناد canonical جدید
+
+```yaml
+document_id: QF-<DOMAIN>-<SEQUENCE>
+version: 0.1.0
+status: DRAFT
+created: YYYY-MM-DD
+owner: <canonical owner>
+scope: <bounded scope>
+parent_documents:
+  - <path>
+dependencies:
+  - <path-or-contract-id>
+approval_authority: <role>
+acceptance_criteria:
+  - <testable criterion>
+```
+
+این metadata template الزام retroactive برای بازنویسی همه اسناد فعلی نیست؛ برای فایل‌های جدید و تغییرات ساختاری استفاده شود.
+
+### 9.3 تغییر نام یا جابه‌جایی فایل
+
+- مسیرهای فعلی حفظ شوند مگر migration با دلیل مشخص تصویب شود.
+- در rename، تمام markdown links، references در Python/PowerShell، CI، manifests و Handoff بررسی شوند.
+- حذف فایل تاریخی فقط پس از اثبات supersession و نبود reference انجام شود.
+- شماره‌گذاری فعلی `04_REQUIREMENTS` و `04_SCHEMAS` تکراری است؛ فعلاً تغییر نکند. اصلاح احتمالی نیازمند migration مستقل، link audit و PR مجزا است.
+
+### 9.4 تعریف Done برای یک فایل/ماژول
+
+- مالک canonical روشن است.
+- منبع و dependency مشخص‌اند.
+- محتوا با decision/requirement مرتبط trace می‌شود.
+- acceptance criteria قابل آزمون‌اند.
+- status واقع‌گرا و شواهد مناسب دارد.
+- لینک‌های داخلی و ارجاعات معتبرند.
+- فایل با سند موجود دیگر تضاد یا duplication ندارد.
+- در صورت کد: tests اجرا شده‌اند و report commit دقیق را مشخص می‌کند.
+- در صورت contract: positive، negative و compatibility cases مشخص‌اند.
+
+---
+
+## 10. ریسک‌های معماری و کنترل‌های لازم
+
+| Risk | پیامد | کنترل |
+|---|---|---|
+| Catalog drift | فایل یا وضعیت اشتباه معرفی می‌شود | tree inventory مجدد در هر بسته ساختاری |
+| Specification/code drift | implementation با rule متفاوت می‌شود | canonical ownership + traceability |
+| Duplicate validators | نتایج متناقض و maintenance cost | reuse Local Validation Bridge |
+| Validator به‌جای reference engine | validation code به‌اشتباه موتور معاملاتی تلقی می‌شود | separation of concerns و مستقل‌بودن oracle |
+| Proposal به‌عنوان قانون | semantics ساختگی و false PASS | status labeling و authority review |
+| Lookahead/data leakage | backtest غیرواقعی | point-in-time data، replay و OOS governance |
+| Hash بدون provenance | integrity اشتباه با authenticity اشتباه گرفته می‌شود | lineage، source admission و trust model |
+| AI runtime dependency | build/run به سرویس خارجی وابسته می‌شود | deterministic local-first tooling؛ بدون AI dependency |
+| Unbounded local execution | command/script injection و تخریب فایل | allowlisted jobs، fixed executors، least privilege |
+| MT5 integration زودهنگام | کدنویسی بر پایه semantics ناپایدار | مراحل A تا E پیش از F |
+| Live execution زودهنگام | ریسک سرمایه و کنترل ناکافی | default closed، risk gate و owner authorization |
+| Excessive file proliferation | اسناد تکراری و maintenance debt | create-file review و canonical owner |
+
+---
+
+## 11. راهنمای استفاده از این سند برای عامل مهندسی آینده
+
+هر عامل/اتاقی که پروژه را ادامه می‌دهد باید:
+
+1. ابتدا `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را بخواند.
+2. سپس Knowledge Index و Current Session Handoff را بخواند.
+3. HEAD واقعی branch را بررسی و تغییرات بعد از Handoff را مطالعه کند.
+4. این File Catalog را برای شناخت path ownership و خانواده‌ها بخواند.
+5. سند canonical موضوع کار را باز کند؛ به توضیح کوتاه این Catalog اکتفا نکند.
+6. status فایل را از tree و شواهد به‌روز کند؛ متن snapshot را حقیقت دائمی فرض نکند.
+7. یک work package فعال و bounded نگه دارد.
+8. در هر تغییر ساختاری، Catalog و Knowledge Index را در همان بسته یا checkpoint هماهنگ کند.
+9. در پایان هر پاسخ مرتبط، PER-RESPONSE CHECKPOINT را اجرا کند.
+10. هرگز فایل آینده را موجود، test نوشته‌شده را اجراشده، یا تست اجراشده را PASS اعلام نکند.
+
+### ترتیب مطالعه بر اساس نوع مأموریت
+
+| مأموریت | اسناد شروع |
+|---|---|
+| هر کار جدید | AI Start Here -> Knowledge Index -> Handoff -> HEAD |
+| Strategy/CISD rules | Strategy Specification -> RP decisions -> requirements/traceability -> invariants |
+| schema/identity/evidence | schemaهای مرتبط -> schema gap audit -> validation matrix -> tests |
+| validator implementation | Local Validation Bridge -> ابزار/تست موجود -> acceptance report |
+| LOC-1 | Company Operating Model -> Decision Register -> Product Requirements -> LOC-0 -> LOC-1 plan |
+| معماری کل محصول | Engineering Architecture/Roadmap -> Company Operating Model -> Product Master (پس از ایجاد) -> System Architecture (پس از ایجاد) |
+| MT5/EA در آینده | Strategy/Reference Model gates -> MT5 contracts -> Risk/Execution specs -> compile/test policy |
+| research/backtest | source admission + dataset contracts -> reference model -> cost/OOS protocol |
+
+---
+
+## 12. به‌روزرسانی و کنترل نسخه این Catalog
+
+این سند یک فایل زنده است؛ اما تغییراتش باید مبتنی بر تغییر واقعی باشد.
+
+### Triggerهای به‌روزرسانی
+
+- ایجاد، حذف، rename یا move هر فایل.
+- تغییر canonical owner یک موضوع.
+- تغییر status یک ماژول از PLANNED به IMPLEMENTED یا VALIDATED.
+- تصویب/رد یک proposal که در نقشه آینده اثر دارد.
+- تغییر dependency graph یا release gate.
+- ایجاد family جدید یا تغییر مرز خانواده‌ها.
+- اصلاح شمارش snapshot یا branch/HEAD مبنای موجودی.
+
+### فیلدهای اجباری برای هر تغییر عمده
+
+- تاریخ و commit مبنا
+- مسیر/شناسه تغییرکرده
+- status قبل و بعد
+- دلیل تغییر
+- تصمیم/requirement مرتبط
+- dependencyها
+- evidence یا acceptance
+- migration/compatibility impact
+- owner/reviewer
+
+### تاریخچه نسخه
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-11-25 | ایجاد baseline اولیه؛ inventory کامل tree مبنا، 14 خانواده معنایی، معماری لایه‌ای، مسیرهای آینده، dependency map و قواعد ownership ثبت شد. |
+
+---
+
+## 13. جمع‌بندی اجرایی
+
+- **مخزن فعلی:** 130 فایل قابل ردیابی در snapshot مبنا.
+- **خانواده‌های معنایی هدف:** 14 خانواده.
+- **مرکز ثقل فعلی:** Governance، Strategy/Requirements، Canonical Schemas، RP-07 contracts، Validation tooling و LOC-0/LOC-1 design.
+- **بزرگ‌ترین مسیر مهندسی بعدی:** تکمیل semantic gates و deterministic reference model؛ سپس research/statistics؛ سپس MT5/EA و Risk/Operations.
+- **مسیر مستقل و موازیِ کنترل‌شده:** LOC-1 synthetic CLI بر پایه طرح موجود؛ بدون WPF، MT5، broker، arbitrary shell یا GitHub export.
+- **اصل محصول:** سیستم باید deterministic، evidence-driven، modular، testable، auditable و fail-closed باشد.
+- **اصل انتشار:** هیچ PASS فنی به‌تنهایی مجوز سودآوری، انتشار یا معامله زنده نیست.
+
+این Catalog نقشه و index است؛ اسناد canonical معرفی‌شده در آن همچنان مرجع جزئیات و تصمیم‌های هر حوزه‌اند.
