@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.28.3
+- Version: 1.28.4
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
 - Current ChatGPT room: «QUANTFORGE — Arena Three-Session Build Program»
 - Expected successor: next QUANTFORGE continuation room
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest remote HEAD freshly verified after Arena privacy verification PR #24 merge: `33caac2ec31810fe102c3d0bda306f89932419c5` (2026-11-25).
+- Latest remote HEAD freshly verified after Arena privacy verification Handoff PR #25 merge: `c280defa833605f453f47a8d1631709a4016866d` (2026-11-25).
 - Historical initial HEAD for the previous continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4`.
 - Fresh remote branch HEAD at the start of the current LOC-1 planning continuation: `2d9da56eebb303cbd650a0e504cb50de94917b7d` (verified from GitHub branch ref).
 - Canonical branch HEAD after LOC-1 planning PR #11 merged: `d84f51f9cc6304024a0d433a44f270909cdb24f7` (verified from GitHub branch ref).
@@ -1039,3 +1039,18 @@ Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, determ
 - GitHub metadata verified Arena Private and canonical repository Private. Authenticated identity remains `tahanazliyan` with Admin permission; no separate least-privilege Agent identity demonstrated.
 - Arena staging HEAD observed at `b85b72db91faecbcc052f3d849455070a880ade5`; re-fetch before M-0003.
 - Next action: prepare and commit the Authority Pack and M-0003 mission package in the now-private Arena workspace. Do not begin M-0003 until mission package and access/ruleset preflight are complete.
+
+
+---
+
+## 27. 2026-11-25 — Arena privacy verification Handoff PR #25 merge
+
+- PR #25: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/25
+- Title: `docs(handoff): record Arena privacy verification merge`.
+- PR state: CLOSED / MERGED.
+- Feature branch: `docs/record-arena-privacy-merge`.
+- PR head: `e0d13a600e1b0f6f1febc378d582da471b277a5a`.
+- Final squash merge commit returned by GitHub merge operation: `c280defa833605f453f47a8d1631709a4016866d`.
+- PR #25 changed only the Current Session Handoff. The final merge SHA above supersedes any pre-merge predicted SHA shown in an earlier PR metadata snapshot.
+- Documentation-only. No runtime tests claimed. No product implementation, schema, validation, release, MT5 or trading authorization changed.
+- This Handoff update advances the document to v1.28.4 and records the exact canonical source HEAD used by the Arena Authority Pack.
