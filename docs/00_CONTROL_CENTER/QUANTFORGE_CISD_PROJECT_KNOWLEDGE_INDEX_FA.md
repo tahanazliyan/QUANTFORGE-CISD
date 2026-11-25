@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.6.0
+- Version: 2.7.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -336,3 +336,14 @@
 - M-0003 Agent execution remains NOT STARTED. M-0003 is ready for start-of-mission preflight, not yet verified as executing.
 - Remaining preflight: fresh branch-protection/Ruleset check, actual Agent identity/permission check, and canonical source HEAD comparison.
 - No runtime tests or product implementation are claimed by the Authority Pack setup.
+
+
+## 24. Arena Authority Pack refresh and M-0003 start readiness — 2026-11-25
+
+- Arena PR #8 merged the updated Authority Pack Handoff v1.28.6 and refreshed the source manifest to canonical source commit `1128f6c7140c65652c7c9bf54320f39e06ba11d1`.
+- Arena PR #9 recorded the PR #8 merge and current staging snapshot. Verified Arena staging HEAD at that time: `482559ac6bc9f0d7ba0ca0903d1b8b0e0c199560`.
+- M-0003 Mission Brief and Mission State carry the same source pin. M-0003 remains NOT_STARTED.
+- Arena repository is Private; canonical repository is Private.
+- The GitHub permission lookup for collaborator `arena-agent` returned `none`; the authenticated owner identity `tahanazliyan` has Admin permission. No separate least-privilege Agent identity is demonstrated.
+- Remaining M-0003 start preflight: verify live staging branch protection/Ruleset and confirm the Arena session's actual connected identity and permission. No settings/permission changes are authorized as part of M-0003.
+- Three-session cap remains M-0003..M-0005; local research/validation MVP target; strategy remains DRAFT / NOT APPROVED; MT5 read-only; LIVE unauthorized.
