@@ -1,14 +1,15 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.13.0
+- Version: 1.14.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
-- Current ChatGPT room: «ادامه تحقیق استراتژی CISD (8)»
-- Expected successor: «ادامه تحقیق استراتژی CISD (9)»
+- Current ChatGPT room: «QUANTFORGE — LOC-0 exit review and LOC-1 implementation planning»
+- Expected successor: next QUANTFORGE continuation room
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Fresh remote branch HEAD at the start of the 2026-11-25 continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4` (verified from the GitHub branch ref).
+- Historical initial HEAD for the previous continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4`.
+- Fresh remote branch HEAD at the start of the current LOC-1 planning continuation: `2d9da56eebb303cbd650a0e504cb50de94917b7d` (verified from GitHub branch ref).
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
@@ -709,3 +710,53 @@ Resolve and verify the dedicated Arena identity/fork delivery gate. In parallel,
 - Immediately after merge, `assistant/direct-development` pointed to this SHA; compare returned `identical` (0 ahead / 0 behind).
 - Handoff, Knowledge Index and Product Requirements now agree: LOC-0 is SPECIFIED / MERGED; LOC-1 executable implementation is NOT STARTED; fixture execution is NOT EXECUTED.
 - This entry is the pre-follow-up synchronization baseline. The live branch ref must always be fetched at the start of the next room; do not assume this remains the latest HEAD after later changes.
+
+
+---
+
+## 21. 2026-11-25 — LOC-0 exit review and LOC-1 implementation plan
+
+### Boot and canonical verification
+- Read the mandatory AI Start Here boot document, Knowledge Index, Current Session Handoff, Decision Register, Governance, Company Operating Model, LOC-0 specification and Product Requirements.
+- Fresh canonical branch HEAD at session start: 2d9da56eebb303cbd650a0e504cb50de94917b7d; this matched the prior room's final verified SHA.
+- No newer canonical commit existed at boot.
+- The branch remains assistant/direct-development; open PRs targeting main were not changed.
+
+### LOC-0 review findings and closure
+- LOC-0 document header and status ledger still said REVIEW REQUIRED / review-merge pending despite PR #8 having merged. Corrected the status.
+- AC-001: added explicit QF-LOC/QF-EVD decision-to-requirement-to-acceptance crosswalk.
+- AC-002: added a source-based inventory of existing Local Validation Bridge scripts, specialist validators, composite wrappers and new LOC-only orchestration work.
+- Confirmed Run-LocalValidation.ps1 and Run-SchemaValidationWithClipboard.ps1 have synchronization and/or clipboard/compile side effects and are not safe generic LOC-1 jobs.
+- Existing CISD domain validators remain unchanged and are not duplicated.
+- LOC-0 documentation exit gates AC-001 and AC-002: REVIEWED / SATISFIED as documentation gates. No executable tests were run by this review.
+
+### LOC-1 technical baseline
+- New plan: docs/09_LOCAL_CONTROL_CENTER/LOC-1_IMPLEMENTATION_PLAN.md.
+- Runtime: PowerShell 7 supervisor + existing isolated Python schema environment; no global-Python fallback and no package auto-install.
+- Reuse existing jsonschema>=4.22,<5 from tools/cisd-validation/requirements-schema.txt for LOC envelope schemas; do not duplicate CISD domain rules.
+- One synthetic production registry job only; failure/timeout tasks remain test-harness fixtures.
+- Process launch uses fixed interpreter, exact registry path and structured ProcessStartInfo.ArgumentList; no shell command concatenation.
+- Output root is outside the repository under %LOCALAPPDATA%\QUANTFORGE-CISD\local-control-center\runs.
+- Single-run exclusive lock, path/reparse-point checks, exact SHA-256, sequential stop-on-failure, manifest-authoritative status and report projection.
+- Resolved a source-commit self-reference risk by requiring a script commit first and a subsequent registry pin commit; script_source_commit is an ancestor reference, while runtime repository HEAD is recorded separately.
+
+### Arena verification
+- arena-staging HEAD freshly verified: b85b72db91faecbcc052f3d849455070a880ade5.
+- Latest report HANDOFF/LATEST_ARENA_REPORT.md still identifies M-0002; report content matches the merged report protocol.
+- PR #4 and PR #5: CLOSED / MERGED.
+- PR #1 from arena-staging to main: OPEN / NOT MERGED; do not merge.
+- Active ruleset arena-staging: enforcement ACTIVE, target refs/heads/arena-staging, no bypass actors, current user cannot bypass; pull-request rule requires zero approvals, thread resolution required, force updates and deletion blocked. Zero required approvals is not a successful review.
+- M-0001 evidence identifies the connected Arena identity as owner account tahanazliyan with effective admin permission. No separate least-privilege identity or personal fork has been demonstrated. Arena repository metadata reported zero forks at the last verified snapshot.
+- Arena M-0003 remains BLOCKED. No mission execution was initiated.
+
+### Current status
+- LOC-0 specification: SPECIFIED / MERGED.
+- LOC-0 AC-001 and AC-002 documentation exit gates: REVIEWED / SATISFIED.
+- LOC-1 implementation plan: SPECIFIED.
+- LOC-1 executable files: NOT IMPLEMENTED.
+- Python tests, Windows integration and synthetic end-to-end run: NOT EXECUTED.
+- MT5, WPF, broker/account access, GitHub export and live trading: OUT OF SCOPE.
+- ChatGPT Data Export remains PAUSED and untouched.
+
+### Next action
+Implement LOC1-A and LOC1-B: create the versioned JSON schemas, registry, deterministic synthetic fixtures, generic LOC contract helper and Python tests. Commit task bytes before the registry pin commit. Then implement the PowerShell 7 supervisor and Windows integration tests. Do not claim VALIDATED until the user-local Windows run evidence is reviewed.

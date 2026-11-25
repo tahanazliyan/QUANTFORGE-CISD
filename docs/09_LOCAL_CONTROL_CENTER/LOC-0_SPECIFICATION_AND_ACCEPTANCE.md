@@ -2,7 +2,7 @@
 
 - Document ID: QF-LOC-0-SPEC-001
 - Version: 0.1.0
-- Status: INTERNAL SPECIFICATION BASELINE / REVIEW REQUIRED
+- Status: CANONICAL SPECIFICATION / LOC-0 EXIT GATES AC-001 AND AC-002 REVIEWED
 - Date: 2026-11-25
 - Scope: Requirements traceability, threat model, job registry, evidence contracts and acceptance tests
 - Canonical implementation boundary: Existing Local Validation Bridge; no duplicate domain validator
@@ -40,6 +40,40 @@ Approved sequence:
 | LOC-R-013 | MT5 read-only first adapter | Company Operating Model §5.3 | Not in LOC-0/1; future adapter exposes read-only operations | Separate LOC-3 security/interface gate |
 | LOC-R-014 | WPF deferred | Company Operating Model §§5–6 | No GUI in LOC-0/1 | Scope inspection |
 | LOC-R-015 | No secrets/raw private exports | Company Operating Model §7; AI Operating Protocol | Data classification and redaction; hash is not sanitization | Secret-marker/private-data fixture rejection |
+
+## 2.1 Decision-to-requirement traceability
+
+| Decision ID | Requirement coverage | Acceptance coverage |
+|---|---|---|
+| QF-LOC-001 | LOC-R-001, LOC-R-002, LOC-R-004, LOC-R-005 | LOC-AC-002 through LOC-AC-007 |
+| QF-LOC-002 | LOC-R-002, LOC-R-014 | LOC-AC-017, LOC-AC-020 |
+| QF-LOC-003 | LOC-R-003 | LOC-AC-017 |
+| QF-LOC-004 | LOC-R-013 | LOC-AC-017 and separate LOC-3 gate |
+| QF-LOC-005 | LOC-R-001, LOC-R-004, LOC-R-007, LOC-R-008, LOC-R-010 | LOC-AC-002 through LOC-AC-016 |
+| QF-LOC-006 | LOC-R-002, LOC-R-005, LOC-R-006, LOC-R-010, LOC-R-014 | LOC-AC-003 through LOC-AC-019 |
+| QF-EVD-001 | LOC-R-007, LOC-R-008, LOC-R-009, LOC-R-010 | LOC-AC-009 through LOC-AC-016, LOC-AC-018, LOC-AC-019 |
+| QF-EVD-002 | LOC-R-012, LOC-R-015 | LOC-AC-015, LOC-AC-020 |
+
+### LOC-0 exit review
+
+Alice reviewed the decision-to-requirement-to-acceptance crosswalk against the active Decision Register. AC-001 is satisfied as a documentation/traceability gate. This is a technical review result, not an executed software test or independent third-party approval.
+
+## 2.2 Existing Local Validation Bridge inventory and adapter boundary
+
+| Capability | Existing canonical implementation | LOC-1 treatment |
+|---|---|---|
+| Safe repository synchronization | tools/local-validation/Sync-Repository.ps1 | Existing state-changing operation; excluded from the synthetic-only LOC-1 job. |
+| CISD Draft 2020-12 schema validation | tools/cisd-validation/validate_schema.py and requirements-schema.txt | Reuse unchanged for CISD event contracts; do not copy domain rules. Reuse the jsonschema library for LOC envelope schemas. |
+| CISD semantic validation | tools/cisd-validation/validate_semantics.py and test_validate_semantics.py | Future exact-path registered adapter; no duplicate CISD semantics. |
+| RP-01 source/swing validation | tools/cisd-validation/rp01_source_swing.py and matching tests | Future exact-path/hash-pinned adapter. |
+| RP-01 evidence-integrity validation | tools/cisd-validation/rp01_evidence_integrity.py and matching tests | Future exact-path/hash-pinned adapter. |
+| Other specialist validators | tools/cisd-validation/* specialist modules and tests | Admit only by exact path and versioned registry entry; no wildcard execution. |
+| MetaEditor compilation | tools/local-validation/compile_ea.py via Run-LocalValidation.ps1 | Deferred; not part of LOC-1 synthetic acceptance. |
+| Composite PowerShell wrappers | Run-LocalValidation.ps1 and Run-SchemaValidationWithClipboard.ps1 | Not generic LOC-1 jobs: they include sync and/or clipboard/report/compile side effects. |
+| LOC registry/manifest/report/path/hash/lock orchestration | No generic LOC implementation found in inspected tree | New LOC infrastructure; orchestration/evidence plumbing, not duplicate CISD validation. |
+| Synthetic evidence-check task | No existing equivalent found | New minimal deterministic LOC-1 test task. |
+
+AC-002 is satisfied as an inventory/documentation gate. This inventory does not authorize running any existing domain validator during LOC-1.
 
 ## 3. System context and trust boundaries
 
@@ -115,7 +149,7 @@ Required fields:
 - executor: enum python or powershell; no arbitrary executable path.
 - script_path: repository-relative path, no absolute path, traversal or reparse point.
 - script_sha256: 64 lowercase hexadecimal characters, pinned to reviewed source bytes.
-- source_commit: exact 40-hex Git commit.
+- script_source_commit: exact 40-hex commit that introduced the exact pinned script bytes; it must be an ancestor of the run's repository commit. The actual runtime HEAD is recorded separately in manifest.repository.commit.
 - parameter_schema: closed schema; additionalProperties=false.
 - input_allowlist: declared logical inputs and permitted roots/extensions.
 - output_allowlist: declared relative outputs beneath the run root.
@@ -240,7 +274,7 @@ The example hashes are placeholders and are not executable pins. No registry ent
       "export_eligibility": "LOCAL_ONLY"
     }
 
-The sample is illustrative only; zero hashes/commit are placeholders and must never be accepted as valid provenance.
+The sample is illustrative only; zero hashes/commit are placeholders and must never be accepted as valid provenance. Use the non-circular script pinning procedure in LOC-1 Implementation Plan: commit script bytes first, then commit the registry pin referencing that earlier script-source commit.
 
 ## 6. Markdown Report contract
 
@@ -359,7 +393,7 @@ These are not blockers for LOC-0 specification but must be decided before the ph
 |---|---|---|
 | Company/Local Control Center direction | DECIDED | Owner-approved Company Operating Model |
 | Existing Local Validation Bridge | IMPLEMENTED for current validators | LOCAL_VALIDATION_BRIDGE.md and tools/local-validation |
-| LOC-0 requirements/threat/contracts | SPECIFIED in this document | Review/merge pending |
+| LOC-0 requirements/threat/contracts | SPECIFIED / MERGED / AC-001 and AC-002 REVIEWED | Decision crosswalk and bridge inventory in §§2.1–2.2 |
 | Job runner prototype | NOT IMPLEMENTED | LOC-1 not started |
 | Manifest/report schema files | SPECIFIED conceptually; executable schemas NOT IMPLEMENTED | This contract |
 | Synthetic fixture execution | NOT EXECUTED | No run evidence |

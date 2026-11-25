@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -244,3 +244,13 @@
 - LOC-0 specification: SPECIFIED / MERGED. Executable schemas/tests and synthetic fixture execution remain NOT IMPLEMENTED / NOT EXECUTED.
 - Arena M-0003 remains BLOCKED until a dedicated identity and real fork-to-upstream PR route are verified.
 - No LOC prototype, MT5 adapter, WPF GUI, broker access or live trading is implemented by this checkpoint.
+
+
+## 16. LOC-0 exit review and LOC-1 implementation plan — 2026-11-25
+
+- LOC-0 canonical specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
+- LOC-0 AC-001 decision/requirement crosswalk and AC-002 existing-bridge inventory have been reviewed and documented. These close documentation exit gates only, not executable tests.
+- LOC-1 implementation plan: docs/09_LOCAL_CONTROL_CENTER/LOC-1_IMPLEMENTATION_PLAN.md.
+- LOC-1 remains NOT IMPLEMENTED / NOT EXECUTED. Windows PowerShell integration and synthetic end-to-end execution are still required.
+- Existing CISD schema/semantic/specialist validators remain owned by tools/cisd-validation; safe sync and compilation remain owned by tools/local-validation. LOC is orchestration and evidence plumbing only.
+- Arena M-0003 remains BLOCKED pending dedicated identity, personal fork and verified cross-fork PR delivery.
