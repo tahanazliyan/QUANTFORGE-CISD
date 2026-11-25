@@ -1,10 +1,10 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.20.0
+- Version: 1.21.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-25
-- Current ChatGPT room: «QUANTFORGE — File Catalog post-merge completion»
+- Current ChatGPT room: «QUANTFORGE — Product Master Specification»
 - Expected successor: next QUANTFORGE continuation room
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
@@ -15,6 +15,7 @@
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest verified `assistant/direct-development` HEAD after PR #13 merge: `65b1325fabf99686c63444dca2c943956d6dfaa9` (merge commit; PR #13 is CLOSED / MERGED).
 - Latest verified `assistant/direct-development` HEAD after Catalog completion PR #14 merge: `f53a014d5316778c6daa3a19584bba4ea1f1a947` (squash merge; PR #14 is CLOSED / MERGED).
+- Latest verified `assistant/direct-development` HEAD after Product Master PR #16 merge: `c151244942421ef14c0db507ca1ab129ee928956` (squash merge; PR #16 is CLOSED / MERGED).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
 - Latest owner-reported local validation: `2026-11-23T08:05:31.4258511Z`; tested commit `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`; Safe Sync `SYNCED`; working tree `CLEAN`; RP-01 aggregate 63/63.
 - Local branch: `assistant/direct-development`; upstream: `origin/assistant/direct-development`
@@ -80,7 +81,7 @@
 - Product Master path: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`.
 - Initial document version: 0.1.0; creation commit: `9b5fc0232c8995a80b9e4660be9e58315d31140a`.
 - Internal review refinement: Product Master v0.1.1 clarifies PAPER fail-closed wording and adds non-binding recommendations for all five owner-reserved product decisions; no owner decision is inferred.
-- Pull request: [#16 — docs(product): establish QUANTFORGE Product Master Specification](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/16), OPEN at this checkpoint.
+- Pull request: [#16 — docs(product): establish QUANTFORGE Product Master Specification](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/16), CLOSED / MERGED.
 - Status: DRAFT / READY FOR OWNER PRODUCT REVIEW; no owner approval is inferred.
 - The document defines QUANTFORGE as an evidence-driven quantitative research and controlled trading engineering platform, with CISD as the initial strategy domain.
 - It distinguishes four product capability groups, the Control Center, and cross-cutting Governance & Knowledge; separates product outcomes from implementation claims.
@@ -93,6 +94,20 @@
 
 ---
  
+## 0E. Merge نهایی Product Master draft و Handoff synchronization — 2026-11-25
+
+- PR #16: [docs(product): establish QUANTFORGE Product Master Specification](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/16).
+- GitHub verified: CLOSED / MERGED at `2026-11-25T09:00:37Z`; squash merge commit: `c151244942421ef14c0db507ca1ab129ee928956`.
+- PR #16 changed four documentation files: Product Master, Knowledge Index, File Catalog and Current Session Handoff.
+- Product Master v0.1.1 is merged as DRAFT / READY FOR OWNER PRODUCT REVIEW; merge does not constitute owner approval.
+- Knowledge Index v1.9.0 and File Catalog v0.3.0 register the Product Master as canonical. The Catalog's 131-file count remains the immutable PR #13 inventory snapshot.
+- This Handoff synchronization branch starts from the verified PR #16 merge commit. Handoff version advances from 1.20.0 to 1.21.0.
+- No executable code, tests, strategy semantics, schema semantics, progress Gate, validation status, release eligibility or trading authorization changed.
+- No executable tests were applicable or claimed; read-back and cross-document consistency checks were completed.
+- Next action: owner review of Product Master §§1–16, especially the five non-binding recommendations in §14. After explicit owner approval or requested revisions, finalize Product Master; only then derive System Architecture.
+
+---
+
 ## 1. هدف و مرجعیت
 
 این فایل snapshot عملیاتی قابل جایگزینی است؛ منبع تعریف استراتژی، schema یا معماری نیست. هر اتاق جدید ابتدا باید سند `AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را بخواند و سپس BOOT SEQUENCE را اجرا کند.
