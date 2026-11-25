@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.11.0
+- Version: 1.12.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-11-24
-- Current ChatGPT room reported by owner: «ادامه تحقیق استراتژی CISD (2)»
-- Expected successor: «ادامه تحقیق استراتژی CISD (3)»
+- Updated: 2026-11-25
+- Current ChatGPT room: «ادامه تحقیق استراتژی CISD (8)»
+- Expected successor: «ادامه تحقیق استراتژی CISD (9)»
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Fresh remote branch HEAD at the current continuation: `6feec73b730f48bfccff346aba989cc284f24b7d` (verified from the GitHub branch ref before this documentation package).
+- Fresh remote branch HEAD at the start of the 2026-11-25 continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4` (verified from the GitHub branch ref).
 - Latest owner-reported and Safe-Sync-verified branch HEAD for RP-01 SourceCorrection validation: `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`.
 - Remote branch HEAD freshly verified before current documentation increment: `b58f76dbacf75bf97580d6b0f79c487924c66bfc` (commit message: `docs(rp07): advance authority identity design checkpoint`).
 - Latest implementation checkpoint: RP-01 SourceCorrection specialist and aggregate runner are committed; Windows local validation PASSED 63/63 on `a9ddd3835c72bdeb883ba65b453e9a3f6af5456b`. Project progress-model renderer was separately Windows-validated 6/6 and README/model check passed on `91ffbcd3e20615b806889f89b56a4fdee8334fd7`.
@@ -624,3 +624,44 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 - PR #3 is merged; no new implementation or validation claim follows from that documentation merge.
 - Continue with LOC-0/M-0003 preparation only under the gates already recorded in §§15–16: inspect existing Local Validation Bridge and requirements; keep synthetic fixtures only; verify the dedicated Arena identity and fork-to-upstream PR route before launching Arena.
 - Do not activate ChatGPT export recovery; it remains PAUSED.
+
+
+---
+
+## 18. 2026-11-25 — LOC-0 boot, Arena security gate and internal specification checkpoint
+
+### Canonical branch and PR verification
+- Fresh branch ref: assistant/direct-development.
+- HEAD at start of this continuation: d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4; matches the owner-provided continuation prompt.
+- PR #3 (Company Operating Model & Local Evidence Pipeline): closed, merged=true; GitHub merge commit afe43f765700ad82f2b23e99c9c8573fe353214b.
+- Compare: development branch 14 commits ahead and 0 behind that merge commit.
+- Alice's delegated technical PR lifecycle is active under QF-GOV-001.
+
+### Arena status and stop condition
+- Arena arena-staging HEAD: b85b72db91faecbcc052f3d849455070a880ade5.
+- Latest report: HANDOFF/LATEST_ARENA_REPORT.md, blob 6fe58101bbeb802bded016cb3210b47d97768e8b; latest completed mission M-0002.
+- Arena PR #4 and #5 are merged. PR #1 from arena-staging to main remains OPEN and MUST NOT be merged.
+- No dedicated least-privilege Arena identity, personal fork owner or successful cross-fork test PR has been verified. M-0003 Arena execution remains BLOCKED.
+- Do not request credentials, tokens, recovery codes, cookies or private keys. Only the public username of the separately provisioned identity is needed.
+
+### LOC-0 source reconciliation
+- Read the approved Company Operating Model, Product Requirements, Local Validation Bridge, implementation README, Run-LocalValidation.ps1, Decision Register, Knowledge Index and Governance.
+- Existing bridge already owns safe repository synchronization, schema validation, semantic validation, specialist runners, evidence capture and MetaEditor compilation adapter. LOC must orchestrate registered operations rather than reimplement domain logic.
+- Product Requirements had a PROPOSED header despite the approved architecture delta in §11. Status is clarified: architecture direction APPROVED; detailed requirements remain IN PROGRESS.
+- Governance contained legacy owner-approval statements for routine technical merges and obsolete Arena-as-optional-reviewer wording. They are superseded by QF-GOV-001 and the current AI workforce model.
+
+### Current LOC-0 state
+- Company operating model/product direction: DECIDED.
+- LOC-0 specification and acceptance contract: authored in this continuation package; pending PR review/merge.
+- Threat model, job registry, manifest/report contracts and acceptance tests: specified; not implemented as executable runner code.
+- LOC-1 executable prototype: NOT STARTED.
+- Synthetic fixture validation: NOT EXECUTED.
+- MT5 adapter, WPF GUI, broker/account access, arbitrary shell execution and live trading: OUT OF SCOPE.
+- Arena M-0003: BLOCKED pending dedicated identity and verified fork-to-upstream PR delivery.
+
+### Next action
+1. Alice completes the LOC-0 specification/governance PR, reviews the full diff and merges only if all checks pass.
+2. After canonical merge, LOC-0 is the source for the next implementation package.
+3. Verify the dedicated Arena identity, personal fork, absence of upstream write permission and a real cross-fork test PR. Do not launch M-0003 before evidence.
+4. Begin LOC-1 only after LOC-0 contract acceptance; synthetic fixtures only.
+5. Keep ChatGPT Data Export PAUSED and untouched.

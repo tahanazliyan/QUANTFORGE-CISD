@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company & Local Operations)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: ACTIVE
 - Last updated: 2026-11-24
 
@@ -36,3 +36,6 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 - SUPERSEDED: replaced by a later decision; retain history.
 
 A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
+
+| QF-LOC-005 | LOC-0 defines one allowlisted orchestration/evidence envelope and reuses existing Local Validation Bridge domain validators | DECIDED | LOC-0 Specification §§2–5 |
+| QF-LOC-006 | First prototype is PowerShell 7 + Python, synthetic-only, sequential and fail-closed; WPF is deferred | DECIDED | LOC-0 Specification §§3, 6–8 |

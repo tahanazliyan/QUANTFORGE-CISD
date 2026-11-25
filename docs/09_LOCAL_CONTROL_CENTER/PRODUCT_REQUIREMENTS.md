@@ -1,11 +1,11 @@
-# QUANTFORGE Local Control Center — Product Requirements (Draft)
+# QUANTFORGE Local Control Center — Product Requirements
 
-- Status: PROPOSED
-- Version: 0.1
+- Status: APPROVED ARCHITECTURE BASELINE / DETAILED REQUIREMENTS IN PROGRESS
+- Version: 0.2
 - Target platform: Windows 10/11 x64
-- Primary implementation candidate: C# / WPF
-- Relationship to repository: GUI client for the existing Local Validation Bridge; not a second source of truth.
-- Approval boundary: Product concept only. No authorization for live trading, account access, automatic Git pushes, or destructive filesystem operations.
+- Initial implementation: PowerShell 7 orchestration + Python task scripts; C# / WPF is a later GUI shell.
+- Relationship to repository: Orchestration/presentation layer over the existing Local Validation Bridge; not a second source of truth or validator.
+- Approval boundary: Owner-approved synthetic-first local orchestration only. No MT5 write access, broker/account access, automatic arbitrary Git operations or live trading.
 
 ## 1. Product Objective
 
@@ -94,16 +94,16 @@ This phase is NOT part of the initial desktop application release.
 
 - No AutoTrading enablement, order placement, account control, or live position management.
 - No arbitrary remote command execution.
-- No automatic Git push, PR merge, or protected-branch write.
+- The local application must not automatically push, create/merge PRs or write protected branches. Any future evidence-export workflow is separate, explicit and allowlisted. Alice's QF-GOV-001 PR authority is governed outside this application.
 - No destructive filesystem cleanup.
-- Explicit user confirmation for state-changing operations.
+- Explicit user confirmation for local job execution and every state-changing local operation.
 - Least-privilege filesystem access, operation audit trail, and a global execution stop control.
 - Treat repository files and remote metadata as untrusted input.
 - The GUI is an orchestration and presentation layer; the scripts, schemas, manifests, and repository remain authoritative.
 
 ## 9. Delivery Phases
 
-- Phase 0 — Product requirements and threat model.
+- Phase 0 / LOC-0 — requirements traceability, threat model, versioned job registry, manifest/report contracts and positive/negative acceptance tests using synthetic fixtures.
 - Phase 1 — Read-only dashboard, repository registration, environment diagnostics, and Check Updates.
 - Phase 2 — Confirmed fast-forward Update Repository, Local Validation Bridge integration, and one-click CISD Reference Tests / JSON Schema validation.
 - Phase 3 — Compile and validation history, evidence browser, diagnostic export.
@@ -170,3 +170,13 @@ The first prototype must:
 ### 11.4 Status
 
 This is an approved product/architecture direction, not a completed implementation. Detailed threat model, job schema, report schema and acceptance tests are required in LOC-0 before Arena receives implementation authority.
+
+
+## 12. LOC-0 status and authority clarification — 2026-11-25
+
+- Product/architecture direction is APPROVED; detailed product requirements remain IN PROGRESS until the LOC-0 contract is reviewed.
+- LOC-0 is the specification and acceptance-contract gate. LOC-1 is the first executable PowerShell/Python prototype using synthetic fixtures.
+- Existing Local Validation Bridge scripts remain authoritative for their documented CISD validation tasks. LOC-0 defines an orchestration envelope; it must not clone schema, semantic or CISD domain logic.
+- Canonical LOC-0 specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
+- The former top-level PROPOSED status is superseded by this clarification.
+- The local app has no implicit permission to push/merge GitHub changes. Alice's QF-GOV-001 delegated technical PR workflow is a separate governance process.

@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: ACTIVE
-- Updated: 2026-11-24
+- Updated: 2026-11-25
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -233,3 +233,14 @@
 - نقش اجرایی گسترده Arena در `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` ثبت شده؛ این تغییر به معنی دسترسی مستقل، least-privilege identity یا مجوز انتشار نیست.
 - وضعیت اجرا: معماری و نیازمندی DECIDED؛ prototype، manifest schema و MT5 read-only adapter هنوز IMPLEMENTED/VALIDATED نیستند.
 - موضوع ChatGPT Data Export با تصمیم مالک PAUSED است؛ اسناد تاریخی آن تغییر نکرده و نباید بدون درخواست صریح دوباره فعال شود.
+
+
+## 15. Local Control Center — LOC-0 specification checkpoint — 2026-11-25
+
+- Architecture: QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md §§5–9.
+- Product requirements: docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md; architecture direction APPROVED, detailed contract IN PROGRESS.
+- Existing implementation boundary: docs/08_VALIDATION/LOCAL_VALIDATION_BRIDGE.md and tools/local-validation/README_FA.md. These remain the domain-validation adapters for their documented tasks.
+- LOC-0 normative specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
+- LOC-0 covers traceability, threat model/trust boundaries, job registry/allowlist, JSON manifest, Markdown report, status derivation, acceptance tests and synthetic fixtures.
+- Arena M-0003 remains BLOCKED until a dedicated identity and real fork-to-upstream PR route are verified.
+- No LOC prototype, MT5 adapter, WPF GUI, broker access or live trading is implemented by this checkpoint.
