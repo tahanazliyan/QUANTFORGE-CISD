@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.4.0
+- Version: 2.5.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -314,3 +314,13 @@
 - Product Master v0.2.1 and System Architecture v0.1.3 remain unchanged and authoritative. CISD Strategy Specification remains DRAFT / NOT APPROVED; initial MT5 integration remains read-only; LIVE remains disabled and unauthorized; no local AI/API or Hermes dependency is permitted.
 - Every session delivers one PR, immutable mission evidence and a handoff. Arena does not self-approve or self-merge. Alice independently reviews and any canonical promotion is explicit and allowlisted.
 - Final outcome after M-0005 must be `MVP_READY_FOR_INDEPENDENT_ACCEPTANCE`, `PARTIAL_NOT_READY` or `BLOCKED`. No gate may be waived to satisfy the three-session budget.
+
+
+## 22. Arena private workspace verified — 2026-11-25
+
+- GitHub metadata confirms `tahanazliyan/QUANTFORGE-ARENA` is now Private and its default branch remains `arena-staging`.
+- `tahanazliyan/QUANTFORGE-CISD` remains Private.
+- Repository visibility precondition for transferring the Authority Pack is satisfied.
+- The authenticated GitHub identity is `tahanazliyan` with effective Admin permission. No independent least-privilege Arena Agent identity has been verified; do not infer one from a co-author trailer.
+- Exact branch protection and ruleset state must be re-fetched before M-0003. No agent may change repository settings, collaborators, rulesets, secrets, canonical repository state, or merge PRs.
+- M-0003 is not yet authorized to start until the mission package and source manifest are committed and the live baseline/access checks pass.
