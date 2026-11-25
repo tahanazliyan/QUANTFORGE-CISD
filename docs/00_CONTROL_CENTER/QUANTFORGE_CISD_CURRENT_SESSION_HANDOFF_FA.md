@@ -647,7 +647,7 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 ### LOC-0 source reconciliation
 - Read the approved Company Operating Model, Product Requirements, Local Validation Bridge, implementation README, Run-LocalValidation.ps1, Decision Register, Knowledge Index and Governance.
 - Existing bridge already owns safe repository synchronization, schema validation, semantic validation, specialist runners, evidence capture and MetaEditor compilation adapter. LOC must orchestrate registered operations rather than reimplement domain logic.
-- Product Requirements had a PROPOSED header despite the approved architecture delta in §11. Status is clarified: architecture direction APPROVED; detailed requirements remain IN PROGRESS.
+- Product Requirements had a PROPOSED header despite the approved architecture delta in §11. Status is now clarified: architecture direction APPROVED; LOC-0 specification/acceptance SPECIFIED and merged; LOC-1 executable implementation NOT STARTED.
 - Governance contained legacy owner-approval statements for routine technical merges and obsolete Arena-as-optional-reviewer wording. They are superseded by QF-GOV-001 and the current AI workforce model.
 
 ### Current LOC-0 state
@@ -697,3 +697,15 @@ Do not infer that this documentation PR has been merged or that any new tests ha
 
 ### Next step
 Resolve and verify the dedicated Arena identity/fork delivery gate. In parallel, Alice may prepare the LOC-1 implementation plan and test design against the merged LOC-0 contract, without starting execution until the security and acceptance gates are satisfied.
+
+
+---
+
+## 20. 2026-11-25 — Handoff synchronization PR #9 merged
+
+- PR #9: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/9 — `docs(handoff): record LOC-0 specification merge and status`.
+- GitHub reports `closed`, `merged=true`, merged at `2026-11-25T07:20:10Z`.
+- Merge commit: `e2ed788e22e82c6e6a44877911f9a8767ad453df`.
+- Immediately after merge, `assistant/direct-development` pointed to this SHA; compare returned `identical` (0 ahead / 0 behind).
+- Handoff, Knowledge Index and Product Requirements now agree: LOC-0 is SPECIFIED / MERGED; LOC-1 executable implementation is NOT STARTED; fixture execution is NOT EXECUTED.
+- This entry is the pre-follow-up synchronization baseline. The live branch ref must always be fetched at the start of the next room; do not assume this remains the latest HEAD after later changes.
