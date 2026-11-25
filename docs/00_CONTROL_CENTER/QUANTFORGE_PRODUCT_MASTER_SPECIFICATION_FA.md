@@ -472,7 +472,7 @@ LOC-0/LOC-1 and the CISD RP roadmap are execution workstreams that contribute to
 
 ## 13. Product Acceptance and Definition of Done
 
-The Product Master is ready for owner approval when:
+The Product Master acceptance criteria are:
 1. product identity, mission, target outcomes and scope are explicit;
 2. approved company roles and authority limits are represented accurately;
 3. capability groups and their boundaries are defined without claiming nonexistent implementation;
