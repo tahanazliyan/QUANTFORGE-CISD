@@ -247,6 +247,15 @@
 - No LOC prototype, MT5 adapter, WPF GUI, broker access or live trading is implemented by this checkpoint.
 
 
+## 16. LOC-0 exit review and LOC-1 implementation plan — 2026-11-25
+
+- LOC-0 canonical specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
+- LOC-0 AC-001 decision/requirement crosswalk and AC-002 existing-bridge inventory have been reviewed and documented. These close documentation exit gates only, not executable tests.
+- LOC-1 implementation plan: docs/09_LOCAL_CONTROL_CENTER/LOC-1_IMPLEMENTATION_PLAN.md.
+- LOC-1 remains NOT IMPLEMENTED / NOT EXECUTED. Windows PowerShell integration and synthetic end-to-end execution are still required.
+- Existing CISD schema/semantic/specialist validators remain owned by tools/cisd-validation; safe sync and compilation remain owned by tools/local-validation. LOC is orchestration and evidence plumbing only.
+- Arena M-0003 remains BLOCKED pending dedicated identity, personal fork and verified cross-fork PR delivery.
+
 ## 17. File Catalog post-merge inventory audit — 2026-11-25
 
 - PR #13 was merged into `assistant/direct-development`; merge commit: `65b1325fabf99686c63444dca2c943956d6dfaa9`.
@@ -257,12 +266,3 @@
 - Future paths remain non-binding until a separately reviewed implementation/specification change establishes their authority.
 - The CISD Strategy Specification remains DRAFT / NOT APPROVED; LOC-1 remains a plan and is not executable implementation.
 - No progress-model Gate or validation percentage changes as a result of this documentation audit.
-
-## 16. LOC-0 exit review and LOC-1 implementation plan — 2026-11-25
-
-- LOC-0 canonical specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
-- LOC-0 AC-001 decision/requirement crosswalk and AC-002 existing-bridge inventory have been reviewed and documented. These close documentation exit gates only, not executable tests.
-- LOC-1 implementation plan: docs/09_LOCAL_CONTROL_CENTER/LOC-1_IMPLEMENTATION_PLAN.md.
-- LOC-1 remains NOT IMPLEMENTED / NOT EXECUTED. Windows PowerShell integration and synthetic end-to-end execution are still required.
-- Existing CISD schema/semantic/specialist validators remain owned by tools/cisd-validation; safe sync and compilation remain owned by tools/local-validation. LOC is orchestration and evidence plumbing only.
-- Arena M-0003 remains BLOCKED pending dedicated identity, personal fork and verified cross-fork PR delivery.
