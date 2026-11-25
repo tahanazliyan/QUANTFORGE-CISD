@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Inventory commit: `c43ced206755e64b07668524904e613391282834`
+- Inventory commit: `65b1325fabf99686c63444dca2c943956d6dfaa9`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -75,11 +75,11 @@
 | Repository | `tahanazliyan/QUANTFORGE-CISD` |
 | شاخه فعال توسعه | `assistant/direct-development` |
 | شاخه انتشار | `main`؛ محافظت‌شده و تحت اختیار مالک |
-| HEAD مبنای موجودی | `c43ced206755e64b07668524904e613391282834` |
+| HEAD مبنای موجودی | `65b1325fabf99686c63444dca2c943956d6dfaa9` |
 | تاریخ commit مبنا | 2026-11-25 |
-| Tree SHA | `cced4a888e8cf494b429a86be7c2c91d3c67bce5` |
-| تعداد کل entryهای tree شامل پوشه‌ها | 143 |
-| تعداد فایل‌های قابل ردیابی | 130 |
+| Tree SHA | `2edae204e93abf8516b02f11864d103f85364b7f` |
+| تعداد کل entryهای tree شامل پوشه‌ها | 144 |
+| تعداد فایل‌های قابل ردیابی | 131 |
 | تعداد پوشه‌ها | 13 |
 | Tree truncated | خیر؛ `truncated=false` |
 
@@ -88,7 +88,7 @@
 | خانواده/مسیر فیزیکی | فایل |
 |---|---:|
 | ریشه مخزن | 2 |
-| `docs/00_CONTROL_CENTER/` | 15 |
+| `docs/00_CONTROL_CENTER/` | 16 |
 | `docs/03_STRATEGY/` | 2 |
 | `docs/04_REQUIREMENTS/` | 1 |
 | `docs/04_SCHEMAS/` | 48 |
@@ -101,6 +101,16 @@
 | **مجموع** | **130** |
 
 این اعداد شمارش snapshot مشخص‌شده‌اند؛ با هر commit ساختاری باید دوباره محاسبه شوند.
+
+### 1.3 روش ممیزی و قاعده self-inclusion
+
+- Snapshot این نسخه روی Merge Commit `65b1325fabf99686c63444dca2c943956d6dfaa9` گرفته شده است.
+- شمارش از Git Tree بازگشتی GitHub انجام شده؛ پاسخ `truncated=false` بود.
+- تعداد فایل‌های قابل ردیابی 131، تعداد directory entryها برابر 13 و تعداد کل entryها برابر 144 است.
+- این نسخه خود فایل Catalog را نیز در شمارش و جدول 4.2 وارد می‌کند؛ بنابراین اعداد 130 فایل نسخه پیش از ایجاد Catalog صرفاً تاریخچه‌اند.
+- فایل‌های ignored، محلی، generated، untracked و evidence root خارج از Git در این inventory نیستند.
+- برای هر refresh بعدی، tree واقعی branch باید دوباره دریافت و مسیرها به‌صورت exact match بررسی شوند؛ صرفاً افزایش شمارش یا جست‌وجوی نام فایل کافی نیست.
+
 
 ---
 
@@ -226,9 +236,9 @@ Explicit Owner Authorization (live path remains closed by default)
 
 ---
 
-## 4. فهرست تفصیلی فایل‌های موجود — 130 فایل
+## 4. فهرست تفصیلی فایل‌های موجود — 131 فایل
 
-در جدول‌های زیر هر مسیر فیزیکی snapshot مبنا ثبت شده است. توضیح مسئولیت بر اساس نام، جایگاه درخت و اسناد canonical مرتبط است؛ هرجا محتوا به‌صورت مستقیم بررسی نشده، توضیح صرفاً نقش ساختاری فایل است و نباید به‌عنوان ادعای جزئیات درونی تلقی شود.
+در جدول‌های زیر هر مسیر فیزیکی snapshot مرجع Merge Commit #13 ثبت شده است. توضیح مسئولیت بر اساس نام، جایگاه درخت و اسناد canonical مرتبط است؛ هرجا محتوا به‌صورت مستقیم بررسی نشده، توضیح صرفاً نقش ساختاری فایل است و نباید به‌عنوان ادعای جزئیات درونی تلقی شود.
 
 ### 4.1 ریشه مخزن — 2 فایل
 
@@ -237,7 +247,7 @@ Explicit Owner Authorization (live path remains closed by default)
 | `README.md` | F01/F13 | EXISTS | نقطه معرفی و نمای مدیریتی مخزن؛ باید خلاصه و لینک‌دهنده بماند؛ بلوک progress در صورت تولید از مدل canonical، منبع مستقل وزن‌دهی نیست. |
 | `.gitignore` | F14 | EXISTS | کنترل فایل‌های محلی/موقتی که نباید وارد version control شوند؛ هر تغییر باید با مسیرهای evidence و tooling بررسی شود. |
 
-### 4.2 Governance، معماری و continuity — `docs/00_CONTROL_CENTER/` (15 فایل)
+### 4.2 Governance، معماری و continuity — `docs/00_CONTROL_CENTER/` (16 فایل)
 
 | Path | Family | Status | مالکیت/مسئولیت |
 |---|---|---|---|
@@ -256,6 +266,7 @@ Explicit Owner Authorization (live path remains closed by default)
 | `QUANTFORGE_DECISION_REGISTER_FA.md` | F01 | EXISTS / ACTIVE | فهرست شناسه‌های پایدار تصمیم؛ rationale کامل در سند canonical مربوط نگهداری می‌شود. |
 | `SOURCE_RECONCILIATION_REPORT.md` | F05/F07 | EXISTS | گزارش reconciliation منبع/شواهد؛ هر نتیجه باید به ورودی، scope و evidence دقیق متصل باشد. |
 | `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | F01/F13 | EXISTS | اختیار تصمیم فنی، سطح اعتبار evidence، approval، review و تفکیک ادعا از اثبات. |
+| `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | F01/F13 | EXISTS / CANONICAL INVENTORY | همین سند؛ موجودی فایل‌ها، خانواده‌ها، مالکیت مسیرها و dependency map. وجود این ردیف در inventory به معنی مالکیت معنایی اسناد دامنه‌ای نیست. |
 
 ### 4.3 Strategy — `docs/03_STRATEGY/` (2 فایل)
 
@@ -688,7 +699,7 @@ LOC-1 می‌تواند پیش از کامل‌شدن EA ساخته شود، ز�
 
 ---
 
-## 8. وضعیت واقعی پروژه در snapshot مبنا
+## 8. وضعیت واقعی پروژه در snapshot مرجع Merge Commit #13
 
 ### 8.1 تأییدشده در ساختار مخزن
 
@@ -868,13 +879,14 @@ acceptance_criteria:
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-11-25 | ایجاد baseline اولیه؛ inventory کامل tree مبنا، 14 خانواده معنایی، معماری لایه‌ای، مسیرهای آینده، dependency map و قواعد ownership ثبت شد. |
+| 0.1.0 | 2026-11-25 | ایجاد baseline اولیه بر اساس tree پیش از افزودن Catalog؛ 130 فایل و 14 خانواده معنایی. |
+| 0.2.0 | 2026-11-25 | ممیزی پس از Merge PR #13؛ snapshot به Merge Commit `65b1325fabf99686c63444dca2c943956d6dfaa9` ارتقا یافت؛ موجودی 131 فایل/13 پوشه/144 entry شد و خود Catalog نیز به inventory افزوده شد. |
 
 ---
 
 ## 13. جمع‌بندی اجرایی
 
-- **مخزن فعلی:** 130 فایل قابل ردیابی در snapshot مبنا.
+- **مخزن در snapshot مرجع Merge Commit #13:** 131 فایل قابل ردیابی؛ شامل خود این Catalog.
 - **خانواده‌های معنایی هدف:** 14 خانواده.
 - **مرکز ثقل فعلی:** Governance، Strategy/Requirements، Canonical Schemas، RP-07 contracts، Validation tooling و LOC-0/LOC-1 design.
 - **بزرگ‌ترین مسیر مهندسی بعدی:** تکمیل semantic gates و deterministic reference model؛ سپس research/statistics؛ سپس MT5/EA و Risk/Operations.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 1.7.0
+- Version: 1.8.0
 - Status: ACTIVE
 - Updated: 2026-11-25
 - Branch: `assistant/direct-development`
@@ -255,3 +255,14 @@
 - LOC-1 remains NOT IMPLEMENTED / NOT EXECUTED. Windows PowerShell integration and synthetic end-to-end execution are still required.
 - Existing CISD schema/semantic/specialist validators remain owned by tools/cisd-validation; safe sync and compilation remain owned by tools/local-validation. LOC is orchestration and evidence plumbing only.
 - Arena M-0003 remains BLOCKED pending dedicated identity, personal fork and verified cross-fork PR delivery.
+
+## 17. File Catalog post-merge inventory audit — 2026-11-25
+
+- PR #13 was merged into `assistant/direct-development`; merge commit: `65b1325fabf99686c63444dca2c943956d6dfaa9`.
+- The canonical File Catalog is `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`, version 0.2.0.
+- Its refreshed inventory snapshot is the PR #13 merge commit: 131 tracked files, 13 directory entries, 144 total tree entries; GitHub recursive tree response was not truncated.
+- The count includes the Catalog itself. The pre-Catalog baseline of 130 tracked files is historical only.
+- The Catalog remains an inventory/navigation/ownership/dependency map. It does not supersede strategy, requirements, schema, validation, governance or architecture source documents.
+- Future paths remain non-binding until a separately reviewed implementation/specification change establishes their authority.
+- The CISD Strategy Specification remains DRAFT / NOT APPROVED; LOC-1 remains a plan and is not executable implementation.
+- No progress-model Gate or validation percentage changes as a result of this documentation audit.
