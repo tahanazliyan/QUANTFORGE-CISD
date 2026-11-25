@@ -566,6 +566,7 @@ This document does not supersede specialized requirements, schemas, strategy rul
 7. `docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md`
 8. `docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md`
 9. `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
+10. `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` — technical architecture derived from this Product Master; product intent remains governed here.
 
 ---
 
