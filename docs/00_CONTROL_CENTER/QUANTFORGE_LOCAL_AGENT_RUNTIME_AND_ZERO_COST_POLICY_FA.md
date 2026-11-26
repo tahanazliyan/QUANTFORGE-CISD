@@ -1,8 +1,8 @@
 # QUANTFORGE — سیاست هزینه و خط‌مبنای Runtime محلی Agent
 
 - Document ID: QF-LOCAL-AGENT-RUNTIME-001
-- Version: 0.1.0
-- Status: PROPOSED ARCHITECTURE / PREFLIGHT BLOCKED
+- Version: 0.2.0
+- Status: REVISED CANDIDATE ARCHITECTURE / PREFLIGHT BLOCKED
 - Date: 2026-11-26
 - Owner: Product Owner (Taha)
 - Technical architecture: Alice
@@ -53,26 +53,45 @@
 
 Self-host بودن Canvas یا Agent Server به‌تنهایی ثابت نمی‌کند که Inference نیز محلی است یا هزینه API ندارد.
 
-### 3.3 انتخاب Runtime امن
+### 3.3 مدل اجرای Docker Conversation
 
-در مستندات فعلی SDK، مقدار پیش‌فرض `OH_CONVERSATION_RUNTIME=local` است؛ در این حالت اجرای گفتگو می‌تواند مستقیماً در محیط میزبان انجام شود. این حالت برای Sandbox امن QUANTFORGE انتخاب نمی‌شود.
+مستندات فعلی OpenHands Agent Server دو حالت را تعریف می‌کنند: local (اجرای in-process و پیش‌فرض) و docker (اجرای ایزوله برای هر Conversation). حالت docker از طریق OH_CONVERSATION_RUNTIME=docker فعال می‌شود و Agent Server بیرونی، Container مستقل هر Conversation را ایجاد و مدیریت می‌کند.
 
-حالت Docker با `OH_CONVERSATION_RUNTIME=docker` برای هر Conversation یک Execution Container جدا ایجاد می‌کند. در این طرح:
+در نامزد QUANTFORGE، Agent Server بیرونی یک Supervisor مورد اعتماد است و Docker daemon را کنترل می‌کند. خود Agent داخل Execution Container اجرا می‌شود و Docker Socket به آن Container تحویل داده نمی‌شود. این یک سرویس کنترل‌کننده در میزبان است که Containerهای جداگانه می‌سازد؛ قرار نیست یک Docker daemon داخل Agent Container اجرا شود.
 
-- Agent Server میزبان، مؤلفه مورد اعتماد و مدیر چرخه عمر Containerها است.
-- دسترسی Docker فقط در لایه Supervisor/Agent Server باقی می‌ماند.
-- Docker Socket به Execution Container یا خود Agent Mount نمی‌شود.
-- Agent فقط Workspace مأموریت و ورودی‌های Allowlist‌شده را می‌بیند.
-- هیچ `--privileged`، Docker-in-Docker، Host Networking یا دسترسی مستقیم Agent به Docker Daemon مجاز نیست.
-- Workspace ورودی در صورت امکان Read-only است؛ فقط Mission Workspace خروجی قابلیت نوشتن دارد.
-- پوشه Windows User Profile، کلیدهای SSH، Credential Store، فایل‌های شخصی و سایر مخازن به Container ارائه نمی‌شوند.
-- پورت‌های سرویس فقط روی Loopback میزبان Bind می‌شوند؛ Egress شبکه باید محدود و مستند باشد.
+### 3.4 محدودیت رسمی Agent Canvas Docker Image و تصمیم امنیتی
 
-این معماری یک **نامزد طراحی** است. سازگاری کامل نسخه جاری OpenHands با Rootless Docker در WSL2، سیاست‌های Mount و محدودسازی منابع هنوز روی سیستم ما آزموده نشده است؛ بنابراین Runtime نهایی تأیید نشده است.
+تصویر یکپارچه رسمی Agent Canvas، Canvas client، Agent Server، Automation Server و ingress را در یک Container بسته‌بندی می‌کند. مستندات رسمی می‌گویند این تصویر به‌صورت پیش‌فرض نمی‌تواند Containerهای دیگر را اجرا کند؛ برای دادن این توانایی به Agent، راهنمای رسمی استفاده از --privileged را مطرح می‌کند و صریحاً هشدار می‌دهد که این گزینه مرز ایزولاسیون را به‌شدت تضعیف می‌کند. همان راهنما می‌گوید Rootless Docker نیز این مشکل nested-container را در آن تصویر حل نمی‌کند.
 
-مراجع اجرایی:
+**تصمیم QUANTFORGE: تصویر یکپارچه با --privileged یا Docker Socket در محیط اجرای Agent پذیرفته نیست.**
+
+مسیر جایگزینِ مورد ارزیابی:
+
+1. Agent Canvas فقط در حالت frontend-only اجرا شود و هیچ Docker Socket یا Credential مدیریتی نداشته باشد.
+2. Agent Server به‌صورت یک فرایند مورد اعتماد در Ubuntu اجرا شود، نه در Agent Execution Container.
+3. Agent Server با OH_CONVERSATION_RUNTIME=docker به Rootless Docker endpoint متصل شود و عمر Containerهای هر Conversation را مدیریت کند.
+4. دسترسی Rootless Docker Socket فقط برای حساب سرویس/Supervisor باشد؛ هرگز به Agent Container Mount نشود.
+5. Containerهای مأموریت فقط Mountهای محدود و تعریف‌شده، ورودی read-only و Mission Workspace قابل‌نوشتن دریافت کنند.
+
+این توپولوژی هنوز PROPOSED / NOT TESTED است. جداسازی Canvas frontend-only و Agent Server مستقل باید با نسخه دقیق SDK/Canvas، احراز هویت API، Loopback binding، Mount behavior، egress و بازیابی Conversation آزموده شود.
+
+مراجع رسمی:
+- [Agent Canvas Docker backend setup and security warning](https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/backend-setup/docker.mdx)
 - [Agent Server Docker Conversation Runtime](https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-agent-server/openhands/agent_server/README.md)
-- [Docker Rootless mode](https://docs.docker.com/engine/security/rootless/)
+
+### 3.5 Rootless Docker در Ubuntu 24.04 روی WSL — مانع سازگاری باز
+
+Docker برای Rootless به newuidmap و newgidmap و حداقل 65,536 شناسه UID/GID واگذارشده در /etc/subuid و /etc/subgid نیاز دارد.
+
+Docker همچنین مستند کرده که Ubuntu 24.04 و بالاتر استفاده از unprivileged user namespaceها را محدود می‌کند و RootlessKit به AppArmor policy مناسب نیاز دارد. بسته رسمی docker-ce-rootless-extras در مسیر نصب deb، profile مربوط به RootlessKit را فراهم می‌کند؛ بااین‌حال مستند رسمی Ubuntu on WSL می‌گوید AppArmor در WSL نصب است اما فعال نیست، چون Kernel فعلی WSL برخی قابلیت‌ها و patchهای لازم را ندارد.
+
+در نتیجه Rootless Docker روی Ubuntu 24.04 WSL ممکن است به مانع Kernel/AppArmor برخورد کند؛ سازگاری آن تأیید نشده است. پس از امکان اجرای Ubuntu باید LSM/AppArmor، user namespace behavior، kernel configuration و پیش‌نیازهای uidmap را فقط بررسی و تست کنیم. غیرفعال‌کردن محدودیت user namespace، قراردادن RootlessKit در حالت unconfined یا کاهش کنترل‌های امنیتی برای عبور از این مانع مجاز نیست.
+
+### 3.6 گزینه جایگزین مشروط — Docker Desktop
+
+مستند جاری Docker برای Docker Desktop روی Windows، Windows 10 Pro/Enterprise/Education 22H2 با Build 19045، WSL حداقل 2.1.5، حداقل 8 GB RAM، virtualization و سرویس LanmanServer فعال را فهرست کرده است. مشخصات ثبت‌شده سیستم از نظر Build، نسخه WSL، RAM، virtualization و LanmanServer با پیش‌نیازهای پایه تطبیق دارند؛ اما Docker Desktop فقط روی نسخه‌های Windows که هنوز در Microsoft servicing timeline قرار دارند پشتیبانی می‌شود.
+
+Enrollment مشاهده‌شده ESU به‌تنهایی نوع برنامه، مدت پوشش یا پذیرش جاری آن برای معیار پشتیبانی Docker را ثابت نمی‌کند. بنابراین Docker Desktop یک fallback مشروط و بررسی‌نشده است، نه انتخاب فعلی یا نصب مجاز. هیچ خرید یا نصب انجام نشده است.
 
 ## 4. معماری نامزد برای میزبان فعلی
 
@@ -120,9 +139,9 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 | WSL2 startup | با `HCS_E_SERVICE_NOT_AVAILABLE` و هشدار فعال نبودن Virtual Machine Platform متوقف شده | VERIFIED |
 | Docker Engine/Desktop | نصب نیست / در PATH در دسترس نیست | VERIFIED |
 | Linux-side prerequisites | systemd، uidmap، /etc/subuid، /etc/subgid و فضای آزاد داخل Ubuntu هنوز بررسی نشده‌اند | UNVERIFIED |
-| محل VHDX توزیع Ubuntu | هنوز تعیین نشده | UNVERIFIED |
+| محل VHDX توزیع Ubuntu | D:\\WSL\\Ubuntu-24.04\\ext4.vhdx؛ اندازه 1.37 GB | VERIFIED از Registry Audit در 2026-11-26 |
 
-در ممیزی منابع ثبت‌شده، فضای آزاد C حدود 29.98 GB و D حدود 244.56 GB بوده است؛ محل واقعی VHDX هنوز مشخص نیست. این اعداد Snapshot ممیزی هستند، نه تضمین فضای آزاد فعلی.
+در ممیزی 2026-11-26، فضای آزاد C برابر 29.96 GB و D برابر 244.56 GB مشاهده شد. فایل VHDX اوبونتو روی D قرار دارد؛ انتقال یا Export/Import مجدد لازم نیست. اعداد فضای آزاد Snapshot همان زمان‌اند، نه تضمین فضای آزاد فعلی.
 
 ### محدودیت منابع
 
@@ -137,10 +156,10 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 | WSL2 Ubuntu 24.04 registration | VERIFIED |
 | امکان Start کردن Ubuntu | BLOCKED: VirtualMachinePlatform غیرفعال |
 | VirtualMachinePlatform enablement | NOT APPROVED / NOT PERFORMED |
-| Rootless Docker installation | NOT INSTALLED |
+| Rootless Docker installation | NOT INSTALLED; WSL/AppArmor compatibility remains UNVERIFIED / RISK OPEN |
 | OpenHands installation | NOT INSTALLED |
 | Local LLM installation/benchmark | NOT STARTED |
-| Secure Docker conversation runtime test | NOT STARTED |
+| Secure Docker conversation runtime test | NOT STARTED; all-in-one Canvas image with --privileged REJECTED; split frontend/Supervisor candidate NOT TESTED |
 | Arena M-0003 | BLOCKED / NOT_STARTED؛ موانع هویت، Fork، امنیت و Session همچنان برقرارند |
 
 تا این نقطه هیچ Windows Feature، BIOS، BCD، WSL Distribution، Docker، GitHub permission، Secret یا Repository setting تغییر داده نشده است.
@@ -153,7 +172,8 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 4. مستندات و نسخه جاری Agent Canvas/SDK را مجدداً بررسی کن؛ سازگاری Rootless Docker، Docker Conversation Runtime، محدودیت منابع و مرز اعتماد را با آزمون عملی ثابت کن.
 5. ابتدا یک پروژه Synthetic و بی‌خطر را با یک Agent اجرا کن؛ هیچ Canonical Source، Credential، MT5 یا Broker به آن داده نشود.
 6. خروجی پذیرش: Patch، تست‌های واقعاً اجراشده، Evidence Manifest شامل SHA-256 و Final Report؛ سپس Review مستقل.
-7. تنها پس از Benchmark و Review می‌توان درباره استفاده از این Runtime به‌عنوان بستر داخلی Arena تصمیم گرفت.
+7. ابتدا سازگاری Rootless Docker در WSL را بدون تضعیف AppArmor/user-namespace policy بررسی کن؛ در صورت عدم امکان، مسیر Docker Desktop فقط پس از بررسی ESU/servicing eligibility و مدل مجوز، به‌عنوان fallback ارزیابی شود.
+8. تنها پس از Benchmark و Review می‌توان درباره استفاده از این Runtime به‌عنوان بستر داخلی Arena تصمیم گرفت.
 
 ## 9. اختیارات ممنوع و شرط توقف
 
@@ -162,6 +182,8 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 - Docker Socket، Host filesystem گسترده، Windows drives، secrets و GitHub write credentials به Agent داده نشوند.
 - `--privileged`، host networking، force-push، self-approval، self-merge و دسترسی مستقیم به Canonical ممنوع‌اند.
 - اگر Rootless Docker یا تنظیمات فعلی Agent Server نتوانند مرز امنیتی پذیرفتنی بسازند، اجرا متوقف و گزینه امن دیگری بررسی شود.
+- AppArmor یا محدودیت‌های unprivileged user namespace برای دور زدن خطای Rootless Docker غیرفعال یا تضعیف نشوند.
+- Agent Canvas یکپارچه با --privileged و هر طرحی که Docker Socket را به Agent Execution Container بدهد ممنوع است.
 - این سند مجوز اجرای M-0003، نوشتن در Arena، تغییر Permission/Ruleset یا تغییر Branch نیست.
 
 ## 10. مرجعیت و تغییرات
@@ -174,3 +196,24 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 | [OpenHands Agent Server](https://github.com/OpenHands/software-agent-sdk) | رفتار Agent Server و Execution Runtime |
 | [Docker Rootless](https://docs.docker.com/engine/security/rootless/) | مبانی اجرای Daemon بدون Root |
 | [Microsoft WSL](https://learn.microsoft.com/windows/wsl/) | پیش‌نیازها و محدودیت‌های WSL2 |
+
+
+## 11. Storage audit and architecture revision — 2026-11-26
+
+- Ubuntu registry audit verified Ubuntu-24.04, WSL Version 2, BasePath D:\WSL\Ubuntu-24.04, VHDX ext4.vhdx, size 1.37 GB.
+- Drive space at audit: C: 29.96 GB; D: 244.56 GB.
+- Storage decision: retain Ubuntu and future WSL-side project data on D:. No distro migration, export/import or registry change is required.
+- Official OpenHands Agent Canvas Docker deployment documentation was reviewed. The all-in-one image requires --privileged when the Agent itself must launch child containers; the official guide warns this weakens isolation and that Rootless Docker does not solve the nested-container restriction in that image. QUANTFORGE rejects this deployment pattern.
+- Revised candidate: frontend-only Agent Canvas + trusted host-side Agent Server using the SDK Docker Conversation Runtime + Rootless Docker, with Docker Socket restricted to the trusted Supervisor and not mounted into Agent Execution Containers.
+- Docker's Rootless guide documents Ubuntu 24.04 unprivileged-user-namespace/AppArmor requirements. Ubuntu on WSL documents AppArmor as installed but not enabled because of missing WSL kernel features/patches. Rootless compatibility on this WSL host is therefore a material UNVERIFIED risk.
+- Docker Desktop is retained only as a conditional fallback: its current Windows 10 22H2 / WSL / hardware baseline is broadly met, but servicing-timeline/ESU eligibility remains unverified.
+- No system modification, restart, Docker/Agent installation, paid service activation or repository security change occurred.
+
+Sources:
+- https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/backend-setup/docker.mdx
+- https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-agent-server/openhands/agent_server/README.md
+- https://docs.docker.com/engine/security/rootless/
+- https://docs.docker.com/engine/security/rootless/troubleshoot/
+- https://ubuntu.com/wsl/docs/stable/explanation/security-overview/
+- https://docs.docker.com/desktop/setup/install/windows-install/
+- https://learn.microsoft.com/en-us/windows/wsl/install-manual/

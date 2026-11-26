@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.9.0
+- Version: 3.0.0
 - Status: ACTIVE
 - Updated: 2026-11-26
 - Branch: `assistant/direct-development`
@@ -361,3 +361,15 @@
 - Local model: NOT SELECTED / NOT BENCHMARKED. A locally hosted Agent does not imply locally hosted inference or zero API cost.
 - No product architecture decision is changed: QF-LOC-003 and QF-PROD-002 remain intact. The local coding-agent workbench is not the trading product runtime.
 - No M-0003 start, Arena repository write, GitHub permission change or security bypass is authorized by this infrastructure checkpoint.
+
+
+## 26. WSL storage and OpenHands runtime/security revision — 2026-11-26
+
+- Canonical runtime document: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`, version 0.2.0.
+- Ubuntu storage: verified at `D:\\WSL\\Ubuntu-24.04\\ext4.vhdx`, WSL2, 1.37 GB. Drive D had 244.56 GB free and C had 29.96 GB free at the audit. No VHDX move is required.
+- OpenHands official all-in-one Agent Canvas image is not accepted for Agent-controlled nested-container workflows because the official guide requires `--privileged` and warns that Rootless Docker does not solve the restriction in that deployment.
+- Revised candidate: frontend-only Canvas + trusted host Agent Server/Supervisor + Docker Conversation Runtime per conversation. Docker Socket is restricted to the trusted Supervisor; no Agent Execution Container receives it.
+- Rootless Docker on Ubuntu 24.04 WSL remains UNVERIFIED due AppArmor/user-namespace compatibility. Ubuntu on WSL documents AppArmor as not enabled in the WSL kernel. Do not weaken AppArmor or unprivileged-user-namespace restrictions to force installation.
+- Docker Desktop is only a conditional fallback while Windows 10 ESU/servicing eligibility remains unverified.
+- Ubuntu remains Stopped because VirtualMachinePlatform is Disabled. No feature change/restart, Docker or Agent installation was made. Any such host change requires separate owner approval.
+- M-0003 remains BLOCKED / NOT_STARTED; this local-runtime work does not resolve QF-SEC-002.

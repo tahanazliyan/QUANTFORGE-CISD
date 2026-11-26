@@ -1,10 +1,10 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.31.0
+- Version: 1.32.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-26
-- Current ChatGPT room: «QUANTFORGE — Secure Arena identity and organization pilot continuation»
+- Current ChatGPT room: «QUANTFORGE — Local Agent Runtime and WSL storage preflight»
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
@@ -1306,3 +1306,35 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 - This local runtime evaluation does not start M-0003 and does not resolve or waive QF-SEC-002.
 - The local coding-agent workbench is separate from the QUANTFORGE trading-product runtime; QF-LOC-003 and QF-PROD-002 remain unchanged.
 - Canonical detailed document: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md` v0.1.0.
+
+
+---
+
+## 37. 2026-11-26 — WSL storage audit and OpenHands runtime/security architecture revision
+
+### WSL storage audit — VERIFIED
+- PowerShell registry audit successfully identified Ubuntu-24.04, WSL Version 2.
+- BasePath: D:\\WSL\\Ubuntu-24.04.
+- VHDX: ext4.vhdx; reported size 1.37 GB.
+- Drive space at audit: C: total 237.82 GB / free 29.96 GB; D: total 929.50 GB / free 244.56 GB.
+- Decision: Ubuntu remains on D:. No VHDX move, export/import or registry change is required.
+- Prior §36 statement that VHDX location was unknown is superseded by this verified audit.
+
+### OpenHands architecture findings — 2026-11-26
+- Official Agent Canvas Docker backend image packages Canvas client, Agent Server, Automation Server and ingress in one container.
+- Official documentation states the bundled Agent cannot launch child containers by default; enabling this in that deployment requires --privileged. The documentation warns that it substantially weakens isolation and states Rootless Docker does not solve the nested-container restriction within this image.
+- QUANTFORGE rejects the all-in-one privileged deployment pattern.
+- Revised candidate: frontend-only Agent Canvas + trusted Agent Server/Supervisor process in Ubuntu; set OH_CONVERSATION_RUNTIME=docker so the outer trusted server creates/controls a separate execution container per Conversation through the Rootless Docker endpoint. The Docker Socket must remain exclusive to the trusted Supervisor and absent from Agent execution containers. This split topology has not yet been installed or tested.
+- Docker's current Rootless guidance identifies Ubuntu 24.04 unprivileged-user-namespace restrictions and RootlessKit AppArmor policy requirements. Ubuntu on WSL documents that AppArmor is installed but not enabled due missing WSL kernel features/patches. Rootless Docker on this specific WSL/Ubuntu combination is therefore a material UNVERIFIED risk. Do not disable AppArmor/user-namespace restrictions to force compatibility.
+- Docker Desktop is a conditional fallback only. The machine meets several documented base requirements (Windows 10 Pro 22H2 Build 19045, WSL 3.0.5.0, RAM 15.82 GB, virtualization, LanmanServer automatic), but Docker's servicing-timeline condition and exact Windows ESU eligibility remain UNVERIFIED.
+
+### Current system state and authorization
+- Ubuntu remains Stopped; VirtualMachinePlatform remains Disabled.
+- Rootless Docker, Docker Desktop, OpenHands and any LLM remain NOT INSTALLED / NOT SELECTED.
+- VirtualMachinePlatform enablement and the required Windows restart remain NOT APPROVED / NOT PERFORMED.
+- No BIOS, BCD, Windows Feature, WSL configuration, VHDX, Docker, repository permission, secret or visibility change was performed.
+- Next technical gate: obtain explicit owner approval for enabling only VirtualMachinePlatform with /NoRestart, then request separate/explicit restart authorization before restarting Windows. Enabling the full Hyper-V feature is not part of this plan.
+- After approved restart, perform read-only WSL/Ubuntu Linux-side checks first: systemd, kernel/AppArmor status, unprivileged user namespace behavior, uidmap, subuid/subgid files, cgroup v2 and filesystem capacity. Do not install Docker until these results are reviewed.
+- M-0003 remains BLOCKED / NOT_STARTED; this infrastructure work neither starts M-0003 nor resolves QF-SEC-002.
+
+Canonical runtime policy: docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md v0.2.0.

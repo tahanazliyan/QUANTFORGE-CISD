@@ -3,7 +3,7 @@
 > این فایل نقطه شروع عملیاتی اتاق بعدی ChatGPT است. آن را کامل بخوان و مطابق آن عمل کن. این فایل جایگزین اسناد Canonical نیست؛ باید در ابتدای اتاق، وضعیت زنده GitHub و آخرین اسناد مرجع را دوباره بررسی کنی.
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.0.2
+- Version: 1.0.3
 - Created: 2026-11-26
 - Language: Persian (FA)
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -320,3 +320,24 @@ At room start, re-fetch all current HEADs, PRs, branch inventory, branch protect
 3. Do not enable VirtualMachinePlatform, restart, move WSL storage or install Docker until separate explicit owner approval.
 4. Keep M-0003 BLOCKED until QF-SEC-002, authority package, branch/session and security preconditions pass. Local infrastructure research does not waive those gates.
 5. Do not alter QF-LOC-003 or QF-PROD-002; the engineering-agent workbench is separate from the trading product runtime.
+
+
+---
+
+## 15. Verified WSL storage and revised Agent runtime security gate — 2026-11-26
+
+### WSL storage
+- Ubuntu-24.04 is WSL2 and its VHDX is verified at D:\\WSL\\Ubuntu-24.04\\ext4.vhdx, size 1.37 GB.
+- Last drive audit: C: 29.96 GB free; D: 244.56 GB free. Keep Ubuntu on D:; do not migrate the distro.
+
+### OpenHands runtime boundary
+- Do not deploy the official all-in-one Agent Canvas Docker image with --privileged. Its current official guide requires that privilege for Agent-launched child containers and warns of weakened isolation; Rootless Docker does not solve nested-container execution in that image.
+- Candidate topology is frontend-only Agent Canvas + trusted host-side Agent Server/Supervisor + per-conversation Docker execution runtime. The Agent execution container must never receive Docker Socket or host credentials.
+- Rootless Docker under Ubuntu 24.04 WSL is UNVERIFIED because Docker's Rootless guidance requires user-namespace/AppArmor handling, while Ubuntu on WSL documents AppArmor is not enabled in its current WSL kernel. Do not disable these controls to force compatibility.
+- Docker Desktop is only a conditional fallback pending verification of the Windows 10 ESU / Microsoft servicing-timeline requirement.
+
+### Current gate
+- Ubuntu remains Stopped because VirtualMachinePlatform is Disabled.
+- No Windows feature change, restart, WSL edit, Docker/OpenHands install or paid service activation has been approved or performed.
+- Before installing Docker, obtain approval for the VirtualMachinePlatform feature change and restart, then run read-only Linux-side preflight: systemd, kernel/AppArmor, user namespace behavior, uidmap, subuid/subgid, cgroup v2 and filesystem capacity.
+- M-0003 remains BLOCKED until its independent QF-SEC-002 identity/fork/PR, branch/session, authority-pack and security gates pass.

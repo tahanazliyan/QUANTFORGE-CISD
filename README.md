@@ -75,7 +75,10 @@ python -m unittest discover -s tools\project-progress -p "test_*.py" -v
 - OpenHands Agent Canvas + Agent Server گزینهٔ ارزیابی‌شونده برای میزبانی محلی است؛ Runtime نهایی هنوز انتخاب یا نصب نشده است.
 - Candidate امن: Agent Server مورد اعتماد، کنترل‌کننده Rootless Docker و ایجاد Execution Container جدا برای هر Conversation. Docker Socket نباید وارد Container اجرای Agent شود.
 - Agent نباید به Credentialها، GitHub Write Token، پروفایل Windows یا فایل‌های خارج از Allowlist دسترسی داشته باشد.
-- Ubuntu-24.04 در WSL2 ثبت شده اما به دلیل Disabled بودن VirtualMachinePlatform فعلاً اجرا نمی‌شود. Docker و OpenHands نصب نشده‌اند.
+- Ubuntu-24.04 روی درایو D و در مسیر D:\\WSL\\Ubuntu-24.04 قرار دارد؛ VHDX برابر 1.37 GB است و انتقال لازم نیست.
+- Ubuntu به دلیل Disabled بودن VirtualMachinePlatform هنوز اجرا نمی‌شود؛ Docker و OpenHands نصب نشده‌اند.
+- تصویر یکپارچه Agent Canvas در صورت نیاز Agent به ساخت Container، --privileged می‌خواهد و برای QUANTFORGE رد شده است. نامزد جایگزین: Canvas frontend-only + Agent Server/Supervisor مستقل + یک Execution Container برای هر Conversation.
+- Rootless Docker در Ubuntu 24.04 روی WSL به دلیل وضعیت AppArmor و Kernel هنوز تأیید نشده؛ محدودیت‌های امنیتی برای رفع خطا غیرفعال نمی‌شوند. Docker Desktop فقط fallback مشروط است.
 - هیچ تغییر Windows/WSL/Docker یا هزینه پولی مجاز یا انجام نشده است. M-0003 همچنان BLOCKED / NOT_STARTED است.
 
 مرجع تصمیم و گزارش کامل: [Local Agent Runtime & Zero-Cost Policy](docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md). این زیرساخت نیروی کار توسعه از Runtime محصول معاملاتی جداست و QF-LOC-003 / QF-PROD-002 را تغییر نمی‌دهد.

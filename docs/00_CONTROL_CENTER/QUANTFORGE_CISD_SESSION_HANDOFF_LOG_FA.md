@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -73,3 +73,12 @@
 - WSL2/Ubuntu preflight is BLOCKED because VirtualMachinePlatform is Disabled; Docker and OpenHands are not installed.
 - No Windows/WSL/Docker changes, restart, paid service, Arena repository write, or M-0003 execution occurred.
 - Canonical runtime policy: `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`; Current Session Handoff advanced to v1.31.0.
+
+
+### 2026-11-26 — «QUANTFORGE — WSL storage and Agent runtime architecture review»
+- Read-only registry audit verified Ubuntu-24.04 WSL2 storage at D:\\WSL\\Ubuntu-24.04, ext4.vhdx size 1.37 GB; no storage migration needed.
+- Official OpenHands docs reviewed: the all-in-one Canvas Docker image requires --privileged for the Agent to create child containers; QUANTFORGE rejects this pattern.
+- Revised candidate: frontend-only Canvas + trusted host Agent Server + per-conversation Docker runtime; agent execution container gets no Docker Socket.
+- Rootless Docker in Ubuntu 24.04 WSL has an AppArmor/user-namespace compatibility risk; no workaround that weakens security is permitted. Docker Desktop remains conditional fallback.
+- Ubuntu remains Stopped; VirtualMachinePlatform Disabled; no Windows changes, restart, installation or paid service activation.
+- Canonical Runtime Policy advanced to v0.2.0; Current Session Handoff advanced to v1.32.0.

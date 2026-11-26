@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.11.0
+- Version: 1.12.0
 - Status: ACTIVE
 - Last updated: 2026-11-26
 
@@ -29,6 +29,8 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-AGENT-002 | OpenHands Agent Canvas + Agent Server with per-conversation isolated Docker execution is the local runtime candidate; Rootless WSL2 compatibility remains unverified | PROPOSED | Local Agent Runtime & Zero-Cost Policy §§3–4, 7 |
 | QF-AGENT-003 | Agent hosting and LLM inference are independent; zero API cost requires local inference and no Cloud fallback | DECIDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
 | QF-AGENT-004 | Local Agent execution begins in offline Patch Mode; no GitHub credential or direct write path is provided to the Agent | DECIDED | Local Agent Runtime & Zero-Cost Policy §§3.3, 8–9 |
+| QF-AGENT-005 | Official all-in-one Agent Canvas Docker image requiring --privileged is rejected; Agent execution must not receive Docker Socket | DECIDED | Local Agent Runtime & Zero-Cost Policy §3.4 |
+| QF-AGENT-006 | Frontend-only Canvas + trusted host Agent Server using per-conversation Docker runtime is the revised local candidate; WSL Rootless/AppArmor compatibility is unverified | PROPOSED | Local Agent Runtime & Zero-Cost Policy §§3.3–3.6 |
 
 ## Status semantics
 
@@ -75,6 +77,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.5.0 | 2026-11-25 | Register five Product Owner-approved initial-scope product decisions (QF-PROD-001..005); clarify canonical rationale ownership. |
 | 1.6.0 | 2026-11-25 | Register six delegated technical architecture decisions (QF-ARCH-001..006) and identify the System Architecture as canonical technical rationale. |
 | 1.11.0 | 2026-11-26 | Record zero-cost/open-source engineering-agent requirement, local execution candidate, separate inference/cost boundary and Offline Patch Mode. |
+| 1.12.0 | 2026-11-26 | Reject privileged all-in-one Agent Canvas deployment; record revised frontend-only/host-supervisor candidate and WSL AppArmor compatibility risk. |
 
 
 ## QF-ARENA-006 — Arena execution repository made private
@@ -113,3 +116,13 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 - **QF-AGENT-004 — DECIDED:** Initial local Agent execution uses Offline Patch Mode. The Agent receives no GitHub token, SSH key, Docker Socket, direct push/PR permission or access to unrelated/private host files. A trusted operator reviews and exports allowlisted outputs.
 
 These workforce decisions do not alter QF-LOC-003 or QF-PROD-002: the QUANTFORGE trading/research product does not acquire a runtime dependency on a local LLM or external AI API.
+
+
+## QF-AGENT-005..006 — OpenHands execution-boundary revision — 2026-11-26
+
+- **QF-AGENT-005 — DECIDED:** QUANTFORGE will not deploy the all-in-one Agent Canvas Docker image with --privileged to enable the Agent itself to launch child containers. The Docker Socket must not be mounted into any Agent Execution Container. This is a security boundary, not a performance preference.
+- **QF-AGENT-006 — PROPOSED:** Evaluate Agent Canvas frontend-only connected to a trusted host-side Agent Server/Supervisor, using the SDK Docker Conversation Runtime to provision one execution container per conversation through the trusted Rootless Docker endpoint. The Agent Server may control the daemon; the Agent process/container may not. Compatibility, authentication, mounts, network controls and resource limits remain untested.
+- Docker Rootless on Ubuntu 24.04 WSL is an open compatibility risk because Docker documents AppArmor/user-namespace requirements and Ubuntu on WSL documents AppArmor as not enabled. Do not weaken those kernel/security controls to force installation.
+- Docker Desktop remains a conditional fallback only; Windows 10 ESU support eligibility must be established before selecting or installing it.
+
+These decisions do not change QF-AGENT-001's no-paid-tools rule or QF-LOC-003/QF-PROD-002 product runtime separation.
