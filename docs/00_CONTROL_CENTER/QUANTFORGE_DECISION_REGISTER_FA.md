@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.10.0
+- Version: 1.11.0
 - Status: ACTIVE
 - Last updated: 2026-11-26
 
@@ -25,6 +25,10 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-HIST-001 | ChatGPT export recovery paused; leave artifacts untouched | DECIDED | Company Operating Model §§1, 8 |
 | QF-GOV-001 | Alice delegated technical PR review/merge lifecycle within explicit owner boundaries | DECIDED | Current Session Handoff §14 |
 | QF-SEC-002 | Arena executes only from a dedicated identity's personal fork; upstream staging accepts PRs reviewed/merged by Alice | DECIDED | Company Operating Model §7; Current Session Handoff §16 |
+| QF-AGENT-001 | Engineering-agent MVP must use free/open-source self-hosted tooling; no paid subscription, Cloud Agent or paid model API without separate owner approval | DECIDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
+| QF-AGENT-002 | OpenHands Agent Canvas + Agent Server with per-conversation isolated Docker execution is the local runtime candidate; Rootless WSL2 compatibility remains unverified | PROPOSED | Local Agent Runtime & Zero-Cost Policy §§3–4, 7 |
+| QF-AGENT-003 | Agent hosting and LLM inference are independent; zero API cost requires local inference and no Cloud fallback | DECIDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
+| QF-AGENT-004 | Local Agent execution begins in offline Patch Mode; no GitHub credential or direct write path is provided to the Agent | DECIDED | Local Agent Runtime & Zero-Cost Policy §§3.3, 8–9 |
 
 ## Status semantics
 
@@ -70,6 +74,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.4.0 | 2026-11-25 | Prior active decision register baseline. |
 | 1.5.0 | 2026-11-25 | Register five Product Owner-approved initial-scope product decisions (QF-PROD-001..005); clarify canonical rationale ownership. |
 | 1.6.0 | 2026-11-25 | Register six delegated technical architecture decisions (QF-ARCH-001..006) and identify the System Architecture as canonical technical rationale. |
+| 1.11.0 | 2026-11-26 | Record zero-cost/open-source engineering-agent requirement, local execution candidate, separate inference/cost boundary and Offline Patch Mode. |
 
 
 ## QF-ARENA-006 — Arena execution repository made private
@@ -98,3 +103,13 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 **Rationale:** The Product Owner explicitly reaffirmed that future implementation work should be completed by Arena. The previous M-0003 stop was caused by unresolved branch-protection and session-branch preconditions, not by a decision to abandon Arena.  
 **Constraints:** This decision does not waive any security, branch-protection, identity, review, snapshot, source-authority or mission acceptance gate. Both repositories remain Private. No paid upgrade, public visibility change, security downgrade or governance bypass is authorized. M-0003 remains BLOCKED until its mandatory preconditions are genuinely resolved; M-0004/M-0005 remain gated by prior mission review and merge.  
 **Evidence:** Product Owner instruction in the QUANTFORGE continuation room dated 2026-11-26; current Arena and Canonical GitHub state must be freshly re-verified before execution.
+
+
+## QF-AGENT-001..004 — Local Agent Runtime and zero-cost policy — 2026-11-26
+
+- **QF-AGENT-001 — DECIDED:** The MVP engineering-agent stack must be Free/Open Source and self-hosted. Paid subscriptions, paid model APIs and paid hosted execution remain disabled unless the Product Owner grants separate explicit approval. This is an owner cost constraint, not a claim that hardware/energy costs are zero.
+- **QF-AGENT-002 — PROPOSED:** OpenHands Agent Canvas + Agent Server, using a trusted host-side Supervisor and isolated per-conversation Docker execution, is the current local runtime candidate. Rootless Docker under Ubuntu 24.04 WSL2 is preferred for evaluation, not yet validated or installed.
+- **QF-AGENT-003 — DECIDED:** Agent UI/Server hosting is independent from LLM inference. A local Agent Server may still call a paid remote model. To meet the zero-API-cost requirement, inference must be local or otherwise proven free, with no paid Cloud fallback. No LLM has been selected.
+- **QF-AGENT-004 — DECIDED:** Initial local Agent execution uses Offline Patch Mode. The Agent receives no GitHub token, SSH key, Docker Socket, direct push/PR permission or access to unrelated/private host files. A trusted operator reviews and exports allowlisted outputs.
+
+These workforce decisions do not alter QF-LOC-003 or QF-PROD-002: the QUANTFORGE trading/research product does not acquire a runtime dependency on a local LLM or external AI API.

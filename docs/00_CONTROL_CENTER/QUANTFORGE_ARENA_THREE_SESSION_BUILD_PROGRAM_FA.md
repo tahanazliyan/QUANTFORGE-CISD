@@ -1,7 +1,7 @@
 # QUANTFORGE — Arena Three-Session Build Program
 
 - Document ID: QF-ARENA-BUILD-PROGRAM-001
-- Version: 1.0.2
+- Version: 1.1.0
 - Status: OWNER-APPROVED EXECUTION PROGRAM / PRECONDITIONS OPEN
 - Date: 2026-11-25
 - Product authority: Taha (Product Owner)
@@ -230,3 +230,14 @@ The Product Owner has reaffirmed that the purpose of QUANTFORGE is to build a ri
 - CISD Strategy Specification remains DRAFT / NOT APPROVED until the formal strategy approval process is completed.
 - No live trading, broker/account access or order execution is authorized by this objective.
 - The three-session budget is for a local research/validation MVP; it is not a guarantee of completing or validating a profitable trading strategy within three sessions.
+
+
+## 13. Local execution candidate and zero-cost constraint — 2026-11-26
+
+The Product Owner requires the engineering-agent MVP to use Free/Open Source self-hosted tooling and forbids paid subscriptions, paid model APIs and paid Cloud execution without separate explicit approval.
+
+OpenHands Agent Canvas + Agent Server is being evaluated as a **local runtime candidate** for the QUANTFORGE engineering workforce. This does not establish that an unrelated Hosted Arena service supports local installation, nor does it automatically replace the execution route in QF-ARENA-007. The candidate, host preflight, model/provider separation and security conditions are governed by `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`.
+
+Any local execution pilot must begin with a synthetic project and Offline Patch Mode. The Agent receives no GitHub credential, direct write permission, Docker Socket, Canonical source package or unrelated host-file access. The trusted operator handles review and any allowlisted repository export.
+
+This local-runtime evaluation does not waive M-0003's existing identity, private-fork, branch/session, security, authority-pack, acceptance or review preconditions. M-0003 remains BLOCKED / NOT_STARTED until its own gates pass. No mission execution, Arena repository write, paid upgrade or security downgrade is authorized by this section.

@@ -68,6 +68,19 @@ python -m unittest discover -s tools\project-progress -p "test_*.py" -v
 
 این تصمیم‌ها هنوز به معنی پیاده‌سازی Local Control Center یا MT5 Adapter نیستند. وضعیت اجرایی و اقدام بعدی در Current Session Handoff ثبت می‌شود.
 
+## زیرساخت Agent محلی و سیاست هزینه — 2026-11-26
+
+الزام مالک پروژه برای MVP نیروی کار مهندسی هوش مصنوعی: **Free/Open Source، Self-hosted و بدون اشتراک پولی یا Paid Model API** مگر با مجوز جداگانه. اجرای محلی Agent و اجرای محلی مدل زبانی دو موضوع مستقل‌اند؛ نصب Agent محلی به‌تنهایی هزینه Inference را صفر نمی‌کند.
+
+- OpenHands Agent Canvas + Agent Server گزینهٔ ارزیابی‌شونده برای میزبانی محلی است؛ Runtime نهایی هنوز انتخاب یا نصب نشده است.
+- Candidate امن: Agent Server مورد اعتماد، کنترل‌کننده Rootless Docker و ایجاد Execution Container جدا برای هر Conversation. Docker Socket نباید وارد Container اجرای Agent شود.
+- Agent نباید به Credentialها، GitHub Write Token، پروفایل Windows یا فایل‌های خارج از Allowlist دسترسی داشته باشد.
+- Ubuntu-24.04 در WSL2 ثبت شده اما به دلیل Disabled بودن VirtualMachinePlatform فعلاً اجرا نمی‌شود. Docker و OpenHands نصب نشده‌اند.
+- هیچ تغییر Windows/WSL/Docker یا هزینه پولی مجاز یا انجام نشده است. M-0003 همچنان BLOCKED / NOT_STARTED است.
+
+مرجع تصمیم و گزارش کامل: [Local Agent Runtime & Zero-Cost Policy](docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md). این زیرساخت نیروی کار توسعه از Runtime محصول معاملاتی جداست و QF-LOC-003 / QF-PROD-002 را تغییر نمی‌دهد.
+
+
 ## معماری و نقشه‌راه مصوب
 
 سند اصلی معماری و نقشه‌راه:
@@ -151,6 +164,7 @@ python -m unittest discover -s tools\project-progress -p "test_*.py" -v
 |---|---|
 | [Engineering Architecture & Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md) | معماری شرکت، نقشه‌راه و اولویت‌ها |
 | [Development & Validation Governance](docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md) | گردش‌کار توسعه و Gateهای محلی |
+| [Local Agent Runtime & Zero-Cost Policy](docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md) | Runtime نامزد Agent محلی، سیاست بدون هزینه پولی و وضعیت Preflight |
 | [Technical Decision Authority](docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md) | اختیار تصمیم و سلسله‌مراتب شواهد |
 | [Historical AI Organization Research](docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md) | پژوهش تاریخی؛ superseded و فاقد runtime مصوب |
 | [RP-07 Specialist Validation Architecture](docs/04_SCHEMAS/RP07_PHASE_5_SPECIALIST_SEMANTIC_VALIDATION_ARCHITECTURE.md) | قرارداد لایه اعتبارسنجی تخصصی |

@@ -1,7 +1,7 @@
 # QUANTFORGE — مدل عملیاتی شرکت، نیروی کار هوش مصنوعی و معماری عملیات محلی
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: APPROVED BASELINE / ARCHITECTURE DECISIONS
 - Decision date: 2026-11-24
 - Owner: Taha Nazliyan
@@ -209,7 +209,7 @@ Arena may implement LOC work packages through bounded missions after the mission
 - Never execute arbitrary scripts simply because an agent generated or committed them.
 - All executable jobs must be allowlisted, versioned and inspected before first approval.
 - No secrets, tokens, passwords, private keys, account credentials, raw private ChatGPT export or unnecessary personal data in either GitHub repository.
-- The Arena repo is Public; all its branches, commits, PRs and artifacts are public.
+- `tahanazliyan/QUANTFORGE-ARENA` was verified Private on 2026-11-26. This resolves confidentiality only; branch protection/Ruleset enforcement and least-privilege execution identity remain separately gated. Do not claim an active protection rule without fresh evidence.
 - Use least privilege. Owner-admin identity observed in M-0001 is not an acceptable basis for assuming safe delegated automation.
 - Fail closed on unknown input, schema mismatch, unexpected file paths, hash mismatch, unrecognized job ID, nonzero exit, timeout or incomplete evidence.
 - A report upload is not an authorization to merge or deploy.
@@ -232,13 +232,11 @@ As of approval:
 
 ## 9. Immediate next action
 
-Prepare the LOC-0 specification and acceptance contract internally under Alice's technical ownership. Create/launch the bounded Arena mission M-0003 — Local Evidence Pipeline Prototype only after:
-1. reconciling this approved architecture with the existing Local Control Center requirements and Local Validation Bridge;
-2. writing explicit acceptance criteria and a threat model;
-3. preparing synthetic fixtures and a narrow allowlist;
-4. verifying the dedicated Arena identity, personal fork, absence of upstream write permission, and a real cross-fork PR to arena-staging; Alice's technical review/merge procedure follows QF-GOV-001.
+Continue LOC-0/LOC-1 specification and synthetic-fixture preparation under Alice's technical ownership, but do not substitute these work packages for the owner-approved Arena three-session build program. The current M-0003 scope is defined by the canonical Arena Three-Session Build Program: secure intake, full baseline audit, requirements-to-code mapping, implementation blueprint, repository/build foundation and the first unambiguous vertical slice.
 
-Do not start MT5 adapter development or GUI implementation before LOC-0 and the synthetic prototype acceptance gates are complete.
+M-0003 remains BLOCKED / NOT_STARTED until all mandatory preconditions pass: current repository/branch baseline, dedicated execution identity, its own private personal fork, no upstream Write/Maintain/Admin permission, valid cross-fork PR route to upstream `arena-staging`, effective security controls, correct session/branch binding, reconciled authority package, allowlist, acceptance criteria and independent review route.
+
+The local Agent Runtime preflight is a separate infrastructure workstream. It does not start M-0003, bypass QF-SEC-002, authorize Arena repository writes, or change the existing MT5 read-only and no-LIVE boundaries.
 
 ## 10. Change control
 
@@ -248,3 +246,16 @@ Any change to company roles, authority boundaries, MT5 read/write scope, job exe
 ## 11. Delegated technical PR lifecycle — QF-GOV-001
 
 The owner delegated routine eligible technical PR lifecycle management to Alice. Alice independently reviews, requests corrections or rejects unsuitable work, merges eligible PRs without a routine owner click, and verifies the resulting branch ref. This does not authorize bypassing branch protection, self-approval, force-push, merge to main, live trading, broker/account access, security-boundary expansion or other owner-reserved actions. See DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md §15 and Current Session Handoff §17.
+
+
+## 12. Local engineering Agent Runtime and zero-cost requirement — 2026-11-26
+
+The Product Owner requires the MVP engineering-agent infrastructure to use free/open-source, self-hosted components and incur no subscription or paid-model API cost. This requirement applies to the **AI engineering workforce**, not to a new AI dependency in the trading product. QF-LOC-003 and QF-PROD-002 remain unchanged.
+
+The local execution platform is under evaluation, not deployed. OpenHands Agent Canvas + Agent Server is a candidate; its MIT-licensed code can be self-hosted, but the Agent Server, the per-conversation execution runtime and the LLM inference provider are separate components. Local Agent Server hosting does not imply local inference or zero API cost.
+
+For a secure candidate design, use a trusted host-side Agent Server/Supervisor to control Rootless Docker and a separate per-conversation execution container. The agent container receives no Docker Socket, no host profile, no SSH keys, no GitHub write credential and no access to unrelated/private host files. OpenHands' direct host-local execution mode is not accepted as the QUANTFORGE security sandbox.
+
+Current host preflight is recorded in `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`: Ubuntu 24.04 is registered under WSL2 but cannot start because VirtualMachinePlatform is disabled; Docker and OpenHands are not installed; Rootless prerequisites and container compatibility are unverified. No Windows or Docker modifications are approved or performed.
+
+The local Agent Runtime is a proposed internal execution path for the Arena workforce; it does not prove that a separate Hosted Arena service itself supports local installation. Its use as the primary mission execution platform remains subject to the relevant governance and owner approval.

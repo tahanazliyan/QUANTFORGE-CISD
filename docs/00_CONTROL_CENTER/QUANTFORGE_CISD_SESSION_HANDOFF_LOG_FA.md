@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -65,3 +65,11 @@
 - Arena remains Private at d99d5a0a26eda8aa41feadce84d655e11e009703; staging branch is unprotected, Ruleset state is unverified, PR #12 is merged and PR #1 remains open.
 - M-0003 mission package/Authority Pack still conflict with QF-SEC-002 and contain stale PR #12 state. M-0003 remains BLOCKED / NOT_STARTED; no Arena or settings writes.
 - Current rolling Handoff advanced to v1.30.0; root continuation prompt advanced to v1.0.1.
+
+### 2026-11-26 — «QUANTFORGE — Local Agent Runtime and zero-cost preflight»
+- Canonical repository branch `assistant/direct-development` freshly observed at `6c2f55eec581cc0ada493f9af048a660d0fd9bb4`.
+- Product Owner zero-cost requirement documented: Free/Open Source, self-hosted engineering-agent tooling; no paid subscription or paid model API without separate approval.
+- OpenHands Agent Canvas + Agent Server recorded as a local candidate only; execution sandbox and LLM inference are separate.
+- WSL2/Ubuntu preflight is BLOCKED because VirtualMachinePlatform is Disabled; Docker and OpenHands are not installed.
+- No Windows/WSL/Docker changes, restart, paid service, Arena repository write, or M-0003 execution occurred.
+- Canonical runtime policy: `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`; Current Session Handoff advanced to v1.31.0.

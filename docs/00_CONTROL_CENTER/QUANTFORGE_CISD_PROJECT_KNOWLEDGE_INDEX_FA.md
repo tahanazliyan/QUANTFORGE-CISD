@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.8.0
+- Version: 2.9.0
 - Status: ACTIVE
 - Updated: 2026-11-26
 - Branch: `assistant/direct-development`
@@ -349,3 +349,15 @@
 - The GitHub permission lookup for collaborator `arena-agent` returned `none`; the authenticated owner identity `tahanazliyan` has Admin permission. No separate least-privilege Agent identity is demonstrated.
 - Remaining M-0003 start preflight: verify live staging branch protection/Ruleset and confirm the Arena session's actual connected identity and permission. No settings/permission changes are authorized as part of M-0003.
 - Three-session cap remains M-0003..M-0005; local research/validation MVP target; strategy remains DRAFT / NOT APPROVED; MT5 read-only; LIVE unauthorized.
+
+
+## 25. Local Agent Runtime and zero-cost policy — 2026-11-26
+
+- Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`, version 0.1.0.
+- Scope: engineering-agent execution infrastructure, zero-cost requirement, OpenHands candidacy, local LLM/inference boundary, WSL2/Rootless Docker preflight and security controls.
+- Owner requirement: Free/Open Source self-hosted tooling; no paid subscription or paid model API in the MVP without separate approval.
+- Runtime: OpenHands Agent Canvas + Agent Server is a CANDIDATE only. Docker per-conversation isolation is the proposed execution boundary; Rootless Docker compatibility in WSL2 is UNVERIFIED.
+- Host status: Ubuntu-24.04 is registered as WSL2 but Stopped; VirtualMachinePlatform is Disabled; Docker and OpenHands are not installed. System modifications remain NOT APPROVED / NOT PERFORMED.
+- Local model: NOT SELECTED / NOT BENCHMARKED. A locally hosted Agent does not imply locally hosted inference or zero API cost.
+- No product architecture decision is changed: QF-LOC-003 and QF-PROD-002 remain intact. The local coding-agent workbench is not the trading product runtime.
+- No M-0003 start, Arena repository write, GitHub permission change or security bypass is authorized by this infrastructure checkpoint.

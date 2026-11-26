@@ -3,7 +3,7 @@
 > این فایل نقطه شروع عملیاتی اتاق بعدی ChatGPT است. آن را کامل بخوان و مطابق آن عمل کن. این فایل جایگزین اسناد Canonical نیست؛ باید در ابتدای اتاق، وضعیت زنده GitHub و آخرین اسناد مرجع را دوباره بررسی کنی.
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.0.1
+- Version: 1.0.2
 - Created: 2026-11-26
 - Language: Persian (FA)
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -291,3 +291,32 @@ This section is a dated checkpoint, not a substitute for live verification.
 - The current Company Operating Model contains stale text outside §5.5 (Arena described as Public in §7 and an older M-0003 prototype in §9); reconcile it under controlled canonical governance.
 
 At room start, re-fetch all current HEADs, PRs, branch inventory, branch protection/Rulesets, Pilot metadata and the App installation state. Treat all listed SHAs and states as historical checkpoints.
+
+---
+
+## 14. Local Agent Runtime, zero-cost policy and current host gate — 2026-11-26
+
+### Owner requirement
+- Engineering-agent infrastructure for the MVP must use Free/Open Source self-hosted components.
+- Do not purchase or activate GitHub Pro, ChatGPT Pro, paid Arena capability, OpenHands Cloud or a paid model API without separate explicit approval.
+- A locally hosted Agent Server does not prove the LLM inference is local. No paid provider or Cloud fallback is permitted in the MVP.
+
+### Terminology and architecture
+- Arena is the QUANTFORGE delegated engineering/research workforce role. OpenHands Agent Canvas + Agent Server is only a candidate local runtime for that role; do not claim that an unrelated hosted Arena service itself supports local installation.
+- Canvas, Agent Server, execution sandbox and LLM inference are separate components.
+- Do not use direct host-local execution as the secure sandbox. The candidate design is a trusted Agent Server/Supervisor controlling isolated per-conversation Docker containers; the Agent container must never receive Docker Socket or host credentials.
+- No `--privileged`, Docker-in-Docker or Host Networking. Begin with synthetic input and Offline Patch Mode.
+
+### Current host status
+- Windows 10 Pro Build 19045; WSL 3.0.5.0; Ubuntu-24.04 registered as WSL2 but Stopped.
+- VirtualMachinePlatform is Disabled; Ubuntu startup currently fails with `HCS_E_SERVICE_NOT_AVAILABLE`.
+- Docker and OpenHands are not installed. Linux-side Rootless Docker prerequisites are unverified.
+- No Windows feature, WSL, Docker, BIOS, BCD or repository-security changes have been approved or performed.
+- Local LLM is NOT SELECTED / NOT BENCHMARKED.
+
+### Required next actions
+1. Read the canonical runtime policy: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`.
+2. Perform the read-only WSL storage/VHDX audit.
+3. Do not enable VirtualMachinePlatform, restart, move WSL storage or install Docker until separate explicit owner approval.
+4. Keep M-0003 BLOCKED until QF-SEC-002, authority package, branch/session and security preconditions pass. Local infrastructure research does not waive those gates.
+5. Do not alter QF-LOC-003 or QF-PROD-002; the engineering-agent workbench is separate from the trading product runtime.

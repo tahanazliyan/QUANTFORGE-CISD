@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — معماری مهندسی و نقشه‌راه توسعه شرکت
 
 - Document ID: QF-CISD-ARCH-ENG-001
-- Version: 1.0.1
+- Version: 1.0.2
 - Status: DECIDED ARCHITECTURE BASELINE / INCREMENTAL IMPLEMENTATION
-- Effective date: 2026-11-23
+- Effective date: 2026-11-26
 - Development branch: assistant/direct-development
 - Product, capital and release authority: Project owner
 - Technical architecture and implementation authority: delegated project technical lead
@@ -276,6 +276,7 @@ README فقط بلوک تولیدشده از این مدل را نمایش می�
 - Normative strategy and structure: RP-01…RP-06 decisions and contracts under docs/04_SCHEMAS
 - Specialist validation architecture: RP07_PHASE_5_SPECIALIST_SEMANTIC_VALIDATION_ARCHITECTURE.md
 - Invariant traceability: RP07_PHASE_5A_INVARIANT_TRACEABILITY_MATRIX.md
+- Engineering Agent workforce/runtime (separate from product runtime): `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`
 - Current RP-01 implementation status: RP07_PHASE_5B6_RP01_SOURCE_SWING_IMPLEMENTATION.md and RP07_PHASE_5B6_INCREMENT_2_EVIDENCE_INTEGRITY.md
 
 

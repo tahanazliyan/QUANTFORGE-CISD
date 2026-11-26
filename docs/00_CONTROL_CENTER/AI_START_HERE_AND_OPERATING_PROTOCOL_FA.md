@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — نقطه ورود هوش مصنوعی و پروتکل عملیاتی پایدار
 
 - Document ID: QF-CISD-AI-BOOT-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: ACTIVE / MANDATORY
-- Effective date: 2026-11-24
+- Effective date: 2026-11-26
 - Applies to: every ChatGPT room and every assistant instance working on this repository
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active development branch: `assistant/direct-development`
@@ -77,6 +77,7 @@ QUANTFORGE-CISD/
 |   |   |-- QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md
 |   |   |-- QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md
 |   |   |-- QUANTFORGE_DECISION_REGISTER_FA.md
+|   |   |-- QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md
 |   |   |-- QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md
 |   |
 |   |-- 03_STRATEGY/       [قواعد و تعاریف دامنه‌ای]
@@ -209,7 +210,7 @@ Export کامل ChatGPT و مکالمات خام خصوصی می‌مانند. �
 
 ## 10. محدودیت‌های معماری فعلی
 
-- Hermes متوقف و خارج از پروژه فعال است؛ هیچ سند، runtime یا وابستگی آن را احیا نکن.
+- Hermes متوقف و خارج از پروژه فعال است؛ هیچ سند، runtime یا وابستگی آن را احیا نکن. این موضوع مانع ارزیابی مستقل یک Agent توسعه‌دهنده Self-hosted نیست؛ برای آن فقط سند Local Agent Runtime مرجع است.
 - هیچ Provider یا Broker بدون معیار پذیرش و شواهد انتخاب نشود.
 - SOURCE_ADMISSION Policy Interpreter بدون grammar رسمی مصوب ساخته نشود.
 - EA، MT5 adapter، Strategy Tester، AutoTrading و Live فقط مطابق Roadmap و Gateها.
@@ -225,6 +226,7 @@ Export کامل ChatGPT و مکالمات خام خصوصی می‌مانند. �
 - Handoff Log: `QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md`
 - Governance: `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`
 - Architecture & Roadmap: `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`
+- Local Agent Runtime and zero-cost policy: `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`
 - Technical Decision Authority: `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`
 
 **قانون نهایی:** هر اتاق جدید باید از این نقطه ورود شروع کند؛ هر پاسخ پروژه باید با کنترل تداوم تمام شود؛ و هر تغییر پایدار باید پیش از اعلام ثبت موفق، در GitHub تأیید شده باشد.
@@ -233,3 +235,16 @@ Export کامل ChatGPT و مکالمات خام خصوصی می‌مانند. �
 ## 12. کنترل وضعیت موضوعات متوقف‌شده
 
 اگر مالک موضوعی را PAUSED اعلام کرد، اسناد و وضعیت تاریخی آن بدون درخواست صریح مالک تغییر نکنند. آن موضوع نباید به‌صورت خودکار وارد مأموریت‌ها، برنامه بعدی یا Handoff اجرایی شود؛ فقط وضعیت PAUSED و مسیر canonical آن برای جلوگیری از فعال‌سازی تصادفی حفظ شود.
+
+
+## 13. Local Agent Runtime and cost-control boot gate — 2026-11-26
+
+For any work involving Arena execution infrastructure, local Agent installation, model selection or runtime security, read `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md` and the matching QF-AGENT records before acting.
+
+- Free/Open Source and self-hosted tooling is the MVP requirement. Do not start a paid subscription, paid model API, Cloud Agent or paid fallback.
+- Keep Agent hosting, execution isolation and LLM inference as three separate technical decisions.
+- OpenHands Agent Canvas/Agent Server is a candidate, not an installed or adopted runtime. Do not use its direct host-local execution mode as a security sandbox.
+- Prefer a trusted Agent Server controlling isolated per-conversation containers; Docker Socket must never enter the Agent execution container.
+- Current WSL2 startup is BLOCKED because VirtualMachinePlatform is disabled. Do not enable it, restart Windows, move a VHDX or install Docker without explicit owner approval.
+- Synthetic test workspace and Offline Patch Mode only until security, identity, runtime and acceptance gates are verified.
+- This engineering-agent runtime is separate from the trading product runtime and does not change QF-LOC-003/QF-PROD-002.

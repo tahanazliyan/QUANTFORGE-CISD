@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.30.0
+- Version: 1.31.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-26
 - Current ChatGPT room: «QUANTFORGE — Secure Arena identity and organization pilot continuation»
@@ -1261,3 +1261,48 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 3. Reconcile the current Authority Pack and M-0003 mission package with Canonical QF-SEC-002 and current governance; do not mix new documents into the pinned pack silently.
 4. Verify effective security controls and Arena session branch binding. Keep M-0003 BLOCKED until every mandatory precondition is proven.
 5. Preserve PR #1 and the immutable source snapshot; do not change repository visibility or purchase paid upgrades.
+
+---
+
+## 36. 2026-11-26 — Zero-cost local Agent Runtime and host preflight
+
+### Canonical repository checkpoint
+- Repository: `tahanazliyan/QUANTFORGE-CISD`; visibility: Private.
+- Branch: `assistant/direct-development`.
+- Remote branch HEAD freshly read from GitHub before this documentation update: `6c2f55eec581cc0ada493f9af048a660d0fd9bb4`.
+- Commit object and parent were read from GitHub; the current documentation update is being applied as a single expected-HEAD fast-forward commit.
+- Local Windows working-tree state is not observable from the GitHub connector and is not claimed as verified.
+- No update to `main`, no merge, and no write to the separate Arena repository is part of this checkpoint.
+
+### Owner cost requirement and architecture decision
+- Product Owner requires Free/Open Source, self-hosted engineering-agent tooling for the MVP; no paid subscription, paid Cloud Agent or paid model API without separate explicit approval.
+- OpenHands Agent Canvas + Agent Server is a candidate local workbench, not yet selected or installed.
+- Agent Canvas, Agent Server, execution sandbox and LLM inference are separate components. Local hosting does not imply local inference or zero API cost.
+- The current secure design candidate is a trusted host-side Agent Server/Supervisor controlling Rootless Docker and provisioning one execution container per conversation. Docker Socket stays outside the Agent container; no privileged mode, Docker-in-Docker or Host Networking.
+- The legacy/direct host-local execution mode is not acceptable as a QUANTFORGE security sandbox.
+- No local model has been selected or benchmarked. No API key, paid provider or cloud fallback is authorized.
+
+### Windows / WSL / Docker preflight — current observed state
+- Dell Precision 5510; Intel i7-6820HQ (4C/8T); RAM 15.82 GB; Quadro M1000M 2 GB.
+- Windows 10 Pro x64, Build 19045; ESU enrollment message was observed in Windows Update. This does not prove support eligibility for every Docker/OpenHands release.
+- WSL 3.0.5.0; kernel 6.18.58.1-1.
+- `Ubuntu-24.04` is registered as WSL2 but is Stopped.
+- `VirtualMachinePlatform` is Disabled; Ubuntu startup reports `HCS_E_SERVICE_NOT_AVAILABLE` and the WSL warning that Virtual Machine Platform is not enabled.
+- Full Hyper-V feature remains Disabled; no BCD setting change was requested or performed.
+- Docker Engine/Desktop is not installed or available in PATH. OpenHands is not installed.
+- Linux-side systemd, uidmap, `/etc/subuid`, `/etc/subgid`, filesystem free space and Docker rootless prerequisites remain UNVERIFIED because Ubuntu cannot currently start.
+- Last resource audit: C: about 29.98 GB free; D: about 244.56 GB free. Ubuntu VHDX location remains UNVERIFIED.
+
+### Approval and execution state
+- `VirtualMachinePlatform` enablement: NOT APPROVED / NOT PERFORMED.
+- Windows restart for this task: NOT PERFORMED.
+- Ubuntu VHDX migration, WSL configuration, Docker installation and Agent installation: NOT PERFORMED.
+- No BIOS, BCD, WSL, Windows Feature, repository permission, ruleset, secret or visibility change occurred.
+- The next non-invasive step is a read-only WSL storage/VHDX registry audit. Any Windows Feature change or restart requires separate explicit owner approval.
+- First runtime proof, after all preconditions and approval, must use a synthetic project, one Agent, isolated execution container, Offline Patch Mode and a Patch + Test Evidence + SHA-256 Manifest + Final Report.
+
+### Arena mission and governance boundary
+- M-0003 remains BLOCKED / NOT_STARTED due to the existing identity/fork/cross-fork PR, branch/session binding, security-control and authority-package issues recorded in §35.
+- This local runtime evaluation does not start M-0003 and does not resolve or waive QF-SEC-002.
+- The local coding-agent workbench is separate from the QUANTFORGE trading-product runtime; QF-LOC-003 and QF-PROD-002 remain unchanged.
+- Canonical detailed document: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md` v0.1.0.
