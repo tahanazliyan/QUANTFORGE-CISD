@@ -1,14 +1,16 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.28.7
+- Version: 1.28.8
 - Status: ACTIVE HANDOFF
-- Updated: 2026-11-25
-- Current ChatGPT room: «QUANTFORGE — Arena Three-Session Build Program»
-- Expected successor: next QUANTFORGE continuation room
+- Updated: 2026-11-26
+- Current ChatGPT room: «QUANTFORGE — Arena-first continuation and next-room handoff»
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
-- Latest remote HEAD freshly verified after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
+- Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
+- Canonical branch HEAD freshly verified on 2026-11-26 before this handoff synchronization: `bde0db0397ce2a7ac250a80c238af1adeb100fe8`.
+- Root next-room prompt was committed on `assistant/direct-development` at `4bdc2b9515787b61f25a8531eef7e6877ccccb6c`; file read-back and branch HEAD were verified.
 - Historical initial HEAD for the previous continuation: `d7bd7d3f7cc1e8246ad8f40ebd3cd576df71fdc4`.
 - Fresh remote branch HEAD at the start of the current LOC-1 planning continuation: `2d9da56eebb303cbd650a0e504cb50de94917b7d` (verified from GitHub branch ref).
 - Canonical branch HEAD after LOC-1 planning PR #11 merged: `d84f51f9cc6304024a0d433a44f270909cdb24f7` (verified from GitHub branch ref).
@@ -1137,3 +1139,44 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 - No strategy may be called profitable or prop-ready without reproducible backtest, out-of-sample, robustness and forward-test evidence appropriate to its scope.
 - No live trading, broker/account access or order execution is authorized.
 - Success is measured by verified functionality and, later, actual withdrawable proceeds—not code volume, simulated profits or unverified claims.
+
+
+---
+
+## 33. 2026-11-26 — Arena-first execution reaffirmed and next-room prompt created
+
+### Owner instruction and execution model
+- The Product Owner explicitly reaffirmed that Arena must be the primary executor for all future approved engineering/research implementation work.
+- Alice remains CTO/Chief Architect: architecture, mission design, technical decisions, orchestration, independent review, evidence audit and permitted GitHub lifecycle operations.
+- Local Windows/Python commands are supporting or independent validation only when required; they must not replace Arena as the default implementation path.
+- Arena must not approve or merge its own work. Alice performs independent review; merge follows repository rules and owner authority.
+- Formal decision: QF-ARENA-007 in Decision Register v1.10.0.
+- This reaffirmation does not waive security or mission gates and does not authorize bypasses.
+
+### Root continuation prompt
+- New root file: `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`.
+- Initial file commit: `4bdc2b9515787b61f25a8531eef7e6877ccccb6c`.
+- The file was re-fetched from GitHub; its blob SHA is `72f624bdfd42ee73f23493629d688e6bee30be3d`.
+- README, Knowledge Index and File Catalog are being synchronized to link/register the prompt; this Handoff records the pre-synchronization prompt commit. The resulting branch HEAD must be verified after the synchronization commit.
+
+### Canonical and Arena state verified on 2026-11-26
+- Canonical `assistant/direct-development` HEAD before the prompt commit was `bde0db0397ce2a7ac250a80c238af1adeb100fe8`.
+- User-reported local test HEAD `8042d2d8332862c55cd65d22ec3baef5c9989f52` is 89 commits behind the freshly fetched Canonical branch HEAD; compare result: base `bde0db...`, head `8042d2...`, status `behind`, behind_by 89. Do not treat the local test checkout as current Canonical.
+- The Arena source snapshot is pinned to `725f27b85b56ab9fd266d7132fd6f062ff5047af`; current Canonical is three commits ahead of that snapshot. Those commits modify the Arena Build Program, Current Session Handoff and Decision Register. Do not mix or silently refresh snapshots.
+- Arena repository metadata freshly confirms Private; default branch `arena-staging`; HEAD `d99d5a0a26eda8aa41feadce84d655e11e009703`; PR #12 is CLOSED / MERGED.
+- GitHub Rulesets endpoint returned 403 with the message requiring GitHub Pro or a public repository. The previously checked Classic Branch Protection endpoint also returned 403. No security bypass or visibility change is authorized.
+- Arena session branch binding remains a known blocker: session bound to `arena/d5eb511a-quantforge-arena`, unable to switch/create the required named M-0003 mission branch. Re-verify live in the next room.
+- M-0003 remains HALT / BLOCKED; no Arena writes, commits, branches, PRs or settings changes are authorized until every mandatory precondition passes.
+
+### Latest user-reported local validation evidence (historical checkout only)
+- On local HEAD `8042d2d...`: Reference Model 56/56; RP-01 Source/Swing 27/27; Phase 4E semantic tests 13/13 plus 6-event smoke with zero findings; Phase 5B4 cross-record unit tests 77/77; Schema 36/36 positive and 58/58 negative probes rejected; RFC8785 0.1.4 import preflight passed.
+- These results were supplied by the Product Owner and were not independently executed by Alice. They apply to the reported local checkout, not automatically to current Canonical HEAD.
+- Phase 4F identity unit tests, Phase 4F identity smoke, Phase 5B3 evidence schema and evidence-hash tests remain NOT EXECUTED / NOT VERIFIED.
+- Local untracked `tools/cisd-validation/tests/__pycache__/` was observed; do not commit it and do not delete without a justified cleanup decision.
+
+### Next action
+1. Follow the new root prompt's Boot Sequence.
+2. Inspect all commits between local HEAD `8042d2d...` and current Canonical HEAD; reconcile the 89-commit divergence without overwriting local work.
+3. Re-read the current Arena M-0003 mission package and fresh-check rulesets, classic branch protection, identity/permissions and session branch binding.
+4. Determine whether the pinned Authority Pack/Snapshot needs a separately authorized refresh because Canonical advanced by three governance-document commits.
+5. Resume Arena-first M-0003 only after all preconditions pass; otherwise preserve BLOCKED and document the exact unresolved gate.

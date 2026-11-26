@@ -1,9 +1,9 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.9.0
+- Version: 1.10.0
 - Status: ACTIVE
-- Last updated: 2026-11-25
+- Last updated: 2026-11-26
 
 ## Canonical rule
 
@@ -60,6 +60,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | DECIDED | Arena Three-Session Build Program §4, §7 |
 | QF-ARENA-004 | Three-session target is a locally usable research/validation MVP; unresolved strategy semantics, MT5 write access and LIVE trading remain unauthorized | DECIDED | Arena Three-Session Build Program §§5–6 |
 | QF-ARENA-005 | Readiness requires reproducible evidence and independent review; if criteria are unmet after M-0005, report PARTIAL / NOT READY rather than waive gates | DECIDED | Arena Three-Session Build Program §§5, 9 |
+| QF-ARENA-007 | Arena is the primary delegated executor for all approved implementation missions; Alice owns architecture, orchestration and independent review; local Windows runs are supporting evidence only | DECIDED | Arena Three-Session Build Program §§1, 4, 7; Current Session Handoff §33 |
 
 
 ## Version History
@@ -88,3 +89,12 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 - GitHub Pro, ChatGPT Pro and paid Arena capabilities are deferred. The Product Owner will reconsider them only after actual funds have been received from a withdrawal and the financial position permits the expense.
 - Keep repositories Private; do not make them public or bypass security/governance requirements to avoid subscription costs.
 - No live trading, broker/account access, order execution or profitability claim is authorized by this decision.
+
+
+## QF-ARENA-007 — Arena-first execution reaffirmed (2026-11-26)
+
+**Status:** DECIDED  
+**Decision:** Arena is the primary delegated execution workforce for approved QUANTFORGE engineering and research implementation work, including the three-session M-0003 → M-0004 → M-0005 program. Alice remains responsible for architecture, mission design, technical decisions, orchestration, independent review and permitted GitHub lifecycle operations. User-local Windows/Python execution is supporting or independent validation only when genuinely required; it must not become the default replacement for Arena delivery. Arena must not approve or merge its own work.  
+**Rationale:** The Product Owner explicitly reaffirmed that future implementation work should be completed by Arena. The previous M-0003 stop was caused by unresolved branch-protection and session-branch preconditions, not by a decision to abandon Arena.  
+**Constraints:** This decision does not waive any security, branch-protection, identity, review, snapshot, source-authority or mission acceptance gate. Both repositories remain Private. No paid upgrade, public visibility change, security downgrade or governance bypass is authorized. M-0003 remains BLOCKED until its mandatory preconditions are genuinely resolved; M-0004/M-0005 remain gated by prior mission review and merge.  
+**Evidence:** Product Owner instruction in the QUANTFORGE continuation room dated 2026-11-26; current Arena and Canonical GitHub state must be freshly re-verified before execution.

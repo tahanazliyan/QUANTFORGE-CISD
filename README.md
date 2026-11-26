@@ -137,6 +137,8 @@ python -m unittest discover -s tools\project-progress -p "test_*.py" -v
 
 ## تداوم دانش و انتقال بین اتاق‌های گفتگو
 
+- [پرامپت اتاق بعدی](00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md) — دستور انتقال کامل برای ادامه پروژه با Arena به‌عنوان مجری اصلی؛ پیش از استفاده با آخرین وضعیت GitHub تطبیق داده شود.
+
 برای جلوگیری از گم‌شدن تصمیم‌ها یا تکرار پژوهش هنگام انتقال بین اتاق‌های ChatGPT، این سه سند عملیاتی را ببینید:
 
 - [Project Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) — نقشه اسناد مرجع و قواعد جلوگیری از تکرار.

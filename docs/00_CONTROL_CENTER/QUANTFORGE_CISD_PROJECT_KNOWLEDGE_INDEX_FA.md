@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 2.7.0
+- Version: 2.8.0
 - Status: ACTIVE
-- Updated: 2026-11-25
+- Updated: 2026-11-26
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -42,6 +42,7 @@
 | فهرست جامع فایل‌ها، خانواده‌ها، مالکیت مسیرها و نقشه وابستگی سیستم | `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | inventory و نقشه سیستم؛ statusها و فایل‌های آینده را از فایل‌های واقعاً موجود جدا می‌کند و جایگزین اسناد canonical دامنه‌ای نیست |
 | نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
+| پرامپت انتقال اتاق جدید | `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | دستور شروع اتاق بعدی، نقش Arena-first، وضعیت تاریخی مأموریت‌ها و گام‌های بازیابی؛ وضعیت زنده باید دوباره از GitHub تأیید شود |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
 | مدل عملیاتی مصوب شرکت، نیروی کار AI و Local Evidence Pipeline | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال مدل سه‌نقشی، سه ستون عملیاتی، معماری Local Control Center و مرزهای Arena/MT5 |
@@ -55,6 +56,7 @@
 ## 3.1. نقطه ورود اجباری هوش مصنوعی
 
 - `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md`: نقطه ورود همه اتاق‌ها و نسخه‌های دستیار؛ شامل BOOT SEQUENCE، معماری درختی، کنترل پایان هر پاسخ و انتقال اتاق.
+- `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` در ریشه مخزن: پرامپت عملیاتی انتقال به اتاق جدید؛ مکمل Entry Protocol است و جایگزین Boot Sequence یا اسناد Canonical نیست.
 - این سند باید پیش از Knowledge Index و Handoff در هر اتاق جدید خوانده شود.
 - هر پاسخ مرتبط با پروژه باید از PER-RESPONSE CHECKPOINT عبور کند؛ جزئیات در سند نقطه ورود.
 

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.5.3
+- Version: 0.6.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -240,12 +240,13 @@ Explicit Owner Authorization (live path remains closed by default)
 
 در جدول‌های زیر هر مسیر فیزیکی snapshot مرجع Merge Commit #13 ثبت شده است. توضیح مسئولیت بر اساس نام، جایگاه درخت و اسناد canonical مرتبط است؛ هرجا محتوا به‌صورت مستقیم بررسی نشده، توضیح صرفاً نقش ساختاری فایل است و نباید به‌عنوان ادعای جزئیات درونی تلقی شود.
 
-### 4.1 ریشه مخزن — 2 فایل
+### 4.1 ریشه مخزن — 2 فایل در snapshot تاریخی؛ یک فایل continuity پس از baseline افزوده شد
 
 | Path | Family | Status | مسئولیت / توضیح |
 |---|---|---|---|
 | `README.md` | F01/F13 | EXISTS | نقطه معرفی و نمای مدیریتی مخزن؛ باید خلاصه و لینک‌دهنده بماند؛ بلوک progress در صورت تولید از مدل canonical، منبع مستقل وزن‌دهی نیست. |
 | `.gitignore` | F14 | EXISTS | کنترل فایل‌های محلی/موقتی که نباید وارد version control شوند؛ هر تغییر باید با مسیرهای evidence و tooling بررسی شود. |
+| `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | F01/F13 | EXISTS / ACTIVE HANDOFF PROMPT | پرامپت انتقال اتاق؛ نقش Arena-first، مأموریت‌های M-0003..M-0005، موانع شناخته‌شده، شواهد محلی و Boot Sequence اتاق بعدی. این فایل پس از snapshot تاریخی Catalog اضافه شده و شمارش کامل Tree هنوز refresh نشده است. |
 
 ### 4.2 Governance، معماری و continuity — `docs/00_CONTROL_CENTER/` (16 فایل)
 
@@ -890,6 +891,7 @@ acceptance_criteria:
 | 0.5.0 | 2026-11-25 | ثبت System Architecture v0.1.1 به‌عنوان مرجع canonical معماری فنی و اصلاح مسیر/status Product Master؛ snapshot موجودی 131 فایل همچنان baseline تاریخی PR #13 است. |
 | 0.5.1 | 2026-11-25 | همگام‌سازی نسخه System Architecture به v0.1.2 و Product Master به v0.2.1 در Catalog؛ inventory count همچنان snapshot تاریخی PR #13 است. |
 | 0.5.2 | 2026-11-25 | همگام‌سازی نسخه System Architecture به v0.1.3 پس از اصلاح مرجع Decision Register؛ inventory count همچنان snapshot تاریخی PR #13 است. |
+| 0.6.0 | 2026-11-26 | ثبت فایل ریشه `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` در inventory؛ شمارش 131 فایل/13 پوشه همچنان baseline تاریخی commit `65b1325...` است و برای ادعای تعداد جاری، Tree کامل باید جداگانه refresh شود. |
 
 ---
 
