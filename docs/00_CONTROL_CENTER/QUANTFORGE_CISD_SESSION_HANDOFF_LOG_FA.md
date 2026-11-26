@@ -45,3 +45,15 @@
 - LOC-0 source reconciliation انجام شد؛ سند specification و acceptance به‌عنوان مرجع مرحله بعد اضافه شد.
 - Arena M-0003 تا اثبات identity مستقل و cross-fork PR واقعی BLOCKED باقی می‌ماند.
 - Current Handoff: QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md.
+
+
+### 2026-11-26 — «QUANTFORGE — Arena-first continuation and next-room handoff»
+
+- Boot Sequence completed against live GitHub sources; Canonical HEAD verified as `a4731f272700ab00fc33e985a777836680c743e0`.
+- Arena `arena-staging` HEAD verified as `d99d5a0a26eda8aa41feadce84d655e11e009703`; PR #12 is merged.
+- Immutable source snapshot re-verified independently: 134/134 Git blob SHA-1 matches, no missing or unmanifested files.
+- Canonical is seven commits ahead of the pinned snapshot; current governance/mission package reconciliation remains open.
+- Arena staging reports `protected=false`; Ruleset state is inaccessible under the current GitHub plan/connection. Dedicated Arena identity/fork PR path and session branch binding remain unverified.
+- M-0003 remains BLOCKED / NOT_STARTED; no Arena writes were performed.
+- Current rolling handoff: `QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` v1.29.0.
+- Next action: resolve QF-SEC-002 identity/fork delivery, reconcile stale mission authority, and verify security/session preconditions before any Arena write.

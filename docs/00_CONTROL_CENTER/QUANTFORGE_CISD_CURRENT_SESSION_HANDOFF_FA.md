@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.28.9
+- Version: 1.29.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-26
 - Current ChatGPT room: «QUANTFORGE — Arena-first continuation and next-room handoff»
@@ -1180,3 +1180,42 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 3. Re-read the current Arena M-0003 mission package and fresh-check rulesets, classic branch protection, identity/permissions and session branch binding.
 4. Determine whether the pinned Authority Pack/Snapshot needs a separately authorized refresh because Canonical advanced by three governance-document commits.
 5. Resume Arena-first M-0003 only after all preconditions pass; otherwise preserve BLOCKED and document the exact unresolved gate.
+
+
+---
+
+## 34. 2026-11-26 — Fresh-room boot verification and M-0003 preflight disposition
+
+### Canonical and Arena live state
+- Canonical `assistant/direct-development` HEAD freshly verified: `a4731f272700ab00fc33e985a777836680c743e0`.
+- Arena `arena-staging` HEAD freshly verified: `d99d5a0a26eda8aa41feadce84d655e11e009703`.
+- Arena repository remains Private; default branch is `arena-staging`.
+- Arena PR #12 is CLOSED / MERGED at `d99d5a0a26eda8aa41feadce84d655e11e009703`.
+- Open Arena PR: #1, `arena-staging` → `main`; leave untouched.
+- Open Canonical PRs: #2 (`assistant/direct-development` → `main`) and historical #1 (`arena/mission-1-foundation` → `main`); do not merge to `main`.
+- Canonical HEAD is 93 commits ahead of owner-reported local test HEAD `8042d2d8332862c55cd65d22ec3baef5c9989f52`; local checkout is not a current development baseline.
+
+### Snapshot integrity and freshness
+- Snapshot `QF-CISD-SNAPSHOT-2026-11-25-725F27B` remains pinned to `725f27b85b56ab9fd266d7132fd6f062ff5047af`.
+- Independently compared the source Git tree, Arena snapshot Git tree and all manifest entries: 134/134 blob SHA-1 matches; 134/134 files present; zero unmanifested snapshot files; zero missing files.
+- Canonical is seven commits ahead of the snapshot (zero behind). The first three commits update the Arena Build Program, Decision Register and Current Session Handoff; four subsequent commits update/register the continuation prompt and synchronize README, Knowledge Index, File Catalog, Decision Register and Handoff. The compared changes are documentation/governance files; no source-code paths changed in this seven-commit delta.
+- Current canonical versions include Arena Build Program v1.0.2, Decision Register v1.10.0, Knowledge Index v2.8.0 and Current Session Handoff v1.28.9. Arena's Authority Pack remains pinned to the older source commit and records Build Program v1.0.1, Decision Register v1.8.0, Knowledge Index v2.7.0 and Handoff v1.28.7.
+- Product Master v0.2.1 and System Architecture v0.1.3 remain the same approved/technical baselines in the current canonical tree and Authority Pack.
+- Do not refresh or alter the immutable snapshot without separate explicit authorization. Treat the snapshot as an intact code baseline, but do not treat the stale Authority Pack / mission package as fully reconciled with current governance.
+
+### Security, identity and branch controls
+- GitHub branch metadata for `arena-staging` reports `protected=false` and `protection.enabled=false`; Classic Branch Protection is not active on the branch.
+- The Rulesets endpoint returned HTTP 403 with the explicit GitHub Pro/public-repository limitation. Ruleset state therefore remains unverified; do not claim an active Ruleset.
+- The connected repository permission response reports Admin access for the owner-connected identity. No dedicated least-privilege Arena identity or verified personal-fork/cross-fork PR flow is established.
+- Canonical decision QF-SEC-002 requires Arena to execute from a dedicated identity's personal fork, with no upstream Write/Maintain/Admin permission, and submit cross-fork PRs to upstream `arena-staging`. The current M-0003 mission brief/state still describe the older direct feature-branch workflow in the upstream Arena repository. This delivery-model conflict must be reconciled before execution.
+- Arena branch inventory contains `arena/e0c5a2e5-quantforge-arena` at `877aca66b983edb82d574a3cc9ae9cc0faa44dc8`; the previously recorded `arena/d5eb511a-quantforge-arena` ref is absent. The required `missions/M-0003-secure-intake-source-audit` branch is also absent. GitHub branch inventory does not expose the active Arena UI session binding; do not infer it from branch names.
+- The current Company Operating Model contains stale/inconsistent text outside §5.5: §7 still describes Arena as Public and §9 names an older M-0003 prototype. Reconcile these passages with QF-SEC-002, current Private repository metadata and the approved three-session mission brief before relying on them.
+
+### M-0003 disposition
+- M-0003 remains `BLOCKED / NOT_STARTED`; no Arena branch, commit, PR, settings or mission-file writes were made in this checkpoint.
+- Arena `HANDOFF/CURRENT_STATE.md` and `MISSIONS/M-0003/MISSION_STATE.md` still say PR #12 is OPEN, although GitHub confirms it is merged. These are stale and must be corrected only through an authorized, reviewable Arena update after execution preconditions are satisfied.
+- The current M-0003 package references Build Program v1.0.1 and the upstream feature-branch workflow; current Canonical Build Program is v1.0.2 and QF-SEC-002 requires the dedicated-fork model.
+- Mandatory blockers: no verified dedicated execution identity/fork PR path; no active Classic Branch Protection; Ruleset state unavailable under current plan/connection; M-0003 target branch absent; active Arena session binding not observable from this interface; stale mission/handoff metadata and governance deltas unreconciled.
+- No GitHub Pro, paid Arena upgrade, public visibility change, credential sharing, permission bypass, branch-protection bypass or Canonical-to-Arena blind refresh is authorized.
+- Next action: establish the QF-SEC-002 execution identity and private personal-fork/cross-fork PR route through owner-controlled GitHub setup; reconcile the M-0003 package and Authority Pack against current Canonical authority under a separately authorized update; verify the effective security controls and actual Arena session branch binding. Only then reconsider M-0003 start. M-0004/M-0005 remain gated on independent review and merge of the prior mission.
+
