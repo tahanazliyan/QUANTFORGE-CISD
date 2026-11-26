@@ -3,7 +3,7 @@
 > این فایل نقطه شروع عملیاتی اتاق بعدی ChatGPT است. آن را کامل بخوان و مطابق آن عمل کن. این فایل جایگزین اسناد Canonical نیست؛ باید در ابتدای اتاق، وضعیت زنده GitHub و آخرین اسناد مرجع را دوباره بررسی کنی.
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.0.3
+- Version: 1.0.4
 - Created: 2026-11-26
 - Language: Persian (FA)
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -327,7 +327,7 @@ At room start, re-fetch all current HEADs, PRs, branch inventory, branch protect
 ## 15. Verified WSL storage and revised Agent runtime security gate — 2026-11-26
 
 ### WSL storage
-- Ubuntu-24.04 is WSL2 and its VHDX is verified at D:\\WSL\\Ubuntu-24.04\\ext4.vhdx, size 1.37 GB.
+- Ubuntu-24.04 is WSL2 and its VHDX is verified at D:\WSL\Ubuntu-24.04\\ext4.vhdx, size 1.37 GB.
 - Last drive audit: C: 29.96 GB free; D: 244.56 GB free. Keep Ubuntu on D:; do not migrate the distro.
 
 ### OpenHands runtime boundary

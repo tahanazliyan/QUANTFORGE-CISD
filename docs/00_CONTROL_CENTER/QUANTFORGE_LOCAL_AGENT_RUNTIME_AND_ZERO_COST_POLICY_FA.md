@@ -1,7 +1,7 @@
 # QUANTFORGE — سیاست هزینه و خط‌مبنای Runtime محلی Agent
 
 - Document ID: QF-LOCAL-AGENT-RUNTIME-001
-- Version: 0.2.0
+- Version: 0.2.1
 - Status: REVISED CANDIDATE ARCHITECTURE / PREFLIGHT BLOCKED
 - Date: 2026-11-26
 - Owner: Product Owner (Taha)
@@ -139,7 +139,7 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 | WSL2 startup | با `HCS_E_SERVICE_NOT_AVAILABLE` و هشدار فعال نبودن Virtual Machine Platform متوقف شده | VERIFIED |
 | Docker Engine/Desktop | نصب نیست / در PATH در دسترس نیست | VERIFIED |
 | Linux-side prerequisites | systemd، uidmap، /etc/subuid، /etc/subgid و فضای آزاد داخل Ubuntu هنوز بررسی نشده‌اند | UNVERIFIED |
-| محل VHDX توزیع Ubuntu | D:\\WSL\\Ubuntu-24.04\\ext4.vhdx؛ اندازه 1.37 GB | VERIFIED از Registry Audit در 2026-11-26 |
+| محل VHDX توزیع Ubuntu | D:\WSL\Ubuntu-24.04\\ext4.vhdx؛ اندازه 1.37 GB | VERIFIED از Registry Audit در 2026-11-26 |
 
 در ممیزی 2026-11-26، فضای آزاد C برابر 29.96 GB و D برابر 244.56 GB مشاهده شد. فایل VHDX اوبونتو روی D قرار دارد؛ انتقال یا Export/Import مجدد لازم نیست. اعداد فضای آزاد Snapshot همان زمان‌اند، نه تضمین فضای آزاد فعلی.
 
@@ -166,13 +166,13 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 
 ## 8. مراحل بعدی و Gateها
 
-1. اجرای فقط ممیزی Read-only محل VHDX و ثبت فضای ذخیره‌سازی توزیع Ubuntu؛ بدون تغییر فایل یا رجیستری.
-2. پس از بررسی سازگاری فنی و ارائه دستور دقیق، برای فعال‌سازی `VirtualMachinePlatform` و Restart از مالک مجوز صریح بگیر. تا قبل از آن هیچ Feature تغییر نکند.
-3. پس از مجوز و Restart، WSL2، Ubuntu، systemd، uidmap، subordinate ID ranges و فضای فایل‌سیستم Linux را بررسی کن.
-4. مستندات و نسخه جاری Agent Canvas/SDK را مجدداً بررسی کن؛ سازگاری Rootless Docker، Docker Conversation Runtime، محدودیت منابع و مرز اعتماد را با آزمون عملی ثابت کن.
-5. ابتدا یک پروژه Synthetic و بی‌خطر را با یک Agent اجرا کن؛ هیچ Canonical Source، Credential، MT5 یا Broker به آن داده نشود.
-6. خروجی پذیرش: Patch، تست‌های واقعاً اجراشده، Evidence Manifest شامل SHA-256 و Final Report؛ سپس Review مستقل.
-7. ابتدا سازگاری Rootless Docker در WSL را بدون تضعیف AppArmor/user-namespace policy بررسی کن؛ در صورت عدم امکان، مسیر Docker Desktop فقط پس از بررسی ESU/servicing eligibility و مدل مجوز، به‌عنوان fallback ارزیابی شود.
+1. ممیزی Read-only محل VHDX تکمیل شد: Ubuntu-24.04 روی D قرار دارد؛ انتقال یا Export/Import لازم نیست.
+2. برای فعال‌سازی Windows Optional Feature به نام VirtualMachinePlatform، ابتدا مجوز صریح مالک را دریافت کن. پس از مجوز، فقط دستور Enable با /NoRestart اجرا شود؛ Restart مرحله‌ای مستقل است و پیش از انجام آن نیز باید تأیید روشن مالک دریافت شود.
+3. پس از فعال‌سازی و Restart مجاز، فقط ممیزی Read-only داخل Ubuntu اجرا کن: WSL status، systemd، Kernel/LSM/AppArmor، unprivileged user namespace behavior، uidmap، subuid/subgid، cgroup v2 و فضای فایل‌سیستم.
+4. Rootless Docker را فقط در صورت عبور از پیش‌نیازها و بدون تضعیف AppArmor یا user-namespace policy آزمایش کن. اگر این ترکیب پشتیبانی امنیتی کافی نداشت، آن را BLOCKED اعلام کن.
+5. Docker Desktop فقط به‌عنوان fallback و پس از تأیید رسمی Windows 10 ESU/servicing eligibility و شرایط مجوز ارزیابی شود؛ در حال حاضر نصب یا انتخاب نشده است.
+6. پس از اثبات محیط اجرا، ابتدا یک پروژه Synthetic و بی‌خطر را با یک Agent اجرا کن؛ هیچ Canonical Source، Credential، MT5 یا Broker به آن داده نشود.
+7. خروجی پذیرش: Patch، تست‌های واقعاً اجراشده، Evidence Manifest شامل SHA-256 و Final Report؛ سپس Review مستقل.
 8. تنها پس از Benchmark و Review می‌توان درباره استفاده از این Runtime به‌عنوان بستر داخلی Arena تصمیم گرفت.
 
 ## 9. اختیارات ممنوع و شرط توقف

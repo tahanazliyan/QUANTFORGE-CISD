@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.0.0
+- Version: 3.0.1
 - Status: ACTIVE
 - Updated: 2026-11-26
 - Branch: `assistant/direct-development`
@@ -263,7 +263,7 @@
 ## 17. File Catalog post-merge inventory audit — 2026-11-25
 
 - PR #13 was merged into `assistant/direct-development`; merge commit: `65b1325fabf99686c63444dca2c943956d6dfaa9`.
-- The canonical File Catalog is `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`, version 0.2.0.
+- The canonical File Catalog is `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`, version 0.2.1.
 - Its refreshed inventory snapshot is the PR #13 merge commit: 131 tracked files, 13 directory entries, 144 total tree entries; GitHub recursive tree response was not truncated.
 - The count includes the Catalog itself. The pre-Catalog baseline of 130 tracked files is historical only.
 - The Catalog remains an inventory/navigation/ownership/dependency map. It does not supersede strategy, requirements, schema, validation, governance or architecture source documents.
@@ -366,7 +366,7 @@
 ## 26. WSL storage and OpenHands runtime/security revision — 2026-11-26
 
 - Canonical runtime document: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`, version 0.2.0.
-- Ubuntu storage: verified at `D:\\WSL\\Ubuntu-24.04\\ext4.vhdx`, WSL2, 1.37 GB. Drive D had 244.56 GB free and C had 29.96 GB free at the audit. No VHDX move is required.
+- Ubuntu storage: verified at `D:\WSL\Ubuntu-24.04\\ext4.vhdx`, WSL2, 1.37 GB. Drive D had 244.56 GB free and C had 29.96 GB free at the audit. No VHDX move is required.
 - OpenHands official all-in-one Agent Canvas image is not accepted for Agent-controlled nested-container workflows because the official guide requires `--privileged` and warns that Rootless Docker does not solve the restriction in that deployment.
 - Revised candidate: frontend-only Canvas + trusted host Agent Server/Supervisor + Docker Conversation Runtime per conversation. Docker Socket is restricted to the trusted Supervisor; no Agent Execution Container receives it.
 - Rootless Docker on Ubuntu 24.04 WSL remains UNVERIFIED due AppArmor/user-namespace compatibility. Ubuntu on WSL documents AppArmor as not enabled in the WSL kernel. Do not weaken AppArmor or unprivileged-user-namespace restrictions to force installation.

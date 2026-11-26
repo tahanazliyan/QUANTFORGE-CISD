@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.32.0
+- Version: 1.33.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-26
 - Current ChatGPT room: «QUANTFORGE — Local Agent Runtime and WSL storage preflight»
@@ -1314,7 +1314,7 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 
 ### WSL storage audit — VERIFIED
 - PowerShell registry audit successfully identified Ubuntu-24.04, WSL Version 2.
-- BasePath: D:\\WSL\\Ubuntu-24.04.
+- BasePath: D:\WSL\Ubuntu-24.04.
 - VHDX: ext4.vhdx; reported size 1.37 GB.
 - Drive space at audit: C: total 237.82 GB / free 29.96 GB; D: total 929.50 GB / free 244.56 GB.
 - Decision: Ubuntu remains on D:. No VHDX move, export/import or registry change is required.
@@ -1333,8 +1333,8 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 - Rootless Docker, Docker Desktop, OpenHands and any LLM remain NOT INSTALLED / NOT SELECTED.
 - VirtualMachinePlatform enablement and the required Windows restart remain NOT APPROVED / NOT PERFORMED.
 - No BIOS, BCD, Windows Feature, WSL configuration, VHDX, Docker, repository permission, secret or visibility change was performed.
-- Next technical gate: obtain explicit owner approval for enabling only VirtualMachinePlatform with /NoRestart, then request separate/explicit restart authorization before restarting Windows. Enabling the full Hyper-V feature is not part of this plan.
+- Next technical gate: the VHDX/storage audit is complete. Obtain explicit owner approval for enabling only VirtualMachinePlatform with /NoRestart; after that operation, obtain separate/explicit restart authorization before restarting Windows. Enabling the full Hyper-V feature is not part of this plan.
 - After approved restart, perform read-only WSL/Ubuntu Linux-side checks first: systemd, kernel/AppArmor status, unprivileged user namespace behavior, uidmap, subuid/subgid files, cgroup v2 and filesystem capacity. Do not install Docker until these results are reviewed.
 - M-0003 remains BLOCKED / NOT_STARTED; this infrastructure work neither starts M-0003 nor resolves QF-SEC-002.
 
-Canonical runtime policy: docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md v0.2.0.
+Canonical runtime policy: docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md v0.2.1.
