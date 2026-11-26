@@ -139,7 +139,7 @@ Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM �
 | WSL2 startup | با `HCS_E_SERVICE_NOT_AVAILABLE` و هشدار فعال نبودن Virtual Machine Platform متوقف شده | VERIFIED |
 | Docker Engine/Desktop | نصب نیست / در PATH در دسترس نیست | VERIFIED |
 | Linux-side prerequisites | systemd، uidmap، /etc/subuid، /etc/subgid و فضای آزاد داخل Ubuntu هنوز بررسی نشده‌اند | UNVERIFIED |
-| محل VHDX توزیع Ubuntu | D:\WSL\Ubuntu-24.04\\ext4.vhdx؛ اندازه 1.37 GB | VERIFIED از Registry Audit در 2026-11-26 |
+| محل VHDX توزیع Ubuntu | D:\WSL\Ubuntu-24.04\ext4.vhdx؛ اندازه 1.37 GB | VERIFIED از Registry Audit در 2026-11-26 |
 
 در ممیزی 2026-11-26، فضای آزاد C برابر 29.96 GB و D برابر 244.56 GB مشاهده شد. فایل VHDX اوبونتو روی D قرار دارد؛ انتقال یا Export/Import مجدد لازم نیست. اعداد فضای آزاد Snapshot همان زمان‌اند، نه تضمین فضای آزاد فعلی.
 
