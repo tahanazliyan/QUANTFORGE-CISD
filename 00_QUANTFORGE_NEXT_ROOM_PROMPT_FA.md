@@ -351,7 +351,7 @@ At room start, re-fetch all current HEADs, PRs, branch inventory, branch protect
 - Repo: `tahanazliyan/QUANTFORGE-CISD`
 - Branch: `assistant/direct-development`
 - Before any action, freshly fetch branch HEAD and these canonical documents: README.md; `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`; `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`; Decision Register; Knowledge Index.
-- Expected latest commit: `87f3ef2ba68f4835342be7222f90b73cccf61dc9`. Verify the live branch HEAD equals this SHA; if it differs, inspect the newer history before proceeding.
+- Baseline content commit before the final handoff-pin update: `87f3ef2ba68f4835342be7222f90b73cccf61dc9`. The final pin commit is its direct child. Always fetch the live branch HEAD and inspect its parent/message; never assume a hard-coded SHA is still the latest.
 - Runtime policy v0.2.2; Current Session Handoff v1.34.0; Decision Register v1.13.0; Knowledge Index v3.0.2; Session Handoff Log v1.3.0; this prompt v1.0.5.
 
 ### Corrected OpenHands architecture

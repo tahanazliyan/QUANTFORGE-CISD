@@ -1347,7 +1347,7 @@ Canonical runtime policy: docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_
 ### GitHub / canonical state
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Branch: `assistant/direct-development`
-- Latest verified branch HEAD: `87f3ef2ba68f4835342be7222f90b73cccf61dc9` (documentation-only handoff commit).
+- Verified content commit immediately before the final handoff-pin commit: `87f3ef2ba68f4835342be7222f90b73cccf61dc9`. The current branch HEAD is the subsequent documentation-only handoff-pin commit; fetch the live ref before continuing.
 - All repository edits remain documentation-only; no source-code implementation, PR merge, permission, branch-protection, visibility or secret change is authorized.
 - Next-room start must re-read branch HEAD and the latest canonical files; do not assume this handoff commit until verified.
 
