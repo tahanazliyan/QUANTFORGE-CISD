@@ -3,7 +3,7 @@
 > این فایل نقطه شروع عملیاتی اتاق بعدی ChatGPT است. آن را کامل بخوان و مطابق آن عمل کن. این فایل جایگزین اسناد Canonical نیست؛ باید در ابتدای اتاق، وضعیت زنده GitHub و آخرین اسناد مرجع را دوباره بررسی کنی.
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.0.0
+- Version: 1.0.1
 - Created: 2026-11-26
 - Language: Persian (FA)
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -272,3 +272,22 @@ M-0003 در آخرین Preflight به‌صورت `HALT / BLOCKED` متوقف ش�
 ---
 
 **دستور نهایی:** QUANTFORGE را با Arena به‌عنوان نیروی اجرایی اصلی ادامه بده؛ Canonical را مرجع حقیقت نگه دار؛ Alice مسئول معماری، هدایت و Review مستقل باشد؛ هیچ مانع امنیتی را دور نزن؛ هیچ ادعایی را بدون شواهد نپذیر؛ و از تکرار کارهای دستی و پراکنده‌ای که Arena باید انجام دهد جلوگیری کن.
+
+---
+
+## 13. Latest verified security-pilot checkpoint — 2026-11-26
+
+This section is a dated checkpoint, not a substitute for live verification.
+
+- Organization: QUANTFORGETH; isolated Private Pilot: QUANTFORGETH/QUANTFORGE-ARENA-SECURITY-PILOT; default branch main.
+- The ChatGPT GitHub integration successfully retrieved Pilot metadata and read README.md.
+- Product Owner reports the ChatGPT GitHub App installation is scoped to Only select repositories, with Pilot selected. Reconfirm in the Organization installation UI. The repository connector's admin=true response describes the connected caller's effective repository role, not the App's individual permission scopes.
+- Exact GitHub App Repository permissions are not yet verified. Do not infer them from the repository role.
+- Arena remains Private at arena-staging HEAD d99d5a0a26eda8aa41feadce84d655e11e009703. Branch metadata says protected=false; Ruleset state is unverified because the endpoint returns the GitHub Pro/public-repository 403. Classic protection read is unavailable to the integration (403).
+- PR #12 is merged; PR #1 (arena-staging → main) remains open and must be left untouched.
+- Arena M-0003 package still contains stale PR #12 OPEN claims and the direct upstream feature-branch workflow. Its Authority Pack is pinned to Canonical 725f27b...; Canonical is now eight commits ahead, with documentation/governance-only changes in the compared delta.
+- QF-SEC-002 remains mandatory: dedicated execution identity + its own personal fork + cross-fork PR to upstream arena-staging; no upstream Write/Maintain/Admin for Arena.
+- M-0003 remains BLOCKED / NOT_STARTED. Do not run Arena or write to the Arena repository until identity/fork delivery, Authority Pack reconciliation, effective controls and session branch binding are verified.
+- The current Company Operating Model contains stale text outside §5.5 (Arena described as Public in §7 and an older M-0003 prototype in §9); reconcile it under controlled canonical governance.
+
+At room start, re-fetch all current HEADs, PRs, branch inventory, branch protection/Rulesets, Pilot metadata and the App installation state. Treat all listed SHAs and states as historical checkpoints.

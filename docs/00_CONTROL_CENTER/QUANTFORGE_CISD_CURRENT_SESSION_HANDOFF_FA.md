@@ -1,10 +1,10 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.29.0
+- Version: 1.30.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-26
-- Current ChatGPT room: «QUANTFORGE — Arena-first continuation and next-room handoff»
+- Current ChatGPT room: «QUANTFORGE — Secure Arena identity and organization pilot continuation»
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
@@ -1219,3 +1219,45 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 - No GitHub Pro, paid Arena upgrade, public visibility change, credential sharing, permission bypass, branch-protection bypass or Canonical-to-Arena blind refresh is authorized.
 - Next action: establish the QF-SEC-002 execution identity and private personal-fork/cross-fork PR route through owner-controlled GitHub setup; reconcile the M-0003 package and Authority Pack against current Canonical authority under a separately authorized update; verify the effective security controls and actual Arena session branch binding. Only then reconsider M-0003 start. M-0004/M-0005 remain gated on independent review and merge of the prior mission.
 
+
+---
+
+## 35. 2026-11-26 — Organization Pilot and QF-SEC-002 execution-path preflight
+
+### Canonical boot and source freshness
+- Canonical branch assistant/direct-development was freshly verified at 5086e72ceb52aae85d2bec202022df0fa594b85d; its direct parent is a4731f272700ab00fc33e985a777836680c743e0.
+- Compare confirms exactly one intervening commit, changing only Current Session Handoff and Session Handoff Log; no source-code paths changed in that delta.
+- Relative to the immutable Arena snapshot source 725f27b85b56ab9fd266d7132fd6f062ff5047af, Canonical is eight commits ahead and zero behind. The compare lists documentation/governance files only; no source-code paths changed in the eight-commit delta.
+- Product Master v0.2.1 and System Architecture v0.1.3 remain the current approved/technical baselines.
+
+### Organization and isolated Pilot
+- Organization QUANTFORGETH exists; URL: https://github.com/QUANTFORGETH.
+- Private Pilot repository QUANTFORGETH/QUANTFORGE-ARENA-SECURITY-PILOT exists; default branch main; GitHub metadata reports size=0.
+- The connected GitHub integration can retrieve Pilot metadata and read README.md.
+- GitHub repository metadata reports admin=true for the connected owner-context identity. This is the caller's effective repository permission; it is not evidence of the GitHub App's individual permission scopes and is not an Arena execution identity.
+- Product Owner reports the ChatGPT GitHub App installation was changed from All repositories to Only select repositories, with Pilot selected. This installation scope is user-reported; it is not independently exposed by the repository connector.
+- Exact GitHub App repository permission scopes remain unverified. No dedicated Arena identity or private personal fork has been created or validated.
+
+### Arena live state
+- Arena remains Private; default branch arena-staging; live HEAD d99d5a0a26eda8aa41feadce84d655e11e009703.
+- Branch metadata reports protected=false and protection.enabled=false.
+- Rulesets API returned HTTP 403 with the GitHub Pro/public-repository limitation. Ruleset state is UNVERIFIED; do not claim a Ruleset is active.
+- Classic branch-protection read returned HTTP 403 Resource not accessible by integration; branch metadata still confirms no active classic protection on arena-staging.
+- Branch inventory contains arena/e0c5a2e5-quantforge-arena and missions/M-0003-authority-pack-and-build-audit; required branch missions/M-0003-secure-intake-source-audit is absent. Branch inventory does not expose the active Arena UI session binding.
+- PR #12 is CLOSED / MERGED at d99d5a0a26eda8aa41feadce84d655e11e009703.
+- PR #1 remains OPEN from arena-staging to main; leave it untouched.
+
+### M-0003 authority and security conflicts
+- Arena HANDOFF/CURRENT_STATE.md and MISSIONS/M-0003/MISSION_STATE.md still contain stale claims that PR #12 is OPEN.
+- Arena M-0003 Mission Brief still names Build Program v1.0.1 and the direct upstream feature-branch delivery model.
+- Arena Authority Pack remains pinned to Canonical commit 725f27b85b56ab9fd266d7132fd6f062ff5047af; its manifest records older versions of the Decision Register, Knowledge Index, Handoff and Build Program. The immutable source snapshot is intact, but the Authority Pack/governance delta must be reconciled before mission execution.
+- Canonical QF-SEC-002 remains decisive: a dedicated Arena identity works from its own personal fork, has no upstream Write/Maintain/Admin permission and submits cross-fork PRs to upstream arena-staging; Alice reviews and merges under QF-GOV-001.
+- The canonical Company Operating Model has stale/inconsistent text outside §5.5: §7 describes Arena as Public despite live Private metadata, and §9 still names an older Local Evidence Pipeline M-0003 prototype. Reconcile this document under controlled canonical governance before relying on those passages.
+- M-0003 remains BLOCKED / NOT_STARTED. No Arena mission execution, branch/commit/PR writes, settings changes, permission changes, snapshot refresh or Canonical-to-Arena copy was performed in this checkpoint.
+
+### Next actions
+1. Inspect the installed ChatGPT GitHub App's actual Repository permissions in the Organization installation UI; distinguish these from the connected owner's repository role. Do not change permissions until reviewed.
+2. Validate a dedicated Arena identity and private personal-fork/cross-fork PR flow using the isolated Pilot, without granting the execution identity upstream Write/Maintain/Admin.
+3. Reconcile the current Authority Pack and M-0003 mission package with Canonical QF-SEC-002 and current governance; do not mix new documents into the pinned pack silently.
+4. Verify effective security controls and Arena session branch binding. Keep M-0003 BLOCKED until every mandatory precondition is proven.
+5. Preserve PR #1 and the immutable source snapshot; do not change repository visibility or purchase paid upgrades.
