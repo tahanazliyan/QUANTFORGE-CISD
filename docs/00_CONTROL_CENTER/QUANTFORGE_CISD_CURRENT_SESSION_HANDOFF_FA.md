@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.28.8
+- Version: 1.28.9
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-26
 - Current ChatGPT room: «QUANTFORGE — Arena-first continuation and next-room handoff»
@@ -1157,12 +1157,12 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 - New root file: `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`.
 - Initial file commit: `4bdc2b9515787b61f25a8531eef7e6877ccccb6c`.
 - The file was re-fetched from GitHub; its blob SHA is `72f624bdfd42ee73f23493629d688e6bee30be3d`.
-- README, Knowledge Index and File Catalog are being synchronized to link/register the prompt; this Handoff records the pre-synchronization prompt commit. The resulting branch HEAD must be verified after the synchronization commit.
+- README, Knowledge Index, File Catalog, Decision Register and this Handoff were synchronized in commit `8ad26b988fdca61e17c738aa42315f37e307655c`. The branch ref was re-fetched after that commit and matched `8ad26b988fdca61e17c738aa42315f37e307655c`.
 
 ### Canonical and Arena state verified on 2026-11-26
 - Canonical `assistant/direct-development` HEAD before the prompt commit was `bde0db0397ce2a7ac250a80c238af1adeb100fe8`.
 - User-reported local test HEAD `8042d2d8332862c55cd65d22ec3baef5c9989f52` is 89 commits behind the freshly fetched Canonical branch HEAD; compare result: base `bde0db...`, head `8042d2...`, status `behind`, behind_by 89. Do not treat the local test checkout as current Canonical.
-- The Arena source snapshot is pinned to `725f27b85b56ab9fd266d7132fd6f062ff5047af`; current Canonical is three commits ahead of that snapshot. Those commits modify the Arena Build Program, Current Session Handoff and Decision Register. Do not mix or silently refresh snapshots.
+- The Arena source snapshot is pinned to `725f27b85b56ab9fd266d7132fd6f062ff5047af`; the Canonical branch is now five commits ahead of that snapshot. The first three post-snapshot commits modify the Arena Build Program, Current Session Handoff and Decision Register; two later continuity commits add/register this next-room prompt and synchronize README, Knowledge Index, File Catalog, Decision Register and Handoff. Do not mix or silently refresh snapshots.
 - Arena repository metadata freshly confirms Private; default branch `arena-staging`; HEAD `d99d5a0a26eda8aa41feadce84d655e11e009703`; PR #12 is CLOSED / MERGED.
 - GitHub Rulesets endpoint returned 403 with the message requiring GitHub Pro or a public repository. The previously checked Classic Branch Protection endpoint also returned 403. No security bypass or visibility change is authorized.
 - Arena session branch binding remains a known blocker: session bound to `arena/d5eb511a-quantforge-arena`, unable to switch/create the required named M-0003 mission branch. Re-verify live in the next room.
