@@ -1,7 +1,7 @@
 # QUANTFORGE — سیاست هزینه و خط‌مبنای Runtime محلی Agent
 
 - Document ID: QF-LOCAL-AGENT-RUNTIME-001
-- Version: 0.2.1
+- Version: 0.2.2
 - Status: REVISED CANDIDATE ARCHITECTURE / PREFLIGHT BLOCKED
 - Date: 2026-11-26
 - Owner: Product Owner (Taha)
@@ -59,25 +59,31 @@ Self-host بودن Canvas یا Agent Server به‌تنهایی ثابت نمی�
 
 در نامزد QUANTFORGE، Agent Server بیرونی یک Supervisor مورد اعتماد است و Docker daemon را کنترل می‌کند. خود Agent داخل Execution Container اجرا می‌شود و Docker Socket به آن Container تحویل داده نمی‌شود. این یک سرویس کنترل‌کننده در میزبان است که Containerهای جداگانه می‌سازد؛ قرار نیست یک Docker daemon داخل Agent Container اجرا شود.
 
-### 3.4 محدودیت رسمی Agent Canvas Docker Image و تصمیم امنیتی
+### 3.4 محدودیت تصویر یکپارچه و معماری رسمی Docker Conversation
 
-تصویر یکپارچه رسمی Agent Canvas، Canvas client، Agent Server، Automation Server و ingress را در یک Container بسته‌بندی می‌کند. مستندات رسمی می‌گویند این تصویر به‌صورت پیش‌فرض نمی‌تواند Containerهای دیگر را اجرا کند؛ برای دادن این توانایی به Agent، راهنمای رسمی استفاده از --privileged را مطرح می‌کند و صریحاً هشدار می‌دهد که این گزینه مرز ایزولاسیون را به‌شدت تضعیف می‌کند. همان راهنما می‌گوید Rootless Docker نیز این مشکل nested-container را در آن تصویر حل نمی‌کند.
+دو روش OpenHands را نباید با یکدیگر اشتباه گرفت:
 
-**تصمیم QUANTFORGE: تصویر یکپارچه با --privileged یا Docker Socket در محیط اجرای Agent پذیرفته نیست.**
+**الف) تصویر یکپارچه Agent Canvas داخل Docker**
 
-مسیر جایگزینِ مورد ارزیابی:
+این تصویر Canvas client، Agent Server، Automation Server و ingress را در یک Container بسته‌بندی می‌کند. مستندات رسمی می‌گویند برای اینکه Agent داخل این Container بتواند Containerهای فرزند ایجاد کند، راهنمای استقرار از --privileged استفاده می‌کند و درباره تضعیف جدی مرز ایزولاسیون هشدار می‌دهد. راهنما تصریح می‌کند Rootless Docker نیز محدودیت nested-container این الگو را حل نمی‌کند.
 
-1. Agent Canvas فقط در حالت frontend-only اجرا شود و هیچ Docker Socket یا Credential مدیریتی نداشته باشد.
-2. Agent Server به‌صورت یک فرایند مورد اعتماد در Ubuntu اجرا شود، نه در Agent Execution Container.
-3. Agent Server با OH_CONVERSATION_RUNTIME=docker به Rootless Docker endpoint متصل شود و عمر Containerهای هر Conversation را مدیریت کند.
-4. دسترسی Rootless Docker Socket فقط برای حساب سرویس/Supervisor باشد؛ هرگز به Agent Container Mount نشود.
-5. Containerهای مأموریت فقط Mountهای محدود و تعریف‌شده، ورودی read-only و Mission Workspace قابل‌نوشتن دریافت کنند.
+**تصمیم قطعی QUANTFORGE:** این الگوی privileged رد است. Docker Socket نباید به Execution Container عامل داده شود.
 
-این توپولوژی هنوز PROPOSED / NOT TESTED است. جداسازی Canvas frontend-only و Agent Server مستقل باید با نسخه دقیق SDK/Canvas، احراز هویت API، Loopback binding، Mount behavior، egress و بازیابی Conversation آزموده شود.
+**ب) اجرای Agent Canvas روی میزبان + Docker Conversation Runtime**
+
+README رسمی و جاری OpenHands مسیر جداگانه‌ای را مستند می‌کند: Agent Canvas با CLI روی میزبان اجرا می‌شود؛ Canvas و Agent Server بیرونی روی میزبان باقی می‌مانند و درخواست‌ها را به Agent Server/Execution Container مستقل هر Conversation هدایت می‌کنند. پیش‌نیازهای اعلام‌شده شامل Node.js 24 یا جدیدتر، uv و Docker Desktop/Engine در محیط میزبان هستند. نمونه اجرای رسمی از `npm install -g @openhands/agent-canvas` و `OH_CONVERSATION_RUNTIME=docker agent-canvas` استفاده می‌کند.
+
+در این الگو، کنترل‌کننده بیرونی مورد اعتماد باید امکان اجرای فرمان‌های Docker را داشته باشد؛ این دسترسی یک امتیاز حساس در Control Plane است و باید فقط در اختیار حساب/فرایند مورد اعتماد بماند. این با Mount کردن Docker Socket به Agent Execution Container تفاوت دارد؛ مورد دوم برای QUANTFORGE ممنوع است. هر Conversation در Docker Runtime، Agent Server داخلی خود را در Container مستقل اجرا می‌کند.
+
+**اصلاح مهم نسبت به فرضیه قبلی:** «Canvas frontend-only جدا از Agent Server» دیگر معماری مستندشده و انتخاب‌شده ما نیست؛ این تفکیک هنوز اثبات نشده و نباید به‌عنوان مسیر رسمی در نظر گرفته شود. نامزد به‌روز برای آزمون، Agent Canvas CLI روی Ubuntu/WSL به‌عنوان Control Plane مورد اعتماد + Docker Conversation Runtime برای اجرای جداگانه Conversationها است.
+
+این الگو هنوز روی سیستم ما نصب یا آزموده نشده است. باید نسخه دقیق Canvas/SDK، مسیر Docker endpoint، مجوزهای حساب میزبان، bind mounts، احراز هویت API، Loopback-only binding، محدودیت egress، منابع و عدم دسترسی Container عامل به Docker Socket بررسی شوند.
 
 مراجع رسمی:
-- [Agent Canvas Docker backend setup and security warning](https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/backend-setup/docker.mdx)
+- [OpenHands README — Multiple Docker Sandboxes](https://github.com/OpenHands/OpenHands/blob/main/README.md)
 - [Agent Server Docker Conversation Runtime](https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-agent-server/openhands/agent_server/README.md)
+- [Agent Server architecture and security](https://github.com/OpenHands/docs/blob/main/sdk/arch/agent-server.mdx)
+- [Agent Canvas Docker backend setup and security warning](https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/backend-setup/docker.mdx)
 
 ### 3.5 Rootless Docker در Ubuntu 24.04 روی WSL — مانع سازگاری باز
 
@@ -99,16 +105,17 @@ Enrollment مشاهده‌شده ESU به‌تنهایی نوع برنامه، �
 Windows 10 Pro
 └── WSL2
     └── Ubuntu 24.04
-        └── Rootless Docker Engine (candidate)
-            ├── Trusted Agent Server / Supervisor
-            │   └── controls rootless Docker daemon
-            └── Per-Mission / Per-Conversation Execution Container
-                ├── allowlisted inputs (read-only)
+        ├── Agent Canvas CLI + Outer Agent Server (trusted Control Plane)
+        │   └── Docker Engine API access (trusted supervisor only)
+        └── Rootless Docker Engine (candidate; WSL compatibility unverified)
+            └── Per-Conversation Execution Container
+                ├── internal Agent Server + Agent
+                ├── allowlisted inputs (read-only where feasible)
                 ├── mission workspace (writable)
                 └── patch + tests + evidence + report
 ```
 
-Agent Server/Supervisor یک مؤلفه مورد اعتماد در این مدل است و باید جدا از محیط اجرای Agent سخت‌سازی شود. حضور Docker Socket در Supervisor با حضور آن در Execution Container یکسان نیست؛ دومی ممنوع است.
+این نمودار توپولوژی نامزد را نشان می‌دهد، نه وضعیت نصب‌شده. Agent Canvas/Outer Agent Server باید روی میزبان WSL به‌عنوان Control Plane مورد اعتماد اجرا شود؛ هر Conversation در Docker Runtime، محیط اجرای جداگانه می‌گیرد. دسترسی Docker به Control Plane محدود می‌شود و هرگز به Execution Container عامل منتقل نمی‌شود.
 
 Rootless Docker فقط یک لایه کاهش ریسک است و معادل VM مستقل یا مرز امنیتی کامل Hypervisor نیست. WSL2 نیز Kernel مشترک خود را برای توزیع‌های WSL دارد. در صورت عدم امکان ساخت مرز اجرای کافی با این ترکیب، باید یک محیط ایزوله‌تر و همچنان رایگان ارزیابی شود؛ کاهش کنترل امنیتی برای سازگاری پذیرفته نیست.
 
@@ -217,3 +224,14 @@ Sources:
 - https://ubuntu.com/wsl/docs/stable/explanation/security-overview/
 - https://docs.docker.com/desktop/setup/install/windows-install/
 - https://learn.microsoft.com/en-us/windows/wsl/install-manual/
+
+
+## 12. OpenHands current upstream execution model clarification — 2026-11-26
+
+- Current OpenHands README documents a host-run Agent Canvas CLI path for multiple Docker sandboxes: Node.js 24+, uv, and Docker Desktop/Engine; Canvas and the outer Agent Server run on the host and route each conversation to its own Docker container.
+- Current Agent Server SDK README confirms `OH_CONVERSATION_RUNTIME=docker` provisions an isolated Docker container with an internal Agent Server for each conversation.
+- This corrects the previous unverified assumption that the supported deployment is a frontend-only Canvas separated from an independently hosted Agent Server. That split is not the upstream documented path and remains unproven.
+- Updated candidate: host-run Agent Canvas CLI + trusted outer Agent Server as the Control Plane, connected to a Docker endpoint; per-conversation Execution Containers run the Agent. Docker control permission is a sensitive Control Plane privilege and must not be exposed inside Agent Execution Containers.
+- The all-in-one Canvas Docker image with `--privileged` remains REJECTED.
+- Rootless Docker on Ubuntu 24.04 WSL remains UNVERIFIED due AppArmor/user-namespace compatibility. The host-run CLI route does not remove the need for a working Docker Engine endpoint.
+- Next preflight must verify Node.js 24+, uv, Docker endpoint integration, user/service permissions, bind-mount path consistency, auth, localhost binding, egress and container hardening only after WSL is operational. No installation is authorized yet.

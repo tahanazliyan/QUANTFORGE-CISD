@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.33.0
+- Version: 1.34.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-26
 - Current ChatGPT room: «QUANTFORGE — Local Agent Runtime and WSL storage preflight»
@@ -1338,3 +1338,41 @@ The Product Owner reaffirmed that QUANTFORGE should be developed as a discipline
 - M-0003 remains BLOCKED / NOT_STARTED; this infrastructure work neither starts M-0003 nor resolves QF-SEC-002.
 
 Canonical runtime policy: docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md v0.2.1.
+
+
+---
+
+## 38. 2026-11-26 — OpenHands upstream runtime model clarified; next-room handoff
+
+### GitHub / canonical state
+- Repository: `tahanazliyan/QUANTFORGE-CISD`
+- Branch: `assistant/direct-development`
+- Last verified head before this handoff update: `8576ee70e44b28088aa2a1922280d864e3c39b90`.
+- Canonical runtime policy is being advanced to v0.2.2 in this handoff update.
+- All repository edits remain documentation-only; no source-code implementation, PR merge, permission, branch-protection, visibility or secret change is authorized.
+- Next-room start must re-read branch HEAD and the latest canonical files; do not assume this handoff commit until verified.
+
+### OpenHands upstream clarification
+- Current OpenHands README documents host-run Agent Canvas CLI with multiple Docker sandboxes. Canvas and outer Agent Server run on the host; the outer server routes each conversation to its own Docker execution container.
+- Documented prerequisites: Node.js 24+, uv and Docker Desktop/Engine. Example: `npm install -g @openhands/agent-canvas`, then `OH_CONVERSATION_RUNTIME=docker agent-canvas`.
+- Current SDK README says each Docker-runtime conversation executes in an isolated Docker container running an internal Agent Server; workspace/persistence mounts are managed per conversation.
+- This corrects the previous tentative "frontend-only Canvas + separately hosted Agent Server" description. That split is not the upstream documented path and is not approved as architecture.
+- Revised candidate: host-run Agent Canvas CLI + trusted outer Agent Server as Control Plane + Docker runtime per Conversation. The Control Plane needs Docker API/CLI authority. Treat that as a high-trust host privilege; never pass Docker Socket or daemon authority into Agent Execution Containers.
+- The all-in-one Agent Canvas Docker image with `--privileged` remains explicitly rejected.
+- This revised candidate has not been installed or tested on the user's machine.
+
+### Host / WSL status remains unchanged
+- Dell Precision 5510; Windows 10 Pro Build 19045; WSL 3.0.5.0; Ubuntu-24.04 registered as WSL2 and located at `D:\\WSL\\Ubuntu-24.04\\ext4.vhdx` (1.37 GB).
+- C: free 29.96 GB and D: free 244.56 GB at the last read-only audit.
+- Ubuntu is Stopped because VirtualMachinePlatform is Disabled.
+- Rootless Docker compatibility with Ubuntu 24.04 on WSL remains UNVERIFIED due AppArmor/unprivileged-user-namespace/kernel constraints. Do not disable or weaken those controls.
+- Docker Desktop is a conditional fallback only; Windows 10 ESU/servicing eligibility remains unverified.
+- No Windows feature change, restart, Docker/Agent/Node/uv installation or paid service activation has been performed or approved.
+
+### Immediate next action
+- Do not execute DISM or restart automatically. Ask Taha for explicit approval to enable only `VirtualMachinePlatform` with `/NoRestart`; after reporting its result, obtain separate restart approval.
+- Once WSL starts, run read-only checks first: systemd, Kernel/LSM/AppArmor, user namespace behavior, uidmap, subuid/subgid, cgroup v2, disk and available memory.
+- Then compare Rootless Docker feasibility against a supported, still-free alternative. No installation until compatibility and trust boundaries are reviewed.
+- If the host runtime is eventually selected, benchmark Node.js 24+, uv, Agent Canvas CLI, outer Agent Server, Docker endpoint and per-conversation container lifecycle. Confirm the Agent container cannot access Docker daemon, host profiles, credentials or unallowlisted repositories.
+- Zero-cost rule remains: no paid model API, subscription or cloud execution without separate explicit approval. Local Agent hosting does not itself make LLM inference free.
+- M-0003 remains BLOCKED / NOT_STARTED. No Arena mission or canonical source modification has been started.

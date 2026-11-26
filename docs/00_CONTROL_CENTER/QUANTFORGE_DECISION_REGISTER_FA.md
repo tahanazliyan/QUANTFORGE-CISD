@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.12.0
+- Version: 1.13.0
 - Status: ACTIVE
 - Last updated: 2026-11-26
 
@@ -78,6 +78,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.6.0 | 2026-11-25 | Register six delegated technical architecture decisions (QF-ARCH-001..006) and identify the System Architecture as canonical technical rationale. |
 | 1.11.0 | 2026-11-26 | Record zero-cost/open-source engineering-agent requirement, local execution candidate, separate inference/cost boundary and Offline Patch Mode. |
 | 1.12.0 | 2026-11-26 | Reject privileged all-in-one Agent Canvas deployment; record revised frontend-only/host-supervisor candidate and WSL AppArmor compatibility risk. |
+| 1.13.0 | 2026-11-26 | Correct OpenHands topology to host-run Agent Canvas CLI/outer Control Plane with per-conversation Docker execution; reject unverified frontend-only split as documented upstream path. |
 
 
 ## QF-ARENA-006 — Arena execution repository made private
@@ -126,3 +127,14 @@ These workforce decisions do not alter QF-LOC-003 or QF-PROD-002: the QUANTFORGE
 - Docker Desktop remains a conditional fallback only; Windows 10 ESU support eligibility must be established before selecting or installing it.
 
 These decisions do not change QF-AGENT-001's no-paid-tools rule or QF-LOC-003/QF-PROD-002 product runtime separation.
+
+
+## QF-AGENT-007 — Corrected OpenHands host control-plane topology — 2026-11-26
+
+- **Status: DECIDED (architecture candidate; deployment NOT APPROVED).**
+- Current upstream OpenHands documentation describes the supported multiple-Docker-sandboxes path as host-run Agent Canvas CLI + outer Agent Server/Control Plane + a separate Docker execution container for each Conversation. The host-side Control Plane routes requests and manages container lifecycle.
+- The outer Control Plane necessarily has authority to call the Docker Engine/daemon. This is a high-trust host privilege and must be isolated to the trusted operator/service account. No Docker Socket, Docker CLI credentials or daemon authority may be exposed inside Agent Execution Containers.
+- The prior proposed "frontend-only Canvas + independently hosted Agent Server" topology is superseded as an unverified split, not treated as the upstream documented installation path.
+- The all-in-one Agent Canvas Docker image requiring `--privileged` for nested container creation remains REJECTED.
+- Official documented prerequisites for the host-run CLI path include Node.js 24+, uv and Docker Desktop/Engine. Rootless Docker on Ubuntu 24.04 WSL remains an open compatibility risk; no host changes or installs are approved by this decision.
+- References: OpenHands README multiple Docker sandboxes; OpenHands Software Agent SDK Agent Server Docker Conversation Runtime; Agent Server architecture/security docs.

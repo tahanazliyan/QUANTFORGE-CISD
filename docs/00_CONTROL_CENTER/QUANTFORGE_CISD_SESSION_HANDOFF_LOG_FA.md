@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -82,3 +82,13 @@
 - Rootless Docker in Ubuntu 24.04 WSL has an AppArmor/user-namespace compatibility risk; no workaround that weakens security is permitted. Docker Desktop remains conditional fallback.
 - Ubuntu remains Stopped; VirtualMachinePlatform Disabled; no Windows changes, restart, installation or paid service activation.
 - Canonical Runtime Policy advanced to v0.2.0; Current Session Handoff advanced to v1.32.0.
+
+
+### 2026-11-26 — OpenHands runtime upstream topology clarification
+- Reviewed current OpenHands README and Agent Server SDK documentation.
+- Corrected candidate topology to host-run Agent Canvas CLI + trusted outer Agent Server/Control Plane + one Docker execution container per conversation.
+- Recorded Node.js 24+, uv and Docker Engine/Desktop as upstream prerequisites for the host-run CLI route.
+- Clarified that the trusted host Control Plane needs Docker daemon authority; Agent Execution Containers must not receive Docker Socket or daemon authority.
+- Reaffirmed rejection of all-in-one Agent Canvas Docker deployment with --privileged.
+- Rootless Docker on Ubuntu 24.04 WSL remains UNVERIFIED. No install, Windows change, restart or paid service was performed.
+- Runtime Policy v0.2.2; Current Session Handoff v1.34.0; Decision Register v1.13.0; Knowledge Index v3.0.2.

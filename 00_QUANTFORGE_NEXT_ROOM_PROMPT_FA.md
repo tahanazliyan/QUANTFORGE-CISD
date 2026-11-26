@@ -3,7 +3,7 @@
 > این فایل نقطه شروع عملیاتی اتاق بعدی ChatGPT است. آن را کامل بخوان و مطابق آن عمل کن. این فایل جایگزین اسناد Canonical نیست؛ باید در ابتدای اتاق، وضعیت زنده GitHub و آخرین اسناد مرجع را دوباره بررسی کنی.
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.0.4
+- Version: 1.0.5
 - Created: 2026-11-26
 - Language: Persian (FA)
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -341,3 +341,36 @@ At room start, re-fetch all current HEADs, PRs, branch inventory, branch protect
 - No Windows feature change, restart, WSL edit, Docker/OpenHands install or paid service activation has been approved or performed.
 - Before installing Docker, obtain approval for the VirtualMachinePlatform feature change and restart, then run read-only Linux-side preflight: systemd, kernel/AppArmor, user namespace behavior, uidmap, subuid/subgid, cgroup v2 and filesystem capacity.
 - M-0003 remains BLOCKED until its independent QF-SEC-002 identity/fork/PR, branch/session, authority-pack and security gates pass.
+
+
+---
+
+## 16. Next-room continuation — OpenHands runtime topology corrected — 2026-11-26
+
+### Canonical state to load first
+- Repo: `tahanazliyan/QUANTFORGE-CISD`
+- Branch: `assistant/direct-development`
+- Before any action, freshly fetch branch HEAD and these canonical documents: README.md; `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`; `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`; Decision Register; Knowledge Index.
+- Expected latest commit from the immediately preceding room: the documentation-only handoff commit created after parent `8576ee70e44b28088aa2a1922280d864e3c39b90`. Verify exact SHA; never assume.
+- Runtime policy v0.2.2; Current Session Handoff v1.34.0; Decision Register v1.13.0; Knowledge Index v3.0.2; Session Handoff Log v1.3.0; this prompt v1.0.5.
+
+### Corrected OpenHands architecture
+- Current upstream README documents host-run Agent Canvas CLI: Canvas and the outer Agent Server run on the host, route each conversation to its own Docker execution container.
+- Prerequisites listed upstream: Node.js 24+, uv and Docker Desktop/Engine.
+- SDK Docker Conversation Runtime starts an isolated container with an internal Agent Server per conversation.
+- The host-side outer Control Plane needs Docker daemon/Engine authority. This is a high-trust host privilege. Keep it only in the trusted service/operator context; never pass Docker Socket or Docker daemon authority into the Agent Execution Container.
+- Previous idea "frontend-only Canvas + separately hosted Agent Server" is superseded as unverified and is not the documented upstream path.
+- The all-in-one Agent Canvas Docker image using --privileged remains rejected.
+- The revised topology is a candidate only; it has not been installed or tested on this machine.
+
+### Machine and authorization state
+- Windows 10 Pro Build 19045, WSL 3.0.5.0; Ubuntu-24.04 WSL2 VHDX at `D:\\WSL\\Ubuntu-24.04\\ext4.vhdx`, 1.37 GB.
+- Last drive audit: C: 29.96 GB free; D: 244.56 GB free.
+- Ubuntu is Stopped because VirtualMachinePlatform is Disabled.
+- Rootless Docker on Ubuntu 24.04 WSL is UNVERIFIED due AppArmor/user-namespace/kernel compatibility. Do not disable or weaken these controls.
+- Docker Desktop is a conditional fallback; Windows 10 ESU/servicing eligibility is still unverified.
+- No Windows feature change, restart, Docker, Node.js, uv or OpenHands install, or paid service activation is approved or performed.
+- Do not execute DISM yet. Ask for explicit approval to enable only VirtualMachinePlatform with /NoRestart; obtain separate restart approval afterward.
+- After approved WSL startup, run read-only Linux-side preflight before choosing Docker: systemd, Kernel/LSM/AppArmor, user namespaces, uidmap, subuid/subgid, cgroup v2, memory and storage.
+- Keep the zero-cost rule: no paid LLM API, subscription or hosted execution absent separate approval. Local Agent host does not mean inference is free.
+- M-0003 remains BLOCKED / NOT_STARTED; no Arena mission has started.

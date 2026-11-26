@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.0.1
+- Version: 3.0.2
 - Status: ACTIVE
 - Updated: 2026-11-26
 - Branch: `assistant/direct-development`
@@ -373,3 +373,14 @@
 - Docker Desktop is only a conditional fallback while Windows 10 ESU/servicing eligibility remains unverified.
 - Ubuntu remains Stopped because VirtualMachinePlatform is Disabled. No feature change/restart, Docker or Agent installation was made. Any such host change requires separate owner approval.
 - M-0003 remains BLOCKED / NOT_STARTED; this local-runtime work does not resolve QF-SEC-002.
+
+
+## 27. OpenHands upstream runtime model correction — 2026-11-26
+
+- Current OpenHands README documents Agent Canvas CLI running on the host, with Canvas and the outer Agent Server routing each conversation to its own Docker container. Prerequisites: Node.js 24+, uv, Docker Desktop/Engine.
+- The SDK documents a per-conversation Docker runtime where each execution container runs its own internal Agent Server. The outer host Control Plane manages lifecycle and routing.
+- Docker daemon authority is therefore required by the trusted host-side Control Plane; it must not be passed to the Agent Execution Container. This is a high-trust boundary.
+- Prior "frontend-only Canvas + separate Agent Server" split is superseded as unverified and is not the upstream documented setup.
+- The all-in-one Canvas Docker image with --privileged remains rejected.
+- Rootless Docker in Ubuntu 24.04 WSL remains UNVERIFIED due AppArmor/user-namespace constraints; no installation or security workaround is approved.
+- Canonical runtime policy: v0.2.2. Current Session Handoff: v1.34.0.
