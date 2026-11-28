@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.0
+- Version: 1.14.1
 - Status: ACTIVE
 - Last updated: 2026-11-28
 
@@ -51,7 +51,7 @@ Product decision records QF-PROD-001 through QF-PROD-005 were explicitly approve
 A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 
 | QF-LOC-005 | LOC-0 defines one allowlisted orchestration/evidence envelope and reuses existing Local Validation Bridge domain validators | DECIDED | LOC-0 Specification §§2–5 |
-| QF-LOC-006 | Legacy LOC-1 prototype was PowerShell 7 + Python, synthetic-only, sequential and fail-closed | SUPERSEDED as primary Workbench shell | LOC-0 Specification §§3, 6–8 |
+| QF-LOC-006 | Legacy LOC-1 prototype was PowerShell 7 + Python, synthetic-only, sequential and fail-closed | SUPERSEDED | LOC-0 Specification §§3, 6–8 |
 
 | QF-LOC-007 | LOC-1 uses the existing isolated schema Python environment and jsonschema dependency; no global-Python fallback or automatic installation | DECIDED | LOC-1 Implementation Plan §3.2 |
 | QF-LOC-008 | LOC-1 process launch is PowerShell 7 supervised, fixed-interpreter, structured-argument and no-shell; only exact registry entries execute | DECIDED | LOC-1 Implementation Plan §3.3 |

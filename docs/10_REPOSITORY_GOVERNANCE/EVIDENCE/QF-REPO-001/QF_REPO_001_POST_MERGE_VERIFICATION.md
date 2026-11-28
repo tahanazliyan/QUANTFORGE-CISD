@@ -133,7 +133,22 @@ Still partial or blocked:
 
 The original QF_REPO_001_EVIDENCE_MANIFEST.json is retained as a historical feature-branch/pre-merge snapshot. Its PR #30 OPEN/unmerged fields accurately describe the time of its capture and are superseded for current lifecycle status by this post-merge verification record.
 
-## 8. Authority and implementation boundaries
+## 6. Decision Register table audit
+
+The live Decision Register primary index was fetched from the review branch and parsed:
+
+- Decision Register before this metadata correction: v1.14.0.
+- Decision rows: 47.
+- Unique decision IDs: 47.
+- Duplicate IDs: 0.
+- Before normalization: 32 DECIDED, 12 SUPERSEDED, 2 APPROVED and one extended status label.
+- QF-LOC-006 describes the legacy LOC-1 prototype and is superseded by the Workbench direction. Its status label was normalized from `SUPERSEDED as primary Workbench shell` to the canonical status `SUPERSEDED`; the decision title retains the explanatory context.
+- Decision Register version advanced to 1.14.1.
+- After normalization: 32 DECIDED, 13 SUPERSEDED and 2 APPROVED rows (47 total).
+
+This is a uniqueness and status-vocabulary check of the Decision Register's primary index only. It does not replace the remaining cross-document traceability/provenance review.
+
+## 9. Authority and implementation boundaries
 
 - Taha remains Project Owner and owner of owner-reserved product, risk, account, broker, release-to-main and LIVE decisions.
 - Alice retains delegated technical/architecture authority and independent review responsibilities within the current governance.
