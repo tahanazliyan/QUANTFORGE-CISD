@@ -10,7 +10,7 @@
   "inventory_tool": "tools/repository-quality/inventory_external_urls.py",
   "inventory_tool_blob_sha": "b4e41661ad6bf574df98b08a1d86b0e538a9c36b",
   "source_markdown_files": 96,
-  "external_url_occurrences": "112",
+  "external_url_occurrences": 112,
   "unique_resource_urls_after_fragment_removal": 80,
   "network_requests_by_inventory_tool": 0,
   "status_counts": {

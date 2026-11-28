@@ -408,7 +408,8 @@ These are not blockers for LOC-0 specification but must be decided before the ph
 | Manifest/report schema files | SPECIFIED conceptually; executable schemas NOT IMPLEMENTED | This contract |
 | Synthetic fixture execution | NOT EXECUTED | No run evidence |
 | Former Arena identity/fork/cross-fork PR delivery | SUPERSEDED / NOT REQUIRED | Replaced by QF-ARENA-008 and QF-SEC-003; no Arena GitHub write identity is required |
-| Arena ZIP intake/quarantine/importer | SPECIFIED / NOT IMPLEMENTED | Arena Offline Exchange Protocol; Workbench integration not built |\n| MT5 read-only adapter | NOT IMPLEMENTED / OUT OF SCOPE | Separate owner-authorized gate |
+| Arena ZIP intake/quarantine/importer | SPECIFIED / NOT IMPLEMENTED | Arena Offline Exchange Protocol; Workbench integration not built |
+| MT5 read-only adapter | NOT IMPLEMENTED / OUT OF SCOPE | Separate owner-authorized gate |
 | PySide6 Workbench UI | APPROVED ARCHITECTURE DIRECTION / NOT IMPLEMENTED | Workbench Charter; license review required before distribution |
 | Broker/live trading | PROHIBITED / NOT AUTHORIZED | Governance and risk boundaries |
 
