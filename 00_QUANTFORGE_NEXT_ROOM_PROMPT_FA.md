@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.11.0
+- Version: 1.12.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -68,23 +68,23 @@ Live-verified 2026-11-28:
 - Repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Routine development/integration branch: assistant/direct-development.
-- Last verified audit commit on assistant/direct-development: e20d0b2adb54833316b44fd24d565a8e2a08e910; fetch the live HEAD because the current documentation synchronization may add a later commit.
+- Last verified live integration HEAD: e5581770a62253d03e019168e4393f9afee85429 (parent bf3385622962d712e8d6a1a83e623650e2682eee); fetch the live HEAD again before any write.
 - PR #31 was fast-forwarded into assistant/direct-development and GitHub reports CLOSED / MERGED at 2026-11-28T07:44:20Z. Its merge_commit_sha equals the fast-forwarded head; no separate merge commit was created.
-- Push-triggered repository-quality Check Run on validator enhancement commit e20d0b2adb54833316b44fd24d565a8e2a08e910 completed SUCCESS: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125210837.
-- A second successful pull_request Check Run on the same SHA was triggered by the pre-existing open PR #2 targeting main: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125215492.
-- Validator result: 96 Markdown files; 17 local Markdown/HTML references; 0 missing; 0 invalid anchors; 0 raw HTML href/src attributes present; 28 external HTTP(S) references counted (not fetched); 10 JSON files; 15 unit tests passed.
+- Push-triggered repository-quality Check Run 46127940146 completed SUCCESS on exact HEAD e5581770a62253d03e019168e4393f9afee85429: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127940146.
+- A second successful pull_request Check Run 46127944462 on the same SHA was triggered by the pre-existing open PR #2 targeting main; no new PR was created: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127944462.
+- Validator result on e5581770...: 96 Markdown files; 17 local Markdown/HTML references; 0 missing; 0 invalid anchors; 0 raw HTML href/src attributes present; 111 external HTTP(S) occurrences counted (not deduplicated or fetched); 10 JSON files; 17 unit tests passed.
 - main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
 - The retained branches are assistant/direct-development, main and historical arena/mission-1-foundation. No new routine task branch is to be created.
 - PR #1 and PR #2 remain OPEN and target main; they were not altered by this integration.
 - The temporary audit branch audit/qf-repo-001-postmerge-20261128 was removed automatically after GitHub marked PR #31 merged.
-- Branch-protection read returned 403 Resource not accessible by integration; repository Rulesets read returned 403 plan limitation. Effective server-side enforcement remains UNVERIFIED.
+- Repository Rulesets read returned 403: GitHub requires Pro or public visibility for this private repository. Branch-protection read was previously 403 Resource not accessible by integration. Effective server-side enforcement remains UNVERIFIED; do not infer absence from protected=false.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Local path/anchor CI is PASS on the exact audit commit; external URL reachability and cross-document semantic/version/provenance review remain open; AC-010 remains BLOCKED / UNVERIFIED.
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED.
 - LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
 
 ## 9. Immediate next action
 
-1. Continue QF-REPO-001: complete Markdown heading-anchor, HTML href/src, external URL and semantic/version/provenance second-pass audits.
+1. Continue QF-REPO-001: deduplicate the 111 external HTTP(S) occurrences, classify active canonical vs historical references, test priority URL reachability and complete semantic/version/provenance audits. Local path/anchor and JSON syntax CI now pass on e5581770....
 2. Resolve or formally owner-disposition AC-010. Do not claim effective branch-protection/ruleset enforcement is verified.
 3. Continue all routine changes directly on assistant/direct-development under QF-GOV-002; group related work and avoid additional task branches or PRs.
 4. Verify the repository-quality Check Run for each new integration-branch push and correct failures before calling a checkpoint validated.

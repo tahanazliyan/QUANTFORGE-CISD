@@ -4,7 +4,7 @@
 - Audit date: 2026-11-28
 - Baseline HEAD: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
 - Integrated HEAD after PR #30: 1a81f83ec12429cda774a885d576e1d970342d3d
-- Current status: IN PROGRESS — NOT COMPLETE (PR #31 fast-forwarded into integration; QF-GOV-002 active; local reference validator PASS on e20d0b2a; AC-010 remains UNVERIFIED; full semantic/provenance and external URL audits remain incomplete)
+- Current status: IN PROGRESS — NOT COMPLETE (QF-GOV-002 active; latest live inventory and repository-quality CI PASS on e5581770; 111 external HTTP(S) occurrences counted but not deduplicated/fetched; AC-010 remains BLOCKED / UNVERIFIED; semantic/provenance audit remains incomplete)
 
 ## 1. Acceptance criteria
 
@@ -109,3 +109,36 @@ The earlier AC table and §§1–7 retain their historical source snapshots. The
 - Push Run #46125210837 completed SUCCESS on exact SHA e20d0b2adb54833316b44fd24d565a8e2a08e910.
 - Existing PR #2 to main triggered a second successful Run #46125215492 on the same SHA; this was not a new PR or branch.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Full semantic/version/provenance review and external URL reachability remain open.
+
+## 9. Latest live repository, Validator and acceptance addendum — 2026-11-28
+
+This addendum is the current evidence checkpoint and supersedes earlier SHA-specific values only for the criteria explicitly listed below. Historical PR #30/#31 and e20d0b2... snapshots above remain valid for their capture times.
+
+### Exact live source and inventory
+- Repository: tahanazliyan/QUANTFORGE-CISD (Private); branch assistant/direct-development.
+- HEAD: e5581770a62253d03e019168e4393f9afee85429; parent bf3385622962d712e8d6a1a83e623650e2682eee.
+- Tree: ecd7470da7d2e0853a43e23326f7c6997feabae7; 171 entries, 151 blobs, 20 directories, 3,101,815 bytes; truncated=false.
+- Branches: assistant/direct-development, main, arena/mission-1-foundation. Exactly three returned.
+- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. PR #1 and #2 remain OPEN / untouched, both target main. PR #31 is CLOSED / MERGED by fast-forward.
+
+### Exact Check Run evidence
+- Push Run 46127940146: SUCCESS on exact SHA e5581770a62253d03e019168e4393f9afee85429; job 140926590778.
+- Existing PR #2 Run 46127944462: SUCCESS on the same exact SHA; job 140926602834.
+- Output: 96 Markdown; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON parsed; 0 invalid JSON; 17 unit tests passed.
+- The Validator reported 111 external HTTP(S) target occurrences. This is not a unique-URL count; CI did not fetch them. External URL deduplication and reachability remain OPEN.
+- Intermediate Push/PR runs 46127677046 and 46127680772 failed on bf338562...; e5581770 corrected the test expectation and both latest exact-SHA runs passed.
+
+### Current criterion disposition
+| ID | Current result | Current evidence / limitation |
+|---|---|---|
+| AC-001 | VERIFIED AT LIVE TREE CHECKPOINT | Exact untruncated Tree at e5581770...: 151 blobs, 20 directories, 171 entries, 3,101,815 bytes. |
+| AC-003 | PARTIAL PASS | Primary active/historical boundaries are explicit; semantic second-pass review remains open. |
+| AC-004 | PARTIAL PASS | Version and cross-reference provenance second pass remains open. |
+| AC-005 | PARTIAL PASS — LOCAL PATH/ANCHOR PASS | Latest Check verifies 17 local targets, 0 missing, 0 invalid anchors. 111 external occurrences have not been deduplicated or fetched. |
+| AC-006 | PARTIAL PASS | Historical/superseded notices exist; complete second pass over legacy docs remains open. |
+| AC-007 | PARTIAL PASS | Decision Register v1.14.3 contains 48 rows / 48 unique IDs / 0 duplicates (33 DECIDED, 13 SUPERSEDED, 2 APPROVED); semantic/provenance alignment still requires review. |
+| AC-010 | BLOCKED / UNVERIFIED | Rulesets API returns 403 due private-repository plan limitation. Branch-list protected=false does not prove absence of effective rules. No security setting was changed. |
+| AC-011 | VERIFIED FOR CONTINUITY CHECKPOINT | Handoff, log, Next-Room Prompt, File Catalog, README and QF-REPO-001 current addenda are updated on the integration branch in this package; full historical semantic review remains open. |
+| AC-012 | VERIFIED FOR AUDIT CLAIMS | Repository-quality validator/CI pass evidenced. Workbench, Arena ZIP importer, full CISD runtime/backtest and trading remain NOT IMPLEMENTED / NOT VALIDATED. |
+
+QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No project implementation, strategy semantics, JSON Schema, MT5 behavior, permissions, repository security settings or trading authorization changed in this continuity update.

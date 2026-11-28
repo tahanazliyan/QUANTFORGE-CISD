@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.14.0
+- Version: 0.15.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Latest audited inventory checkpoint: `e20d0b2adb54833316b44fd24d565a8e2a08e910`
+- Latest audited inventory checkpoint: `e5581770a62253d03e019168e4393f9afee85429`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -1066,4 +1066,25 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
 - Scanned: 96 Markdown; 17 local Markdown/HTML targets; 0 missing paths; 0 invalid anchors; 0 raw HTML href/src attributes present; 28 external HTTP(S) references counted but not fetched; 10 JSON; 15 unit tests passed.
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. The inventory records files and workflow evidence; it does not claim complete product behavior or trading validation.
 
-The PR #30 and PR #31 snapshots in §§14.5–14.7 remain historical evidence. This §14.8 is the latest audited inventory snapshot at the stated commit; a later commit requires a new live Tree read.
+The PR #30 and PR #31 snapshots in §§14.5–14.7 remain historical evidence. Section 14.8 is the e20d0b2... checkpoint; §14.9 supersedes it with the latest live Tree at e5581770....
+
+## 14.9 — Latest live inventory checkpoint — 2026-11-28
+
+### Exact source snapshot
+- Repository: tahanazliyan/QUANTFORGE-CISD (Private).
+- Branch: assistant/direct-development.
+- Commit: e5581770a62253d03e019168e4393f9afee85429.
+- Parent: bf3385622962d712e8d6a1a83e623650e2682eee.
+- Tree SHA: ecd7470da7d2e0853a43e23326f7c6997feabae7.
+- Recursive Tree: truncated=false; 171 entries; 151 blobs/files; 20 directory entries; 3,101,815 blob bytes.
+- File types: 96 Markdown, 10 JSON, 29 Python, 11 PowerShell, 2 TXT, 1 YAML, 1 SVG and 1 .gitignore.
+- Branch refs: assistant/direct-development @ e5581770a62253d03e019168e4393f9afee85429; main @ 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; arena/mission-1-foundation @ bd3de8d379b81a5872c2315ef863c2641a031dd1.
+- PR #1 and #2 remain OPEN and target main; PR #31 is CLOSED / MERGED by fast-forward. No new branch or PR was created for this checkpoint.
+
+### Repository-quality Checkpoint
+- Push run 46127940146 and existing PR #2 run 46127944462 both completed SUCCESS on the exact source SHA.
+- Result: 96 Markdown files; 17 local Markdown/HTML targets; 0 missing targets; 0 invalid local anchors; 0 raw HTML href/src attributes; 10 JSON parsed; 17 unit tests passed.
+- External HTTP(S) occurrences: 111 counted by the Validator. This is not a deduplicated unique-URL count and the Validator does not fetch external references.
+- Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. This inventory does not establish runtime, strategy or trading validation.
+
+This §14.9 supersedes §14.8 as the latest inventory snapshot. Earlier inventory records remain historical and must not be rewritten as though they were captured at this commit.

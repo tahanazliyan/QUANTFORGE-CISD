@@ -53,7 +53,7 @@
 
 Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md), then read the [Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) and [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md). The root [Next-Room Prompt](00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md) is navigation only and does not override canonical documents.
 
-## Latest governance checkpoint — 2026-11-28
+## QF-REPO-001 baseline integration checkpoint (historical) — 2026-11-28
 
 - QF-REPO-001 PR #30 merged into assistant/direct-development at 1a81f83ec12429cda774a885d576e1d970342d3d.
 - The post-merge merge Tree contains 146 blobs and 16 directories (162 entries; not truncated).
@@ -71,3 +71,16 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - The pre-existing open PR #2 to main also triggered [Run #46125215492](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125215492), completed SUCCESS on the same SHA; no new PR was created.
 - The check reports 28 external HTTP(S) references but does not fetch them. It does not validate external URL reachability, JSON Schema semantics, application runtime, CISD strategy behavior, SAST or dependency vulnerabilities.
 - Alice's internal review is not a separate GitHub Approval; CI is a distinct automated control. A passing Check is not trading authorization.
+
+## Latest live repository checkpoint — 2026-11-28
+
+- Exact integration HEAD: `e5581770a62253d03e019168e4393f9afee85429` on `assistant/direct-development`.
+- Recursive Tree: 151 blobs, 20 directories, 171 entries, 3,101,815 bytes, `truncated=false`.
+- Branch refs: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`; exactly three refs. PR #1 and #2 remain OPEN to `main`; PR #31 is CLOSED / MERGED by fast-forward.
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Latest exact-SHA repository-quality Push Run [#46127940146](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127940146) and existing PR #2 Run [#46127944462](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127944462) both completed SUCCESS.
+- Current CI: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 17 unit tests PASS.
+- The Validator counted 111 external HTTP(S) occurrences. This is not a deduplicated unique-URL count; CI did not fetch external URLs. Reachability audit remains open.
+- Branch protection / Rulesets server-side enforcement remains UNVERIFIED; the Rulesets API returned 403 because GitHub requires Pro or public visibility for this private repository. No security setting was changed.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- This section supersedes the older e20d0b2... repository-quality snapshot above; earlier content remains historical evidence.

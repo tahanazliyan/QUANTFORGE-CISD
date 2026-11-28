@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.46.0
+- Version: 1.47.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
-> Historical-state rule: Sections 1–38 are dated historical checkpoints. Sections 39–46 record the 2026-11-28 repository and architecture transition and its post-merge continuation; the latest verified GitHub branch/PR state always supersedes any embedded SHA.
-- Current ChatGPT room: QUANTFORGE continuation — QF-REPO-001 post-merge synchronization (exact UI room title not recorded).
+> Historical-state rule: Sections 1–50 are dated historical checkpoints. Section 51 is the latest live repository, CI and acceptance checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+- Current ChatGPT room: QF-ROOM-TRANSFER-2026-11-28 (the exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
@@ -1650,3 +1650,45 @@ Next action: fetch the live branch HEAD and continue remaining QF-REPO-001 accep
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. MT5 is READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
 Next action: complete the governance/architecture cross-reference synchronization and current inventory/evidence addenda directly on assistant/direct-development. No routine branch or PR is to be created.
+
+## 51. 2026-11-28 — QF-ROOM-TRANSFER live preflight and continuity synchronization
+
+### Exact live repository checkpoint
+- Repository: tahanazliyan/QUANTFORGE-CISD (Private); default branch main.
+- Active integration branch: assistant/direct-development.
+- Exact integration HEAD: e5581770a62253d03e019168e4393f9afee85429.
+- HEAD commit message: test(repository-quality): align bare URL extraction expectation.
+- Parent: bf3385622962d712e8d6a1a83e623650e2682eee.
+- Commit Tree SHA: ecd7470da7d2e0853a43e23326f7c6997feabae7.
+- Recursive Tree: truncated=false; 171 entries; 151 blobs/files; 20 directories; 3,101,815 blob bytes.
+- File types: 96 Markdown, 10 JSON, 29 Python, 11 PowerShell, 2 TXT, 1 YAML, 1 SVG and 1 .gitignore.
+- Latest three commits after audit checkpoint e20d0b2adb54833316b44fd24d565a8e2a08e910: 39e9858f2d9c10e8a123811f1785cc489af2cba4 (documentation governance/architecture synchronization), bf3385622962d712e8d6a1a83e623650e2682eee (bare HTTP autolink extraction), e5581770a62253d03e019168e4393f9afee85429 (test expectation correction). Compare: 3 commits ahead, 0 behind.
+
+### Live branches and pull requests
+- Exactly three branches were returned: assistant/direct-development @ e5581770a62253d03e019168e4393f9afee85429; main @ 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; arena/mission-1-foundation @ bd3de8d379b81a5872c2315ef863c2641a031dd1.
+- PR #1: OPEN / not merged; arena/mission-1-foundation → main; head bd3de8d379b81a5872c2315ef863c2641a031dd1.
+- PR #2: OPEN / not merged; assistant/direct-development → main; head e5581770a62253d03e019168e4393f9afee85429.
+- PR #31: CLOSED / MERGED; the former audit branch was removed after fast-forward integration. Merge/fast-forward SHA 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- PR #1 and #2 remain untouched. No new branch or PR was created for this room transition.
+- main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+
+### Exact latest repository-quality Check evidence
+- Push run 46127940146: COMPLETED / SUCCESS on exact SHA e5581770a62253d03e019168e4393f9afee85429; Check Run job 140926590778.
+- Existing PR #2 pull_request run 46127944462: COMPLETED / SUCCESS on the same exact SHA; Check Run job 140926602834.
+- Output: 96 Markdown files; 17 local Markdown/HTML targets; 0 missing local targets; 0 invalid local anchors; 0 raw HTML href/src attributes; 10 JSON files parsed; 0 invalid JSON; 17 unit tests passed.
+- The Validator reported 111 external HTTP(S) target occurrences. This is an occurrence count, not a deduplicated unique-URL count; none of those 111 references was fetched by CI.
+- Intermediate runs 46127677046 (push) and 46127680772 (pull_request) failed on bf3385622962d712e8d6a1a83e623650e2682eee. The final commit e5581770 corrected the test expectation; both latest runs above then passed.
+- CI scope is local path/anchor existence and JSON syntax plus Validator unit tests. It does not establish external URL reachability, JSON Schema semantics, application/runtime behavior, CISD strategy correctness, SAST or dependency security.
+
+### Governance and acceptance status
+- QF-GOV-002 remains DECIDED / ACTIVE: routine changes are committed directly to assistant/direct-development; no routine task branches or PRs. QF-GOV-001 remains exception-only; main remains owner-controlled.
+- Branch inventory flags were protected=false, but that is not proof of absent Rulesets. The live repository Rulesets endpoint returned 403 with the message requiring GitHub Pro or a public repository. Effective server-side enforcement remains UNVERIFIED; no security settings were changed.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. AC-010 remains BLOCKED / UNVERIFIED. AC-003, AC-004, AC-006 and AC-007 still require semantic/version/provenance second-pass review. AC-005 is PASS for local target/anchor checks on the exact latest SHA, while external URL reachability remains OPEN.
+- Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. CISD Strategy Specification remains DRAFT / NOT APPROVED. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Next work
+1. Extract and deduplicate the 111 reported external HTTP(S) occurrences from the current Markdown set; classify active canonical references separately from historical/retired references.
+2. Test the priority URL set for reachability and record redirects, authentication walls, rate limits and failures without calling an inaccessible URL valid or invalid without evidence.
+3. Complete semantic/version/provenance review and ownership cross-checks for QF-REPO-001.
+4. Keep AC-010 BLOCKED / UNVERIFIED until valid evidence or explicit owner disposition exists.
+5. Continue directly on assistant/direct-development under QF-GOV-002. Do not create a routine branch or PR; do not modify main or the legacy PRs.

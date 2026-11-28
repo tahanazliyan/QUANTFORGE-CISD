@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.10.0
+- Version: 1.11.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -198,3 +198,17 @@
 - Existing PR #2 to main caused a second successful Check Run 46125215492 on the same SHA; no new branch or PR was created.
 - Result: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 10 JSON; 15 tests PASS. External URL reachability remains separate.
 - AC-010 remains BLOCKED / UNVERIFIED; QF-REPO-001 remains IN PROGRESS.
+
+## 2026-11-28 — QF-ROOM-TRANSFER live preflight and continuity checkpoint
+
+- New room opened using Handoff ID QF-ROOM-TRANSFER-2026-11-28; the existing Canonical handoff, Knowledge Index and governance remain authoritative.
+- Live preflight confirmed private repository tahanazliyan/QUANTFORGE-CISD and exact integration HEAD e5581770a62253d03e019168e4393f9afee85429; parent bf3385622962d712e8d6a1a83e623650e2682eee; Tree ecd7470da7d2e0853a43e23326f7c6997feabae7.
+- Recursive Tree: 171 entries / 151 blobs / 20 directories / 3,101,815 bytes / truncated=false; 96 Markdown and 10 JSON files.
+- Branch inventory remains exactly three: assistant/direct-development, main and historical arena/mission-1-foundation. PR #1 and #2 remain OPEN to main; PR #31 is CLOSED / MERGED by fast-forward. No branch or PR was created or modified for this transition.
+- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- Latest exact-SHA Check Runs: push 46127940146 and legacy PR #2 pull_request 46127944462, both SUCCESS on e5581770a62253d03e019168e4393f9afee85429. 96 Markdown, 17 local targets, 0 missing, 0 invalid anchors, 0 raw HTML href/src, 10 JSON, 17 tests PASS.
+- Latest Validator counted 111 external HTTP(S) occurrences, not deduplicated and not fetched. External URL audit remains OPEN.
+- Runs 46127677046 and 46127680772 failed on intermediate SHA bf338562...; corrected expectation in e5581770... and latest Push/PR checks passed.
+- Rulesets API returned 403 with a private-repository plan restriction; AC-010 remains BLOCKED / UNVERIFIED. No security or permissions settings changed.
+- Handoff, Next-Room Prompt, File Catalog, README and QF-REPO-001 evidence addenda are synchronized to this checkpoint in the same direct-integration package. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+- Next: deduplicate and prioritize external references, verify priority URL reachability, finish semantic/version/provenance review; continue directly on assistant/direct-development with no routine branch or PR.

@@ -73,3 +73,24 @@ Feature-branch validation: nine newly added Markdown files were checked against 
 Local Markdown/HTML target existence and local Markdown anchor correctness are PASS for the exact audited commit. No raw HTML href/src attributes were present in the scanned repository, so the HTML parser ran with zero current attributes to validate. External URL reachability is NOT FULLY VALIDATED. JSON syntax PASS does not prove JSON Schema semantic validity. Runtime, MQL5, CISD strategy, SAST and dependency-vulnerability validation are outside this run.
 
 This current scan supersedes the earlier baseline scan at ae6d85d... and historical PR-branch scan counts above.
+
+## 8. Latest live reference/anchor validation checkpoint — 2026-11-28
+
+- Source branch: assistant/direct-development.
+- Exact source commit: e5581770a62253d03e019168e4393f9afee85429.
+- Parent: bf3385622962d712e8d6a1a83e623650e2682eee.
+- Tree SHA: ecd7470da7d2e0853a43e23326f7c6997feabae7.
+- Recursive Tree: 171 entries; 151 blobs; 20 directories; 3,101,815 blob bytes; truncated=false.
+- Markdown files scanned: 96.
+- Local Markdown/HTML targets: 17; missing targets: 0.
+- Invalid local Markdown anchors: 0.
+- Raw HTML href/src attributes: 0 present in this repository snapshot.
+- JSON files: 10 parsed; invalid JSON: 0.
+- Unit tests: 17 ran; result OK.
+- External HTTP(S) target occurrences reported by the Validator: 111. This is an occurrence count, not a deduplicated unique-URL count. No external URL was fetched by the Validator.
+- Push run 46127940146 and the pre-existing PR #2 run 46127944462 both completed SUCCESS on the exact source SHA e5581770....
+- External reference deduplication, canonical-vs-historical classification and reachability testing remain NOT COMPLETED. The current count must not be described as 111 unique URLs or as 111 reachable URLs.
+
+### Acceptance interpretation
+
+Local Markdown/HTML target existence, local Markdown anchor resolution, JSON syntax and the 17 Validator unit tests PASS for the exact source SHA. External URL reachability remains OPEN. This report does not establish JSON Schema semantic conformance, product runtime, CISD strategy behavior, SAST, dependency vulnerability status or trading authorization.
