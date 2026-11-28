@@ -2,7 +2,7 @@
 
 - Document ID: QF-ARENA-BUILD-PROGRAM-001
 - Version: 1.1.0
-- Status: OWNER-APPROVED EXECUTION PROGRAM / PRECONDITIONS OPEN
+- Status: HISTORICAL / SUPERSEDED FOR CURRENT EXECUTION MODEL / NOT AUTHORIZATION
 - Date: 2026-11-25
 - Product authority: Taha (Product Owner)
 - Technical authority and independent reviewer: Alice
@@ -11,7 +11,7 @@
 - Arena workspace: `tahanazliyan/QUANTFORGE-ARENA`
 - Program limit: exactly three Arena implementation sessions, M-0003 through M-0005
 
-> This program authorizes a compressed three-session attempt to deliver the maximum evidence-backed, locally usable QUANTFORGE MVP. It does not override the Product Master, System Architecture, strategy approval gates, security policy, or release authority. Three sessions are a hard execution budget, not a guarantee that every target-platform capability can be completed safely within that budget.
+> HISTORICAL NOTICE (2026-11-28): This three-session GitHub-Agent program is superseded for current execution by the Arena Workspace ZIP exchange protocol and QUANTFORGE Workbench. Its old fork/identity/PR instructions are not active. M-0003..M-0005 are not authorized to start under this document. Preserve this file as history. The former program text below records the prior plan. This program previously authorized a compressed three-session attempt to deliver the maximum evidence-backed, locally usable QUANTFORGE MVP. It does not override the Product Master, System Architecture, strategy approval gates, security policy, or release authority. Three sessions are a hard execution budget, not a guarantee that every target-platform capability can be completed safely within that budget.
 
 ---
 

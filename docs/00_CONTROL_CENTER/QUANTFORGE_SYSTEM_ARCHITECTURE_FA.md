@@ -1,7 +1,7 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.1.3
+- Version: 0.2.0
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
 - Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.1 — APPROVED BASELINE
@@ -75,8 +75,8 @@ The architecture MUST also preserve:
 - a local execution plane for deterministic research, validation and control workflows;
 - no embedded local AI model and no AI API dependency in the QUANTFORGE runtime;
 - Hermes and its runtime/provider paths remain excluded;
-- PowerShell 7 + Python for the first Local Control Center execution layer;
-- WPF/C# is deferred until the CLI/orchestration workflow is accepted;
+- Python Core for the primary Workbench application and deterministic domain modules; PowerShell 7 for Windows host orchestration and support;
+- PySide6 is the selected desktop UI direction, subject to license/compliance review before distribution;
 - initial MT5 integration is read-only;
 - no broker login, account control, order submission, order modification, position closure or AutoTrading toggle in the initial integration;
 - local evidence outside the Git working tree by default;
@@ -120,7 +120,7 @@ The following technical decisions are selected under the active delegated techni
 | Decision ID | Technical decision | Rationale / consequence |
 |---|---|---|
 | QF-ARCH-001 | Use a Local-first Modular Monolith with explicit ports-and-adapters boundaries for the initial product | Keeps modules testable and replaceable without premature distributed-system complexity |
-| QF-ARCH-002 | Assign PowerShell 7 to local orchestration, Python to deterministic data/research/validation tasks, MQL5 to MT5 platform integration, and defer C#/WPF to LOC-5 | Reuses the approved stack and separates platform/presentation concerns |
+| QF-ARCH-002 | Assign Python to the Workbench Core and deterministic data/research/validation tasks, PySide6 to the desktop UI subject to license review, PowerShell 7 to Windows host support, and MQL5 to MT5 platform integration | Reuses the approved stack and separates platform/presentation concerns |
 | QF-ARCH-003 | Use versioned filesystem artifacts and manifests as the initial persistence/evidence mechanism; do not introduce a database until measured requirements justify it | Preserves reproducibility and local operation while avoiding premature storage infrastructure |
 | QF-ARCH-004 | Use typed in-process interfaces for Python modules and versioned JSON contracts with structured process arguments across LOC process boundaries; no local HTTP service is required initially | Makes boundaries explicit, inspectable and testable |
 | QF-ARCH-005 | Keep the Control Center as an allowlisted orchestrator/presentation layer that reuses existing validators and never duplicates domain logic | Preserves a single canonical implementation for CISD semantics and validation |
@@ -1063,3 +1063,45 @@ The architecture baseline is ready for technical review when:
 | 0.1.1 | 2026-11-25 | Record six delegated technical architecture decisions QF-ARCH-001..006 as the explicit technical baseline. |
 | 0.1.2 | 2026-11-25 | Align Product Master references and acceptance traceability to Product Master v0.2.1; no architecture decision changed. |
 | 0.1.3 | 2026-11-25 | Align Decision Register reference to v1.6.0; no architecture decision changed. |
+
+
+## 14. QUANTFORGE Workbench architecture — 2026-11-28
+
+### 14.1 Product shell and bounded domains
+
+QUANTFORGE Workbench is the primary Windows desktop application. It is the operator-facing shell and workflow coordinator over independently testable modules:
+1. Engineering & Repository Management.
+2. Quantitative Research.
+3. Trading Operations.
+4. Evidence, Audit & Journal.
+
+The Workbench is not itself the strategy algorithm, deterministic backtest engine, or broker. Domain logic remains in independently testable components. The UI does not own strategy semantics, persistence invariants, risk decisions or broker execution logic.
+
+### 14.2 Selected implementation stack
+
+- Python Core: application services, domain orchestration, research, backtest and validation interfaces.
+- PySide6: desktop presentation layer; distribution is gated on a license/compliance review.
+- MQL5: MetaTrader-side adapter and Expert Advisor components under separate strategy and trading authorization gates.
+- PowerShell 7: Windows host support, setup, safe synchronization and administrative automation.
+- SQLite: operational relational state, job history, configuration metadata and trade/opportunity journal.
+- Versioned filesystem artifacts: large market datasets, immutable evidence, experiment outputs, logs and package payloads.
+
+### 14.3 Persistence boundary — QF-ARCH-006
+
+SQLite is not the storage authority for immutable large artifacts. SQLite stores relational operational state and journal records; filesystem artifacts are versioned, content-hashed and referenced by manifests. A database record must not replace the exact artifact identity, hash or source provenance.
+
+### 14.4 Research and backtest boundaries
+
+Research supports multi-symbol and multi-timeframe analysis, instrument identity, data provenance, deterministic simulation, explicit transaction-cost modelling, walk-forward, out-of-sample and robustness analysis. Multi-symbol research does not authorize portfolio allocation. Backtest results are evidence about declared historical assumptions, not guarantees of future performance.
+
+### 14.5 MT5 operating modes
+
+MT5 begins READ_ONLY. Signal-only and Shadow are non-order-submitting modes. Paper simulation is distinct from a broker Demo account. Demo requires a separate profile, explicit operator authorization, risk limits and acceptance evidence. LIVE remains DISABLED / LOCKED / NOT AUTHORIZED and requires a separate owner-approved product, risk, security and release decision.
+
+### 14.6 Arena exchange integration
+
+Workbench integrates the Arena Offline Workspace & Artifact Exchange Protocol. Arena returns a structured ZIP; Workbench quarantines, validates and stages it on an isolated feature branch. Arena has no GitHub write credentials or promotion authority. The PR target is assistant/direct-development, never main. The protocol is the canonical owner of ZIP structure and intake security.
+
+### 14.7 Implementation status
+
+This architecture update is a technical baseline only. Workbench executable application, PySide6 UI, SQLite operational layer, Arena ZIP importer, update/rollback mechanism, integrated research/backtest UI, MT5 adapter, Demo workflow and LIVE workflow are NOT IMPLEMENTED unless separately evidenced. No runtime tests are claimed by this documentation change.

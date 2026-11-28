@@ -1,0 +1,54 @@
+# QF-REPO-001 — Decision Traceability Report
+
+- Evidence ID: QF-REPO-001-EV-04
+- Baseline Decision Register: v1.13.0
+- Baseline HEAD: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
+
+## 1. Existing decisions retained
+
+| Decision | Baseline status | Disposition in new architecture |
+|---|---|---|
+| QF-GOV-001 | DECIDED | Retain Alice's delegated technical PR lifecycle within scope; merge remains subject to verified repository controls. |
+| QF-SEC-001 | DECIDED | Retain sanitized, mission-scoped inputs and prohibition on credentials/raw private exports. |
+| QF-EVD-002 | DECIDED | Retain allowlisted GitHub export through isolated feature branch and PR. |
+| QF-ARENA-001 | DECIDED | Retain Arena as a non-canonical engineering/research producer. |
+| QF-ARENA-004 | DECIDED | Retain research/validation boundaries; strategy semantics and live execution remain gated. |
+| QF-ARENA-005 | DECIDED | Retain reproducible evidence and independent review requirements. |
+| QF-ARENA-007 | DECIDED | Retain Arena-first production role, revised to Arena Workspace ZIP output; Alice remains architect/reviewer. |
+| QF-PROD-001..005 | APPROVED | Retain owner-approved product boundaries, including Local-first, staged autonomy and LIVE disabled. |
+
+## 2. Decisions superseded for the current execution model
+
+| Decision | Baseline statement | New status and replacement |
+|---|---|---|
+| QF-SEC-002 | Dedicated Arena GitHub identity, personal fork and cross-fork PR | SUPERSEDED for current workflow by QF-ARENA-008 and QF-SEC-003. No Arena GitHub write identity is required. |
+| QF-ARENA-002 | Private Arena execution repository as prerequisite for authority-pack transfer | SUPERSEDED for current workflow. Arena Workspace receives only scoped non-secret inputs under owner-accepted data boundary. |
+| QF-ARENA-003 | Exactly three Arena sessions M-0003..M-0005, each creating its own PR | SUPERSEDED as the active delivery program. Old mission records remain historical; no new session count is authorized by this audit. |
+| QF-AGENT-001 | Engineering-agent MVP must be self-hosted/free | SUPERSEDED as an implementation approach because no local Agent Runtime is selected. No new paid subscription/API is authorized by this status change. |
+| QF-AGENT-002..007 | OpenHands/Canvas/Server/WSL/Docker runtime candidates and constraints | SUPERSEDED / RETIRED from active roadmap. Retain the source document as historical engineering research. |
+| QF-ARCH-005 | Local Control Center as distinct allowlisted orchestrator/presentation layer | SUPERSEDED as a separate product identity; its useful capabilities become Workbench subsystems under QF-WB-001. |
+
+## 3. New decisions to register
+
+| Proposed ID | Decision | Status |
+|---|---|---|
+| QF-WB-001 | QUANTFORGE Workbench is the primary Windows desktop product, covering Engineering/Repository Management, Quantitative Research, Trading Operations, and Evidence/Audit/Journal. | APPROVED DIRECTION |
+| QF-WB-002 | Select Local-first Modular Monolith, Python Core, PySide6 UI subject to license review, MQL5 platform adapter, PowerShell 7 host support, SQLite operational state/journal and versioned filesystem artifacts. | APPROVED TECHNICAL DIRECTION |
+| QF-ARCH-006 | SQLite owns operational relational state and journal records; filesystem owns versioned large datasets and immutable evidence artifacts. | DECIDED |
+| QF-ARENA-008 | Arena operates as an isolated Workspace producer that returns a structured ZIP; Workbench performs quarantine, validation, staging and PR delivery. | APPROVED WORKFLOW |
+| QF-SEC-003 | Arena ZIPs are untrusted; no credentials; secure extraction, hash/path validation, no auto-execution, isolated feature branch and explicit operator approval are mandatory. | DECIDED |
+
+## 4. Owner-reserved gates
+
+- PySide6 distribution license/compliance check is a pre-distribution gate, not a blocker to the selected architecture direction.
+- Arena Workspace capacity (10,000 files / 128.0 MB) is accepted by the owner without additional test; this remains an owner-reported platform assumption.
+- Arena Workspace use for non-secret project materials is accepted by the owner. This does not authorize secrets, credentials, broker/account data or unnecessary personal data.
+- MT5 READ_ONLY remains the initial integration boundary.
+- Signal-only and Shadow remain non-order-submitting modes.
+- Demo requires a separate explicit authorization and profile.
+- LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
+- No paid subscription or paid model API is approved by this audit.
+
+## 5. Traceability note
+
+Decision status is distinct from specification, implementation, execution, validation and release authorization. No new decision in this report claims implementation or validation.

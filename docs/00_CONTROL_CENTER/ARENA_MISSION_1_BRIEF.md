@@ -1,10 +1,12 @@
+> HISTORICAL NOTICE (2026-11-28): This legacy Arena mission brief belongs to the superseded GitHub-Agent execution model. It is not authorization to run an Arena mission, write to any repository or start M-0003. Current execution is governed by the Arena Offline Workspace & Artifact Exchange Protocol and a separately approved Workbench mission.
+
 # ARENA MISSION 1 — FOUNDATION DOCUMENTATION & GOVERNANCE
 
 **Project:** QUANTFORGE-CISD  
 **Repository:** tahanazliyan/QUANTFORGE-CISD  
 **Base branch:** main  
 **Working branch:** arena/mission-1-foundation  
-**Mission status:** READY FOR AGENT EXECUTION — SOURCE-CONSTRAINED  
+**Mission status:** HISTORICAL / SUPERSEDED / NOT AUTHORIZED  
 **Specification freeze:** NOT GRANTED  
 **Implementation scope:** DOCUMENTATION ONLY
 

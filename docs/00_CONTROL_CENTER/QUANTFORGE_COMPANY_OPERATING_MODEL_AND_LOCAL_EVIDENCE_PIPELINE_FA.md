@@ -1,8 +1,8 @@
 # QUANTFORGE — مدل عملیاتی شرکت، نیروی کار هوش مصنوعی و معماری عملیات محلی
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.2.0
-- Status: APPROVED BASELINE / ARCHITECTURE DECISIONS
+- Version: 1.3.0
+- Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
@@ -175,33 +175,29 @@ Each run should produce at minimum:
 
 Raw sensitive data is not copied into the manifest. A hash does not make sensitive data safe to publish.
 
-### 5.5 GitHub delivery
+### 5.5 Arena Workspace and GitHub delivery
 
-- Local evidence is stored outside the source working tree by default.
-- A separate export step selects only allowlisted, sanitized artifacts.
-- Delivery uses a dedicated feature branch and PR; no direct write to protected branches.
-- The public Arena repository must never receive private CISD source, raw MT5 account data, private conversation archives, credentials or unrestricted local reports.
-- **Final Arena identity decision (QF-SEC-002):** Arena operates from a dedicated GitHub identity in its own personal fork of `tahanazliyan/QUANTFORGE-ARENA`. This identity receives no upstream collaborator Write, Maintain or Admin permission and no access to the private canonical repository.
-- Arena submits cross-fork PRs to upstream `arena-staging`; Alice independently reviews and merges accepted PRs under QF-GOV-001. Arena has no direct upstream write path and cannot approve or merge its own work.
-- Preserve the upstream `arena-staging` ruleset. Do not merge the existing staging-to-`main` PR #1; `main` is outside the delivery route.
-- The M-0001 audit observed the owner's Admin identity; that identity must not be used as the Arena execution identity. Commit co-author metadata does not establish independent identity.
-- Account provisioning is performed by the owner/authorized operator through GitHub. Credentials, MFA recovery codes, tokens, cookies and private keys must never be shared in ChatGPT or committed to either repository. Only the public username is needed for integration verification.
-- Until the separate account and cross-fork PR flow are verified, Arena mission execution remains blocked. Mission briefs and sanitized synthetic fixtures may be prepared by Alice, but no Arena run is authorized.
-- Alice may merge routine technical PRs after independent review within delegated scope. Owner approval remains required for consequential publication outside the pre-approved allowlist, expanded permissions/security changes, product/capital decisions, strategy/risk semantics and live trading.
+Arena Workspace is a scoped engineering/research producer. It receives sanitized, mission-scoped inputs and returns a structured ZIP package. It does not need a GitHub execution identity, personal fork, upstream collaborator role, PAT, SSH key or GitHub write permission.
 
-## 6. Delivery roadmap
+QUANTFORGE Workbench owns ZIP receipt, quarantine, manifest and hash validation, safe extraction, package review, allowlisted staging and Git operations. After operator authorization, Workbench creates an isolated feature branch from the verified assistant/direct-development HEAD and prepares one reviewable PR targeting assistant/direct-development. It never pushes directly to main or the integration branch.
 
-| Work package | Scope | Exit evidence |
+Alice independently reviews architecture, security, correctness, tests and scope. Only approved files are promoted from the review package to canonical paths. Arena cannot approve, merge or promote its own work. If effective ruleset/branch-protection controls are unknown, merge remains BLOCKED.
+
+The Arena Offline Workspace & Artifact Exchange Protocol is the sole canonical owner of package structure, ZIP intake, extraction safety and promotion rules. Development & Validation Governance owns Git/PR lifecycle. QF-SEC-001 and QF-SEC-003 prohibit credentials and require untrusted-package handling.
+
+## 6. Workbench delivery roadmap
+
+| Stage | Scope | Exit evidence |
 |---|---|---|
-| LOC-0 | Requirements reconciliation and threat model | Approved job model, data classification, trust boundaries |
-| LOC-1 | CLI/PowerShell prototype with synthetic fixtures | Sequential runner, deterministic sample outputs, negative tests |
-| LOC-2 | Report schema and integrity manifest | Schema validation, SHA-256 verification, reproducibility tests |
-| LOC-3 | Read-only MT5 exporter/adapter | Synthetic plus owner-run terminal export evidence; no trading operations |
-| LOC-4 | Explicit GitHub evidence export | Allowlist, redaction checks, branch/PR delivery and audit record |
-| LOC-5 | WPF desktop shell | UI over tested operations; no duplicated business logic |
-| LOC-6 | Advanced research/tester adapters | Separate manifests, deterministic execution and owner-approved scope |
+| WB-0 | Canonical governance, architecture, ownership and repository integrity | Approved documents, clean references, evidence-backed baseline |
+| WB-1 | Workbench shell, repository profiles, Arena ZIP quarantine/validation, safe sync and evidence manifests | Reproducible package import, safe feature-branch/PR workflow, negative security tests |
+| WB-2 | Instrument Registry, data provenance, deterministic CISD research and backtest foundation | Pinned data/strategy/configuration manifests, deterministic fixtures and independent tests |
+| WB-3 | MT5 read-only adapter and market-data acquisition | Read-only terminal evidence; no order submission |
+| WB-4 | Signal-only and Shadow workflows | Non-executing signals, reconciliation and audit evidence |
+| WB-5 | Broker Demo integration | Separate explicit owner authorization, account profile, risk limits and acceptance |
+| WB-6 | LIVE consideration | Separate product, risk, security, release and explicit owner authorization; disabled until then |
 
-Arena may implement LOC work packages through bounded missions after the mission brief, acceptance criteria, input sanitization, permissions and independent review route are established.
+Arena Workspace may produce bounded implementation packages. Workbench performs local validation and Git delivery. No phase is automatically authorized by completion of the previous phase.
 
 ## 7. Security, trust and failure policy
 
@@ -232,11 +228,7 @@ As of approval:
 
 ## 9. Immediate next action
 
-Continue LOC-0/LOC-1 specification and synthetic-fixture preparation under Alice's technical ownership, but do not substitute these work packages for the owner-approved Arena three-session build program. The current M-0003 scope is defined by the canonical Arena Three-Session Build Program: secure intake, full baseline audit, requirements-to-code mapping, implementation blueprint, repository/build foundation and the first unambiguous vertical slice.
-
-M-0003 remains BLOCKED / NOT_STARTED until all mandatory preconditions pass: current repository/branch baseline, dedicated execution identity, its own private personal fork, no upstream Write/Maintain/Admin permission, valid cross-fork PR route to upstream `arena-staging`, effective security controls, correct session/branch binding, reconciled authority package, allowlist, acceptance criteria and independent review route.
-
-The local Agent Runtime preflight is a separate infrastructure workstream. It does not start M-0003, bypass QF-SEC-002, authorize Arena repository writes, or change the existing MT5 read-only and no-LIVE boundaries.
+Complete QF-REPO-001 and accept its PR into assistant/direct-development after technical review and repository-control verification. Only after the canonical documents are consistent should Taha and Alice define the first Workbench implementation mission. No Arena mission is started by this document update. M-0003..M-0005 remain historical/blocked under the superseded three-session GitHub-Agent model; no new session count or execution authorization is inferred.
 
 ## 10. Change control
 
@@ -248,14 +240,15 @@ Any change to company roles, authority boundaries, MT5 read/write scope, job exe
 The owner delegated routine eligible technical PR lifecycle management to Alice. Alice independently reviews, requests corrections or rejects unsuitable work, merges eligible PRs without a routine owner click, and verifies the resulting branch ref. This does not authorize bypassing branch protection, self-approval, force-push, merge to main, live trading, broker/account access, security-boundary expansion or other owner-reserved actions. See DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md §15 and Current Session Handoff §17.
 
 
-## 12. Local engineering Agent Runtime and zero-cost requirement — 2026-11-26
+## 12. Historical local Agent Runtime evaluation
 
-The Product Owner requires the MVP engineering-agent infrastructure to use free/open-source, self-hosted components and incur no subscription or paid-model API cost. This requirement applies to the **AI engineering workforce**, not to a new AI dependency in the trading product. QF-LOC-003 and QF-PROD-002 remain unchanged.
+The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active QUANTFORGE roadmap as of 2026-11-28. No local coding Agent, OpenHands deployment, Docker sandbox or local LLM is selected or required for the current Workbench plan. The historical runtime policy is retained for audit only and does not authorize host changes or paid services.
 
-The local execution platform is under evaluation, not deployed. OpenHands Agent Canvas + Agent Server is a candidate; its MIT-licensed code can be self-hosted, but the Agent Server, the per-conversation execution runtime and the LLM inference provider are separate components. Local Agent Server hosting does not imply local inference or zero API cost.
+## 13. Workbench product and architecture direction
 
-For a secure candidate design, use a trusted host-side Agent Server/Supervisor to control Rootless Docker and a separate per-conversation execution container. The agent container receives no Docker Socket, no host profile, no SSH keys, no GitHub write credential and no access to unrelated/private host files. OpenHands' direct host-local execution mode is not accepted as the QUANTFORGE security sandbox.
+QUANTFORGE Workbench is the primary Windows desktop product. It covers Engineering & Repository Management, Quantitative Research, Trading Operations and Evidence/Audit/Journal. The Workbench Product Charter owns product capabilities; the System Architecture owns technical decomposition.
 
-Current host preflight is recorded in `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`: Ubuntu 24.04 is registered under WSL2 but cannot start because VirtualMachinePlatform is disabled; Docker and OpenHands are not installed; Rootless prerequisites and container compatibility are unverified. No Windows or Docker modifications are approved or performed.
+Selected direction: Local-first Modular Monolith; Python Core; PySide6 desktop UI subject to license review; MQL5 platform adapter; PowerShell 7 Windows support; SQLite operational state and journal; versioned filesystem artifacts for datasets and immutable evidence. Existing Local Control Center specifications become subsystem requirements under Workbench, not a competing product.
 
-The local Agent Runtime is a proposed internal execution path for the Arena workforce; it does not prove that a separate Hosted Arena service itself supports local installation. Its use as the primary mission execution platform remains subject to the relevant governance and owner approval.
+MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires separate explicit authorization. LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
+

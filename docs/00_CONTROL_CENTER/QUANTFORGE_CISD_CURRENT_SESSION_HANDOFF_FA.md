@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.34.0
+- Version: 1.35.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-11-26
+- Updated: 2026-11-28
 - Current ChatGPT room: «QUANTFORGE — Local Agent Runtime and WSL storage preflight»
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1375,3 +1375,44 @@ Canonical runtime policy: docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_
 - If the host runtime is eventually selected, benchmark Node.js 24+, uv, Agent Canvas CLI, outer Agent Server, Docker endpoint and per-conversation container lifecycle. Confirm the Agent container cannot access Docker daemon, host profiles, credentials or unallowlisted repositories.
 - Zero-cost rule remains: no paid model API, subscription or cloud execution without separate explicit approval. Local Agent hosting does not itself make LLM inference free.
 - M-0003 remains BLOCKED / NOT_STARTED. No Arena mission or canonical source modification has been started.
+
+
+---
+
+## 39. 2026-11-28 — QF-REPO-001 live baseline and Workbench governance transition
+
+### Live repository baseline
+
+- Repository: tahanazliyan/QUANTFORGE-CISD (Private).
+- Default branch: main.
+- Integration branch: assistant/direct-development.
+- Baseline HEAD at audit start: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Parent: dff8d5e9122ec7a5d9551b2117cd4dc127a32f96.
+- Recursive Tree: 149 entries, 136 blobs, 13 directories, 2,945,955 bytes, truncated=false.
+- 32 branches and 29 PRs were returned. PR #1 and #2 are OPEN and both target main; leave untouched. PRs #3–#29 are closed/merged.
+- Branch listing reported protected=false; branch-protection and ruleset reads returned 403. Effective enforcement is UNVERIFIED.
+- Local working-tree state is not observable from the GitHub connector.
+
+### QF-REPO-001 work
+
+The audit branch audit/qf-repo-001-20261128 was created from the exact baseline HEAD. The audit package is under docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/. It includes baseline, ownership, consistency, decision traceability, reference/link validation, changelog and acceptance reports.
+
+### Selected architecture
+
+QUANTFORGE Workbench is the primary Windows desktop product with Engineering & Repository Management, Quantitative Research, Trading Operations, and Evidence/Audit/Journal domains. Selected direction: Python Core, PySide6 UI subject to license review, MQL5 adapter, PowerShell 7 support, SQLite operational state/journal and versioned filesystem artifacts.
+
+Arena Workspace is a scoped producer returning structured ZIP packages. Workbench owns quarantine, validation, extraction, staging and Git delivery. Arena has no GitHub write credentials, approval or merge authority. The old personal-fork/cross-fork PR model is superseded.
+
+### Retired workstreams and mission state
+
+- OpenHands / WSL / Docker / local-LLM runtime: HISTORICAL / SUPERSEDED; no local Agent runtime selected.
+- M-0003..M-0005 three-session GitHub-Agent program: HISTORICAL / SUPERSEDED for current execution; no mission is started or authorized by this audit.
+- Workbench executable application: NOT IMPLEMENTED.
+- Arena ZIP importer: NOT IMPLEMENTED.
+- MT5 adapter: initial READ_ONLY only; no trading write or order submission.
+- Demo: NOT AUTHORIZED until separate approval.
+- LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Next action
+
+Finish the isolated QF-REPO-001 feature-branch documentation changes, validate the complete diff, open one PR to assistant/direct-development and read back its exact head/base SHA and state. Do not merge while effective ruleset/branch-protection controls remain UNVERIFIED. After PR acceptance, refresh this Handoff with the merged commit and define the first Workbench implementation mission.

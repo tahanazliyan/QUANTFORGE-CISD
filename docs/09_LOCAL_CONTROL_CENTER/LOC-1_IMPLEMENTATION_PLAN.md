@@ -1,8 +1,10 @@
+> HISTORICAL ALIGNMENT NOTICE (2026-11-28): This PowerShell/CLI-first LOC-1 implementation plan is retained as historical design input. It is not the selected Workbench application shell. Reuse only compatible job contracts or validation logic after review. The active application direction is Python Core with PySide6 UI, PowerShell 7 host support and the canonical Workbench/Arena protocols.
+
 # QUANTFORGE Local Control Center — LOC-1 Implementation Plan
 
 - Document ID: QF-LOC-1-PLAN-001
 - Version: 0.1.0
-- Status: TECHNICAL IMPLEMENTATION BASELINE / NOT YET IMPLEMENTED
+- Status: HISTORICAL / SUPERSEDED AS PRIMARY APPLICATION PLAN / NOT IMPLEMENTED
 - Date: 2026-11-25
 - Parent contract: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md
 - Target: Windows 10/11 x64, PowerShell 7, Python task runtime

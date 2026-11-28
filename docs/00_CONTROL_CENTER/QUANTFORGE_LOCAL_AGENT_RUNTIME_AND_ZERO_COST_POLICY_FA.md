@@ -1,8 +1,11 @@
 # QUANTFORGE — سیاست هزینه و خط‌مبنای Runtime محلی Agent
 
+> HISTORICAL NOTICE (2026-11-28): The Product Owner retired the local OpenHands / WSL / Docker / local-LLM execution path and selected Arena Workspace ZIP exchange. This document is retained only as historical research. Do not follow its installation or host-modification instructions. No local Agent runtime is selected or authorized.
+
+
 - Document ID: QF-LOCAL-AGENT-RUNTIME-001
 - Version: 0.2.2
-- Status: REVISED CANDIDATE ARCHITECTURE / PREFLIGHT BLOCKED
+- Status: HISTORICAL / SUPERSEDED / NOT ACTIVE OR APPROVED
 - Date: 2026-11-26
 - Owner: Product Owner (Taha)
 - Technical architecture: Alice

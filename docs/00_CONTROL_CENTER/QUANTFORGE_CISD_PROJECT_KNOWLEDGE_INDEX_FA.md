@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.0.2
+- Version: 3.1.0
 - Status: ACTIVE
-- Updated: 2026-11-26
+- Updated: 2026-11-28
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -384,3 +384,23 @@
 - The all-in-one Canvas Docker image with --privileged remains rejected.
 - Rootless Docker in Ubuntu 24.04 WSL remains UNVERIFIED due AppArmor/user-namespace constraints; no installation or security workaround is approved.
 - Canonical runtime policy: v0.2.2. Current Session Handoff: v1.34.0.
+
+
+## 8. Workbench and Arena canonical ownership — 2026-11-28
+
+| Subject | Canonical owner | Rule |
+|---|---|---|
+| Workbench product identity and capability domains | QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md | Primary Workbench product charter; implementation status remains separate. |
+| Workbench technical decomposition and stack | QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md | System architecture derives from Product Master and Workbench Charter. |
+| Arena ZIP, manifest, quarantine, extraction and promotion | QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md | Sole canonical owner of the Arena artifact-exchange contract. |
+| Git, branch, PR, review and validation lifecycle | DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md | Sole owner of repository delivery governance. |
+| Decision IDs and statuses | QUANTFORGE_DECISION_REGISTER_FA.md | Register only; rationale remains in the relevant canonical owner. |
+| Repository integrity evidence | docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/ | Snapshot-specific evidence package, not a competing policy source. |
+
+The old Arena personal-fork/cross-fork PR model and OpenHands/WSL/Docker local Agent runtime are historical/superseded for the current workflow. The former three-session M-0003..M-0005 program is not an active execution authorization.
+
+The current repository integration branch is assistant/direct-development. The repository default branch is main. These are distinct concepts and must not be conflated.
+
+## 9. Current continuation rule
+
+After QF-REPO-001 PR acceptance and a fresh live state read, define the first Workbench implementation mission. Do not start Workbench implementation, Arena execution, MT5 write access, Demo or LIVE solely because the architecture documents are approved.

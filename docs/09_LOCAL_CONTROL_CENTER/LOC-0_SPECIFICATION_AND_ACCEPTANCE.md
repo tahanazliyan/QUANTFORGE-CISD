@@ -1,3 +1,5 @@
+> Workbench alignment notice (2026-11-28): This document remains the canonical functional specification for the Local Control Center capability subset, now implemented as a Workbench subsystem. It does not define a separate product or override the Workbench Product Charter / System Architecture.
+
 # QUANTFORGE Local Control Center — LOC-0 Specification and Acceptance Contract
 
 - Document ID: QF-LOC-0-SPEC-001

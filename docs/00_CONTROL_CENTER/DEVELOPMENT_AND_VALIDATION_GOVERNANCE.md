@@ -1,12 +1,14 @@
+> CURRENT WORKFLOW NOTICE (2026-11-28): This governance document is updated for QUANTFORGE Workbench and Arena Workspace ZIP exchange. Any older Arena personal-fork, GitHub Agent identity, or cross-fork PR instruction in this document is superseded by §16 and the Arena Offline Workspace & Artifact Exchange Protocol. This document does not authorize direct pushes or unreviewed promotion.
+
 # QUANTFORGE-CISD — Direct Development & Independent Validation Governance
 
 **Status:** ACTIVE PROJECT GOVERNANCE  
 **Development branch:** assistant/direct-development  
-**Parent branch:** arena/mission-1-foundation  
-**Technical decision authority:** ChatGPT (delegated by the project owner)  
+**Repository default branch:** main (not the routine PR target)  
+**Technical decision authority:** Alice (CTO / Chief Architect, delegated by the project owner)  
 **Product, capital and release authority:** Project owner  
-**Architecture and implementation lead:** ChatGPT  
-**Independent review:** Separate review pass and, when useful, Arena Agent  
+**Architecture and technical review lead:** Alice; Arena Workspace is a ZIP-producing engineering/research producer  
+**Independent review:** Alice reviews Arena ZIP-derived PRs; Arena does not review or approve its own work  
 **Scope:** Project workflow and quality controls
 
 ## 1. Operating decision
@@ -296,3 +298,14 @@ This section controls eligible technical PRs and supersedes conflicting historic
 - If GitHub or a policy gate blocks merge, report the exact blocker and minimum required owner action.
 
 Canonical authority: QF-GOV-001 in QUANTFORGE_DECISION_REGISTER_FA.md and Current Session Handoff §17.
+
+
+## 16. Arena Workspace ZIP delivery — effective 2026-11-28
+
+The former Arena dedicated GitHub identity / personal fork / cross-fork PR route is superseded for the current execution model. Arena Workspace receives scoped inputs and returns a structured ZIP. Workbench quarantines and validates the package, checks source commit and hashes, extracts into a clean quarantine directory, and stages allowlisted files on an isolated feature branch.
+
+The feature branch is created from the verified assistant/direct-development HEAD. Candidate files may be placed under a review-package path on that feature branch so Alice can inspect them in GitHub. After review, approved files are promoted to canonical paths and the PR is updated. The PR target is assistant/direct-development, never main. No direct push to the integration branch, force push, blind overwrite or auto-execution is allowed.
+
+Arena has no GitHub write credential, approval, merge or promotion authority. Taha authorizes package intake/staging; Alice reviews technical scope and correctness. Effective branch protection/rulesets must be known before merge. If GitHub controls remain UNVERIFIED, merge is BLOCKED.
+
+The canonical ZIP, manifest, quarantine and extraction rules are owned by QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md. Workbench capabilities and boundaries are owned by QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md.

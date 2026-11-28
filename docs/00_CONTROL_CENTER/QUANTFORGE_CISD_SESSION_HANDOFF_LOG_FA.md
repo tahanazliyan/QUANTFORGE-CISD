@@ -92,3 +92,13 @@
 - Reaffirmed rejection of all-in-one Agent Canvas Docker deployment with --privileged.
 - Rootless Docker on Ubuntu 24.04 WSL remains UNVERIFIED. No install, Windows change, restart or paid service was performed.
 - Runtime Policy v0.2.2; Current Session Handoff v1.34.0; Decision Register v1.13.0; Knowledge Index v3.0.2.
+
+
+## 2026-11-28 — QF-REPO-001 repository integrity and Workbench transition
+
+- Mission: QF-REPO-001 — Canonical Repository Integrity & Governance Alignment.
+- Baseline branch/HEAD: assistant/direct-development / ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Audit branch: audit/qf-repo-001-20261128.
+- Baseline inventory: 136 blobs, 13 directories, 149 tree entries.
+- Key findings: Arena GitHub fork workflow stale; OpenHands/WSL/Docker runtime retired; Workbench Charter and Arena ZIP Exchange Protocol missing; File Catalog baseline stale; effective branch protection/rulesets UNVERIFIED.
+- Status: documentation changes under review; no runtime implementation or tests claimed.

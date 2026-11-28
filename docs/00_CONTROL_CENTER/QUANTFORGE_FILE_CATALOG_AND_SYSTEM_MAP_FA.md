@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.6.0
+- Version: 0.7.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -236,7 +236,7 @@ Explicit Owner Authorization (live path remains closed by default)
 
 ---
 
-## 4. فهرست تفصیلی فایل‌های موجود — 131 فایل
+## 4. Historical detailed inventory baseline — 131 files at PR #13 (see §14 for current 136-file inventory)
 
 در جدول‌های زیر هر مسیر فیزیکی snapshot مرجع Merge Commit #13 ثبت شده است. توضیح مسئولیت بر اساس نام، جایگاه درخت و اسناد canonical مرتبط است؛ هرجا محتوا به‌صورت مستقیم بررسی نشده، توضیح صرفاً نقش ساختاری فایل است و نباید به‌عنوان ادعای جزئیات درونی تلقی شود.
 
@@ -906,3 +906,34 @@ acceptance_criteria:
 - **اصل انتشار:** هیچ PASS فنی به‌تنهایی مجوز سودآوری، انتشار یا معامله زنده نیست.
 
 این Catalog نقشه و index است؛ اسناد canonical معرفی‌شده در آن همچنان مرجع جزئیات و تصمیم‌های هر حوزه‌اند.
+
+
+## 14. Current live inventory refresh — 2026-11-28
+
+### 14.1 Exact source
+
+- Repository: tahanazliyan/QUANTFORGE-CISD
+- Branch: assistant/direct-development
+- Commit: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
+- Recursive Tree entries: 149
+- Blob/file entries: 136
+- Directory entries: 13
+- Total blob bytes: 2,945,955
+- Tree truncated: false
+
+The detailed 131-file table in §4 is retained as the historical PR #13 inventory snapshot. The following five net files were added between that snapshot commit and the current baseline:
+- 00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md
+
+Current file-type counts: 85 Markdown, 9 JSON, 27 Python, 11 PowerShell, 2 TXT, 1 SVG and 1 .gitignore. The baseline report in docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md contains the full path and branch inventory.
+
+### 14.2 Workbench and Arena files
+
+The Workbench Product Charter and Arena Offline Workspace & Artifact Exchange Protocol are introduced by QF-REPO-001. Their paths and ownership are recorded in the updated Knowledge Index. The audit evidence package is snapshot-specific and is not a permanent product specification.
+
+### 14.3 Status discipline
+
+This Catalog is a physical inventory and ownership map. A listed file does not prove its contents are approved, implemented or validated. Workbench and Arena ZIP Exchange remain NOT IMPLEMENTED at this baseline.

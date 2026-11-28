@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "QF-REPO-001",
+  "title": "Canonical Repository Integrity & Governance Alignment",
+  "captured_at": "2026-11-28",
+  "repository": "tahanazliyan/QUANTFORGE-CISD",
+  "baseline": {
+    "branch": "assistant/direct-development",
+    "commit": "ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29"
+  },
+  "feature_branch": "audit/qf-repo-001-20261128",
+  "artifact_hash_semantics": "The values below are Git blob SHA-1 identifiers returned by GitHub; they are not SHA-256 file digests.",
+  "files": [
+    {
+      "path": "docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md",
+      "git_blob_sha1": "5ba5c63c5e7b1a50a2d419b913fc81a5a3faf935",
+      "role": "canonical_workbench_charter"
+    },
+    {
+      "path": "docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md",
+      "git_blob_sha1": "d6294866d43e37b8af3b940733a556f6d4531ca3",
+      "role": "canonical_arena_exchange_protocol"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md",
+      "git_blob_sha1": "2679c4fe6b97662fc56ca8503e29b4cd661daac1",
+      "role": "baseline"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_CANONICAL_DOCUMENT_OWNERSHIP_MATRIX.md",
+      "git_blob_sha1": "fe8e10d887ad2989897947bb5751fd8df3d938a1",
+      "role": "ownership"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DOCUMENTATION_CONSISTENCY_AUDIT.md",
+      "git_blob_sha1": "f0766840e5c7ebc104cfd51d96ec279079142272",
+      "role": "consistency"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DECISION_TRACEABILITY_REPORT.md",
+      "git_blob_sha1": "86a694ffe4e6bb20735447f9c940902a65d4c731",
+      "role": "decision_traceability"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REFERENCE_AND_LINK_VALIDATION_REPORT.md",
+      "git_blob_sha1": "638745c4da9e6ed8763057ad7065f35b3600d17b",
+      "role": "reference_validation"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md",
+      "git_blob_sha1": "5cd42941910cb96d772854d51360ca11e3c635d0",
+      "role": "change_log"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_INTEGRITY_ACCEPTANCE_REPORT.md",
+      "git_blob_sha1": "383c40e6cdeb8f569fcccfd69c11c5a0b28ca5ea",
+      "role": "acceptance"
+    }
+  ]
+}

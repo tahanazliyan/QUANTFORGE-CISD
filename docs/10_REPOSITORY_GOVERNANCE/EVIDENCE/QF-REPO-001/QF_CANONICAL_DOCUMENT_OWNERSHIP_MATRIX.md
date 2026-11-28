@@ -1,0 +1,43 @@
+# QF-REPO-001 — Canonical Document Ownership Matrix
+
+- Evidence ID: QF-REPO-001-EV-02
+- Snapshot: integration HEAD ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
+- Status: PROPOSED OWNERSHIP BASELINE FOR THIS PR
+
+## 1. Ownership rules
+
+Exactly one canonical document owns each normative subject. A document may summarize another subject only by reference. README, Handoff, Knowledge Index and File Catalog are not independent policy sources.
+
+## 2. Ownership matrix
+
+| Domain | Canonical owner | Scope | Supporting documents |
+|---|---|---|---|
+| Product scope | QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md | Product identity, outcomes, boundaries, approved product decisions | Workbench Charter, System Architecture |
+| Workbench product | QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md | Workbench identity, capability domains, product-level constraints | Product Master, System Architecture |
+| System architecture | QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md | Components, interfaces, deployment, trust zones, persistence, runtime boundaries | Workbench Charter, engineering roadmap |
+| Company governance | QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md | Roles, authority, responsibilities, company operating model | Decision Register, Development Governance |
+| Decision authority | QUANTFORGE_DECISION_REGISTER_FA.md | Decision IDs, status, short normative statement and canonical rationale pointer | Canonical rationale documents |
+| Arena exchange | QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md | ZIP format, quarantine, validation, staging, promotion and Arena boundaries | Workbench Charter, Development Governance |
+| Git/PR governance | DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md | Branch, PR, review, merge, validation and evidence lifecycle | Arena Exchange Protocol |
+| CISD engineering | QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md | CISD dependency graph, specialist engineering sequence and domain work packages | Strategy specification, requirements, schemas |
+| Strategy semantics | docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md | Normative CISD rules only after explicit approval | RP decision records and schemas |
+| Requirements | docs/04_REQUIREMENTS/CISD_REQUIREMENTS_REGISTER.md | Requirement IDs and acceptance traceability | Product Master, Strategy Specification |
+| Contracts and schemas | docs/04_SCHEMAS/ | Typed data/event contracts and schema definitions; one file per bounded contract | Validation tools and evidence |
+| Validation evidence | docs/08_VALIDATION/ | Test scope, exact commit, environment, commands, results and limitations | tools/cisd-validation, tools/local-validation |
+| Current state | QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md | Latest operational snapshot only | Decision Register, Knowledge Index |
+| Knowledge navigation | QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md | Where information belongs and how to navigate | All canonical owners |
+| File inventory | QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md | Physical inventory, path family, file lifecycle and ownership pointers | Git Tree and canonical owners |
+| Repository introduction | README.md | Short project summary and navigation only | All canonical owners |
+| Room continuation | 00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md | Boot instructions and links to current canonical state | Handoff and Knowledge Index |
+
+## 3. Ownership conflicts resolved by this proposal
+
+- Workbench is a new canonical product charter, not a duplicate Local Control Center specification. Existing LOC specifications become subsystem requirements and implementation history under Workbench.
+- The System Architecture owns technical decomposition; Workbench Charter owns product capabilities and boundaries.
+- Arena Exchange Protocol owns ZIP and artifact promotion; Development Governance owns Git/PR lifecycle.
+- File Catalog and Knowledge Index do not create or approve technical decisions.
+- Historical AI/Agent Runtime documents cannot override the selected Arena Workspace workflow.
+
+## 4. Status
+
+This matrix is evidence and navigation support. The canonical owners become effective after the PR is accepted into assistant/direct-development. It does not itself implement Workbench or authorize trading operations.
