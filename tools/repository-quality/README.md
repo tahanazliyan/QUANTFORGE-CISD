@@ -1,31 +1,30 @@
 # QUANTFORGE Repository Quality Validator
 
-This standard-library-only validator provides a deterministic baseline for repository documentation and JSON files.
+## Scope
+
+The standard-library validator checks:
+
+- Markdown inline/reference links and raw HTML `href` / `src` relative targets.
+- Local Markdown heading fragments, including Unicode headings, duplicate heading suffixes and explicit HTML/Markdown IDs.
+- JSON syntax for every tracked repository `.json` file (excluding common virtual-environment/cache folders).
+
+It reports external HTTP(S) references but does not fetch them. External URL reachability is an explicit separate audit task.
+
+It does not validate JSON Schema semantics, application/runtime behavior, CISD market/strategy semantics, MQL5 compilation, SAST or dependency vulnerabilities.
 
 ## Run locally
 
-From the repository root:
-
 ```powershell
 python tools/repository-quality/validate_repository.py --root .
-$env:PYTHONPATH = "tools/repository-quality"
-python -m unittest discover -s tools/repository-quality/tests -v
+$LASTEXITCODE
 ```
 
-On POSIX shells, set `PYTHONPATH=tools/repository-quality` for the unit-test command.
-
-## What it checks
-
-- UTF-8 Markdown files are readable.
-- Relative targets in simple inline Markdown links and reference definitions resolve to files or directories with `README.md` / `index.md`.
-- Relative targets cannot escape the repository root.
-- Every repository `.json` file parses as JSON.
-- Unit tests cover link extraction, code-block exclusions, path traversal, directory targets, missing files and malformed JSON.
-
-## Explicit non-goals
-
-This baseline does not validate heading anchors, raw HTML `href` / `src` attributes, external URL availability, JSON Schema semantics, Python/MQL5 runtime behavior, trading rules, secrets, dependency vulnerabilities or security configuration. Passing this check is not a product acceptance decision or trading authorization.
+The same command runs in GitHub Actions.
 
 ## GitHub Actions
 
-`.github/workflows/repository-quality.yml` runs the validator on pull requests targeting `assistant/direct-development` and on pushes to `assistant/direct-development`. This avoids a duplicate `push` run for feature-branch PR commits. The workflow uses a full commit SHA for `actions/checkout` and grants only `contents: read`.
+`.github/workflows/repository-quality.yml` runs on every push to `assistant/direct-development`. It also runs on PRs targeting `main`, reserved for owner-authorized release candidates under QF-GOV-002.
+
+The workflow uses Python standard library only, an immutable `actions/checkout` commit SHA, `persist-credentials: false`, `contents: read`, one Ubuntu job and a five-minute timeout.
+
+CI is a narrow automated check. Alice's internal technical review and Taha's explicit release authority remain separate controls.
