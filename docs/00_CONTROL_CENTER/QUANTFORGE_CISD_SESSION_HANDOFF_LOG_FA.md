@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.11.0
+- Version: 1.12.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -212,3 +212,12 @@
 - Rulesets API returned 403 with a private-repository plan restriction; AC-010 remains BLOCKED / UNVERIFIED. No security or permissions settings changed.
 - Handoff, Next-Room Prompt, File Catalog, README and QF-REPO-001 evidence addenda are synchronized to this checkpoint in the same direct-integration package. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
 - Next: deduplicate and prioritize external references, verify priority URL reachability, finish semantic/version/provenance review; continue directly on assistant/direct-development with no routine branch or PR.
+
+## 2026-11-28 — QF-REPO-001 continuity package integrated and CI verified
+
+- Direct integration commit: 35342e4dcf7ce2da29eba78646fe642695bd6ae1 (parent e5581770a62253d03e019168e4393f9afee85429); seven existing continuity/evidence/navigation files updated.
+- No new branch or PR was created. Direct ref advance used expected previous HEAD; non-force update succeeded.
+- Push Check Run 46134639632 and existing PR #2 Check Run 46134643782 both completed SUCCESS on the exact new SHA.
+- Result: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 17 tests PASS; 113 external HTTP(S) occurrences counted but not deduplicated or fetched.
+- main remains unchanged; PR #1 and #2 remain OPEN to main; PR #31 remains CLOSED / MERGED; no new branch or PR was added.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 is BLOCKED / UNVERIFIED; external URL and semantic/provenance audits remain open.

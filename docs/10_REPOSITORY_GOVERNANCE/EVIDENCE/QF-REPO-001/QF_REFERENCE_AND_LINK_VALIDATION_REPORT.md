@@ -94,3 +94,14 @@ This current scan supersedes the earlier baseline scan at ae6d85d... and histori
 ### Acceptance interpretation
 
 Local Markdown/HTML target existence, local Markdown anchor resolution, JSON syntax and the 17 Validator unit tests PASS for the exact source SHA. External URL reachability remains OPEN. This report does not establish JSON Schema semantic conformance, product runtime, CISD strategy behavior, SAST, dependency vulnerability status or trading authorization.
+
+## 9. Post-continuity exact-SHA repository-quality result — 2026-11-28
+
+- Exact tested commit: 35342e4dcf7ce2da29eba78646fe642695bd6ae1.
+- Commit Tree SHA: 3da7f0ed54d6b004e7869491636aa1c40d671cd8.
+- Recursive inventory: 171 entries; 151 blobs; 20 directories; 3,117,280 bytes; truncated=false.
+- Push Check Run 46134639632: COMPLETED / SUCCESS.
+- Existing PR #2 pull_request Check Run 46134643782: COMPLETED / SUCCESS.
+- Both run logs: 96 Markdown; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 0 invalid JSON; 17 unit tests OK.
+- External HTTP(S) target occurrences: 113. This number is not a unique-URL count and no external target was fetched by CI.
+- Therefore local path/anchor and JSON syntax checks PASS at this exact commit. External URL reachability remains OPEN; JSON Schema semantics, product runtime, CISD strategy behavior, SAST, dependency vulnerabilities and trading authorization remain outside scope.

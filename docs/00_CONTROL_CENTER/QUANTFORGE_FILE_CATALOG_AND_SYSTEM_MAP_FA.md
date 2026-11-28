@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.15.0
+- Version: 0.16.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1088,3 +1088,15 @@ The PR #30 and PR #31 snapshots in §§14.5–14.7 remain historical evidence. S
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. This inventory does not establish runtime, strategy or trading validation.
 
 This §14.9 supersedes §14.8 as the latest inventory snapshot. Earlier inventory records remain historical and must not be rewritten as though they were captured at this commit.
+
+## 14.10 — Continuity package direct-integration checkpoint — 2026-11-28
+
+- Exact integration commit: 35342e4dcf7ce2da29eba78646fe642695bd6ae1.
+- Parent: e5581770a62253d03e019168e4393f9afee85429.
+- Commit Tree SHA: 3da7f0ed54d6b004e7869491636aa1c40d671cd8.
+- Seven existing documentation/navigation/evidence files were updated directly on assistant/direct-development; no new branch or PR was created.
+- Post-commit recursive inventory: 171 entries; 151 blobs/files; 20 directories; 3,117,280 blob bytes; truncated=false. File counts remain 96 Markdown, 10 JSON, 29 Python, 11 PowerShell, 2 TXT, 1 YAML, 1 SVG and 1 .gitignore.
+- Push run 46134639632 and existing PR #2 run 46134643782 both completed SUCCESS on the exact commit; 17 unit tests passed, with 0 missing local targets and 0 invalid anchors.
+- External HTTP(S) target count at this exact commit: 113 occurrences; not deduplicated and not fetched.
+
+This section records the continuity checkpoint commit. The File Catalog's current inventory snapshot is not a claim that the product runtime or Arena ZIP importer has been implemented.

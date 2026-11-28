@@ -142,3 +142,16 @@ This addendum is the current evidence checkpoint and supersedes earlier SHA-spec
 | AC-012 | VERIFIED FOR AUDIT CLAIMS | Repository-quality validator/CI pass evidenced. Workbench, Arena ZIP importer, full CISD runtime/backtest and trading remain NOT IMPLEMENTED / NOT VALIDATED. |
 
 QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No project implementation, strategy semantics, JSON Schema, MT5 behavior, permissions, repository security settings or trading authorization changed in this continuity update.
+
+## 10. Direct integration and post-sync validation checkpoint — 2026-11-28
+
+- Direct integration commit: 35342e4dcf7ce2da29eba78646fe642695bd6ae1 (parent e5581770a62253d03e019168e4393f9afee85429).
+- Seven existing continuity/navigation/acceptance files were updated; no new task branch or PR was created. No strategy source, MQL5 implementation, JSON Schema, trading logic, application runtime, permissions or security settings were modified.
+- Push Run 46134639632 completed SUCCESS on the exact SHA; job 140947100752.
+- Existing PR #2 Run 46134643782 completed SUCCESS on the same exact SHA; job 140947112801.
+- Both logs report: 96 Markdown; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON parsed; 0 invalid JSON; 17 unit tests passed.
+- External HTTP(S) targets: 113 occurrences, not deduplicated and not fetched. AC-005 remains PARTIAL overall while external reachability is unresolved.
+- AC-011: VERIFIED FOR THIS CONTINUITY PACKAGE; the handoff, session log, Next-Room Prompt, File Catalog, README and current QF-REPO-001 reports have exact read-back on the integration branch.
+- AC-010 remains BLOCKED / UNVERIFIED. Effective server-side Branch Protection/Rulesets behavior is not established by the current GitHub integration; no security settings were changed.
+
+QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Semantic/version/provenance second-pass review and external URL audit remain open. No Workbench, Arena ZIP importer, CISD Runtime, backtest or trading implementation is claimed.

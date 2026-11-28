@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.12.0
+- Version: 1.13.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -90,3 +90,14 @@ Live-verified 2026-11-28:
 4. Verify the repository-quality Check Run for each new integration-branch push and correct failures before calling a checkpoint validated.
 5. Do not modify main, merge PR #1 or PR #2, or authorize a release without Taha's explicit approval.
 6. Define the first bounded Workbench implementation mission only after the remaining QF-REPO-001 acceptance gates are resolved or explicitly owner-dispositioned.
+
+## 10. Latest continuity package checkpoint — 2026-11-28
+
+- The direct integration branch's latest verified continuity commit is 35342e4dcf7ce2da29eba78646fe642695bd6ae1 (parent e5581770a62253d03e019168e4393f9afee85429).
+- Seven existing navigation/handoff/catalog/acceptance files were updated directly on assistant/direct-development; no routine branch or PR was created.
+- Push Check Run 46134639632 and legacy PR #2 Check Run 46134643782 both completed SUCCESS on that exact SHA. Both ran the repository-quality job.
+- Exact output: 96 Markdown; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON parsed; 0 invalid JSON; 17 unit tests passed.
+- External HTTP(S) targets counted: 113 occurrences; NOT deduplicated and NOT fetched. Reachability audit remains open.
+- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. PR #1 and #2 remain OPEN / untouched / target main; PR #31 remains CLOSED / MERGED. Three branches remain; do not create routine task branches or PRs.
+- Repository Rulesets read returned 403 with the private-repository plan restriction; AC-010 remains BLOCKED / UNVERIFIED.
+- Immediate work: deduplicate/classify the external references, verify priority URL reachability, complete semantic/version/provenance second pass and update acceptance evidence. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.

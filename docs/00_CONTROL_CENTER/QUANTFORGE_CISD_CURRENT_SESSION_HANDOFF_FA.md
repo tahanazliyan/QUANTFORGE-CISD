@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.47.0
+- Version: 1.48.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1692,3 +1692,32 @@ Next action: complete the governance/architecture cross-reference synchronizatio
 3. Complete semantic/version/provenance review and ownership cross-checks for QF-REPO-001.
 4. Keep AC-010 BLOCKED / UNVERIFIED until valid evidence or explicit owner disposition exists.
 5. Continue directly on assistant/direct-development under QF-GOV-002. Do not create a routine branch or PR; do not modify main or the legacy PRs.
+
+## 52. 2026-11-28 — continuity package direct integration and exact-SHA CI result
+
+### Direct integration result
+- Continuity synchronization package was committed directly to assistant/direct-development; no task branch or new PR was created.
+- Commit: 35342e4dcf7ce2da29eba78646fe642695bd6ae1.
+- Message: docs(handoff): synchronize live QF-REPO-001 transfer checkpoint.
+- Parent: e5581770a62253d03e019168e4393f9afee85429.
+- Commit Tree SHA: 3da7f0ed54d6b004e7869491636aa1c40d671cd8.
+- Seven existing files were updated: Current Session Handoff, Session Handoff Log, Next-Room Prompt, File Catalog, QF-REPO-001 Acceptance Report, Reference and Link Validation Report, and README. No strategy source, MQL5 implementation, JSON Schema, trading logic, product runtime, repository permission or security setting was changed.
+- The update used an ordinary non-force ref advance with expected previous HEAD e5581770...; GitHub accepted the update.
+
+### Exact-SHA CI result
+- Push run 46134639632 completed SUCCESS on exact SHA 35342e4dcf7ce2da29eba78646fe642695bd6ae1; job 140947100752.
+- Existing PR #2 pull_request run 46134643782 completed SUCCESS on the same SHA; job 140947112801.
+- Output from both runs: 96 Markdown files; 17 local Markdown/HTML targets; 0 missing targets; 0 invalid anchors; 0 raw HTML href/src attributes; 10 JSON parsed; 0 invalid JSON; 17 unit tests passed.
+- External HTTP(S) references counted: 113 occurrences. This count includes occurrences in the synchronized documentation and is not deduplicated; external URLs were not fetched by CI.
+
+### Live state after synchronization
+- assistant/direct-development now points to 35342e4dcf7ce2da29eba78646fe642695bd6ae1.
+- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- PR #1 remains OPEN with arena/mission-1-foundation → main.
+- PR #2 remains OPEN with assistant/direct-development → main and its head now follows the new integration SHA. It was not merged, closed or retargeted.
+- PR #31 remains CLOSED / MERGED. The branch inventory remains the three long-lived refs; no new branch was created.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. AC-010 remains BLOCKED / UNVERIFIED. External URL deduplication/reachability and semantic/version/provenance second-pass audits remain open.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED. CISD Strategy Specification remains DRAFT / NOT APPROVED. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Next action
+Continue with a deterministic external-reference inventory: deduplicate the counted occurrences, classify active canonical dependencies separately from historical/retired references, then test priority URLs for reachability and record exact outcomes. Continue semantic/version/provenance review. All routine work remains directly on assistant/direct-development; do not create routine branches or PRs and do not modify main.
