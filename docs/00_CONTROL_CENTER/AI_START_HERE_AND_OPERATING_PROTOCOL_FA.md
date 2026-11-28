@@ -237,14 +237,16 @@ Export کامل ChatGPT و مکالمات خام خصوصی می‌مانند. �
 اگر مالک موضوعی را PAUSED اعلام کرد، اسناد و وضعیت تاریخی آن بدون درخواست صریح مالک تغییر نکنند. آن موضوع نباید به‌صورت خودکار وارد مأموریت‌ها، برنامه بعدی یا Handoff اجرایی شود؛ فقط وضعیت PAUSED و مسیر canonical آن برای جلوگیری از فعال‌سازی تصادفی حفظ شود.
 
 
-## 13. Local Agent Runtime and cost-control boot gate — 2026-11-26
+## 13. Historical Local Agent Runtime notice
 
-For any work involving Arena execution infrastructure, local Agent installation, model selection or runtime security, read `QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md` and the matching QF-AGENT records before acting.
+The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active QUANTFORGE roadmap as of 2026-11-28. No local Agent runtime is selected or required. This section replaces the former local-runtime boot instructions; do not enable Windows features, install Docker/OpenHands or restart the host for that workstream.
 
-- Free/Open Source and self-hosted tooling is the MVP requirement. Do not start a paid subscription, paid model API, Cloud Agent or paid fallback.
-- Keep Agent hosting, execution isolation and LLM inference as three separate technical decisions.
-- OpenHands Agent Canvas/Agent Server is a candidate, not an installed or adopted runtime. Do not use its direct host-local execution mode as a security sandbox.
-- Prefer a trusted Agent Server controlling isolated per-conversation containers; Docker Socket must never enter the Agent execution container.
-- Current WSL2 startup is BLOCKED because VirtualMachinePlatform is disabled. Do not enable it, restart Windows, move a VHDX or install Docker without explicit owner approval.
-- Synthetic test workspace and Offline Patch Mode only until security, identity, runtime and acceptance gates are verified.
-- This engineering-agent runtime is separate from the trading product runtime and does not change QF-LOC-003/QF-PROD-002.
+## 14. Current Workbench and Arena boot rules
+
+- QUANTFORGE Workbench is the primary Windows desktop product. Read the Workbench Product Charter and System Architecture.
+- Arena Workspace is a scoped producer that returns a ZIP. Workbench quarantines, validates, extracts and stages packages. Arena has no GitHub write credentials or promotion authority.
+- The canonical Arena ZIP rules are in QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md.
+- Use assistant/direct-development as the integration branch; main is the repository default branch and is not the PR target for routine development.
+- Every continuation begins with a live GitHub HEAD/PR/Tree read. Handoff SHAs are historical checkpoints.
+- Never claim mergeability, branch protection, ruleset state, test PASS or implementation without exact current evidence.
+- MT5 begins READ_ONLY; Demo requires separate authorization; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.

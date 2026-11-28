@@ -1,7 +1,7 @@
 # QUANTFORGE — Product Master Specification
 
 - Document ID: QF-PRODUCT-MASTER-001
-- Version: 0.2.1
+- Version: 0.3.0
 - Status: APPROVED BASELINE
 - Created: 2026-11-25
 - Product owner and final authority: Taha Nazliyan
@@ -530,6 +530,7 @@ These decisions are approved initial-scope constraints, not claims that the corr
 ## 15. Canonical Document Ownership and Relationships
 
 | Concern | Canonical owner | Product Master relationship |
+| Workbench product capabilities and desktop application boundary | QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md | Defines Workbench identity and capability domains; does not replace overall Product Master scope |
 |---|---|---|
 | Product identity, outcomes, scope and capability model | This Product Master | Primary source |
 | Company roles and Local Evidence Pipeline decisions | `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | Inherits approved authority and operating constraints |
@@ -578,3 +579,16 @@ This document does not supersede specialized requirements, schemas, strategy rul
 | 0.1.1 | 2026-11-25 | Clarify PAPER-mode fail-closed wording and add non-binding recommendations for the five owner-reserved product decisions. No owner decision is inferred. |
 | 0.2.0 | 2026-11-25 | Product Owner approved all five initial-scope decisions; record QF-PROD-001..005, convert §14 recommendations into normative decisions, add architecture consequences and promote document to APPROVED BASELINE. |
 | 0.2.1 | 2026-11-25 | Update canonical relationship to the created System Architecture; clarify that Product Master remains the product-level authority and architecture is its technical derivation. No product scope decision changed. |
+
+
+## 19. QUANTFORGE Workbench product direction — 2026-11-28
+
+The Product Owner selected QUANTFORGE Workbench as the primary Windows desktop application for the QUANTFORGE product. Workbench unifies four capability domains: Engineering & Repository Management, Quantitative Research, Trading Operations, and Evidence/Audit/Journal.
+
+Workbench includes workflows and adapters for repository synchronization, Arena ZIP exchange, multi-symbol/multi-timeframe analysis, deterministic backtesting, MetaTrader 5 integration, staged operating modes and complete trade/opportunity journaling. This does not collapse the underlying domain engines, broker adapter, backtest engine or risk controls into one unstructured component. They remain independently testable modules behind explicit interfaces.
+
+The Workbench Product Charter is the canonical owner of Workbench product identity and capability boundaries. The System Architecture owns technical decomposition. Existing Local Control Center requirements and LOC-0/LOC-1 plans are retained as subsystem specifications or historical implementation plans; they do not define a separate competing product.
+
+The selected technical direction is Local-first Modular Monolith, Python Core, PySide6 desktop UI subject to license review, MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal and versioned filesystem artifacts for datasets and immutable evidence.
+
+Trading boundaries remain unchanged: MT5 begins READ_ONLY; Signal-only and Shadow do not submit orders; Demo requires separate explicit authorization; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED. The existence of these Workbench capability areas is not evidence of implementation or permission to trade.

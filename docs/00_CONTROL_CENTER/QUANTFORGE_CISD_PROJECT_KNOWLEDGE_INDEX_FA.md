@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.0.2
+- Version: 3.1.0
 - Status: ACTIVE
-- Updated: 2026-11-26
+- Updated: 2026-11-28
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -28,8 +28,8 @@
 | نوع اطلاعات | محل canonical | قاعده ثبت |
 |---|---|---|
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
-| معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.2.1؛ v0.1.3 TECHNICAL BASELINE؛ جزئیات implementation status همچنان در Handoff و شواهد |
-| تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.2.1، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
+| معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.3.0؛ v0.2.0 TECHNICAL BASELINE؛ جزئیات implementation status همچنان در Handoff و شواهد |
+| تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.3.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
 | گردش‌کار توسعه، تست، commit و Gateها | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | فرایندهای عملیاتی پایدار |
 | تعریف استراتژی و قواعد بازار | `docs/03_STRATEGY/` | هر قاعده در سند دامنه‌ای خودش؛ از تکرار در handoff پرهیز شود |
@@ -45,7 +45,7 @@
 | پرامپت انتقال اتاق جدید | `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | دستور شروع اتاق بعدی، نقش Arena-first، وضعیت تاریخی مأموریت‌ها و گام‌های بازیابی؛ وضعیت زنده باید دوباره از GitHub تأیید شود |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
-| مدل عملیاتی مصوب شرکت، نیروی کار AI و Local Evidence Pipeline | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال مدل سه‌نقشی، سه ستون عملیاتی، معماری Local Control Center و مرزهای Arena/MT5 |
+| مدل عملیاتی شرکت، Workbench و Arena Exchange | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال نقش‌ها، اختیارات، Workbench و گردش‌کار ZIP؛ Local Control Center صرفاً زیرسیستم/تاریخی است |
 | فهرست شناسه‌های تصمیم شرکت و عملیات محلی | `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | ایندکس شناسه‌های پایدار تصمیم؛ متن و rationale در سند canonical مدل عملیاتی |
 | چشم‌انداز تاریخی سازمانی QUANTFORGE | `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 | پژوهش تاریخی/غیر-normative؛ در تعارض با مدل عملیاتی جدید، سند مصوب جدیدتر مرجع فعال است |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
@@ -240,7 +240,9 @@
 - موضوع ChatGPT Data Export با تصمیم مالک PAUSED است؛ اسناد تاریخی آن تغییر نکرده و نباید بدون درخواست صریح دوباره فعال شود.
 
 
-## 15. Local Control Center — LOC-0 specification checkpoint — 2026-11-25
+> HISTORICAL ARCHIVE NOTICE (2026-11-28): Sections 15–27 below are chronological snapshots of the former Local Control Center, Arena GitHub Agent, M-0003..M-0005 and OpenHands/WSL/Docker planning. They are retained for history only and do not provide current execution instructions. The current workflow and source-of-truth documents are listed in §8.
+
+## 15. HISTORICAL — Local Control Center — LOC-0 specification checkpoint — 2026-11-25
 
 - Architecture: QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md §§5–9.
 - Product requirements: docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md; architecture direction APPROVED, LOC-0 contract SPECIFIED / MERGED; LOC-1 implementation NOT STARTED.
@@ -251,7 +253,7 @@
 - No LOC prototype, MT5 adapter, WPF GUI, broker access or live trading is implemented by this checkpoint.
 
 
-## 16. LOC-0 exit review and LOC-1 implementation plan — 2026-11-25
+## 16. HISTORICAL — LOC-0 exit review and LOC-1 implementation plan — 2026-11-25
 
 - LOC-0 canonical specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
 - LOC-0 AC-001 decision/requirement crosswalk and AC-002 existing-bridge inventory have been reviewed and documented. These close documentation exit gates only, not executable tests.
@@ -260,7 +262,7 @@
 - Existing CISD schema/semantic/specialist validators remain owned by tools/cisd-validation; safe sync and compilation remain owned by tools/local-validation. LOC is orchestration and evidence plumbing only.
 - Arena M-0003 remains BLOCKED pending dedicated identity, personal fork and verified cross-fork PR delivery.
 
-## 17. File Catalog post-merge inventory audit — 2026-11-25
+## 17. HISTORICAL — File Catalog post-merge inventory audit — 2026-11-25
 
 - PR #13 was merged into `assistant/direct-development`; merge commit: `65b1325fabf99686c63444dca2c943956d6dfaa9`.
 - The canonical File Catalog is `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`, version 0.2.1.
@@ -272,7 +274,7 @@
 - No progress-model Gate or validation percentage changes as a result of this documentation audit.
 
 
-## 18. Product Master Specification — owner-approved baseline — 2026-11-25
+## 18. HISTORICAL — Product Master Specification — owner-approved baseline — 2026-11-25
 
 - Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md`, version 0.2.0.
 - Status: APPROVED BASELINE. Product Owner explicitly approved the five initial-scope decisions on 2026-11-25.
@@ -285,7 +287,7 @@
 - Approval does not change implementation, tests, strategy semantics, progress Gates, validation, release eligibility, broker/account access or trading authority.
 
 
-## 19. Product Owner approval and architecture authorization — 2026-11-25
+## 19. HISTORICAL — Product Owner approval and architecture authorization — 2026-11-25
 
 - The Product Owner explicitly approved the five proposed initial-scope product decisions.
 - Product Master v0.2.1 is the approved product baseline; v0.2.1 only updates its canonical relationship to the System Architecture and does not change approved product scope.
@@ -294,7 +296,7 @@
 - No strategy, implementation, validation, release or trading authorization is implied by Product Master approval.
 
 
-## 20. System Architecture baseline — 2026-11-25
+## 20. HISTORICAL — System Architecture baseline — 2026-11-25
 
 - Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md`, version 0.1.3.
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM.
@@ -306,7 +308,7 @@
 - The architecture document defines target design only. No implementation, test execution, validation status, progress Gate or trading authorization is changed.
 
 
-## 21. Arena three-session build program — 2026-11-25
+## 21. HISTORICAL — Arena three-session build program — 2026-11-25
 
 - Canonical execution plan: `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md`, version 1.0.0.
 - The owner approved a maximum of three substantial Arena implementation sessions: M-0003, M-0004 and M-0005. M-0001 and M-0002 are completed bootstrap/governance missions and are not reused.
@@ -318,7 +320,7 @@
 - Final outcome after M-0005 must be `MVP_READY_FOR_INDEPENDENT_ACCEPTANCE`, `PARTIAL_NOT_READY` or `BLOCKED`. No gate may be waived to satisfy the three-session budget.
 
 
-## 22. Arena private workspace verified — 2026-11-25
+## 22. HISTORICAL — Arena private workspace verified — 2026-11-25
 
 - GitHub metadata confirms `tahanazliyan/QUANTFORGE-ARENA` is now Private and its default branch remains `arena-staging`.
 - `tahanazliyan/QUANTFORGE-CISD` remains Private.
@@ -328,7 +330,7 @@
 - M-0003 is not yet authorized to start until the mission package and source manifest are committed and the live baseline/access checks pass.
 
 
-## 23. Arena Authority Pack and M-0003 mission package — 2026-11-25
+## 23. HISTORICAL — Arena Authority Pack and M-0003 mission package — 2026-11-25
 
 - `QUANTFORGE-ARENA` is now verified Private; `QUANTFORGE-CISD` remains Private.
 - Arena PR #6 merged the 17-document pinned Authority Pack, source manifest, Arena Build Master Instructions, Work Package Registry and M-0003 mission brief/acceptance/state.
@@ -340,7 +342,7 @@
 - No runtime tests or product implementation are claimed by the Authority Pack setup.
 
 
-## 24. Arena Authority Pack refresh and M-0003 start readiness — 2026-11-25
+## 24. HISTORICAL — Arena Authority Pack refresh and M-0003 start readiness — 2026-11-25
 
 - Arena PR #8 merged the updated Authority Pack Handoff v1.28.6 and refreshed the source manifest to canonical source commit `1128f6c7140c65652c7c9bf54320f39e06ba11d1`.
 - Arena PR #9 recorded the PR #8 merge and current staging snapshot. Verified Arena staging HEAD at that time: `482559ac6bc9f0d7ba0ca0903d1b8b0e0c199560`.
@@ -351,7 +353,7 @@
 - Three-session cap remains M-0003..M-0005; local research/validation MVP target; strategy remains DRAFT / NOT APPROVED; MT5 read-only; LIVE unauthorized.
 
 
-## 25. Local Agent Runtime and zero-cost policy — 2026-11-26
+## 25. HISTORICAL — Local Agent Runtime and zero-cost policy — 2026-11-26
 
 - Canonical document: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`, version 0.1.0.
 - Scope: engineering-agent execution infrastructure, zero-cost requirement, OpenHands candidacy, local LLM/inference boundary, WSL2/Rootless Docker preflight and security controls.
@@ -363,7 +365,7 @@
 - No M-0003 start, Arena repository write, GitHub permission change or security bypass is authorized by this infrastructure checkpoint.
 
 
-## 26. WSL storage and OpenHands runtime/security revision — 2026-11-26
+## 26. HISTORICAL — WSL storage and OpenHands runtime/security revision — 2026-11-26
 
 - Canonical runtime document: `docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md`, version 0.2.0.
 - Ubuntu storage: verified at `D:\WSL\Ubuntu-24.04\\ext4.vhdx`, WSL2, 1.37 GB. Drive D had 244.56 GB free and C had 29.96 GB free at the audit. No VHDX move is required.
@@ -375,7 +377,7 @@
 - M-0003 remains BLOCKED / NOT_STARTED; this local-runtime work does not resolve QF-SEC-002.
 
 
-## 27. OpenHands upstream runtime model correction — 2026-11-26
+## 27. HISTORICAL — OpenHands upstream runtime model correction — 2026-11-26
 
 - Current OpenHands README documents Agent Canvas CLI running on the host, with Canvas and the outer Agent Server routing each conversation to its own Docker container. Prerequisites: Node.js 24+, uv, Docker Desktop/Engine.
 - The SDK documents a per-conversation Docker runtime where each execution container runs its own internal Agent Server. The outer host Control Plane manages lifecycle and routing.
@@ -384,3 +386,23 @@
 - The all-in-one Canvas Docker image with --privileged remains rejected.
 - Rootless Docker in Ubuntu 24.04 WSL remains UNVERIFIED due AppArmor/user-namespace constraints; no installation or security workaround is approved.
 - Canonical runtime policy: v0.2.2. Current Session Handoff: v1.34.0.
+
+
+## 8. Workbench and Arena canonical ownership — 2026-11-28
+
+| Subject | Canonical owner | Rule |
+|---|---|---|
+| Workbench product identity and capability domains | QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md | Primary Workbench product charter; implementation status remains separate. |
+| Workbench technical decomposition and stack | QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md | System architecture derives from Product Master and Workbench Charter. |
+| Arena ZIP, manifest, quarantine, extraction and promotion | QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md | Sole canonical owner of the Arena artifact-exchange contract. |
+| Git, branch, PR, review and validation lifecycle | DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md | Sole owner of repository delivery governance. |
+| Decision IDs and statuses | QUANTFORGE_DECISION_REGISTER_FA.md | Register only; rationale remains in the relevant canonical owner. |
+| Repository integrity evidence | docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/ | Snapshot-specific evidence package, not a competing policy source. |
+
+The old Arena personal-fork/cross-fork PR model and OpenHands/WSL/Docker local Agent runtime are historical/superseded for the current workflow. The former three-session M-0003..M-0005 program is not an active execution authorization.
+
+The current repository integration branch is assistant/direct-development. The repository default branch is main. These are distinct concepts and must not be conflated.
+
+## 9. Current continuation rule
+
+After QF-REPO-001 PR acceptance and a fresh live state read, define the first Workbench implementation mission. Do not start Workbench implementation, Arena execution, MT5 write access, Demo or LIVE solely because the architecture documents are approved.

@@ -1,9 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.34.0
+- Version: 1.38.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-11-26
+- Updated: 2026-11-28
+
+> Historical-state rule: Sections 1–38 are dated historical checkpoints. Sections 39–40 describe the 2026-11-28 repository and architecture transition; the latest verified GitHub branch/PR state always supersedes any embedded SHA.
 - Current ChatGPT room: «QUANTFORGE — Local Agent Runtime and WSL storage preflight»
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1375,3 +1377,107 @@ Canonical runtime policy: docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_
 - If the host runtime is eventually selected, benchmark Node.js 24+, uv, Agent Canvas CLI, outer Agent Server, Docker endpoint and per-conversation container lifecycle. Confirm the Agent container cannot access Docker daemon, host profiles, credentials or unallowlisted repositories.
 - Zero-cost rule remains: no paid model API, subscription or cloud execution without separate explicit approval. Local Agent hosting does not itself make LLM inference free.
 - M-0003 remains BLOCKED / NOT_STARTED. No Arena mission or canonical source modification has been started.
+
+
+---
+
+## 39. 2026-11-28 — QF-REPO-001 live baseline and Workbench governance transition
+
+### Live repository baseline
+
+- Repository: tahanazliyan/QUANTFORGE-CISD (Private).
+- Default branch: main.
+- Integration branch: assistant/direct-development.
+- Baseline HEAD at audit start: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Parent: dff8d5e9122ec7a5d9551b2117cd4dc127a32f96.
+- Recursive Tree: 149 entries, 136 blobs, 13 directories, 2,945,955 bytes, truncated=false.
+- 32 branches and 29 PRs were returned. PR #1 and #2 are OPEN and both target main; leave untouched. PRs #3–#29 are closed/merged.
+- Branch listing reported protected=false; branch-protection and ruleset reads returned 403. Effective enforcement is UNVERIFIED.
+- Local working-tree state is not observable from the GitHub connector.
+
+### QF-REPO-001 work
+
+The audit branch audit/qf-repo-001-20261128 was created from the exact baseline HEAD. The audit package is under docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/. It includes baseline, ownership, consistency, decision traceability, reference/link validation, changelog and acceptance reports.
+
+### Selected architecture
+
+QUANTFORGE Workbench is the primary Windows desktop product with Engineering & Repository Management, Quantitative Research, Trading Operations, and Evidence/Audit/Journal domains. Selected direction: Python Core, PySide6 UI subject to license review, MQL5 adapter, PowerShell 7 support, SQLite operational state/journal and versioned filesystem artifacts.
+
+Arena Workspace is a scoped producer returning structured ZIP packages. Workbench owns quarantine, validation, extraction, staging and Git delivery. Arena has no GitHub write credentials, approval or merge authority. The old personal-fork/cross-fork PR model is superseded.
+
+### Retired workstreams and mission state
+
+- OpenHands / WSL / Docker / local-LLM runtime: HISTORICAL / SUPERSEDED; no local Agent runtime selected.
+- M-0003..M-0005 three-session GitHub-Agent program: HISTORICAL / SUPERSEDED for current execution; no mission is started or authorized by this audit.
+- Workbench executable application: NOT IMPLEMENTED.
+- Arena ZIP importer: NOT IMPLEMENTED.
+- MT5 adapter: initial READ_ONLY only; no trading write or order submission.
+- Demo: NOT AUTHORIZED until separate approval.
+- LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Next action
+
+Finish the isolated QF-REPO-001 feature-branch documentation changes, validate the complete diff, open one PR to assistant/direct-development and read back its exact head/base SHA and state. Do not merge while effective ruleset/branch-protection controls remain UNVERIFIED. After PR acceptance, refresh this Handoff with the merged commit and define the first Workbench implementation mission.
+
+
+---
+
+## 40. 2026-11-28 — QF-REPO-001 documentation package commit
+
+- Audit branch: audit/qf-repo-001-20261128.
+- Initial documentation commit: 1f3cbd3a852e56a326b0f6b64259a4014033b5c4.
+- Parent: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Changed files in that commit: 29, all documentation/navigation/evidence.
+- Feature snapshot Tree: 162 entries, 146 blobs, 16 directories, not truncated.
+- No source code, schema, test, trading logic or repository security settings changed.
+- PR creation and final GitHub metadata verification are pending at this checkpoint.
+- No runtime tests were run. Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
+
+
+---
+
+## 41. 2026-11-28 — PR #30 created and live-read verified
+
+- PR: #30 — QF-REPO-001: Canonical repository integrity & governance alignment.
+- URL: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
+- State: OPEN; merged=false.
+- Base: assistant/direct-development at ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Head: audit/qf-repo-001-20261128 at 2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6.
+- Commits: 2; changed files: 29; additions: 1,180; deletions: 688.
+- GitHub mergeability at latest read: true; mergeable_state=clean; rebaseable=true.
+- No PR reviews, review comments, comments or check runs were returned.
+- Existing PR #1 and #2 remain OPEN to main and were not changed.
+- Effective branch-protection/ruleset enforcement remains UNVERIFIED (API 403). No merge was attempted.
+- PR #30 is a documentation/evidence PR only. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. No runtime tests were run.
+- QF-REPO-001 remains NOT COMPLETE because full semantic/reference second-pass checks and effective repository-control verification remain incomplete.
+
+
+The SHA values in §41 are the last verified PR checkpoint before the Handoff/continuation metadata refresh. Always fetch the live PR head and integration base before taking a Git action.
+
+
+---
+
+## 42. 2026-11-28 — PR #30 third-commit checkpoint
+
+- Latest live PR read before this Handoff refresh: PR #30 OPEN / unmerged.
+- Base: assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Head branch: audit/qf-repo-001-20261128.
+- Last verified head before this metadata refresh: b3a5c86bd468618963d9ff8ff392d95b8d6bc01f.
+- Commits: 3; changed files: 29.
+- Latest read: mergeable=true, mergeable_state=clean, rebaseable=true; no reviews, comments or check runs.
+- Effective branch protection/rulesets remain UNVERIFIED. No merge was attempted.
+- This Handoff update advances the PR head again. Re-fetch the live head before any subsequent Git action.
+
+
+---
+
+## 43. 2026-11-28 — PR #30 fourth-commit checkpoint
+
+- Latest live read before this metadata refresh: PR #30 OPEN / unmerged.
+- Base: assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Head branch: audit/qf-repo-001-20261128.
+- Last verified head before this metadata refresh: 9c4d1ad1088a94663c62dc000c3958fbb9509099.
+- Commits: 4; changed files: 29; GitHub diff: 1,321 additions / 696 deletions.
+- Latest read: mergeable=true, mergeable_state=clean, rebaseable=true; no reviews, comments or check runs.
+- Effective branch protection/rulesets remain UNVERIFIED. No merge was attempted.
+- This final metadata refresh advances the PR head again. Re-fetch the live head before any Git action.

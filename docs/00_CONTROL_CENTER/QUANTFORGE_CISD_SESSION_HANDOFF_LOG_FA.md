@@ -92,3 +92,39 @@
 - Reaffirmed rejection of all-in-one Agent Canvas Docker deployment with --privileged.
 - Rootless Docker on Ubuntu 24.04 WSL remains UNVERIFIED. No install, Windows change, restart or paid service was performed.
 - Runtime Policy v0.2.2; Current Session Handoff v1.34.0; Decision Register v1.13.0; Knowledge Index v3.0.2.
+
+
+## 2026-11-28 — QF-REPO-001 repository integrity and Workbench transition
+
+- Mission: QF-REPO-001 — Canonical Repository Integrity & Governance Alignment.
+- Baseline branch/HEAD: assistant/direct-development / ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Audit branch: audit/qf-repo-001-20261128.
+- Baseline inventory: 136 blobs, 13 directories, 149 tree entries.
+- Key findings: Arena GitHub fork workflow stale; OpenHands/WSL/Docker runtime retired; Workbench Charter and Arena ZIP Exchange Protocol missing; File Catalog baseline stale; effective branch protection/rulesets UNVERIFIED.
+- Status: documentation changes under review; no runtime implementation or tests claimed.
+
+
+## 2026-11-28 — QF-REPO-001 PR #30
+
+- PR #30 created: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
+- Base: assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Head: audit/qf-repo-001-20261128 @ 2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6.
+- State: OPEN / unmerged; mergeable=true / clean at live read.
+- No reviews/check runs; ruleset enforcement UNVERIFIED.
+- No merge performed.
+
+
+## 2026-11-28 — PR #30 third-commit verification
+
+- Last verified head before metadata refresh: b3a5c86bd468618963d9ff8ff392d95b8d6bc01f.
+- Base remains assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- PR #30 OPEN / unmerged; mergeable=true / clean; 3 commits; 29 changed files; no reviews/checks.
+- This handoff-log update advances the PR head; always re-read live refs.
+
+
+## 2026-11-28 — PR #30 fourth-commit verification
+
+- Last verified head before metadata refresh: 9c4d1ad1088a94663c62dc000c3958fbb9509099.
+- Base remains assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- PR #30 OPEN / unmerged; mergeable=true / clean; 4 commits; 29 changed files; no reviews/checks.
+- This handoff-log update advances the PR head; always re-read live refs.

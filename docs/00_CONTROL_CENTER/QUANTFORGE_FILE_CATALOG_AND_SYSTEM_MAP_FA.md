@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.6.0
+- Version: 0.11.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -236,7 +236,7 @@ Explicit Owner Authorization (live path remains closed by default)
 
 ---
 
-## 4. فهرست تفصیلی فایل‌های موجود — 131 فایل
+## 4. Historical detailed inventory baseline — 131 files at PR #13 (see §14 for current 136-file inventory)
 
 در جدول‌های زیر هر مسیر فیزیکی snapshot مرجع Merge Commit #13 ثبت شده است. توضیح مسئولیت بر اساس نام، جایگاه درخت و اسناد canonical مرتبط است؛ هرجا محتوا به‌صورت مستقیم بررسی نشده، توضیح صرفاً نقش ساختاری فایل است و نباید به‌عنوان ادعای جزئیات درونی تلقی شود.
 
@@ -906,3 +906,83 @@ acceptance_criteria:
 - **اصل انتشار:** هیچ PASS فنی به‌تنهایی مجوز سودآوری، انتشار یا معامله زنده نیست.
 
 این Catalog نقشه و index است؛ اسناد canonical معرفی‌شده در آن همچنان مرجع جزئیات و تصمیم‌های هر حوزه‌اند.
+
+
+## 14. Current live inventory refresh — 2026-11-28
+
+### 14.1 Exact source
+
+- Repository: tahanazliyan/QUANTFORGE-CISD
+- Branch: assistant/direct-development
+- Commit: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
+- Recursive Tree entries: 162
+- Blob/file entries: 146
+- Directory entries: 16
+- Tree truncated: false
+
+The detailed 131-file table in §4 is retained as the historical PR #13 inventory snapshot. The following five net files were added between that snapshot commit and the current baseline:
+- 00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md
+
+Current file-type counts: 85 Markdown, 9 JSON, 27 Python, 11 PowerShell, 2 TXT, 1 SVG and 1 .gitignore. The baseline report in docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md contains the full path and branch inventory.
+
+### 14.2 Workbench and Arena files
+
+The Workbench Product Charter and Arena Offline Workspace & Artifact Exchange Protocol are introduced by QF-REPO-001. Their paths and ownership are recorded in the updated Knowledge Index. The audit evidence package is snapshot-specific and is not a permanent product specification.
+
+### 14.3 Status discipline
+
+This Catalog is a physical inventory and ownership map. A listed file does not prove its contents are approved, implemented or validated. Workbench and Arena ZIP Exchange remain NOT IMPLEMENTED at this baseline.
+
+
+### 14.4 QF-REPO-001 documentation package inventory
+
+The QF-REPO-001 feature snapshot adds ten files to the 136-file baseline:
+- docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_CANONICAL_DOCUMENT_OWNERSHIP_MATRIX.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DOCUMENTATION_CONSISTENCY_AUDIT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DECISION_TRACEABILITY_REPORT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REFERENCE_AND_LINK_VALIDATION_REPORT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_INTEGRITY_ACCEPTANCE_REPORT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_EVIDENCE_MANIFEST.json
+
+The evidence package is a snapshot-specific audit record. It does not create additional product or architecture authorities.
+
+
+## Version history — inventory refresh
+
+| Version | Date | Change |
+|---|---|---|
+| 0.7.0 | 2026-11-28 | Refresh the 131-file historical inventory to the 136-file live baseline and register Workbench/Arena governance ownership. |
+| 0.8.0 | 2026-11-28 | Add QF-REPO-001 evidence package and update inventory snapshot to 146 files / 16 directories / 162 entries. |
+
+
+### 14.5 PR delivery state
+
+QF-REPO-001 is delivered as PR #30:
+- URL: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
+- Head branch: audit/qf-repo-001-20261128
+- Head SHA at verification: 9c4d1ad1088a94663c62dc000c3958fbb9509099
+- Base: assistant/direct-development
+- Base SHA at verification: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
+- State: OPEN, not merged
+- GitHub mergeability: true / clean at the latest read
+- Reviews and check runs: none
+- Effective branch-protection/ruleset enforcement: UNVERIFIED
+
+This is a time-stamped delivery snapshot, not an instruction to merge.
+
+
+| 0.9.0 | 2026-11-28 | Record PR #30, exact feature/base SHAs and 146-file feature snapshot; PR remains open and unmerged. |
+
+
+| 0.10.0 | 2026-11-28 | Refresh the QF-REPO-001 inventory/PR checkpoint to the third-commit head b3a5c86... and record three commits. |
+
+
+| 0.11.0 | 2026-11-28 | Refresh inventory and PR #30 checkpoint to the four-commit head 9c4d1ad...; preserve 146-file inventory. |

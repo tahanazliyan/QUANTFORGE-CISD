@@ -463,3 +463,12 @@ Next: Stage 2 / Step 2.2 — Evidence identity and exact interval binding.
 Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Stage 2 remains IN_PROGRESS.
 
 Next: Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.
+
+
+## Workbench integration update — 2026-11-28
+
+QUANTFORGE Workbench is the primary desktop product and the operator-facing integration shell for the CISD engineering roadmap. This document remains the canonical owner of CISD-specific engineering dependencies, specialist phases and technical work packages. It does not own the Workbench product charter or the overall System Architecture.
+
+The CISD deterministic core, schemas, validators and reference model remain independently testable domain components. Workbench orchestrates them; it does not duplicate their semantics. Research/backtest, MT5 integration and trading operations remain gated by the relevant strategy, data, validation, risk and owner-authorization requirements.
+
+Arena delivery now uses Arena Workspace ZIP packages and the canonical Arena Offline Workspace & Artifact Exchange Protocol. The old Arena personal-fork/cross-fork workflow and the three-session M-0003..M-0005 program are historical/superseded for current execution. No new Arena mission starts automatically from this roadmap update.

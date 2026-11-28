@@ -1,7 +1,7 @@
 # QUANTFORGE Local Control Center — Product Requirements
 
 - Status: APPROVED ARCHITECTURE BASELINE / LOC-0 SPECIFIED / EXECUTABLE IMPLEMENTATION NOT STARTED
-- Version: 0.3
+- Version: 0.4
 - Target platform: Windows 10/11 x64
 - Initial implementation: PowerShell 7 orchestration + Python task scripts; C# / WPF is a later GUI shell.
 - Relationship to repository: Orchestration/presentation layer over the existing Local Validation Bridge; not a second source of truth or validator.
@@ -180,3 +180,12 @@ This is an approved product/architecture direction, not a completed implementati
 - Canonical LOC-0 specification: docs/09_LOCAL_CONTROL_CENTER/LOC-0_SPECIFICATION_AND_ACCEPTANCE.md.
 - The former top-level PROPOSED status is superseded. Further LOC-1 implementation details remain gated by the synthetic prototype acceptance cycle.
 - The local app has no implicit permission to push/merge GitHub changes. Alice's QF-GOV-001 delegated technical PR workflow is a separate governance process.
+
+
+## Workbench subsystem alignment — 2026-11-28
+
+The former Local Control Center requirements are retained as a bounded Workbench subsystem, principally repository orchestration, safe job execution, validation and evidence workflow. They do not define the Workbench desktop shell or override its selected Python Core / PySide6 architecture.
+
+The Workbench UI must call allowlisted application services. It must not embed arbitrary PowerShell execution or duplicate the CISD domain validators. The Arena ZIP import, quarantine and promotion workflow is governed by the Arena Offline Workspace & Artifact Exchange Protocol.
+
+Status remains specification-only unless a commit-bound implementation and test report proves otherwise.
