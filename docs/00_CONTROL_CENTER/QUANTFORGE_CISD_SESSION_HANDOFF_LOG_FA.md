@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.6.0
+- Version: 1.7.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -162,3 +162,14 @@
 - Reviews: 0; check runs: 0; status contexts: 0. No merge performed.
 - This log update advances the PR head again. Re-read live refs before any Git operation.
 
+### 2026-11-28 — PR #31 repository-quality CI success
+
+- Added `.github/workflows/repository-quality.yml`, `tools/repository-quality/validate_repository.py`, six unit tests and a README.
+- Workflow uses contents:read only, immutable actions/checkout SHA, persist-credentials=false, one Ubuntu job / 5-minute timeout and standard-library Python.
+- Initial attempts 46119830748 / 46119831424 failed due malformed regex; corrected in commit f877b795f6984acbd7bce083c598c36769fd0cd8.
+- Corrected runs 46119917447 (push) and 46119921084 (pull_request) passed.
+- Push trigger narrowed to assistant/direct-development to prevent duplicate feature-branch push + PR runs.
+- Final PR run #5 ID 46120068502 passed on a07bebe7a20c7a3827273193b71d9f69cf2355df; Check Run job 140902417559.
+- Output: 96 Markdown / 17 relative targets / 10 JSON / 0 missing / 0 invalid / 6 unit tests / PASS.
+- PR #31 remains OPEN. It has no submitted independent GitHub Review; no self-approval was submitted. CI is not reviewer approval.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.

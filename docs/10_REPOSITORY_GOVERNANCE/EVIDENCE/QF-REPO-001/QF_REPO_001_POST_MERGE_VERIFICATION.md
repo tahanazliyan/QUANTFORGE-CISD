@@ -154,18 +154,74 @@ The original QF_REPO_001_EVIDENCE_MANIFEST.json is retained as a historical feat
 - State at live read: OPEN / not merged.
 - Base: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
 - Head branch: audit/qf-repo-001-postmerge-20261128.
-- Head SHA at last live read before this report refresh: 7739a07174291d96d79a4857b86520b87591507d.
-- Compare at that read: 7 commits ahead, 0 behind.
-- Changed paths: 11 (10 documentation/evidence/navigation files modified and 1 post-merge verification report added).
-- Diff at that read: 435 additions / 60 deletions.
-- Tree at that read: 9237b4b8f5133678eb6c65e4ea8247923e914f73; truncated=false; 147 blobs, 16 directories, 163 entries.
-- GitHub mergeability at live read: mergeable=true, mergeable_state=clean, rebaseable=true.
-- Review submissions at that read: 0. Check runs: 0. Commit status contexts: 0 (aggregate pending).
+- Head SHA at the latest verified checkpoint before this evidence refresh: a07bebe7a20c7a3827273193b71d9f69cf2355df.
+- Compare at that checkpoint: 12 commits ahead, 0 behind.
+- Changed paths: 15 (11 documentation/navigation/evidence paths and 4 repository-quality CI/validator paths).
+- Diff at that checkpoint: 862 additions / 62 deletions.
+- Tree: f47623143cee350494058c79090eac95a8c5e1c3; truncated=false; 151 blobs, 20 directories, 171 entries.
+- GitHub mergeability at latest live read before this evidence refresh: mergeable=true, mergeable_state=clean, rebaseable=true.
+- Latest PR-triggered Check Run at that head: `repository-quality`, completed / success; run #5, ID 46120068502, job ID 140902417559.
+- Review submissions at that read: 0. No reviewer was requested. The connected GitHub identity is the PR author; no synthetic/self-approval was submitted.
 - PR #31 targets assistant/direct-development only. It does not target main. PR #1 and #2 remain OPEN and untouched.
-- This report revision itself advances the PR branch. The SHA and counts above are a pre-refresh checkpoint; re-read the live PR and branch head before any Git action.
+- The evidence refresh itself advances the PR head and triggers another pull_request check. Treat the SHA above as a pre-refresh checkpoint; re-read live branch/PR refs before any Git action.
 - No merge has been performed. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE until the remaining acceptance gates are resolved or formally dispositioned.
 
-## 10. Authority and implementation boundaries
+## 11. Repository-quality CI implementation and live PR Check Run
+
+### Workflow implementation
+
+PR #31 adds four scoped files:
+- `.github/workflows/repository-quality.yml`
+- `tools/repository-quality/validate_repository.py`
+- `tools/repository-quality/tests/test_validate_repository.py`
+- `tools/repository-quality/README.md`
+
+The workflow:
+- Triggers on `pull_request` targeting `assistant/direct-development` and on pushes to `assistant/direct-development`.
+- Uses one `ubuntu-latest` job with a five-minute timeout.
+- Grants only `contents: read`.
+- Pins `actions/checkout` to immutable commit `3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1) and sets `persist-credentials: false`.
+- Uses Python standard library only; no third-party Python install, repository secret, PAT, artifact upload, cache or write permission is used.
+- Uses a concurrency group to cancel superseded runs.
+
+### CI execution history
+
+| Run | Event | Head SHA | Result | Note |
+|---|---|---|---|---|
+| 46119830748 | push | c367b02b522139280f7b0adb6bc3420deb332b0a | FAILURE | Initial validator regex failed at import with `re.PatternError: missing ), unterminated subpattern at position 17`. |
+| 46119831424 | pull_request | c367b02b522139280f7b0adb6bc3420deb332b0a | FAILURE | Same initial regex defect; test step was skipped. |
+| 46119917447 | push | f877b795f6984acbd7bce083c598c36769fd0cd8 | SUCCESS | Corrected regex and test fixtures; full job passed. |
+| 46119921084 | pull_request | f877b795f6984acbd7bce083c598c36769fd0cd8 | SUCCESS | Same corrected implementation; both push and PR triggers ran on that transition. |
+| 46120068502 | pull_request | a07bebe7a20c7a3827273193b71d9f69cf2355df | SUCCESS | Final post-dedup PR event; one job completed successfully. |
+
+Run #5 exact links:
+- Workflow run: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502
+- Check Run job: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502/job/140902417559
+
+Run #5 log output:
+- Markdown files scanned: 96.
+- Relative Markdown targets: 17.
+- JSON files parsed: 10.
+- Missing relative targets: 0.
+- Invalid JSON files: 0.
+- Result: PASS.
+- Unit tests: 6 ran; result OK.
+
+### Interpretation and limitations
+
+This creates a real, PR-triggered GitHub Check Run. The green result validates only the documented path-existence and JSON-syntax checks plus the six unit tests. It does not validate heading anchors, raw HTML href/src, external URL reachability, JSON Schema semantics, Python/MQL5 runtime, CISD backtests, trading rules, SAST or dependency vulnerabilities.
+
+The workflow-trigger policy was narrowed after observing duplicate push + pull_request runs on a feature-branch update. Current policy runs PR checks on the PR event and push checks only on `assistant/direct-development`, reducing duplicate feature-branch compute.
+
+### Review state remains separate
+
+- PR #31 currently has zero submitted GitHub reviews and no requested reviewer.
+- The linked GitHub identity is the PR author (`tahanazliyan`). No self-approval or fabricated Alice identity was submitted.
+- A successful Check Run does not create an approving Review.
+- A genuine independent GitHub review requires a separate trusted collaborator or separately configured review identity with appropriate permission. Whether an approval is technically required for merge depends on active branch-protection/ruleset controls, which remain UNVERIFIED through the API.
+- PR #31 is not merged by this evidence update.
+
+## 12. Authority and implementation boundaries
 
 - Taha remains Project Owner and owner of owner-reserved product, risk, account, broker, release-to-main and LIVE decisions.
 - Alice retains delegated technical/architecture authority and independent review responsibilities within the current governance.

@@ -71,3 +71,17 @@ This changelog snapshot is part of the final metadata refresh commit. Re-read PR
 - Effective branch-protection/ruleset enforcement remains UNVERIFIED (GitHub API 403). No repository security setting was changed.
 - No PR #30 check runs or review submissions were returned. No Workbench/Arena importer runtime tests are claimed.
 - Follow-up evidence: QF_REPO_001_POST_MERGE_VERIFICATION.md.
+
+## 6. Repository-quality validator and PR CI baseline — 2026-11-28
+
+- PR #31 adds a standard-library Python validator, six unit tests, a short operator README and a GitHub Actions workflow.
+- Workflow scope: pull_request to assistant/direct-development and pushes to assistant/direct-development; one Ubuntu job; five-minute timeout; contents:read only; checkout pinned to actions/checkout v7.0.1 immutable commit SHA; persist-credentials=false.
+- No third-party Python packages, repository secrets, PAT, write permission, artifact or cache are required.
+- Initial runs 46119830748 and 46119831424 failed on a malformed regular expression. The defect was corrected and the tests then passed.
+- Runs 46119917447 (push) and 46119921084 (pull_request) passed on corrected commit f877b795f6984acbd7bce083c598c36769fd0cd8.
+- After narrowing push trigger to assistant/direct-development to avoid duplicate feature-branch push + PR runs, final PR-triggered run 46120068502 passed on a07bebe7a20c7a3827273193b71d9f69cf2355df.
+- Final run output: 96 Markdown files; 17 relative targets; 10 JSON files; 0 missing paths; 0 invalid JSON; 6 unit tests; PASS.
+- Check Run link: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502/job/140902417559.
+- CI validates only simple relative Markdown path existence, JSON syntax and its unit-tested helper behavior. It does not validate anchors, HTML links, external URLs, schemas, runtime/strategy behavior, SAST or dependencies.
+- PR #31 has no submitted GitHub Review and no requested reviewer at this checkpoint. The connector identity is the PR author, so no self-approval was submitted. Independent Review is distinct from CI and remains an open governance item.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.

@@ -61,3 +61,12 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE: effective repository security enforcement and full semantic/link second-pass checks remain unresolved.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
 - See QF_REPO_001_POST_MERGE_VERIFICATION.md under docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/ for the detailed evidence record.
+
+## Repository quality CI — 2026-11-28
+
+- Pull requests to `assistant/direct-development` run the repository-quality job.
+- The workflow checks simple relative Markdown target paths and JSON syntax, then runs six standard-library unit tests.
+- Least privilege: `contents: read`, immutable `actions/checkout` SHA, `persist-credentials: false`, one 5-minute Ubuntu job.
+- First successful final PR Check Run: [Run #5](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502).
+- This check does not validate anchors, HTML links, external URLs, JSON Schema semantics, application runtime, CISD strategy behavior, SAST or dependency vulnerabilities.
+- A passing CI check is not an independent code review or trading authorization.

@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.7.0
+- Version: 1.8.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -67,28 +67,26 @@ The OpenHands / WSL / Docker / local-LLM runtime evaluation is RETIRED from the 
 Live-verified 2026-11-28:
 - Repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
-- Integration branch: assistant/direct-development.
-- Integration HEAD after PR #30 merge: 1a81f83ec12429cda774a885d576e1d970342d3d.
-- PR #30 is CLOSED / MERGED at that exact commit; see QF_REPO_001_POST_MERGE_VERIFICATION.md.
-- PR #30 merge Tree: 146 blobs, 16 directories, 162 entries, truncated=false.
+- Integration branch: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
+- PR #30 is CLOSED / MERGED at that exact commit.
 - Controlled cleanup removed 29 obsolete branch refs. The retained long-lived refs are assistant/direct-development, main and arena/mission-1-foundation.
 - Temporary documentation review branch: audit/qf-repo-001-postmerge-20261128.
-- PR #31: OPEN / unmerged, targeting assistant/direct-development. Base SHA 1a81f83ec12429cda774a885d576e1d970342d3d; last verified head before this prompt refresh fad4a2dd3dca33b4059d6ea7ec2fb414e0428c92; 6 commits ahead; 11 changed files; 384 additions / 60 deletions; mergeable=true / clean at that read. No reviews or check runs.
-- Current PR #31 Tree: 147 blobs, 16 directories, 163 entries, truncated=false.
-- Latest separate PR #31 read before this prompt refresh: head 7739a07174291d96d79a4857b86520b87591507d; 7 commits ahead; 11 changed files; 435 additions / 60 deletions; Tree 9237b4b8f5133678eb6c65e4ea8247923e914f73; mergeable=true / clean; no reviews or check runs.
-- This prompt revision itself advances the PR branch. The recorded SHA is a pre-refresh checkpoint; always fetch the live PR head before any action.
-- PR #1 remains OPEN from arena/mission-1-foundation to main. PR #2 remains OPEN from assistant/direct-development to main. Do not change, close, retarget or merge either without a separate decision.
-- Branch-protection/ruleset enforcement remains UNVERIFIED because the GitHub API returned 403. Do not equate protected=false with absence of applicable rulesets.
-- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+- PR #31: OPEN / unmerged, targeting assistant/direct-development. At last checkpoint before this prompt refresh its head was a07bebe7a20c7a3827273193b71d9f69cf2355df; it was 12 commits ahead / 0 behind, 15 changed paths, 862 additions / 62 deletions.
+- PR #31's latest Check Run #5 is completed / success: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502. It checked 96 Markdown files, 17 relative targets, 10 JSON files, 0 missing paths, 0 invalid JSON and six unit tests.
+- The workflow uses contents:read only; a real PR-triggered Check Run now exists.
+- PR #31 still has no submitted GitHub Review and no requested reviewer; connected GitHub identity is the PR author, so no self-approval was submitted.
+- PR #1 and PR #2 remain OPEN and target main; do not alter them.
+- Branch-protection/ruleset enforcement remains UNVERIFIED because the GitHub API returned 403.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; semantic/anchor/external URL audits and AC-010 remain open.
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED.
 - LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
 
 ## 9. Immediate next action
 
-1. Review PR #31's exact 11-file documentation/evidence diff and its post-merge verification report. The PR is OPEN / mergeable clean, but has no GitHub review submissions or check runs.
-2. Keep PR #31 targeted only at assistant/direct-development; do not merge to main.
-3. Complete Markdown anchor/HTML-link and external URL validation, and continue the second-pass semantic/version/decision provenance audit.
+1. Obtain a genuine independent GitHub review for PR #31 from a separate trusted reviewer identity if formal approval is required by the project's release workflow.
+2. Keep the existing successful repository-quality Check Run green and ensure subsequent PR commits trigger the single PR check.
+3. Complete Markdown heading-anchor, HTML href/src and external URL validation, plus the semantic/version/provenance second-pass audit.
 4. Resolve or formally owner-disposition AC-010. Effective branch-protection/ruleset enforcement is not VERIFIED.
-5. Keep QF-REPO-001 IN PROGRESS until remaining acceptance gates are resolved or explicitly accepted by the proper authority.
-6. Only then define a bounded first Workbench implementation mission. Do not treat architecture documents as implemented software or validation evidence.
-7. Keep main, PR #1 and PR #2 untouched.
+5. Keep PR #31 targeted only at assistant/direct-development. Do not merge to main.
+6. Keep QF-REPO-001 IN PROGRESS until remaining acceptance gates are resolved or formally accepted by the proper authority.
+7. Only then define a bounded first Workbench implementation mission.
