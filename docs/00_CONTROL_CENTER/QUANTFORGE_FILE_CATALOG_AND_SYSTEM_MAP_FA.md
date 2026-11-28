@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.10.0
+- Version: 0.11.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -968,7 +968,7 @@ The evidence package is a snapshot-specific audit record. It does not create add
 QF-REPO-001 is delivered as PR #30:
 - URL: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
 - Head branch: audit/qf-repo-001-20261128
-- Head SHA at verification: b3a5c86bd468618963d9ff8ff392d95b8d6bc01f
+- Head SHA at verification: 9c4d1ad1088a94663c62dc000c3958fbb9509099
 - Base: assistant/direct-development
 - Base SHA at verification: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
 - State: OPEN, not merged
@@ -983,3 +983,6 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
 
 
 | 0.10.0 | 2026-11-28 | Refresh the QF-REPO-001 inventory/PR checkpoint to the third-commit head b3a5c86... and record three commits. |
+
+
+| 0.11.0 | 2026-11-28 | Refresh inventory and PR #30 checkpoint to the four-commit head 9c4d1ad...; preserve 146-file inventory. |

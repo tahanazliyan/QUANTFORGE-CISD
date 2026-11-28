@@ -22,7 +22,7 @@
 | AC-011 | README and Handoff aligned | PARTIAL PASS | README, Next-Room Prompt and Handoff aligned; PR #30 and live head/base are recorded. Full second-pass semantic audit remains pending. |
 | AC-012 | Implementation/validation status truthful | VERIFIED FOR AUDIT CLAIMS | No Workbench implementation or tests claimed; project tests not run by this audit. |
 | AC-013 | Git diff within scope | PENDING | Requires final PR diff review. |
-| AC-014 | Commit and PR traceable | VERIFIED | PR #30 OPEN, unmerged; exact base/head SHAs, three commits and 29 changed files read back from GitHub. No reviews/checks. |
+| AC-014 | Commit and PR traceable | VERIFIED | PR #30 OPEN, unmerged; exact base/head SHAs, four commits and 29 changed files read back from GitHub. No reviews/checks. |
 
 ## 2. Stop conditions
 
@@ -41,3 +41,6 @@ PR #30 live state was read on 2026-11-28: OPEN, merged=false, mergeable=true, me
 ## 4. Finding resolution cross-reference
 
 The 12 baseline findings are dispositioned in QF_DOCUMENTATION_CONSISTENCY_AUDIT.md §4. DOC-010 remains BLOCKED / UNVERIFIED. The PR is OPEN and clean for mergeability, but effective repository security enforcement has not been established.
+
+
+The fourth-commit live read confirmed PR #30 OPEN / unmerged / mergeable=true / mergeable_state=clean, with no reviews or check runs. This acceptance-report refresh advances the PR head; re-fetch the live PR before action.
