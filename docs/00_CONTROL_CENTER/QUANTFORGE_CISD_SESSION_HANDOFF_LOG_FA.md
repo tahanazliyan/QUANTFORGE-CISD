@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -128,3 +128,14 @@
 - Base remains assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
 - PR #30 OPEN / unmerged; mergeable=true / clean; 4 commits; 29 changed files; no reviews/checks.
 - This handoff-log update advances the PR head; always re-read live refs.
+
+### 2026-11-28 — PR #30 merge and Canonical branch cleanup
+
+- PR #30 verified CLOSED / MERGED at 2026-11-28T05:37:11Z; merge commit 1a81f83ec12429cda774a885d576e1d970342d3d.
+- GitHub verified the merge commit signature (verified=true, reason=valid). The PR contained 5 commits and 29 documentation/navigation/evidence files.
+- Merge Tree: ec297842f0dbaad82891f0690ff50c552e9585c4; 146 blobs, 16 directories, 162 entries, truncated=false.
+- Controlled branch cleanup deleted 29 obsolete refs after SHA, ancestry, merged-PR and open-PR checks. Post-delete inventory: exactly assistant/direct-development, main and arena/mission-1-foundation.
+- PR #1 and #2 remain OPEN against main. Neither PR was modified; main SHA remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- 10/10 JSON files parsed from the merge Tree. No runtime tests or CI checks are claimed; GitHub returned no PR #30 check runs/status contexts.
+- Effective branch-protection/ruleset enforcement remains UNVERIFIED due GitHub API 403 responses.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Follow-up evidence is recorded in QF_REPO_001_POST_MERGE_VERIFICATION.md.

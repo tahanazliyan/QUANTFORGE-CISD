@@ -1,0 +1,133 @@
+# QF-REPO-001 — Post-Merge Verification & Repository State
+
+- Evidence ID: QF-REPO-001-EV-08
+- Verification date: 2026-11-28
+- Repository: tahanazliyan/QUANTFORGE-CISD
+- Integration branch: assistant/direct-development
+- Status: VERIFIED FOR MERGE METADATA, TREE SNAPSHOT AND BRANCH CLEANUP; MISSION REMAINS IN PROGRESS
+
+## 1. PR #30 merge evidence
+
+| Field | Verified value |
+|---|---|
+| PR | [#30 — QF-REPO-001: Canonical repository integrity & governance alignment](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30) |
+| State | CLOSED / MERGED |
+| Merged at | 2026-11-28T05:37:11Z |
+| Base branch | assistant/direct-development |
+| Base SHA | ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29 |
+| Head branch | audit/qf-repo-001-20261128 |
+| Head SHA before merge | 03d1b4cb28a72247cc16f1f8b09615a00e99b7f2 |
+| Merge commit / resulting integration HEAD | 1a81f83ec12429cda774a885d576e1d970342d3d |
+| Commits | 5 |
+| Changed files | 29 |
+| Additions / deletions | 1,353 / 694 |
+
+GitHub commit metadata for the merge commit reports signature verification:
+- verified: true
+- reason: valid
+
+The 29 changed paths are documentation, navigation and QF-REPO-001 evidence. No strategy source implementation, runtime code, JSON Schema, validator, trading logic or repository security setting was changed in PR #30.
+
+## 2. Merge Tree snapshot
+
+The recursive Git Tree for merge commit 1a81f83ec12429cda774a885d576e1d970342d3d returned:
+
+- Tree SHA: ec297842f0dbaad82891f0690ff50c552e9585c4
+- Truncated: false
+- Total entries: 162
+- Blob/file entries: 146
+- Directory entries: 16
+- Total blob bytes: 2,986,076
+
+File-type distribution:
+- Markdown: 94
+- JSON: 10
+- Python: 27
+- PowerShell: 11
+- TXT: 2
+- SVG: 1
+- .gitignore: 1
+
+All 10 JSON files in this merge Tree were fetched from GitHub and parsed successfully. This confirms JSON syntax only; it does not prove schema conformance, semantic validity or runtime behavior.
+
+## 3. Controlled branch-ref cleanup
+
+After PR #30 merged, a separate read-only preflight verified:
+- 32/32 branch names and SHAs against the exact inventory snapshot;
+- 13/13 ancestor branches had ahead_by=0 and their merge-base SHA equaled the branch SHA;
+- 16/16 divergent branches had matching CLOSED / MERGED PRs, head branch, head SHA and integration base;
+- only PR #1 and PR #2 were open; their head refs and SHAs were explicitly excluded from deletion.
+
+Taha explicitly entered the confirmation phrase `DELETE 29 BRANCHES`. The PowerShell deletion run reported success for all 29 candidate refs. Its post-delete read returned exactly these three branches:
+
+| Retained branch | SHA |
+|---|---|
+| assistant/direct-development | 1a81f83ec12429cda774a885d576e1d970342d3d |
+| main | 2cfe5ce1151132b0f4874fb70b87c3206d8543ca |
+| arena/mission-1-foundation | bd3de8d3797a8e9edb04b8c8e00f95b221228b37 |
+
+An independent GitHub API read after cleanup confirmed the same three refs and exact SHAs.
+
+The cleanup did not modify any commit, tree or file content. It removed branch refs only.
+
+## 4. Open PR preservation
+
+A fresh GitHub API read confirmed:
+- PR #1 remains OPEN / unmerged; head arena/mission-1-foundation at bd3de8d3797a8e9edb04b8c8e00f95b221228b37; base main.
+- PR #2 remains OPEN / unmerged; head assistant/direct-development at 1a81f83ec12429cda774a885d576e1d970342d3d; base main.
+- main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+
+Neither PR was closed, retargeted or merged by the branch cleanup.
+
+A temporary follow-up branch, audit/qf-repo-001-postmerge-20261128, was created from integration commit 1a81f83ec12429cda774a885d576e1d970342d3d for this documentation-only synchronization package. It is a temporary review branch, not a new long-lived development branch.
+
+## 5. CI, reviews and repository-control limitations
+
+For PR #30 and its merge commit:
+- PR review submissions returned: 0.
+- GitHub Actions check runs returned: 0.
+- Commit status contexts returned: 0; aggregate state was pending with total_count=0.
+- No runtime tests or full SAST were run as part of this documentation audit.
+
+Effective security enforcement remains UNVERIFIED:
+- Branch protection read returned HTTP 403: Resource not accessible by integration.
+- Repository rulesets read returned HTTP 403 with a plan limitation message.
+- Branch listing protected=false is not evidence that no applicable ruleset exists.
+- No repository, organization, permission, visibility, secret or security setting was changed.
+
+The local Windows working tree, unpushed commits and local-only branches are not observable through this GitHub API audit.
+
+## 6. QF-REPO-001 acceptance status
+
+QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+
+Verified:
+- PR #30 merged into assistant/direct-development.
+- Merge commit signature metadata verified by GitHub.
+- Merge Tree inventory is complete and not truncated.
+- 10/10 JSON files parse.
+- 29 obsolete branch refs were deleted after the specified checks and explicit user confirmation.
+- Exactly three retained long-lived refs remained immediately after cleanup.
+- PR #1, PR #2 and main were preserved.
+
+Still partial or blocked:
+- Full second-pass semantic review of historical/current documentation.
+- Full Markdown anchor and external URL validation.
+- Full decision-ID and cross-document version/status audit.
+- Effective branch-protection/ruleset enforcement (UNVERIFIED).
+- Runtime tests, SAST and dependency/security scans were not performed by this audit.
+
+The original QF_REPO_001_EVIDENCE_MANIFEST.json is retained as a historical feature-branch/pre-merge snapshot. Its PR #30 OPEN/unmerged fields accurately describe the time of its capture and are superseded for current lifecycle status by this post-merge verification record.
+
+## 7. Authority and implementation boundaries
+
+- Taha remains Project Owner and owner of owner-reserved product, risk, account, broker, release-to-main and LIVE decisions.
+- Alice retains delegated technical/architecture authority and independent review responsibilities within the current governance.
+- Arena Workspace has no GitHub write, approval or merge authority.
+- Workbench application: NOT IMPLEMENTED.
+- Arena ZIP importer: NOT IMPLEMENTED.
+- MT5 initial integration boundary: READ_ONLY.
+- Demo: NOT AUTHORIZED.
+- LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
+
+This report records repository state and evidence. It does not authorize Workbench implementation, Arena mission execution, broker access or trading operations.

@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.11.0
+- Version: 0.12.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Inventory commit: `65b1325fabf99686c63444dca2c943956d6dfaa9`
+- Inventory commit: `1a81f83ec12429cda774a885d576e1d970342d3d`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -914,7 +914,8 @@ acceptance_criteria:
 
 - Repository: tahanazliyan/QUANTFORGE-CISD
 - Branch: assistant/direct-development
-- Commit: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
+- Commit: 1a81f83ec12429cda774a885d576e1d970342d3d
+- Tree SHA: ec297842f0dbaad82891f0690ff50c552e9585c4
 - Recursive Tree entries: 162
 - Blob/file entries: 146
 - Directory entries: 16
@@ -927,7 +928,7 @@ The detailed 131-file table in §4 is retained as the historical PR #13 inventor
 - docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md
 - docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md
 
-Current file-type counts: 85 Markdown, 9 JSON, 27 Python, 11 PowerShell, 2 TXT, 1 SVG and 1 .gitignore. The baseline report in docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md contains the full path and branch inventory.
+Current file-type counts at the PR #30 merge snapshot: 94 Markdown, 10 JSON, 27 Python, 11 PowerShell, 2 TXT, 1 SVG and 1 .gitignore. The baseline report in docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md contains the full path and branch inventory.
 
 ### 14.2 Workbench and Arena files
 
@@ -986,3 +987,43 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
 
 
 | 0.11.0 | 2026-11-28 | Refresh inventory and PR #30 checkpoint to the four-commit head 9c4d1ad...; preserve 146-file inventory. |
+
+## 14.6 PR #30 post-merge inventory and branch governance — 2026-11-28
+
+### Integration snapshot
+
+- Repository: tahanazliyan/QUANTFORGE-CISD.
+- Branch: assistant/direct-development.
+- Commit: 1a81f83ec12429cda774a885d576e1d970342d3d (PR #30 merge commit).
+- Tree: ec297842f0dbaad82891f0690ff50c552e9585c4.
+- Tree response: truncated=false; 162 total entries; 146 blobs/files; 16 directory entries; 2,986,076 bytes across blobs.
+- File types: 94 Markdown, 10 JSON, 27 Python, 11 PowerShell, 2 TXT, 1 SVG and 1 .gitignore.
+- All 10 JSON files fetched from this merge Tree parsed successfully. JSON parsing does not prove schema semantics or runtime behavior.
+
+### Branch-ref cleanup checkpoint
+
+- 29 obsolete branch refs were deleted after an exact SHA snapshot, 13 ancestor checks, 16 merged-PR checks and a live open-PR safeguard.
+- The post-delete API read returned exactly three retained long-lived refs:
+  - assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d
+  - main @ 2cfe5ce1151132b0f4874fb70b87c3206d8543ca
+  - arena/mission-1-foundation @ bd3de8d3797b856a87d
+- PR #1 and PR #2 remain OPEN and target main; neither was altered. main was not modified.
+- A temporary branch audit/qf-repo-001-postmerge-20261128 is used for the follow-up documentation-only synchronization PR. It is not a new long-lived development branch.
+
+### PR #30 lifecycle
+
+- PR #30: CLOSED / MERGED on 2026-11-28 at 05:37:11 UTC.
+- Base: assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Head: audit/qf-repo-001-20261128 @ 03d1b4cb28a72247cc16f1f8b09615a00e99b7f2.
+- Merge commit: 1a81f83ec12429cda774a885d576e1d970342d3d.
+- The signed merge commit was verified by GitHub as valid.
+- The earlier §14.5 PR OPEN/unmerged fields and version-history entries 0.9.0–0.11.0 are historical snapshots captured before merge. They are not current lifecycle state.
+
+### Current limitations
+
+- Effective branch-protection/ruleset enforcement remains UNVERIFIED because GitHub API reads returned 403. No security setting was changed.
+- Full semantic review, Markdown anchor validation and external URL reachability remain incomplete.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
+- The detailed post-merge evidence is in QF_REPO_001_POST_MERGE_VERIFICATION.md.
+
+| 0.12.0 | 2026-11-28 | Refresh the current integration inventory to PR #30 merge commit 1a81f83...; record 146 blobs, 16 directories, 162 entries, current file-type counts and 29-branch cleanup outcome. |

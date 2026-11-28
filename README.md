@@ -18,9 +18,10 @@
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Active development/integration branch: assistant/direct-development.
-- Baseline HEAD observed 2026-11-28: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
-- Do not infer the current HEAD from this README; always read the live branch ref.
-- Open PRs #1 and #2 currently target main. They are historical/open work and must not be changed without a separate decision.
+- Integration HEAD after PR #30 merge, verified 2026-11-28: 1a81f83ec12429cda774a885d576e1d970342d3d.
+- PR #30 is CLOSED / MERGED; the merge commit is the current integration HEAD.
+- After controlled cleanup, the three retained long-lived refs are assistant/direct-development, main and arena/mission-1-foundation. A temporary documentation review branch may exist while a post-merge PR is open.
+- Open PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain untouched and must not be changed without a separate decision.
 - Branch-protection/ruleset enforcement is UNVERIFIED through the current GitHub integration.
 
 ## Canonical documents
@@ -51,3 +52,12 @@
 ## Entry point
 
 Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md), then read the [Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) and [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md). The root [Next-Room Prompt](00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md) is navigation only and does not override canonical documents.
+
+## Latest governance checkpoint — 2026-11-28
+
+- QF-REPO-001 PR #30 merged into assistant/direct-development at 1a81f83ec12429cda774a885d576e1d970342d3d.
+- The post-merge merge Tree contains 146 blobs and 16 directories (162 entries; not truncated).
+- 29 obsolete branch refs were deleted in a separately audited cleanup; the retained long-lived refs are assistant/direct-development, main and arena/mission-1-foundation.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE: effective repository security enforcement and full semantic/link second-pass checks remain unresolved.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
+- See QF_REPO_001_POST_MERGE_VERIFICATION.md under docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/ for the detailed evidence record.

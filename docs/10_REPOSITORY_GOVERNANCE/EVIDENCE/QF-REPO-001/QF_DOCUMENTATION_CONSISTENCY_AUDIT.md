@@ -52,3 +52,13 @@ The repository has a coherent and substantial CISD contract/validation body, but
 | DOC-012 existing PRs #1/#2 | VERIFIED PRESERVED | Live PR inventory; both remain open to main and unchanged |
 
 These are dispositions on the PR branch, not proof that the changes have been merged into the integration branch. Full semantic review of every historical document remains a limitation.
+
+## 5. Integration status after PR #30 — 2026-11-28
+
+- PR #30 is verified CLOSED / MERGED into assistant/direct-development at merge commit 1a81f83ec12429cda774a885d576e1d970342d3d.
+- The dispositions in §4 are therefore integrated into the canonical integration branch; they are no longer merely feature-branch proposals.
+- This merge does not imply that every acceptance criterion is complete. DOC-010 remains BLOCKED / UNVERIFIED because effective branch-protection and ruleset enforcement could not be read through the current GitHub integration (403 responses).
+- Full semantic review of every historical document, anchor-fragment correctness and external URL reachability remain pending.
+- PR #30 returned no review submissions, check runs or commit status contexts. No runtime tests were run as part of this documentation audit.
+- The current live repository/PR/branch snapshot and post-cleanup state are recorded in QF_REPO_001_POST_MERGE_VERIFICATION.md.
+- Historical statements in this audit describing the feature-branch state before PR #30 merge remain valid as historical checkpoints; this section is the current integration-status addendum.

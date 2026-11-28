@@ -3,44 +3,64 @@
 - Evidence ID: QF-REPO-001-EV-07
 - Audit date: 2026-11-28
 - Baseline HEAD: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
-- Current status: IN PROGRESS — NOT COMPLETE (PR #30 OPEN / UNMERGED; security controls unverified)
+- Integrated HEAD after PR #30: 1a81f83ec12429cda774a885d576e1d970342d3d
+- Current status: IN PROGRESS — NOT COMPLETE (PR #30 merged; post-merge synchronization underway; AC-010 remains UNVERIFIED; full semantic and link-anchor review remains incomplete)
 
 ## 1. Acceptance criteria
 
 | ID | Criterion | Current result | Evidence / limitation |
 |---|---|---|---|
-| AC-001 | Full repository inventory | VERIFIED | Feature snapshot: 146 blobs, 16 directories, 162 entries, no truncation. |
-| AC-002 | One canonical owner per domain | VERIFIED ON FEATURE BRANCH | Ownership matrix authored and linked to canonical Workbench, System Architecture, Arena Exchange, Governance and continuity owners; PR acceptance pending. |
-| AC-003 | No conflicting active documents | PARTIAL PASS | Primary Arena, OpenHands, LOC and Workbench conflicts have explicit supersession/current notices; a second-pass full semantic audit remains required. |
-| AC-004 | Versions and references consistent | PARTIAL PASS | Primary canonical documents updated; full cross-reference/version second pass remains pending. |
-| AC-005 | Internal links valid | PARTIAL PASS | 85 baseline Markdown files plus 9 new Markdown files: zero missing relative target paths in scanned content. Anchor and external URL validation not performed. |
-| AC-006 | Historical documents visibly historical | PARTIAL PASS | Arena three-session program, mission brief, local Agent runtime and LOC-1 plan visibly marked historical/superseded; remaining legacy references require second-pass audit. |
-| AC-007 | Decision traceability aligned | PARTIAL PASS | Decision Register v1.14.0 records Workbench/Arena decisions and supersedes old workflows; duplicate-ID and full status audit pending. |
-| AC-008 | Workbench architecture consistent | VERIFIED ON FEATURE BRANCH | Workbench Charter, Product Master v0.3.0, System Architecture v0.2.0 and Company Model v1.3.0 aligned on capability domains and stack direction. |
-| AC-009 | Arena workflow consistent | VERIFIED ON FEATURE BRANCH | Arena Exchange Protocol, Company Model, Development Governance, Decision Register and Workbench Charter align on ZIP intake and feature-branch PR. |
-| AC-010 | Security and authority preserved | PARTIAL PASS | No security setting changed; branch/ruleset enforcement remains UNVERIFIED due 403. |
-| AC-011 | README and Handoff aligned | PARTIAL PASS | README, Next-Room Prompt and Handoff aligned; PR #30 and live head/base are recorded. Full second-pass semantic audit remains pending. |
-| AC-012 | Implementation/validation status truthful | VERIFIED FOR AUDIT CLAIMS | No Workbench implementation or tests claimed; project tests not run by this audit. |
-| AC-013 | Git diff within scope | PENDING | Requires final PR diff review. |
-| AC-014 | Commit and PR traceable | VERIFIED | PR #30 OPEN, unmerged; exact base/head SHAs, four commits and 29 changed files read back from GitHub. No reviews/checks. |
+| AC-001 | Full repository inventory | VERIFIED | PR #30 merge Tree: 146 blobs, 16 directories, 162 entries, 2,986,076 blob bytes, truncated=false; Tree SHA ec297842f0dbaad82891f0690ff50c552e9585c4. |
+| AC-002 | One canonical owner per domain | VERIFIED ON INTEGRATION BRANCH | Ownership matrix is included in PR #30 and merged into assistant/direct-development at 1a81f83ec12429cda774a885d576e1d970342d3d. |
+| AC-003 | No conflicting active documents | PARTIAL PASS | Primary Arena, OpenHands, LOC and Workbench conflicts have explicit supersession/current notices; a full second-pass semantic audit of all historical documents remains pending. |
+| AC-004 | Versions and references consistent | PARTIAL PASS | Primary canonical documents were reconciled in PR #30; exhaustive cross-reference/version second pass remains pending. |
+| AC-005 | Internal links valid | PARTIAL PASS | The PR feature-snapshot scan reported zero missing relative Markdown target paths across 94 Markdown files. Anchor correctness and external URL reachability were not checked; a fresh complete post-merge scan remains pending. |
+| AC-006 | Historical documents visibly historical | PARTIAL PASS | Arena three-session program, mission brief, local Agent runtime and LOC-1 plan were marked historical/superseded; remaining legacy references require a second-pass audit. |
+| AC-007 | Decision traceability aligned | PARTIAL PASS | Decision Register v1.14.0 contains the Workbench/Arena decisions and supersedes old workflows; full duplicate-ID and status-consistency audit remains pending. |
+| AC-008 | Workbench architecture consistent | VERIFIED ON INTEGRATION BRANCH | Workbench Charter, Product Master v0.3.0, System Architecture v0.2.0 and Company Model v1.3.0 were merged by PR #30. |
+| AC-009 | Arena workflow consistent | VERIFIED ON INTEGRATION BRANCH | Arena Exchange Protocol, Company Model, Development Governance, Decision Register and Workbench Charter were merged by PR #30. |
+| AC-010 | Security and authority preserved | BLOCKED / UNVERIFIED | No security setting was changed. Effective branch-protection/ruleset enforcement remains UNVERIFIED: branch-protection read returned 403 Resource not accessible by integration; rulesets read returned 403 plan limitation. |
+| AC-011 | README and Handoff aligned | PARTIAL PASS | PR #30 aligned the primary navigation documents. This post-merge synchronization updates repository state and handoff references on a follow-up review branch; a complete second-pass consistency audit remains pending. |
+| AC-012 | Implementation/validation status truthful | VERIFIED FOR AUDIT CLAIMS | No Workbench implementation, Arena ZIP importer, runtime test or trading authorization is claimed. Project runtime tests were not run by this audit. |
+| AC-013 | Git diff within scope | VERIFIED FOR CHANGE CLASSIFICATION | PR #30 changed 29 documentation/navigation/evidence files only; no strategy source, runtime implementation, schema, validator or repository security setting was changed. Full semantic review remains a separate limitation. |
+| AC-014 | Commit and PR traceable | VERIFIED | PR #30 is CLOSED / MERGED; 5 commits, 29 changed files; base ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29; head 03d1b4cb28a72247cc16f1f8b09615a00e99b7f2; merge commit 1a81f83ec12429cda774a885d576e1d970342d3d. GitHub reports the merge commit signature as verified/valid. No PR reviews or check runs were returned. |
 
-## 2. Stop conditions
+## 2. Stop conditions and limitations
 
-- Effective branch protection/rulesets are not verifiable through the current GitHub integration; merge remains BLOCKED until controls are confirmed.
-- Local working-tree state is not available through GitHub API.
-- No code/runtime test was run as part of this documentation audit.
+- Effective branch protection/rulesets are not verifiable through the current GitHub integration; status remains UNVERIFIED. Do not infer absence of controls from protected=false.
+- Local working-tree state, unpushed commits and local-only branches are not observable through GitHub API.
+- GitHub reported zero check runs and zero commit status contexts for the PR #30 merge commit; this is absence of CI evidence, not a passing test result.
+- No code/runtime test suite, full SAST, dependency scan or secret scanner was run as part of this documentation audit.
+- Anchor fragments and external URL reachability were not checked.
 - No owner-reserved product, strategy, risk, account, broker or LIVE decision is expanded.
 
 ## 3. Completion rule
 
-QF-REPO-001 remains NOT COMPLETE until the documentation changes are committed on the isolated branch, the PR targeting assistant/direct-development is read back from GitHub, the diff is reviewed, all feasible acceptance criteria pass, and remaining limitations are explicitly accepted or resolved. PR creation alone does not mean merge or completion.
+QF-REPO-001 remains NOT COMPLETE until the post-merge evidence and navigation synchronization is reviewed, all feasible acceptance criteria pass, unresolved limitations are explicitly accepted or resolved by the appropriate authority, and effective repository-control status is either verified or explicitly dispositioned by the project owner. PR creation or merge alone does not mean mission completion.
 
-PR #30 live state was read on 2026-11-28: OPEN, merged=false, mergeable=true, mergeable_state=clean; no reviews or check runs. Effective ruleset/branch-protection enforcement remains UNVERIFIED, so no merge was attempted.
-
+PR #30 was merged on 2026-11-28 at 2026-11-28T05:37:11Z. The actual merge is verified by GitHub; this does not retroactively establish branch-protection/ruleset enforcement or make the remaining acceptance criteria pass.
 
 ## 4. Finding resolution cross-reference
 
-The 12 baseline findings are dispositioned in QF_DOCUMENTATION_CONSISTENCY_AUDIT.md §4. DOC-010 remains BLOCKED / UNVERIFIED. The PR is OPEN and clean for mergeability, but effective repository security enforcement has not been established.
+The 12 baseline findings are dispositioned in QF_DOCUMENTATION_CONSISTENCY_AUDIT.md §4. PR #30 merged those dispositions into assistant/direct-development. Current disposition:
 
+| Finding | Current disposition | Evidence / remaining limitation |
+|---|---|---|
+| DOC-001 Arena GitHub identity/fork route | INTEGRATED | PR #30 merge; Workspace ZIP exchange replaces the old fork workflow. |
+| DOC-002 OpenHands/WSL/Docker local runtime | INTEGRATED | PR #30 merge; local Agent runtime remains retired from the active roadmap. |
+| DOC-003 Missing Workbench/Arena canonical documents | INTEGRATED | Workbench Charter and Arena Exchange Protocol are present on integration. |
+| DOC-004 LOC vs Workbench shell | INTEGRATED | LOC subsystem/historical notices and Workbench architecture are present on integration. |
+| DOC-005 Arena Mission 1 execution-ready claim | INTEGRATED | Mission Brief is marked HISTORICAL / SUPERSEDED / NOT AUTHORIZED. |
+| DOC-006 stale Handoff/Next Prompt action | INTEGRATED, POST-MERGE SYNC IN PROGRESS | The primary transition was merged; current repository and PR state are being refreshed separately. |
+| DOC-007 File Catalog snapshot | INTEGRATED, INVENTORY REFRESHED | Current merge Tree and inventory counts are recorded in the post-merge synchronization package. |
+| DOC-008 stale README | INTEGRATED, POST-MERGE SYNC IN PROGRESS | Navigation rewrite merged; repository-state checkpoint is being refreshed. |
+| DOC-009 default vs integration branch | INTEGRATED | Default branch main and integration branch assistant/direct-development are explicitly distinguished. |
+| DOC-010 effective ruleset/branch-protection state | BLOCKED / UNVERIFIED | GitHub API 403; no security-setting change. |
+| DOC-011 filesystem vs SQLite persistence | INTEGRATED | QF-ARCH-003 distinguishes SQLite operational state/journal from versioned filesystem artifacts. |
+| DOC-012 existing PRs #1/#2 | VERIFIED PRESERVED | Both remain OPEN against main and were not altered by PR #30 or branch cleanup. |
 
-The fourth-commit live read confirmed PR #30 OPEN / unmerged / mergeable=true / mergeable_state=clean, with no reviews or check runs. This acceptance-report refresh advances the PR head; re-fetch the live PR before action.
+## 5. Post-merge verification reference
+
+See `QF_REPO_001_POST_MERGE_VERIFICATION.md` for the live PR #30 merge metadata, signature result, current Tree snapshot, post-cleanup branch inventory, open PR state, JSON parse results and evidence limitations.
+
+The original `QF_REPO_001_EVIDENCE_MANIFEST.json` is retained as a feature-branch/pre-merge snapshot. Its OPEN/unmerged delivery fields describe the time that manifest was captured; they are not the current PR state. The post-merge verification report is the current lifecycle record.

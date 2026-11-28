@@ -1,8 +1,8 @@
 # QF-REPO-001 — Canonical Document Ownership Matrix
 
 - Evidence ID: QF-REPO-001-EV-02
-- Snapshot: integration HEAD ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
-- Status: PROPOSED OWNERSHIP BASELINE FOR THIS PR
+- Snapshot: integration HEAD 1a81f83ec12429cda774a885d576e1d970342d3d (PR #30 merge, 2026-11-28)
+- Status: ACTIVE INTEGRATION OWNERSHIP BASELINE
 
 ## 1. Ownership rules
 
@@ -30,7 +30,7 @@ Exactly one canonical document owns each normative subject. A document may summa
 | Repository introduction | README.md | Short project summary and navigation only | All canonical owners |
 | Room continuation | 00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md | Boot instructions and links to current canonical state | Handoff and Knowledge Index |
 
-## 3. Ownership conflicts resolved by this proposal
+## 3. Ownership relationships adopted by PR #30
 
 - Workbench is a new canonical product charter, not a duplicate Local Control Center specification. Existing LOC specifications become subsystem requirements and implementation history under Workbench.
 - The System Architecture owns technical decomposition; Workbench Charter owns product capabilities and boundaries.
@@ -40,4 +40,4 @@ Exactly one canonical document owns each normative subject. A document may summa
 
 ## 4. Status
 
-This matrix is evidence and navigation support. The canonical owners become effective after the PR is accepted into assistant/direct-development. It does not itself implement Workbench or authorize trading operations.
+This matrix was included in PR #30, which GitHub confirms CLOSED / MERGED into assistant/direct-development at commit 1a81f83ec12429cda774a885d576e1d970342d3d on 2026-11-28. It is the active ownership and navigation baseline on that integration branch. It does not itself implement Workbench, authorize Arena execution, approve strategy semantics or authorize trading operations.

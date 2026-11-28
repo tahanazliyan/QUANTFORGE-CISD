@@ -56,3 +56,18 @@ All changes are documentation/evidence changes. No runtime implementation is inc
 
 
 This changelog snapshot is part of the final metadata refresh commit. Re-read PR #30 for the resulting live head SHA.
+
+## 5. Post-merge verification and repository cleanup — 2026-11-28
+
+- PR #30 was read back from GitHub as CLOSED / MERGED at 2026-11-28T05:37:11Z.
+- PR #30 base: assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- PR #30 head: audit/qf-repo-001-20261128 @ 03d1b4cb28a72247cc16f1f8b09615a00e99b7f2.
+- Merge commit / integration HEAD after merge: 1a81f83ec12429cda774a885d576e1d970342d3d.
+- PR #30 contained 5 commits and 29 changed files (documentation/navigation/evidence only); GitHub commit signature verification returned verified=true, reason=valid.
+- The merge Tree is ec297842f0dbaad82891f0690ff50c552e9585c4: 146 blobs, 16 directory entries, 162 total entries, 2,986,076 blob bytes, truncated=false.
+- Post-merge branch cleanup separately deleted 29 obsolete branch refs after exact SHA, ancestor, merged-PR and open-PR checks. The cleanup verification returned exactly three retained branches: assistant/direct-development, main and arena/mission-1-foundation. PR #1 and #2 remained OPEN and unchanged.
+- main remained at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; assistant/direct-development remained at 1a81f83ec12429cda774a885d576e1d970342d3d during the cleanup.
+- The original QF_REPO_001_EVIDENCE_MANIFEST.json remains a historical feature-branch/pre-merge snapshot. Its OPEN/unmerged PR fields are not current state.
+- Effective branch-protection/ruleset enforcement remains UNVERIFIED (GitHub API 403). No repository security setting was changed.
+- No PR #30 check runs or review submissions were returned. No Workbench/Arena importer runtime tests are claimed.
+- Follow-up evidence: QF_REPO_001_POST_MERGE_VERIFICATION.md.
