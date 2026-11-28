@@ -17,6 +17,32 @@ from validate_repository import (
 
 
 class MarkdownExtractionTests(unittest.TestCase):
+    def test_detects_bare_http_autolinks_without_duplicate_markdown_or_html_links(self) -> None:
+        markdown = (
+            "Plain URL https://example.org/plain.\n"
+            "[linked](https://example.org/linked)\n"
+            '<a href="https://example.org/html">html</a>\n'
+        )
+        destinations = extract_markdown_destinations(markdown)
+        self.assertIn("https://example.org/plain", destinations)
+        self.assertIn("https://example.org/linked", destinations)
+        self.assertEqual(destinations.count("https://example.org/linked"), 1)
+        self.assertNotIn("https://example.org/html", destinations)
+
+    def test_bare_http_autolinks_inside_inline_and_fenced_code_are_ignored(self) -> None:
+        fence = chr(96) * 3
+        tick = chr(96)
+        markdown = (
+            "Visible https://example.org/visible.\n"
+            + tick + "https://example.org/inline" + tick + "\n"
+            + fence + "text\nhttps://example.org/fenced\n" + fence + "\n"
+        )
+        urls = [
+            item for item in extract_markdown_destinations(markdown)
+            if item.startswith("https://")
+        ]
+        self.assertEqual(urls, ["https://example.org/visible"])
+
     def test_extracts_inline_and_reference_links(self) -> None:
         tick = chr(96)
         fence = tick * 3
@@ -116,14 +142,16 @@ class RepositoryValidationTests(unittest.TestCase):
                 "[spec](docs/spec.md#scope)\n"
                 '<a href="docs/spec.md#scope">scope</a>\n'
                 '<img src="data.json" />\n'
-                "[outside](https://example.com/reference)\n",
+                "[outside](https://example.com/reference)\n"
+                "Bare URL https://example.org/bare.\n"
+                '<a href="https://example.net/html">external</a>\n',
                 encoding="utf-8",
             )
             result = validate_repository(root)
             self.assertEqual(result.markdown_files, 2)
             self.assertEqual(result.relative_targets, 3)
-            self.assertEqual(result.html_targets, 2)
-            self.assertEqual(result.external_targets, 1)
+            self.assertEqual(result.html_targets, 3)
+            self.assertEqual(result.external_targets, 3)
             self.assertEqual(result.json_files, 1)
             self.assertEqual(result.missing_targets, [])
             self.assertEqual(result.invalid_anchors, [])

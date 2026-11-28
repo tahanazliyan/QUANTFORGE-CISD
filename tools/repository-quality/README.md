@@ -4,11 +4,11 @@
 
 The standard-library validator checks:
 
-- Markdown inline/reference links and raw HTML `href` / `src` relative targets.
+- Markdown inline/reference links, bare HTTP(S) autolinks, and raw HTML `href` / `src` targets.
 - Local Markdown heading fragments, including Unicode headings, duplicate heading suffixes and explicit HTML/Markdown IDs.
 - JSON syntax for every tracked repository `.json` file (excluding common virtual-environment/cache folders).
 
-It reports external HTTP(S) references but does not fetch them. External URL reachability is an explicit separate audit task.
+It reports external HTTP(S) references, including bare autolinks, but does not fetch them. External URL reachability is an explicit separate audit task.
 
 It does not validate JSON Schema semantics, application/runtime behavior, CISD market/strategy semantics, MQL5 compilation, SAST or dependency vulnerabilities.
 

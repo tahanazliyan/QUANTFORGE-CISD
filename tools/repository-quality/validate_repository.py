@@ -26,6 +26,11 @@ REFERENCE_LINK = re.compile(
     r"^[ \t]{0,3}\[[^\]]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))",
     re.MULTILINE,
 )
+BARE_HTTP_URL = re.compile(r"(?<![A-Za-z0-9_])https?://[^\s<>]+", re.IGNORECASE)
+HTML_ATTRIBUTE = re.compile(
+    r"""\b(?:href|src)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)""",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -185,7 +190,7 @@ def extract_anchor_ids(markdown: str) -> set[str]:
 
 
 def extract_markdown_destinations(markdown: str) -> list[str]:
-    """Extract simple inline and reference-style Markdown destinations."""
+    """Extract Markdown destinations and bare HTTP(S) autolinks."""
     text = strip_code_regions(markdown)
     destinations: list[str] = []
 
@@ -195,12 +200,26 @@ def extract_markdown_destinations(markdown: str) -> list[str]:
     for match in REFERENCE_LINK.finditer(text):
         destinations.append(match.group(1) or match.group(2))
 
+    # GFM-style bare URLs are auto-linked by GitHub but are not captured by
+    # inline/reference link patterns. Remove syntax already handled elsewhere
+    # so a Markdown link or raw HTML href/src is not counted twice here.
+    bare_text = INLINE_LINK.sub("", text)
+    bare_text = REFERENCE_LINK.sub("", bare_text)
+    bare_text = HTML_ATTRIBUTE.sub("", bare_text)
+    bare_text = re.sub(r"<[^>\n]*>", "", bare_text)
+
+    for match in BARE_HTTP_URL.finditer(bare_text):
+        destination = match.group(0).rstrip(".,;:!?")
+        while destination.endswith(")") and destination.count("(") < destination.count(")"):
+            destination = destination[:-1]
+        if destination and destination not in destinations:
+            destinations.append(destination)
+
     # Markdown backslash escapes are not part of a URL/path component.
     return [
         re.sub(r"\\([\\*_{}\[\]()#+.!|>])", r"\1", item).strip()
         for item in destinations
     ]
-
 
 def resolve_local_target(
     repository_root: Path, source_file: Path, destination: str
