@@ -1006,7 +1006,7 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
 - The post-delete API read returned exactly three retained long-lived refs:
   - assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d
   - main @ 2cfe5ce1151132b0f4874fb70b87c3206d8543ca
-  - arena/mission-1-foundation @ bd3de8d3797b856a87d
+  - arena/mission-1-foundation @ bd3de8d379b81a5872c2315ef863c2641a031dd1
 - PR #1 and PR #2 remain OPEN and target main; neither was altered. main was not modified.
 - A temporary branch audit/qf-repo-001-postmerge-20261128 is used for the follow-up documentation-only synchronization PR. It is not a new long-lived development branch.
 

@@ -64,7 +64,7 @@ Taha explicitly entered the confirmation phrase `DELETE 29 BRANCHES`. The PowerS
 |---|---|
 | assistant/direct-development | 1a81f83ec12429cda774a885d576e1d970342d3d |
 | main | 2cfe5ce1151132b0f4874fb70b87c3206d8543ca |
-| arena/mission-1-foundation | bd3de8d3797a8e9edb04b8c8e00f95b221228b37 |
+| arena/mission-1-foundation | bd3de8d379b81a5872c2315ef863c2641a031dd1 |
 
 An independent GitHub API read after cleanup confirmed the same three refs and exact SHAs.
 
@@ -73,7 +73,7 @@ The cleanup did not modify any commit, tree or file content. It removed branch r
 ## 4. Open PR preservation
 
 A fresh GitHub API read confirmed:
-- PR #1 remains OPEN / unmerged; head arena/mission-1-foundation at bd3de8d3797a8e9edb04b8c8e00f95b221228b37; base main.
+- PR #1 remains OPEN / unmerged; head arena/mission-1-foundation at bd3de8d379b81a5872c2315ef863c2641a031dd1; base main.
 - PR #2 remains OPEN / unmerged; head assistant/direct-development at 1a81f83ec12429cda774a885d576e1d970342d3d; base main.
 - main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
 
