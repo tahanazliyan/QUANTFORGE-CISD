@@ -14,7 +14,7 @@
 | AC-002 | One canonical owner per domain | VERIFIED ON INTEGRATION BRANCH | Ownership matrix is included in PR #30 and merged into assistant/direct-development at 1a81f83ec12429cda774a885d576e1d970342d3d. |
 | AC-003 | No conflicting active documents | PARTIAL PASS | Primary Arena, OpenHands, LOC and Workbench conflicts have explicit supersession/current notices; a full second-pass semantic audit of all historical documents remains pending. |
 | AC-004 | Versions and references consistent | PARTIAL PASS | Primary canonical documents were reconciled in PR #30; exhaustive cross-reference/version second pass remains pending. |
-| AC-005 | Internal links valid | PARTIAL PASS | The PR feature-snapshot scan reported zero missing relative Markdown target paths across 94 Markdown files. Anchor correctness and external URL reachability were not checked; a fresh complete post-merge scan remains pending. |
+| AC-005 | Internal links valid | PARTIAL PASS | Fresh static path scan of the post-merge review branch at 5a6cf5f1139ef701c4bf91f0cb2b9aad79c5d8a2: 95 Markdown files and 42 relative link targets checked; zero missing target paths and zero fetch errors. Anchor fragments, HTML href/src attributes and external URL reachability remain unchecked. |
 | AC-006 | Historical documents visibly historical | PARTIAL PASS | Arena three-session program, mission brief, local Agent runtime and LOC-1 plan were marked historical/superseded; remaining legacy references require a second-pass audit. |
 | AC-007 | Decision traceability aligned | PARTIAL PASS | Decision Register v1.14.0 contains the Workbench/Arena decisions and supersedes old workflows; full duplicate-ID and status-consistency audit remains pending. |
 | AC-008 | Workbench architecture consistent | VERIFIED ON INTEGRATION BRANCH | Workbench Charter, Product Master v0.3.0, System Architecture v0.2.0 and Company Model v1.3.0 were merged by PR #30. |
@@ -31,7 +31,7 @@
 - Local working-tree state, unpushed commits and local-only branches are not observable through GitHub API.
 - GitHub reported zero check runs and zero commit status contexts for the PR #30 merge commit; this is absence of CI evidence, not a passing test result.
 - No code/runtime test suite, full SAST, dependency scan or secret scanner was run as part of this documentation audit.
-- Anchor fragments and external URL reachability were not checked.
+- Fresh relative Markdown path scan: 95 Markdown files; 42 relative link targets; 0 missing paths; 0 fetch errors at review-branch head 5a6cf5f1139ef701c4bf91f0cb2b9aad79c5d8a2 (Tree f410894c5a7d4d81e7aeecbe75c4d9f30cebc17a; truncated=false). Anchor fragments, HTML href/src attributes and external URL reachability were not checked.
 - No owner-reserved product, strategy, risk, account, broker or LIVE decision is expanded.
 
 ## 3. Completion rule

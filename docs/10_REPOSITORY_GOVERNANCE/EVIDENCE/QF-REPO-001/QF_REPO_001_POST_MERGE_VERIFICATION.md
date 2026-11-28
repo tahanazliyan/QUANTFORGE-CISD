@@ -97,7 +97,21 @@ Effective security enforcement remains UNVERIFIED:
 
 The local Windows working tree, unpushed commits and local-only branches are not observable through this GitHub API audit.
 
-## 6. QF-REPO-001 acceptance status
+## 6. Markdown relative-link path scan
+
+A fresh static path-existence pass was run against the complete recursive Tree for review branch `audit/qf-repo-001-postmerge-20261128`:
+
+- Branch head at scan: `5a6cf5f1139ef701c4bf91f0cb2b9aad79c5d8a2`.
+- Tree SHA: `f410894c5a7d4d81e7aeecbe75c4d9f30cebc17a`.
+- Tree response: `truncated=false`.
+- Markdown files fetched and scanned: 95.
+- Relative Markdown link targets extracted from inline links and reference definitions: 42.
+- Missing relative file/directory targets: 0.
+- Fetch errors: 0.
+
+The scan ignored fenced code and inline code, resolved relative paths against the source Markdown file, and checked target existence in the exact Git Tree. It did not resolve heading fragments, parse arbitrary HTML `href`/`src` attributes, or probe external URLs. Therefore this is a PASS for the scanned relative target-path existence only, not a complete link or content-validity guarantee.
+
+## 7. QF-REPO-001 acceptance status
 
 QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
 
@@ -119,7 +133,7 @@ Still partial or blocked:
 
 The original QF_REPO_001_EVIDENCE_MANIFEST.json is retained as a historical feature-branch/pre-merge snapshot. Its PR #30 OPEN/unmerged fields accurately describe the time of its capture and are superseded for current lifecycle status by this post-merge verification record.
 
-## 7. Authority and implementation boundaries
+## 8. Authority and implementation boundaries
 
 - Taha remains Project Owner and owner of owner-reserved product, risk, account, broker, release-to-main and LIVE decisions.
 - Alice retains delegated technical/architecture authority and independent review responsibilities within the current governance.
