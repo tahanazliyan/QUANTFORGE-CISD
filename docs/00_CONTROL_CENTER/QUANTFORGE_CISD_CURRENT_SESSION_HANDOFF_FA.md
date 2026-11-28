@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.51.0
+- Version: 1.52.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
-> Historical-state rule: Sections 1–52 are dated historical checkpoints. Section 53 is the latest live repository, CI, URL-inventory and acceptance checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–55 are dated historical checkpoints. Section 56 is the latest second-pass semantic, external URL and exact-SHA CI checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QF-ROOM-TRANSFER-2026-11-28 (the exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1794,3 +1794,34 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 - Branch protection detail read returns 403 Resource not accessible by integration. Rulesets API returns 403 with the private-repository plan restriction.
 - Effective server-side ruleset enforcement is therefore BLOCKED / UNVERIFIED. No repository setting, permission, visibility or plan was changed.
 - The audit package is READY FOR OWNER DISPOSITION, not COMPLETE. QF-REPO-001 can close only after valid server-side evidence or Taha's explicit acceptance of this documented limitation and compensating operating controls.
+
+## 56. 2026-11-28 — second-pass package integration and exact-SHA CI read-back
+
+### Integration checkpoint
+- Audit/documentation package commit: c962ec5bc73ab04197ddfaf01c06c16c93a8e3d3 (parent 2ee47170d6c67e00a86933dad3b20a864b3ceb2f).
+- Final normalization commit: 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67 (parent c962ec5bc73ab04197ddfaf01c06c16c93a8e3d3); message: fix(audit): normalize LOC-0 table and URL count type.
+- Exact tested Tree: 8ef61448a6cae34d01ef93127def85a23a0e18cd; recursive Tree 174 entries / 154 blobs / 20 directories / 3,219,607 bytes; truncated=false.
+- Updated 16 paths: Company Model, System Architecture, Decision Register, LOC-0, Decision Traceability, Documentation Consistency Audit, Ownership Matrix, Acceptance Report, Reference/Link Report, Changelog, external URL JSON evidence, Handoff, Session Log, Next-Room Prompt, File Catalog and README.
+- No Branch, PR or new GitHub identity was created. Main and legacy PRs were not modified.
+
+### Exact-SHA CI
+- Push Run 46161917501 completed SUCCESS on exact SHA 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67; job 141030897506.
+- Existing PR #2 Run 46161922276 completed SUCCESS on the same exact SHA; job 141030911455.
+- Both run logs: 96 Markdown files; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 11 JSON parsed; 0 invalid JSON; 19 unit tests passed.
+- Offline external inventory: 112 HTTP(S) occurrences / 80 unique resources; network requests by the inventory script: NONE.
+
+### Final live repository state at the tested package SHA
+- assistant/direct-development: 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67.
+- main: 2cfe5ce1151132b0f4874fb70b87c3206d8543ca (unchanged).
+- Branches: assistant/direct-development, main, arena/mission-1-foundation (exactly three).
+- PR #1: OPEN / not merged; arena/mission-1-foundation → main.
+- PR #2: OPEN / not merged; assistant/direct-development → main.
+- PR #31: CLOSED / MERGED.
+- Branch API summaries for main and assistant/direct-development both show protected=false / protection.enabled=false. Branch-protection detail read returns 403 Resource not accessible by integration; Rulesets API returns 403 with a private-repository plan restriction.
+- QF-REPO-001: READY FOR OWNER DISPOSITION / NOT COMPLETE. AC-010 is the remaining Owner-bound gate; no server-side security setting, plan, visibility or permission was changed.
+
+### Project safety boundaries
+- Workbench app and Arena ZIP importer: NOT IMPLEMENTED.
+- CISD Strategy Specification: DRAFT / NOT APPROVED.
+- MT5: READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No broker/account, capital, production release or trading authorization changed.

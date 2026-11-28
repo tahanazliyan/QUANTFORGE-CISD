@@ -203,10 +203,10 @@ QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No runtime, market/strategy corr
 | AC-008 | VERIFIED FOR ARCHITECTURE CONSISTENCY | Product Master, Workbench Charter, System Architecture and Company Model agree on Local-first Workbench, Python Core, PySide6 direction (license review pending), PowerShell host support, SQLite and filesystem artifacts. Complete application remains NOT IMPLEMENTED. |
 | AC-009 | VERIFIED FOR CURRENT ARENA WORKFLOW | Arena ZIP producer, external quarantine, manifest/hash/path/size checks, no auto-execution, Alice review and direct integration under QF-GOV-002; no Arena GitHub write/approval/merge. Importer remains NOT IMPLEMENTED. |
 | AC-010 | BLOCKED / OWNER DISPOSITION REQUIRED | Branch API summaries report protected=false and protection.enabled=false for main and assistant/direct-development. Branch-protection detail endpoint is 403 Resource not accessible by integration; Rulesets API is 403 due private-repository plan limitation. Effective enforcement cannot be proven; no setting/plan/visibility/permission changed. |
-| AC-011 | VERIFIED FOR CONTINUITY | Current Handoff, Session Log, Next-Room Prompt, File Catalog, README and reports are synchronized in this documentation package; exact read-back and post-push CI are recorded in the next handoff checkpoint. |
+| AC-011 | VERIFIED FOR CONTINUITY | Handoff v1.52.0, Session Log v1.16.0, Next-Room Prompt v1.17.0, File Catalog v0.19.0, README and QF-REPO-001 reports are committed and read back; exact-SHA Push/PR Checks 46161917501 / 46161922276 passed. |
 | AC-012 | VERIFIED FOR AUDIT CLAIMS | Repository Validator and offline URL inventory checks pass; Workbench app, Arena ZIP importer, full CISD runtime/backtest workflow and trading remain NOT IMPLEMENTED / NOT VALIDATED. |
 | AC-013 | VERIFIED FOR CHANGE CLASSIFICATION | Changes confined to documentation, repository-quality inventory/evidence and LOC-0 alignment. No MQL5 strategy source, schema semantics, trade logic, broker settings or authorization changed. |
-| AC-014 | VERIFIED FOR INTEGRATION GOVERNANCE | QF-GOV-002 direct integration remains active; branch/PR inventory and exact-SHA Checks are read after this package is pushed. |
+| AC-014 | VERIFIED FOR INTEGRATION GOVERNANCE | QF-GOV-002 direct integration remains active; three branches; PR #1/#2 OPEN and untouched; PR #31 CLOSED / MERGED; main unchanged; Push/PR Checks 46161917501 / 46161922276 passed on exact SHA 84376fa4.... |
 
 ### Exact-SHA validation scope
 - Latest repository-quality run before this documentation package: Push Run 46135786209 and existing PR #2 Run 46135790541 both SUCCESS on 2ee47170d6c67e00a86933dad3b20a864b3ceb2f; 96 Markdown, 17 local targets, 0 missing, 0 invalid anchors, 0 raw HTML href/src, 10 JSON, 19 tests PASS; 112 occurrences / 80 unique resources.
@@ -214,3 +214,15 @@ QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No runtime, market/strategy corr
 
 ### Completion gate
 QF-REPO-001 is **NOT COMPLETE** until AC-010 is supported by verifiable server-side enforcement evidence or Taha explicitly owner-dispositions the documented limitation. All other acceptance areas above are closed for the stated audit scope. No main merge, plan/visibility/security-setting change, Workbench implementation, Arena mission start, strategy approval, Demo or LIVE authorization is included.
+
+## 16. Post-integration exact-SHA verification — 2026-11-28
+
+- Final audit package HEAD: 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67; parent c962ec5bc73ab04197ddfaf01c06c16c93a8e3d3.
+- Tree SHA: 8ef61448a6cae34d01ef93127def85a23a0e18cd; 174 entries / 154 blobs / 20 directories / 3,219,607 bytes; truncated=false.
+- Push Check Run 46161917501: SUCCESS on exact SHA; job 141030897506.
+- Existing PR #2 Check Run 46161922276: SUCCESS on exact SHA; job 141030911455.
+- Both logs: 96 Markdown; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 11 JSON; 0 invalid JSON; 19 unit tests PASS; 112 external URL occurrences / 80 unique resources.
+- The external URL inventory JSON parses as valid JSON with 80 resource records and numeric occurrence count 112.
+- Live API read-back: exactly three branches; main SHA unchanged; PR #1/#2 OPEN and untouched; PR #31 CLOSED / MERGED.
+- Branch summaries for main and assistant/direct-development: protected=false, protection.enabled=false. Rulesets API remains 403 due private-repository plan restriction. No setting, plan, visibility or permission changed.
+- QF-REPO-001 remains READY FOR OWNER DISPOSITION / NOT COMPLETE solely because AC-010 still requires verifiable server-side enforcement or an explicit Project Owner disposition accepting the documented limitation.

@@ -76,11 +76,11 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 
 - Latest exact-SHA second-pass audit source: `2ee47170d6c67e00a86933dad3b20a864b3ceb2f` on `assistant/direct-development`.
 - Later documentation/evidence sync HEAD: `44f30f796e055610c8a12f93a44308f74269332e` (parent 7185d5a6...); its exact-SHA Push/PR Checks both passed.
-- Recursive Tree: 153 blobs, 20 directories, 173 entries, 3,152,424 bytes, `truncated=false`.
+- Recursive Tree at tested package HEAD: 154 blobs, 20 directories, 174 entries, 3,219,607 bytes, `truncated=false`.
 - Branch refs: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`; exactly three refs. PR #1 and #2 remain OPEN to `main`; PR #31 is CLOSED / MERGED by fast-forward.
 - `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
 - Latest exact-SHA repository-quality Push Run [#46127940146](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127940146) and existing PR #2 Run [#46127944462](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127944462) both completed SUCCESS.
-- Source-checkpoint CI: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 19 unit tests PASS. Push Run 46135786209 and existing PR #2 Run 46135790541 both SUCCESS on exact SHA 2ee47170d6c67e00a86933dad3b20a864b3ceb2f.
+- Source-checkpoint CI: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 11 JSON; 19 unit tests PASS. Push Run 46161917501 and existing PR #2 Run 46161922276 both SUCCESS on exact SHA 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67.
 - External URL audit classified 112 occurrences / 80 unique resources. Per-URL outcomes are recorded in QF_EXTERNAL_URL_AUDIT_RESULTS.json; inaccessible sources retain UNVERIFIED statuses.
 - Branch protection / Rulesets server-side enforcement remains UNVERIFIED; the Rulesets API returned 403 because GitHub requires Pro or public visibility for this private repository. No security setting was changed.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
@@ -92,3 +92,10 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - All 80 external resources classified; four historical personal Arena PR links are source-not-found/unverified, not assumed deleted.
 - QF-REPO-001 is READY FOR OWNER DISPOSITION — NOT COMPLETE while AC-010 remains BLOCKED / UNVERIFIED. No security setting or plan changed.
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+## Final QF-REPO-001 checkpoint — 2026-11-28
+
+- Tested audit package HEAD: `84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67`.
+- External resource audit: 112 occurrences / 80 unique resources, individually classified in `QF_EXTERNAL_URL_AUDIT_RESULTS.json`.
+- Current acceptance: READY FOR OWNER DISPOSITION / NOT COMPLETE. AC-010 remains BLOCKED / UNVERIFIED because current Branch API summaries report protected=false and effective Rulesets cannot be read under the private-repository plan restriction.
+- No security setting, plan, repository visibility or permission was changed. main remains owner-controlled; PR #1 and #2 remain OPEN and untouched.

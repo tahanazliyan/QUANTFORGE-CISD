@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.16.0
+- Version: 1.17.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -9,7 +9,7 @@
 
 ## 1. Mission
 
-Continue QUANTFORGE under the canonical governance system. PR #30 has been merged. Complete the QF-REPO-001 post-merge evidence synchronization and remaining acceptance checks before starting Workbench implementation. Do not mark QF-REPO-001 complete while AC-010 is UNVERIFIED or the remaining semantic/link audits are incomplete. Define the first Workbench implementation mission only after the remaining acceptance gates are resolved or explicitly owner-dispositioned.
+Continue QUANTFORGE under the canonical governance system. The QF-REPO-001 second-pass semantic/version/provenance review and 80-resource URL classification are complete for their stated scope; exact-SHA checks passed on 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67. All acceptance areas except AC-010 are closed for this audit scope. QF-REPO-001 remains READY FOR OWNER DISPOSITION / NOT COMPLETE until server-side enforcement is verifiably evidenced or Taha explicitly owner-dispositions the documented limitation. Do not change main, plan, visibility, permissions or security settings without explicit authority. Define the first bounded Workbench implementation mission only after the Owner gate is resolved.
 
 ## 2. Mandatory boot sequence
 
@@ -128,3 +128,11 @@ Live-verified 2026-11-28:
 - External URL audit: 112 occurrences / 80 unique resources, every URL classified in QF_EXTERNAL_URL_AUDIT_RESULTS.json. Unresolved access outcomes remain explicit.
 - AC-010 is the sole Owner-bound completion gate: branch API summaries indicate no branch protection; the detailed Branch Protection and Rulesets reads are blocked (403), with private-repository plan restrictions on Rulesets. No settings or plan changed.
 - Current disposition: QF-REPO-001 READY FOR OWNER DISPOSITION / NOT COMPLETE. Obtain Taha's explicit disposition or verifiable server-side evidence before changing to COMPLETE. No main merge or trading authorization.
+
+## 14. Latest tested audit package — 2026-11-28
+
+- Exact tested HEAD: 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67 on assistant/direct-development.
+- Push Run 46161917501 and existing PR #2 Run 46161922276 both SUCCESS; 96 Markdown, 17 local targets, 0 missing, 0 invalid anchors, 0 raw HTML href/src, 11 JSON, 19 unit tests PASS.
+- External inventory: 112 occurrences / 80 unique resources; every URL is individually classified in QF_EXTERNAL_URL_AUDIT_RESULTS.json.
+- Sole open Owner-reserved gate: AC-010. Current Branch API summary says protected=false for main and assistant/direct-development; Branch Protection details are 403 and Rulesets API is blocked by private-plan restriction.
+- No plan, visibility, permissions, branch settings, main or legacy PRs were changed. QF-REPO-001 is READY FOR OWNER DISPOSITION / NOT COMPLETE.

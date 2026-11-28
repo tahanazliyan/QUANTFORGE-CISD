@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.15.0
+- Version: 1.16.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -249,3 +249,12 @@
 - QF-REPO-001 AC-003/004/005/006/007/008/009/011/012/013/014 are dispositioned as VERIFIED for their stated scope; AC-010 remains BLOCKED / UNVERIFIED pending valid server-side evidence or explicit Project Owner risk disposition.
 - No repository security/permission/visibility/plan settings changed; main unchanged; PR #1/#2 untouched; no branch/PR created.
 - Overall: READY FOR OWNER DISPOSITION — NOT COMPLETE until AC-010 is owner-dispositioned or verifiable enforcement evidence becomes available.
+
+## 2026-11-28 — second-pass audit package integrated and CI verified
+
+- Audit package commit c962ec5bc73ab04197ddfaf01c06c16c93a8e3d3; final normalization commit 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67; direct non-force fast-forward on assistant/direct-development.
+- Updated 16 documentation/evidence paths and added the 80-resource external URL results JSON. No routine branch/PR created.
+- Push Run 46161917501 and existing PR #2 Run 46161922276 both SUCCESS on exact SHA 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67.
+- Result: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 11 JSON parsed; 19 tests PASS; 112 URL occurrences / 80 unique resources.
+- Branch inventory remains three; main unchanged; PR #1/#2 OPEN and untouched; PR #31 CLOSED / MERGED.
+- QF-REPO-001 is READY FOR OWNER DISPOSITION / NOT COMPLETE because AC-010 remains BLOCKED / UNVERIFIED; no repository plan/visibility/security permission was changed.
