@@ -148,7 +148,23 @@ Still partial or blocked:
 
 The original QF_REPO_001_EVIDENCE_MANIFEST.json is retained as a historical feature-branch/pre-merge snapshot. Its PR #30 OPEN/unmerged fields accurately describe the time of its capture and are superseded for current lifecycle status by this post-merge verification record.
 
-## 9. Authority and implementation boundaries
+## 9. Post-merge synchronization PR #31
+
+- PR: [#31 — QF-REPO-001: post-merge evidence and continuity synchronization](https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/31).
+- State at live read: OPEN / not merged.
+- Base: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
+- Head branch: audit/qf-repo-001-postmerge-20261128.
+- Head SHA at live read: fad4a2dd3dca33b4059d6ea7ec2fb414e0428c92.
+- Compare: 6 commits ahead, 0 behind.
+- Changed paths: 11 (10 documentation/evidence/navigation files modified and 1 post-merge verification report added).
+- Diff: 384 additions / 60 deletions.
+- Tree: 7d08286a7105c8cecb6e2608ac8a0dc599a9c692; truncated=false; 147 blobs, 16 directories, 163 entries.
+- GitHub mergeability at live read: mergeable=true, mergeable_state=clean, rebaseable=true.
+- Review submissions: 0. Check runs: 0. Commit status contexts: 0 (aggregate pending).
+- PR #31 targets assistant/direct-development only. It does not target main. PR #1 and #2 remain OPEN and untouched.
+- No merge has been performed. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE until the remaining acceptance gates are resolved or formally dispositioned.
+
+## 10. Authority and implementation boundaries
 
 - Taha remains Project Owner and owner of owner-reserved product, risk, account, broker, release-to-main and LIVE decisions.
 - Alice retains delegated technical/architecture authority and independent review responsibilities within the current governance.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.4.0
+- Version: 1.5.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -139,3 +139,16 @@
 - 10/10 JSON files parsed from the merge Tree. No runtime tests or CI checks are claimed; GitHub returned no PR #30 check runs/status contexts.
 - Effective branch-protection/ruleset enforcement remains UNVERIFIED due GitHub API 403 responses.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Follow-up evidence is recorded in QF_REPO_001_POST_MERGE_VERIFICATION.md.
+
+### 2026-11-28 — PR #31 post-merge evidence synchronization
+
+- PR #31 created: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/31.
+- Base: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
+- Head: audit/qf-repo-001-postmerge-20261128 @ fad4a2dd3dca33b4059d6ea7ec2fb414e0428c92.
+- Live state: OPEN / unmerged; mergeable=true / clean; 6 commits; 11 changed files; 384 additions / 60 deletions.
+- Scope: documentation/navigation/evidence only; main, PR #1 and PR #2 untouched.
+- Fresh relative Markdown path scan: 95 files / 42 relative targets / 0 missing / 0 fetch errors at predecessor checkpoint; anchors and external URLs remain unverified.
+- Decision Register v1.14.1: 47 unique IDs, no duplicates; QF-LOC-006 standardized as SUPERSEDED.
+- PR #31 reviews/check runs/status contexts: none at latest read. No merge performed.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.
+

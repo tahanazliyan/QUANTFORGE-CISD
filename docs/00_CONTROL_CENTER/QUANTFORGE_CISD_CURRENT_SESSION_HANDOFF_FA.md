@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.39.0
+- Version: 1.40.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1516,13 +1516,31 @@ The SHA values in §41 are the last verified PR checkpoint before the Handoff/co
 - AC-010 remains BLOCKED / UNVERIFIED: branch-protection API returned 403 Resource not accessible by integration; repository rulesets API returned 403 plan limitation. No security setting was changed.
 - GitHub returned zero check runs and zero commit status contexts for the PR #30 merge commit; no runtime test suite was run by this audit.
 - The original QF_REPO_001_EVIDENCE_MANIFEST.json is retained as a pre-merge feature-branch snapshot; its OPEN/unmerged fields are historical.
-- Follow-up documentation branch: audit/qf-repo-001-postmerge-20261128, created from exact merge base 1a81f83ec12429cda774a885d576e1d970342d3d. Its PR number/head must be read back from GitHub after publication.
+- Follow-up documentation branch: audit/qf-repo-001-postmerge-20261128, created from exact merge base 1a81f83ec12429cda774a885d576e1d970342d3d. It was published as PR #31; see Section 45 for the exact live head/base and verification state.
 - Follow-up report: docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_POST_MERGE_VERIFICATION.md.
 
 ### Next actions
 
-1. Review and merge the post-merge synchronization PR only under the repository's applicable governance and review controls.
+1. Review PR #31 and its 11-file documentation-only diff. It is OPEN / mergeable clean, with no reviews or check runs. Do not equate mergeability with independent review or security-control verification.
 2. Complete full Markdown anchor/external URL and semantic consistency passes where feasible.
 3. Resolve or formally owner-disposition AC-010; do not describe the security controls as verified without evidence.
 4. Keep Workbench executable implementation and Arena ZIP importer marked NOT IMPLEMENTED until a bounded implementation mission is approved.
 5. Keep PR #1 and PR #2 untouched; main remains outside the routine integration path.
+
+## 45. 2026-11-28 — Post-merge verification PR #31
+
+- PR #31: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/31.
+- Title: QF-REPO-001: post-merge evidence and continuity synchronization.
+- State at latest live read: OPEN / not merged; mergeable=true; mergeable_state=clean; rebaseable=true.
+- Base: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
+- Head: audit/qf-repo-001-postmerge-20261128 @ fad4a2dd3dca33b4059d6ea7ec2fb414e0428c92.
+- Compare: 6 commits ahead, 0 behind; 11 changed files; 384 additions / 60 deletions.
+- Tree: 7d08286a7105c8cecb6e2608ac8a0dc599a9c692; 147 blobs, 16 directories, 163 entries, truncated=false.
+- Changed scope is documentation/navigation/evidence only. No strategy source, runtime implementation, schema, validator or repository security setting is changed.
+- Fresh relative Markdown path scan on predecessor checkpoint 5a6cf5f1139ef701c4bf91f0cb2b9aad79c5d8a2: 95 Markdown files, 42 relative targets, 0 missing paths and 0 fetch errors. Anchors, HTML href/src and external URLs remain unchecked; later edits did not add relative Markdown links.
+- Decision Register advanced to v1.14.1; 47 rows, 47 unique IDs, 0 duplicates; 32 DECIDED, 13 SUPERSEDED, 2 APPROVED. QF-LOC-006 status standardized to SUPERSEDED.
+- PR #31 has 0 review submissions and 0 check runs/status contexts at latest read.
+- PR #31 has not been merged. main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; assistant/direct-development remains at 1a81f83ec12429cda774a885d576e1d970342d3d.
+- PR #1 and #2 remain OPEN to main and untouched.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 is BLOCKED / UNVERIFIED, with semantic/anchor/external URL audits still pending.
+
