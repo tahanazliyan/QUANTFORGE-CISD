@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.48.0
+- Version: 1.49.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
-> Historical-state rule: Sections 1–50 are dated historical checkpoints. Section 51 is the latest live repository, CI and acceptance checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–52 are dated historical checkpoints. Section 53 is the latest live repository, CI, URL-inventory and acceptance checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QF-ROOM-TRANSFER-2026-11-28 (the exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1721,3 +1721,37 @@ Next action: complete the governance/architecture cross-reference synchronizatio
 
 ### Next action
 Continue with a deterministic external-reference inventory: deduplicate the counted occurrences, classify active canonical dependencies separately from historical/retired references, then test priority URLs for reachability and record exact outcomes. Continue semantic/version/provenance review. All routine work remains directly on assistant/direct-development; do not create routine branches or PRs and do not modify main.
+
+## 53. 2026-11-28 — deduplicated external-reference inventory and reachability review
+
+### Exact-SHA offline inventory
+- Tested source commit: 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d on assistant/direct-development.
+- Commit Tree SHA: 259b93cb900ffd8fbdf8a43f9c98d593e3e33af8.
+- Recursive Tree: 173 entries; 153 blobs; 20 directories; 3,132,763 blob bytes; truncated=false.
+- The new standard-library tool tools/repository-quality/inventory_external_urls.py uses the same Markdown/HTML extraction functions as the repository Validator. It performs no network requests, strips URL fragments for resource-level deduplication, preserves path/query, and reports source files.
+- Exact inventory: 112 external HTTP(S) occurrences across 96 Markdown files; 80 unique resource URLs after fragment removal.
+- Push Check Run 46135392718 and existing PR #2 Check Run 46135396096 completed SUCCESS on exact SHA 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d.
+- Quality result: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON parsed; 19 unit tests passed.
+- The LOC-0 illustrative JSON manifest block was converted from an indented code sample to a fenced JSON block. This removed one false-positive URL occurrence from the prior 113 / 81 snapshot; no manifest meaning or runtime logic changed.
+
+### URL reachability and provenance findings
+- Official technical reference sample checked by browser: MQL5 reference pages for CopyRates, series, TimeCurrent, TimeGMT, MqlRates and SeriesInfoInteger; TradingView repainting documentation; Apache Flink time concepts; IANA time-zone database/releases; Python zoneinfo; W3C Verifiable Credentials v2.0; RFC 7515; RFC 3161; and two Federal Reserve model-risk pages. These pages were retrievable at this audit checkpoint. Their availability does not validate any QUANTFORGE implementation or strategy rule.
+- IANA release index identified 2026f (2026-10-27) as the latest listed tzdb release at the time checked. Treat this as a source checkpoint, not a hard-coded runtime version.
+- MQL5 articles, CMC Funded, FundedEnigma, FX SAM and DT Terminal pages were retrievable but are secondary educational sources; they are not normative authority for CISD strategy semantics.
+- Three arXiv pages, a Springer review, OpenClaw, Paperclip, Hermes and OpenBot references were retrievable as research/product pages. PMC returned a browser verification challenge; OpenClaw security documentation displayed a redirect page. These are research references, not selected Workbench dependencies.
+- The retired Local Agent Runtime document contains 14 unique URLs: 11 pages were retrievable (Docker, OpenHands and Ubuntu references); two Microsoft Learn pages displayed an authorization notice; one OpenHands SDK README path returned a browser DisabledError. The latter three remain AUTH_REQUIRED / FETCH_FAILED / UNVERIFIED, not confirmed dead links. The whole source document is HISTORICAL / SUPERSEDED.
+- Four historical Arena PR URLs point to tahanazliyan/QUANTFORGE-ARENA. The current GitHub connection returns 404 for that personal repository and PRs #6–#9, so their present status/content is UNVERIFIED / SOURCE NOT ACCESSIBLE. The accessible organization repository QUANTFORGETH/QUANTFORGE-ARENA has separate PRs #6–#9 which are currently OPEN; they are not substituted for the historical personal-repository references.
+- Canonical-repository PR references #3, #8, #9, #11, #13, #14, #16, #18, #20, #22, #24, #25, #26, #27, #30 and #31 were verified CLOSED / MERGED. PR #1 and #2 remain OPEN to main. Historical Action-run references checked against GitHub resolve to completed SUCCESS runs.
+
+### Acceptance interpretation
+- The offline inventory is complete and reproducible for the 96 Markdown files at the exact source SHA. It establishes 80 distinct resource URLs after fragment stripping; it does not establish that all 80 endpoints are reachable.
+- AC-005 remains PARTIAL PASS: local targets/anchors pass; selected external references were checked; the complete 80-resource reachability audit and the unavailable historical Arena source references remain unresolved.
+- AC-010 remains BLOCKED / UNVERIFIED. No repository security setting, plan, visibility or permission was changed.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Workbench and Arena ZIP importer remain NOT IMPLEMENTED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Next work
+1. Complete reachability review for the remaining unique URLs, prioritizing current canonical technical references and evidence URLs.
+2. Record redirects, authentication walls, retrieval errors and secondary/non-normative sources distinctly.
+3. Continue semantic/version/provenance and ownership-matrix second-pass review.
+4. Keep AC-010 BLOCKED / UNVERIFIED until valid evidence or explicit owner disposition exists.
+5. Continue directly on assistant/direct-development under QF-GOV-002; no routine branches/PRs; do not modify main or old PRs.

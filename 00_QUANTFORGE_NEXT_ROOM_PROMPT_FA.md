@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.13.0
+- Version: 1.14.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -101,3 +101,13 @@ Live-verified 2026-11-28:
 - main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. PR #1 and #2 remain OPEN / untouched / target main; PR #31 remains CLOSED / MERGED. Three branches remain; do not create routine task branches or PRs.
 - Repository Rulesets read returned 403 with the private-repository plan restriction; AC-010 remains BLOCKED / UNVERIFIED.
 - Immediate work: deduplicate/classify the external references, verify priority URL reachability, complete semantic/version/provenance second pass and update acceptance evidence. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+
+## 11. Latest URL-audit and repository-quality checkpoint — 2026-11-28
+
+- Latest tested integration SHA: 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d (parent e32d6bcd2570d9b5a1557cbfc75d4559d3e06d70).
+- Recursive Tree: 153 blobs, 20 directories, 173 entries, 3,132,763 bytes, truncated=false.
+- Push Run 46135392718 and existing PR #2 Run 46135396096 completed SUCCESS on that exact SHA. CI: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 19 tests PASS.
+- Offline external-resource inventory: 112 occurrences; 80 unique resource URLs after stripping fragments. The full URL/source mapping is printed in the repository-quality job log; this inventory step performs no network requests.
+- Selected technical external references were browser-checked. Four old personal Arena PR links remain UNVERIFIED / SOURCE NOT ACCESSIBLE; do not substitute same-number PRs from the organization Arena repository.
+- AC-005 remains PARTIAL PASS pending the remaining endpoint reachability review. AC-010 remains BLOCKED / UNVERIFIED. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+- Continue semantic/version/provenance review and finish the 80-resource reachability audit. Do not create routine branches or PRs; do not modify main or legacy PRs.

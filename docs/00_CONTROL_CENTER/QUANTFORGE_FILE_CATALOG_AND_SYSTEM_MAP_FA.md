@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.16.0
+- Version: 0.17.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Latest audited inventory checkpoint: `e5581770a62253d03e019168e4393f9afee85429`
+- Latest audited inventory checkpoint: `7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -1100,3 +1100,16 @@ This §14.9 supersedes §14.8 as the latest inventory snapshot. Earlier inventor
 - External HTTP(S) target count at this exact commit: 113 occurrences; not deduplicated and not fetched.
 
 This section records the continuity checkpoint commit. The File Catalog's current inventory snapshot is not a claim that the product runtime or Arena ZIP importer has been implemented.
+
+## 14.11 — Deduplicated URL inventory and current integration snapshot — 2026-11-28
+
+- Exact source commit: 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d.
+- Commit Tree SHA: 259b93cb900ffd8fbdf8a43f9c98d593e3e33af8.
+- Recursive Tree: 173 entries; 153 blobs/files; 20 directories; 3,132,763 blob bytes; truncated=false.
+- File types: 96 Markdown, 10 JSON, 31 Python, 11 PowerShell, 2 TXT, 1 YAML, 1 SVG and 1 .gitignore.
+- Branches: assistant/direct-development @ 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d; main @ 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; arena/mission-1-foundation @ bd3de8d379b81a5872c2315ef863c2641a031dd1.
+- PR #1 and #2 remain OPEN and target main; PR #31 is CLOSED / MERGED. No routine branch or PR was added.
+- New offline external URL inventory: 112 occurrences; 80 unique resource URLs after fragment removal. Source-file mapping is emitted in the repository-quality Action log; no URLs were fetched by this script.
+- Latest exact-SHA Check runs 46135392718 (push) and 46135396096 (existing PR #2) both SUCCESS; 19 tests passed.
+
+This section supersedes earlier current inventory checkpoints without rewriting the historical snapshots.

@@ -105,3 +105,32 @@ Local Markdown/HTML target existence, local Markdown anchor resolution, JSON syn
 - Both run logs: 96 Markdown; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 0 invalid JSON; 17 unit tests OK.
 - External HTTP(S) target occurrences: 113. This number is not a unique-URL count and no external target was fetched by CI.
 - Therefore local path/anchor and JSON syntax checks PASS at this exact commit. External URL reachability remains OPEN; JSON Schema semantics, product runtime, CISD strategy behavior, SAST, dependency vulnerabilities and trading authorization remain outside scope.
+
+## 10. Exact deduplicated external-reference inventory and sampled reachability — 2026-11-28
+
+### Reproducible inventory
+- Source commit: 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d on assistant/direct-development.
+- Inventory utility: tools/repository-quality/inventory_external_urls.py; uses the Validator's Markdown/HTML extractors; lowercases scheme/host, strips fragments, preserves path and query; groups source file paths.
+- External URL occurrences: 112.
+- Unique resource URLs after fragment removal: 80.
+- Markdown files: 96. CI has 17 local targets, 0 missing, 0 invalid anchors, 0 raw HTML href/src, 10 JSON parse, 19 unit tests PASS.
+- Push Check Run 46135392718 and existing PR #2 Check Run 46135396096 both completed SUCCESS on exact source SHA. The full 80-resource inventory and source map are in the Action logs. The script makes no network requests.
+- An illustrative indented JSON sample in LOC-0 was changed to a fenced JSON block so its embedded repository URL is treated as code, not as a link. This corrected one false-positive occurrence (113/81 → 112/80); the JSON example values and semantics were preserved.
+
+### Sampled reachability / classification
+| Group | Result | Interpretation |
+|---|---|---|
+| Current MQL5 documentation (7 pages), TradingView repainting, Apache Flink time concepts, IANA tzdb (2 pages), Python zoneinfo, W3C VC Data Model, RFC 7515, RFC 3161, Federal Reserve SR 26-2 and model-risk guidance | RETRIEVABLE | Official documentation/standards pages could be opened during this audit. Availability does not validate QUANTFORGE implementation semantics. |
+| MQL5 articles (3), CMC Funded, FundedEnigma (2), FX SAM, DT Terminal | RETRIEVABLE / SECONDARY | Educational references only; not normative CISD semantics. |
+| arXiv (3), Springer review, OpenClaw, Paperclip, Hermes, OpenBot | RETRIEVABLE / RESEARCH | Research/product references, not selected Workbench dependencies. |
+| PMC article | ACCESS CHALLENGE / UNVERIFIED | Browser returned a reCAPTCHA challenge; not classified as dead. |
+| OpenClaw security docs | REDIRECT / UNVERIFIED TARGET | Browser returned a redirect interstitial; final destination content was not verified. |
+| Historical Local Agent Runtime's 14 unique URLs | 11 RETRIEVABLE; 2 AUTHORIZATION NOTICE; 1 FETCH FAILED | Entire source document is HISTORICAL / SUPERSEDED. Microsoft Learn pages requested authorization; one SDK README returned DisabledError. These outcomes do not prove dead links. |
+| Historical personal Arena PR #6–#9 links | SOURCE NOT ACCESSIBLE / UNVERIFIED | Current GitHub connection returns 404 for tahanazliyan/QUANTFORGE-ARENA and those PRs. Do not substitute similarly numbered PRs from QUANTFORGETH/QUANTFORGE-ARENA; those are separate and currently OPEN. |
+| Canonical QUANTFORGE-CISD PR links | 16 CLOSED / MERGED; #1 and #2 OPEN | PR metadata verified. #1 and #2 remain unchanged and target main. |
+| Historical GitHub Actions run links | VERIFIED SUCCESS | Linked run IDs were resolved through GitHub Actions metadata. Current CI checkpoint is recorded above. |
+
+### Remaining limitations
+- All 80 resources have been enumerated and deduplicated, but only a prioritized subset has been browser-checked. Therefore AC-005 remains PARTIAL PASS, not COMPLETE.
+- Reachability is not semantic authority. Market-education pages and community articles must not override canonical QUANTFORGE Strategy Specification, requirements or approved decisions.
+- The personal Arena repository 404 is an access/not-found response from the current connector; it does not prove deletion. Preserve historical records and ask the Owner only if recovery of that source becomes necessary.

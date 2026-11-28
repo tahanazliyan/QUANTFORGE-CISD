@@ -74,13 +74,13 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 
 ## Latest live repository checkpoint — 2026-11-28
 
-- Latest continuity package commit: `35342e4dcf7ce2da29eba78646fe642695bd6ae1` on `assistant/direct-development`.
-- Recursive Tree for the continuity commit: 151 blobs, 20 directories, 171 entries, 3,117,280 bytes, `truncated=false`.
+- Latest exact-SHA audit checkpoint: `7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d` on `assistant/direct-development`.
+- Recursive Tree: 153 blobs, 20 directories, 173 entries, 3,132,763 bytes, `truncated=false`.
 - Branch refs: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`; exactly three refs. PR #1 and #2 remain OPEN to `main`; PR #31 is CLOSED / MERGED by fast-forward.
 - `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
 - Latest exact-SHA repository-quality Push Run [#46127940146](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127940146) and existing PR #2 Run [#46127944462](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127944462) both completed SUCCESS.
-- Current exact-SHA CI on commit 35342e4...: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 17 unit tests PASS. Push Run 46134639632 and PR Run 46134643782 both SUCCESS.
-- The Validator counted 113 external HTTP(S) occurrences at the continuity commit. This is not a deduplicated unique-URL count; CI did not fetch external URLs. Reachability audit remains open.
+- Current exact-SHA CI on commit 7185d5a...: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 19 unit tests PASS. Push Run 46135392718 and PR Run 46135396096 both SUCCESS.
+- Offline inventory counted 112 external HTTP(S) occurrences and 80 unique resource URLs after fragment removal. The inventory performs no network requests; endpoint reachability remains partially audited.
 - Branch protection / Rulesets server-side enforcement remains UNVERIFIED; the Rulesets API returned 403 because GitHub requires Pro or public visibility for this private repository. No security setting was changed.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - This section supersedes the older e20d0b2... repository-quality snapshot above; earlier content remains historical evidence.

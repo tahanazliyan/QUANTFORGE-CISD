@@ -155,3 +155,23 @@ QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No project implementation, strat
 - AC-010 remains BLOCKED / UNVERIFIED. Effective server-side Branch Protection/Rulesets behavior is not established by the current GitHub integration; no security settings were changed.
 
 QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Semantic/version/provenance second-pass review and external URL audit remain open. No Workbench, Arena ZIP importer, CISD Runtime, backtest or trading implementation is claimed.
+
+## 11. Deduplicated external-reference inventory and sampled reachability — 2026-11-28
+
+- Exact source checkpoint: 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d; Tree 259b93cb900ffd8fbdf8a43f9c98d593e3e33af8; 153 blobs, 20 directories, 173 entries, 3,132,763 bytes, truncated=false.
+- Added offline URL inventory tool and unit test. Push Run 46135392718 and existing PR #2 Run 46135396096 completed SUCCESS on the exact SHA.
+- Output: 96 Markdown files; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON parsed; 19 unit tests passed. External references: 112 occurrences / 80 unique resources after fragment removal.
+- The inventory step prints each resource and source file but performs no network access. The browser audit sampled official current technical references and historical/research links. External reachability is not complete across all 80 resource URLs.
+
+### Updated criterion disposition
+| ID | Current result | Evidence / limitation |
+|---|---|---|
+| AC-001 | VERIFIED AT LIVE TREE CHECKPOINT | Exact untruncated Tree at 7185d5a6...: 153 blobs, 20 directories, 173 entries, 3,132,763 bytes. |
+| AC-005 | PARTIAL PASS | Local targets and anchors PASS on exact SHA. Offline inventory identifies 80 unique external resources. Selected official technical URLs are retrievable; two Microsoft Learn pages require authorization, one OpenHands SDK README could not be fetched, PMC displayed a bot challenge, and four historical personal Arena PR links are not accessible through the current GitHub connection. Complete endpoint reachability remains open. |
+| AC-007 | PARTIAL PASS | Decision Register v1.14.3: 48 rows, 48 unique IDs, 0 duplicates; semantic/provenance second pass remains open. |
+| AC-010 | BLOCKED / UNVERIFIED | Rulesets API still returns 403 plan limitation. No branch protection, ruleset, permission, repository visibility or plan setting was changed. |
+| AC-011 | VERIFIED FOR CONTINUITY CHECKPOINT | Handoff, Log, Next-Room Prompt, Catalog, README and QF-REPO-001 evidence addenda are synchronized and read back for the 7185d5a... checkpoint in this package; full historical semantic review remains open. |
+| AC-012 | VERIFIED FOR AUDIT CLAIMS | Offline URL inventory utility and CI are implemented/tested; Workbench, Arena ZIP importer, full CISD runtime/backtest and trading remain NOT IMPLEMENTED / NOT VALIDATED. |
+| AC-013 | VERIFIED FOR TOOLING CHANGE CLASSIFICATION | Changes are confined to repository-quality inventory tooling/tests/workflow, LOC-0 illustrative Markdown formatting and continuity evidence. No MQL5, JSON Schema or strategy semantics changed. |
+
+QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No runtime, market/strategy correctness or trading authorization is claimed.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.12.0
+- Version: 1.13.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -221,3 +221,14 @@
 - Result: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 17 tests PASS; 113 external HTTP(S) occurrences counted but not deduplicated or fetched.
 - main remains unchanged; PR #1 and #2 remain OPEN to main; PR #31 remains CLOSED / MERGED; no new branch or PR was added.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 is BLOCKED / UNVERIFIED; external URL and semantic/provenance audits remain open.
+
+## 2026-11-28 — QF-REPO-001 external URL inventory and source audit
+
+- Added offline deduplication tool tools/repository-quality/inventory_external_urls.py, its unit test, and a GitHub Actions inventory step. No network request, secret, token, write permission or external package was added.
+- Exact tested source: 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d. Push Run 46135392718 and legacy PR #2 Run 46135396096 both SUCCESS.
+- Inventory result: 112 external URL occurrences; 80 unique resource URLs after fragments stripped; 96 Markdown files. Inventory runs offline and reports source paths.
+- Repository quality: 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 19 tests PASS.
+- Fenced the illustrative JSON snippet in LOC-0 to prevent a false-positive link in an indented code sample. No runtime or schema semantics changed.
+- URL audit sample: active MQL5, TradingView, Flink, IANA, Python, W3C, RFC and Federal Reserve references were retrievable. Secondary/historical sources were classified separately.
+- Historical Arena PR #6–#9 URLs to personal tahanazliyan/QUANTFORGE-ARENA are inaccessible through the current GitHub connection (404); the accessible organization repo's PR #6–#9 are separate and OPEN, so no substitution was made.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-005 remains PARTIAL, AC-010 remains BLOCKED / UNVERIFIED.
