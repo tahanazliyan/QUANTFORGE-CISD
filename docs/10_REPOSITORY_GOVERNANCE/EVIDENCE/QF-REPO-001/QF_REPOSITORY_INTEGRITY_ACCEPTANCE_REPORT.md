@@ -22,7 +22,7 @@
 | AC-011 | README and Handoff aligned | PARTIAL PASS | README, Next-Room Prompt and Handoff aligned; PR #30 and live head/base are recorded. Full second-pass semantic audit remains pending. |
 | AC-012 | Implementation/validation status truthful | VERIFIED FOR AUDIT CLAIMS | No Workbench implementation or tests claimed; project tests not run by this audit. |
 | AC-013 | Git diff within scope | PENDING | Requires final PR diff review. |
-| AC-014 | Commit and PR traceable | VERIFIED | PR #30 OPEN, unmerged; exact base/head SHAs, two commits and 29 changed files read back from GitHub. No reviews/checks. |
+| AC-014 | Commit and PR traceable | VERIFIED | PR #30 OPEN, unmerged; exact base/head SHAs, three commits and 29 changed files read back from GitHub. No reviews/checks. |
 
 ## 2. Stop conditions
 

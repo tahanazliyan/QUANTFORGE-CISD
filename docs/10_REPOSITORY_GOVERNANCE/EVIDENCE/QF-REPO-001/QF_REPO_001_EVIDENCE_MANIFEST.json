@@ -48,12 +48,12 @@
     },
     {
       "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md",
-      "git_blob_sha1": "2b4b97acbd4c7ce996dcfb7d970da05d55246569",
+      "git_blob_sha1": "28b0a75810aed349ba1b53120f1802ad0fc0f6f9",
       "role": "change_log"
     },
     {
       "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_INTEGRITY_ACCEPTANCE_REPORT.md",
-      "git_blob_sha1": "72153f64b5ac8f1499ac75f72470832160459e37",
+      "git_blob_sha1": "ba5c9011cf4d586fe9c51ff03dc3fecf35e6d199",
       "role": "acceptance"
     }
   ],
@@ -64,12 +64,13 @@
     "base_branch": "assistant/direct-development",
     "base_sha": "ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29",
     "head_branch": "audit/qf-repo-001-20261128",
-    "head_sha": "2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6",
+    "head_sha": "b3a5c86bd468618963d9ff8ff392d95b8d6bc01f",
     "changed_files": 29,
-    "commits": 2,
+    "commits": 3,
     "mergeable": true,
     "mergeable_state": "clean",
     "merged": false,
-    "last_verified_head_sha": "2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6"
+    "last_verified_head_sha": "b3a5c86bd468618963d9ff8ff392d95b8d6bc01f",
+    "note": "Snapshot of the latest live PR read before this manifest metadata refresh commit; re-fetch the live PR head after the refresh."
   }
 }

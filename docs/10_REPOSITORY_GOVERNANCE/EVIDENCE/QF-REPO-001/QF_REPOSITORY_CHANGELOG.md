@@ -47,9 +47,9 @@ All changes are documentation/evidence changes. No runtime implementation is inc
 - PR URL: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
 - State: OPEN / not merged.
 - Base: assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
-- Head: audit/qf-repo-001-20261128 @ 2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6.
-- Commits: 2; changed files: 29.
-- GitHub reports mergeable=true, mergeable_state=clean, rebaseable=true.
+- Head: audit/qf-repo-001-20261128 @ b3a5c86bd468618963d9ff8ff392d95b8d6bc01f (last verified before this metadata refresh).
+- Commits: 3; changed files: 29.
+- Latest GitHub read reports mergeable=true, mergeable_state=clean, rebaseable=true; this metadata refresh advances the PR head, so re-fetch before action.
 - Reviews/check runs: none.
 - Existing PR #1 and #2 were not changed.
 - No merge was attempted because effective branch-protection/ruleset enforcement is UNVERIFIED.
