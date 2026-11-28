@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.41.0
+- Version: 1.42.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
-> Historical-state rule: Sections 1–38 are dated historical checkpoints. Sections 39–40 describe the 2026-11-28 repository and architecture transition; the latest verified GitHub branch/PR state always supersedes any embedded SHA.
-- Current ChatGPT room: «QUANTFORGE — Local Agent Runtime and WSL storage preflight»
+> Historical-state rule: Sections 1–38 are dated historical checkpoints. Sections 39–46 record the 2026-11-28 repository and architecture transition and its post-merge continuation; the latest verified GitHub branch/PR state always supersedes any embedded SHA.
+- Current ChatGPT room: QUANTFORGE continuation — QF-REPO-001 post-merge synchronization (exact UI room title not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
