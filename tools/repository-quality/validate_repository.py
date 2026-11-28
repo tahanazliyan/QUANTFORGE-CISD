@@ -16,13 +16,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-FENCE_START = re.compile(r"^\\s{0,3}(`{3,}|~{3,})(.*)$")
-INLINE_CODE = re.compile(r"(?<!`)\`+[^\`\\n]*?\`+(?!`)")
+FENCE_START = re.compile(r"^\s{0,3}(\x60{3,}|~{3,})(.*)$")
+INLINE_CODE = re.compile(r"(?<!\x60)\x60+[^\x60\n]*?\x60+(?!\x60)")
 INLINE_LINK = re.compile(
-    r"!?" + r"\\[[^\\]]*\\]\\(\\s*(?:<([^>\\n]+)>|((?:\\\\.|[^\\s)])+))"
+    r"!?\[[^\]]*\]\(\s*(?:<([^>\n]+)>|((?:\\.|[^\s)])+))"
 )
 REFERENCE_LINK = re.compile(
-    r"^[ \\t]{0,3}\\[[^\\]]+\\]:[ \\t]*(?:<([^>\\n]+)>|([^\\s]+))",
+    r"^[ \t]{0,3}\[[^\]]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))",
     re.MULTILINE,
 )
 
@@ -73,7 +73,7 @@ def strip_code_regions(markdown: str) -> str:
 
         kept.append(INLINE_CODE.sub("", line))
 
-    return "\\n".join(kept)
+    return "\n".join(kept)
 
 
 def extract_markdown_destinations(markdown: str) -> list[str]:
@@ -89,7 +89,7 @@ def extract_markdown_destinations(markdown: str) -> list[str]:
 
     # Markdown backslash escapes are not part of a URL/path component.
     return [
-        re.sub(r"\\\\([\\\\\`*_{}\\[\\]()#+.!|>])", r"\\1", item).strip()
+        re.sub(r"\\([\\*_{}\[\]()#+.!|>])", r"\1", item).strip()
         for item in destinations
     ]
 

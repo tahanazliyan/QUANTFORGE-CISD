@@ -15,13 +15,15 @@ from validate_repository import (
 
 class MarkdownExtractionTests(unittest.TestCase):
     def test_extracts_inline_and_reference_links(self) -> None:
+        tick = chr(96)
+        fence = tick * 3
         markdown = (
-            "[inline](docs/spec.md)\\n"
-            "[reference][ref]\\n"
-            "[ref]: ../README.md\\n"
-            "`[inline code](not-a-link.md)`\\n"
-            "```markdown\\n[code fence](also-not-a-link.md)\\n```\\n"
-            "https://example.com/a.md\\n"
+            "[inline](docs/spec.md)\n"
+            "[reference][ref]\n"
+            "[ref]: ../README.md\n"
+            + tick + "[inline code](not-a-link.md)" + tick + "\n"
+            + fence + "markdown\n[code fence](also-not-a-link.md)\n" + fence + "\n"
+            + "https://example.com/a.md\n"
         )
         self.assertEqual(
             extract_markdown_destinations(markdown),
@@ -45,7 +47,7 @@ class RepositoryValidationTests(unittest.TestCase):
             (root / "docs" / "spec.md").write_text("# spec", encoding="utf-8")
             (root / "data.json").write_text(json.dumps({"ok": True}), encoding="utf-8")
             (root / "README.md").write_text(
-                "[spec](docs/spec.md)\\n[data](data.json)\\n", encoding="utf-8"
+                "[spec](docs/spec.md)\n[data](data.json)\n", encoding="utf-8"
             )
             result = validate_repository(root)
             self.assertEqual(result.markdown_files, 2)
