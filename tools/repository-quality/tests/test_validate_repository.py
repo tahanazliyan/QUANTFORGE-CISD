@@ -56,7 +56,7 @@ class MarkdownExtractionTests(unittest.TestCase):
         )
         self.assertEqual(
             extract_markdown_destinations(markdown),
-            ["docs/spec.md", "../README.md"],
+            ["docs/spec.md", "../README.md", "https://example.com/a.md"],
         )
 
     def test_ignores_anchor_only_and_external_targets_when_resolving(self) -> None:
