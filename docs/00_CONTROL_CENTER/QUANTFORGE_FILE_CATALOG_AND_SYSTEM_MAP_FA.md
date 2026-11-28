@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.12.0
+- Version: 0.13.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -962,6 +962,11 @@ The evidence package is a snapshot-specific audit record. It does not create add
 |---|---|---|
 | 0.7.0 | 2026-11-28 | Refresh the 131-file historical inventory to the 136-file live baseline and register Workbench/Arena governance ownership. |
 | 0.8.0 | 2026-11-28 | Add QF-REPO-001 evidence package and update inventory snapshot to 146 files / 16 directories / 162 entries. |
+| 0.9.0 | 2026-11-28 | Record PR #30 feature/base SHAs and the 146-file feature snapshot; this is a pre-merge delivery checkpoint. |
+| 0.10.0 | 2026-11-28 | Refresh the PR #30 inventory checkpoint to the third-commit head b3a5c86...; three commits at that historical read. |
+| 0.11.0 | 2026-11-28 | Refresh the PR #30 checkpoint to the four-commit head 9c4d1ad...; preserve the 146-file feature inventory. |
+| 0.12.0 | 2026-11-28 | Refresh the current integration inventory to PR #30 merge commit 1a81f83...; record 146 blobs, 16 directories, 162 entries, current file types and 29-branch cleanup outcome. |
+| 0.13.0 | 2026-11-28 | Repair version-history table structure and add the verified 147-file post-merge synchronization-branch snapshot. |
 
 
 ### 14.5 PR delivery state
@@ -979,14 +984,6 @@ QF-REPO-001 is delivered as PR #30:
 
 This is a time-stamped delivery snapshot, not an instruction to merge.
 
-
-| 0.9.0 | 2026-11-28 | Record PR #30, exact feature/base SHAs and 146-file feature snapshot; PR remains open and unmerged. |
-
-
-| 0.10.0 | 2026-11-28 | Refresh the QF-REPO-001 inventory/PR checkpoint to the third-commit head b3a5c86... and record three commits. |
-
-
-| 0.11.0 | 2026-11-28 | Refresh inventory and PR #30 checkpoint to the four-commit head 9c4d1ad...; preserve 146-file inventory. |
 
 ## 14.6 PR #30 post-merge inventory and branch governance — 2026-11-28
 
@@ -1026,4 +1023,13 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
 - The detailed post-merge evidence is in QF_REPO_001_POST_MERGE_VERIFICATION.md.
 
-| 0.12.0 | 2026-11-28 | Refresh the current integration inventory to PR #30 merge commit 1a81f83...; record 146 blobs, 16 directories, 162 entries, current file-type counts and 29-branch cleanup outcome. |
+## 14.7 Post-merge synchronization review-branch inventory — 2026-11-28
+
+- Branch: audit/qf-repo-001-postmerge-20261128.
+- Verified branch checkpoint: 9bfe6889b5c80d52c61289e598aa4beb1029082e.
+- Parent integration commit: 1a81f83ec12429cda774a885d576e1d970342d3d.
+- Recursive Tree SHA at this checkpoint: f31cfbec16901fa3a7b5f3552dc6ead89c8c9ff6.
+- Tree response: truncated=false; 163 entries; 147 blobs/files; 16 directory entries; 3,007,880 blob bytes.
+- File types: 95 Markdown, 10 JSON, 27 Python, 11 PowerShell, 2 TXT, 1 SVG and 1 .gitignore.
+- The one-file increase over the PR #30 merge snapshot is the new QF_REPO_001_POST_MERGE_VERIFICATION.md report. No runtime source, schema or validator file was added.
+- This is a review-branch snapshot, not yet the canonical integration inventory. Re-read integration HEAD and Tree after the follow-up PR is accepted.
