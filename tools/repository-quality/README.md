@@ -28,4 +28,4 @@ This baseline does not validate heading anchors, raw HTML `href` / `src` attribu
 
 ## GitHub Actions
 
-`.github/workflows/repository-quality.yml` runs the validator on pull requests targeting `assistant/direct-development` and on non-`main` branch pushes. The workflow uses a full commit SHA for `actions/checkout` and grants only `contents: read`.
+`.github/workflows/repository-quality.yml` runs the validator on pull requests targeting `assistant/direct-development` and on pushes to `assistant/direct-development`. This avoids a duplicate `push` run for feature-branch PR commits. The workflow uses a full commit SHA for `actions/checkout` and grants only `contents: read`.

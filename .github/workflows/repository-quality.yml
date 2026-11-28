@@ -10,8 +10,8 @@ on:
       - reopened
       - ready_for_review
   push:
-    branches-ignore:
-      - main
+    branches:
+      - assistant/direct-development
 
 permissions:
   contents: read
