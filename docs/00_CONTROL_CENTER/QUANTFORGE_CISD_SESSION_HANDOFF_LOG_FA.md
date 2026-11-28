@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -151,4 +151,14 @@
 - Decision Register v1.14.1: 47 unique IDs, no duplicates; QF-LOC-006 standardized as SUPERSEDED.
 - PR #31 reviews/check runs/status contexts: none at latest read. No merge performed.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.
+
+### 2026-11-28 — PR #31 latest pre-handoff-refresh verification
+
+- Last live PR #31 read before this log refresh: OPEN / unmerged; mergeable=true / clean; rebaseable=true.
+- Base: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
+- Head: audit/qf-repo-001-postmerge-20261128 @ 7739a07174291d96d79a4857b86520b87591507d.
+- 7 commits ahead / 0 behind; 11 changed files; 435 additions / 60 deletions.
+- Tree: 9237b4b8f5133678eb6c65e4ea8247923e914f73; 147 blobs, 16 directories, 163 entries, truncated=false.
+- Reviews: 0; check runs: 0; status contexts: 0. No merge performed.
+- This log update advances the PR head again. Re-read live refs before any Git operation.
 

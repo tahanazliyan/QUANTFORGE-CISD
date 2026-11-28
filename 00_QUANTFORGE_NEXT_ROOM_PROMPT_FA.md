@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.6.0
+- Version: 1.7.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -73,8 +73,10 @@ Live-verified 2026-11-28:
 - PR #30 merge Tree: 146 blobs, 16 directories, 162 entries, truncated=false.
 - Controlled cleanup removed 29 obsolete branch refs. The retained long-lived refs are assistant/direct-development, main and arena/mission-1-foundation.
 - Temporary documentation review branch: audit/qf-repo-001-postmerge-20261128.
-- PR #31: OPEN / unmerged, targeting assistant/direct-development. Base SHA 1a81f83ec12429cda774a885d576e1d970342d3d; head SHA fad4a2dd3dca33b4059d6ea7ec2fb414e0428c92; 6 commits ahead; 11 changed files; 384 additions / 60 deletions; mergeable=true / clean at latest read. No reviews or check runs.
+- PR #31: OPEN / unmerged, targeting assistant/direct-development. Base SHA 1a81f83ec12429cda774a885d576e1d970342d3d; last verified head before this prompt refresh fad4a2dd3dca33b4059d6ea7ec2fb414e0428c92; 6 commits ahead; 11 changed files; 384 additions / 60 deletions; mergeable=true / clean at that read. No reviews or check runs.
 - Current PR #31 Tree: 147 blobs, 16 directories, 163 entries, truncated=false.
+- Latest separate PR #31 read before this prompt refresh: head 7739a07174291d96d79a4857b86520b87591507d; 7 commits ahead; 11 changed files; 435 additions / 60 deletions; Tree 9237b4b8f5133678eb6c65e4ea8247923e914f73; mergeable=true / clean; no reviews or check runs.
+- This prompt revision itself advances the PR branch. The recorded SHA is a pre-refresh checkpoint; always fetch the live PR head before any action.
 - PR #1 remains OPEN from arena/mission-1-foundation to main. PR #2 remains OPEN from assistant/direct-development to main. Do not change, close, retarget or merge either without a separate decision.
 - Branch-protection/ruleset enforcement remains UNVERIFIED because the GitHub API returned 403. Do not equate protected=false with absence of applicable rulesets.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.40.0
+- Version: 1.41.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1543,4 +1543,18 @@ The SHA values in §41 are the last verified PR checkpoint before the Handoff/co
 - PR #31 has not been merged. main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; assistant/direct-development remains at 1a81f83ec12429cda774a885d576e1d970342d3d.
 - PR #1 and #2 remain OPEN to main and untouched.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 is BLOCKED / UNVERIFIED, with semantic/anchor/external URL audits still pending.
+
+## 46. 2026-11-28 — PR #31 latest pre-handoff-refresh checkpoint
+
+- Last live PR #31 read before this Handoff/Prompt/Report refresh: OPEN / unmerged; mergeable=true; mergeable_state=clean; rebaseable=true.
+- PR #31: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/31.
+- Base: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
+- Head branch: audit/qf-repo-001-postmerge-20261128.
+- Last verified head before this refresh: 7739a07174291d96d79a4857b86520b87591507d.
+- At that read: 7 commits ahead, 0 behind; 11 changed files; 435 additions / 60 deletions.
+- Tree SHA: 9237b4b8f5133678eb6c65e4ea8247923e914f73; 147 blobs, 16 directories, 163 entries, truncated=false.
+- Review submissions: 0. Check runs: 0. Commit status contexts: 0 (aggregate pending).
+- This Handoff/Prompt/Report refresh creates another commit on the PR head. Treat the SHA above as a historical pre-refresh checkpoint and always read the live PR/branch ref before action.
+- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; assistant/direct-development remains 1a81f83ec12429cda774a885d576e1d970342d3d.
+- PR #1 and #2 remain OPEN and untouched.
 
