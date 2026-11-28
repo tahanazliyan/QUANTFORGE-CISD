@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.43.0
+- Version: 1.44.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1573,3 +1573,37 @@ The SHA values in §41 are the last verified PR checkpoint before the Handoff/co
 - CI is not a Review. PR #31 has 0 GitHub review submissions and no requested reviewer at the latest read. The connected identity is the PR author; no synthetic/self-approval was submitted. A trusted separate reviewer identity is still needed for a genuine independent GitHub approval.
 - Branch-protection/ruleset enforcement remains UNVERIFIED due API 403. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
 
+## 48. 2026-11-28 — QF-GOV-002 adoption and direct integration branch workflow
+
+### Owner decision
+- Taha explicitly approved the default routine delivery model: Alice works directly on assistant/direct-development; no routine task/feature/mission/audit branches and no routine PRs to the integration branch.
+- QF-GOV-002 is recorded in the Decision Register and Development & Validation Governance §17.
+- QF-GOV-001 is narrowed to explicitly authorized exceptional PRs, including a release PR to main. It does not govern ordinary day-to-day changes.
+- main remains owner-controlled. A PR to main requires Taha's explicit release-candidate authorization, a green repository-quality Check for the exact candidate SHA and owner release approval before merge.
+
+### PR #31 direct integration
+- PR #31: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/31.
+- The pre-existing post-merge evidence package was promoted by a normal fast-forward ref update, not by force push and not by a two-parent merge commit.
+- Expected base before update: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
+- Fast-forward target: 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- GitHub reports PR #31 CLOSED / MERGED at 2026-11-28T07:44:20Z; merge_commit_sha equals the fast-forwarded head SHA.
+- No GitHub Review was submitted (0 reviews); this followed the newly owner-approved direct-integration policy. No synthetic Alice identity or self-approval was used.
+- Push-triggered repository-quality Check Run #46122574278 completed SUCCESS on the exact integration SHA 19c128093c2128a74eea2ac8dd11b8cf4c755104: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46122574278.
+- The former temporary branch audit/qf-repo-001-postmerge-20261128 no longer exists after GitHub marked the PR merged and removed the source branch.
+
+### Live state after direct integration
+- assistant/direct-development: 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- main: unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- Retained branch names: assistant/direct-development, main and arena/mission-1-foundation. The latter is historical, not the active development branch.
+- PR #1 and PR #2 remain OPEN / untouched; both target main.
+- Branch-protection endpoint: 403 Resource not accessible by integration. Rulesets endpoint: 403 plan limitation. Effective server-side required-review/status-check enforcement remains UNVERIFIED; the operational QF-GOV-002 controls are active.
+- No repository permissions, branch-protection rules, rulesets, secrets, repository visibility, strategy logic, MT5 behavior or trading authorization changed.
+
+### Remaining project status
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+- AC-010 remains BLOCKED / UNVERIFIED. Full semantic/version/provenance, Markdown anchor, HTML href/src and external URL audits remain outstanding.
+- Workbench application and Arena ZIP importer remain NOT IMPLEMENTED.
+- MT5 initial integration remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Next action
+Continue QF-REPO-001's remaining acceptance audits directly on assistant/direct-development under QF-GOV-002. Do not create another routine branch or PR. Inspect the push Check Run on each new integration commit. Do not modify main or merge the legacy PRs without Taha's explicit release authorization.

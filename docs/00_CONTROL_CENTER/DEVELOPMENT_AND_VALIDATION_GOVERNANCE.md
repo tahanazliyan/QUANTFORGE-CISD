@@ -1,14 +1,15 @@
-> CURRENT WORKFLOW NOTICE (2026-11-28): This governance document is updated for QUANTFORGE Workbench and Arena Workspace ZIP exchange. Any older Arena personal-fork, GitHub Agent identity, or cross-fork PR instruction in this document is superseded by §16 and the Arena Offline Workspace & Artifact Exchange Protocol. This document does not authorize direct pushes or unreviewed promotion.
+> CURRENT WORKFLOW NOTICE (2026-11-28): QF-GOV-002 is the active routine-delivery rule. Normal engineering and documentation changes are made directly on assistant/direct-development; routine task branches and PRs are not created. main remains the owner-controlled release baseline. Arena ZIPs remain untrusted and must pass quarantine, integrity, scope and Alice technical review before direct integration. See §§16–17.
 
 # QUANTFORGE-CISD — Direct Development & Independent Validation Governance
 
 **Status:** ACTIVE PROJECT GOVERNANCE  
 **Development branch:** assistant/direct-development  
-**Repository default branch:** main (not the routine PR target)  
+**Repository default branch:** main (owner-controlled release baseline)  
+**Routine delivery:** direct commits to assistant/direct-development; no task branch or routine PR  
 **Technical decision authority:** Alice (CTO / Chief Architect, delegated by the project owner)  
 **Product, capital and release authority:** Project owner  
 **Architecture and technical review lead:** Alice; Arena Workspace is a ZIP-producing engineering/research producer  
-**Independent review:** Alice reviews Arena ZIP-derived PRs; Arena does not review or approve its own work  
+**Technical review:** Alice performs internal pre-commit review and adversarial validation; no separately authenticated GitHub Review is claimed  
 **Scope:** Project workflow and quality controls
 
 ## 1. Operating decision
@@ -25,14 +26,14 @@ This decision does not authorize merge to main, live trading, broker access, or 
 - Reconcile available project sources and preserve provenance.
 - Maintain the master specification, decision register, requirements, schemas, and roadmap.
 - Research, select, decide and document technical and strategy-design baselines under the delegated authority policy; defer only when evidence or prerequisites are genuinely insufficient.
-- Implement project files incrementally on a dedicated working branch.
+- Implement routine project files directly on assistant/direct-development. Do not create a dedicated Git branch for each task or package.
 - Create unit, integration, replay, and regression test assets where feasible.
 - Inspect diffs and run available static/structural validation.
 - Report limitations honestly, including tests that require the user's MT5 terminal, broker environment, or external data.
 - Never claim a test or compilation succeeded unless its output was actually observed.
 
 ### Project owner
-- Owns product objectives, financial risk appetite, capital allocation, live deployment authorization, and release/merge-to-main authority. Routine technical PR lifecycle management on approved development/integration branches is delegated to Alice under QF-GOV-001.
+- Owns product objectives, financial risk appetite, capital allocation, live deployment authorization, and release/merge-to-main authority. Routine technical implementation and direct integration on assistant/direct-development are delegated to Alice under QF-GOV-002; QF-GOV-001 applies only to exceptional PRs explicitly authorized by Taha.
 - Supplies missing primary source artifacts or environment-specific broker details when required.
 - Explicitly authorizes any live-trading activation and other consequential account operations.
 
@@ -43,33 +44,37 @@ Arena Workspace receives a scoped mission and sanitized input files, produces re
 - Receives a written mission brief with exact scope, input allowlist, acceptance criteria, test/evidence requirements and stop conditions.
 - May research, implement, test and document bounded work packages and return the complete package as ZIP.
 - Must report findings with file paths, line references, severity, reproducible rationale, exact source commit and test evidence.
-- Workbench performs quarantine, validation, extraction and isolated feature-branch staging only after operator authorization.
-- Alice independently reviews the GitHub PR and may request changes or reject the package; Arena has no review or approval authority.
+- Workbench performs quarantine, manifest/hash/path validation and safe extraction outside the tracked Canonical working tree. Only accepted files are staged on assistant/direct-development after Alice's technical review.
+- Alice reviews the package contents and complete proposed diff before committing; this is an internal technical review, not a separately authenticated GitHub Review. Arena has no review, approval or promotion authority.
 
 ## 3. Development and validation separation
 
-Development and review are separate workflow stages even when Alice performs both:
-1. Author changes.
-2. Inspect the complete diff.
-3. Run available automated validation.
-4. Perform a separate adversarial review pass.
-5. Record unresolved risks and limitations.
-6. Request independent review for high-impact changes where useful.
-7. Keep main unchanged until explicit project-owner release authorization; technical decisions on the development branch are governed by the delegated authority policy.
+Routine integration does not use a Pull Request or a second Git branch. Alice performs a distinct internal technical review before a change is committed to assistant/direct-development.
 
-Self-review is not represented as independent third-party approval.
+1. Define a bounded work package, acceptance criteria, affected requirements and validation scope.
+2. Implement related changes directly on assistant/direct-development; keep temporary experiments and untrusted package contents outside the tracked repository until accepted.
+3. Inspect the complete diff, changed-file inventory, scope, security boundaries and rollback impact.
+4. Run available local/static/schema/unit validation before committing; record unavailable environment-dependent tests as BLOCKED / NOT_EXECUTED.
+5. Perform a separate adversarial review pass and resolve material findings before commit.
+6. Create one coherent aggregate commit on assistant/direct-development. Do not create a task branch or routine PR.
+7. Verify the commit and branch HEAD, then inspect the repository-quality GitHub Actions Check Run triggered by the push. A failed Check must be corrected before that commit is considered a validated checkpoint.
+8. Keep main unchanged unless Taha explicitly authorizes a release candidate.
+
+Alice's internal technical review is not represented as an independent GitHub Approval. CI is a separate automated signal and is not a substitute for technical review. A passing Check does not approve strategy semantics, risk, release or trading authorization.
 
 ## 4. Repository workflow
 
-- Use assistant/direct-development for direct project development.
-- Preserve main as the protected release baseline.
+- assistant/direct-development is the single active routine development and integration branch.
+- All normal implementation, documentation, tests, tooling and accepted Arena package changes are committed directly to assistant/direct-development.
+- Do not create task, feature, audit, review-package or per-mission Git branches for routine work. Do not open PRs targeting assistant/direct-development for routine changes.
 - Group related changes into one coherent commit at the next local-validation checkpoint; avoid micro-commits while a bounded package is still being developed. Do not combine unrelated workstreams.
-- Never overwrite an existing file without fetching its current content and blob SHA first.
-- Never run concurrent writes to the same file.
-- Use feature branches and Pull Requests for bounded technical changes to approved integration branches.
-- Alice may merge eligible technical PRs after independent review within delegated scope, without a routine owner click.
-- Merge to main, production release and deployment remain owner-controlled unless separately and explicitly delegated.
-- The existing arena/mission-1-foundation branch is retained as the historical handoff branch; it is not the active development branch.
+- Never overwrite an existing file without fetching its current content and blob SHA first. Never run concurrent writes to the same file.
+- Use an expected-HEAD check and a normal fast-forward update. Never force-push or rewrite branch history.
+- The repository-quality workflow runs on every push to assistant/direct-development. Its result is post-commit evidence for the exact pushed SHA; failures must be corrected before that commit is considered a validated checkpoint.
+- main is the owner-controlled release baseline. A PR to main is created only after Taha explicitly authorizes a release candidate. Before any merge to main, Alice must verify the exact candidate SHA, a successful repository-quality Check and the owner's explicit release approval.
+- A separate temporary Git branch is an exception, not the default. It requires Taha's explicit approval and a documented reason such as a destructive/high-risk experiment or external contribution. Delete the temporary branch after the bounded purpose ends; never turn it into a long-lived task branch.
+- The retained arena/mission-1-foundation branch is historical and is not the active development branch.
+- No direct push to main, no merge to main without explicit owner approval, and no deployment/live authorization is implied by an integration commit.
 
 ## 5. Delivery sequence
 
@@ -98,9 +103,11 @@ Self-review is not represented as independent third-party approval.
 - Record every test as PLANNED, EXECUTED, PASSED, FAILED, or BLOCKED with evidence.
 
 ### Phase E — Controlled release
-- Review security, recovery, reconciliation, risk, execution, and operational gates.
-- Submit a Pull Request.
-- Keep live trading disabled until all required gates and explicit owner authorization are satisfied.
+- Review security, recovery, reconciliation, risk, execution and operational gates.
+- Prepare a release candidate from the verified assistant/direct-development HEAD.
+- Create a PR to main only after Taha explicitly authorizes the release candidate.
+- Verify that the exact candidate SHA has a successful repository-quality Check and obtain the owner's explicit release approval before changing main.
+- Keep live trading disabled until all required gates and separate explicit owner authorization are satisfied.
 
 ## 6. Environment and capability boundaries
 
@@ -135,7 +142,7 @@ Critical risk, order lifecycle, position reconciliation, and financial arithmeti
 
 **Rationale:** Reduces handoff overhead, preserves continuity across the accumulated CISD design work, and enables incremental repository changes under a single coherent architecture process.
 
-**Current control:** Arena may execute substantial bounded engineering/research missions under a written brief; Alice independently reviews its output. Arena may not approve itself or promote directly to canonical.
+**Current control:** Arena may execute substantial bounded engineering/research missions under a written brief. Alice reviews the returned ZIP, validates scope and evidence, performs pre-commit technical review and directly integrates accepted allowlisted files on assistant/direct-development under QF-GOV-002. Arena may not approve itself or promote directly to canonical.
 
 **Safety constraint:** Alice's delegated technical merge authority applies only within approved scope and existing GitHub controls; it never authorizes live deployment, capital exposure, broker access, or merge to main.
 
@@ -273,40 +280,43 @@ The owner approved the three-role company model and the use of Arena for substan
 Canonical operating model: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
 
 
-## 12. Delegated technical PR lifecycle management — QF-GOV-001 (owner-approved 2026-11-25)
+## 12. Exceptional technical PR lifecycle — QF-GOV-001 (owner-approved 2026-11-25)
 
-Taha delegates to Alice end-to-end technical pull-request lifecycle management for changes that remain within an owner-approved architecture, documented decision, and bounded mission scope. This delegation includes independently inspecting the current diff and changed files; reviewing correctness, security, scope, tests and acceptance evidence; requesting corrections or closing/rejecting unsuitable proposals; merging eligible PRs using an allowed GitHub merge method; and verifying the resulting target-branch HEAD and canonical handoff synchronization.
+QF-GOV-001 remains applicable only when Taha explicitly authorizes an exceptional PR workflow, such as a release PR to main or a bounded isolated contribution. It does not govern routine work on assistant/direct-development and does not require routine PRs or GitHub Reviews.
 
-Alice must not request a routine owner click for an otherwise eligible technical PR. This delegation does not permit bypassing branch protection, required checks or review rules; self-approval; merging when evidence is insufficient or scope is unclear; force-push or destructive history rewrite; exposing secrets; or weakening security controls.
+For an explicitly authorized PR, Alice may inspect the complete diff, request changes, reject unsuitable work, use a permitted merge method and verify the resulting target HEAD. No self-approval, policy bypass, force-push or merge to main without explicit owner release approval is permitted.
 
-Explicit owner decision remains required before: changing normative strategy semantics or risk rules; authorizing live trading, broker/account access or financial actions; expanding permissions or weakening security boundaries; changing product/capital commitments; merging to `main` or releasing/deploying to production where not already explicitly delegated; or taking any consequential action outside the approved technical scope.
-
-If GitHub permissions, rulesets, required approvals/checks, merge conflicts, or tool limitations prevent Alice from completing the merge, Alice must report the exact blocker and the minimum owner action required. A successful merge claim requires GitHub confirmation and verification of the resulting target branch HEAD. A handoff claim requires the canonical Handoff update itself to be committed and its resulting branch HEAD verified.
+The default direct-integration workflow is QF-GOV-002 in §17.
 
 
-## 15. Alice delegated technical PR lifecycle — QF-GOV-001 (owner-approved 2026-11-25)
+## 15. Alice delegated technical PR lifecycle — QF-GOV-001
 
-This section controls eligible technical PRs and supersedes conflicting historical wording in §§1–9 and the former proposal language in §8.
+**Narrowed effective 2026-11-28:** this section applies only to exceptional PRs explicitly authorized by Taha, including release PRs to main or a bounded isolated contribution. It does not require PRs for routine work on assistant/direct-development. QF-GOV-002 in §17 is the controlling routine-delivery policy.
 
-- Alice inspects the live PR, complete diff, changed files, requirements traceability, security, tests, acceptance evidence and mergeability.
-- Alice requests changes or rejects/closes a PR when findings are unresolved, scope is unclear or evidence is insufficient.
-- When all gates pass, Alice merges directly using a repository-permitted method and expected PR head SHA; no routine owner click is requested.
-- Alice verifies merged PR metadata and target branch ref, then synchronizes canonical Handoff and related records.
-- No branch protection, required review/check, ruleset, permission boundary or security control may be bypassed.
-- No force push, destructive history rewrite, self-approval, secret publication or Arena self-approval.
-- Delegation covers approved technical integration branches and the Arena arena-staging route. It excludes main, production release, deployment and all owner-reserved boundaries.
-- Owner decision remains required for strategy semantics/risk rules, live trading, broker/account access, financial actions, permission expansion/security weakening, and material product/capital decisions.
-- If GitHub or a policy gate blocks merge, report the exact blocker and minimum required owner action.
+For an explicitly authorized exceptional PR, Alice inspects the exact diff, changed files, security, acceptance evidence and checks; requests changes or rejects unsuitable work; and manages the permitted PR lifecycle. Alice never self-approves, bypasses required checks or branch protections, force-pushes, or merges to main without explicit owner release authorization. No routine owner click is needed for ordinary integration because it does not use a PR.
 
-Canonical authority: QF-GOV-001 in QUANTFORGE_DECISION_REGISTER_FA.md and Current Session Handoff §17.
+## 16. Arena Workspace ZIP delivery — revised 2026-11-28
 
+The former Arena dedicated GitHub identity / personal fork / cross-fork PR route is superseded. Arena Workspace receives scoped inputs and returns a structured ZIP. Workbench quarantines the package outside the tracked repository, validates the manifest, source commit, hashes, paths, file sizes and allowed operations, then safely extracts it into a clean staging workspace.
 
-## 16. Arena Workspace ZIP delivery — effective 2026-11-28
+Alice reviews the package, tests and complete proposed diff before any canonical write. Once accepted and within the approved mission scope, allowlisted files are applied directly to assistant/direct-development and committed as part of a coherent validation package. No feature branch, review-package branch or PR to assistant/direct-development is created for routine Arena delivery.
 
-The former Arena dedicated GitHub identity / personal fork / cross-fork PR route is superseded for the current execution model. Arena Workspace receives scoped inputs and returns a structured ZIP. Workbench quarantines and validates the package, checks source commit and hashes, extracts into a clean quarantine directory, and stages allowlisted files on an isolated feature branch.
-
-The feature branch is created from the verified assistant/direct-development HEAD. Candidate files may be placed under a review-package path on that feature branch so Alice can inspect them in GitHub. After review, approved files are promoted to canonical paths and the PR is updated. The PR target is assistant/direct-development, never main. No direct push to the integration branch, force push, blind overwrite or auto-execution is allowed.
-
-Arena has no GitHub write credential, approval, merge or promotion authority. Taha authorizes package intake/staging; Alice reviews technical scope and correctness. Effective branch protection/rulesets must be known before merge. If GitHub controls remain UNVERIFIED, merge is BLOCKED.
+Arena has no GitHub write credential, approval, merge or promotion authority. Taha authorizes mission scope and sensitive input sharing; Alice owns technical acceptance and direct integration within delegated scope. A temporary Git branch may be used only with Taha's explicit approval for a documented high-risk isolation need. No direct push or merge to main is permitted by this section.
 
 The canonical ZIP, manifest, quarantine and extraction rules are owned by QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md. Workbench capabilities and boundaries are owned by QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md.
+
+## 17. Direct integration workflow and branch minimization — QF-GOV-002
+
+**Status:** DECIDED / ACTIVE — owner-approved 2026-11-28.
+
+1. assistant/direct-development is the sole routine development and integration branch.
+2. Alice works directly on that branch for ordinary implementation, documentation, tests, maintenance and accepted Arena ZIP deliveries.
+3. No routine task/feature/mission/audit/review-package branch is created, and no routine PR is opened to assistant/direct-development.
+4. Work is accumulated into coherent, bounded validation packages and committed with normal fast-forward history. No force-push or history rewrite.
+5. The repository-quality workflow runs on push to assistant/direct-development. The Check Run must be inspected for the exact SHA; a failed Check is not a validated checkpoint and must be fixed before release promotion.
+6. Alice performs pre-commit technical review and adversarial checks. This internal review is not represented as an independent GitHub Review.
+7. main remains the owner-controlled release baseline. A PR to main is created only after Taha explicitly authorizes a release candidate. The exact candidate SHA must have a successful repository-quality Check, and Taha must explicitly approve the release before merge.
+8. GitHub server-side enforcement of required approvals/status checks remains UNVERIFIED until repository settings can be inspected with sufficient permission. The operational policy remains mandatory even when GitHub cannot enforce it technically.
+9. Any exceptional temporary branch requires Taha's explicit approval, a written reason, a defined cleanup point and removal after use. It must not become a permanent task branch.
+
+This policy supersedes conflicting routine feature-branch/PR instructions in earlier documents. QF-GOV-001 is narrowed to explicitly authorized exceptional PRs only. QF-GOV-002 does not authorize changes to owner-reserved product, strategy-risk, capital, account, broker, Demo, LIVE, security or production-release boundaries.

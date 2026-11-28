@@ -233,3 +233,19 @@ The workflow-trigger policy was narrowed after observing duplicate push + pull_r
 - LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
 
 This report records repository state and evidence. It does not authorize Workbench implementation, Arena mission execution, broker access or trading operations.
+
+## 13. 2026-11-28 — Direct fast-forward integration and QF-GOV-002
+
+- Owner approval: Taha approved direct routine integration on assistant/direct-development and rejected routine task branches/PRs. The canonical policy is QF-GOV-002 in Development & Validation Governance §17.
+- PR #31 was integrated by a normal fast-forward update of assistant/direct-development from 1a81f83ec12429cda774a885d576e1d970342d3d to 19c128093c2128a74eea2ac8dd11b8cf4c755104. No force update was used.
+- GitHub reports PR #31 CLOSED / MERGED at 2026-11-28T07:44:20Z; merge_commit_sha equals the fast-forwarded head SHA.
+- PR #31 had 0 GitHub Review submissions. This was consistent with the newly owner-approved direct-integration path; no self-approval or synthetic reviewer identity was used.
+- The repository-quality push Check Run completed SUCCESS on the exact integration SHA: run 46122574278, job 140910074514. Link: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46122574278.
+- The repository-quality workflow's active triggers are push to assistant/direct-development and pull_request targeting main. Routine integration no longer creates pull_request events; the main-target trigger is reserved for owner-authorized release PRs.
+- main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- The source branch audit/qf-repo-001-postmerge-20261128 was automatically removed after GitHub marked PR #31 merged. The remaining branch refs are assistant/direct-development, main and historical arena/mission-1-foundation.
+- PR #1 and #2 remain OPEN and untouched. No release to main is authorized.
+- Branch-protection read still returns 403 Resource not accessible by integration and repository Rulesets read returns 403 plan limitation. Effective server-side enforcement remains UNVERIFIED; no security setting was changed.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. This delivery does not close AC-010 or the remaining semantic/link audits.
+
+The historical state in §§9–12 above is preserved as an audit trail. This section is the current lifecycle addendum.

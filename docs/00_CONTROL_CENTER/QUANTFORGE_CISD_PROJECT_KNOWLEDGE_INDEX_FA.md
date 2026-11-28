@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.1.0
+- Version: 3.2.0
 - Status: ACTIVE
 - Updated: 2026-11-28
 - Branch: `assistant/direct-development`
@@ -11,6 +11,14 @@
 این سند نقشه راه‌یابی به دانش پایدار پروژه است. هدف آن این نیست که محتوای اسناد دیگر را دوباره بنویسد؛ هدف این است که مشخص کند هر نوع اطلاعات کجا ثبت می‌شود، کدام سند مرجع است و هنگام انتقال بین اتاق‌های ChatGPT چگونه از گم‌شدن یا تکرار اطلاعات جلوگیری می‌شود.
 
 **قاعده پایه:** GitHub منبع حقیقت پایدار پروژه است؛ اتاق‌های گفتگو فقط محیط‌های موقت پژوهش و اجرا هستند.
+
+### 1.1. قاعده جاری توسعه و شاخه‌ها — QF-GOV-002
+
+- تنها شاخه توسعه روزمره `assistant/direct-development` است؛ تغییرات عادی مستقیماً روی همین شاخه Commit می‌شوند.
+- برای کارهای عادی task/feature/mission/audit branch یا PR به شاخه توسعه ایجاد نمی‌شود.
+- بررسی فنی Alice پیش از Commit انجام می‌شود و GitHub Actions پس از Push روی SHA دقیق Check می‌گیرد.
+- `main` شاخه انتشار تحت اختیار مالک است؛ PR به آن فقط پس از اجازه صریح Taha برای release candidate ایجاد می‌شود.
+- مرجع canonical: Development & Validation Governance §17، Company Operating Model §12 و Decision Register شناسه QF-GOV-002.
 
 ## 2. سلسله‌مراتب اعتبار
 
@@ -42,7 +50,7 @@
 | فهرست جامع فایل‌ها، خانواده‌ها، مالکیت مسیرها و نقشه وابستگی سیستم | `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | inventory و نقشه سیستم؛ statusها و فایل‌های آینده را از فایل‌های واقعاً موجود جدا می‌کند و جایگزین اسناد canonical دامنه‌ای نیست |
 | نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
-| پرامپت انتقال اتاق جدید | `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | دستور شروع اتاق بعدی، نقش Arena-first، وضعیت تاریخی مأموریت‌ها و گام‌های بازیابی؛ وضعیت زنده باید دوباره از GitHub تأیید شود |
+| پرامپت انتقال اتاق جدید | `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | دستور شروع اتاق بعدی، QF-GOV-002 direct-integration و Arena ZIP intake؛ وضعیت زنده باید دوباره از GitHub تأیید شود |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
 | مدل عملیاتی شرکت، Workbench و Arena Exchange | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال نقش‌ها، اختیارات، Workbench و گردش‌کار ZIP؛ Local Control Center صرفاً زیرسیستم/تاریخی است |

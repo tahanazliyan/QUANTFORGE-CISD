@@ -1,7 +1,7 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
 - Last updated: 2026-11-28
@@ -181,9 +181,9 @@ Raw sensitive data is not copied into the manifest. A hash does not make sensiti
 
 Arena Workspace is a scoped engineering/research producer. It receives sanitized, mission-scoped inputs and returns a structured ZIP package. It does not need a GitHub execution identity, personal fork, upstream collaborator role, PAT, SSH key or GitHub write permission.
 
-QUANTFORGE Workbench owns ZIP receipt, quarantine, manifest and hash validation, safe extraction, package review, allowlisted staging and Git operations. After operator authorization, Workbench creates an isolated feature branch from the verified assistant/direct-development HEAD and prepares one reviewable PR targeting assistant/direct-development. It never pushes directly to main or the integration branch.
+QUANTFORGE Workbench owns ZIP receipt, quarantine, manifest/hash/path validation, safe extraction, package review and allowlisted staging. Candidate files remain outside the tracked Canonical working tree until the package and complete diff pass Alice's technical review. Accepted files are then applied directly to assistant/direct-development in one coherent validation package. Routine feature branches and PRs to assistant/direct-development are not used.
 
-Alice independently reviews architecture, security, correctness, tests and scope. Only approved files are promoted from the review package to canonical paths. Arena cannot approve, merge or promote its own work. If effective ruleset/branch-protection controls are unknown, merge remains BLOCKED.
+No direct push to main is permitted. A PR to main is created only after Taha explicitly authorizes a release candidate; the exact candidate must pass the repository-quality Check and receive explicit owner release approval before merge. Arena cannot approve, merge or promote its own work.
 
 The Arena Offline Workspace & Artifact Exchange Protocol is the sole canonical owner of package structure, ZIP intake, extraction safety and promotion rules. Development & Validation Governance owns Git/PR lifecycle. QF-SEC-001 and QF-SEC-003 prohibit credentials and require untrusted-package handling.
 
@@ -192,7 +192,7 @@ The Arena Offline Workspace & Artifact Exchange Protocol is the sole canonical o
 | Stage | Scope | Exit evidence |
 |---|---|---|
 | WB-0 | Canonical governance, architecture, ownership and repository integrity | Approved documents, clean references, evidence-backed baseline |
-| WB-1 | Workbench shell, repository profiles, Arena ZIP quarantine/validation, safe sync and evidence manifests | Reproducible package import, safe feature-branch/PR workflow, negative security tests |
+| WB-1 | Workbench shell, repository profiles, Arena ZIP quarantine/validation, safe sync and evidence manifests | Reproducible package import, direct integration-branch sync, rollback and negative security tests |
 | WB-2 | Instrument Registry, data provenance, deterministic CISD research and backtest foundation | Pinned data/strategy/configuration manifests, deterministic fixtures and independent tests |
 | WB-3 | MT5 read-only adapter and market-data acquisition | Read-only terminal evidence; no order submission |
 | WB-4 | Signal-only and Shadow workflows | Non-executing signals, reconciliation and audit evidence |
@@ -208,7 +208,7 @@ Arena Workspace may produce bounded implementation packages. Workbench performs 
 - Arena Workspace receives only the minimum mission-scoped, non-secret input files accepted by the Product Owner.
 - Workbench validates manifest, path, size, hash and source-base identity before any repository staging.
 - Never auto-execute scripts, binaries, installers, macros or commands from Arena output.
-- Workbench stages candidate content only on an isolated feature branch; no direct push to assistant/direct-development or main.
+- Workbench keeps untrusted candidate content in an external quarantine/staging workspace until validation and Alice's review pass; accepted files are then integrated directly on assistant/direct-development. No routine Git feature branch or PR is created. No direct push to main.
 - Fail closed on dirty worktree, unknown source base, invalid archive, path traversal, duplicate/case-colliding paths, hash mismatch, unexpected file type, unapproved delete or incomplete evidence.
 - No GitHub write credential or approval/merge permission is provided to Arena.
 - Alice reviews technical content; Taha retains owner-reserved product, security, account and capital decisions.
@@ -230,28 +230,44 @@ As of 2026-11-28:
 - OpenHands / WSL / Docker / local-LLM runtime: HISTORICAL / SUPERSEDED.
 - Arena GitHub identity / personal fork / cross-fork PR workflow: SUPERSEDED.
 - Local Control Center documents: retained as subsystem specifications or historical implementation plans, not a separate product.
-- QF-REPO-001: documentation alignment PR in progress; no runtime implementation or tests claimed.
+- QF-REPO-001: PR #31 was fast-forwarded into assistant/direct-development at 19c128093c2128a74eea2ac8dd11b8cf4c755104; repository-quality push Check passed on that exact SHA. Remaining acceptance gaps stay open.
 - Local working-tree state and effective GitHub ruleset enforcement: UNVERIFIED.
 
 ## 9. Immediate next action
 
-Complete QF-REPO-001 and accept its PR into assistant/direct-development after technical review and repository-control verification. Only after the canonical documents are consistent should Taha and Alice define the first Workbench implementation mission. No Arena mission is started by this document update. M-0003..M-0005 remain historical/blocked under the superseded three-session GitHub-Agent model; no new session count or execution authorization is inferred.
+Continue the remaining QF-REPO-001 acceptance audits and resolve or owner-disposition AC-010 without claiming unverified repository controls. Routine work proceeds directly on assistant/direct-development under QF-GOV-002; do not create an additional Git branch or PR for ordinary documentation or implementation packages. Only after the canonical documents are consistent should Taha and Alice define the first Workbench implementation mission. No Arena mission is started by this document update. M-0003..M-0005 remain historical/blocked under the superseded three-session GitHub-Agent model; no new session count or execution authorization is inferred.
 
 ## 10. Change control
 
 Any change to company roles, authority boundaries, MT5 read/write scope, job execution trust model, evidence publication rules or live-operation restrictions requires a versioned decision update and corresponding governance review. Preserve prior decisions as superseded records; do not silently erase them.
 
 
-## 11. Delegated technical PR lifecycle — QF-GOV-001
+## 11. Exceptional technical PR lifecycle — QF-GOV-001
 
-The owner delegated routine eligible technical PR lifecycle management to Alice. Alice independently reviews, requests corrections or rejects unsuitable work, merges eligible PRs without a routine owner click, and verifies the resulting branch ref. This does not authorize bypassing branch protection, self-approval, force-push, merge to main, live trading, broker/account access, security-boundary expansion or other owner-reserved actions. See DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md §15 and Current Session Handoff §17.
+QF-GOV-001 is retained for explicitly authorized exceptional PRs, including an owner-authorized release PR to main or a bounded isolated contribution. It does not require PRs for routine work on assistant/direct-development. Alice may review and manage an authorized exceptional PR within delegated scope, without self-approval or policy bypass. Taha retains final authority over main and production release. The active routine delivery model is QF-GOV-002 in §12 and Development & Validation Governance §17.
 
 
-## 12. Historical local Agent Runtime evaluation
+## 12. Direct integration workflow and branch minimization — QF-GOV-002
+
+**Status:** DECIDED / ACTIVE — owner-approved 2026-11-28.
+
+- assistant/direct-development is the only routine development/integration branch.
+- Alice commits ordinary implementation, documentation, tests and accepted Arena ZIP-derived changes directly to that branch.
+- Routine task, feature, mission, audit and review-package branches are not created; routine PRs to assistant/direct-development are not opened.
+- Related changes are grouped into bounded validation packages and coherent commits. Force-push and destructive history rewrite are prohibited.
+- The repository-quality GitHub Actions workflow runs on pushes to assistant/direct-development. Its Check Run must be inspected for the exact pushed SHA; failures must be corrected before release promotion.
+- Alice performs an internal pre-commit technical/adversarial review. This is not a separately authenticated GitHub Review.
+- main is an owner-controlled release baseline. A PR to main requires Taha's explicit release-candidate authorization, a successful repository-quality Check for the exact candidate and explicit owner approval before merge.
+- GitHub required-review/status-check enforcement remains UNVERIFIED until repository settings are accessible. The operational controls remain mandatory.
+- Temporary Git branches require explicit owner approval, a documented isolation reason and a cleanup point; they are exceptions, not the normal workflow.
+
+This decision does not authorize strategy-risk changes outside Alice's delegated scope, broker/account access, capital exposure, Demo, LIVE, production deployment or security-boundary expansion.
+
+## 13. Historical local Agent Runtime evaluation
 
 The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active QUANTFORGE roadmap as of 2026-11-28. No local coding Agent, OpenHands deployment, Docker sandbox or local LLM is selected or required for the current Workbench plan. The historical runtime policy is retained for audit only and does not authorize host changes or paid services.
 
-## 13. Workbench product and architecture direction
+## 14. Workbench product and architecture direction
 
 QUANTFORGE Workbench is the primary Windows desktop product. It covers Engineering & Repository Management, Quantitative Research, Trading Operations and Evidence/Audit/Journal. The Workbench Product Charter owns product capabilities; the System Architecture owns technical decomposition.
 
@@ -261,9 +277,10 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 
 
 
-## 14. Version history
+## 15. Version history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.2.0 | 2026-11-26 | Prior company model, Arena GitHub execution and Local Control Center baseline. |
 | 1.3.0 | 2026-11-28 | Supersede Arena personal-fork workflow, retire local OpenHands runtime, adopt Workbench and Arena ZIP exchange, and update security/implementation status. |
+| 1.4.0 | 2026-11-28 | Adopt QF-GOV-002: direct routine integration on assistant/direct-development, branch minimization, push-triggered CI and owner-controlled main release. |

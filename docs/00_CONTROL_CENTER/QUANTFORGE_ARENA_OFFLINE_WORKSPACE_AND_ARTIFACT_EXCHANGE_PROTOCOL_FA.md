@@ -1,7 +1,7 @@
 # QUANTFORGE Arena Offline Workspace & Artifact Exchange Protocol
 
 - Document ID: QF-ARENA-EXCHANGE-001
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED
 - Date: 2026-11-28
 - Canonical owner: Alice, CTO / Chief Architect
@@ -16,9 +16,9 @@ The QUANTFORGE Workbench owns local receipt, quarantine, validation, extraction,
 
 ## 2. End-to-end workflow
 
-Arena Workspace → ZIP package → Workbench quarantine → manifest and archive validation → safe extraction → operator-selected repository staging → feature branch and PR → Alice technical review → approved promotion to canonical paths → eligible PR lifecycle under QF-GOV-001.
+Arena Workspace → ZIP package → Workbench quarantine → manifest and archive validation → safe extraction outside the tracked repository → Alice technical review and validation → direct integration on assistant/direct-development → repository-quality Check.
 
-The Workbench UI may expose a simple Import Package action, but it must execute the full validation pipeline before extraction or staging. A separate explicit action is required to stage an accepted candidate into a review branch.
+The Workbench UI may expose an Import Package action, but it must execute the full validation pipeline before extraction or staging. Accepted candidates are reviewed in an external staging workspace and then applied directly to assistant/direct-development; a Git review branch is not part of the routine path.
 
 ## 3. Package layout
 
@@ -55,16 +55,17 @@ Validate change scope, create/modify/delete intent, path allowlist, duplicate lo
 ## 6. Repository staging and promotion
 
 - Quarantine and extraction directories live outside the tracked Canonical working tree by default.
-- When Taha chooses repository synchronization, Workbench creates an isolated feature branch from the verified live assistant/direct-development HEAD.
-- Candidate payloads may be staged under a clearly marked review-package path on that feature branch so Alice can inspect them on GitHub. They must not be copied directly into canonical source paths before review.
-- Workbench prepares one reviewable PR targeting assistant/direct-development, never main.
-- After Alice approves the technical content, only allowlisted files are promoted to their canonical paths on the same feature branch and the PR is updated for final review.
-- No direct push to assistant/direct-development, no force push, no blind overwrite, no branch deletion and no automatic merge.
-- Merge is permitted only when QF-GOV-001 applies and effective repository/ruleset controls are known and satisfied. If ruleset state cannot be verified, merge remains BLOCKED.
+- Verify source repository, source commit, target base commit, manifest, every file hash, path allowlist, operation type and size limit before staging.
+- Keep candidate files in an external staging workspace while Alice inspects the package and complete proposed diff.
+- After Alice accepts the technical content and scope, apply only allowlisted files directly to assistant/direct-development as part of a coherent validation package.
+- Do not create a routine feature branch, review-package branch or PR targeting assistant/direct-development.
+- Run the repository-quality Check triggered by the integration-branch push and verify the result for the exact pushed SHA.
+- Never push directly to main. A PR to main is prepared only after Taha explicitly authorizes a release candidate; require a successful repository-quality Check and explicit owner release approval before merge.
+- No force push, blind overwrite or auto-execution. A temporary Git branch is permitted only with Taha's explicit approval for a documented high-risk isolation need and must be removed after the bounded task.
 
 ## 7. Operator and Alice responsibilities
 
-Taha downloads the ZIP, imports it through Workbench, selects the repository profile and staging destination, reviews the package summary and explicitly authorizes staging. Alice inspects the GitHub PR, validates architecture, security, correctness, tests and scope, and decides whether to approve, request changes or reject. Arena has no approval or promotion authority.
+Taha authorizes mission scope, sensitive input sharing and receipt/staging of Arena packages. Alice owns package review, architecture/security/correctness assessment, validation, pre-commit review and accepted direct integration on assistant/direct-development. Taha retains owner-reserved product, security, account, capital and main-release decisions. Arena has no GitHub write credential, review, approval, merge or promotion authority.
 
 ## 8. Data classification
 
@@ -83,3 +84,4 @@ Each package is immutable after intake. Revisions receive a new package_id and m
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-11-28 | Establish offline Arena Workspace ZIP exchange, Workbench quarantine/validation, isolated feature-branch staging, Alice review and controlled promotion. |
+| 1.1.0 | 2026-11-28 | Adopt QF-GOV-002 direct integration on assistant/direct-development; remove routine Git feature-branch and PR staging. |

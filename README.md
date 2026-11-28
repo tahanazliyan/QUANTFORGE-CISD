@@ -8,7 +8,7 @@
 - Architecture: Local-first Modular Monolith.
 - Stack direction: Python Core, PySide6 desktop UI (license review required before distribution), MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal, versioned filesystem artifacts.
 - Capability domains: Engineering & Repository Management; Quantitative Research; Trading Operations; Evidence, Audit & Journal.
-- Arena: isolated Workspace producer that returns structured ZIP packages. Workbench quarantines, validates and stages outputs; Alice independently reviews the GitHub PR.
+- Arena: isolated Workspace producer that returns structured ZIP packages. Workbench quarantines and validates outputs externally; Alice reviews the package/diff and integrates accepted files directly on assistant/direct-development.
 - Local OpenHands/WSL/Docker Agent runtime: not selected; historical only.
 - MT5: READ_ONLY initially. Signal-only and Shadow are non-order-submitting. Demo requires separate explicit authorization. LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
 - Implementation status: Workbench application and Arena ZIP importer are NOT IMPLEMENTED. Architecture approval is not implementation or validation evidence.
@@ -18,10 +18,10 @@
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Active development/integration branch: assistant/direct-development.
-- Integration HEAD after PR #30 merge, verified 2026-11-28: 1a81f83ec12429cda774a885d576e1d970342d3d.
-- PR #30 is CLOSED / MERGED; the merge commit is the current integration HEAD.
-- After controlled cleanup, the three retained long-lived refs are assistant/direct-development, main and arena/mission-1-foundation. A temporary documentation review branch may exist while a post-merge PR is open.
-- Open PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain untouched and must not be changed without a separate decision.
+- Integration HEAD after direct fast-forward of PR #31, verified 2026-11-28: 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- PR #30 and PR #31 are CLOSED / MERGED; PR #31 was integrated by fast-forward, without a separate merge commit.
+- Retained branches: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical; not active development).
+- PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain OPEN and untouched; neither is authorized for merge.
 - Branch-protection/ruleset enforcement is UNVERIFIED through the current GitHub integration.
 
 ## Canonical documents
@@ -46,7 +46,7 @@
 - Arena output is untrusted; no automatic execution or direct canonical promotion.
 - Every validation claim identifies its exact source commit, tool/runtime, input identity, command, exit code, logs, result and limitations.
 - A commit is not a test; a passing test is not trading authorization.
-- No direct push to main or assistant/direct-development. Use isolated feature branches and reviewable PRs.
+- Routine work is committed directly to assistant/direct-development under QF-GOV-002; do not create task branches or routine PRs. No direct push to main. A PR to main is opened only after Taha explicitly authorizes a release candidate, with a successful repository-quality Check for its exact SHA and explicit owner release approval.
 - LIVE trading remains unauthorized.
 
 ## Entry point
@@ -64,9 +64,9 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 
 ## Repository quality CI — 2026-11-28
 
-- Pull requests to `assistant/direct-development` run the repository-quality job.
+- Pushes to `assistant/direct-development` and pull requests targeting `main` run the repository-quality job.
 - The workflow checks simple relative Markdown target paths and JSON syntax, then runs six standard-library unit tests.
 - Least privilege: `contents: read`, immutable `actions/checkout` SHA, `persist-credentials: false`, one 5-minute Ubuntu job.
-- First successful final PR Check Run: [Run #5](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502).
+- Successful direct-push Check Run for integration HEAD 19c128093c2128a74eea2ac8dd11b8cf4c755104: [Run #46122574278](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46122574278).
 - This check does not validate anchors, HTML links, external URLs, JSON Schema semantics, application runtime, CISD strategy behavior, SAST or dependency vulnerabilities.
-- A passing CI check is not an independent code review or trading authorization.
+- Alice's internal review is not a separate GitHub Approval; CI is a distinct automated control. A passing Check is not trading authorization.

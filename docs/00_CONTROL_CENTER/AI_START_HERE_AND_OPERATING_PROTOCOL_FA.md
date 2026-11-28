@@ -246,7 +246,9 @@ The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active Q
 - QUANTFORGE Workbench is the primary Windows desktop product. Read the Workbench Product Charter and System Architecture.
 - Arena Workspace is a scoped producer that returns a ZIP. Workbench quarantines, validates, extracts and stages packages. Arena has no GitHub write credentials or promotion authority.
 - The canonical Arena ZIP rules are in QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md.
-- Use assistant/direct-development as the integration branch; main is the repository default branch and is not the PR target for routine development.
+- Use assistant/direct-development as the single routine development/integration branch; ordinary work is committed directly there, without task branches or PRs. main is the owner-controlled release baseline.
+- Inspect the repository-quality GitHub Actions Check Run for the exact integration commit after each push; a failed Check must be corrected before that commit is treated as a validated checkpoint.
+- A PR to main is created only after Taha explicitly authorizes a release candidate; no routine PR is opened to assistant/direct-development.
 - Every continuation begins with a live GitHub HEAD/PR/Tree read. Handoff SHAs are historical checkpoints.
 - Never claim mergeability, branch protection, ruleset state, test PASS or implementation without exact current evidence.
 - MT5 begins READ_ONLY; Demo requires separate authorization; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.

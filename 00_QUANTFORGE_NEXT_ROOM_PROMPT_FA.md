@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.8.0
+- Version: 1.9.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -24,7 +24,7 @@ Continue QUANTFORGE under the canonical governance system. PR #30 has been merge
 ## 3. Roles and authority
 
 - Taha is Project Owner / Product Owner and final authority for product scope, capital, accounts, brokers, Demo, LIVE and material security/permission expansion.
-- Alice is CTO / Chief Architect / Technical Authority and owns technical architecture, bounded implementation decisions, independent review and eligible GitHub PR lifecycle under QF-GOV-001.
+- Alice is CTO / Chief Architect / Technical Authority and owns technical architecture, bounded implementation decisions, internal technical review and routine direct integration under QF-GOV-002. QF-GOV-001 applies only to exceptional PRs explicitly authorized by Taha.
 - Arena Workspace is an engineering/research producer. It receives scoped inputs and returns ZIP packages. It has no GitHub write, approval, merge or canonical promotion authority.
 - Workbench is the intended local application for package intake, validation, repository management, research, MT5 integration and evidence/journal workflows.
 
@@ -42,9 +42,9 @@ Workbench, its UI, Arena ZIP importer, backtest product integration and MT5 adap
 
 ## 5. Arena execution workflow
 
-Arena Workspace → structured ZIP → Workbench quarantine → manifest/hash/path validation → safe extraction → operator-authorized isolated feature branch → PR to assistant/direct-development → Alice review → approved promotion to canonical paths.
+Arena Workspace → structured ZIP → Workbench external quarantine → manifest/hash/path/size validation → safe extraction → Alice technical review and diff inspection → direct integration on assistant/direct-development → push-triggered repository-quality Check.
 
-Never auto-execute Arena payloads. Never push directly to main or assistant/direct-development. No secrets or credentials in inputs or outputs. The owner accepts the stated Workspace capacity of 10,000 files / 128.0 MB without additional capacity testing; do not claim independent capacity verification.
+Never auto-execute Arena payloads. Do not create a routine Git feature branch or PR for accepted Arena packages. No direct push to main. A temporary branch requires Taha's explicit approval for a documented isolation need. No secrets or credentials in inputs or outputs. The owner accepts the stated Workspace capacity of 10,000 files / 128.0 MB without additional capacity testing; do not claim independent capacity verification.
 
 ## 6. Trading and safety boundaries
 
@@ -67,26 +67,24 @@ The OpenHands / WSL / Docker / local-LLM runtime evaluation is RETIRED from the 
 Live-verified 2026-11-28:
 - Repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
-- Integration branch: assistant/direct-development @ 1a81f83ec12429cda774a885d576e1d970342d3d.
-- PR #30 is CLOSED / MERGED at that exact commit.
-- Controlled cleanup removed 29 obsolete branch refs. The retained long-lived refs are assistant/direct-development, main and arena/mission-1-foundation.
-- Temporary documentation review branch: audit/qf-repo-001-postmerge-20261128.
-- PR #31: OPEN / unmerged, targeting assistant/direct-development. At last checkpoint before this prompt refresh its head was a07bebe7a20c7a3827273193b71d9f69cf2355df; it was 12 commits ahead / 0 behind, 15 changed paths, 862 additions / 62 deletions.
-- PR #31's latest Check Run #5 is completed / success: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502. It checked 96 Markdown files, 17 relative targets, 10 JSON files, 0 missing paths, 0 invalid JSON and six unit tests.
-- The workflow uses contents:read only; a real PR-triggered Check Run now exists.
-- PR #31 still has no submitted GitHub Review and no requested reviewer; connected GitHub identity is the PR author, so no self-approval was submitted.
-- PR #1 and PR #2 remain OPEN and target main; do not alter them.
-- Branch-protection/ruleset enforcement remains UNVERIFIED because the GitHub API returned 403.
+- Routine development/integration branch: assistant/direct-development.
+- Integration HEAD: 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- PR #31 was fast-forwarded into assistant/direct-development and GitHub reports CLOSED / MERGED at 2026-11-28T07:44:20Z. Its merge_commit_sha equals the fast-forwarded head; no separate merge commit was created.
+- Push-triggered repository-quality Check Run on 19c128093c2128a74eea2ac8dd11b8cf4c755104 completed SUCCESS: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46122574278.
+- main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- The retained branches are assistant/direct-development, main and historical arena/mission-1-foundation. No new routine task branch is to be created.
+- PR #1 and PR #2 remain OPEN and target main; they were not altered by this integration.
+- The temporary audit branch audit/qf-repo-001-postmerge-20261128 was removed automatically after GitHub marked PR #31 merged.
+- Branch-protection read returned 403 Resource not accessible by integration; repository Rulesets read returned 403 plan limitation. Effective server-side enforcement remains UNVERIFIED.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; semantic/anchor/external URL audits and AC-010 remain open.
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED.
 - LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
 
 ## 9. Immediate next action
 
-1. Obtain a genuine independent GitHub review for PR #31 from a separate trusted reviewer identity if formal approval is required by the project's release workflow.
-2. Keep the existing successful repository-quality Check Run green and ensure subsequent PR commits trigger the single PR check.
-3. Complete Markdown heading-anchor, HTML href/src and external URL validation, plus the semantic/version/provenance second-pass audit.
-4. Resolve or formally owner-disposition AC-010. Effective branch-protection/ruleset enforcement is not VERIFIED.
-5. Keep PR #31 targeted only at assistant/direct-development. Do not merge to main.
-6. Keep QF-REPO-001 IN PROGRESS until remaining acceptance gates are resolved or formally accepted by the proper authority.
-7. Only then define a bounded first Workbench implementation mission.
+1. Continue QF-REPO-001: complete Markdown heading-anchor, HTML href/src, external URL and semantic/version/provenance second-pass audits.
+2. Resolve or formally owner-disposition AC-010. Do not claim effective branch-protection/ruleset enforcement is verified.
+3. Continue all routine changes directly on assistant/direct-development under QF-GOV-002; group related work and avoid additional task branches or PRs.
+4. Verify the repository-quality Check Run for each new integration-branch push and correct failures before calling a checkpoint validated.
+5. Do not modify main, merge PR #1 or PR #2, or authorize a release without Taha's explicit approval.
+6. Define the first bounded Workbench implementation mission only after the remaining QF-REPO-001 acceptance gates are resolved or explicitly owner-dispositioned.

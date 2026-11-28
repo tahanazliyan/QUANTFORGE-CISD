@@ -3,7 +3,7 @@ name: QUANTFORGE Repository Quality
 on:
   pull_request:
     branches:
-      - assistant/direct-development
+      - main
     types:
       - opened
       - synchronize

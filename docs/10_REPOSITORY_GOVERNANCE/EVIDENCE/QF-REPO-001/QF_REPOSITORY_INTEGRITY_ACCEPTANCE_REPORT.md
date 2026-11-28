@@ -64,3 +64,16 @@ The 12 baseline findings are dispositioned in QF_DOCUMENTATION_CONSISTENCY_AUDIT
 See `QF_REPO_001_POST_MERGE_VERIFICATION.md` for the live PR #30 merge metadata, signature result, current Tree snapshot, post-cleanup branch inventory, open PR state, JSON parse results and evidence limitations.
 
 The original `QF_REPO_001_EVIDENCE_MANIFEST.json` is retained as a feature-branch/pre-merge snapshot. Its OPEN/unmerged delivery fields describe the time that manifest was captured; they are not the current PR state. The post-merge verification report is the current lifecycle record.
+
+## 4. Current delivery lifecycle addendum — 2026-11-28
+
+- PR #31 was fast-forwarded into assistant/direct-development at commit 19c128093c2128a74eea2ac8dd11b8cf4c755104 and is CLOSED / MERGED in GitHub at 2026-11-28T07:44:20Z.
+- The push-triggered repository-quality Check Run completed SUCCESS on that exact integration commit: run 46122574278, job 140910074514.
+- PR #31 had no GitHub Review submissions. This is consistent with the owner-approved QF-GOV-002 direct-integration workflow; no self-approval or separate Alice GitHub identity was claimed.
+- QF-GOV-002 is active: routine work is committed directly to assistant/direct-development; routine task branches and PRs to that branch are not created.
+- main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. PR #1 and PR #2 remain OPEN and untouched.
+- The temporary audit branch audit/qf-repo-001-postmerge-20261128 no longer exists after PR #31 was marked merged.
+- AC-010 remains BLOCKED / UNVERIFIED: branch-protection read returns 403 Resource not accessible by integration and repository Rulesets read returns 403 plan limitation. No repository security setting was changed.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Full semantic/version/provenance, Markdown anchor, HTML href/src and external URL audits remain outstanding.
+
+This addendum supersedes earlier lifecycle snapshots in this report where those snapshots described PR #31 as open/unmerged. The earlier records remain historical evidence of the state at their capture time.

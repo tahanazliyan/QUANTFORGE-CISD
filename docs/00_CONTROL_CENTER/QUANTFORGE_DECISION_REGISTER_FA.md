@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.1
+- Version: 1.14.2
 - Status: ACTIVE
 - Last updated: 2026-11-28
 
@@ -20,10 +20,11 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-LOC-003 | No local AI model or AI API dependency | DECIDED | Company Operating Model §§3, 5 |
 | QF-LOC-004 | Initial MT5 integration read-only | DECIDED | Company Operating Model §5.3 |
 | QF-EVD-001 | Structured reports and reproducibility manifest | DECIDED | Company Operating Model §5.4 |
-| QF-EVD-002 | Explicit allowlisted GitHub export through branch/PR | DECIDED | Company Operating Model §5.5 |
+| QF-EVD-002 | Explicit allowlisted GitHub delivery to canonical integration branch | DECIDED | Company Operating Model §5.5 |
 | QF-SEC-001 | Sanitized task-scoped Arena inputs; no secrets/raw exports | DECIDED | Company Operating Model §7 |
 | QF-HIST-001 | ChatGPT export recovery paused; leave artifacts untouched | DECIDED | Company Operating Model §§1, 8 |
-| QF-GOV-001 | Alice delegated technical PR review/merge lifecycle within explicit owner boundaries | DECIDED | Company Operating Model §11; Development & Validation Governance §15 |
+| QF-GOV-001 | Alice handles explicitly authorized exceptional PR lifecycle within owner boundaries | DECIDED | Company Operating Model §11; Development & Validation Governance §12, §15 |
+| QF-GOV-002 | Direct routine integration on assistant/direct-development; no routine task branches or PRs; push CI and owner-controlled main release | DECIDED | Company Operating Model §12; Development & Validation Governance §17 |
 | QF-SEC-002 | Arena executes only from a dedicated identity's personal fork; upstream staging accepts PRs reviewed/merged by Alice | SUPERSEDED | Company Operating Model §7; Current Session Handoff §16 |
 | QF-AGENT-001 | Engineering-agent MVP must use free/open-source self-hosted tooling; no paid subscription, Cloud Agent or paid model API without separate owner approval | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
 | QF-AGENT-002 | OpenHands Agent Canvas + Agent Server with per-conversation isolated Docker execution is the local runtime candidate; Rootless WSL2 compatibility remains unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3–4, 7 |
@@ -35,8 +36,8 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-WB-001 | QUANTFORGE Workbench is the primary Windows desktop product with four capability domains | APPROVED | Workbench Product Charter §§1–2 |
 | QF-WB-002 | Python Core, PySide6 UI subject to license review, MQL5 adapter, PowerShell 7 support, SQLite operational state and versioned filesystem artifacts | DECIDED | Workbench Product Charter §3; System Architecture |
 
-| QF-ARENA-008 | Arena Workspace returns structured ZIP packages; Workbench quarantines, validates, stages and prepares PRs | APPROVED | Arena Offline Workspace & Artifact Exchange Protocol |
-| QF-SEC-003 | Arena ZIPs are untrusted; secure extraction, manifest/hash/path checks, no auto-execution and isolated feature-branch promotion are mandatory | DECIDED | Arena Offline Workspace & Artifact Exchange Protocol §§3–6 |
+| QF-ARENA-008 | Arena Workspace returns structured ZIP packages; Workbench quarantines, validates and Alice integrates accepted content directly on assistant/direct-development | APPROVED | Arena Offline Workspace & Artifact Exchange Protocol |
+| QF-SEC-003 | Arena ZIPs are untrusted; quarantine, secure extraction, manifest/hash/path checks and Alice review precede direct integration; no auto-execution | DECIDED | Arena Offline Workspace & Artifact Exchange Protocol §§3–6 |
 
 ## Status semantics
 
@@ -110,7 +111,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 ## QF-ARENA-007 — Arena-first production and Alice review — 2026-11-28
 
 **Status:** DECIDED.  
-**Decision:** Arena Workspace is the primary bounded engineering/research producer for approved missions and returns structured ZIP packages. Workbench performs secure intake, validation, staging and Git delivery. Alice owns architecture, mission design, technical review and eligible PR lifecycle operations under QF-GOV-001. Taha authorizes mission scope, sensitive input sharing and operator staging. Arena has no GitHub write, approval, merge or canonical promotion authority.  
+**Decision:** Arena Workspace is the primary bounded engineering/research producer for approved missions and returns structured ZIP packages. Workbench performs secure intake, validation and external staging; Alice reviews and directly integrates accepted files on assistant/direct-development under QF-GOV-002. QF-GOV-001 applies only to explicitly authorized exceptional PRs. Taha authorizes mission scope, sensitive input sharing and package intake. Arena has no GitHub write, approval, merge or canonical promotion authority.  
 **Constraints:** No secrets or credentials; no automatic execution; no direct Canonical write; no strategy/risk semantic approval; no broker/account write; Demo requires separate authorization; LIVE remains disabled and unauthorized.  
 **Evidence:** Product Owner direction dated 2026-11-28; Arena Offline Workspace & Artifact Exchange Protocol v1.0.0.
 
@@ -163,12 +164,12 @@ SQLite stores operational relational state, metadata, job history and trade-jour
 
 ## QF-ARENA-008 — Offline Workspace and controlled artifact exchange
 
-Arena Workspace is a non-canonical producer that returns a structured ZIP. Workbench performs quarantine, manifest and hash validation, safe extraction, allowlisted staging and feature-branch PR preparation. Arena receives no GitHub write credentials and cannot approve, merge or promote its own work.
+Arena Workspace is a non-canonical producer that returns a structured ZIP. Workbench performs quarantine, manifest/hash/path validation, safe extraction and external staging. Alice reviews and directly integrates accepted allowlisted content on assistant/direct-development under QF-GOV-002. Arena receives no GitHub write credentials and cannot approve, merge or promote its own work.
 
 ## QF-SEC-003 — Untrusted Arena package boundary
 
-All Arena ZIP content is untrusted. No secrets or credentials; reject unsafe paths and archive features; verify manifest, file size and SHA-256; never auto-execute payloads; stage only on an isolated feature branch; require operator authorization and Alice review before canonical promotion.
+All Arena ZIP content is untrusted. No secrets or credentials; reject unsafe paths and archive features; verify manifest, file size and SHA-256; never auto-execute payloads; keep candidates in external quarantine/staging until operator authorization and Alice review, then integrate accepted allowlisted files directly on assistant/direct-development. A temporary Git branch is an owner-approved exception only.
 
 ## Supersession record — 2026-11-28
 
-QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the current Arena Workspace execution model. QF-AGENT-001..007 are retired from the active local-runtime roadmap; no OpenHands, WSL/Docker Agent runtime or local LLM is selected. QF-ARENA-001, QF-ARENA-004, QF-ARENA-005, QF-ARENA-007, QF-SEC-001, QF-EVD-002 and QF-GOV-001 remain applicable within the revised workflow. Historical decision records are retained; supersession does not imply implementation.
+QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the current Arena Workspace execution model. QF-AGENT-001..007 are retired from the active local-runtime roadmap; no OpenHands, WSL/Docker Agent runtime or local LLM is selected. QF-ARENA-001, QF-ARENA-004, QF-ARENA-005, QF-ARENA-007, QF-SEC-001, QF-EVD-002, QF-GOV-001 (exception-only) and QF-GOV-002 (routine direct integration) remain applicable within the revised workflow. Historical decision records are retained; supersession does not imply implementation.
