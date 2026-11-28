@@ -1,0 +1,40 @@
+name: QUANTFORGE Repository Quality
+
+on:
+  pull_request:
+    branches:
+      - assistant/direct-development
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+  push:
+    branches-ignore:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-quality:
+    name: repository-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, immutable commit SHA
+        with:
+          persist-credentials: false
+
+      - name: Validate relative Markdown paths and JSON syntax
+        run: python3 tools/repository-quality/validate_repository.py --root .
+
+      - name: Run validator unit tests
+        env:
+          PYTHONPATH: tools/repository-quality
+        run: python3 -m unittest discover -s tools/repository-quality/tests -v
