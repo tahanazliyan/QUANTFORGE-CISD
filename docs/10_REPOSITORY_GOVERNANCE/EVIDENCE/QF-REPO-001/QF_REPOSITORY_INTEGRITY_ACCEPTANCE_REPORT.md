@@ -4,7 +4,7 @@
 - Audit date: 2026-11-28
 - Baseline HEAD: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
 - Integrated HEAD after PR #30: 1a81f83ec12429cda774a885d576e1d970342d3d
-- Current status: IN PROGRESS — NOT COMPLETE (QF-GOV-002 active; latest live inventory and repository-quality CI PASS on e5581770; 111 external HTTP(S) occurrences counted but not deduplicated/fetched; AC-010 remains BLOCKED / UNVERIFIED; semantic/provenance audit remains incomplete)
+- Current status: READY FOR OWNER DISPOSITION — NOT COMPLETE (second-pass semantic/version/provenance review and 80-resource URL classification completed; exact source checkpoint 2ee47170...; AC-010 remains BLOCKED / UNVERIFIED pending valid evidence or explicit Owner disposition)
 
 ## 1. Acceptance criteria
 
@@ -182,3 +182,35 @@ QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No runtime, market/strategy corr
 - Push Run 46135661005 and existing PR #2 Run 46135665564 both completed SUCCESS on the exact SHA; 19 repository-quality tests passed.
 - This commit is documentation/evidence only. The exact URL-inventory audit remains bound to 7185d5a6... (112 occurrences / 80 unique resources) and is not changed by the later synchronization.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. AC-005 remains PARTIAL; AC-010 remains BLOCKED / UNVERIFIED. No security setting or trading authorization changed.
+
+## 15. Final second-pass acceptance checkpoint — 2026-11-28
+
+### Exact source and repository inventory
+- Second-pass source commit: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f on assistant/direct-development.
+- Tree SHA: c44484d5fd051f5664e7ab6ea222d780b2e8547f; recursive Tree: 173 entries, 153 blobs, 20 directories, 3,152,424 bytes; truncated=false.
+- Branches: assistant/direct-development, main, arena/mission-1-foundation. PR #1 and #2 remain OPEN to main; PR #31 remains CLOSED / MERGED. main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+
+### Final criterion disposition
+| ID | Final result | Evidence / limitation |
+|---|---|---|
+| AC-001 | VERIFIED | Exact untruncated Tree above: 153 blobs, 20 directories, 173 entries. |
+| AC-002 | VERIFIED | Canonical Document Ownership Matrix §2; current owners and boundaries read back against the live Tree. |
+| AC-003 | VERIFIED FOR ACTIVE/HISTORICAL SEMANTIC BOUNDARIES | Company Model, Workbench Charter, System Architecture, Arena Protocol, Governance, LOC-0 and Decision Register reconciled. Stale PR/fork/LOC-shell statements corrected or explicitly historical/superseded. |
+| AC-004 | VERIFIED FOR CURRENT CANONICAL VERSION/CROSS-REFERENCES | Product Master v0.3.0; Workbench Charter v1.0.0; System Architecture v0.3.1; Company Model v1.4.2; Decision Register v1.14.4; Arena Exchange Protocol v1.1.0; LOC-0 v0.2.0. Historical version references remain under dated HISTORICAL headings. |
+| AC-005 | VERIFIED — COMPLETE CLASSIFICATION | 112 HTTP(S) occurrences / 80 unique resources after fragment removal. 71 retrievable; 2 retrievable with Microsoft authorization notice; 1 redirect target unverified; 1 NCBI/PMC access challenge; 4 historical personal-Arena PR URLs return 404 through current GitHub connection; 1 organization profile URL has owner/repository metadata verification only. Every resource has a result, method, note and source path in QF_EXTERNAL_URL_AUDIT_RESULTS.json; unavailable items are not falsely labelled dead. |
+| AC-006 | VERIFIED FOR HISTORICAL/SUPERSESSION MARKING | Arena three-session/M-0003..M-0005, Local Agent Runtime, LOC-1 and personal-fork PR instructions are explicitly historical/superseded or covered by current supersession notices. Historical snapshots preserved. |
+| AC-007 | VERIFIED FOR REGISTER/TRACEABILITY STRUCTURE | Decision Register v1.14.4: 48 table rows, 48 unique IDs, 0 duplicates; 33 DECIDED, 13 SUPERSEDED, 2 APPROVED. QF-ARENA-007, QF-ARENA-008, QF-SEC-003, QF-GOV-001/002 and superseded QF-SEC-002 dispositions aligned. Decision status is not implementation/validation approval. |
+| AC-008 | VERIFIED FOR ARCHITECTURE CONSISTENCY | Product Master, Workbench Charter, System Architecture and Company Model agree on Local-first Workbench, Python Core, PySide6 direction (license review pending), PowerShell host support, SQLite and filesystem artifacts. Complete application remains NOT IMPLEMENTED. |
+| AC-009 | VERIFIED FOR CURRENT ARENA WORKFLOW | Arena ZIP producer, external quarantine, manifest/hash/path/size checks, no auto-execution, Alice review and direct integration under QF-GOV-002; no Arena GitHub write/approval/merge. Importer remains NOT IMPLEMENTED. |
+| AC-010 | BLOCKED / OWNER DISPOSITION REQUIRED | Branch API summaries report protected=false and protection.enabled=false for main and assistant/direct-development. Branch-protection detail endpoint is 403 Resource not accessible by integration; Rulesets API is 403 due private-repository plan limitation. Effective enforcement cannot be proven; no setting/plan/visibility/permission changed. |
+| AC-011 | VERIFIED FOR CONTINUITY | Current Handoff, Session Log, Next-Room Prompt, File Catalog, README and reports are synchronized in this documentation package; exact read-back and post-push CI are recorded in the next handoff checkpoint. |
+| AC-012 | VERIFIED FOR AUDIT CLAIMS | Repository Validator and offline URL inventory checks pass; Workbench app, Arena ZIP importer, full CISD runtime/backtest workflow and trading remain NOT IMPLEMENTED / NOT VALIDATED. |
+| AC-013 | VERIFIED FOR CHANGE CLASSIFICATION | Changes confined to documentation, repository-quality inventory/evidence and LOC-0 alignment. No MQL5 strategy source, schema semantics, trade logic, broker settings or authorization changed. |
+| AC-014 | VERIFIED FOR INTEGRATION GOVERNANCE | QF-GOV-002 direct integration remains active; branch/PR inventory and exact-SHA Checks are read after this package is pushed. |
+
+### Exact-SHA validation scope
+- Latest repository-quality run before this documentation package: Push Run 46135786209 and existing PR #2 Run 46135790541 both SUCCESS on 2ee47170d6c67e00a86933dad3b20a864b3ceb2f; 96 Markdown, 17 local targets, 0 missing, 0 invalid anchors, 0 raw HTML href/src, 10 JSON, 19 tests PASS; 112 occurrences / 80 unique resources.
+- This package triggers new exact-SHA Push and existing PR #2 Checks. Their outcomes must be read before this checkpoint is treated as CI-verified.
+
+### Completion gate
+QF-REPO-001 is **NOT COMPLETE** until AC-010 is supported by verifiable server-side enforcement evidence or Taha explicitly owner-dispositions the documented limitation. All other acceptance areas above are closed for the stated audit scope. No main merge, plan/visibility/security-setting change, Workbench implementation, Arena mission start, strategy approval, Demo or LIVE authorization is included.

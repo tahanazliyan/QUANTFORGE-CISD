@@ -1,11 +1,14 @@
-> Workbench alignment notice (2026-11-28): This document remains the canonical functional specification for the Local Control Center capability subset, now implemented as a Workbench subsystem. It does not define a separate product or override the Workbench Product Charter / System Architecture.
+> Workbench alignment notice (2026-11-28): This document remains the canonical functional specification for the Local Operations capability subset intended to sit under Workbench. The Workbench application and Arena ZIP importer are NOT IMPLEMENTED. This specification does not define a separate product or override the Workbench Product Charter / System Architecture.
+>
+> Delivery supersession notice: the former M-0003 dedicated Arena identity, personal-fork, upstream arena-staging and cross-fork PR path in §§10 and 12 is HISTORICAL / SUPERSEDED by QF-ARENA-008, QF-SEC-003 and QF-GOV-002. Do not execute that old path; Arena has no GitHub write identity or PR/merge authority.
 
-# QUANTFORGE Local Control Center — LOC-0 Specification and Acceptance Contract
+# QUANTFORGE Workbench — Local Operations Subsystem (LOC-0 Specification and Acceptance Contract)
 
 - Document ID: QF-LOC-0-SPEC-001
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: CANONICAL SPECIFICATION / LOC-0 EXIT GATES AC-001 AND AC-002 REVIEWED
 - Date: 2026-11-25
+- Last updated: 2026-11-28
 - Scope: Requirements traceability, threat model, job registry, evidence contracts and acceptance tests
 - Canonical implementation boundary: Existing Local Validation Bridge; no duplicate domain validator
 
@@ -15,13 +18,13 @@ LOC-0 freezes the smallest safe contract for a deterministic local evidence pipe
 
 LOC-0 is a specification and acceptance-design phase. It is not a completed executable prototype and does not authorize MT5 integration, WPF, broker/account access, arbitrary shell execution, GitHub publication automation, Strategy Tester automation or live trading.
 
-Approved sequence:
-1. LOC-0 — requirements, threat model, contracts and acceptance tests.
-2. LOC-1 — PowerShell 7 + Python CLI prototype with synthetic fixtures.
-3. LOC-2 — hardened manifest/report validation and reproducibility.
-4. LOC-3 — read-only MT5 data adapter, separately gated.
-5. LOC-4 — explicit allowlisted evidence export, separately gated.
-6. LOC-5 — WPF presentation shell over accepted operations.
+Approved architecture relationship and delivery gates:
+1. LOC-0 remains the canonical specification for Local Operations requirements, trust boundaries, registry/evidence contracts and acceptance design.
+2. QUANTFORGE Workbench is the primary Windows desktop product: Python Core, PySide6 UI subject to license review, MQL5 adapter and PowerShell 7 host support. Workbench is NOT IMPLEMENTED.
+3. The former LOC-1 PowerShell-first prototype plan and LOC-5 WPF shell are HISTORICAL / SUPERSEDED as the primary application plan; compatible requirements may be reused only after review against Workbench Architecture.
+4. Arena ZIP intake/quarantine is owned by QF-ARENA-008 / QF-SEC-003 and the Arena Offline Exchange Protocol; the importer is NOT IMPLEMENTED.
+5. Any future MT5 adapter remains READ_ONLY and separately gated. Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
+6. No implementation mission is authorized merely by this sequence; a bounded Workbench mission requires separate scope and acceptance.
 
 ## 2. Requirements traceability
 
@@ -352,11 +355,11 @@ LOC-1 must include deterministic fixtures with no external dependency:
 
 Fixtures are synthetic, labelled, deterministic and contain no user or broker data.
 
-## 10. Mission and delivery plan
+## 10. Historical mission and delivery plan — M-0003 fork workflow SUPERSEDED
 
-### M-0003 — Local Evidence Pipeline Prototype: LOC-0
+### M-0003 — Local Evidence Pipeline Prototype: LOC-0 (HISTORICAL)
 
-Execution state: NOT AUTHORIZED / BLOCKED pending Arena identity and fork-delivery verification.
+Execution state: HISTORICAL / SUPERSEDED / NOT AUTHORIZED. Arena identity and fork-delivery are no longer prerequisites; the current ZIP exchange workflow is governed by QF-ARENA-008 / QF-SEC-003.
 
 Allowed after the gate opens:
 - Inspect this specification and existing bridge files.
@@ -398,17 +401,30 @@ These are not blockers for LOC-0 specification but must be decided before the ph
 
 | Item | Status | Evidence |
 |---|---|---|
-| Company/Local Control Center direction | DECIDED | Owner-approved Company Operating Model |
+| Workbench Local Operations subsystem direction | DECIDED / SPECIFIED | Owner-approved Workbench Charter, System Architecture and Company Operating Model; application not implemented |
 | Existing Local Validation Bridge | IMPLEMENTED for current validators | LOCAL_VALIDATION_BRIDGE.md and tools/local-validation |
 | LOC-0 requirements/threat/contracts | SPECIFIED / MERGED / AC-001 and AC-002 REVIEWED | Decision crosswalk and bridge inventory in §§2.1–2.2 |
 | Job runner prototype | NOT IMPLEMENTED | LOC-1 not started |
 | Manifest/report schema files | SPECIFIED conceptually; executable schemas NOT IMPLEMENTED | This contract |
 | Synthetic fixture execution | NOT EXECUTED | No run evidence |
-| Arena identity/fork delivery | BLOCKED | No public username or cross-fork PR verified |
-| MT5 read-only adapter | NOT IMPLEMENTED / OUT OF SCOPE | LOC-3 |
-| WPF GUI | NOT IMPLEMENTED / DEFERRED | LOC-5 |
+| Former Arena identity/fork/cross-fork PR delivery | SUPERSEDED / NOT REQUIRED | Replaced by QF-ARENA-008 and QF-SEC-003; no Arena GitHub write identity is required |
+| Arena ZIP intake/quarantine/importer | SPECIFIED / NOT IMPLEMENTED | Arena Offline Exchange Protocol; Workbench integration not built |\n| MT5 read-only adapter | NOT IMPLEMENTED / OUT OF SCOPE | Separate owner-authorized gate |
+| PySide6 Workbench UI | APPROVED ARCHITECTURE DIRECTION / NOT IMPLEMENTED | Workbench Charter; license review required before distribution |
 | Broker/live trading | PROHIBITED / NOT AUTHORIZED | Governance and risk boundaries |
 
 ## 13. Change control
 
 Changes to job trust, executable allowlists, path boundaries, data classification, evidence publication, MT5 access or live-operation boundaries require a versioned decision and review. Preserve prior versions; never silently broaden execution authority.
+
+## 14. Current Workbench and Arena exchange alignment — 2026-11-28
+
+- LOC-0 remains a subsystem specification under QUANTFORGE Workbench; it is not a separate product shell.
+- The older M-0003 personal-fork / dedicated GitHub identity / cross-fork PR plan is retained as history only and is SUPERSEDED. Do not execute its old "Allowed after gate opens" steps.
+- Current Arena delivery: untrusted ZIP package, external quarantine, manifest/hash/path/size checks, no auto-execution, Alice technical review, then allowlisted direct integration on assistant/direct-development under QF-GOV-002. No Arena GitHub Write/Approval/Merge/Promotion authority.
+- Workbench application and Arena ZIP importer: NOT IMPLEMENTED. This document's specification status does not imply execution or acceptance evidence.
+
+## 15. Version history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.2.0 | 2026-11-28 | Align LOC-0 as Workbench Local Operations subsystem; supersede M-0003 personal-fork/cross-fork PR delivery; correct Arena ZIP and Workbench implementation status. |

@@ -1,7 +1,7 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.3.0
+- Version: 0.3.1
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
 - Last updated: 2026-11-28
@@ -43,11 +43,11 @@ This architecture may decide technical structure within the approved product bou
 |---|---|---|
 | Product identity, outcomes, scope and approved product decisions | Product Master v0.3.0 | Derives technical structure; does not redefine product intent |
 | Stable product/company decisions | Decision Register and the relevant rationale document | Records technical architecture decisions separately |
-| Company roles and local operating model | Company Operating Model v1.4.1 | Preserves role, authority and QF-GOV-002 direct-integration boundaries |
+| Company roles and local operating model | Company Operating Model v1.4.2 | Preserves role, authority and QF-GOV-002 direct-integration boundaries |
 | CISD market semantics | CISD Strategy Specification and RP decision/contracts | Treats the current strategy document as DRAFT / NOT APPROVED |
 | Data/event schemas and hash recipes | Canonical files under `docs/04_SCHEMAS/` | Consumes existing contracts; no parallel schema authority |
 | Specialist validation and local validation | `tools/cisd-validation/`, `tools/local-validation/` | Defines adapters and boundaries; does not duplicate validators |
-| Local Control Center requirements | Product Requirements, LOC-0 and LOC-1 Plan | Preserves their more-specific execution contract |
+| Workbench Local Operations subsystem requirements | Product Requirements, LOC-0 and Local Validation Bridge; LOC-1 plan is HISTORICAL / SUPERSEDED | Preserves LOC-0 requirements as subsystem specifications; Workbench remains the primary product shell |
 | Engineering sequence and current progress | Engineering Architecture & Roadmap; Progress Model | Maps target components to existing roadmap; does not change Gate weights |
 | Current operational state | Current Session Handoff | Handoff remains a snapshot, not architecture authority |
 
@@ -1045,7 +1045,7 @@ The architecture baseline is ready for technical review when:
 1. `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.3.0.
 2. `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` v1.0.2.
 3. `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` v1.4.1.
-4. `QUANTFORGE_DECISION_REGISTER_FA.md` v1.14.3.
+4. `QUANTFORGE_DECISION_REGISTER_FA.md` v1.14.4.
 5. `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`.
 6. `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`.
 7. `docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md`.
@@ -1067,6 +1067,7 @@ The architecture baseline is ready for technical review when:
 | 0.1.3 | 2026-11-25 | Align Decision Register reference to v1.6.0; no architecture decision changed. |
 | 0.2.0 | 2026-11-28 | Align System Architecture with Workbench Charter v1.0.0, Python Core/PySide6 stack, Arena ZIP exchange, and SQLite operational state plus versioned filesystem artifacts. |
 | 0.3.0 | 2026-11-28 | Align repository development and release lifecycle with QF-GOV-002 direct integration; update Arena ZIP promotion, release gates, canonical document references and numbering. |
+| 0.3.1 | 2026-11-28 | Synchronize canonical references to Company Operating Model v1.4.2 and Decision Register v1.14.4; clarify LOC requirements as Workbench subsystems and LOC-1 as historical. No component architecture or trading semantics changed. |
 
 
 ## 23. QUANTFORGE Workbench architecture — 2026-11-28

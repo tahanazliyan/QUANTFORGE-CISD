@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.17.0
+- Version: 0.18.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Latest audited inventory checkpoint: `7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d`
+- Latest audited inventory checkpoint: `2ee47170d6c67e00a86933dad3b20a864b3ceb2f`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -1113,3 +1113,13 @@ This section records the continuity checkpoint commit. The File Catalog's curren
 - Latest exact-SHA Check runs 46135392718 (push) and 46135396096 (existing PR #2) both SUCCESS; 19 tests passed.
 
 This section supersedes earlier current inventory checkpoints without rewriting the historical snapshots.
+
+## 14.12 — Second-pass audit source inventory — 2026-11-28
+
+- Exact source commit: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f.
+- Tree SHA: c44484d5fd051f5664e7ab6ea222d780b2e8547f.
+- Recursive Tree: 173 entries; 153 blobs/files; 20 directories; 3,152,424 blob bytes; truncated=false.
+- File types: 96 Markdown, 10 JSON, 31 Python, 11 PowerShell, 2 TXT, 1 YAML, 1 SVG and 1 .gitignore.
+- Three long-lived branches: assistant/direct-development, main and historical arena/mission-1-foundation. PR #1/#2 remain OPEN to main; PR #31 CLOSED / MERGED.
+- The exact external URL inventory is 112 occurrences / 80 unique resources; per-URL results are stored in QF_EXTERNAL_URL_AUDIT_RESULTS.json.
+- QF-REPO-001 is READY FOR OWNER DISPOSITION because AC-010 remains BLOCKED / UNVERIFIED. No Workbench or Arena ZIP importer implementation is claimed.

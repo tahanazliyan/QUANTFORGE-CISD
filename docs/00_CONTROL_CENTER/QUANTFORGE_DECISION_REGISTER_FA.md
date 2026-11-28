@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.3
+- Version: 1.14.4
 - Status: ACTIVE
 - Last updated: 2026-11-28
 
@@ -73,7 +73,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | SUPERSEDED | Arena Three-Session Build Program §4, §7 |
 | QF-ARENA-004 | Research/validation MVP target; unresolved strategy semantics, MT5 write access and LIVE trading remain unauthorized | DECIDED | Product Master; Workbench Product Charter |
 | QF-ARENA-005 | Readiness requires reproducible evidence and independent review; unmet criteria remain PARTIAL / NOT READY | DECIDED | Arena Offline Exchange Protocol; Development Governance |
-| QF-ARENA-007 | Arena Workspace is the primary bounded producer of scoped ZIP packages; Workbench stages them and Alice independently reviews PRs | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol |
+| QF-ARENA-007 | Arena Workspace is the primary bounded producer of scoped ZIP packages; Workbench quarantines/validates and Alice reviews/directly integrates accepted files | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol; Company Operating Model §§7, 12, 14 |
 
 
 ## Version History
@@ -87,6 +87,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.12.0 | 2026-11-26 | Reject privileged all-in-one Agent Canvas deployment; record revised frontend-only/host-supervisor candidate and WSL AppArmor compatibility risk. |
 | 1.13.0 | 2026-11-26 | Correct OpenHands topology to host-run Agent Canvas CLI/outer Control Plane with per-conversation Docker execution; reject unverified frontend-only split as documented upstream path. |
 | 1.14.0 | 2026-11-28 | Select QUANTFORGE Workbench and Arena Workspace ZIP exchange; supersede personal-fork/cross-fork and local OpenHands runtime decisions; clarify SQLite operational state plus immutable filesystem artifacts. |
+| 1.14.4 | 2026-11-28 | Second-pass alignment: correct QF-ARENA-007 short title to ZIP quarantine/Alice direct integration; confirm QF-GOV-002 routine branch policy and QF-ARENA-008/QF-SEC-003 boundaries. 48 IDs unchanged. |
 
 
 ## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint
@@ -108,7 +109,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 - No live trading, broker/account access, order execution or profitability claim is authorized by this decision.
 
 
-## QF-ARENA-007 — Arena-first production and Alice review — 2026-11-28
+## QF-ARENA-007 — Arena ZIP production and Alice direct integration — 2026-11-28
 
 **Status:** DECIDED.  
 **Decision:** Arena Workspace is the primary bounded engineering/research producer for approved missions and returns structured ZIP packages. Workbench performs secure intake, validation and external staging; Alice reviews and directly integrates accepted files on assistant/direct-development under QF-GOV-002. QF-GOV-001 applies only to explicitly authorized exceptional PRs. Taha authorizes mission scope, sensitive input sharing and package intake. Arena has no GitHub write, approval, merge or canonical promotion authority.  

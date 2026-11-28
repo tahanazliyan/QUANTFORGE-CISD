@@ -1,10 +1,9 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.1
+- Version: 1.4.2
 - Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
-- Last updated: 2026-11-28
 - Last updated: 2026-11-28
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
@@ -33,7 +32,7 @@
 |---|---|---|---|
 | Founder / CEO / Product & Capital Owner | Taha | Product direction, company objectives, capital, business priorities, final risk/release authorization | No AI may assume owner consent |
 | CTO / Chief Architect / Technical Director | Alice (ChatGPT) | System architecture, technical research, delegated technical decisions, work-package design, mission planning, review, quality gates, knowledge continuity | Cannot authorize capital exposure, broker access, live trading, or production release |
-| AI Engineering & Research Employee | Arena | Execute bounded missions; implement approved tools/modules; research; write docs/tests; analyze supplied fixtures; prepare evidence and PRs | No independent policy authority, no direct canonical promotion, no secrets/live credentials, no live execution |
+| AI Engineering & Research Employee | Arena Workspace | Execute bounded missions; implement approved tools/modules; research; write docs/tests; analyze supplied fixtures; return structured ZIP packages, manifests and evidence | No independent policy authority; no GitHub write/approval/merge; no direct canonical promotion; no secrets/live credentials; no live execution |
 
 این مدل عمداً سه نقش عملیاتی دارد. عنوان «کارمند هوش مصنوعی» یک نقش سازمانی/عملیاتی است و ادعای رابطه استخدامی یا شخصیت حقوقی مستقل نیست. واحدهای تخصصی در ادامه، نقش‌های کاری هستند و به معنی وجود Agent یا کارمند مستقل دیگر نیستند.
 
@@ -67,7 +66,7 @@ Alice می‌تواند کار را میان این واحدها برنامه‌
 Alice owns architecture, task decomposition, delegated technical decisions, review and continuity. Arena is the execution employee for bounded, evidence-producing missions. Owner retains product, capital, account, release and live-operation authority.
 
 ### Pillar B — Local Operations
-A Windows Local Control Center orchestrates approved local scripts and accesses the user's installed MT5 terminal in read-only mode for the first release. No local AI model and no AI API are required.
+Workbench owns the Windows desktop product shell and Local Operations capability. Python Core is the selected application core; PySide6 is the desktop UI direction subject to license review; PowerShell 7 remains supported for Windows host operations and registered task executors. Existing Local Control Center requirements are subsystem specifications, not a separate product. MT5 remains READ_ONLY initially. No local AI model or AI API is required.
 
 ### Pillar C — Knowledge & Evidence
 GitHub stores canonical specifications, decisions, source code, tests, sanitized evidence and handoffs. Raw private conversation archives, secrets and unnecessary personal/account data remain outside GitHub.
@@ -78,7 +77,7 @@ GitHub stores canonical specifications, decisions, source code, tests, sanitized
 |---|---|---|---|
 | QF-ORG-001 | Adopt the three-role company model: Taha / Alice / Arena | DECIDED | Explicit owner acceptance on 2026-11-24 |
 | QF-ORG-002 | Establish AI Workforce, Local Operations, Knowledge & Evidence as the three operating pillars | DECIDED | Clear separation of reasoning/execution, local computation and durable knowledge |
-| QF-ORG-003 | Arena may execute substantial bounded engineering/research work, not merely documentation | DECIDED | Increase throughput while retaining review, PR and acceptance gates |
+| QF-ORG-003 | Arena may execute substantial bounded engineering/research work, not merely documentation | DECIDED | Increase throughput while retaining scoped mission acceptance, manifest/hash/path validation, Alice review and Owner-controlled release gates; routine PRs are not required under QF-GOV-002 |
 | QF-ORG-004 | Alice remains architecture owner and reviewer; Arena does not approve its own deliverables | DECIDED | Avoid self-approval and preserve technical control |
 | QF-LOC-001 | Former standalone Windows Local Control Center product-shell decision | SUPERSEDED by QUANTFORGE Workbench | Existing compatible requirements are retained as Workbench subsystems |
 | QF-LOC-002 | Former PowerShell-first / WPF-later application-shell decision | SUPERSEDED by Python Core / PySide6 Workbench direction | Existing compatible job contracts may be reused after review |
@@ -86,22 +85,24 @@ GitHub stores canonical specifications, decisions, source code, tests, sanitized
 | QF-LOC-004 | Initial MT5 integration is read-only data export/inspection | DECIDED | No order submission, position changes, account control or AutoTrading |
 | QF-EVD-001 | Every run emits structured, reproducible reports and a manifest with provenance and hashes | DECIDED | Make results inspectable, replayable and auditable |
 | QF-EVD-002 | GitHub delivery is explicit, allowlisted and reviewable; no automatic arbitrary push | DECIDED | Prevent remote content from silently executing or publishing local data |
-| QF-SEC-001 | Arena receives only sanitized, task-scoped inputs; no credentials or raw private exports | DECIDED | Public Arena repository and previously observed owner-admin GitHub identity require least-privilege controls |
+| QF-SEC-001 | Arena receives only sanitized, task-scoped inputs; no credentials or raw private exports | DECIDED | Arena Workspace is an external ZIP producer; non-secret minimum-scope inputs only, no GitHub write identity or canonical promotion authority |
 | QF-HIST-001 | ChatGPT data-export recovery work is paused; existing files and status must remain untouched | DECIDED | Owner explicitly deferred the topic on 2026-11-24 |
 
 A decision marked DECIDED is not necessarily SPECIFIED in every dependent contract, IMPLEMENTED, VALIDATED or RELEASE_ELIGIBLE. Those statuses must be tracked separately.
 
-## 5. Local Control Center — target architecture
+## 5. Workbench Local Operations subsystem — target architecture
+
+> **Subsystem boundary (2026-11-28):** The following Local Evidence Pipeline design is retained as reusable subsystem requirements under QUANTFORGE Workbench. It is not a separate application shell and does not override the Workbench Charter/System Architecture. The former standalone Local Control Center and PowerShell-first/WPF shell decisions are SUPERSEDED by Python Core / PySide6 Workbench direction.
 
 ```text
-Windows Local Control Center
+Workbench Local Operations Subsystem
   |
   +-- Run Profile / Allowlisted Job Registry
   |
-  +-- PowerShell Orchestrator
+  +-- Workbench Python Core Orchestrator
   |     |
   |     +-- Preflight (repo, terminal, tools, paths, permissions)
-  |     +-- Sequential Python task runner
+  |     +-- Registered Python and PowerShell task executors
   |     +-- Timeout / cancellation / exit-code capture
   |     +-- Run manifest and log assembly
   |
@@ -124,7 +125,8 @@ Windows Local Control Center
   |
   +-- Explicit Export Review
         +-- allowlisted sanitized artifacts only
-        +-- Git branch / PR delivery
+        +-- direct integration to assistant/direct-development under QF-GOV-002
+        +-- exceptional PR only under QF-GOV-001; main remains owner-controlled
         +-- no silent push or merge
 ```
 
@@ -142,7 +144,7 @@ Do not create a parallel validation engine or duplicate CISD domain logic in the
 ### 5.2 First-release execution model
 
 - Windows 10/11 x64 target; actual local PC compatibility must be checked before implementation choices are finalized.
-- PowerShell 7 is the orchestration candidate; Python is the deterministic analysis runtime.
+- Python Core owns Workbench orchestration and deterministic analysis; PowerShell 7 provides Windows host support and registered legacy/task executors.
 - Jobs are registered by stable ID and version, not arbitrary shell text.
 - Each job declares input schema, output schema, allowed paths, timeout, expected exit behavior and evidence requirements.
 - Sequential execution is the default. A later dependency graph may allow safe parallelism only where explicitly declared.
@@ -284,4 +286,6 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.2.0 | 2026-11-26 | Prior company model, Arena GitHub execution and Local Control Center baseline. |
 | 1.3.0 | 2026-11-28 | Supersede Arena personal-fork workflow, retire local OpenHands runtime, adopt Workbench and Arena ZIP exchange, and update security/implementation status. |
 | 1.4.0 | 2026-11-28 | Adopt QF-GOV-002: direct routine integration on assistant/direct-development, branch minimization, push-triggered CI and owner-controlled main release. |
+| 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references and the post-governance Workbench/Arena delivery model. |
+| 1.4.2 | 2026-11-28 | Reconcile active Arena ZIP/Workbench/Python Core direction across roles and Local Operations; remove stale personal-fork/PR wording and duplicate metadata. |
 | 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references with Development & Validation Governance §18 and record the extended repository-quality validator checkpoint. |

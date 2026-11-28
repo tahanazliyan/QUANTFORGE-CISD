@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.50.0
+- Version: 1.51.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1767,3 +1767,30 @@ Continue with a deterministic external-reference inventory: deduplicate the coun
 
 ### Immediate continuation
 Continue the remaining unique-URL reachability checks and semantic/version/provenance review directly on assistant/direct-development under QF-GOV-002. Do not create a routine branch or PR; do not modify main or the legacy PRs.
+
+## 55. 2026-11-28 — final second-pass audit and Owner disposition gate
+
+### Exact source checkpoint
+- Live source read before this second-pass documentation package: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f on assistant/direct-development.
+- Tree SHA: c44484d5fd051f5664e7ab6ea222d780b2e8547f; recursive Tree 173 entries / 153 blobs / 20 directories / 3,152,424 bytes; truncated=false.
+- Three branches: assistant/direct-development, main and historical arena/mission-1-foundation. PR #1 and #2 remain OPEN to main; PR #31 remains CLOSED / MERGED. main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- QF-REPO-001 active work was performed directly on assistant/direct-development; no routine branch or PR was created.
+
+### Semantic / provenance second pass
+- Company Operating Model v1.4.2: Arena role now returns structured ZIP/manifests/evidence; Workbench is the product shell; Python Core owns application orchestration; PowerShell 7 is host/task support; QF-ORG-003 no longer implies routine PRs.
+- System Architecture v0.3.1: canonical references synchronized to Company Model v1.4.2 and Decision Register v1.14.4; LOC is a Workbench subsystem; LOC-1 is historical/superseded.
+- Decision Register v1.14.4: 48 rows / 48 unique IDs / 0 duplicates; 33 DECIDED, 13 SUPERSEDED, 2 APPROVED. QF-ARENA-007 title aligned to ZIP/quarantine/Alice direct integration.
+- LOC-0 v0.2.0: M-0003 identity/personal-fork/cross-fork PR route explicitly HISTORICAL / SUPERSEDED / NOT AUTHORIZED; no Arena mission execution is authorized.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+### External URL audit
+- Source SHA: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f.
+- Complete inventory: 112 HTTP(S) occurrences, 80 unique resources after fragment removal, across 96 Markdown files.
+- Statuses: 71 RETRIEVABLE; 2 RETRIEVABLE_WITH_AUTH_NOTICE; 1 REDIRECT_TARGET_UNVERIFIED; 1 ACCESS_CHALLENGE_UNVERIFIED; 4 SOURCE_NOT_FOUND_404_UNVERIFIED (former personal Arena PR #6–#9); 1 OWNER_METADATA_VERIFIED_PAGE_NOT_FETCHED.
+- Per-URL status, method, notes, occurrences and source files are in QF_EXTERNAL_URL_AUDIT_RESULTS.json (QF-REPO-001-EV-08). No inaccessible reference is silently classified as valid or dead.
+
+### AC-010 current finding — Owner-reserved disposition
+- GitHub branch resource summaries return protected=false / protection.enabled=false for main and assistant/direct-development.
+- Branch protection detail read returns 403 Resource not accessible by integration. Rulesets API returns 403 with the private-repository plan restriction.
+- Effective server-side ruleset enforcement is therefore BLOCKED / UNVERIFIED. No repository setting, permission, visibility or plan was changed.
+- The audit package is READY FOR OWNER DISPOSITION, not COMPLETE. QF-REPO-001 can close only after valid server-side evidence or Taha's explicit acceptance of this documented limitation and compensating operating controls.

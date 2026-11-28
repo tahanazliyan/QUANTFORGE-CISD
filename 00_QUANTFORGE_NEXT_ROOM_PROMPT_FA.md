@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.15.0
+- Version: 1.16.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -120,3 +120,11 @@ Live-verified 2026-11-28:
 - The exact external-reference audit remains bound to SHA 7185d5a6...: 112 occurrences / 80 unique resource URLs. Reachability is partial, not complete.
 - Branches remain three. PR #1 and PR #2 remain OPEN to main; PR #31 remains CLOSED / MERGED. main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
 - Next: continue the remaining unique-URL reachability checks and semantic/version/provenance review, directly on assistant/direct-development. No routine branch/PR; do not modify main or legacy PRs.
+
+## 13. Latest QF-REPO-001 second-pass checkpoint — 2026-11-28
+
+- Live source read for second-pass audit: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f; Tree 173 entries / 153 blobs / 20 directories / 3,152,424 bytes.
+- Current audit package reconciles active Company/Workbench/Arena/Governance/LOC sources; Decision Register v1.14.4 has 48 unique IDs; LOC-0 v0.2.0 marks the former personal-fork/PR route HISTORICAL / SUPERSEDED.
+- External URL audit: 112 occurrences / 80 unique resources, every URL classified in QF_EXTERNAL_URL_AUDIT_RESULTS.json. Unresolved access outcomes remain explicit.
+- AC-010 is the sole Owner-bound completion gate: branch API summaries indicate no branch protection; the detailed Branch Protection and Rulesets reads are blocked (403), with private-repository plan restrictions on Rulesets. No settings or plan changed.
+- Current disposition: QF-REPO-001 READY FOR OWNER DISPOSITION / NOT COMPLETE. Obtain Taha's explicit disposition or verifiable server-side evidence before changing to COMPLETE. No main merge or trading authorization.

@@ -74,3 +74,37 @@ These are dispositions on the PR branch, not proof that the changes have been me
 - DOC-010 remains BLOCKED / UNVERIFIED because the effective branch-protection/Rulesets controls are not observable through the available GitHub integration (403). No security setting was changed.
 - External URL reachability remains PARTIAL. The one unresolved SDK README URL and two Microsoft Learn pages belong to a HISTORICAL / SUPERSEDED local Agent runtime policy, not the active Workbench architecture.
 - Full semantic/version/provenance second-pass review across all historical domain documents remains OPEN; this addendum does not claim complete repository consistency.
+
+## 7. Second-pass semantic, version and historical-source audit — 2026-11-28
+
+### Current active-source alignment
+| Domain | Canonical source | Second-pass result |
+|---|---|---|
+| Product scope | Product Master v0.3.0 | APPROVED BASELINE; product boundary remains distinct from implementation. |
+| Product shell/capabilities | Workbench Product Charter v1.0.0 | APPROVED PRODUCT DIRECTION; Workbench app remains NOT IMPLEMENTED. |
+| Technical decomposition | System Architecture v0.3.1 | TECHNICAL BASELINE; not a claim of complete implementation. Canonical company/decision references synchronized to current versions. |
+| Company roles/operations | Company Operating Model v1.4.2 | APPROVED BASELINE; Arena Workspace ZIP output, Workbench Local Operations and QF-GOV-002 direct integration reconciled. |
+| Decision IDs/status | Decision Register v1.14.4 | 48 rows, 48 unique IDs, 0 duplicates; 33 DECIDED, 13 SUPERSEDED, 2 APPROVED. QF-ARENA-007 short title no longer implies mandatory PR review. |
+| Arena trust/delivery | Arena Offline Exchange Protocol v1.1.0; QF-ARENA-008 / QF-SEC-003 | ZIP is untrusted; quarantine, manifest/hash/path/size validation, no auto-execution, Alice review and allowlisted direct integration. No Arena GitHub write/approval/merge. Importer NOT IMPLEMENTED. |
+| Routine repository workflow | Development & Validation Governance §18; QF-GOV-002 | Direct routine integration on assistant/direct-development; no routine branch/PR. QF-GOV-001 is exceptional only; main owner-controlled. |
+| Local operations | LOC-0 v0.2.0 | Canonical subsystem specification under Workbench; prior M-0003 personal-fork/cross-fork PR delivery is HISTORICAL / SUPERSEDED. Workbench and importer NOT IMPLEMENTED. |
+| Strategy semantics | CISD Strategy Specification | DRAFT / NOT APPROVED; unresolved decisions and proposals remain non-normative. |
+| Local Agent runtime | Local Agent Runtime policy; AI Start; Decision Register QF-AGENT-001..007 | HISTORICAL / SUPERSEDED / RETIRED; no OpenHands, WSL/Docker Agent or local LLM selected. |
+
+### Historical-document disposition
+- Old PR/fork, personal Arena execution and OpenHands/WSL/Docker instructions remain in dated Handoff/log/mission records as historical evidence; the Handoff historical-state rule and specific supersession notices prevent them from acting as current instructions.
+- Arena Mission 1 and the three-session M-0003..M-0005 build program remain historical/NOT AUTHORIZED; they do not authorize execution.
+- LOC-1 plan remains HISTORICAL / SUPERSEDED as the primary application plan; compatible subsystem requirements may be reused only after Workbench review.
+- Knowledge Index §§17–20 Product Master/System Architecture v0.2.x references are explicitly HISTORICAL snapshots, not current-version pointers; those historical records were not rewritten.
+
+### Resolved live semantic conflicts
+- Company Operating Model's active Arena role no longer says Arena prepares PRs; it returns ZIP manifests and evidence.
+- Company Operating Model's Local Operations pillar now identifies Workbench as the product shell, Python Core as application core and PowerShell 7 as host/task support.
+- QF-ORG-003 rationale no longer treats routine PRs as mandatory; acceptance/review/validation and Owner-controlled release remain.
+- QF-ARENA-007 short register title and LOC-0 mission/status ledger are aligned with ZIP delivery and QF-GOV-002.
+- System Architecture references Company Operating Model v1.4.2 and Decision Register v1.14.4.
+
+### Acceptance limitation
+- AC-010 is not a documentation-consistency finding that Alice can close unilaterally. Branch API summaries report protected=false / protection.enabled=false for main and assistant/direct-development. Branch protection detail read returns 403 Resource not accessible by integration; Rulesets API returns 403 with a private-repository plan restriction. No repository setting, permission, visibility or plan was changed.
+- Effective server-side ruleset enforcement therefore remains BLOCKED / UNVERIFIED. Closure requires valid server-side evidence or an explicit Project Owner disposition accepting the documented limitation and compensating operating controls.
+- No trading, broker, Demo/LIVE or production-release authorization is implied by this second pass.

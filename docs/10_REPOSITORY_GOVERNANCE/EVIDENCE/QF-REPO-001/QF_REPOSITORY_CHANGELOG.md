@@ -96,3 +96,11 @@ This changelog snapshot is part of the final metadata refresh commit. Re-read PR
 - External URL review remains PARTIAL: 14 unique URLs in the historical Local Agent Runtime document were checked; one SDK README could not be fetched and two Microsoft Learn pages showed authorization notices. These are not active Workbench dependencies.
 - QF-GOV-002 remains the active direct-integration workflow; main is unchanged and owner-controlled.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.
+
+## 2026-11-28 — QF-REPO-001 second-pass semantic and external URL audit
+
+- Completed a second-pass review of active product/company/architecture/governance sources and historical LOC/Arena/local-agent instructions; resolved current contradictions in Company Operating Model, System Architecture, Decision Register and LOC-0 while preserving old snapshots.
+- Decision Register updated to v1.14.4 (48 IDs, no duplicates); current QF-ARENA-007 title reconciled with ZIP delivery and QF-GOV-002 direct integration.
+- External URL inventory classified all 80 unique resources (112 occurrences) and records results in QF_EXTERNAL_URL_AUDIT_RESULTS.json. 71 direct retrievals; 2 auth notices; 1 redirect; 1 access challenge; 4 historical personal Arena 404s; 1 organization owner metadata-only result.
+- AC-010 remains owner-bound: branch API summaries show protected=false; branch-protection details are 403 to the integration, Rulesets API 403 with private-plan limitation. No server-side setting, plan, visibility or permission was changed.
+- QF-REPO-001 is READY FOR OWNER DISPOSITION, NOT COMPLETE until Taha provides valid evidence or explicit owner disposition for AC-010.

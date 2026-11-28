@@ -134,3 +134,14 @@ Local Markdown/HTML target existence, local Markdown anchor resolution, JSON syn
 - All 80 resources have been enumerated and deduplicated, but only a prioritized subset has been browser-checked. Therefore AC-005 remains PARTIAL PASS, not COMPLETE.
 - Reachability is not semantic authority. Market-education pages and community articles must not override canonical QUANTFORGE Strategy Specification, requirements or approved decisions.
 - The personal Arena repository 404 is an access/not-found response from the current connector; it does not prove deletion. Preserve historical records and ask the Owner only if recovery of that source becomes necessary.
+
+## 12. Complete URL reachability/provenance classification — 2026-11-28
+
+- Source commit: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f; Tree SHA: c44484d5fd051f5664e7ab6ea222d780b2e8547f.
+- Complete inventory: 112 HTTP(S) occurrences in 96 Markdown files; 80 unique resource URLs after fragment removal.
+- Every unique resource is individually recorded with all source paths, occurrence count, retrieval method, status and limitation in `QF_EXTERNAL_URL_AUDIT_RESULTS.json` (QF-REPO-001-EV-08).
+- Status distribution: 71 RETRIEVABLE; 2 RETRIEVABLE_WITH_AUTH_NOTICE; 1 REDIRECT_TARGET_UNVERIFIED; 1 ACCESS_CHALLENGE_UNVERIFIED; 4 SOURCE_NOT_FOUND_404_UNVERIFIED (historical personal Arena PR #6–#9); 1 OWNER_METADATA_VERIFIED_PAGE_NOT_FETCHED.
+- 16 canonical QUANTFORGE-CISD PR links are API-verified CLOSED / MERGED; 9 historical Actions run/job URLs are API-verified SUCCESS. PR #1 and #2 are separate live OPEN PRs and remain unchanged.
+- The four historical personal Arena PR links remain UNVERIFIED because the connected GitHub app returns 404 for the personal repository; no same-number organization PR was substituted. The organization repo itself is metadata-verified.
+- Secondary research/education sources are not normative authority for CISD strategy rules. Link reachability does not approve strategy semantics.
+- AC-005: inventory and result classification COMPLETE for all 80 unique resources; unresolved access outcomes are explicitly preserved as UNVERIFIED rather than called broken or valid.

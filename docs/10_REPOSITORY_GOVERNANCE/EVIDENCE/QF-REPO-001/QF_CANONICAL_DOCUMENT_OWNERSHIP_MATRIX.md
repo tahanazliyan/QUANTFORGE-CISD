@@ -2,7 +2,8 @@
 
 - Evidence ID: QF-REPO-001-EV-02
 - Historical snapshot: integration HEAD 1a81f83ec12429cda774a885d576e1d970342d3d (PR #30 merge, 2026-11-28)
-- Latest audited governance/tooling checkpoint: e20d0b2adb54833316b44fd24d565a8e2a08e910
+- Historical repository-quality checkpoint: e20d0b2adb54833316b44fd24d565a8e2a08e910
+- Latest second-pass audit source checkpoint before this documentation package: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f
 - Status: ACTIVE INTEGRATION OWNERSHIP BASELINE
 
 ## 1. Ownership rules
@@ -50,3 +51,12 @@ This matrix was included in PR #30, which GitHub confirms CLOSED / MERGED into a
 - Alice owns technical review, scope/acceptance validation and eligible direct integration within delegated scope; Arena is an untrusted ZIP producer without GitHub write/approval/merge authority.
 - main remains the owner-controlled release baseline; a PR to main requires explicit Taha release-candidate authorization, successful exact-SHA CI and owner release approval.
 - The matrix is an ownership map, not evidence that Workbench or Arena ZIP importer is implemented.
+
+## 6. Latest live source and second-pass ownership checkpoint — 2026-11-28
+
+- Exact source commit read for the semantic/traceability second pass: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f.
+- Recursive Tree: 173 entries; 153 blobs/files; 20 directory entries; 3,152,424 blob bytes; truncated=false.
+- The canonical owners in §2 were compared with the live Tree and current Workbench/Company/Arena/Governance documents. No duplicate normative owner was identified in the audited domains.
+- The Local Control Center/LOC requirements are subsystem-level inputs to Workbench, not a separate product shell. Workbench Charter owns product capabilities; System Architecture owns technical decomposition; Arena Exchange Protocol owns ZIP intake/quarantine; Development Governance owns Git integration/release lifecycle.
+- Current owner boundaries: Taha owns product/capital/account/release authority; Alice owns delegated architecture/technical review and direct integration; Arena is an untrusted ZIP producer without GitHub write/approval/merge authority.
+- This ownership map does not prove server-side branch protection, application implementation, Arena ZIP importer implementation or trading readiness.
