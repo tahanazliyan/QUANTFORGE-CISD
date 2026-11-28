@@ -4,7 +4,7 @@
 - Audit date: 2026-11-28
 - Baseline HEAD: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
 - Integrated HEAD after PR #30: 1a81f83ec12429cda774a885d576e1d970342d3d
-- Current status: READY FOR OWNER DISPOSITION — NOT COMPLETE (second-pass semantic/version/provenance review and 80-resource URL classification completed; exact source checkpoint 2ee47170...; AC-010 remains BLOCKED / UNVERIFIED pending valid evidence or explicit Owner disposition)
+- Current status: COMPLETE WITH OWNER-ACCEPTED LIMITATION (AC-010 explicitly owner-dispositioned; server-side enforcement itself remains UNVERIFIED)
 
 ## 1. Acceptance criteria
 
@@ -202,7 +202,7 @@ QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No runtime, market/strategy corr
 | AC-007 | VERIFIED FOR REGISTER/TRACEABILITY STRUCTURE | Decision Register v1.14.4: 48 table rows, 48 unique IDs, 0 duplicates; 33 DECIDED, 13 SUPERSEDED, 2 APPROVED. QF-ARENA-007, QF-ARENA-008, QF-SEC-003, QF-GOV-001/002 and superseded QF-SEC-002 dispositions aligned. Decision status is not implementation/validation approval. |
 | AC-008 | VERIFIED FOR ARCHITECTURE CONSISTENCY | Product Master, Workbench Charter, System Architecture and Company Model agree on Local-first Workbench, Python Core, PySide6 direction (license review pending), PowerShell host support, SQLite and filesystem artifacts. Complete application remains NOT IMPLEMENTED. |
 | AC-009 | VERIFIED FOR CURRENT ARENA WORKFLOW | Arena ZIP producer, external quarantine, manifest/hash/path/size checks, no auto-execution, Alice review and direct integration under QF-GOV-002; no Arena GitHub write/approval/merge. Importer remains NOT IMPLEMENTED. |
-| AC-010 | BLOCKED / OWNER DISPOSITION REQUIRED | Branch API summaries report protected=false and protection.enabled=false for main and assistant/direct-development. Branch-protection detail endpoint is 403 Resource not accessible by integration; Rulesets API is 403 due private-repository plan limitation. Effective enforcement cannot be proven; no setting/plan/visibility/permission changed. |
+| AC-010 | OWNER-DISPOSITIONED / ACCEPTED LIMITATION | Taha explicitly accepted the documented limitation on 2026-11-28. Branch API summaries report protected=false / protection.enabled=false; detailed Branch Protection and Rulesets reads remain 403. Effective server-side enforcement remains UNVERIFIED; no setting, plan, visibility or permission changed. This is an Owner risk disposition, not a technical PASS. |
 | AC-011 | VERIFIED FOR CONTINUITY | Handoff v1.52.0, Session Log v1.16.0, Next-Room Prompt v1.17.0, File Catalog v0.19.0, README and QF-REPO-001 reports are committed and read back; exact-SHA Push/PR Checks 46161917501 / 46161922276 passed. |
 | AC-012 | VERIFIED FOR AUDIT CLAIMS | Repository Validator and offline URL inventory checks pass; Workbench app, Arena ZIP importer, full CISD runtime/backtest workflow and trading remain NOT IMPLEMENTED / NOT VALIDATED. |
 | AC-013 | VERIFIED FOR CHANGE CLASSIFICATION | Changes confined to documentation, repository-quality inventory/evidence and LOC-0 alignment. No MQL5 strategy source, schema semantics, trade logic, broker settings or authorization changed. |
@@ -213,7 +213,7 @@ QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No runtime, market/strategy corr
 - This package triggers new exact-SHA Push and existing PR #2 Checks. Their outcomes must be read before this checkpoint is treated as CI-verified.
 
 ### Completion gate
-QF-REPO-001 is **NOT COMPLETE** until AC-010 is supported by verifiable server-side enforcement evidence or Taha explicitly owner-dispositions the documented limitation. All other acceptance areas above are closed for the stated audit scope. No main merge, plan/visibility/security-setting change, Workbench implementation, Arena mission start, strategy approval, Demo or LIVE authorization is included.
+QF-REPO-001 is complete only when all feasible acceptance criteria are closed and any residual control limitation is explicitly accepted by the appropriate authority. Taha's explicit AC-010 disposition is recorded in §17 and EV-09. The mission is therefore **COMPLETE WITH OWNER-ACCEPTED LIMITATION**; AC-010 is not a technical PASS and effective server-side enforcement remains UNVERIFIED. No main merge, plan/visibility/security-setting change, Workbench implementation, Arena mission start, strategy approval, Demo or LIVE authorization is included.
 
 ## 16. Post-integration exact-SHA verification — 2026-11-28
 
@@ -226,3 +226,17 @@ QF-REPO-001 is **NOT COMPLETE** until AC-010 is supported by verifiable server-s
 - Live API read-back: exactly three branches; main SHA unchanged; PR #1/#2 OPEN and untouched; PR #31 CLOSED / MERGED.
 - Branch summaries for main and assistant/direct-development: protected=false, protection.enabled=false. Rulesets API remains 403 due private-repository plan restriction. No setting, plan, visibility or permission changed.
 - QF-REPO-001 remains READY FOR OWNER DISPOSITION / NOT COMPLETE solely because AC-010 still requires verifiable server-side enforcement or an explicit Project Owner disposition accepting the documented limitation.
+
+## 17. Owner disposition and QF-REPO-001 closure — 2026-11-28
+
+- Project Owner disposition: **ACCEPTED WITH LIMITATION**.
+- Recorded instruction (verbatim): `AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION`.
+- AC-010 final result: **OWNER-DISPOSITIONED / ACCEPTED LIMITATION**. This is an explicit risk disposition by the Project Owner, not a technical PASS, not VERIFIED server-side enforcement, and not evidence that branch protection or Rulesets are active.
+- Residual limitation accepted: branch API summaries report `protected=false` / `protection.enabled=false` for `main` and `assistant/direct-development`; detailed Branch Protection and Rulesets reads were unavailable (403). Effective server-side enforcement therefore remains **UNVERIFIED**.
+- No GitHub plan, repository visibility, branch-protection, Rulesets, permission, collaborator, token or security setting was changed as part of this disposition.
+- Compensating governance controls remain in force: `main` stays owner-controlled; no direct integration or promotion to `main`; PR #1 and PR #2 remain OPEN and untouched; no routine task branch/PR is created; changes are integrated on `assistant/direct-development` under QF-GOV-002 with evidence and exact-SHA CI; Taha retains release/merge authority.
+- Closure status: **QF-REPO-001 — COMPLETE WITH OWNER-ACCEPTED LIMITATION**. This closure is limited to the repository-integrity audit scope and its stated acceptance criteria.
+- Exclusions remain unchanged: no PR merge, main promotion, GitHub setting/plan/visibility change, Workbench implementation, Arena ZIP importer implementation, strategy approval, Demo authorization or LIVE trading authorization.
+- Detailed owner record: `QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (Evidence ID `QF-REPO-001-EV-09`).
+
+This section supersedes the open-gate wording in earlier audit snapshots. Historical records are retained as evidence of their original state and are not retroactively rewritten.

@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.17.0
+- Version: 1.18.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -9,7 +9,7 @@
 
 ## 1. Mission
 
-Continue QUANTFORGE under the canonical governance system. The QF-REPO-001 second-pass semantic/version/provenance review and 80-resource URL classification are complete for their stated scope; exact-SHA checks passed on 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67. All acceptance areas except AC-010 are closed for this audit scope. QF-REPO-001 remains READY FOR OWNER DISPOSITION / NOT COMPLETE until server-side enforcement is verifiably evidenced or Taha explicitly owner-dispositions the documented limitation. Do not change main, plan, visibility, permissions or security settings without explicit authority. Define the first bounded Workbench implementation mission only after the Owner gate is resolved.
+Continue QUANTFORGE under the canonical governance system. QF-REPO-001 is COMPLETE WITH OWNER-ACCEPTED LIMITATION after Taha's explicit AC-010 disposition on 2026-11-28. AC-010 is OWNER-DISPOSITIONED / ACCEPTED LIMITATION; effective server-side enforcement remains UNVERIFIED and is not a technical PASS. Do not change main, plan, visibility, permissions or security settings without separate explicit authority. No PR merge, main promotion, strategy approval, Demo or LIVE authorization follows from this closure.
 
 ## 2. Mandatory boot sequence
 
@@ -136,3 +136,12 @@ Live-verified 2026-11-28:
 - External inventory: 112 occurrences / 80 unique resources; every URL is individually classified in QF_EXTERNAL_URL_AUDIT_RESULTS.json.
 - Sole open Owner-reserved gate: AC-010. Current Branch API summary says protected=false for main and assistant/direct-development; Branch Protection details are 403 and Rulesets API is blocked by private-plan restriction.
 - No plan, visibility, permissions, branch settings, main or legacy PRs were changed. QF-REPO-001 is READY FOR OWNER DISPOSITION / NOT COMPLETE.
+
+## 15. Latest QF-REPO-001 owner disposition — 2026-11-28
+
+- Owner instruction: `AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION`.
+- AC-010: OWNER-DISPOSITIONED / ACCEPTED LIMITATION; server-side enforcement remains UNVERIFIED, not PASS.
+- Mission: **COMPLETE WITH OWNER-ACCEPTED LIMITATION**.
+- Full owner decision record: `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (EV-09); Acceptance Report §17 is authoritative.
+- Do not alter GitHub security settings, plan, visibility, permissions or `main`; PR #1/#2 remain open and unmerged.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.19.0
+- Version: 0.20.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1133,3 +1133,12 @@ This section supersedes earlier current inventory checkpoints without rewriting 
 - New QF-REPO-001 evidence: QF_EXTERNAL_URL_AUDIT_RESULTS.json; 80 unique resource URLs, 112 occurrences, all individually classified.
 - Exact-SHA Push and existing PR #2 repository-quality Checks both SUCCESS; 19 tests passed.
 - QF-REPO-001 remains READY FOR OWNER DISPOSITION / NOT COMPLETE while AC-010 is BLOCKED / UNVERIFIED.
+
+## 14.14 — QF-REPO-001 Owner disposition and closure — 2026-11-28
+
+- Owner record: `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (Evidence ID QF-REPO-001-EV-09).
+- Acceptance Report: `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_INTEGRITY_ACCEPTANCE_REPORT.md`, §17.
+- Owner instruction: `AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION`.
+- QF-REPO-001 status: COMPLETE WITH OWNER-ACCEPTED LIMITATION.
+- AC-010 is OWNER-DISPOSITIONED / ACCEPTED LIMITATION; server-side Branch Protection / Rulesets enforcement remains UNVERIFIED. No GitHub security setting, plan, visibility or permission changed.
+- This record adds audit evidence only; no Workbench, Arena ZIP importer, strategy, trading, broker or account implementation/authorization is implied.

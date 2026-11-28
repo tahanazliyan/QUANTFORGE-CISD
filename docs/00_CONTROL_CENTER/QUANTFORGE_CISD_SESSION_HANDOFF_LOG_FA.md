@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.16.0
+- Version: 1.17.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -258,3 +258,12 @@
 - Result: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 11 JSON parsed; 19 tests PASS; 112 URL occurrences / 80 unique resources.
 - Branch inventory remains three; main unchanged; PR #1/#2 OPEN and untouched; PR #31 CLOSED / MERGED.
 - QF-REPO-001 is READY FOR OWNER DISPOSITION / NOT COMPLETE because AC-010 remains BLOCKED / UNVERIFIED; no repository plan/visibility/security permission was changed.
+
+## 2026-11-28 — QF-REPO-001 Owner disposition and closure
+
+- Taha explicitly submitted `AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION`; disposition recorded as ACCEPTED WITH LIMITATION.
+- AC-010 is OWNER-DISPOSITIONED / ACCEPTED LIMITATION, not technical PASS; effective server-side enforcement remains UNVERIFIED.
+- Owner record: `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (EV-09).
+- QF-REPO-001 status: COMPLETE WITH OWNER-ACCEPTED LIMITATION.
+- No branch protection, Rulesets, GitHub plan, visibility, permission or security setting changed. main and PR #1/#2 remain untouched; no merge or release authorized.
+- Product/runtime/trading boundaries unchanged: Workbench and Arena ZIP importer NOT IMPLEMENTED; CISD Strategy DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

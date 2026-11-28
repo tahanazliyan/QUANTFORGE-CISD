@@ -99,3 +99,11 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - External resource audit: 112 occurrences / 80 unique resources, individually classified in `QF_EXTERNAL_URL_AUDIT_RESULTS.json`.
 - Current acceptance: READY FOR OWNER DISPOSITION / NOT COMPLETE. AC-010 remains BLOCKED / UNVERIFIED because current Branch API summaries report protected=false and effective Rulesets cannot be read under the private-repository plan restriction.
 - No security setting, plan, repository visibility or permission was changed. main remains owner-controlled; PR #1 and #2 remain OPEN and untouched.
+
+## QF-REPO-001 closure — Owner-accepted limitation — 2026-11-28
+
+- QF-REPO-001 is **COMPLETE WITH OWNER-ACCEPTED LIMITATION** after the Project Owner explicitly submitted `AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION`.
+- AC-010 is **OWNER-DISPOSITIONED / ACCEPTED LIMITATION**, not a technical PASS. Effective server-side Branch Protection / Rulesets enforcement remains **UNVERIFIED**.
+- The owner decision record is `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (EV-09); see Acceptance Report §17.
+- No GitHub plan, repository visibility, branch protection, Rulesets, permission or security setting changed. `main` remains owner-controlled; PR #1/#2 remain OPEN and unmerged.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

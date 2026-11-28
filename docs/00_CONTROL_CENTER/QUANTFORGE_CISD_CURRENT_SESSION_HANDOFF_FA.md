@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.52.0
+- Version: 1.53.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
-> Historical-state rule: Sections 1–55 are dated historical checkpoints. Section 56 is the latest second-pass semantic, external URL and exact-SHA CI checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–56 are dated historical checkpoints. Section 57 is the latest AC-010 Owner disposition and QF-REPO-001 closure checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QF-ROOM-TRANSFER-2026-11-28 (the exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1825,3 +1825,22 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 - CISD Strategy Specification: DRAFT / NOT APPROVED.
 - MT5: READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - No broker/account, capital, production release or trading authorization changed.
+
+## 57. 2026-11-28 — AC-010 Owner disposition and QF-REPO-001 closure
+
+### Owner decision
+- Taha explicitly accepted the documented AC-010 limitation with the instruction: `AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION`.
+- AC-010 is now **OWNER-DISPOSITIONED / ACCEPTED LIMITATION**. Effective server-side enforcement remains **UNVERIFIED**; this is not a technical PASS.
+- Owner record: `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (EV-09).
+
+### Mission result
+- QF-REPO-001: **COMPLETE WITH OWNER-ACCEPTED LIMITATION**.
+- Prior criteria closed for stated scope remain as recorded in the Acceptance Report. The residual AC-010 limitation is explicitly accepted by the Project Owner.
+- No GitHub plan, visibility, branch protection, Rulesets, permission or security setting was changed.
+
+### Unchanged project boundaries
+- `main` remains owner-controlled; no PR #1/#2 merge or main promotion is authorized.
+- No new branch or routine PR is created; QF-GOV-002 remains active on `assistant/direct-development`.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
+- CISD Strategy remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Refresh live branch refs, exact HEAD, PR states and CI before the next repository write.
