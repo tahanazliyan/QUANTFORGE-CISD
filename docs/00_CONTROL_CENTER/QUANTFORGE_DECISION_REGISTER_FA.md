@@ -34,7 +34,7 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 
 | QF-WB-001 | QUANTFORGE Workbench is the primary Windows desktop product with four capability domains | APPROVED | Workbench Product Charter §§1–2 |
 | QF-WB-002 | Python Core, PySide6 UI subject to license review, MQL5 adapter, PowerShell 7 support, SQLite operational state and versioned filesystem artifacts | DECIDED | Workbench Product Charter §3; System Architecture |
-| QF-ARCH-006 | SQLite owns operational relational state and journal records; filesystem owns versioned large datasets and immutable evidence | DECIDED | System Architecture persistence architecture |
+
 | QF-ARENA-008 | Arena Workspace returns structured ZIP packages; Workbench quarantines, validates, stages and prepares PRs | APPROVED | Arena Offline Workspace & Artifact Exchange Protocol |
 | QF-SEC-003 | Arena ZIPs are untrusted; secure extraction, manifest/hash/path checks, no auto-execution and isolated feature-branch promotion are mandatory | DECIDED | Arena Offline Workspace & Artifact Exchange Protocol §§3–6 |
 
@@ -51,7 +51,7 @@ Product decision records QF-PROD-001 through QF-PROD-005 were explicitly approve
 A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 
 | QF-LOC-005 | LOC-0 defines one allowlisted orchestration/evidence envelope and reuses existing Local Validation Bridge domain validators | DECIDED | LOC-0 Specification §§2–5 |
-| QF-LOC-006 | First prototype is PowerShell 7 + Python, synthetic-only, sequential and fail-closed; WPF is deferred | DECIDED | LOC-0 Specification §§3, 6–8 |
+| QF-LOC-006 | Legacy LOC-1 prototype was PowerShell 7 + Python, synthetic-only, sequential and fail-closed | SUPERSEDED as primary Workbench shell | LOC-0 Specification §§3, 6–8 |
 
 | QF-LOC-007 | LOC-1 uses the existing isolated schema Python environment and jsonschema dependency; no global-Python fallback or automatic installation | DECIDED | LOC-1 Implementation Plan §3.2 |
 | QF-LOC-008 | LOC-1 process launch is PowerShell 7 supervised, fixed-interpreter, structured-argument and no-shell; only exact registry entries execute | DECIDED | LOC-1 Implementation Plan §3.3 |
@@ -62,17 +62,17 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-PROD-004 | Operator autonomy is staged and human-controlled; LIVE remains disabled and unauthorized by default | DECIDED | Product Master Specification §14 |
 | QF-PROD-005 | Initial users are Founder / authorized internal operators; no external customer or multi-tenant commitment | DECIDED | Product Master Specification §14 |
 | QF-ARCH-001 | Initial system style is Local-first Modular Monolith with explicit ports-and-adapters boundaries | DECIDED | System Architecture §3.4 |
-| QF-ARCH-002 | PowerShell 7 orchestrates local jobs; Python owns deterministic data/research/validation tasks; MQL5 owns MT5 integration; WPF is deferred | DECIDED | System Architecture §3.4 |
-| QF-ARCH-003 | Initial persistence uses versioned filesystem artifacts/manifests; database adoption requires measured justification | DECIDED | System Architecture §3.4 |
+| QF-ARCH-002 | Python Core, PySide6 UI subject to license review, PowerShell 7 Windows support and MQL5 platform adapter | DECIDED | System Architecture §3.4 |
+| QF-ARCH-003 | SQLite for operational relational state/journal; versioned filesystem artifacts for large datasets and immutable evidence | DECIDED | System Architecture §3.4 |
 | QF-ARCH-004 | Use typed in-process interfaces and versioned JSON/structured arguments across process boundaries; no local HTTP service required initially | DECIDED | System Architecture §3.4 |
-| QF-ARCH-005 | Local Control Center is an allowlisted orchestrator/presentation layer and reuses existing domain validators | SUPERSEDED | System Architecture §3.4 |
+| QF-ARCH-005 | Former standalone Local Control Center product-shell decision | SUPERSEDED | System Architecture §3.4 |
 | QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
 | QF-ARENA-001 | Arena is a delegated, non-canonical implementation workspace; canonical specifications and release authority remain in the private product repository | DECIDED | Arena Three-Session Build Program §§1–2, 7 |
 | QF-ARENA-002 | Confidential authority documents may be transferred to Arena only after its execution repository is verified Private and access is least-privilege | SUPERSEDED | Arena Three-Session Build Program §3 |
 | QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | SUPERSEDED | Arena Three-Session Build Program §4, §7 |
-| QF-ARENA-004 | Three-session target is a locally usable research/validation MVP; unresolved strategy semantics, MT5 write access and LIVE trading remain unauthorized | DECIDED | Arena Three-Session Build Program §§5–6 |
-| QF-ARENA-005 | Readiness requires reproducible evidence and independent review; if criteria are unmet after M-0005, report PARTIAL / NOT READY rather than waive gates | DECIDED | Arena Three-Session Build Program §§5, 9 |
-| QF-ARENA-007 | Arena is the primary delegated executor for all approved implementation missions; Alice owns architecture, orchestration and independent review; local Windows runs are supporting evidence only | DECIDED | Arena Three-Session Build Program §§1, 4, 7; Current Session Handoff §33 |
+| QF-ARENA-004 | Research/validation MVP target; unresolved strategy semantics, MT5 write access and LIVE trading remain unauthorized | DECIDED | Product Master; Workbench Product Charter |
+| QF-ARENA-005 | Readiness requires reproducible evidence and independent review; unmet criteria remain PARTIAL / NOT READY | DECIDED | Arena Offline Exchange Protocol; Development Governance |
+| QF-ARENA-007 | Arena Workspace is the primary bounded producer of scoped ZIP packages; Workbench stages them and Alice independently reviews PRs | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol |
 
 
 ## Version History
@@ -85,59 +85,58 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.11.0 | 2026-11-26 | Record zero-cost/open-source engineering-agent requirement, local execution candidate, separate inference/cost boundary and Offline Patch Mode. |
 | 1.12.0 | 2026-11-26 | Reject privileged all-in-one Agent Canvas deployment; record revised frontend-only/host-supervisor candidate and WSL AppArmor compatibility risk. |
 | 1.13.0 | 2026-11-26 | Correct OpenHands topology to host-run Agent Canvas CLI/outer Control Plane with per-conversation Docker execution; reject unverified frontend-only split as documented upstream path. |
+| 1.14.0 | 2026-11-28 | Select QUANTFORGE Workbench and Arena Workspace ZIP exchange; supersede personal-fork/cross-fork and local OpenHands runtime decisions; clarify SQLite operational state plus immutable filesystem artifacts. |
 
 
-## QF-ARENA-006 — Arena execution repository made private
+## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint
 
-**Status:** VERIFIED / IMPLEMENTED  
-**Decision:** `QUANTFORGE-ARENA` may receive the versioned confidential Authority Pack only after GitHub metadata confirms Private visibility. On 2026-11-25, GitHub metadata independently confirmed `QUANTFORGE-ARENA` is Private and `QUANTFORGE-CISD` remains Private. This resolves the repository-visibility precondition only; it does not establish a separate least-privilege Arena Agent identity or verify current branch rules.  
-**Evidence:** GitHub repository metadata for `tahanazliyan/QUANTFORGE-ARENA` and `tahanazliyan/QUANTFORGE-CISD`, checked 2026-11-25.  
+**Status:** HISTORICAL / VERIFIED AS OF 2026-11-25; NOT A CURRENT EXECUTION PREREQUISITE.  
+**Decision record:** On 2026-11-25, GitHub metadata confirmed the former Arena repository and Canonical repository were Private. This fact is retained for historical traceability only. The current Arena Workspace ZIP workflow does not require a GitHub execution repository, fork, collaborator role or Agent identity.  
+**Evidence:** GitHub repository metadata for the former Arena repository and Canonical repository, checked 2026-11-25.  
 
 
-| QF-FIN-001 | Evidence-led financial objective: research/validation MVP, strategy validation, conditional prop evaluation and reinvestment only from actual withdrawals | DECIDED | Arena Three-Session Build Program §12; Current Session Handoff |
+| QF-FIN-001 | Evidence-led financial objective: research/validation MVP, strategy validation, conditional prop evaluation and reinvestment only from actual withdrawals | DECIDED | Product Master §14; Current Session Handoff |
 
 ### QF-FIN-001 — Evidence-led financial objective and paid-tool policy (2026-11-25)
 
 - The long-term objective is to develop a robust, independently validated trading/research capability that may improve the Product Owner's financial position and may eventually support a prop-firm evaluation and real withdrawals. This is an objective, not a guarantee of profitability, passing an evaluation or receiving withdrawals.
-- Immediate engineering priority remains completion of the existing three-session local research/validation MVP: M-0003, M-0004 and M-0005.
+- Immediate engineering priority is canonical governance alignment followed by a separately scoped Workbench implementation mission. The former M-0003..M-0005 three-session program is superseded and does not define the current delivery plan.
 - Strategy semantics must be formally resolved and approved before executable strategy claims. CISD remains DRAFT / NOT APPROVED until then.
 - GitHub Pro, ChatGPT Pro and paid Arena capabilities are deferred. The Product Owner will reconsider them only after actual funds have been received from a withdrawal and the financial position permits the expense.
 - Keep repositories Private; do not make them public or bypass security/governance requirements to avoid subscription costs.
 - No live trading, broker/account access, order execution or profitability claim is authorized by this decision.
 
 
-## QF-ARENA-007 — Arena-first execution reaffirmed (2026-11-26)
+## QF-ARENA-007 — Arena-first production and Alice review — 2026-11-28
 
-**Status:** DECIDED  
-**Decision:** Arena is the primary delegated execution workforce for approved QUANTFORGE engineering and research implementation work, including the three-session M-0003 → M-0004 → M-0005 program. Alice remains responsible for architecture, mission design, technical decisions, orchestration, independent review and permitted GitHub lifecycle operations. User-local Windows/Python execution is supporting or independent validation only when genuinely required; it must not become the default replacement for Arena delivery. Arena must not approve or merge its own work.  
-**Rationale:** The Product Owner explicitly reaffirmed that future implementation work should be completed by Arena. The previous M-0003 stop was caused by unresolved branch-protection and session-branch preconditions, not by a decision to abandon Arena.  
-**Constraints:** This decision does not waive any security, branch-protection, identity, review, snapshot, source-authority or mission acceptance gate. Both repositories remain Private. No paid upgrade, public visibility change, security downgrade or governance bypass is authorized. M-0003 remains BLOCKED until its mandatory preconditions are genuinely resolved; M-0004/M-0005 remain gated by prior mission review and merge.  
-**Evidence:** Product Owner instruction in the QUANTFORGE continuation room dated 2026-11-26; current Arena and Canonical GitHub state must be freshly re-verified before execution.
-
+**Status:** DECIDED.  
+**Decision:** Arena Workspace is the primary bounded engineering/research producer for approved missions and returns structured ZIP packages. Workbench performs secure intake, validation, staging and Git delivery. Alice owns architecture, mission design, technical review and eligible PR lifecycle operations under QF-GOV-001. Taha authorizes mission scope, sensitive input sharing and operator staging. Arena has no GitHub write, approval, merge or canonical promotion authority.  
+**Constraints:** No secrets or credentials; no automatic execution; no direct Canonical write; no strategy/risk semantic approval; no broker/account write; Demo requires separate authorization; LIVE remains disabled and unauthorized.  
+**Evidence:** Product Owner direction dated 2026-11-28; Arena Offline Workspace & Artifact Exchange Protocol v1.0.0.
 
 ## QF-AGENT-001..004 — Local Agent Runtime and zero-cost policy — 2026-11-26
 
-- **QF-AGENT-001 — DECIDED:** The MVP engineering-agent stack must be Free/Open Source and self-hosted. Paid subscriptions, paid model APIs and paid hosted execution remain disabled unless the Product Owner grants separate explicit approval. This is an owner cost constraint, not a claim that hardware/energy costs are zero.
-- **QF-AGENT-002 — PROPOSED:** OpenHands Agent Canvas + Agent Server, using a trusted host-side Supervisor and isolated per-conversation Docker execution, is the current local runtime candidate. Rootless Docker under Ubuntu 24.04 WSL2 is preferred for evaluation, not yet validated or installed.
-- **QF-AGENT-003 — DECIDED:** Agent UI/Server hosting is independent from LLM inference. A local Agent Server may still call a paid remote model. To meet the zero-API-cost requirement, inference must be local or otherwise proven free, with no paid Cloud fallback. No LLM has been selected.
-- **QF-AGENT-004 — DECIDED:** Initial local Agent execution uses Offline Patch Mode. The Agent receives no GitHub token, SSH key, Docker Socket, direct push/PR permission or access to unrelated/private host files. A trusted operator reviews and exports allowlisted outputs.
+- **QF-AGENT-001 — SUPERSEDED (2026-11-28):** The MVP engineering-agent stack must be Free/Open Source and self-hosted. Paid subscriptions, paid model APIs and paid hosted execution remain disabled unless the Product Owner grants separate explicit approval. This is an owner cost constraint, not a claim that hardware/energy costs are zero.
+- **QF-AGENT-002 — SUPERSEDED (2026-11-28):** OpenHands Agent Canvas + Agent Server, using a trusted host-side Supervisor and isolated per-conversation Docker execution, is the current local runtime candidate. Rootless Docker under Ubuntu 24.04 WSL2 is preferred for evaluation, not yet validated or installed.
+- **QF-AGENT-003 — SUPERSEDED (2026-11-28):** Agent UI/Server hosting is independent from LLM inference. A local Agent Server may still call a paid remote model. To meet the zero-API-cost requirement, inference must be local or otherwise proven free, with no paid Cloud fallback. No LLM has been selected.
+- **QF-AGENT-004 — SUPERSEDED (2026-11-28):** Initial local Agent execution uses Offline Patch Mode. The Agent receives no GitHub token, SSH key, Docker Socket, direct push/PR permission or access to unrelated/private host files. A trusted operator reviews and exports allowlisted outputs.
 
 These workforce decisions do not alter QF-LOC-003 or QF-PROD-002: the QUANTFORGE trading/research product does not acquire a runtime dependency on a local LLM or external AI API.
 
 
 ## QF-AGENT-005..006 — OpenHands execution-boundary revision — 2026-11-26
 
-- **QF-AGENT-005 — DECIDED:** QUANTFORGE will not deploy the all-in-one Agent Canvas Docker image with --privileged to enable the Agent itself to launch child containers. The Docker Socket must not be mounted into any Agent Execution Container. This is a security boundary, not a performance preference.
-- **QF-AGENT-006 — PROPOSED:** Evaluate Agent Canvas frontend-only connected to a trusted host-side Agent Server/Supervisor, using the SDK Docker Conversation Runtime to provision one execution container per conversation through the trusted Rootless Docker endpoint. The Agent Server may control the daemon; the Agent process/container may not. Compatibility, authentication, mounts, network controls and resource limits remain untested.
+- **QF-AGENT-005 — SUPERSEDED (2026-11-28):** QUANTFORGE will not deploy the all-in-one Agent Canvas Docker image with --privileged to enable the Agent itself to launch child containers. The Docker Socket must not be mounted into any Agent Execution Container. This is a security boundary, not a performance preference.
+- **QF-AGENT-006 — SUPERSEDED (2026-11-28):** Evaluate Agent Canvas frontend-only connected to a trusted host-side Agent Server/Supervisor, using the SDK Docker Conversation Runtime to provision one execution container per conversation through the trusted Rootless Docker endpoint. The Agent Server may control the daemon; the Agent process/container may not. Compatibility, authentication, mounts, network controls and resource limits remain untested.
 - Docker Rootless on Ubuntu 24.04 WSL is an open compatibility risk because Docker documents AppArmor/user-namespace requirements and Ubuntu on WSL documents AppArmor as not enabled. Do not weaken those kernel/security controls to force installation.
 - Docker Desktop remains a conditional fallback only; Windows 10 ESU support eligibility must be established before selecting or installing it.
 
 These decisions do not change QF-AGENT-001's no-paid-tools rule or QF-LOC-003/QF-PROD-002 product runtime separation.
 
 
-## QF-AGENT-007 — Corrected OpenHands host control-plane topology — 2026-11-26
+## QF-AGENT-007 — Historical OpenHands host control-plane topology — 2026-11-26
 
-- **Status: DECIDED (architecture candidate; deployment NOT APPROVED).**
+- **Status: SUPERSEDED (2026-11-28); retained as historical architecture research.**
 - Current upstream OpenHands documentation describes the supported multiple-Docker-sandboxes path as host-run Agent Canvas CLI + outer Agent Server/Control Plane + a separate Docker execution container for each Conversation. The host-side Control Plane routes requests and manages container lifecycle.
 - The outer Control Plane necessarily has authority to call the Docker Engine/daemon. This is a high-trust host privilege and must be isolated to the trusted operator/service account. No Docker Socket, Docker CLI credentials or daemon authority may be exposed inside Agent Execution Containers.
 - The prior proposed "frontend-only Canvas + independently hosted Agent Server" topology is superseded as an unverified split, not treated as the upstream documented installation path.
@@ -158,9 +157,9 @@ Workbench is the primary Windows desktop product and unifies Engineering & Repos
 
 Python Core, PySide6 desktop UI (subject to license/compliance review before distribution), MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal and versioned filesystem artifacts. This is a Local-first Modular Monolith, not a microservices deployment.
 
-## QF-ARCH-006 — Partitioned persistence
+## QF-ARCH-003 — Partitioned persistence
 
-SQLite stores operational relational state, metadata, job history and trade-journal records. Versioned filesystem artifacts store large datasets, immutable evidence, reports and experiment outputs. This clarifies rather than replaces the existing filesystem-artifact integrity rules.
+SQLite stores operational relational state, metadata, job history and trade-journal records. Versioned filesystem artifacts store large datasets, immutable evidence, reports and experiment outputs. This clarifies rather than replaces the existing filesystem-artifact integrity rules. QF-ARCH-006 remains the separate decision that the initial MT5 adapter is read-only.
 
 ## QF-ARENA-008 — Offline Workspace and controlled artifact exchange
 

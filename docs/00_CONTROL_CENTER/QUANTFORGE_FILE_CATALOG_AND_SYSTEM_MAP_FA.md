@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.7.0
+- Version: 0.8.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -915,10 +915,9 @@ acceptance_criteria:
 - Repository: tahanazliyan/QUANTFORGE-CISD
 - Branch: assistant/direct-development
 - Commit: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
-- Recursive Tree entries: 149
-- Blob/file entries: 136
-- Directory entries: 13
-- Total blob bytes: 2,945,955
+- Recursive Tree entries: 162
+- Blob/file entries: 146
+- Directory entries: 16
 - Tree truncated: false
 
 The detailed 131-file table in §4 is retained as the historical PR #13 inventory snapshot. The following five net files were added between that snapshot commit and the current baseline:
@@ -937,3 +936,28 @@ The Workbench Product Charter and Arena Offline Workspace & Artifact Exchange Pr
 ### 14.3 Status discipline
 
 This Catalog is a physical inventory and ownership map. A listed file does not prove its contents are approved, implemented or validated. Workbench and Arena ZIP Exchange remain NOT IMPLEMENTED at this baseline.
+
+
+### 14.4 QF-REPO-001 documentation package inventory
+
+The QF-REPO-001 feature snapshot adds ten files to the 136-file baseline:
+- docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md
+- docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_CANONICAL_DOCUMENT_OWNERSHIP_MATRIX.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DOCUMENTATION_CONSISTENCY_AUDIT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DECISION_TRACEABILITY_REPORT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REFERENCE_AND_LINK_VALIDATION_REPORT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_INTEGRITY_ACCEPTANCE_REPORT.md
+- docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_EVIDENCE_MANIFEST.json
+
+The evidence package is a snapshot-specific audit record. It does not create additional product or architecture authorities.
+
+
+## Version history — inventory refresh
+
+| Version | Date | Change |
+|---|---|---|
+| 0.7.0 | 2026-11-28 | Refresh the 131-file historical inventory to the 136-file live baseline and register Workbench/Arena governance ownership. |
+| 0.8.0 | 2026-11-28 | Add QF-REPO-001 evidence package and update inventory snapshot to 146 files / 16 directories / 162 entries. |

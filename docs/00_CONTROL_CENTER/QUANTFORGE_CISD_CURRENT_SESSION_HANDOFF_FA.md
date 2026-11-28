@@ -4,6 +4,8 @@
 - Version: 1.35.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
+
+> Historical-state rule: Sections 1–38 are dated historical checkpoints. Sections 39–40 describe the 2026-11-28 repository and architecture transition; the latest verified GitHub branch/PR state always supersedes any embedded SHA.
 - Current ChatGPT room: «QUANTFORGE — Local Agent Runtime and WSL storage preflight»
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1416,3 +1418,17 @@ Arena Workspace is a scoped producer returning structured ZIP packages. Workbenc
 ### Next action
 
 Finish the isolated QF-REPO-001 feature-branch documentation changes, validate the complete diff, open one PR to assistant/direct-development and read back its exact head/base SHA and state. Do not merge while effective ruleset/branch-protection controls remain UNVERIFIED. After PR acceptance, refresh this Handoff with the merged commit and define the first Workbench implementation mission.
+
+
+---
+
+## 40. 2026-11-28 — QF-REPO-001 documentation package commit
+
+- Audit branch: audit/qf-repo-001-20261128.
+- Initial documentation commit: 1f3cbd3a852e56a326b0f6b64259a4014033b5c4.
+- Parent: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Changed files in that commit: 29, all documentation/navigation/evidence.
+- Feature snapshot Tree: 162 entries, 146 blobs, 16 directories, not truncated.
+- No source code, schema, test, trading logic or repository security settings changed.
+- PR creation and final GitHub metadata verification are pending at this checkpoint.
+- No runtime tests were run. Workbench and Arena ZIP importer remain NOT IMPLEMENTED.

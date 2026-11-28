@@ -34,7 +34,7 @@
 |---|---|---|
 | QF-WB-001 | QUANTFORGE Workbench is the primary Windows desktop product, covering Engineering/Repository Management, Quantitative Research, Trading Operations, and Evidence/Audit/Journal. | APPROVED DIRECTION |
 | QF-WB-002 | Select Local-first Modular Monolith, Python Core, PySide6 UI subject to license review, MQL5 platform adapter, PowerShell 7 host support, SQLite operational state/journal and versioned filesystem artifacts. | APPROVED TECHNICAL DIRECTION |
-| QF-ARCH-006 | SQLite owns operational relational state and journal records; filesystem owns versioned large datasets and immutable evidence artifacts. | DECIDED |
+| QF-ARCH-003 | SQLite owns operational relational state and journal records; filesystem owns versioned large datasets and immutable evidence artifacts. | DECIDED |
 | QF-ARENA-008 | Arena operates as an isolated Workspace producer that returns a structured ZIP; Workbench performs quarantine, validation, staging and PR delivery. | APPROVED WORKFLOW |
 | QF-SEC-003 | Arena ZIPs are untrusted; no credentials; secure extraction, hash/path validation, no auto-execution, isolated feature branch and explicit operator approval are mandatory. | DECIDED |
 
@@ -52,3 +52,5 @@
 ## 5. Traceability note
 
 Decision status is distinct from specification, implementation, execution, validation and release authorization. No new decision in this report claims implementation or validation.
+
+QF-ARCH-006 remains the separate read-only MT5 adapter decision; it is not the persistence decision. The persistence partition is QF-ARCH-003.

@@ -13,15 +13,15 @@
 
 ## 1. Operating decision
 
-The primary development workflow is direct, incremental development by ChatGPT in the QUANTFORGE-CISD GitHub repository.
+The primary development workflow is Workbench-controlled local engineering and Git delivery. Alice owns architecture and independent technical review; Arena Workspace produces scoped ZIP packages; Taha authorizes package staging and retains owner-reserved decisions.
 
-**Superseded on 2026-11-24:** the former reviewer-only/optional Arena operating model is replaced by the approved AI workforce model below. Arena may now execute substantial bounded engineering and research missions; it remains non-authoritative for architecture approval, self-review, canonical promotion and release.
+**Superseded on 2026-11-24:** the former reviewer-only/optional Arena operating model is replaced by the approved AI workforce model below. Arena Workspace now produces bounded engineering and research packages as ZIP artifacts; it remains non-authoritative for architecture approval, self-review, canonical promotion and release.
 
 This decision does not authorize merge to main, live trading, broker access, or deployment.
 
 ## 2. Responsibilities
 
-### ChatGPT — Architecture and implementation lead
+### Alice — CTO / Chief Architect / Technical Authority
 - Reconcile available project sources and preserve provenance.
 - Maintain the master specification, decision register, requirements, schemas, and roadmap.
 - Research, select, decide and document technical and strategy-design baselines under the delegated authority policy; defer only when evidence or prerequisites are genuinely insufficient.
@@ -36,7 +36,7 @@ This decision does not authorize merge to main, live trading, broker access, or 
 - Supplies missing primary source artifacts or environment-specific broker details when required.
 - Explicitly authorizes any live-trading activation and other consequential account operations.
 
-### Arena Agent — AI Engineering & Research Employee
+### Arena Workspace — AI Engineering & Research Employee
 
 Arena is an execution employee for bounded research and engineering missions, not a formally independent reviewer. Arena may implement code, tests, tools and documentation under a written mission brief. Alice reviews its deliverables; Arena must not approve its own work. The connected GitHub identity and permission model must be verified independently; the M-0001 audit observed the owner's admin identity and did not establish a separate least-privilege identity.
 - Receives a written mission brief with exact scope, input allowlist, acceptance criteria, test/evidence requirements and stop conditions.
@@ -47,7 +47,7 @@ Arena is an execution employee for bounded research and engineering missions, no
 
 ## 3. Development and validation separation
 
-Development and review are separate workflow stages even when ChatGPT performs both:
+Development and review are separate workflow stages even when Alice performs both:
 1. Author changes.
 2. Inspect the complete diff.
 3. Run available automated validation.
@@ -130,7 +130,7 @@ Critical risk, order lifecycle, position reconciliation, and financial arithmeti
 
 ## 8. Decision record
 
-**Historical proposal — SUPERSEDED 2026-11-24:** Use ChatGPT as primary development lead and Arena only as optional reviewer/specialist. The approved current model is the three-role AI workforce in §11, with Arena as bounded execution employee and Alice as architecture owner/reviewer.
+**Historical proposal — SUPERSEDED 2026-11-24:** Use Alice as primary development lead and Arena only as optional reviewer/specialist. The approved current model is the three-role AI workforce in §11, with Arena as bounded execution employee and Alice as architecture owner/reviewer.
 
 **Rationale:** Reduces handoff overhead, preserves continuity across the accumulated CISD design work, and enables incremental repository changes under a single coherent architecture process.
 
@@ -140,7 +140,7 @@ Critical risk, order lifecycle, position reconciliation, and financial arithmeti
 
 ## 9. Delegated technical decision authority
 
-The project owner has delegated technical and strategy-design decision authority and eligible technical PR lifecycle management to ChatGPT/Alice. ChatGPT is responsible for researching, selecting, documenting and maintaining the best-supported CISD semantics and technical architecture without requiring the owner to adjudicate specialist details.
+The project owner has delegated technical and strategy-design decision authority and eligible technical PR lifecycle management to Alice/Alice. Alice is responsible for researching, selecting, documenting and maintaining the best-supported CISD semantics and technical architecture without requiring the owner to adjudicate specialist details.
 
 This delegation supersedes earlier wording requiring owner approval for every routine technical decision. It does not authorize live trading, capital exposure, production release, or merge to main.
 
@@ -200,14 +200,14 @@ Hermes has been discontinued and is outside the active QUANTFORGE-CISD scope.
 
 ## 13. Chat-room continuity, project knowledge index and deduplication
 
-ChatGPT conversation rooms are temporary workspaces, not independent sources of truth. Moving to a new room must not reset project decisions, repeat completed research, or create parallel copies of specifications.
+Alice conversation rooms are temporary workspaces, not independent sources of truth. Moving to a new room must not reset project decisions, repeat completed research, or create parallel copies of specifications.
 
 The following repository records form the continuity layer:
 
 - `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`: canonical document map, authority rules, classification and deduplication policy.
 - `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`: the single rolling operational handoff. Update it before a planned room transition and after material progress.
 - `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md`: append-only, concise index of room transitions and handoff revisions. It points to canonical records and does not repeat their contents.
-- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md`: separate pending task for recovering the 18 historical CISD conversations from the user's ChatGPT export.
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_HISTORICAL_CONVERSATION_RECOVERY_FA.md`: separate pending task for recovering the 18 historical CISD conversations from the user's Alice export.
 
 ### Required transition protocol
 
@@ -223,7 +223,7 @@ The following repository records form the continuity layer:
 
 - Store durable project knowledge, technical decisions, evidence references, test outcomes and non-secret operational handoff details.
 - Never commit passwords, API keys, access tokens, private keys, recovery codes, session cookies, personal account identifiers, or unrelated sensitive personal information.
-- Raw ChatGPT export archives and raw conversation dumps remain local/private unless the owner explicitly chooses a secure handling method. The repository receives only reviewed, project-relevant findings and provenance references.
+- Raw Alice export archives and raw conversation dumps remain local/private unless the owner explicitly chooses a secure handling method. The repository receives only reviewed, project-relevant findings and provenance references.
 - If a conversation contains a credential or secret, redact it from all handoff and canonical documents; do not preserve it merely for continuity.
 
 ### Single-source and duplication rules
@@ -242,7 +242,7 @@ The mandatory bootstrap and response-checkpoint protocol is defined in:
 
 - `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md`
 
-This document is the first-read entrypoint for every ChatGPT room and every assistant instance working on this repository. It defines the ordered boot sequence, repository knowledge tree, authority boundaries, and mandatory PER-RESPONSE CHECKPOINT.
+This document is the first-read entrypoint for every Alice room and every assistant instance working on this repository. It defines the ordered boot sequence, repository knowledge tree, authority boundaries, and mandatory PER-RESPONSE CHECKPOINT.
 
 ### Required behavior
 
@@ -262,7 +262,7 @@ The three allowed checkpoint outcomes are `HANDOFF_UPDATED`, `NO_PERSISTENT_CHAN
 The owner approved the three-role company model and the use of Arena for substantial bounded engineering/research execution. This changes the previous operational assumption that Arena is limited to small documentation experiments; it does **not** transfer technical decision authority or release authority.
 
 - Taha remains Founder, Product Owner and Capital Owner.
-- Alice (ChatGPT) remains CTO/Chief Architect and delegated technical decision authority. Alice defines architecture, decomposes work, writes mission briefs, reviews Arena output and maintains canonical project knowledge.
+- Alice (Alice) remains CTO/Chief Architect and delegated technical decision authority. Alice defines architecture, decomposes work, writes mission briefs, reviews Arena output and maintains canonical project knowledge.
 - Arena is an execution employee for bounded missions: research, implementation, tests, tools, documentation and evidence production. Arena does not approve its own output, redefine normative strategy semantics without an approved brief, promote to canonical, or authorize release.
 - Arena tasks must have a mission ID, exact repository/branch scope, allowlisted paths, sanitized inputs, acceptance criteria, test/evidence requirements, limitations and stop conditions.
 - All Arena output is untrusted until reviewed. Public Arena artifacts are treated as public; private CISD source, raw MT5 account data, credentials and private conversation exports must not be placed in the public Arena repository.

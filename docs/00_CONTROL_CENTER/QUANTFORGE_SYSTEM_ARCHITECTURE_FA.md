@@ -4,7 +4,8 @@
 - Version: 0.2.0
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
-- Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.1 — APPROVED BASELINE
+- Last updated: 2026-11-28
+- Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.3.0 — APPROVED BASELINE
 - Technical authority: Alice (delegated CTO / Chief Architect)
 - Product, capital, account and release authority: Taha (Product Owner)
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -40,9 +41,9 @@ This architecture may decide technical structure within the approved product bou
 
 | Concern | Canonical owner | This document's role |
 |---|---|---|
-| Product identity, outcomes, scope and approved product decisions | Product Master v0.2.1 | Derives technical structure; does not redefine product intent |
+| Product identity, outcomes, scope and approved product decisions | Product Master v0.3.0 | Derives technical structure; does not redefine product intent |
 | Stable product/company decisions | Decision Register and the relevant rationale document | Records technical architecture decisions separately |
-| Company roles and local operating model | Company Operating Model v1.1.0 | Preserves role and authority boundaries |
+| Company roles and local operating model | Company Operating Model v1.3.0 | Preserves role and authority boundaries |
 | CISD market semantics | CISD Strategy Specification and RP decision/contracts | Treats the current strategy document as DRAFT / NOT APPROVED |
 | Data/event schemas and hash recipes | Canonical files under `docs/04_SCHEMAS/` | Consumes existing contracts; no parallel schema authority |
 | Specialist validation and local validation | `tools/cisd-validation/`, `tools/local-validation/` | Defines adapters and boundaries; does not duplicate validators |
@@ -121,9 +122,9 @@ The following technical decisions are selected under the active delegated techni
 |---|---|---|
 | QF-ARCH-001 | Use a Local-first Modular Monolith with explicit ports-and-adapters boundaries for the initial product | Keeps modules testable and replaceable without premature distributed-system complexity |
 | QF-ARCH-002 | Assign Python to the Workbench Core and deterministic data/research/validation tasks, PySide6 to the desktop UI subject to license review, PowerShell 7 to Windows host support, and MQL5 to MT5 platform integration | Reuses the approved stack and separates platform/presentation concerns |
-| QF-ARCH-003 | Use versioned filesystem artifacts and manifests as the initial persistence/evidence mechanism; do not introduce a database until measured requirements justify it | Preserves reproducibility and local operation while avoiding premature storage infrastructure |
+| QF-ARCH-003 | Use SQLite for operational relational state and journal records; use versioned filesystem artifacts for large datasets and immutable evidence | Separates queryable operational state from immutable, content-addressed artifacts |
 | QF-ARCH-004 | Use typed in-process interfaces for Python modules and versioned JSON contracts with structured process arguments across LOC process boundaries; no local HTTP service is required initially | Makes boundaries explicit, inspectable and testable |
-| QF-ARCH-005 | Keep the Control Center as an allowlisted orchestrator/presentation layer that reuses existing validators and never duplicates domain logic | Preserves a single canonical implementation for CISD semantics and validation |
+| QF-WB-001 | Use Workbench as the desktop shell and workflow coordinator; keep domain engines, validators, risk controls and platform adapters independently testable | Preserves modularity and avoids duplicated domain logic |
 | QF-ARCH-006 | Keep the initial MT5 adapter read-only and structurally separate from any order/trade API | Prevents accidental expansion of account or execution capability |
 
 ### 3.3 Dependency rule
@@ -999,7 +1000,7 @@ A deferred decision is not an invitation for a developer to choose an undocument
 
 | ID | Acceptance criterion | Verification |
 |---|---|---|
-| SA-AC-001 | Architecture derives from Product Master v0.2.1 and preserves QF-PROD-001..005 | Cross-document traceability review |
+| SA-AC-001 | Architecture derives from Product Master v0.3.0 and Workbench Charter v1.0.0 and preserves QF-PROD-001..005 | Cross-document traceability review |
 | SA-AC-002 | Local-first Desktop-first deployment is explicit; cloud runtime is not required | Deployment and dependency review |
 | SA-AC-003 | Modular Monolith boundaries and dependency direction are explicit | Component/dependency review |
 | SA-AC-004 | L0–L8 mapping remains consistent with Engineering Architecture & Roadmap | Layer mapping review |
@@ -1062,6 +1063,7 @@ The architecture baseline is ready for technical review when:
 | 0.1.0 | 2026-11-25 | Initial System Architecture baseline derived from Product Master v0.2.0; defines local-first modular monolith, L0–L8 mapping, data/evidence flow, LOC and MT5 boundaries, security and failure model. |
 | 0.1.1 | 2026-11-25 | Record six delegated technical architecture decisions QF-ARCH-001..006 as the explicit technical baseline. |
 | 0.1.2 | 2026-11-25 | Align Product Master references and acceptance traceability to Product Master v0.2.1; no architecture decision changed. |
+| 0.2.0 | 2026-11-28 | Align System Architecture with Workbench Charter v1.0.0, Python Core/PySide6 stack, Arena ZIP exchange, and SQLite operational state plus versioned filesystem artifacts. |
 | 0.1.3 | 2026-11-25 | Align Decision Register reference to v1.6.0; no architecture decision changed. |
 
 
@@ -1086,7 +1088,7 @@ The Workbench is not itself the strategy algorithm, deterministic backtest engin
 - SQLite: operational relational state, job history, configuration metadata and trade/opportunity journal.
 - Versioned filesystem artifacts: large market datasets, immutable evidence, experiment outputs, logs and package payloads.
 
-### 14.3 Persistence boundary — QF-ARCH-006
+### 14.3 Persistence boundary — QF-ARCH-003
 
 SQLite is not the storage authority for immutable large artifacts. SQLite stores relational operational state and journal records; filesystem artifacts are versioned, content-hashed and referenced by manifests. A database record must not replace the exact artifact identity, hash or source provenance.
 

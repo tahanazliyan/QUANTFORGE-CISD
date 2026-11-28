@@ -11,7 +11,7 @@ The recursive Tree API returned 149 entries: 136 blobs and 13 directories, with 
 
 ## 2. Markdown link-path validation
 
-- Markdown files inspected: 85.
+- Markdown files inspected: 94 (85 baseline files plus 9 new Markdown files).
 - Relative Markdown link targets checked against the exact recursive Tree: all 85 files.
 - Missing internal link target paths found: 0.
 - External URL reachability: NOT CHECKED.
@@ -22,7 +22,7 @@ Result: PASS for relative Markdown target-path existence only; not a claim that 
 
 ## 3. JSON validation
 
-All 9 JSON files in the current Tree parsed successfully with JSON parsing:
+All 10 JSON files in the feature Tree parsed successfully with JSON parsing:
 - PROJECT_PROGRESS_MODEL.json
 - CISD_EVENT_CONTRACTS.schema.json
 - RP07_EVIDENCE_ARTIFACTS.schema.json
@@ -33,7 +33,7 @@ All 9 JSON files in the current Tree parsed successfully with JSON parsing:
 - schema_smoke_cases.json
 - semantic_smoke_bundle.json
 
-The principal CISD event schema contains 103 definitions; the RP07 evidence schema contains 70 definitions. JSON parsing does not prove schema validity against all fixtures or semantic correctness.
+The principal CISD event schema contains 103 definitions; the RP07 evidence schema contains 70 definitions. The QF-REPO-001 evidence manifest also parses successfully. JSON parsing does not prove schema validity against all fixtures or semantic correctness.
 
 ## 4. Code inventory and static screening
 
@@ -50,3 +50,5 @@ Project tests were NOT EXECUTED as part of this repository documentation audit. 
 ## 6. Acceptance interpretation
 
 The path and JSON checks above are narrow static checks. They do not prove architecture consistency, test pass, runtime behavior, security completeness, trading readiness or release authorization.
+
+Feature-branch validation: nine newly added Markdown files were checked against the feature Tree; no missing relative link target paths were found. The modified README and continuation documents remain subject to the final second-pass scan.

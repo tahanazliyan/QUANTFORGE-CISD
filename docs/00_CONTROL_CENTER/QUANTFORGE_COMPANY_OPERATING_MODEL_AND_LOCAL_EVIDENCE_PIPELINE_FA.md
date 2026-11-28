@@ -1,9 +1,11 @@
-# QUANTFORGE — مدل عملیاتی شرکت، نیروی کار هوش مصنوعی و معماری عملیات محلی
+# QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
 - Version: 1.3.0
 - Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
+- Last updated: 2026-11-28
+- Last updated: 2026-11-28
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
 - AI execution workforce: Arena
@@ -78,8 +80,8 @@ GitHub stores canonical specifications, decisions, source code, tests, sanitized
 | QF-ORG-002 | Establish AI Workforce, Local Operations, Knowledge & Evidence as the three operating pillars | DECIDED | Clear separation of reasoning/execution, local computation and durable knowledge |
 | QF-ORG-003 | Arena may execute substantial bounded engineering/research work, not merely documentation | DECIDED | Increase throughput while retaining review, PR and acceptance gates |
 | QF-ORG-004 | Alice remains architecture owner and reviewer; Arena does not approve its own deliverables | DECIDED | Avoid self-approval and preserve technical control |
-| QF-LOC-001 | Build a Windows Local Control Center as an orchestration/presentation layer over existing scripts | DECIDED | Avoid duplicating validation/business logic |
-| QF-LOC-002 | First local pipeline uses Python + PowerShell; WPF/C# desktop GUI is a later product shell | DECIDED | Deliver a small working orchestration prototype before investing in GUI |
+| QF-LOC-001 | Former standalone Windows Local Control Center product-shell decision | SUPERSEDED by QUANTFORGE Workbench | Existing compatible requirements are retained as Workbench subsystems |
+| QF-LOC-002 | Former PowerShell-first / WPF-later application-shell decision | SUPERSEDED by Python Core / PySide6 Workbench direction | Existing compatible job contracts may be reused after review |
 | QF-LOC-003 | No local AI model or AI API is a dependency | DECIDED | All local computation is deterministic automation; Alice/Arena operate through ChatGPT/GitHub |
 | QF-LOC-004 | Initial MT5 integration is read-only data export/inspection | DECIDED | No order submission, position changes, account control or AutoTrading |
 | QF-EVD-001 | Every run emits structured, reproducible reports and a manifest with provenance and hashes | DECIDED | Make results inspectable, replayable and auditable |
@@ -201,30 +203,35 @@ Arena Workspace may produce bounded implementation packages. Workbench performs 
 
 ## 7. Security, trust and failure policy
 
-- Treat repository content, downloaded files, report text and Arena output as untrusted data, not executable instructions.
-- Never execute arbitrary scripts simply because an agent generated or committed them.
-- All executable jobs must be allowlisted, versioned and inspected before first approval.
-- No secrets, tokens, passwords, private keys, account credentials, raw private ChatGPT export or unnecessary personal data in either GitHub repository.
-- `tahanazliyan/QUANTFORGE-ARENA` was verified Private on 2026-11-26. This resolves confidentiality only; branch protection/Ruleset enforcement and least-privilege execution identity remain separately gated. Do not claim an active protection rule without fresh evidence.
-- Use least privilege. Owner-admin identity observed in M-0001 is not an acceptable basis for assuming safe delegated automation.
-- Fail closed on unknown input, schema mismatch, unexpected file paths, hash mismatch, unrecognized job ID, nonzero exit, timeout or incomplete evidence.
-- A report upload is not an authorization to merge or deploy.
+- Treat all repository content, downloaded files, Arena ZIPs, report text and package instructions as untrusted data.
+- No passwords, PATs, API keys, SSH keys, broker credentials, account identifiers, recovery codes, session cookies or raw private conversation exports may enter Git or Arena packages.
+- Arena Workspace receives only the minimum mission-scoped, non-secret input files accepted by the Product Owner.
+- Workbench validates manifest, path, size, hash and source-base identity before any repository staging.
+- Never auto-execute scripts, binaries, installers, macros or commands from Arena output.
+- Workbench stages candidate content only on an isolated feature branch; no direct push to assistant/direct-development or main.
+- Fail closed on dirty worktree, unknown source base, invalid archive, path traversal, duplicate/case-colliding paths, hash mismatch, unexpected file type, unapproved delete or incomplete evidence.
+- No GitHub write credential or approval/merge permission is provided to Arena.
+- Alice reviews technical content; Taha retains owner-reserved product, security, account and capital decisions.
+- Effective branch protection/rulesets are currently UNVERIFIED through the connected API; merge remains BLOCKED until verified.
 - No Live trading, order submission or capital exposure is authorized by this architecture.
 
 ## 8. Acceptance and implementation status
 
-As of approval:
-- Company operating model: DECIDED / DOCUMENTED in this file.
-- Three operating pillars: DECIDED.
-- Local Control Center target architecture: DECIDED / DOCUMENTED.
-- Existing product requirements and Local Validation Bridge: EXIST; they require a controlled requirements delta.
-- Orchestrator prototype: NOT IMPLEMENTED by this decision.
-- MT5 read-only adapter: NOT IMPLEMENTED / NOT VALIDATED.
-- Evidence schema/manifest: NOT IMPLEMENTED as a new run contract.
-- GitHub export automation: NOT IMPLEMENTED.
-- WPF application: NOT IMPLEMENTED.
-- Arena least-privilege identity: NOT ESTABLISHED.
-- ChatGPT export recovery: PAUSED; existing recovery documents and artifacts are intentionally untouched.
+As of 2026-11-28:
+- Workbench product/technical direction: APPROVED / SPECIFIED in the Workbench Charter and System Architecture.
+- Workbench executable application and PySide6 UI: NOT IMPLEMENTED.
+- Arena ZIP importer, quarantine and controlled staging: SPECIFIED / NOT IMPLEMENTED.
+- Repository synchronization/update/rollback UI: NOT IMPLEMENTED.
+- Quantitative Research and deterministic backtest integration: PLANNED / NOT IMPLEMENTED as a Workbench product workflow; existing CISD validation tools remain separate.
+- MT5 adapter: NOT IMPLEMENTED / initial READ_ONLY only.
+- Signal-only and Shadow: PLANNED / NOT IMPLEMENTED.
+- Broker Demo: NOT AUTHORIZED / NOT IMPLEMENTED.
+- LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
+- OpenHands / WSL / Docker / local-LLM runtime: HISTORICAL / SUPERSEDED.
+- Arena GitHub identity / personal fork / cross-fork PR workflow: SUPERSEDED.
+- Local Control Center documents: retained as subsystem specifications or historical implementation plans, not a separate product.
+- QF-REPO-001: documentation alignment PR in progress; no runtime implementation or tests claimed.
+- Local working-tree state and effective GitHub ruleset enforcement: UNVERIFIED.
 
 ## 9. Immediate next action
 
@@ -252,3 +259,11 @@ Selected direction: Local-first Modular Monolith; Python Core; PySide6 desktop U
 
 MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires separate explicit authorization. LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
 
+
+
+## 14. Version history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0 | 2026-11-26 | Prior company model, Arena GitHub execution and Local Control Center baseline. |
+| 1.3.0 | 2026-11-28 | Supersede Arena personal-fork workflow, retire local OpenHands runtime, adopt Workbench and Arena ZIP exchange, and update security/implementation status. |

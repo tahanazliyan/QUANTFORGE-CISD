@@ -31,3 +31,12 @@ No strategy semantics, risk policy, trading logic, account credentials, broker s
 ## 3. Change classification
 
 All changes are documentation/evidence changes. No runtime implementation is included. Workbench and ZIP importer remain NOT IMPLEMENTED.
+
+## 3. Verified feature-branch commit
+
+- Initial documentation commit: 1f3cbd3a852e56a326b0f6b64259a4014033b5c4.
+- Parent: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Initial commit changed 29 files, all Markdown/JSON documentation, navigation and audit evidence.
+- The second reconciliation pass updates canonical references, decision statuses, Handoff, File Catalog and acceptance evidence. Its commit SHA is recorded in the final GitHub read-back.
+- PR target remains assistant/direct-development.
+- No PR has been created at the time of this changelog revision.
