@@ -75,6 +75,7 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 ## Latest live repository checkpoint — 2026-11-28
 
 - Latest exact-SHA audit checkpoint: `7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d` on `assistant/direct-development`.
+- Later documentation/evidence sync HEAD: `44f30f796e055610c8a12f93a44308f74269332e` (parent 7185d5a6...); its exact-SHA Push/PR Checks both passed.
 - Recursive Tree: 153 blobs, 20 directories, 173 entries, 3,132,763 bytes, `truncated=false`.
 - Branch refs: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`; exactly three refs. PR #1 and #2 remain OPEN to `main`; PR #31 is CLOSED / MERGED by fast-forward.
 - `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.

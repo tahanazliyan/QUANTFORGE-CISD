@@ -175,3 +175,10 @@ QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Semantic/version/provenance seco
 | AC-013 | VERIFIED FOR TOOLING CHANGE CLASSIFICATION | Changes are confined to repository-quality inventory tooling/tests/workflow, LOC-0 illustrative Markdown formatting and continuity evidence. No MQL5, JSON Schema or strategy semantics changed. |
 
 QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. No runtime, market/strategy correctness or trading authorization is claimed.
+
+## 12. Latest documentation/evidence synchronization HEAD — 2026-11-28
+
+- Handoff/Navigation/Catalog/Acceptance/Reference-report/README synchronization commit: 44f30f796e055610c8a12f93a44308f74269332e; parent 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d.
+- Push Run 46135661005 and existing PR #2 Run 46135665564 both completed SUCCESS on the exact SHA; 19 repository-quality tests passed.
+- This commit is documentation/evidence only. The exact URL-inventory audit remains bound to 7185d5a6... (112 occurrences / 80 unique resources) and is not changed by the later synchronization.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. AC-005 remains PARTIAL; AC-010 remains BLOCKED / UNVERIFIED. No security setting or trading authorization changed.

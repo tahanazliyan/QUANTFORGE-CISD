@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.13.0
+- Version: 1.14.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -232,3 +232,11 @@
 - URL audit sample: active MQL5, TradingView, Flink, IANA, Python, W3C, RFC and Federal Reserve references were retrievable. Secondary/historical sources were classified separately.
 - Historical Arena PR #6–#9 URLs to personal tahanazliyan/QUANTFORGE-ARENA are inaccessible through the current GitHub connection (404); the accessible organization repo's PR #6–#9 are separate and OPEN, so no substitution was made.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-005 remains PARTIAL, AC-010 remains BLOCKED / UNVERIFIED.
+
+## 2026-11-28 — post-audit documentation synchronization HEAD
+
+- Seven-file Handoff/Navigation/Catalog/Acceptance/URL-report/README synchronization committed directly on assistant/direct-development at 44f30f796e055610c8a12f93a44308f74269332e (parent 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d).
+- Push Run 46135661005 and existing PR #2 Run 46135665564 both SUCCESS on the exact documentation commit; 19 repository-quality unit tests passed.
+- The URL inventory evidence is bound to source SHA 7185d5a6...: 112 external URL occurrences / 80 unique resource URLs; reachability remains partial.
+- Branch inventory remains exactly three; main unchanged; PR #1/#2 remain OPEN to main; PR #31 CLOSED / MERGED. No branch or PR was added.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-005 PARTIAL; AC-010 BLOCKED / UNVERIFIED.
