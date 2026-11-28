@@ -4,7 +4,7 @@
 - Audit date: 2026-11-28
 - Baseline HEAD: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
 - Integrated HEAD after PR #30: 1a81f83ec12429cda774a885d576e1d970342d3d
-- Current status: IN PROGRESS — NOT COMPLETE (PR #30 merged; post-merge synchronization underway; AC-010 remains UNVERIFIED; full semantic and link-anchor review remains incomplete)
+- Current status: IN PROGRESS — NOT COMPLETE (PR #31 fast-forwarded into integration; QF-GOV-002 active; local reference validator PASS on e20d0b2a; AC-010 remains UNVERIFIED; full semantic/provenance and external URL audits remain incomplete)
 
 ## 1. Acceptance criteria
 
@@ -65,7 +65,7 @@ See `QF_REPO_001_POST_MERGE_VERIFICATION.md` for the live PR #30 merge metadata,
 
 The original `QF_REPO_001_EVIDENCE_MANIFEST.json` is retained as a feature-branch/pre-merge snapshot. Its OPEN/unmerged delivery fields describe the time that manifest was captured; they are not the current PR state. The post-merge verification report is the current lifecycle record.
 
-## 4. Current delivery lifecycle addendum — 2026-11-28
+## 6. Current delivery lifecycle addendum — 2026-11-28
 
 - PR #31 was fast-forwarded into assistant/direct-development at commit 19c128093c2128a74eea2ac8dd11b8cf4c755104 and is CLOSED / MERGED in GitHub at 2026-11-28T07:44:20Z.
 - The push-triggered repository-quality Check Run completed SUCCESS on that exact integration commit: run 46122574278, job 140910074514.
@@ -78,7 +78,7 @@ The original `QF_REPO_001_EVIDENCE_MANIFEST.json` is retained as a feature-branc
 
 This addendum supersedes earlier lifecycle snapshots in this report where those snapshots described PR #31 as open/unmerged. The earlier records remain historical evidence of the state at their capture time.
 
-## 5. QF-GOV-002 governance persistence and latest CI — 2026-11-28
+## 7. QF-GOV-002 governance persistence and latest CI — 2026-11-28
 
 - Canonical QF-GOV-002 direct-integration policy was committed on assistant/direct-development at 2e3cb82db5a55d9befdb317087200aa59abd3434.
 - The package touched 13 existing files and created no new branch or PR.
@@ -87,3 +87,25 @@ This addendum supersedes earlier lifecycle snapshots in this report where those 
 - main remains owner-controlled; no release to main was authorized by this policy update.
 - Branch-protection and Rulesets server-side enforcement remains UNVERIFIED (API 403). AC-010 remains BLOCKED / UNVERIFIED.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; outstanding semantic/version/provenance, Markdown anchor, HTML href/src and external URL audits are not closed by this governance update.
+
+## 8. Current repository-quality and acceptance reassessment — 2026-11-28
+
+The earlier AC table and §§1–7 retain their historical source snapshots. The following is the latest exact-commit reassessment and supersedes earlier values only for the criteria it names.
+
+| ID | Current result | Latest evidence |
+|---|---|---|
+| AC-001 | VERIFIED AT AUDIT CHECKPOINT | Integration Tree at e20d0b2adb54833316b44fd24d565a8e2a08e910: 151 blobs, 20 directories, 171 entries, 3,074,172 bytes, truncated=false; 96 Markdown and 10 JSON files. |
+| AC-005 | PARTIAL PASS — LOCAL PATH/ANCHOR CHECKS PASS | Run #46125210837: 96 Markdown, 17 local Markdown/HTML targets, 0 missing paths, 0 invalid anchors, 0 raw HTML href/src attributes present, 10 JSON and 15 tests passed. 28 external HTTP(S) references were counted but not fetched. Manual review of the retired Local Agent Runtime document is partial: 14 unique URLs; 11 pages retrievable, 2 Microsoft Learn pages showed access-authorization notices, 1 SDK README path could not be fetched. |
+| AC-007 | PARTIAL PASS | Decision Register v1.14.2 at the audited commit contains 48 rows, 48 unique IDs and 0 duplicates: 33 DECIDED, 13 SUPERSEDED, 2 APPROVED. QF-GOV-002 is indexed; semantic/provenance second pass remains open. |
+| AC-008 | VERIFIED FOR ARCHITECTURE CONSISTENCY | Product Master v0.3.0, System Architecture v0.3.0, Company Operating Model v1.4.1 and Workbench Charter are aligned on product boundaries; implementation remains separately tracked. |
+| AC-009 | VERIFIED FOR CURRENT ARENA WORKFLOW | Arena Exchange Protocol v1.1.0, QF-GOV-002 and Company Model define external ZIP quarantine, manifest/hash/path checks, Alice review and direct integration. |
+| AC-010 | BLOCKED / UNVERIFIED | Branch-protection and Rulesets reads still return 403. No security setting was changed. |
+| AC-011 | VERIFIED FOR GOVERNANCE NAVIGATION CHECKPOINT | README, AI Start Here, Knowledge Index, Next-Room Prompt, Current Handoff and Session Log are synchronized to QF-GOV-002 and current validator evidence; full historical semantic review remains open. |
+| AC-012 | VERIFIED FOR AUDIT CLAIMS | Validator implementation and CI PASS are evidenced; Workbench app, Arena ZIP importer, full CISD runtime/backtest workflow and trading remain NOT IMPLEMENTED / NOT VALIDATED. |
+| AC-013 | VERIFIED FOR TOOLING CHANGE CLASSIFICATION | The validator enhancement updates three existing repository-quality files only. No strategy source, MQL5 implementation, JSON Schema, trading logic, application runtime or repository security setting changed. |
+| AC-014 | VERIFIED | PR #31 was fast-forwarded into assistant/direct-development at 19c128093c2128a74eea2ac8dd11b8cf4c755104; the subsequent QF-GOV-002 and validator commits are verified on the same integration branch. |
+
+### Latest Check Run
+- Push Run #46125210837 completed SUCCESS on exact SHA e20d0b2adb54833316b44fd24d565a8e2a08e910.
+- Existing PR #2 to main triggered a second successful Run #46125215492 on the same SHA; this was not a new PR or branch.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Full semantic/version/provenance review and external URL reachability remain open.

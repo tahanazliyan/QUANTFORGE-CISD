@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.45.0
+- Version: 1.46.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1577,7 +1577,7 @@ The SHA values in §41 are the last verified PR checkpoint before the Handoff/co
 
 ### Owner decision
 - Taha explicitly approved the default routine delivery model: Alice works directly on assistant/direct-development; no routine task/feature/mission/audit branches and no routine PRs to the integration branch.
-- QF-GOV-002 is recorded in the Decision Register and Development & Validation Governance §17.
+- QF-GOV-002 is recorded in the Decision Register and Development & Validation Governance §18.
 - QF-GOV-001 is narrowed to explicitly authorized exceptional PRs, including a release PR to main. It does not govern ordinary day-to-day changes.
 - main remains owner-controlled. A PR to main requires Taha's explicit release-candidate authorization, a green repository-quality Check for the exact candidate SHA and owner release approval before merge.
 
@@ -1625,3 +1625,28 @@ Continue QF-REPO-001's remaining acceptance audits directly on assistant/direct-
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
 Next action: fetch the live branch HEAD and continue remaining QF-REPO-001 acceptance audits directly on assistant/direct-development. No routine branch or PR is to be created.
+
+## 50. 2026-11-28 — QF-REPO-001 local reference validator expansion
+
+### Repository checkpoint
+- Validated integration commit: e20d0b2adb54833316b44fd24d565a8e2a08e910.
+- Integration branch remains assistant/direct-development; main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- Branch inventory remains exactly three refs: assistant/direct-development, main and historical arena/mission-1-foundation.
+- PR #1 and PR #2 remain OPEN and untouched; PR #31 remains CLOSED / MERGED at its previously recorded fast-forward SHA 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+
+### Validator and CI evidence
+- The repository-quality validator now checks local Markdown inline/reference targets, raw HTML href/src targets, local Markdown heading fragments (including Unicode/duplicate slugs and explicit HTML IDs), and JSON syntax.
+- Unit-test count: 15; all passed in CI.
+- GitHub Actions push run 46125210837 completed SUCCESS on exact SHA e20d0b2adb54833316b44fd24d565a8e2a08e910: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125210837.
+- Existing PR #2 to main also triggered run 46125215492 on the same SHA; completed SUCCESS. No new PR was created: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125215492.
+- Exact CI output: 96 Markdown files; 17 local Markdown/HTML targets; 0 missing paths; 0 invalid local anchors; 0 raw HTML href/src targets present; 28 external HTTP(S) references counted but not fetched; 10 JSON files; 15 tests passed.
+- Separate manual review of the historical/superseded Local Agent Runtime document found 14 unique external URLs. Eleven pages were retrievable; two Microsoft Learn pages loaded with access-authorization notices; one OpenHands SDK README path could not be fetched (DisabledError). These references belong to a HISTORICAL / SUPERSEDED runtime document, not the active Workbench architecture. External URL reachability is therefore PARTIAL / NOT fully closed.
+
+### Governance and open Gates
+- QF-GOV-002 remains active: ordinary work is committed directly to assistant/direct-development; no routine task branch or PR to that branch.
+- QF-GOV-001 remains limited to explicitly authorized exceptional PRs. main remains owner-controlled.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. AC-005 is improved to PASS for local path and anchor existence, but remains PARTIAL overall while external reachability is unresolved. AC-010 remains BLOCKED / UNVERIFIED because branch-protection/Rulesets reads return 403.
+- Cross-document semantic/version/provenance review is still required; no broad claim of full documentation consistency is made.
+- Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. MT5 is READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+Next action: complete the governance/architecture cross-reference synchronization and current inventory/evidence addenda directly on assistant/direct-development. No routine branch or PR is to be created.

@@ -62,3 +62,15 @@ These are dispositions on the PR branch, not proof that the changes have been me
 - PR #30 returned no review submissions, check runs or commit status contexts. No runtime tests were run as part of this documentation audit.
 - The current live repository/PR/branch snapshot and post-cleanup state are recorded in QF_REPO_001_POST_MERGE_VERIFICATION.md.
 - Historical statements in this audit describing the feature-branch state before PR #30 merge remain valid as historical checkpoints; this section is the current integration-status addendum.
+
+## 6. Current integration and direct-branch policy consistency — 2026-11-28
+
+- The former RESOLVED ON FEATURE BRANCH dispositions in §4 describe the historical staging state at that time. The resulting product and governance changes are now integrated; PR #31 was fast-forwarded to assistant/direct-development at 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- QF-GOV-002 is the active routine delivery policy: direct integration on assistant/direct-development, no routine task branches or PRs to that branch, internal technical review and exact-SHA push CI. QF-GOV-001 is exception-only.
+- Development & Validation Governance section numbering is normalized: AI workforce §15, exceptional PR lifecycle §16, Arena ZIP delivery §17, QF-GOV-002 §18.
+- Company Operating Model, Decision Register, Knowledge Index and handoff references are being synchronized to QF-GOV-002 §18.
+- System Architecture v0.3.0 updates the Git delivery/release model and Arena ZIP integration to match QF-GOV-002; the stale routine feature-branch/PR instructions in §§7.3, 16.1 and the Workbench/Arena appendix are superseded by direct integration.
+- Repository-quality validator Check Run 46125210837 passed on e20d0b2adb54833316b44fd24d565a8e2a08e910: 96 Markdown, 17 local targets, 0 missing, 0 invalid anchors, 0 raw HTML href/src attributes, 10 JSON and 15 tests.
+- DOC-010 remains BLOCKED / UNVERIFIED because the effective branch-protection/Rulesets controls are not observable through the available GitHub integration (403). No security setting was changed.
+- External URL reachability remains PARTIAL. The one unresolved SDK README URL and two Microsoft Learn pages belong to a HISTORICAL / SUPERSEDED local Agent runtime policy, not the active Workbench architecture.
+- Full semantic/version/provenance second-pass review across all historical domain documents remains OPEN; this addendum does not claim complete repository consistency.

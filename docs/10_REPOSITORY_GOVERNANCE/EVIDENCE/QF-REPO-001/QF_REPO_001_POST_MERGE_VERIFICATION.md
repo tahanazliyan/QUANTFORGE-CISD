@@ -236,7 +236,7 @@ This report records repository state and evidence. It does not authorize Workben
 
 ## 13. 2026-11-28 — Direct fast-forward integration and QF-GOV-002
 
-- Owner approval: Taha approved direct routine integration on assistant/direct-development and rejected routine task branches/PRs. The canonical policy is QF-GOV-002 in Development & Validation Governance §17.
+- Owner approval: Taha approved direct routine integration on assistant/direct-development and rejected routine task branches/PRs. The canonical policy is QF-GOV-002 in Development & Validation Governance §18.
 - PR #31 was integrated by a normal fast-forward update of assistant/direct-development from 1a81f83ec12429cda774a885d576e1d970342d3d to 19c128093c2128a74eea2ac8dd11b8cf4c755104. No force update was used.
 - GitHub reports PR #31 CLOSED / MERGED at 2026-11-28T07:44:20Z; merge_commit_sha equals the fast-forwarded head SHA.
 - PR #31 had 0 GitHub Review submissions. This was consistent with the newly owner-approved direct-integration path; no self-approval or synthetic reviewer identity was used.
@@ -261,3 +261,18 @@ The historical state in §§9–12 above is preserved as an audit trail. This se
 - Existing PR #2 to main caused a second successful pull_request Check Run 46123233251 on the same SHA; no new PR was created.
 - Live branch inventory remained three branches: assistant/direct-development, main and historical arena/mission-1-foundation. main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
 - Effective branch-protection/ruleset enforcement remains UNVERIFIED. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+
+## 15. 2026-11-28 — Local Markdown/HTML anchor validation checkpoint
+
+- Commit tested: e20d0b2adb54833316b44fd24d565a8e2a08e910 on assistant/direct-development.
+- Current integration Tree at this commit: 151 blobs, 20 directories, 171 total entries, 3,074,172 blob bytes, truncated=false; 96 Markdown and 10 JSON files.
+- Validator now checks Markdown inline/reference links, raw HTML href/src attributes, local Markdown heading fragments (Unicode headings, duplicate slugs, explicit IDs) and JSON syntax.
+- Push Check Run 46125210837: completed SUCCESS on exact SHA e20d0b2adb54833316b44fd24d565a8e2a08e910. Job: 140918190087. Link: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125210837/job/140918190087.
+- Existing PR #2 targeting main triggered a second Check Run 46125215492; completed SUCCESS on the same SHA. This was not a new PR or branch.
+- CI output: 96 Markdown files, 17 local Markdown/HTML targets, 0 missing, 0 invalid local anchors, 0 raw HTML href/src targets present, 28 external HTTP(S) references counted but not fetched, 10 JSON files, 15 unit tests passed.
+- Manual URL review: the 14 unique URLs in the retired Local Agent Runtime document were reviewed; one OpenHands SDK README path was not retrievable; two Microsoft Learn pages showed access-authorization notices. These remain historical/superseded references and are not dependencies of the active Workbench architecture.
+- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; the branch inventory remains assistant/direct-development, main and historical arena/mission-1-foundation.
+- PR #1 and #2 remain OPEN and untouched. PR #31 remains CLOSED / MERGED at its previously verified fast-forward SHA.
+- QF-GOV-002 is active. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.
+
+This current audit checkpoint supersedes earlier current-state descriptions in this report only where explicitly re-verified.

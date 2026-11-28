@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.9.0
+- Version: 1.10.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -189,3 +189,12 @@
 - No new branch or PR was created for the package.
 - Push CI run 46123228908 and legacy PR #2 check run 46123233251 both completed SUCCESS on the exact commit.
 - Active branch policy: direct routine integration on assistant/direct-development; main release remains owner-controlled.
+
+### 2026-11-28 — QF-REPO-001 Markdown/HTML anchor validator expansion
+
+- Extended the standard-library repository validator to check local Markdown/HTML links and anchors in addition to JSON syntax.
+- Added tests for raw HTML href/src, Unicode heading slugs, duplicate slugs, explicit IDs, missing fragments and code-fence exclusions. Fifteen tests passed.
+- Push Check Run 46125210837 completed SUCCESS on commit e20d0b2adb54833316b44fd24d565a8e2a08e910.
+- Existing PR #2 to main caused a second successful Check Run 46125215492 on the same SHA; no new branch or PR was created.
+- Result: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 10 JSON; 15 tests PASS. External URL reachability remains separate.
+- AC-010 remains BLOCKED / UNVERIFIED; QF-REPO-001 remains IN PROGRESS.

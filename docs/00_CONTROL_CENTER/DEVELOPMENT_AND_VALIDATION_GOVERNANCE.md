@@ -1,4 +1,4 @@
-> CURRENT WORKFLOW NOTICE (2026-11-28): QF-GOV-002 is the active routine-delivery rule. Normal engineering and documentation changes are made directly on assistant/direct-development; routine task branches and PRs are not created. main remains the owner-controlled release baseline. Arena ZIPs remain untrusted and must pass quarantine, integrity, scope and Alice technical review before direct integration. See §§16–17.
+> CURRENT WORKFLOW NOTICE (2026-11-28): QF-GOV-002 is the active routine-delivery rule. Normal engineering and documentation changes are made directly on assistant/direct-development; routine task branches and PRs are not created. main remains the owner-controlled release baseline. Arena ZIPs remain untrusted and must pass quarantine, integrity, scope and Alice technical review before direct integration. See §§17–18.
 
 # QUANTFORGE-CISD — Direct Development & Independent Validation Governance
 
@@ -138,7 +138,7 @@ Critical risk, order lifecycle, position reconciliation, and financial arithmeti
 
 ## 8. Decision record
 
-**Historical proposal — SUPERSEDED 2026-11-24:** Use Alice as primary development lead and Arena only as optional reviewer/specialist. The approved current model is the three-role AI workforce in §11, with Arena as bounded execution employee and Alice as architecture owner/reviewer.
+**Historical proposal — SUPERSEDED 2026-11-24:** Use Alice as primary development lead and Arena only as optional reviewer/specialist. The approved current model is the three-role AI workforce in §15, with Arena as bounded execution employee and Alice as architecture owner/reviewer.
 
 **Rationale:** Reduces handoff overhead, preserves continuity across the accumulated CISD design work, and enables incremental repository changes under a single coherent architecture process.
 
@@ -265,7 +265,7 @@ This document is the first-read entrypoint for every Alice room and every assist
 The three allowed checkpoint outcomes are `HANDOFF_UPDATED`, `NO_PERSISTENT_CHANGE`, and `UPDATE_BLOCKED`. A successful status may only be reported after the GitHub commit and resulting branch HEAD are verified.
 
  
-## 11. AI workforce operating model — approved 2026-11-24
+## 15. AI workforce operating model — approved 2026-11-24
 
 The owner approved the three-role company model and the use of Arena for substantial bounded engineering/research execution. This changes the previous operational assumption that Arena is limited to small documentation experiments; it does **not** transfer technical decision authority or release authority.
 
@@ -280,22 +280,16 @@ The owner approved the three-role company model and the use of Arena for substan
 Canonical operating model: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md`.
 
 
-## 12. Exceptional technical PR lifecycle — QF-GOV-001 (owner-approved 2026-11-25)
+## 16. Exceptional technical PR lifecycle — QF-GOV-001 (owner-approved 2026-11-25)
 
 QF-GOV-001 remains applicable only when Taha explicitly authorizes an exceptional PR workflow, such as a release PR to main or a bounded isolated contribution. It does not govern routine work on assistant/direct-development and does not require routine PRs or GitHub Reviews.
 
 For an explicitly authorized PR, Alice may inspect the complete diff, request changes, reject unsuitable work, use a permitted merge method and verify the resulting target HEAD. No self-approval, policy bypass, force-push or merge to main without explicit owner release approval is permitted.
 
-The default direct-integration workflow is QF-GOV-002 in §17.
+The default direct-integration workflow is QF-GOV-002 in §18.
 
 
-## 15. Alice delegated technical PR lifecycle — QF-GOV-001
-
-**Narrowed effective 2026-11-28:** this section applies only to exceptional PRs explicitly authorized by Taha, including release PRs to main or a bounded isolated contribution. It does not require PRs for routine work on assistant/direct-development. QF-GOV-002 in §17 is the controlling routine-delivery policy.
-
-For an explicitly authorized exceptional PR, Alice inspects the exact diff, changed files, security, acceptance evidence and checks; requests changes or rejects unsuitable work; and manages the permitted PR lifecycle. Alice never self-approves, bypasses required checks or branch protections, force-pushes, or merges to main without explicit owner release authorization. No routine owner click is needed for ordinary integration because it does not use a PR.
-
-## 16. Arena Workspace ZIP delivery — revised 2026-11-28
+## 17. Arena Workspace ZIP delivery — revised 2026-11-28
 
 The former Arena dedicated GitHub identity / personal fork / cross-fork PR route is superseded. Arena Workspace receives scoped inputs and returns a structured ZIP. Workbench quarantines the package outside the tracked repository, validates the manifest, source commit, hashes, paths, file sizes and allowed operations, then safely extracts it into a clean staging workspace.
 
@@ -305,7 +299,7 @@ Arena has no GitHub write credential, approval, merge or promotion authority. Ta
 
 The canonical ZIP, manifest, quarantine and extraction rules are owned by QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md. Workbench capabilities and boundaries are owned by QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md.
 
-## 17. Direct integration workflow and branch minimization — QF-GOV-002
+## 18. Direct integration workflow and branch minimization — QF-GOV-002
 
 **Status:** DECIDED / ACTIVE — owner-approved 2026-11-28.
 

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.2.0
+- Version: 3.3.0
 - Status: ACTIVE
 - Updated: 2026-11-28
 - Branch: `assistant/direct-development`
@@ -18,7 +18,7 @@
 - برای کارهای عادی task/feature/mission/audit branch یا PR به شاخه توسعه ایجاد نمی‌شود.
 - بررسی فنی Alice پیش از Commit انجام می‌شود و GitHub Actions پس از Push روی SHA دقیق Check می‌گیرد.
 - `main` شاخه انتشار تحت اختیار مالک است؛ PR به آن فقط پس از اجازه صریح Taha برای release candidate ایجاد می‌شود.
-- مرجع canonical: Development & Validation Governance §17، Company Operating Model §12 و Decision Register شناسه QF-GOV-002.
+- مرجع canonical: Development & Validation Governance §18، Company Operating Model §12 و Decision Register شناسه QF-GOV-002.
 
 ## 2. سلسله‌مراتب اعتبار
 
@@ -39,7 +39,7 @@
 | معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.3.0؛ v0.2.0 TECHNICAL BASELINE؛ جزئیات implementation status همچنان در Handoff و شواهد |
 | تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.3.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
-| گردش‌کار توسعه، تست، commit و Gateها | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | فرایندهای عملیاتی پایدار |
+| توسعه مستقیم، شاخه انتشار، PRهای استثنایی و اعتبارسنجی | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | QF-GOV-002 برای توسعه روزمره؛ QF-GOV-001 فقط برای PR استثنایی مجازشده |
 | تعریف استراتژی و قواعد بازار | `docs/03_STRATEGY/` | هر قاعده در سند دامنه‌ای خودش؛ از تکرار در handoff پرهیز شود |
 | نیازمندی‌ها و الزامات | `docs/04_REQUIREMENTS/` | شناسه پایدار، معیار پذیرش و منبع |
 | schemaها و قراردادهای داده | `docs/04_SCHEMAS/` | ساختار و semantics رسمی هر artifact |
@@ -411,6 +411,6 @@ The old Arena personal-fork/cross-fork PR model and OpenHands/WSL/Docker local A
 
 The current repository integration branch is assistant/direct-development. The repository default branch is main. These are distinct concepts and must not be conflated.
 
-## 9. Current continuation rule
+## 9. Current continuation rule — QF-GOV-002
 
-After QF-REPO-001 PR acceptance and a fresh live state read, define the first Workbench implementation mission. Do not start Workbench implementation, Arena execution, MT5 write access, Demo or LIVE solely because the architecture documents are approved.
+Continue QF-REPO-001's remaining semantic/version/provenance and external-reference acceptance audits directly on `assistant/direct-development`; do not create a routine task branch or PR. Refresh the live HEAD and inspect the exact-SHA repository-quality Check after each integration commit. Define the first Workbench implementation mission only after the remaining QF-REPO-001 acceptance gates are resolved or explicitly owner-dispositioned. QF-GOV-002 is the canonical routine-delivery rule in Development & Validation Governance §18. Do not start Workbench implementation, Arena mission execution, MT5 write access, Demo or LIVE solely because architecture documents are approved.

@@ -85,3 +85,14 @@ This changelog snapshot is part of the final metadata refresh commit. Re-read PR
 - CI validates only simple relative Markdown path existence, JSON syntax and its unit-tested helper behavior. It does not validate anchors, HTML links, external URLs, schemas, runtime/strategy behavior, SAST or dependencies.
 - PR #31 has no submitted GitHub Review and no requested reviewer at this checkpoint. The connector identity is the PR author, so no self-approval was submitted. Independent Review is distinct from CI and remains an open governance item.
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.
+
+## 7. Local Markdown/HTML anchor validator and QF-GOV-002 audit checkpoint — 2026-11-28
+
+- Direct-integration tooling commit: e20d0b2adb54833316b44fd24d565a8e2a08e910.
+- Three existing repository-quality files were updated: validator, 15-test unit-test module and operator README. No new file, branch or PR was created.
+- Validator now checks Markdown inline/reference links, raw HTML href/src attributes, local Markdown fragments including Unicode/duplicate slugs/explicit IDs, relative path containment and JSON syntax.
+- CI push run 46125210837 completed SUCCESS on the exact SHA; the existing PR #2 targeting main triggered a second successful Check Run 46125215492 on the same SHA.
+- Result: 96 Markdown files, 17 local Markdown/HTML targets, 0 missing paths, 0 invalid local anchors, 0 raw HTML href/src targets present, 28 external HTTP(S) references counted but not fetched, 10 JSON files and 15 tests passed.
+- External URL review remains PARTIAL: 14 unique URLs in the historical Local Agent Runtime document were checked; one SDK README could not be fetched and two Microsoft Learn pages showed authorization notices. These are not active Workbench dependencies.
+- QF-GOV-002 remains the active direct-integration workflow; main is unchanged and owner-controlled.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; AC-010 remains BLOCKED / UNVERIFIED.

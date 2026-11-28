@@ -18,7 +18,7 @@
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Active development/integration branch: assistant/direct-development.
-- Last verified QF-GOV-002 policy commit on assistant/direct-development: 2e3cb82db5a55d9befdb317087200aa59abd3434. Fetch the live HEAD before any Git operation.
+- Last verified repository-quality audit commit on assistant/direct-development: e20d0b2adb54833316b44fd24d565a8e2a08e910. Fetch the live HEAD before any Git operation.
 - PR #30 and PR #31 are CLOSED / MERGED; PR #31 was integrated by fast-forward, without a separate merge commit.
 - Retained branches: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical; not active development).
 - PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain OPEN and untouched; neither is authorized for merge.
@@ -65,9 +65,9 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 ## Repository quality CI — 2026-11-28
 
 - Pushes to `assistant/direct-development` and pull requests targeting `main` run the repository-quality job.
-- The workflow checks simple relative Markdown target paths and JSON syntax, then runs six standard-library unit tests.
+- The workflow validates Markdown/HTML local targets and anchors, JSON syntax, and runs 15 standard-library unit tests. External HTTP(S) references are counted but not fetched.
 - Least privilege: `contents: read`, immutable `actions/checkout` SHA, `persist-credentials: false`, one 5-minute Ubuntu job.
-- Successful direct-push Check Run for QF-GOV-002 policy commit 2e3cb82db5a55d9befdb317087200aa59abd3434: [Run #46123228908](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123228908).
-- A second successful pull_request Check Run for the same SHA was triggered by the pre-existing open PR #2 to main: [Run #46123233251](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123233251). No new PR was created.
-- This check does not validate anchors, HTML links, external URLs, JSON Schema semantics, application runtime, CISD strategy behavior, SAST or dependency vulnerabilities.
+- Direct-push Check Run for validator enhancement commit e20d0b2adb54833316b44fd24d565a8e2a08e910: [Run #46125210837](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125210837), completed SUCCESS.
+- The pre-existing open PR #2 to main also triggered [Run #46125215492](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125215492), completed SUCCESS on the same SHA; no new PR was created.
+- The check reports 28 external HTTP(S) references but does not fetch them. It does not validate external URL reachability, JSON Schema semantics, application runtime, CISD strategy behavior, SAST or dependency vulnerabilities.
 - Alice's internal review is not a separate GitHub Approval; CI is a distinct automated control. A passing Check is not trading authorization.

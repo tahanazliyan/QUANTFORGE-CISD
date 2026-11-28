@@ -1,7 +1,8 @@
 # QF-REPO-001 — Canonical Document Ownership Matrix
 
 - Evidence ID: QF-REPO-001-EV-02
-- Snapshot: integration HEAD 1a81f83ec12429cda774a885d576e1d970342d3d (PR #30 merge, 2026-11-28)
+- Historical snapshot: integration HEAD 1a81f83ec12429cda774a885d576e1d970342d3d (PR #30 merge, 2026-11-28)
+- Latest audited governance/tooling checkpoint: e20d0b2adb54833316b44fd24d565a8e2a08e910
 - Status: ACTIVE INTEGRATION OWNERSHIP BASELINE
 
 ## 1. Ownership rules
@@ -18,7 +19,7 @@ Exactly one canonical document owns each normative subject. A document may summa
 | Company governance | QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md | Roles, authority, responsibilities, company operating model | Decision Register, Development Governance |
 | Decision authority | QUANTFORGE_DECISION_REGISTER_FA.md | Decision IDs, status, short normative statement and canonical rationale pointer | Canonical rationale documents |
 | Arena exchange | QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md | ZIP format, quarantine, validation, staging, promotion and Arena boundaries | Workbench Charter, Development Governance |
-| Git/PR governance | DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md | Branch, PR, review, merge, validation and evidence lifecycle | Arena Exchange Protocol |
+| Repository development/release governance | DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md | QF-GOV-002 direct routine integration, QF-GOV-001 exceptional PRs, validation and owner-controlled main release | Arena Exchange Protocol, Company Model, Decision Register |
 | CISD engineering | QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md | CISD dependency graph, specialist engineering sequence and domain work packages | Strategy specification, requirements, schemas |
 | Strategy semantics | docs/03_STRATEGY/CISD_STRATEGY_SPECIFICATION.md | Normative CISD rules only after explicit approval | RP decision records and schemas |
 | Requirements | docs/04_REQUIREMENTS/CISD_REQUIREMENTS_REGISTER.md | Requirement IDs and acceptance traceability | Product Master, Strategy Specification |
@@ -34,10 +35,18 @@ Exactly one canonical document owns each normative subject. A document may summa
 
 - Workbench is a new canonical product charter, not a duplicate Local Control Center specification. Existing LOC specifications become subsystem requirements and implementation history under Workbench.
 - The System Architecture owns technical decomposition; Workbench Charter owns product capabilities and boundaries.
-- Arena Exchange Protocol owns ZIP and artifact promotion; Development Governance owns Git/PR lifecycle.
+- Arena Exchange Protocol owns ZIP intake/quarantine/security; Development Governance owns direct integration, exceptional PRs and release lifecycle under QF-GOV-002.
 - File Catalog and Knowledge Index do not create or approve technical decisions.
 - Historical AI/Agent Runtime documents cannot override the selected Arena Workspace workflow.
 
 ## 4. Status
 
 This matrix was included in PR #30, which GitHub confirms CLOSED / MERGED into assistant/direct-development at commit 1a81f83ec12429cda774a885d576e1d970342d3d on 2026-11-28. It is the active ownership and navigation baseline on that integration branch. It does not itself implement Workbench, authorize Arena execution, approve strategy semantics or authorize trading operations.
+
+## 5. Current direct-integration ownership — 2026-11-28
+
+- Canonical routine delivery decision: QF-GOV-002 in Development & Validation Governance section 18 and Company Operating Model section 12.
+- assistant/direct-development is the single normal development/integration branch; routine task branches and PRs to the integration branch are not created.
+- Alice owns technical review, scope/acceptance validation and eligible direct integration within delegated scope; Arena is an untrusted ZIP producer without GitHub write/approval/merge authority.
+- main remains the owner-controlled release baseline; a PR to main requires explicit Taha release-candidate authorization, successful exact-SHA CI and owner release approval.
+- The matrix is an ownership map, not evidence that Workbench or Arena ZIP importer is implemented.

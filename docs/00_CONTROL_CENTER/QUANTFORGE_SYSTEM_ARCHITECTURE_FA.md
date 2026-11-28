@@ -1,7 +1,7 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.2.0
+- Version: 0.3.0
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
 - Last updated: 2026-11-28
@@ -43,7 +43,7 @@ This architecture may decide technical structure within the approved product bou
 |---|---|---|
 | Product identity, outcomes, scope and approved product decisions | Product Master v0.3.0 | Derives technical structure; does not redefine product intent |
 | Stable product/company decisions | Decision Register and the relevant rationale document | Records technical architecture decisions separately |
-| Company roles and local operating model | Company Operating Model v1.3.0 | Preserves role and authority boundaries |
+| Company roles and local operating model | Company Operating Model v1.4.1 | Preserves role, authority and QF-GOV-002 direct-integration boundaries |
 | CISD market semantics | CISD Strategy Specification and RP decision/contracts | Treats the current strategy document as DRAFT / NOT APPROVED |
 | Data/event schemas and hash recipes | Canonical files under `docs/04_SCHEMAS/` | Consumes existing contracts; no parallel schema authority |
 | Specialist validation and local validation | `tools/cisd-validation/`, `tools/local-validation/` | Defines adapters and boundaries; does not duplicate validators |
@@ -474,7 +474,7 @@ Arrows indicate dependency or artifact consumption, not permission to bypass Gat
 | Long-running local workflow to evidence | Filesystem artifacts plus versioned manifest | Reproducibility and inspection without a service dependency |
 | Research core to MT5 | Versioned file/package contract initially; adapter-specific mapping later | Platform separation and parity testing |
 | Operator to local workflow | Explicit CLI invocation initially; WPF shell later | CLI behavior can be accepted before UI |
-| Local evidence to GitHub | Explicit allowlisted export through feature branch/PR | Prevent accidental disclosure and uncontrolled writes |
+| Local evidence to GitHub | External quarantine and allowlist validation, Alice technical review, then direct integration on assistant/direct-development under QF-GOV-002; PR to main only for an owner-authorized release candidate | Prevent accidental disclosure, routine branch/PR proliferation and uncontrolled writes |
 
 No local HTTP service, message broker or database server is required by the initial architecture.
 
@@ -615,7 +615,7 @@ The diagram describes target deployment. Current LOC-1 executable files, Researc
 | PowerShell 7 | Operator entry point, preflight, process supervision, timeout/cancellation, evidence assembly | LOC-1 target; synthetic-only |
 | Python isolated interpreter | Contracts helper, deterministic tasks, validation/research modules | Existing isolated environment; no global fallback or auto-install for LOC-1 |
 | MQL5 / MetaTrader 5 | Future read-only export and later signal/EA integration | No trading capability in initial adapter |
-| C# / WPF | Future presentation shell | Deferred until accepted CLI workflow |
+| PySide6 | Selected desktop presentation layer for Workbench; distribution subject to license/compliance review | UI does not own strategy semantics, risk or execution logic |
 | GitHub | Canonical source, PR review, decisions and approved sanitized artifacts | Not runtime data store |
 | AI assistants | Bounded engineering/research support outside product runtime | No runtime dependency |
 
@@ -918,11 +918,12 @@ The author of a component must not be its only oracle. Where no independent revi
 
 ### 16.1 Development deployment
 
-- Develop on `assistant/direct-development` using feature branches and reviewed PRs.
-- Preserve `main` as protected release baseline.
-- No force-push or branch-protection bypass.
-- Use exact source commit and expected-head checks.
-- A merged development PR does not imply release to production or merge to `main`.
+- Commit ordinary implementation, documentation and tests directly to `assistant/direct-development` under QF-GOV-002; do not create routine task branches or PRs to the integration branch.
+- Perform Alice's internal technical/adversarial review before each coherent commit; this is not a separately authenticated GitHub Review.
+- Verify exact source HEAD and use an expected-SHA fast-forward update. Force-push and history rewrite are prohibited.
+- The repository-quality workflow runs on each push to `assistant/direct-development`; inspect the Check Run for the exact SHA and correct failures before calling that checkpoint VALIDATED.
+- Preserve `main` as the owner-controlled release baseline. A PR to `main` is created only after Taha explicitly authorizes a release candidate; require a successful Check for the exact candidate SHA and explicit owner release approval before merge.
+- A successful integration Check does not imply production release, profitability or trading authorization.
 
 ### 16.2 Local runtime deployment
 
@@ -1041,10 +1042,10 @@ The architecture baseline is ready for technical review when:
 
 ## 21. References
 
-1. `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.2.1.
-2. `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`.
-3. `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` v1.1.0.
-4. `QUANTFORGE_DECISION_REGISTER_FA.md` v1.6.0.
+1. `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.3.0.
+2. `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` v1.0.2.
+3. `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` v1.4.1.
+4. `QUANTFORGE_DECISION_REGISTER_FA.md` v1.14.3.
 5. `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`.
 6. `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`.
 7. `docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md`.
@@ -1063,13 +1064,14 @@ The architecture baseline is ready for technical review when:
 | 0.1.0 | 2026-11-25 | Initial System Architecture baseline derived from Product Master v0.2.0; defines local-first modular monolith, L0–L8 mapping, data/evidence flow, LOC and MT5 boundaries, security and failure model. |
 | 0.1.1 | 2026-11-25 | Record six delegated technical architecture decisions QF-ARCH-001..006 as the explicit technical baseline. |
 | 0.1.2 | 2026-11-25 | Align Product Master references and acceptance traceability to Product Master v0.2.1; no architecture decision changed. |
-| 0.2.0 | 2026-11-28 | Align System Architecture with Workbench Charter v1.0.0, Python Core/PySide6 stack, Arena ZIP exchange, and SQLite operational state plus versioned filesystem artifacts. |
 | 0.1.3 | 2026-11-25 | Align Decision Register reference to v1.6.0; no architecture decision changed. |
+| 0.2.0 | 2026-11-28 | Align System Architecture with Workbench Charter v1.0.0, Python Core/PySide6 stack, Arena ZIP exchange, and SQLite operational state plus versioned filesystem artifacts. |
+| 0.3.0 | 2026-11-28 | Align repository development and release lifecycle with QF-GOV-002 direct integration; update Arena ZIP promotion, release gates, canonical document references and numbering. |
 
 
-## 14. QUANTFORGE Workbench architecture — 2026-11-28
+## 23. QUANTFORGE Workbench architecture — 2026-11-28
 
-### 14.1 Product shell and bounded domains
+### 23.1 Product shell and bounded domains
 
 QUANTFORGE Workbench is the primary Windows desktop application. It is the operator-facing shell and workflow coordinator over independently testable modules:
 1. Engineering & Repository Management.
@@ -1079,7 +1081,7 @@ QUANTFORGE Workbench is the primary Windows desktop application. It is the opera
 
 The Workbench is not itself the strategy algorithm, deterministic backtest engine, or broker. Domain logic remains in independently testable components. The UI does not own strategy semantics, persistence invariants, risk decisions or broker execution logic.
 
-### 14.2 Selected implementation stack
+### 23.2 Selected implementation stack
 
 - Python Core: application services, domain orchestration, research, backtest and validation interfaces.
 - PySide6: desktop presentation layer; distribution is gated on a license/compliance review.
@@ -1088,22 +1090,22 @@ The Workbench is not itself the strategy algorithm, deterministic backtest engin
 - SQLite: operational relational state, job history, configuration metadata and trade/opportunity journal.
 - Versioned filesystem artifacts: large market datasets, immutable evidence, experiment outputs, logs and package payloads.
 
-### 14.3 Persistence boundary — QF-ARCH-003
+### 23.3 Persistence boundary — QF-ARCH-003
 
 SQLite is not the storage authority for immutable large artifacts. SQLite stores relational operational state and journal records; filesystem artifacts are versioned, content-hashed and referenced by manifests. A database record must not replace the exact artifact identity, hash or source provenance.
 
-### 14.4 Research and backtest boundaries
+### 23.4 Research and backtest boundaries
 
 Research supports multi-symbol and multi-timeframe analysis, instrument identity, data provenance, deterministic simulation, explicit transaction-cost modelling, walk-forward, out-of-sample and robustness analysis. Multi-symbol research does not authorize portfolio allocation. Backtest results are evidence about declared historical assumptions, not guarantees of future performance.
 
-### 14.5 MT5 operating modes
+### 23.5 MT5 operating modes
 
 MT5 begins READ_ONLY. Signal-only and Shadow are non-order-submitting modes. Paper simulation is distinct from a broker Demo account. Demo requires a separate profile, explicit operator authorization, risk limits and acceptance evidence. LIVE remains DISABLED / LOCKED / NOT AUTHORIZED and requires a separate owner-approved product, risk, security and release decision.
 
-### 14.6 Arena exchange integration
+### 23.6 Arena exchange integration
 
-Workbench integrates the Arena Offline Workspace & Artifact Exchange Protocol. Arena returns a structured ZIP; Workbench quarantines, validates and stages it on an isolated feature branch. Arena has no GitHub write credentials or promotion authority. The PR target is assistant/direct-development, never main. The protocol is the canonical owner of ZIP structure and intake security.
+Workbench integrates the Arena Offline Workspace & Artifact Exchange Protocol. Arena returns a structured ZIP; Workbench quarantines, validates and extracts the package outside the tracked repository. Alice reviews the package, tests and complete proposed diff; accepted allowlisted files are integrated directly on assistant/direct-development under QF-GOV-002. Arena has no GitHub write credentials, approval, merge or promotion authority. No routine feature branch or PR to assistant/direct-development is created. A PR to main requires Taha's explicit release-candidate authorization. The protocol is the canonical owner of ZIP structure and intake security.
 
-### 14.7 Implementation status
+### 23.7 Implementation status
 
 This architecture update is a technical baseline only. Workbench executable application, PySide6 UI, SQLite operational layer, Arena ZIP importer, update/rollback mechanism, integrated research/backtest UI, MT5 adapter, Demo workflow and LIVE workflow are NOT IMPLEMENTED unless separately evidenced. No runtime tests are claimed by this documentation change.

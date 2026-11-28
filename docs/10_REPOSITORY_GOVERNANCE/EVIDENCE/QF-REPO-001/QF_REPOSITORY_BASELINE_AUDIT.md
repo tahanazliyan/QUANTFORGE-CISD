@@ -123,3 +123,17 @@ After the baseline snapshot, the isolated audit branch audit/qf-repo-001-2026112
 ## 9. Evidence limitations
 
 This baseline is based on live GitHub API responses captured on 2026-11-28. It does not prove local filesystem state, effective ruleset behavior, successful runtime tests, or any change that has not been committed and read back from GitHub.
+
+## 10. Current repository state after QF-GOV-002 — 2026-11-28
+
+This is a current-state addendum; §§1–9 remain the original baseline captured at ae6d85dd... and must not be interpreted as the live branch count.
+
+- Integration branch HEAD at audit checkpoint: e20d0b2adb54833316b44fd24d565a8e2a08e910.
+- main HEAD: 2cfe5ce1151132b0f4874fb70b87c3206d8543ca (unchanged).
+- Branch inventory: exactly three refs — assistant/direct-development, main and historical arena/mission-1-foundation.
+- PR #1 and PR #2 remain OPEN / untouched, both target main. PR #31 is CLOSED / MERGED at its previously verified fast-forward SHA 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- Recursive Tree: 151 blobs, 20 directories, 171 entries, 3,074,172 blob bytes, truncated=false; 96 Markdown / 10 JSON.
+- Repository-quality run 46125210837 completed SUCCESS on exact integration SHA e20d0b2a; existing PR #2 triggered a second successful run 46125215492 on the same SHA.
+- QF-GOV-002 is active. Routine changes are committed directly to assistant/direct-development; no task branch or routine PR is used. main is owner-controlled.
+- Branch-protection endpoint and repository Rulesets endpoint continue to return 403. Effective server-side enforcement remains UNVERIFIED; no security setting was changed.
+- The repository tree and local GitHub checks do not expose the user's local working-tree status, local-only branches or unpushed changes. Those remain UNVERIFIED.

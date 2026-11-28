@@ -1,7 +1,7 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.0
+- Version: 1.4.1
 - Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
 - Last updated: 2026-11-28
@@ -230,7 +230,7 @@ As of 2026-11-28:
 - OpenHands / WSL / Docker / local-LLM runtime: HISTORICAL / SUPERSEDED.
 - Arena GitHub identity / personal fork / cross-fork PR workflow: SUPERSEDED.
 - Local Control Center documents: retained as subsystem specifications or historical implementation plans, not a separate product.
-- QF-REPO-001: PR #31 was fast-forwarded into assistant/direct-development at 19c128093c2128a74eea2ac8dd11b8cf4c755104; repository-quality push Check passed on that exact SHA. Remaining acceptance gaps stay open.
+- QF-REPO-001: the repository-quality validator was extended to inspect raw HTML href/src and local Markdown anchors. Exact checkpoint `e20d0b2adb54833316b44fd24d565a8e2a08e910` passed CI: 96 Markdown files, 17 local targets, 0 missing paths, 0 invalid anchors, 10 JSON files and 15 tests. External URL reachability remains separate; AC-010 remains UNVERIFIED.
 - Local working-tree state and effective GitHub ruleset enforcement: UNVERIFIED.
 
 ## 9. Immediate next action
@@ -244,7 +244,7 @@ Any change to company roles, authority boundaries, MT5 read/write scope, job exe
 
 ## 11. Exceptional technical PR lifecycle — QF-GOV-001
 
-QF-GOV-001 is retained for explicitly authorized exceptional PRs, including an owner-authorized release PR to main or a bounded isolated contribution. It does not require PRs for routine work on assistant/direct-development. Alice may review and manage an authorized exceptional PR within delegated scope, without self-approval or policy bypass. Taha retains final authority over main and production release. The active routine delivery model is QF-GOV-002 in §12 and Development & Validation Governance §17.
+QF-GOV-001 is retained for explicitly authorized exceptional PRs, including an owner-authorized release PR to main or a bounded isolated contribution. It does not require PRs for routine work on assistant/direct-development. Alice may review and manage an authorized exceptional PR within delegated scope, without self-approval or policy bypass. Taha retains final authority over main and production release. The active routine delivery model is QF-GOV-002 in §12 and Development & Validation Governance §18.
 
 
 ## 12. Direct integration workflow and branch minimization — QF-GOV-002
@@ -284,3 +284,4 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.2.0 | 2026-11-26 | Prior company model, Arena GitHub execution and Local Control Center baseline. |
 | 1.3.0 | 2026-11-28 | Supersede Arena personal-fork workflow, retire local OpenHands runtime, adopt Workbench and Arena ZIP exchange, and update security/implementation status. |
 | 1.4.0 | 2026-11-28 | Adopt QF-GOV-002: direct routine integration on assistant/direct-development, branch minimization, push-triggered CI and owner-controlled main release. |
+| 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references with Development & Validation Governance §18 and record the extended repository-quality validator checkpoint. |

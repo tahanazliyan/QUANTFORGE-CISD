@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.13.0
+- Version: 0.14.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Inventory commit: `1a81f83ec12429cda774a885d576e1d970342d3d`
+- Latest audited inventory checkpoint: `e20d0b2adb54833316b44fd24d565a8e2a08e910`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -24,7 +24,7 @@
 2. **فایل موجود با قابلیت تکمیل‌شده یکسان نیست.** وجود specification، کد، تست یا نام فایل به‌تنهایی اثبات اجرای موفق، صحت کامل یا آمادگی انتشار نیست.
 3. **هر مفهوم یک مالک canonical دارد.** اسناد دیگر باید به آن ارجاع دهند، نه اینکه نسخه موازی و مستعد drift بسازند.
 4. **ساختار فیزیکی مخزن بر هر نمودار پیشنهادی مقدم است.** نام‌گذاری یا شماره‌گذاری مسیرها بدون migration plan و بررسی لینک‌ها تغییر نمی‌کند.
-5. **پیشنهادهای آینده وضعیت مصوب ندارند.** هر فایل یا ماژول آینده تا زمان تصمیم/PR صریح، `PLANNED` یا `PROPOSED` است.
+5. **پیشنهادهای آینده وضعیت مصوب ندارند.** هر فایل یا ماژول آینده تا زمان تصمیم و تأیید صریح، `PLANNED` یا `PROPOSED` است.
 6. **هیچ لایه پایین‌دستی Gate بالادستی را دور نمی‌زند.** مدل مرجع، backtest، MT5، EA و اجرای زنده نمی‌توانند ابهام استراتژی، داده یا قرارداد را پنهان کنند.
 7. **گزارش validation باید provenance داشته باشد:** commit آزموده‌شده، محیط، فرمان، نتیجه، دامنه، شمار تست و محدودیت.
 8. **محرمانگی:** token، credential، account identifier، داده مالی خصوصی و export خام مکالمات وارد مخزن نمی‌شوند.
@@ -118,13 +118,13 @@
 
 ### 2.1 تعریف محصول
 
-QUANTFORGE یک سامانه مهندسی و پژوهش کمی برای تعریف، بازسازی قطعی، اعتبارسنجی، ارزیابی و در مراحل بعد اجرای کنترل‌شده استراتژی معاملاتی مبتنی بر CISD است. در وضعیت فعلی، محصول **پلتفرم معاملاتی آماده یا EA عملیاتی نیست**؛ پروژه در مرحله ساخت foundation داده/قرارداد/اعتبارسنجی و Local Control Center است.
+QUANTFORGE یک سامانه مهندسی و پژوهش کمی برای تعریف، بازسازی قطعی، اعتبارسنجی، ارزیابی و در مراحل بعد اجرای کنترل‌شده استراتژی معاملاتی مبتنی بر CISD است. در وضعیت فعلی، محصول **پلتفرم معاملاتی آماده یا EA عملیاتی نیست**؛ foundation قراردادها، داده، validation و حاکمیت در حال تکمیل است. QUANTFORGE Workbench محصول دسکتاپ اصلی و shell اپراتوری آینده است، اما خود Workbench هنوز NOT IMPLEMENTED است.
 
 چشم‌انداز محصول در چهار قابلیت مکمل دیده می‌شود:
 
 1. **Research & Deterministic Market Engine:** داده دارای provenance، مدل ساختار بازار، event lifecycle، replay، reference model و پژوهش.
 2. **Validation & Evidence Platform:** schema، semantic validators، traceability، test harness، audit، reproducible reports و evidence integrity.
-3. **Local Control Center:** محیط محلی Windows برای orchestration کنترل‌شده، repository inspection، اجرای jobهای allowlisted و مدیریت شواهد.
+3. **Workbench — Engineering & Repository Management:** محیط دسکتاپ محلی برای repository profiles، Arena ZIP intake، quarantine/validation، orchestration کنترل‌شده و مدیریت شواهد؛ Local Control Center specifications subsystems داخل Workbench هستند، نه محصول موازی.
 4. **Trading Platform Integration:** در آینده MT5 adapter و EA، سپس Shadow/Paper و فقط پس از Gateهای جداگانه بررسی اجرای محدود.
 
 این چهار قابلیت به معنی چهار محصول مستقل یا microservice نیستند. معماری مطلوب در شروع، **Modular Monolith / Modular Toolchain با مرزهای قراردادی سخت** است؛ تقسیم سرویس‌ها فقط در صورت اثبات نیاز عملیاتی انجام می‌شود.
@@ -193,11 +193,11 @@ Explicit Owner Authorization (live path remains closed by default)
 |---|---|---|
 | Markdown | اسناد تصمیم، قرارداد، راهنما و گزارش | متن تکراری نباید در چند سند canonical تکثیر شود |
 | JSON / JSON Schema Draft 2020-12 | قراردادهای machine-readable و fixtures | schema syntax به‌تنهایی semantics را کامل نمی‌کند |
-| Python | validatorها، reference logic، تست و ابزارهای پژوهش/LOC | محیط و dependency باید pin/isolated باشد |
+| Python | Workbench Core، validatorها، reference logic، تست و ابزارهای پژوهش | محیط و dependency باید pin/isolated باشد |
 | PowerShell 7 | orchestration محلی و Windows runnerها | arbitrary shell execution ممنوع |
 | MQL5 | آینده: MT5 adapter و EA | هنوز مجوز یا پیاده‌سازی فعلی ندارد |
-| C# / WPF | آینده: presentation shell برای Local Control Center | بعد از پذیرش CLI/PowerShell؛ در LOC-0/1 خارج دامنه |
-| GitHub | version control، review، canonical source of truth | main و release تحت اختیار مالک |
+| PySide6 | presentation layer منتخب Workbench؛ توزیع مشروط به license/compliance review | UI مالک strategy semantics، risk یا execution logic نیست |
+| GitHub | version control، canonical source of truth و Check Run خودکار | توسعه روزمره مستقیم روی assistant/direct-development؛ PR به main فقط برای release candidate با اجازه مالک |
 | Local evidence storage | artifactهای validation و run خارج working tree | مسیر محلی، نه فایل canonical Git |
 | AI / API runtime | dependency محصول نیست | هیچ مدل محلی/ابری یا API شرط اجرای سامانه نیست |
 
@@ -218,25 +218,25 @@ Explicit Owner Authorization (live path remains closed by default)
 | F07 | Validation, Testing & Audit | schema/semantic/specialist validators، fixtures، test suites، reports | `tools/cisd-validation/` و `docs/08_VALIDATION/` |
 | F08 | Research, Backtesting & Statistics | historical datasets، test manifests، cost model، OOS و robustness | آینده |
 | F09 | MT5 Integration & Expert Advisor | data adapter، MQL5 EA، signal interfaces و platform contracts | آینده؛ مسیر MQL5 هنوز در tree موجود نیست |
-| F10 | Local Control Center | registry، orchestration، manifests، reports، evidence browser و UI | `docs/09_LOCAL_CONTROL_CENTER/` و آینده `tools/local-control-center/` / `apps/` |
+| F10 | Workbench Engineering & Local Operations | repository profiles، Arena ZIP quarantine/validation، safe sync، run orchestration، manifests، reports و evidence browser | Workbench Charter/System Architecture؛ `docs/09_LOCAL_CONTROL_CENTER/` مالک subsystem requirements و implementation history است |
 | F11 | Risk, Execution & Operational Safety | pre-trade risk، order state، kill switch، exposure و safety gates | آینده؛ specification جدا لازم است |
 | F12 | Shadow, Paper & Monitoring | non-live observation، simulated execution، telemetry و reconciliation | آینده |
 | F13 | Evidence, Reports & Knowledge | provenance، manifests، audit trail، progress و handoff | `docs/00_CONTROL_CENTER/`, `docs/08_VALIDATION/`, local evidence root |
-| F14 | CI, Release & Developer Tooling | GitHub workflows، lint/schema/test automation، packaging و release | موجودی فعلی محدود؛ توسعه آینده پس از policy review |
+| F14 | CI, Release & Developer Tooling | GitHub workflows، local repository-quality validation، test automation، packaging و release | repository-quality GitHub Actions workflow EXISTS / ACTIVE (Markdown/HTML local references, anchors, JSON syntax, 15 tests); full SAST/dependency scanning and protected release pipeline are NOT ESTABLISHED |
 
 ### 3.1 مالکیت فایل و مرزهای عدم‌تکرار
 
 - Strategy Specification مالک معنا و قواعد استراتژی است؛ Requirements سند الزام و پذیرش است؛ Schema شکل و semantics قراردادی artifact را تعریف می‌کند.
 - Validator کد executable برای بررسی قرارداد است؛ مرجع معنا همچنان specification/schema/invariant است.
 - Reference Model باید موتور deterministic مستقل باشد؛ validator را به‌عنوان engine معاملاتی بازاستفاده نکنیم.
-- Local Control Center فقط orchestration/presentation/evidence plumbing است؛ CISD rules یا schema/semantic validator را duplicate نمی‌کند.
+- Workbench مالک shell و orchestration محلی است؛ LOC specifications به‌عنوان subsystem requirements باقی می‌مانند. Workbench نباید CISD rules یا schema/semantic validator را duplicate کند.
 - Handoff وضعیت جاری را ثبت می‌کند؛ تاریخچه کامل یا متن اسناد canonical را کپی نمی‌کند.
 - README و Knowledge Index نقش navigation و summary دارند، نه جایگزین جزئیات تخصصی.
 - فایل‌های generated reports در evidence root محلی می‌مانند مگر یک export صریح، پالایش‌شده و allowlisted تصویب شود.
 
 ---
 
-## 4. Historical detailed inventory baseline — 131 files at PR #13 (see §14 for current 136-file inventory)
+## 4. Historical detailed inventory baseline — 131 files at PR #13 (see §14.8 for current 151-file inventory)
 
 در جدول‌های زیر هر مسیر فیزیکی snapshot مرجع Merge Commit #13 ثبت شده است. توضیح مسئولیت بر اساس نام، جایگاه درخت و اسناد canonical مرتبط است؛ هرجا محتوا به‌صورت مستقیم بررسی نشده، توضیح صرفاً نقش ساختاری فایل است و نباید به‌عنوان ادعای جزئیات درونی تلقی شود.
 
@@ -440,9 +440,13 @@ Explicit Owner Authorization (live path remains closed by default)
 
 | Planned path | Status | نقش/محتوا | وابستگی و معیار پذیرش |
 |---|---|---|---|
-| `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.2.1 | تعریف محصول، کاربران/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL BASELINE v0.1.3 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.2.1؛ مکمل Engineering Architecture و مرجع canonical معماری فنی هدف |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md` | EXISTS / OWNER-APPROVED EXECUTION PROGRAM v1.0.0 / PRECONDITIONS OPEN | برنامه اجرایی سه‌جلسه‌ای Arena، مرزهای امنیتی، M-0003..M-0005، تعریف MVP قابل استفاده و معیارهای پذیرش | مشتق از Product Master v0.2.1 و System Architecture v0.1.3؛ اجرای انتقال اسناد تا Private شدن مخزن Arena و تأیید دسترسی کم‌اختیار ممنوع است |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.3.0 | تعریف محصول، users/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | EXISTS / APPROVED PRODUCT CHARTER / IMPLEMENTATION NOT STARTED | هویت محصول Workbench، capability domains، boundaries و lifecycle | مرجع canonical قابلیت‌های محصول Workbench؛ implementation status جداگانه evidence می‌شود |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL BASELINE v0.3.0 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.3.0؛ مکمل Workbench Charter و مرجع canonical معماری فنی هدف |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md` | EXISTS / HISTORICAL / SUPERSEDED / NOT AN ACTIVE EXECUTION AUTHORIZATION | برنامه تاریخی سه‌جلسه‌ای Arena، M-0003..M-0005 و workflow مبتنی بر GitHub Agent/fork | تصمیم‌های جاری Arena Workspace ZIP Exchange و QF-GOV-002 بر این برنامه تاریخی مقدم‌اند؛ هیچ مأموریتی از وجود این سند مجاز نمی‌شود |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | EXISTS / APPROVED BASELINE v1.4.1 | نقش‌ها، اختیارات، Workbench، Arena ZIP intake و QF-GOV-002 | مرجع canonical مدل عملیاتی و مستقیم‌سازی توسعه روزمره |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | EXISTS / ACTIVE v1.14.3 | شناسه‌ها و status تصمیم‌های شرکت/محصول/معماری | Index تصمیم‌ها؛ rationale در اسناد canonical حوزه‌ای می‌ماند |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md` | EXISTS / APPROVED WORKFLOW v1.1.0 / IMPLEMENTATION NOT STARTED | ZIP package, quarantine, manifest/hash/path validation و direct integration | مرجع canonical intake/security Arena؛ Arena write/approval/merge authority ندارد |
 | همین سند: `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | IN_PROGRESS در زمان ایجاد / سپس EXISTS | inventory، path ownership، family mapping، status، dependencies، planned file register و lifecycle | باید با tree واقعی و Knowledge Index همگام شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARCHITECTURE_DECISION_LOG.md` | PROPOSED / DEFERRED | فقط در صورت اثبات نیاز به تجمیع معماری؛ در حال حاضر Decision Register و سندهای canonical موجود را duplicate نکند | ایجاد فقط پس از audit ساختار تصمیم‌های فعلی |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_RELEASE_GOVERNANCE.md` | PROPOSED | release criteria، artifact signing، promotion، rollback و owner authorization | فقط اگر DEVELOPMENT_AND_VALIDATION_GOVERNANCE پوشش کافی ندهد |
@@ -762,7 +766,7 @@ LOC-1 می‌تواند پیش از کامل‌شدن EA ساخته شود، ز�
 4. مشخص شود فایل جدید یک مفهوم مستقل دارد یا duplicate یک سند موجود است.
 5. برای فایل، حداقل metadata ثبت شود: ID، Version، Status، Owner، Scope، Parent/Source، Dependencies و Acceptance.
 6. status مناسب تعیین شود؛ PLANNED با IMPLEMENTED یا VALIDATED اشتباه نشود.
-7. فایل در یک PR کوچک و reviewable اضافه شود.
+7. فایل جدید یا تغییرات مرتبط در یک بسته منسجم مستقیماً روی `assistant/direct-development` اضافه و Commit شود؛ PR روزمره برای شاخه توسعه ایجاد نمی‌شود. PR به `main` فقط با اجازه صریح Taha برای release candidate مجاز است.
 
 ### 9.2 Metadata پیشنهادی برای اسناد canonical جدید
 
@@ -789,7 +793,7 @@ acceptance_criteria:
 - مسیرهای فعلی حفظ شوند مگر migration با دلیل مشخص تصویب شود.
 - در rename، تمام markdown links، references در Python/PowerShell، CI، manifests و Handoff بررسی شوند.
 - حذف فایل تاریخی فقط پس از اثبات supersession و نبود reference انجام شود.
-- شماره‌گذاری فعلی `04_REQUIREMENTS` و `04_SCHEMAS` تکراری است؛ فعلاً تغییر نکند. اصلاح احتمالی نیازمند migration مستقل، link audit و PR مجزا است.
+- شماره‌گذاری فعلی `04_REQUIREMENTS` و `04_SCHEMAS` تکراری است؛ فعلاً تغییر نکند. اصلاح احتمالی نیازمند migration مستقل، link audit و work package با تغییر مستقیم روی شاخه توسعه است؛ branch جدا یا PR روزمره ایجاد نمی‌شود.
 
 ### 9.4 تعریف Done برای یک فایل/ماژول
 
@@ -901,7 +905,7 @@ acceptance_criteria:
 - **خانواده‌های معنایی هدف:** 14 خانواده.
 - **مرکز ثقل فعلی:** Governance، Strategy/Requirements، Canonical Schemas، RP-07 contracts، Validation tooling و LOC-0/LOC-1 design.
 - **بزرگ‌ترین مسیر مهندسی بعدی:** تکمیل semantic gates و deterministic reference model؛ سپس research/statistics؛ سپس MT5/EA و Risk/Operations.
-- **مسیر مستقل و موازیِ کنترل‌شده:** LOC-1 synthetic CLI بر پایه طرح موجود؛ بدون WPF، MT5، broker، arbitrary shell یا GitHub export.
+- **زیرسیستم orchestration محلی:** LOC-1 synthetic CLI تحت معماری Workbench؛ implementation هنوز NOT IMPLEMENTED؛ بدون arbitrary shell یا GitHub export.
 - **اصل محصول:** سیستم باید deterministic، evidence-driven، modular، testable، auditable و fail-closed باشد.
 - **اصل انتشار:** هیچ PASS فنی به‌تنهایی مجوز سودآوری، انتشار یا معامله زنده نیست.
 
@@ -967,11 +971,14 @@ The evidence package is a snapshot-specific audit record. It does not create add
 | 0.11.0 | 2026-11-28 | Refresh the PR #30 checkpoint to the four-commit head 9c4d1ad...; preserve the 146-file feature inventory. |
 | 0.12.0 | 2026-11-28 | Refresh the current integration inventory to PR #30 merge commit 1a81f83...; record 146 blobs, 16 directories, 162 entries, current file types and 29-branch cleanup outcome. |
 | 0.13.0 | 2026-11-28 | Repair version-history table structure and add the verified 147-file post-merge synchronization-branch snapshot. |
+| 0.14.0 | 2026-11-28 | Refresh the current integration Tree to 151 blobs / 20 directories / 171 entries; record Workbench as primary shell, LOC as subsystem, and QF-GOV-002 direct-integration policy. |
 
 
-### 14.5 PR delivery state
+### 14.5 Historical PR #30 delivery snapshot
 
-QF-REPO-001 is delivered as PR #30:
+Historical delivery checkpoint captured before PR #30 was merged; current lifecycle is recorded in §14.6 and later current-state addenda.
+
+QF-REPO-001 was delivered as PR #30:
 - URL: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
 - Head branch: audit/qf-repo-001-20261128
 - Head SHA at verification: 9c4d1ad1088a94663c62dc000c3958fbb9509099
@@ -1005,7 +1012,7 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
   - main @ 2cfe5ce1151132b0f4874fb70b87c3206d8543ca
   - arena/mission-1-foundation @ bd3de8d379b81a5872c2315ef863c2641a031dd1
 - PR #1 and PR #2 remain OPEN and target main; neither was altered. main was not modified.
-- A temporary branch audit/qf-repo-001-postmerge-20261128 is used for the follow-up documentation-only synchronization PR. It is not a new long-lived development branch.
+- A temporary branch audit/qf-repo-001-postmerge-20261128 was created for the historical follow-up synchronization PR #31. It was automatically removed after PR #31 was fast-forwarded into assistant/direct-development and is not a current branch.
 
 ### PR #30 lifecycle
 
@@ -1023,7 +1030,7 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
 - The detailed post-merge evidence is in QF_REPO_001_POST_MERGE_VERIFICATION.md.
 
-## 14.7 Post-merge synchronization review-branch inventory — 2026-11-28
+## 14.7 Historical post-merge synchronization review-branch inventory — 2026-11-28
 
 - Branch: audit/qf-repo-001-postmerge-20261128.
 - Verified branch checkpoint: 9bfe6889b5c80d52c61289e598aa4beb1029082e.
@@ -1032,4 +1039,31 @@ This is a time-stamped delivery snapshot, not an instruction to merge.
 - Tree response: truncated=false; 163 entries; 147 blobs/files; 16 directory entries; 3,007,880 blob bytes.
 - File types: 95 Markdown, 10 JSON, 27 Python, 11 PowerShell, 2 TXT, 1 SVG and 1 .gitignore.
 - The one-file increase over the PR #30 merge snapshot is the new QF_REPO_001_POST_MERGE_VERIFICATION.md report. No runtime source, schema or validator file was added.
-- This is a review-branch snapshot, not yet the canonical integration inventory. Re-read integration HEAD and Tree after the follow-up PR is accepted.
+- This was a temporary review-branch snapshot, not the canonical integration inventory. The source branch was removed after PR #31 fast-forward integration; this section is historical only.
+
+## 14.8 Current integration inventory and branch policy — 2026-11-28
+
+### Exact source snapshot
+- Repository: tahanazliyan/QUANTFORGE-CISD.
+- Branch: assistant/direct-development.
+- Commit: e20d0b2adb54833316b44fd24d565a8e2a08e910.
+- Tree SHA: c2b603ded2ebad22f900c0f0b017915699ca8157.
+- Recursive Tree: truncated=false; 171 total entries; 151 blobs/files; 20 directory entries; 3,074,172 blob bytes.
+- File types: 96 Markdown, 10 JSON, 29 Python, 11 PowerShell, 2 TXT, 1 YAML, 1 SVG and 1 .gitignore.
+- Branch refs: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical). Exactly three refs were returned.
+- main: 2cfe5ce1151132b0f4874fb70b87c3206d8543ca; unchanged.
+- PR #1 and PR #2 remain OPEN and target main; neither was modified. PR #31 is CLOSED / MERGED by fast-forward, with its temporary review branch removed.
+
+### QF-GOV-002 current repository workflow
+- Routine engineering, documentation, tests, tooling and accepted Arena package changes are committed directly to assistant/direct-development.
+- No routine task/feature/mission/audit/review-package branch or PR to assistant/direct-development is created.
+- Alice performs internal technical/adversarial review before commit; push-triggered repository-quality CI checks the exact SHA.
+- QF-GOV-001 is limited to explicitly authorized exceptional PRs. A PR to main requires Taha's explicit release-candidate authorization, successful exact-SHA Check and explicit owner release approval.
+- Branch-protection and Rulesets server-side enforcement remain UNVERIFIED due GitHub API 403 responses; no security settings were changed.
+
+### Repository-quality checkpoint
+- Run #46125210837 passed on commit e20d0b2adb54833316b44fd24d565a8e2a08e910.
+- Scanned: 96 Markdown; 17 local Markdown/HTML targets; 0 missing paths; 0 invalid anchors; 0 raw HTML href/src attributes present; 28 external HTTP(S) references counted but not fetched; 10 JSON; 15 unit tests passed.
+- Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. The inventory records files and workflow evidence; it does not claim complete product behavior or trading validation.
+
+The PR #30 and PR #31 snapshots in §§14.5–14.7 remain historical evidence. This §14.8 is the latest audited inventory snapshot at the stated commit; a later commit requires a new live Tree read.

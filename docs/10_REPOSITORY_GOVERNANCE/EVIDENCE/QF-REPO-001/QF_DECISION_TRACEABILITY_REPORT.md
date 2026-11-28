@@ -54,3 +54,13 @@
 Decision status is distinct from specification, implementation, execution, validation and release authorization. No new decision in this report claims implementation or validation.
 
 QF-ARCH-006 remains the separate read-only MT5 adapter decision; it is not the persistence decision. The persistence partition is QF-ARCH-003.
+
+## 6. Current decision register and QF-GOV-002 traceability — 2026-11-28
+
+- Latest Decision Register at the audited source checkpoint: v1.14.2, 48 rows, 48 unique IDs, 0 duplicates; 33 DECIDED, 13 SUPERSEDED and 2 APPROVED.
+- QF-GOV-001 is retained as DECIDED but narrowed to exceptional PRs explicitly authorized by Taha. It no longer requires PRs for routine work.
+- QF-GOV-002 is DECIDED / ACTIVE and records direct routine integration on assistant/direct-development; no routine task branches or PRs to the integration branch; internal technical review; push-triggered repository-quality CI; main remains owner-controlled.
+- QF-EVD-002 now means explicit allowlisted delivery to the canonical integration branch under QF-GOV-002, not mandatory feature-branch/PR export.
+- QF-ARENA-008 and QF-SEC-003 retain the ZIP quarantine, manifest/hash/path/size validation, no-auto-execution and Alice review requirements; accepted allowlisted files are directly integrated on assistant/direct-development.
+- QF-SEC-002, old personal-fork/cross-fork PR, and Arena self-promotion are SUPERSEDED for the current Workspace ZIP execution model.
+- Decision status remains distinct from implementation, execution, validation and release authorization. No trade semantics, risk boundaries or Live authorization changed.

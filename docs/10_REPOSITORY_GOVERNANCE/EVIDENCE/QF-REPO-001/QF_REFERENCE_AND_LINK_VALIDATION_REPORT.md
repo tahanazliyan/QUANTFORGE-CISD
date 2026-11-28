@@ -52,3 +52,24 @@ Project tests were NOT EXECUTED as part of this repository documentation audit. 
 The path and JSON checks above are narrow static checks. They do not prove architecture consistency, test pass, runtime behavior, security completeness, trading readiness or release authorization.
 
 Feature-branch validation: nine newly added Markdown files were checked against the feature Tree; no missing relative link target paths were found. The modified README and continuation documents remain subject to the final second-pass scan.
+
+## 7. Current integration reference and anchor validation — 2026-11-28
+
+- Source commit: e20d0b2adb54833316b44fd24d565a8e2a08e910 on assistant/direct-development.
+- Recursive Tree: 171 entries; 151 blobs; 20 directories; truncated=false; 3,074,172 blob bytes.
+- Markdown files scanned: 96.
+- Local Markdown/HTML targets: 17.
+- Missing local targets: 0.
+- Invalid local Markdown anchors: 0.
+- Raw HTML href/src targets present: 0.
+- JSON files: 10; invalid JSON: 0.
+- Unit tests: 15 ran; result OK.
+- External HTTP(S) references counted by CI: 28. CI intentionally does not fetch external URLs.
+- Manual external review found 14 unique URLs in QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md, a HISTORICAL / SUPERSEDED document. Eleven pages were retrievable, two Microsoft Learn pages showed authorization notices, and one OpenHands SDK README path could not be fetched. This does not constitute a complete URL audit; external reachability remains PARTIAL / UNVERIFIED.
+- Workflow push run 46125210837 completed SUCCESS on the exact source SHA. The pre-existing PR #2 targeting main also triggered successful run 46125215492 on the same SHA.
+
+### Scope and acceptance interpretation
+
+Local Markdown/HTML target existence and local Markdown anchor correctness are PASS for the exact audited commit. No raw HTML href/src attributes were present in the scanned repository, so the HTML parser ran with zero current attributes to validate. External URL reachability is NOT FULLY VALIDATED. JSON syntax PASS does not prove JSON Schema semantic validity. Runtime, MQL5, CISD strategy, SAST and dependency-vulnerability validation are outside this run.
+
+This current scan supersedes the earlier baseline scan at ae6d85d... and historical PR-branch scan counts above.

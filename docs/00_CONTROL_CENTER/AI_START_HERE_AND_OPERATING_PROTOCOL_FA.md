@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — نقطه ورود هوش مصنوعی و پروتکل عملیاتی پایدار
 
 - Document ID: QF-CISD-AI-BOOT-001
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: ACTIVE / MANDATORY
 - Effective date: 2026-11-26
 - Applies to: every ChatGPT room and every assistant instance working on this repository
@@ -246,7 +246,7 @@ The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active Q
 - QUANTFORGE Workbench is the primary Windows desktop product. Read the Workbench Product Charter and System Architecture.
 - Arena Workspace is a scoped producer that returns a ZIP. Workbench quarantines, validates, extracts and stages packages. Arena has no GitHub write credentials or promotion authority.
 - The canonical Arena ZIP rules are in QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md.
-- Use assistant/direct-development as the single routine development/integration branch; ordinary work is committed directly there, without task branches or PRs. main is the owner-controlled release baseline.
+- Use assistant/direct-development as the single routine development/integration branch under QF-GOV-002; ordinary work is committed directly there, without task branches or PRs. main is the owner-controlled release baseline. QF-GOV-001 applies only to exceptional PRs explicitly authorized by Taha.
 - Inspect the repository-quality GitHub Actions Check Run for the exact integration commit after each push; a failed Check must be corrected before that commit is treated as a validated checkpoint.
 - A PR to main is created only after Taha explicitly authorizes a release candidate; no routine PR is opened to assistant/direct-development.
 - Every continuation begins with a live GitHub HEAD/PR/Tree read. Handoff SHAs are historical checkpoints.
