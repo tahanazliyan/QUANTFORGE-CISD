@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.3.0
+- Version: 3.4.0
 - Status: ACTIVE
 - Updated: 2026-11-28
 - Branch: `assistant/direct-development`
@@ -414,3 +414,11 @@ The current repository integration branch is assistant/direct-development. The r
 ## 9. Current continuation rule — QF-GOV-002
 
 Continue QF-REPO-001's remaining semantic/version/provenance and external-reference acceptance audits directly on `assistant/direct-development`; do not create a routine task branch or PR. Refresh the live HEAD and inspect the exact-SHA repository-quality Check after each integration commit. Define the first Workbench implementation mission only after the remaining QF-REPO-001 acceptance gates are resolved or explicitly owner-dispositioned. QF-GOV-002 is the canonical routine-delivery rule in Development & Validation Governance §18. Do not start Workbench implementation, Arena mission execution, MT5 write access, Demo or LIVE solely because architecture documents are approved.
+
+## 16. Repository Hygiene و نقشهٔ اجرای بعدی
+
+- استاندارد پیشنهادی بهداشت، ساختار و نگهداشت مخزن: [QF-REPO-002](QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md). وضعیت فعلی: DRAFT / OWNER APPROVAL REQUIRED؛ تا تصویب مالک، الزام‌آور نیست.
+- نقشهٔ دو بخشی گام‌های بعدی: [Next Execution Roadmap](QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md). این نقشه برنامهٔ پیشنهادی است و جایگزین Product Master یا Engineering Roadmap نیست.
+- QF-REPO-002 مالک lifecycle، structure، dependency hygiene، quality gates و maintenance cadence مخزن است.
+- Next Execution Roadmap فقط ترتیب اجرای بین‌دامنه‌ای را خلاصه می‌کند؛ Product Master، Workbench Charter، System Architecture، Company Model و domain specifications همچنان مرجع جزئیات و acceptance criteria هستند.
+- پس از تأیید صریح Taha، QF-REPO-002 باید در Decision Register ثبت و به AI Start Here و Development & Validation Governance متصل شود.

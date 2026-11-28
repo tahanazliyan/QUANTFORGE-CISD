@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.53.0
+- Version: 1.54.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
-> Historical-state rule: Sections 1–56 are dated historical checkpoints. Section 57 is the latest AC-010 Owner disposition and QF-REPO-001 closure checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–57 are dated historical checkpoints. Section 58 is the latest repository stewardship proposal and next execution roadmap checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QF-ROOM-TRANSFER-2026-11-28 (the exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1844,3 +1844,24 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
 - CISD Strategy remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - Refresh live branch refs, exact HEAD, PR states and CI before the next repository write.
+
+## 58. 2026-11-28 — Repository stewardship standard and next execution plan prepared
+
+### New governance/roadmap artifacts
+- `docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md` — Policy ID QF-REPO-002, Version 0.1.0, DRAFT / OWNER APPROVAL REQUIRED.
+- `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md` — Document ID QF-NEXT-EXECUTION-ROADMAP-001, Version 0.1.0, DRAFT / OWNER REVIEW REQUIRED.
+- Both documents were prepared in response to Taha's direction on 2026-11-28. They are proposals pending Owner review; they are not yet active normative policies or authorization to start implementation missions.
+
+### Proposal scope
+- QF-REPO-002 defines canonical ownership, structure/naming, document lifecycle, scope control, artifact/dependency hygiene, testing, security boundaries, complexity management, maintenance cadence and staged automation.
+- The Roadmap has two sections: detailed execution steps with rationale/benefits, and a compressed P0–P9 technical dependency plan.
+- Planned sequence: repository stewardship → CISD specification freeze → versioned contracts/fixtures → Workbench WB-1 → deterministic core → quantitative validation → MT5 READ_ONLY → Signal/Shadow; Demo and LIVE remain separate Owner gates.
+
+### Baseline and boundaries
+- Source baseline before this proposal: `7c8e3770e1cc70c30f06e8b3b70451c323c46387`; Tree `a941d33284a7651a8be48ff0ddb0c6a5b8effa40`.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; AC-010 server-side enforcement remains UNVERIFIED.
+- No branch, PR, security setting, GitHub plan, repository visibility, permission or `main` changed in this proposal.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Required next Owner action
+- Review and approve or amend QF-REPO-002 and the Next Execution Roadmap. Only after approval should QF-REPO-002 be registered in Decision Register and referenced as an active mandatory boot/governance document.

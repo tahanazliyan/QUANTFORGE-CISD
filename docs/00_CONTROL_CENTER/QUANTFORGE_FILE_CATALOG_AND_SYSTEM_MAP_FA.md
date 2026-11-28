@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.20.0
+- Version: 0.21.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1142,3 +1142,12 @@ This section supersedes earlier current inventory checkpoints without rewriting 
 - QF-REPO-001 status: COMPLETE WITH OWNER-ACCEPTED LIMITATION.
 - AC-010 is OWNER-DISPOSITIONED / ACCEPTED LIMITATION; server-side Branch Protection / Rulesets enforcement remains UNVERIFIED. No GitHub security setting, plan, visibility or permission changed.
 - This record adds audit evidence only; no Workbench, Arena ZIP importer, strategy, trading, broker or account implementation/authorization is implied.
+
+## 14.15 — Repository stewardship proposals — 2026-11-28
+
+| File | Role | Status |
+|---|---|---|
+| `docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md` | QF-REPO-002; proposed canonical standard for structure, lifecycle, dependency hygiene, quality gates and maintenance cadence | DRAFT / OWNER APPROVAL REQUIRED |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md` | Two-layer execution sequencing: detailed rationale plus compressed dependency-driven work packages P0–P9 | DRAFT / OWNER REVIEW REQUIRED |
+
+این اسناد جایگزین Product Master، System Architecture، Company Operating Model یا roadmap دامنه‌ای نمی‌شوند؛ اولی استاندارد بهداشت مخزن را پیشنهاد می‌کند و دومی ترتیب اجرایی را از اسناد مصوب استخراج می‌کند.

@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.18.0
+- Version: 1.19.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -9,7 +9,7 @@
 
 ## 1. Mission
 
-Continue QUANTFORGE under the canonical governance system. QF-REPO-001 is COMPLETE WITH OWNER-ACCEPTED LIMITATION after Taha's explicit AC-010 disposition on 2026-11-28. AC-010 is OWNER-DISPOSITIONED / ACCEPTED LIMITATION; effective server-side enforcement remains UNVERIFIED and is not a technical PASS. Do not change main, plan, visibility, permissions or security settings without separate explicit authority. No PR merge, main promotion, strategy approval, Demo or LIVE authorization follows from this closure.
+Continue QUANTFORGE under the canonical governance system. QF-REPO-001 is COMPLETE WITH OWNER-ACCEPTED LIMITATION. Two repository stewardship documents are now prepared for Owner review: QF-REPO-002 Repository Hygiene Standard v0.1.0 and Next Execution Roadmap v0.1.0. Both are DRAFT and not active normative policy or mission authorization until Taha approves them. AC-010 server-side enforcement remains UNVERIFIED; no security, plan, visibility, permission or main changes are authorized.
 
 ## 2. Mandatory boot sequence
 
@@ -145,3 +145,11 @@ Live-verified 2026-11-28:
 - Full owner decision record: `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (EV-09); Acceptance Report §17 is authoritative.
 - Do not alter GitHub security settings, plan, visibility, permissions or `main`; PR #1/#2 remain open and unmerged.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+## 16. Repository stewardship and next execution proposals — 2026-11-28
+
+- Review `docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md` (QF-REPO-002 v0.1.0) and `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md` (v0.1.0).
+- Both are DRAFT / OWNER APPROVAL REQUIRED. Do not treat their gates as mandatory or launch P1–P9 until Taha approves or amends the plan.
+- QF-REPO-002, once approved, must be registered in Decision Register and referenced in AI Start Here and Development & Validation Governance.
+- The detailed plan and compressed work-package path are in the Roadmap; canonical product/architecture/domain documents remain authoritative.
+- Current product boundaries remain unchanged: Strategy DRAFT / NOT APPROVED; Workbench and Arena importer NOT IMPLEMENTED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

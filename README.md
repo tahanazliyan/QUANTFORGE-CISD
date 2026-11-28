@@ -35,6 +35,8 @@
 | Decisions | [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |
 | Arena ZIP exchange | [Arena Offline Exchange Protocol](docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md) |
 | Git, PR and validation | [Development & Validation Governance](docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md) |
+| Repository hygiene (proposal) | [QF-REPO-002 Standard](docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md) |
+| Next execution sequence (proposal) | [Next Execution Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md) |
 | CISD engineering roadmap | [CISD Engineering Architecture & Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md) |
 | Knowledge navigation | [Project Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) |
 | File inventory | [File Catalog & System Map](docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md) |
@@ -107,3 +109,10 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - The owner decision record is `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (EV-09); see Acceptance Report §17.
 - No GitHub plan, repository visibility, branch protection, Rulesets, permission or security setting changed. `main` remains owner-controlled; PR #1/#2 remain OPEN and unmerged.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+## Repository stewardship and next execution — 2026-11-28
+
+- [QF-REPO-002 Repository Hygiene Standard](docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md): DRAFT / OWNER APPROVAL REQUIRED.
+- [Next Execution Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md): DRAFT / OWNER REVIEW REQUIRED; includes a detailed plan and a compressed technical dependency path.
+- Neither draft changes QF-GOV-002, Product Master, Strategy approval, repository security settings, permissions, branch policy or trading authorization.
+- Until Taha approves the standard, it is a prepared proposal, not an enforced repository rule.

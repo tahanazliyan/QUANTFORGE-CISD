@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.17.0
+- Version: 1.18.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -267,3 +267,11 @@
 - QF-REPO-001 status: COMPLETE WITH OWNER-ACCEPTED LIMITATION.
 - No branch protection, Rulesets, GitHub plan, visibility, permission or security setting changed. main and PR #1/#2 remain untouched; no merge or release authorized.
 - Product/runtime/trading boundaries unchanged: Workbench and Arena ZIP importer NOT IMPLEMENTED; CISD Strategy DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+## 2026-11-28 — Repository stewardship and next execution proposals prepared
+
+- Prepared QF-REPO-002 Repository Hygiene Standard v0.1.0 (DRAFT / OWNER APPROVAL REQUIRED).
+- Prepared Next Execution Roadmap v0.1.0 (DRAFT / OWNER REVIEW REQUIRED), with detailed rationale/benefits and compressed P0–P9 dependency work packages.
+- Updated Knowledge Index v3.4.0, File Catalog v0.21.0, README, Current Handoff v1.54.0 and Next-Room Prompt v1.19.0 to expose the proposals.
+- Proposed sequence keeps the approved product architecture: hygiene foundation; CISD specification; contracts/fixtures; Workbench WB-1; deterministic core; quantitative validation; MT5 read-only; Signal/Shadow; Demo/LIVE as separate owner gates.
+- No implementation mission, branch/PR, main promotion, GitHub setting or permission change was authorized by these draft documents. Owner review is the next gate.
