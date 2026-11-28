@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.8.0
+- Version: 1.9.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -181,3 +181,11 @@
 - QF-GOV-001 narrowed to explicitly authorized exceptional PRs; main remains owner-controlled.
 - PR #31 evidence package was fast-forwarded into assistant/direct-development at 19c128093c2128a74eea2ac8dd11b8cf4c755104; push Check Run #46122574278 passed on that exact SHA.
 - README, Next-Room Prompt and Current Session Handoff are synchronized; QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+
+### 2026-11-28 — QF-GOV-002 persisted on integration branch
+
+- Governance package commit: 2e3cb82db5a55d9befdb317087200aa59abd3434.
+- Updated 13 existing files: Development Governance, Company Operating Model, Arena Exchange Protocol, Decision Register, AI entrypoint, Knowledge Index, README, Next-Room Prompt, handoff, handoff log, QF-REPO-001 reports and repository-quality workflow.
+- No new branch or PR was created for the package.
+- Push CI run 46123228908 and legacy PR #2 check run 46123233251 both completed SUCCESS on the exact commit.
+- Active branch policy: direct routine integration on assistant/direct-development; main release remains owner-controlled.

@@ -77,3 +77,13 @@ The original `QF_REPO_001_EVIDENCE_MANIFEST.json` is retained as a feature-branc
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Full semantic/version/provenance, Markdown anchor, HTML href/src and external URL audits remain outstanding.
 
 This addendum supersedes earlier lifecycle snapshots in this report where those snapshots described PR #31 as open/unmerged. The earlier records remain historical evidence of the state at their capture time.
+
+## 5. QF-GOV-002 governance persistence and latest CI — 2026-11-28
+
+- Canonical QF-GOV-002 direct-integration policy was committed on assistant/direct-development at 2e3cb82db5a55d9befdb317087200aa59abd3434.
+- The package touched 13 existing files and created no new branch or PR.
+- CI push run 46123228908 and the existing PR #2 pull_request run 46123233251 both completed SUCCESS on the exact policy commit.
+- Routine work no longer uses a task branch or PR to assistant/direct-development. QF-GOV-001 is retained only for explicitly authorized exceptional PRs.
+- main remains owner-controlled; no release to main was authorized by this policy update.
+- Branch-protection and Rulesets server-side enforcement remains UNVERIFIED (API 403). AC-010 remains BLOCKED / UNVERIFIED.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE; outstanding semantic/version/provenance, Markdown anchor, HTML href/src and external URL audits are not closed by this governance update.

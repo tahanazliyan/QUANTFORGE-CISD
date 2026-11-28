@@ -249,3 +249,15 @@ This report records repository state and evidence. It does not authorize Workben
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. This delivery does not close AC-010 or the remaining semantic/link audits.
 
 The historical state in §§9–12 above is preserved as an audit trail. This section is the current lifecycle addendum.
+
+## 14. 2026-11-28 — QF-GOV-002 direct-integration policy committed
+
+- QF-GOV-002 was added to the active governance set by commit 2e3cb82db5a55d9befdb317087200aa59abd3434 on assistant/direct-development.
+- The package updated 13 existing files. No task/feature/audit branch or routine PR was created.
+- Routine engineering, documentation, tests and accepted Arena ZIP-derived content are committed directly to assistant/direct-development after Alice's internal technical review.
+- QF-GOV-001 is exception-only. A PR to main requires Taha's explicit release-candidate authorization, a successful repository-quality Check for the exact candidate SHA and explicit owner release approval before merge.
+- Workflow triggers now cover pushes to assistant/direct-development and PRs targeting main.
+- Push Check Run 46123228908 completed SUCCESS on exact commit 2e3cb82db5a55d9befdb317087200aa59abd3434.
+- Existing PR #2 to main caused a second successful pull_request Check Run 46123233251 on the same SHA; no new PR was created.
+- Live branch inventory remained three branches: assistant/direct-development, main and historical arena/mission-1-foundation. main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
+- Effective branch-protection/ruleset enforcement remains UNVERIFIED. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.

@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.9.0
+- Version: 1.10.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -68,9 +68,10 @@ Live-verified 2026-11-28:
 - Repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Routine development/integration branch: assistant/direct-development.
-- Integration HEAD: 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- Last verified policy commit on assistant/direct-development: 2e3cb82db5a55d9befdb317087200aa59abd3434; fetch the live HEAD because the current continuity update may add a later commit.
 - PR #31 was fast-forwarded into assistant/direct-development and GitHub reports CLOSED / MERGED at 2026-11-28T07:44:20Z. Its merge_commit_sha equals the fast-forwarded head; no separate merge commit was created.
-- Push-triggered repository-quality Check Run on 19c128093c2128a74eea2ac8dd11b8cf4c755104 completed SUCCESS: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46122574278.
+- Push-triggered repository-quality Check Run on the QF-GOV-002 policy commit completed SUCCESS: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123228908.
+- A second successful pull_request Check Run on the same SHA was triggered by the pre-existing open PR #2 targeting main: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123233251.
 - main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
 - The retained branches are assistant/direct-development, main and historical arena/mission-1-foundation. No new routine task branch is to be created.
 - PR #1 and PR #2 remain OPEN and target main; they were not altered by this integration.

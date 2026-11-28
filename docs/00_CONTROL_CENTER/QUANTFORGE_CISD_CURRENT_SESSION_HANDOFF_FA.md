@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.44.0
+- Version: 1.45.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1607,3 +1607,21 @@ The SHA values in §41 are the last verified PR checkpoint before the Handoff/co
 
 ### Next action
 Continue QF-REPO-001's remaining acceptance audits directly on assistant/direct-development under QF-GOV-002. Do not create another routine branch or PR. Inspect the push Check Run on each new integration commit. Do not modify main or merge the legacy PRs without Taha's explicit release authorization.
+
+## 49. 2026-11-28 — QF-GOV-002 governance package and CI checkpoint
+
+### Policy commit
+- Starting integration HEAD before this continuity refresh: 2e3cb82db5a55d9befdb317087200aa59abd3434.
+- One coherent governance package updated 13 existing files on assistant/direct-development; no new Git branch or PR was created.
+- Canonical policy QF-GOV-002 is active: routine work is committed directly to assistant/direct-development; no routine task/feature/mission/audit branches or PRs to that branch.
+- QF-GOV-001 is narrowed to explicitly authorized exceptional PRs. main remains the owner-controlled release baseline; a PR to main requires explicit Taha release-candidate authorization, successful Check on the exact candidate SHA and explicit owner release approval.
+- The repository-quality workflow now runs on pushes to assistant/direct-development and PRs targeting main. It retains contents:read, immutable checkout pin, persist-credentials:false, one job and five-minute timeout.
+- Push workflow run 46123228908 completed SUCCESS on exact SHA 2e3cb82db5a55d9befdb317087200aa59abd3434: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123228908.
+- A second successful PR workflow run 46123233251 ran on the same SHA because the legacy PR #2 to main remains open. This was not a new PR or branch.
+- The verified branch inventory immediately after the policy commit remained: assistant/direct-development, main and historical arena/mission-1-foundation.
+- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. PR #1 and #2 remain OPEN and untouched.
+- Effective branch-protection/ruleset enforcement remains UNVERIFIED; the API still returned 403. No security setting was changed.
+- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. AC-010 and the remaining semantic/link audits are still open.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+Next action: fetch the live branch HEAD and continue remaining QF-REPO-001 acceptance audits directly on assistant/direct-development. No routine branch or PR is to be created.

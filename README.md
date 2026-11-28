@@ -18,7 +18,7 @@
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Active development/integration branch: assistant/direct-development.
-- Integration HEAD after direct fast-forward of PR #31, verified 2026-11-28: 19c128093c2128a74eea2ac8dd11b8cf4c755104.
+- Last verified QF-GOV-002 policy commit on assistant/direct-development: 2e3cb82db5a55d9befdb317087200aa59abd3434. Fetch the live HEAD before any Git operation.
 - PR #30 and PR #31 are CLOSED / MERGED; PR #31 was integrated by fast-forward, without a separate merge commit.
 - Retained branches: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical; not active development).
 - PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain OPEN and untouched; neither is authorized for merge.
@@ -67,6 +67,7 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - Pushes to `assistant/direct-development` and pull requests targeting `main` run the repository-quality job.
 - The workflow checks simple relative Markdown target paths and JSON syntax, then runs six standard-library unit tests.
 - Least privilege: `contents: read`, immutable `actions/checkout` SHA, `persist-credentials: false`, one 5-minute Ubuntu job.
-- Successful direct-push Check Run for integration HEAD 19c128093c2128a74eea2ac8dd11b8cf4c755104: [Run #46122574278](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46122574278).
+- Successful direct-push Check Run for QF-GOV-002 policy commit 2e3cb82db5a55d9befdb317087200aa59abd3434: [Run #46123228908](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123228908).
+- A second successful pull_request Check Run for the same SHA was triggered by the pre-existing open PR #2 to main: [Run #46123233251](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123233251). No new PR was created.
 - This check does not validate anchors, HTML links, external URLs, JSON Schema semantics, application runtime, CISD strategy behavior, SAST or dependency vulnerabilities.
 - Alice's internal review is not a separate GitHub Approval; CI is a distinct automated control. A passing Check is not trading authorization.
