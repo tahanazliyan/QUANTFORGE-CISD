@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.35.0
+- Version: 1.36.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-28
 
@@ -1432,3 +1432,24 @@ Finish the isolated QF-REPO-001 feature-branch documentation changes, validate t
 - No source code, schema, test, trading logic or repository security settings changed.
 - PR creation and final GitHub metadata verification are pending at this checkpoint.
 - No runtime tests were run. Workbench and Arena ZIP importer remain NOT IMPLEMENTED.
+
+
+---
+
+## 41. 2026-11-28 — PR #30 created and live-read verified
+
+- PR: #30 — QF-REPO-001: Canonical repository integrity & governance alignment.
+- URL: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
+- State: OPEN; merged=false.
+- Base: assistant/direct-development at ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Head: audit/qf-repo-001-20261128 at 2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6.
+- Commits: 2; changed files: 29; additions: 1,180; deletions: 688.
+- GitHub mergeability at latest read: true; mergeable_state=clean; rebaseable=true.
+- No PR reviews, review comments, comments or check runs were returned.
+- Existing PR #1 and #2 remain OPEN to main and were not changed.
+- Effective branch-protection/ruleset enforcement remains UNVERIFIED (API 403). No merge was attempted.
+- PR #30 is a documentation/evidence PR only. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. No runtime tests were run.
+- QF-REPO-001 remains NOT COMPLETE because full semantic/reference second-pass checks and effective repository-control verification remain incomplete.
+
+
+The SHA values in §41 are the last verified PR checkpoint before the Handoff/continuation metadata refresh. Always fetch the live PR head and integration base before taking a Git action.

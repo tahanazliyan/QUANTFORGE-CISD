@@ -1,7 +1,7 @@
 # QUANTFORGE — Next-Room Continuation Prompt
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-11-28
 - Repository: tahanazliyan/QUANTFORGE-CISD
@@ -76,4 +76,4 @@ At the 2026-11-28 baseline audit:
 
 ## 9. Immediate next action
 
-Finish the QF-REPO-001 feature-branch documentation changes, validate the full diff, create one PR targeting assistant/direct-development, and verify its exact head/base SHA and status from GitHub. Do not merge while effective branch-protection/ruleset controls remain UNVERIFIED. After acceptance, refresh the Current Session Handoff and File Catalog, then define the first Workbench implementation mission.
+Review PR #30 and complete the remaining QF-REPO-001 acceptance checks. PR #30 was last verified with head 2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6 and base assistant/direct-development at ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29; re-fetch both refs before acting because this prompt may itself be updated in the PR. Do not merge while effective branch-protection/ruleset controls remain UNVERIFIED. After PR acceptance, refresh the Current Session Handoff and File Catalog, then define the first Workbench implementation mission.

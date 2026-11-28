@@ -48,13 +48,28 @@
     },
     {
       "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md",
-      "git_blob_sha1": "1da35be8eb575b3341a88e32e7197756ca05a70a",
+      "git_blob_sha1": "2b4b97acbd4c7ce996dcfb7d970da05d55246569",
       "role": "change_log"
     },
     {
       "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_INTEGRITY_ACCEPTANCE_REPORT.md",
-      "git_blob_sha1": "fbc0b66ac8ff17dc1eb7582017d8e2d28931072c",
+      "git_blob_sha1": "72153f64b5ac8f1499ac75f72470832160459e37",
       "role": "acceptance"
     }
-  ]
+  ],
+  "delivery": {
+    "pr_number": 30,
+    "pr_url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30",
+    "state": "OPEN",
+    "base_branch": "assistant/direct-development",
+    "base_sha": "ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29",
+    "head_branch": "audit/qf-repo-001-20261128",
+    "head_sha": "2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6",
+    "changed_files": 29,
+    "commits": 2,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "merged": false,
+    "last_verified_head_sha": "2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6"
+  }
 }

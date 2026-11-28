@@ -23,7 +23,7 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-EVD-002 | Explicit allowlisted GitHub export through branch/PR | DECIDED | Company Operating Model §5.5 |
 | QF-SEC-001 | Sanitized task-scoped Arena inputs; no secrets/raw exports | DECIDED | Company Operating Model §7 |
 | QF-HIST-001 | ChatGPT export recovery paused; leave artifacts untouched | DECIDED | Company Operating Model §§1, 8 |
-| QF-GOV-001 | Alice delegated technical PR review/merge lifecycle within explicit owner boundaries | DECIDED | Current Session Handoff §14 |
+| QF-GOV-001 | Alice delegated technical PR review/merge lifecycle within explicit owner boundaries | DECIDED | Company Operating Model §11; Development & Validation Governance §15 |
 | QF-SEC-002 | Arena executes only from a dedicated identity's personal fork; upstream staging accepts PRs reviewed/merged by Alice | SUPERSEDED | Company Operating Model §7; Current Session Handoff §16 |
 | QF-AGENT-001 | Engineering-agent MVP must use free/open-source self-hosted tooling; no paid subscription, Cloud Agent or paid model API without separate owner approval | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
 | QF-AGENT-002 | OpenHands Agent Canvas + Agent Server with per-conversation isolated Docker execution is the local runtime candidate; Rootless WSL2 compatibility remains unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3–4, 7 |
@@ -67,7 +67,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARCH-004 | Use typed in-process interfaces and versioned JSON/structured arguments across process boundaries; no local HTTP service required initially | DECIDED | System Architecture §3.4 |
 | QF-ARCH-005 | Former standalone Local Control Center product-shell decision | SUPERSEDED | System Architecture §3.4 |
 | QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
-| QF-ARENA-001 | Arena is a delegated, non-canonical implementation workspace; canonical specifications and release authority remain in the private product repository | DECIDED | Arena Three-Session Build Program §§1–2, 7 |
+| QF-ARENA-001 | Arena Workspace is a delegated non-canonical producer; canonical specifications and release authority remain in the private product repository | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol |
 | QF-ARENA-002 | Confidential authority documents may be transferred to Arena only after its execution repository is verified Private and access is least-privilege | SUPERSEDED | Arena Three-Session Build Program §3 |
 | QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | SUPERSEDED | Arena Three-Session Build Program §4, §7 |
 | QF-ARENA-004 | Research/validation MVP target; unresolved strategy semantics, MT5 write access and LIVE trading remain unauthorized | DECIDED | Product Master; Workbench Product Charter |

@@ -37,6 +37,19 @@ All changes are documentation/evidence changes. No runtime implementation is inc
 - Initial documentation commit: 1f3cbd3a852e56a326b0f6b64259a4014033b5c4.
 - Parent: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
 - Initial commit changed 29 files, all Markdown/JSON documentation, navigation and audit evidence.
-- The second reconciliation pass updates canonical references, decision statuses, Handoff, File Catalog and acceptance evidence. Its commit SHA is recorded in the final GitHub read-back.
+- The second reconciliation pass was committed as 2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6 and updates canonical references, decision statuses, Handoff, File Catalog and acceptance evidence.
 - PR target remains assistant/direct-development.
-- No PR has been created at the time of this changelog revision.
+- PR #30 was created after the initial documentation commit; see §4 for live PR metadata.
+
+
+## 4. PR #30 live verification
+
+- PR URL: https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30
+- State: OPEN / not merged.
+- Base: assistant/direct-development @ ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29.
+- Head: audit/qf-repo-001-20261128 @ 2bc0ea5e8f77406fd702fa6ea580b9f92b8a2ab6.
+- Commits: 2; changed files: 29.
+- GitHub reports mergeable=true, mergeable_state=clean, rebaseable=true.
+- Reviews/check runs: none.
+- Existing PR #1 and #2 were not changed.
+- No merge was attempted because effective branch-protection/ruleset enforcement is UNVERIFIED.

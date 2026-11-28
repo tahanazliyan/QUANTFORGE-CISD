@@ -3,7 +3,7 @@
 - Evidence ID: QF-REPO-001-EV-07
 - Audit date: 2026-11-28
 - Baseline HEAD: ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29
-- Current status: IN PROGRESS — NOT COMPLETE (PR not yet created/verified)
+- Current status: IN PROGRESS — NOT COMPLETE (PR #30 OPEN / UNMERGED; security controls unverified)
 
 ## 1. Acceptance criteria
 
@@ -19,10 +19,10 @@
 | AC-008 | Workbench architecture consistent | VERIFIED ON FEATURE BRANCH | Workbench Charter, Product Master v0.3.0, System Architecture v0.2.0 and Company Model v1.3.0 aligned on capability domains and stack direction. |
 | AC-009 | Arena workflow consistent | VERIFIED ON FEATURE BRANCH | Arena Exchange Protocol, Company Model, Development Governance, Decision Register and Workbench Charter align on ZIP intake and feature-branch PR. |
 | AC-010 | Security and authority preserved | PARTIAL PASS | No security setting changed; branch/ruleset enforcement remains UNVERIFIED due 403. |
-| AC-011 | README and Handoff aligned | PARTIAL PASS | README and Next-Room Prompt rewritten; Handoff records baseline and initial docs commit; final PR metadata update pending. |
+| AC-011 | README and Handoff aligned | PARTIAL PASS | README, Next-Room Prompt and Handoff aligned; PR #30 and live head/base are recorded. Full second-pass semantic audit remains pending. |
 | AC-012 | Implementation/validation status truthful | VERIFIED FOR AUDIT CLAIMS | No Workbench implementation or tests claimed; project tests not run by this audit. |
 | AC-013 | Git diff within scope | PENDING | Requires final PR diff review. |
-| AC-014 | Commit and PR traceable | IN PROGRESS | Commit 1f3cbd3a852e56a326b0f6b64259a4014033b5c4 is read back; PR creation and metadata verification pending. |
+| AC-014 | Commit and PR traceable | VERIFIED | PR #30 OPEN, unmerged; exact base/head SHAs, two commits and 29 changed files read back from GitHub. No reviews/checks. |
 
 ## 2. Stop conditions
 
@@ -34,3 +34,10 @@
 ## 3. Completion rule
 
 QF-REPO-001 remains NOT COMPLETE until the documentation changes are committed on the isolated branch, the PR targeting assistant/direct-development is read back from GitHub, the diff is reviewed, all feasible acceptance criteria pass, and remaining limitations are explicitly accepted or resolved. PR creation alone does not mean merge or completion.
+
+PR #30 live state was read on 2026-11-28: OPEN, merged=false, mergeable=true, mergeable_state=clean; no reviews or check runs. Effective ruleset/branch-protection enforcement remains UNVERIFIED, so no merge was attempted.
+
+
+## 4. Finding resolution cross-reference
+
+The 12 baseline findings are dispositioned in QF_DOCUMENTATION_CONSISTENCY_AUDIT.md §4. DOC-010 remains BLOCKED / UNVERIFIED. The PR is OPEN and clean for mergeability, but effective repository security enforcement has not been established.

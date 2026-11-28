@@ -33,3 +33,22 @@
 ## 3. Overall assessment
 
 The repository has a coherent and substantial CISD contract/validation body, but its company/Arena/workbench governance layer has significant drift. The critical contradictions are architectural and operational, not merely cosmetic. The new Workbench Charter and Arena Exchange Protocol are the canonical sources for the selected direction; the old execution program and local Agent Runtime are historical until a new implementation program is approved.
+
+## 4. Resolution status on QF-REPO-001 feature branch
+
+| Finding | Current disposition | Evidence |
+|---|---|---|
+| DOC-001 Arena GitHub identity/fork route | RESOLVED ON FEATURE BRANCH | Decision Register v1.14.0; Company Model §5.5; Arena Exchange Protocol; Development Governance §16 |
+| DOC-002 OpenHands/WSL/Docker local runtime | RESOLVED ON FEATURE BRANCH | Decision Register supersession; Local Agent Runtime historical notice; AI Start §13 |
+| DOC-003 Missing Workbench/Arena canonical documents | RESOLVED ON FEATURE BRANCH | New Workbench Charter and Arena Exchange Protocol |
+| DOC-004 LOC vs Workbench shell | RESOLVED ON FEATURE BRANCH | Workbench Charter; System Architecture v0.2.0; LOC subsystem/historical notices |
+| DOC-005 Arena Mission 1 execution-ready claim | RESOLVED ON FEATURE BRANCH | Mission Brief marked HISTORICAL / SUPERSEDED / NOT AUTHORIZED |
+| DOC-006 stale Handoff/Next Prompt action | RESOLVED ON FEATURE BRANCH | Handoff §§39–41; Next-Room Prompt v1.2.0 |
+| DOC-007 File Catalog snapshot | RESOLVED ON FEATURE BRANCH | File Catalog v0.9.0; 146-file feature snapshot |
+| DOC-008 stale README | RESOLVED ON FEATURE BRANCH | README navigation rewrite |
+| DOC-009 default vs integration branch | RESOLVED ON FEATURE BRANCH | README, Next-Room Prompt and Development Governance |
+| DOC-010 effective ruleset/branch-protection state | BLOCKED / UNVERIFIED | GitHub API 403; no security-setting change or merge |
+| DOC-011 filesystem vs SQLite persistence | RESOLVED ON FEATURE BRANCH | QF-ARCH-003 in Decision Register and System Architecture |
+| DOC-012 existing PRs #1/#2 | VERIFIED PRESERVED | Live PR inventory; both remain open to main and unchanged |
+
+These are dispositions on the PR branch, not proof that the changes have been merged into the integration branch. Full semantic review of every historical document remains a limitation.
