@@ -10,6 +10,8 @@ The standard-library validator checks:
 
 It reports external HTTP(S) references, including bare autolinks, but does not fetch them. External URL reachability is an explicit separate audit task.
 
+The companion `inventory_external_urls.py` tool uses the same Markdown/HTML extraction functions to print a deduplicated resource inventory, grouped by source file. URL fragments are removed for resource deduplication; paths and queries are preserved. It performs no network requests.
+
 It does not validate JSON Schema semantics, application/runtime behavior, CISD market/strategy semantics, MQL5 compilation, SAST or dependency vulnerabilities.
 
 ## Run locally

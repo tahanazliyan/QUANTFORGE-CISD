@@ -34,6 +34,9 @@ jobs:
       - name: Validate relative Markdown paths and JSON syntax
         run: python3 tools/repository-quality/validate_repository.py --root .
 
+      - name: Inventory unique external HTTP(S) resources (offline)
+        run: python3 tools/repository-quality/inventory_external_urls.py --root .
+
       - name: Run validator unit tests
         env:
           PYTHONPATH: tools/repository-quality
