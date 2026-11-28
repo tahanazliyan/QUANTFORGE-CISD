@@ -247,37 +247,39 @@ The example hashes are placeholders and are not executable pins. No registry ent
 
 ### 5.3 Illustrative manifest fragment
 
-    {
-      "manifest_schema_version": "1.0.0",
-      "run_id": "00000000-0000-4000-8000-000000000001",
-      "run_status": "PASSED",
-      "created_at_utc": "2026-11-25T08:00:00Z",
-      "started_at_utc": "2026-11-25T08:00:01Z",
-      "finished_at_utc": "2026-11-25T08:00:03Z",
-      "repository": {
-        "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD",
-        "branch": "assistant/direct-development",
-        "commit": "0000000000000000000000000000000000000000",
-        "working_tree": "CLEAN"
-      },
-      "runtime": {
-        "os": "Windows",
-        "powershell_version": "7.x",
-        "python_version": "3.x",
-        "architecture": "x64"
-      },
-      "registry": {
-        "id": "quantforge-local-jobs",
-        "version": "1.0.0",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
-      },
-      "jobs": [],
-      "artifacts": [],
-      "summary": {"passed": 1, "failed": 0, "blocked": 0, "indeterminate": 0},
-      "limitations": [],
-      "warnings": [],
-      "export_eligibility": "LOCAL_ONLY"
-    }
+```json
+{
+  "manifest_schema_version": "1.0.0",
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "run_status": "PASSED",
+  "created_at_utc": "2026-11-25T08:00:00Z",
+  "started_at_utc": "2026-11-25T08:00:01Z",
+  "finished_at_utc": "2026-11-25T08:00:03Z",
+  "repository": {
+    "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD",
+    "branch": "assistant/direct-development",
+    "commit": "0000000000000000000000000000000000000000",
+    "working_tree": "CLEAN"
+  },
+  "runtime": {
+    "os": "Windows",
+    "powershell_version": "7.x",
+    "python_version": "3.x",
+    "architecture": "x64"
+  },
+  "registry": {
+    "id": "quantforge-local-jobs",
+    "version": "1.0.0",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "jobs": [],
+  "artifacts": [],
+  "summary": {"passed": 1, "failed": 0, "blocked": 0, "indeterminate": 0},
+  "limitations": [],
+  "warnings": [],
+  "export_eligibility": "LOCAL_ONLY"
+}
+```
 
 The sample is illustrative only; zero hashes/commit are placeholders and must never be accepted as valid provenance. Use the non-circular script pinning procedure in LOC-1 Implementation Plan: commit script bytes first, then commit the registry pin referencing that earlier script-source commit.
 
