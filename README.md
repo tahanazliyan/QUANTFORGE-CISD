@@ -18,7 +18,7 @@
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Active development/integration branch: assistant/direct-development.
-- Latest exact-SHA repository-quality checkpoint verified for assistant/direct-development: 04fe5ecb2312d58f65773e19ce621a60fdaa1516; existing PR-triggered Run [#46273650410](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46273650410) (Run #45) completed SUCCESS on that SHA. Re-fetch the live HEAD and its checks before any subsequent write.
+- Pre-change exact-SHA repository-quality checkpoint at source HEAD 04fe5ecb2312d58f65773e19ce621a60fdaa1516: existing PR-triggered Run [#46273650410](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46273650410) (Run #45) completed SUCCESS on that SHA. This is the pre-P0-B baseline; always check the latest branch HEAD before subsequent writes.
 - PR #30 and PR #31 are CLOSED / MERGED; PR #31 was integrated by fast-forward, without a separate merge commit.
 - Retained branches: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical; not active development).
 - PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain OPEN and untouched; neither is authorized for merge.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.56.0
+- Version: 1.57.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-29
 
@@ -1895,5 +1895,6 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 - MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - No credentials, secrets, private account data or raw conversation exports were added.
 - Initial integration commit: `b460c98b8bbb703ff596527869442bdae884dfb3` (parent `04fe5ecb2312d58f65773e19ce621a60fdaa1516`); the branch was advanced normally with an expected-HEAD check, without force.
-- The integration diff contained only the four authorized paths listed above. A small follow-up documentation normalization labels the inventory as pre-change and makes the post-write record precise.
-- Exact-SHA CI and final live HEAD read-back are required before reporting package completion.
+- The integration diff contained only the four authorized paths listed above. Follow-up normalization commit: `c7b88bcf0a9e383cc33131c151d7715b7c7017e0` (parent `b460c98b8bbb703ff596527869442bdae884dfb3`); it labels the README checkpoint and inventory snapshot as pre-change.
+- The tested P0-B payload commit `c7b88bcf0a9e383cc33131c151d7715b7c7017e0` passed exact-SHA PR-triggered repository-quality Run #49 (ID `46293173785`); the `repository-quality` job (ID `141441144780`) completed SUCCESS. The workflow included Markdown/JSON validation, offline external-URL inventory and validator unit tests.
+- Live read-back at this checkpoint showed `assistant/direct-development` two commits ahead / zero behind the pre-change baseline, with the tested payload commit as the current head; `main` remained unchanged. The final evidence-sync commit below is documentation-only.
