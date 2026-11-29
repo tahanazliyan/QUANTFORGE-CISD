@@ -152,7 +152,7 @@ These decisions do not change QF-AGENT-001's no-paid-tools rule or QF-LOC-003/QF
 
 **Status:** APPROVED PRODUCT / TECHNICAL DIRECTION; IMPLEMENTATION NOT STARTED
 
-Workbench is the primary Windows desktop product and unifies Engineering & Repository Management, Quantitative Research, Trading Operations, and Evidence/Audit/Journal. Product details and capability boundaries are owned by the Workbench Product Charter. The Product Master remains the owner of overall product scope.
+Workbench is the primary Windows desktop product with seven bounded capability domains: Engineering & Repository Management; Product Intake & Warehouse; Quantitative Research; Strategy Development & Validation; MT5 Operations; Evidence, Audit & Journal; and Arena Workspace & Artifact Exchange. These are logical modules within one Local-first Modular Monolith, not separate products or microservices. Product details and capability boundaries are owned by the Workbench Product Charter. The Product Master remains the owner of overall product scope.
 
 ## QF-WB-002 — Workbench technology direction
 

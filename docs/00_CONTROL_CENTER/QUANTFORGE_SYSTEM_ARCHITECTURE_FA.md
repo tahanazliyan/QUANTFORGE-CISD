@@ -482,7 +482,7 @@ Arrows indicate dependency or artifact consumption, not permission to bypass Gat
 | Process to process in LOC | Versioned JSON request/result contracts and structured process arguments | Supervised, auditable and shell-free |
 | Long-running local workflow to evidence | Filesystem artifacts plus versioned manifest | Reproducibility and inspection without a service dependency |
 | Research core to MT5 | Versioned file/package contract initially; adapter-specific mapping later | Platform separation and parity testing |
-| Operator to local workflow | Explicit CLI invocation initially; WPF shell later | CLI behavior can be accepted before UI |
+| Operator to local workflow | Workbench PySide6 desktop shell over Python Core services; CLI workflow remains independently testable | UI and CLI invoke the same registered operations; no duplicate domain logic |
 | Local evidence to GitHub | External quarantine and allowlist validation, Alice technical review, then direct integration on assistant/direct-development under QF-GOV-002; PR to main only for an owner-authorized release candidate | Prevent accidental disclosure, routine branch/PR proliferation and uncontrolled writes |
 
 No local HTTP service, message broker or separate database server is required by the initial architecture. SQLite is an embedded local database, not a separately operated database server.
@@ -656,7 +656,7 @@ Secrets are not stored in repository configuration or run manifests. Environment
 
 ### 10.1 Role in the whole system
 
-The Local Control Center is the operator-facing local orchestration surface. It connects approved workflows but does not own the domain logic being orchestrated.
+The Local Control Center is a reusable local-operations subsystem within Workbench, not a separate operator-facing product shell. The Workbench PySide6 UI is the desktop presentation layer; Python Core coordinates approved workflows and PowerShell 7 provides bounded Windows host support. LOC contracts and registered jobs remain independently testable and do not own the Workbench UI.
 
 ### 10.2 LOC delivery stages
 
@@ -667,7 +667,7 @@ The Local Control Center is the operator-facing local orchestration surface. It 
 | LOC-2 | Harden manifest/report validation, hashes, artifact inventory and reproducibility | After LOC-1 acceptance |
 | LOC-3 | MT5 read-only data adapter | Separate security and data-conformance gate |
 | LOC-4 | Explicit allowlisted, sanitized GitHub evidence export | Separate export authorization and rejection tests |
-| LOC-5 | WPF desktop shell over accepted operations | After CLI workflow acceptance |
+| LOC-5 | Workbench PySide6 desktop presentation over accepted local operations | After CLI workflow acceptance and PySide6 license/compliance review |
 | LOC-6 | Advanced research/tester adapters | Separate requirements and approval |
 
 ### 10.3 Job execution contract
@@ -1079,7 +1079,7 @@ The architecture baseline is ready for technical review when:
 | 0.1.3 | 2026-11-25 | Align Decision Register reference to v1.6.0; no architecture decision changed. |
 | 0.2.0 | 2026-11-28 | Align System Architecture with Workbench Charter v1.0.0, Python Core/PySide6 stack, Arena ZIP exchange, and SQLite operational state plus versioned filesystem artifacts. |
 | 0.3.0 | 2026-11-28 | Align repository development and release lifecycle with QF-GOV-002 direct integration; update Arena ZIP promotion, release gates, canonical document references and numbering. |
-| 0.3.1 | 2026-11-28 | Synchronize canonical references to Company Operating Model v1.4.3 and Decision Register v1.14.4; clarify LOC requirements as Workbench subsystems and LOC-1 as historical. No component architecture or trading semantics changed. |
+| 0.3.1 | 2026-11-28 | Synchronize canonical references to Company Operating Model v1.4.2 and Decision Register v1.14.4; clarify LOC requirements as Workbench subsystems and LOC-1 as historical. No component architecture or trading semantics changed. |
 | 0.3.2 | 2026-11-29 | Reconcile §8.5 with QF-ARCH-003: SQLite is the embedded operational relational store; versioned filesystem artifacts remain authoritative for immutable/large payloads. Clarify that no separate database server is required. |
 | 0.4.0 | 2026-11-29 | Align technical decomposition with the seven Workbench capability domains while retaining the four Product Master groups; replace obsolete WPF presentation direction with PySide6 UI, Python Core and PowerShell 7 host-support boundaries; clarify Warehouse as a first-class domain with detailed contracts deferred. |
 

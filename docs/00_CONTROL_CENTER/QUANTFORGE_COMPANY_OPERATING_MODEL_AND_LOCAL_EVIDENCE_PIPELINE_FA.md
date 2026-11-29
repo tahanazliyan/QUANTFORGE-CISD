@@ -288,7 +288,6 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.2.0 | 2026-11-26 | Prior company model, Arena GitHub execution and Local Control Center baseline. |
 | 1.3.0 | 2026-11-28 | Supersede Arena personal-fork workflow, retire local OpenHands runtime, adopt Workbench and Arena ZIP exchange, and update security/implementation status. |
 | 1.4.0 | 2026-11-28 | Adopt QF-GOV-002: direct routine integration on assistant/direct-development, branch minimization, push-triggered CI and owner-controlled main release. |
-| 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references and the post-governance Workbench/Arena delivery model. |
+| 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references with Development & Validation Governance §18, reconcile the post-governance Workbench/Arena delivery model, and record the extended repository-quality validator checkpoint. |
 | 1.4.2 | 2026-11-28 | Reconcile active Arena ZIP/Workbench/Python Core direction across roles and Local Operations; remove stale personal-fork/PR wording and duplicate metadata. |
 | 1.4.3 | 2026-11-29 | Align the company operating model with the seven-domain Workbench Charter; establish Product Intake & Warehouse as a first-class domain; clarify Python Core/PySide6 application/presentation and PowerShell 7 host-support boundaries. QF-GOV-002 is unchanged. |
-| 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references with Development & Validation Governance §18 and record the extended repository-quality validator checkpoint. |
