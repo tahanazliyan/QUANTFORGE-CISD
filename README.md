@@ -7,7 +7,7 @@
 - Product: QUANTFORGE Workbench.
 - Architecture: Local-first Modular Monolith.
 - Stack direction: Python Core, PySide6 desktop UI (license review required before distribution), MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal, versioned filesystem artifacts.
-- Capability domains: Engineering & Repository Management; Quantitative Research; Trading Operations; Evidence, Audit & Journal.
+- Workbench capability domains (seven, as defined by Charter v1.1.0): Engineering & Repository Management; Product Intake & Warehouse; Quantitative Research; Strategy Development & Validation; MT5 Operations; Evidence, Audit & Journal; Arena Workspace & Artifact Exchange. These are bounded modules in one Local-first Modular Monolith, not seven products or microservices. The Product Master retains its separate four-group, higher-level product framing.
 - Arena: isolated Workspace producer that returns structured ZIP packages. Workbench quarantines and validates outputs externally; Alice reviews the package/diff and integrates accepted files directly on assistant/direct-development.
 - Local OpenHands/WSL/Docker Agent runtime: not selected; historical only.
 - MT5: READ_ONLY initially. Signal-only and Shadow are non-order-submitting. Demo requires separate explicit authorization. LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
@@ -18,7 +18,7 @@
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Active development/integration branch: assistant/direct-development.
-- Last verified repository-quality audit commit on assistant/direct-development: e20d0b2adb54833316b44fd24d565a8e2a08e910. Fetch the live HEAD before any Git operation.
+- Latest exact-SHA repository-quality checkpoint verified for assistant/direct-development: 04fe5ecb2312d58f65773e19ce621a60fdaa1516; existing PR-triggered Run [#46273650410](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46273650410) (Run #45) completed SUCCESS on that SHA. Re-fetch the live HEAD and its checks before any subsequent write.
 - PR #30 and PR #31 are CLOSED / MERGED; PR #31 was integrated by fast-forward, without a separate merge commit.
 - Retained branches: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical; not active development).
 - PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain OPEN and untouched; neither is authorized for merge.
@@ -55,7 +55,9 @@
 
 Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md), then read the [Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) and [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md). The root [Next-Room Prompt](00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md) is navigation only and does not override canonical documents.
 
-## QF-REPO-001 baseline integration checkpoint (historical) — 2026-11-28
+## QF-REPO-001 baseline integration checkpoint (historical; interim status superseded) — 2026-11-28
+
+> Historical snapshot only. The interim IN PROGRESS / NOT COMPLETE status recorded below was superseded by the explicit Owner disposition in the later closure section.
 
 - QF-REPO-001 PR #30 merged into assistant/direct-development at 1a81f83ec12429cda774a885d576e1d970342d3d.
 - The post-merge merge Tree contains 146 blobs and 16 directories (162 entries; not truncated).
@@ -74,7 +76,7 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - The check reports 28 external HTTP(S) references but does not fetch them. It does not validate external URL reachability, JSON Schema semantics, application runtime, CISD strategy behavior, SAST or dependency vulnerabilities.
 - Alice's internal review is not a separate GitHub Approval; CI is a distinct automated control. A passing Check is not trading authorization.
 
-## Latest live repository checkpoint — 2026-11-28
+## Historical live repository checkpoint — 2026-11-28 (superseded by the 2026-11-29 checkpoint below)
 
 - Latest exact-SHA second-pass audit source: `2ee47170d6c67e00a86933dad3b20a864b3ceb2f` on `assistant/direct-development`.
 - Later documentation/evidence sync HEAD: `44f30f796e055610c8a12f93a44308f74269332e` (parent 7185d5a6...); its exact-SHA Push/PR Checks both passed.
@@ -88,14 +90,14 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - This section supersedes the older e20d0b2... repository-quality snapshot above; earlier content remains historical evidence.
 
-## QF-REPO-001 second-pass status — 2026-11-28
+## Historical QF-REPO-001 second-pass status — 2026-11-28 (superseded by Owner disposition)
 
 - Active Company/Workbench/Arena/Governance/LOC documents reconciled; Decision Register v1.14.4 (48 unique IDs); LOC-0 old Arena fork/PR route marked historical/superseded.
 - All 80 external resources classified; four historical personal Arena PR links are source-not-found/unverified, not assumed deleted.
 - QF-REPO-001 is READY FOR OWNER DISPOSITION — NOT COMPLETE while AC-010 remains BLOCKED / UNVERIFIED. No security setting or plan changed.
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
-## Final QF-REPO-001 checkpoint — 2026-11-28
+## Historical final QF-REPO-001 pre-disposition checkpoint — 2026-11-28 (superseded by Owner disposition)
 
 - Tested audit package HEAD: `84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67`.
 - External resource audit: 112 occurrences / 80 unique resources, individually classified in `QF_EXTERNAL_URL_AUDIT_RESULTS.json`.
@@ -116,3 +118,15 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - [Next Execution Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md): DRAFT / OWNER REVIEW REQUIRED; includes a detailed plan and a compressed technical dependency path.
 - Neither draft changes QF-GOV-002, Product Master, Strategy approval, repository security settings, permissions, branch policy or trading authorization.
 - Until Taha approves the standard, it is a prepared proposal, not an enforced repository rule.
+
+
+## Current repository checkpoint — 2026-11-29
+
+- Live assistant/direct-development HEAD: 04fe5ecb2312d58f65773e19ce621a60fdaa1516; comparison with the recorded baseline is identical (0 ahead / 0 behind).
+- Current inventory snapshot at that HEAD: Tree 6e59a04d217267f2ca11cbe77ea2a1d0dcce570d; 157 tracked blobs, 20 directory entries, 177 total entries; truncated=false.
+- main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. Branch inventory: assistant/direct-development, main and historical arena/mission-1-foundation.
+- PR #1 and PR #2 are OPEN and unmerged; neither is authorized for merge. No branch or PR was created by this checkpoint.
+- Existing PR-triggered repository-quality Run #45 completed SUCCESS on the exact HEAD SHA. The current combined-status endpoint returned no status entries; the workflow-run record and job were directly checked.
+- QF-REPO-001: COMPLETE WITH OWNER-ACCEPTED LIMITATION; AC-010 remains UNVERIFIED as a technical control.
+- QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED. Next Execution Roadmap remains DRAFT / OWNER REVIEW REQUIRED.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED. CISD Strategy Specification remains DRAFT / NOT APPROVED. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

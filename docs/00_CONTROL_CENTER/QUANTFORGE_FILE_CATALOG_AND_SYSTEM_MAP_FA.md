@@ -1,12 +1,13 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.21.0
+- Version: 0.22.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Latest audited inventory checkpoint: `84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67`
+- Last refreshed: 2026-11-29
+- Latest audited inventory checkpoint: `04fe5ecb2312d58f65773e19ce621a60fdaa1516`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -74,16 +75,18 @@
 |---|---|
 | Repository | `tahanazliyan/QUANTFORGE-CISD` |
 | شاخه فعال توسعه | `assistant/direct-development` |
-| شاخه انتشار | `main`؛ محافظت‌شده و تحت اختیار مالک |
-| HEAD مبنای موجودی | `65b1325fabf99686c63444dca2c943956d6dfaa9` |
-| تاریخ commit مبنا | 2026-11-25 |
-| Tree SHA | `2edae204e93abf8516b02f11864d103f85364b7f` |
-| تعداد کل entryهای tree شامل پوشه‌ها | 144 |
-| تعداد فایل‌های قابل ردیابی | 131 |
-| تعداد پوشه‌ها | 13 |
+| شاخه انتشار | `main`؛ تحت اختیار مالک؛ enforcement سمت GitHub در دسترس این اتصال UNVERIFIED است |
+| HEAD مبنای موجودی | `04fe5ecb2312d58f65773e19ce621a60fdaa1516` |
+| تاریخ commit مبنا | 2026-11-29 |
+| Tree SHA | `6e59a04d217267f2ca11cbe77ea2a1d0dcce570d` |
+| تعداد کل entryهای tree شامل پوشه‌ها | 177 |
+| تعداد فایل‌های قابل ردیابی (blob) | 157 |
+| تعداد پوشه‌ها | 20 |
 | Tree truncated | خیر؛ `truncated=false` |
 
-### 1.2 توزیع فایل‌های موجود
+### 1.2 توزیع فایل‌های موجود — historical snapshot
+
+> جدول توزیع زیر متعلق به snapshot قدیمی `65b1325fabf99686c63444dca2c943956d6dfaa9` در 2026-11-25 است؛ برای تعداد یا توزیع فعلی فایل‌ها استفاده نشود. شمارش جاری در §1.1 ثبت شده است.
 
 | خانواده/مسیر فیزیکی | فایل |
 |---|---:|
@@ -104,9 +107,9 @@
 
 ### 1.3 روش ممیزی و قاعده self-inclusion
 
-- Snapshot این نسخه روی Merge Commit `65b1325fabf99686c63444dca2c943956d6dfaa9` گرفته شده است.
+- Historical origin of the original catalog inventory: Merge Commit `65b1325fabf99686c63444dca2c943956d6dfaa9` (2026-11-25). The current refresh is recorded in §1.1 at `04fe5ecb2312d58f65773e19ce621a60fdaa1516`.
 - شمارش از Git Tree بازگشتی GitHub انجام شده؛ پاسخ `truncated=false` بود.
-- تعداد فایل‌های قابل ردیابی 131، تعداد directory entryها برابر 13 و تعداد کل entryها برابر 144 است.
+- در snapshot تاریخی 2026-11-25، تعداد فایل‌های قابل ردیابی 131، تعداد directory entryها 13 و تعداد کل entryها 144 بود؛ این شمارش با refresh جاری §1.1 جایگزین شده است.
 - این نسخه خود فایل Catalog را نیز در شمارش و جدول 4.2 وارد می‌کند؛ بنابراین اعداد 130 فایل نسخه پیش از ایجاد Catalog صرفاً تاریخچه‌اند.
 - فایل‌های ignored، محلی، generated، untracked و evidence root خارج از Git در این inventory نیستند.
 - برای هر refresh بعدی، tree واقعی branch باید دوباره دریافت و مسیرها به‌صورت exact match بررسی شوند؛ صرفاً افزایش شمارش یا جست‌وجوی نام فایل کافی نیست.

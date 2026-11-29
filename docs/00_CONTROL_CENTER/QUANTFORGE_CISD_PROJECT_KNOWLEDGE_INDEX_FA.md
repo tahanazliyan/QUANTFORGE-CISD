@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.4.0
+- Version: 3.5.0
 - Status: ACTIVE
-- Updated: 2026-11-28
+- Updated: 2026-11-29
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -36,8 +36,9 @@
 | نوع اطلاعات | محل canonical | قاعده ثبت |
 |---|---|---|
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
-| معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.3.0؛ v0.2.0 TECHNICAL BASELINE؛ جزئیات implementation status همچنان در Handoff و شواهد |
-| تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.3.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
+| معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.4.0؛ System Architecture v0.4.0 TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM؛ جزئیات implementation status همچنان در Handoff و شواهد |
+| تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.4.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
+| دامنه و هفت حوزه عملیاتی Workbench | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | مرجع canonical capability domains و مرزهای محصول Workbench؛ v1.1.0 APPROVED PRODUCT / TECHNICAL DIRECTION؛ IMPLEMENTATION NOT STARTED |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
 | توسعه مستقیم، شاخه انتشار، PRهای استثنایی و اعتبارسنجی | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | QF-GOV-002 برای توسعه روزمره؛ QF-GOV-001 فقط برای PR استثنایی مجازشده |
 | تعریف استراتژی و قواعد بازار | `docs/03_STRATEGY/` | هر قاعده در سند دامنه‌ای خودش؛ از تکرار در handoff پرهیز شود |
@@ -422,3 +423,17 @@ Continue QF-REPO-001's remaining semantic/version/provenance and external-refere
 - QF-REPO-002 مالک lifecycle، structure، dependency hygiene، quality gates و maintenance cadence مخزن است.
 - Next Execution Roadmap فقط ترتیب اجرای بین‌دامنه‌ای را خلاصه می‌کند؛ Product Master، Workbench Charter، System Architecture، Company Model و domain specifications همچنان مرجع جزئیات و acceptance criteria هستند.
 - پس از تأیید صریح Taha، QF-REPO-002 باید در Decision Register ثبت و به AI Start Here و Development & Validation Governance متصل شود.
+
+
+## 10. هم‌ترازی جاری اسناد و وضعیت P0-B — 2026-11-29
+
+این بخش checkpoint جاری است؛ بخش‌های تاریخ‌دار قدیمی‌تر در ادامه/بالای سند، تاریخچه‌اند و نباید به‌عنوان وضعیت زنده تفسیر شوند.
+
+- Product Master v0.4.0: APPROVED BASELINE؛ مرجع سطح بالای محصول.
+- Workbench Product Charter v1.1.0: APPROVED PRODUCT / TECHNICAL DIRECTION؛ هفت حوزه عملیاتی Workbench را تعریف می‌کند؛ IMPLEMENTATION NOT STARTED.
+- System Architecture v0.4.0: TECHNICAL ARCHITECTURE BASELINE؛ هنوز به‌عنوان یک سیستم کامل پیاده‌سازی نشده است.
+- تفکیک دامنه: چهار گروه سطح‌بالای Product Master با هفت حوزه عملیاتی Workbench یکسان نیستند؛ هفت حوزه، ماژول‌های یک Modular Monolith هستند، نه هفت محصول یا microservice.
+- QF-REPO-001: COMPLETE WITH OWNER-ACCEPTED LIMITATION؛ AC-010 از نظر enforcement سمت GitHub همچنان UNVERIFIED است و نباید technical PASS نامیده شود.
+- QF-REPO-002 v0.1.0: DRAFT / OWNER APPROVAL REQUIRED؛ Next Execution Roadmap v0.1.0: DRAFT / OWNER REVIEW REQUIRED. هیچ‌یک Policy فعال یا مجوز اجرای Mission نیست.
+- P0-B synchronization scope: README، همین Knowledge Index، File Catalog و Current Session Handoff؛ وضعیت زنده شاخه و CI باید پیش از هر write بعدی دوباره بررسی شود.
+- Baseline زنده پیش از این بسته: 04fe5ecb2312d58f65773e19ce621a60fdaa1516 روی assistant/direct-development.

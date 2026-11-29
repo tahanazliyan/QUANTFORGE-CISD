@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.54.0
+- Version: 1.55.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-11-28
+- Updated: 2026-11-29
 
-> Historical-state rule: Sections 1–57 are dated historical checkpoints. Section 58 is the latest repository stewardship proposal and next execution roadmap checkpoint as of 2026-11-28. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–58 are dated historical checkpoints. Section 59 is the latest P0-B documentation synchronization checkpoint as of 2026-11-29. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QF-ROOM-TRANSFER-2026-11-28 (the exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1865,3 +1865,33 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 
 ### Required next Owner action
 - Review and approve or amend QF-REPO-002 and the Next Execution Roadmap. Only after approval should QF-REPO-002 be registered in Decision Register and referenced as an active mandatory boot/governance document.
+
+
+## 59. 2026-11-29 — P0-B documentation synchronization
+
+### Scope and authority
+- Taha explicitly authorized the limited P0-B documentation corrections on `assistant/direct-development` under QF-GOV-002 on 2026-11-29.
+- Authorized paths: root README, Project Knowledge Index, File Catalog & System Map, and this Current Session Handoff. No scope expansion to strategy semantics, schemas, implementation, repository settings, permissions, `main`, merge or release.
+- No branch or PR was created. No Arena mission, MT5, broker or trading operation was performed.
+
+### Live pre-write checkpoint
+- Source HEAD: `04fe5ecb2312d58f65773e19ce621a60fdaa1516` on `assistant/direct-development`.
+- GitHub compare against the recorded baseline: `identical`; 0 commits ahead / 0 behind.
+- Source Tree: `6e59a04d217267f2ca11cbe77ea2a1d0dcce570d`; 157 blobs + 20 directories = 177 entries; `truncated=false`.
+- Branches observed: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`. `main` remained at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- PR #1 and PR #2 were returned by the live open-PR search; both remain open/unmerged and untouched.
+- Existing PR-triggered repository-quality Run #45 (ID `46273650410`) completed SUCCESS on the exact source SHA. The workflow job `repository-quality` also completed SUCCESS. The combined-status endpoint returned no status entries; this is not interpreted as a failing Check.
+
+### Canonical alignment applied in this package
+- README now distinguishes the seven Workbench operational domains from the broader Product Master framing and records current repository / QF-REPO-001 status.
+- Knowledge Index now references Product Master v0.4.0, Workbench Charter v1.1.0 and System Architecture v0.4.0; older dated checkpoints remain historical.
+- File Catalog inventory metadata is refreshed to the exact source Tree snapshot. Its family-distribution table remains explicitly historical because no current per-directory distribution was independently calculated.
+- QF-REPO-001 is COMPLETE WITH OWNER-ACCEPTED LIMITATION; AC-010 remains technically UNVERIFIED.
+- QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED; Next Execution Roadmap remains DRAFT / OWNER REVIEW REQUIRED.
+
+### Unchanged project boundaries
+- Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED.
+- MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No credentials, secrets, private account data or raw conversation exports were added.
+- Post-write HEAD, changed paths and exact-SHA CI must be verified before reporting this package complete.
