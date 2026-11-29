@@ -120,7 +120,7 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - Until Taha approves the standard, it is a prepared proposal, not an enforced repository rule.
 
 
-## Current repository checkpoint — 2026-11-29
+## Pre-change repository checkpoint — 2026-11-29
 
 - Live assistant/direct-development HEAD: 04fe5ecb2312d58f65773e19ce621a60fdaa1516; comparison with the recorded baseline is identical (0 ahead / 0 behind).
 - Current inventory snapshot at that HEAD: Tree 6e59a04d217267f2ca11cbe77ea2a1d0dcce570d; 157 tracked blobs, 20 directory entries, 177 total entries; truncated=false.

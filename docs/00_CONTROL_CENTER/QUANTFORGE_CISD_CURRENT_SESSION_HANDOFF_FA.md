@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.55.0
+- Version: 1.56.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-29
 
@@ -1894,4 +1894,6 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 - CISD Strategy Specification remains DRAFT / NOT APPROVED.
 - MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - No credentials, secrets, private account data or raw conversation exports were added.
-- Post-write HEAD, changed paths and exact-SHA CI must be verified before reporting this package complete.
+- Initial integration commit: `b460c98b8bbb703ff596527869442bdae884dfb3` (parent `04fe5ecb2312d58f65773e19ce621a60fdaa1516`); the branch was advanced normally with an expected-HEAD check, without force.
+- The integration diff contained only the four authorized paths listed above. A small follow-up documentation normalization labels the inventory as pre-change and makes the post-write record precise.
+- Exact-SHA CI and final live HEAD read-back are required before reporting package completion.
