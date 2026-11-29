@@ -1,7 +1,7 @@
 # QUANTFORGE Workbench — Product Charter
 
 - Document ID: QF-WORKBENCH-CHARTER-001
-- Version: 1.0.0
+- Version: 1.0.1
 - Status: APPROVED PRODUCT / TECHNICAL DIRECTION; IMPLEMENTATION NOT STARTED
 - Date: 2026-11-28
 - Product Owner and final authority: Taha
@@ -19,11 +19,13 @@ Workbench is the product shell and workflow coordinator. It is not itself a brok
 
 ### 2.1 Engineering and Repository Management
 - Manage approved local working copies and repository profiles.
-- Fetch, compare, branch, stage, commit and prepare reviewable PRs through allowlisted Git workflows.
+- Fetch, compare, stage, commit and integrate ordinary changes directly on `assistant/direct-development` under QF-GOV-002.
+- Do not create routine task, feature, mission, audit or review-package branches, and do not open routine PRs. A temporary branch is an exception requiring Taha's explicit approval, a documented isolation reason and a cleanup point.
+- A PR to `main` is created only for an explicitly owner-authorized release candidate; exact-SHA repository-quality checks and explicit owner approval are required before merge.
 - Import Arena ZIP packages into quarantine; inspect manifests, hashes, paths and source-base identity.
 - Validate documentation, schemas, tests, package integrity and repository synchronization.
 - Provide safe update/upgrade workflows with backup, signature/hash verification, rollback and post-update health checks.
-- Never silently overwrite dirty local work or push directly to protected/canonical integration branches.
+- Never silently overwrite dirty local work or push directly to `main`. Routine integration targets `assistant/direct-development` only after Alice's pre-commit technical review and applicable validation; `main` remains the owner-controlled release baseline.
 
 ### 2.2 Quantitative Research
 - Multi-symbol and multi-timeframe analysis through a versioned Instrument Registry.
@@ -96,3 +98,4 @@ This document owns the Workbench product identity, capability domains and produc
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-11-28 | Establish Workbench as the primary Windows desktop product and define its four capability domains, stack direction, security boundaries and implementation-status constraints. |
+| 1.0.1 | 2026-11-29 | Align repository operations with active QF-GOV-002: routine direct integration on assistant/direct-development; branches/PRs are exceptional or owner-authorized release-only. |

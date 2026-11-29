@@ -1,10 +1,10 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.3.1
+- Version: 0.3.2
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
-- Last updated: 2026-11-28
+- Last updated: 2026-11-29
 - Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.3.0 — APPROVED BASELINE
 - Technical authority: Alice (delegated CTO / Chief Architect)
 - Product, capital, account and release authority: Taha (Product Owner)
@@ -476,7 +476,7 @@ Arrows indicate dependency or artifact consumption, not permission to bypass Gat
 | Operator to local workflow | Explicit CLI invocation initially; WPF shell later | CLI behavior can be accepted before UI |
 | Local evidence to GitHub | External quarantine and allowlist validation, Alice technical review, then direct integration on assistant/direct-development under QF-GOV-002; PR to main only for an owner-authorized release candidate | Prevent accidental disclosure, routine branch/PR proliferation and uncontrolled writes |
 
-No local HTTP service, message broker or database server is required by the initial architecture.
+No local HTTP service, message broker or separate database server is required by the initial architecture. SQLite is an embedded local database, not a separately operated database server.
 
 ---
 
@@ -563,14 +563,15 @@ Calendar, timezone, DST and session semantics remain governed by their canonical
 
 ### 8.5 Storage strategy
 
-**Initial storage strategy:** local filesystem artifacts with versioned JSON contracts and immutable run directories. This reuses the current evidence policy and avoids premature database infrastructure.
+**Initial persistence strategy:** use SQLite as the embedded local relational store for operational state, configuration metadata, job history and trade/opportunity journal records, alongside versioned filesystem artifacts and immutable run directories. This implements QF-ARCH-003 without introducing a separately operated database server or distributed persistence infrastructure.
 
-- Canonical source and code remain in Git.
-- Run evidence and private market datasets remain outside the Git working tree.
+- Canonical source, code, schemas and approved specifications remain in Git.
+- SQLite stores queryable operational records and references to artifacts; it is not the authority for immutable artifact bytes.
+- Run evidence, immutable outputs and private market datasets remain outside the Git working tree by default.
+- Large datasets, raw inputs, reports, package payloads and immutable evidence remain versioned filesystem artifacts, identified by exact paths/manifests and content hashes.
 - LOC evidence root is fixed by LOC-1 at `%LOCALAPPDATA%\QUANTFORGE-CISD\local-control-center\runs`.
-- Dataset roots are configurable local paths; a final dataset retention policy and storage format must be specified before production research workloads.
-- No relational database, distributed database, object-storage service or cloud backup is a required initial dependency.
-- A database or columnar storage format may be introduced only after measured query/volume needs and migration/reproducibility requirements justify it.
+- Dataset roots are configurable local paths; retention, backup and storage-format policies must be specified before production research workloads.
+- No separate database server, distributed database, object-storage service or cloud backup is a required initial dependency. Any additional persistence technology requires measured workload evidence and an architecture decision.
 
 ---
 
@@ -1068,6 +1069,7 @@ The architecture baseline is ready for technical review when:
 | 0.2.0 | 2026-11-28 | Align System Architecture with Workbench Charter v1.0.0, Python Core/PySide6 stack, Arena ZIP exchange, and SQLite operational state plus versioned filesystem artifacts. |
 | 0.3.0 | 2026-11-28 | Align repository development and release lifecycle with QF-GOV-002 direct integration; update Arena ZIP promotion, release gates, canonical document references and numbering. |
 | 0.3.1 | 2026-11-28 | Synchronize canonical references to Company Operating Model v1.4.2 and Decision Register v1.14.4; clarify LOC requirements as Workbench subsystems and LOC-1 as historical. No component architecture or trading semantics changed. |
+| 0.3.2 | 2026-11-29 | Reconcile §8.5 with QF-ARCH-003: SQLite is the embedded operational relational store; versioned filesystem artifacts remain authoritative for immutable/large payloads. Clarify that no separate database server is required. |
 
 
 ## 23. QUANTFORGE Workbench architecture — 2026-11-28
