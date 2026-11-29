@@ -1,7 +1,7 @@
 # QUANTFORGE — Product Master Specification
 
 - Document ID: QF-PRODUCT-MASTER-001
-- Version: 0.3.0
+- Version: 0.4.0
 - Status: APPROVED BASELINE
 - Created: 2026-11-25
 - Product owner and final authority: Taha Nazliyan
@@ -136,7 +136,7 @@ Support for external customers, teams, tenants, subscription plans, public APIs 
 
 ## 4. Product Capability Model
 
-QUANTFORGE is defined by four cooperating product capability groups and a cross-cutting governance/evidence layer.
+QUANTFORGE is defined by four cooperating product-level capability groups and a cross-cutting governance/evidence layer. These four groups describe the overall product value architecture; they are distinct from the seven operator-facing Workbench capability domains defined in §19. The Workbench domains map onto these product groups and do not create seven separate products or services.
 
 ### 4.1 Research Engine
 
@@ -216,11 +216,12 @@ Target capabilities:
 - local run orchestration and process supervision;
 - evidence and report browsing;
 - diagnostics and controlled artifact export;
-- later desktop presentation through WPF/C# if justified by accepted lower-level workflows.
+- desktop presentation through the Workbench PySide6 UI, subject to the selected license/compliance review;
+- allowlisted local job orchestration through Python application services and PowerShell 7 host support.
 
-The approved initial implementation direction is PowerShell 7 orchestration plus Python task scripts. WPF is a later shell, not a prerequisite for proving the workflow.
+Python Core owns application/domain orchestration; PySide6 is the operator presentation layer; PowerShell 7 provides bounded Windows host administration and process support. PowerShell is not the primary domain engine or desktop UI, and WPF/C# is not the selected Workbench presentation direction.
 
-The Control Center must not duplicate CISD domain logic, become a second source of truth, or expose arbitrary shell execution.
+The Workbench must not duplicate CISD domain logic, become a second source of truth, or expose arbitrary shell execution. Existing LOC specifications and validators remain subsystem contracts under Workbench.
 
 ### 4.6 Governance & Knowledge — cross-cutting capability
 
@@ -247,7 +248,7 @@ The current QUANTFORGE-CISD project scope includes:
 4. independent validation and audit;
 5. research and statistical evaluation;
 6. eventual MT5 data integration and modular EA;
-7. a Windows Local Control Center over existing local tooling;
+7. the QUANTFORGE Workbench desktop application, including repository/engineering workflows and bounded local-operations subsystems;
 8. knowledge, governance and evidence continuity.
 
 The presence of a capability in this list defines product direction, not implementation status.
@@ -499,6 +500,7 @@ The Product Master acceptance criteria are:
 | PM-AC-010 | Product roadmap does not imply implementation or validation | Status audit |
 | PM-AC-011 | No conflict with canonical Strategy Specification, LOC Product Requirements or Engineering Roadmap | Traceability review |
 | PM-AC-012 | Product decisions reserved to the owner remain open until explicitly decided | Owner review |
+| PM-AC-013 | The seven Workbench capability domains are defined in the Workbench Charter and mapped to the four product-level capability groups without creating duplicate product/service boundaries | Cross-document architecture review |
 
 ---
 
@@ -579,16 +581,29 @@ This document does not supersede specialized requirements, schemas, strategy rul
 | 0.1.1 | 2026-11-25 | Clarify PAPER-mode fail-closed wording and add non-binding recommendations for the five owner-reserved product decisions. No owner decision is inferred. |
 | 0.2.0 | 2026-11-25 | Product Owner approved all five initial-scope decisions; record QF-PROD-001..005, convert §14 recommendations into normative decisions, add architecture consequences and promote document to APPROVED BASELINE. |
 | 0.2.1 | 2026-11-25 | Update canonical relationship to the created System Architecture; clarify that Product Master remains the product-level authority and architecture is its technical derivation. No product scope decision changed. |
+| 0.4.0 | 2026-11-29 | Reconcile Workbench's seven application capability domains with the four higher-level QUANTFORGE product capability groups; clarify the Product Warehouse boundary and align the Control Center subsystem with Python Core, PySide6 presentation and PowerShell 7 host support. |
 
 
-## 19. QUANTFORGE Workbench product direction — 2026-11-28
+## 19. QUANTFORGE Workbench product direction — updated 2026-11-29
 
-The Product Owner selected QUANTFORGE Workbench as the primary Windows desktop application for the QUANTFORGE product. Workbench unifies four capability domains: Engineering & Repository Management, Quantitative Research, Trading Operations, and Evidence/Audit/Journal.
+The Product Owner has selected QUANTFORGE Workbench as the primary Windows desktop application for the QUANTFORGE product. The Workbench application capability model contains seven bounded domains:
 
-Workbench includes workflows and adapters for repository synchronization, Arena ZIP exchange, multi-symbol/multi-timeframe analysis, deterministic backtesting, MetaTrader 5 integration, staged operating modes and complete trade/opportunity journaling. This does not collapse the underlying domain engines, broker adapter, backtest engine or risk controls into one unstructured component. They remain independently testable modules behind explicit interfaces.
+1. **Engineering & Repository Management** — canonical repository workflows, local working-copy integrity, governed synchronization, validation and controlled change integration.
+2. **Product Intake & Warehouse** — immutable original intake, quarantine, provenance and classification, technical qualification, version registration and controlled availability to engineering workflows.
+3. **Quantitative Research** — qualified market-data use, multi-symbol/multi-timeframe research, deterministic experiments, backtesting and statistical evaluation.
+4. **Strategy Development & Validation** — versioned strategy requirements/specifications, reference fixtures, deterministic models, independent validators and acceptance evidence. CISD semantics remain subject to the separate Strategy Specification and its approval gates.
+5. **MT5 Operations** — bounded platform integration and staged operating modes under the existing READ_ONLY / Demo-not-authorized / LIVE-locked boundaries.
+6. **Evidence, Audit & Journal** — provenance, manifests, reproducibility, append-only audit history and complete opportunity/trade journaling.
+7. **Arena Workspace & Artifact Exchange** — bounded mission production, structured ZIP exchange, quarantine and inspection, Alice's independent review and controlled integration.
 
-The Workbench Product Charter is the canonical owner of Workbench product identity and capability boundaries. The System Architecture owns technical decomposition. Existing Local Control Center requirements and LOC-0/LOC-1 plans are retained as subsystem specifications or historical implementation plans; they do not define a separate competing product.
+These are Workbench capability domains within one Local-first Modular Monolith, not seven independently deployed services. Their boundaries must remain independently testable and use explicit contracts. The four product-level groups in §4 remain the higher-level QUANTFORGE product architecture; the seven Workbench domains map onto them rather than replacing them.
 
-The selected technical direction is Local-first Modular Monolith, Python Core, PySide6 desktop UI subject to license review, MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal and versioned filesystem artifacts for datasets and immutable evidence.
+**Product Warehouse boundary:** Warehouse is a first-class Workbench domain. Original bytes and versions are preserved immutably; inspection/extraction and working copies are separated from originals; provenance, classification, integrity and technical qualification are recorded before a product is made available to a mission. A matching SHA-256 digest proves byte integrity against a known digest, not authenticity, authority, correctness or safety. No file is automatically executed or promoted. Detailed lifecycle states, data model, contracts, retention and promotion controls remain subject to a dedicated architecture specification and acceptance review; this paragraph does not approve any uncreated schema.
+
+Workbench includes repository synchronization, Arena ZIP exchange, product intake, research and strategy workflows, deterministic backtesting, MetaTrader 5 integration, staged operating modes and complete trade/opportunity journaling. This does not collapse domain engines, the broker adapter, backtest engine, risk controls or Warehouse storage into one unstructured component. They remain independently testable modules behind explicit interfaces.
+
+The Workbench Product Charter is the canonical owner of Workbench identity and capability boundaries. The System Architecture owns technical decomposition. Existing Local Control Center requirements and LOC-0/LOC-1 plans are retained as subsystem specifications or historical implementation plans; they do not define a separate competing product.
+
+The selected technical direction is Local-first Modular Monolith, Python Core, PySide6 desktop UI subject to license/compliance review, MQL5 platform adapter, PowerShell 7 Windows host support, SQLite operational state/journal and versioned filesystem artifacts for datasets and immutable evidence.
 
 Trading boundaries remain unchanged: MT5 begins READ_ONLY; Signal-only and Shadow do not submit orders; Demo requires separate explicit authorization; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED. The existence of these Workbench capability areas is not evidence of implementation or permission to trade.

@@ -1,10 +1,10 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.2
+- Version: 1.4.3
 - Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
-- Last updated: 2026-11-28
+- Last updated: 2026-11-29
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
 - AI execution workforce: Arena
@@ -219,8 +219,8 @@ Arena Workspace may produce bounded implementation packages. Workbench performs 
 
 ## 8. Acceptance and implementation status
 
-As of 2026-11-28:
-- Workbench product/technical direction: APPROVED / SPECIFIED in the Workbench Charter and System Architecture.
+As of 2026-11-29:
+- Workbench product/technical direction: APPROVED / SPECIFIED in Workbench Charter v1.1.0 and System Architecture v0.4.0; seven capability domains are defined, while executable application workflows remain NOT IMPLEMENTED.
 - Workbench executable application and PySide6 UI: NOT IMPLEMENTED.
 - Arena ZIP importer, quarantine and controlled staging: SPECIFIED / NOT IMPLEMENTED.
 - Repository synchronization/update/rollback UI: NOT IMPLEMENTED.
@@ -271,9 +271,11 @@ The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active Q
 
 ## 14. Workbench product and architecture direction
 
-QUANTFORGE Workbench is the primary Windows desktop product. It covers Engineering & Repository Management, Quantitative Research, Trading Operations and Evidence/Audit/Journal. The Workbench Product Charter owns product capabilities; the System Architecture owns technical decomposition.
+QUANTFORGE Workbench is the primary Windows desktop product with seven capability domains: Engineering & Repository Management; Product Intake & Warehouse; Quantitative Research; Strategy Development & Validation; MT5 Operations; Evidence, Audit & Journal; and Arena Workspace & Artifact Exchange. The Workbench Product Charter owns these product capabilities; the System Architecture owns their technical decomposition and interfaces. The seven domains are logical modules within one Local-first Modular Monolith, not separate products or microservices.
 
-Selected direction: Local-first Modular Monolith; Python Core; PySide6 desktop UI subject to license review; MQL5 platform adapter; PowerShell 7 Windows support; SQLite operational state and journal; versioned filesystem artifacts for datasets and immutable evidence. Existing Local Control Center specifications become subsystem requirements under Workbench, not a competing product.
+Selected direction: Local-first Modular Monolith; Python Core; PySide6 desktop UI subject to license/compliance review; MQL5 platform adapter; PowerShell 7 bounded Windows host support; SQLite operational state and journal; versioned filesystem artifacts for datasets and immutable evidence. Existing Local Control Center specifications and validators become subsystem requirements under Workbench, not a competing product.
+
+Product Intake & Warehouse is a first-class Workbench domain. Original product bytes and versions are preserved immutably; quarantine/inspection copies and engineering working copies are separate; provenance, classification, integrity and technical qualification precede availability to engineering missions. Detailed lifecycle, schemas, retention and promotion contracts remain to be designed and approved before implementation.
 
 MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires separate explicit authorization. LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
 
@@ -288,4 +290,5 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.4.0 | 2026-11-28 | Adopt QF-GOV-002: direct routine integration on assistant/direct-development, branch minimization, push-triggered CI and owner-controlled main release. |
 | 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references and the post-governance Workbench/Arena delivery model. |
 | 1.4.2 | 2026-11-28 | Reconcile active Arena ZIP/Workbench/Python Core direction across roles and Local Operations; remove stale personal-fork/PR wording and duplicate metadata. |
+| 1.4.3 | 2026-11-29 | Align the company operating model with the seven-domain Workbench Charter; establish Product Intake & Warehouse as a first-class domain; clarify Python Core/PySide6 application/presentation and PowerShell 7 host-support boundaries. QF-GOV-002 is unchanged. |
 | 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references with Development & Validation Governance §18 and record the extended repository-quality validator checkpoint. |

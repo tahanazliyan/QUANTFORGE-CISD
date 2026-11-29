@@ -1,9 +1,9 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.4
+- Version: 1.14.5
 - Status: ACTIVE
-- Last updated: 2026-11-28
+- Last updated: 2026-11-29
 
 ## Canonical rule
 
@@ -33,7 +33,7 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-AGENT-005 | Official all-in-one Agent Canvas Docker image requiring --privileged is rejected; Agent execution must not receive Docker Socket | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §3.4 |
 | QF-AGENT-006 | Frontend-only Canvas + trusted host Agent Server using per-conversation Docker runtime is the revised local candidate; WSL Rootless/AppArmor compatibility is unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3.3–3.6 |
 
-| QF-WB-001 | QUANTFORGE Workbench is the primary Windows desktop product with four capability domains | APPROVED | Workbench Product Charter §§1–2 |
+| QF-WB-001 | QUANTFORGE Workbench is the primary Windows desktop product with seven bounded capability domains in one Modular Monolith | APPROVED | Workbench Product Charter §§1–2 |
 | QF-WB-002 | Python Core, PySide6 UI subject to license review, MQL5 adapter, PowerShell 7 support, SQLite operational state and versioned filesystem artifacts | DECIDED | Workbench Product Charter §3; System Architecture |
 
 | QF-ARENA-008 | Arena Workspace returns structured ZIP packages; Workbench quarantines, validates and Alice integrates accepted content directly on assistant/direct-development | APPROVED | Arena Offline Workspace & Artifact Exchange Protocol |
@@ -41,7 +41,7 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 
 ## Status semantics
 
-Product decision records QF-PROD-001 through QF-PROD-005 were explicitly approved by the Product Owner on 2026-11-25 and are reflected in Product Master Specification v0.2.0.
+Product decision records QF-PROD-001 through QF-PROD-005 were explicitly approved by the Product Owner on 2026-11-25 and remain recorded in Product Master Specification v0.4.0; later versions preserve the approved decisions unless an explicit owner decision changes them.
 
 - DECIDED: owner-approved direction or delegated technical baseline.
 - SPECIFIED: all required normative requirements/contracts have been updated.
@@ -88,6 +88,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.13.0 | 2026-11-26 | Correct OpenHands topology to host-run Agent Canvas CLI/outer Control Plane with per-conversation Docker execution; reject unverified frontend-only split as documented upstream path. |
 | 1.14.0 | 2026-11-28 | Select QUANTFORGE Workbench and Arena Workspace ZIP exchange; supersede personal-fork/cross-fork and local OpenHands runtime decisions; clarify SQLite operational state plus immutable filesystem artifacts. |
 | 1.14.4 | 2026-11-28 | Second-pass alignment: correct QF-ARENA-007 short title to ZIP quarantine/Alice direct integration; confirm QF-GOV-002 routine branch policy and QF-ARENA-008/QF-SEC-003 boundaries. 48 IDs unchanged. |
+| 1.14.5 | 2026-11-29 | Align QF-WB-001 with the approved seven-domain Workbench Charter and refresh the canonical Product Master version reference. No new decision ID or implementation status is inferred. |
 
 
 ## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint

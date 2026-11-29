@@ -1,11 +1,11 @@
 # QUANTFORGE — System Architecture
 
 - Document ID: QF-SYSTEM-ARCH-001
-- Version: 0.3.2
+- Version: 0.4.0
 - Status: TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM
 - Date: 2026-11-25
 - Last updated: 2026-11-29
-- Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.3.0 — APPROVED BASELINE
+- Product baseline: `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.4.0 — APPROVED BASELINE
 - Technical authority: Alice (delegated CTO / Chief Architect)
 - Product, capital, account and release authority: Taha (Product Owner)
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -41,9 +41,9 @@ This architecture may decide technical structure within the approved product bou
 
 | Concern | Canonical owner | This document's role |
 |---|---|---|
-| Product identity, outcomes, scope and approved product decisions | Product Master v0.3.0 | Derives technical structure; does not redefine product intent |
+| Product identity, outcomes, scope and approved product decisions | Product Master v0.4.0 | Derives technical structure; does not redefine product intent |
 | Stable product/company decisions | Decision Register and the relevant rationale document | Records technical architecture decisions separately |
-| Company roles and local operating model | Company Operating Model v1.4.2 | Preserves role, authority and QF-GOV-002 direct-integration boundaries |
+| Company roles and local operating model | Company Operating Model v1.4.3 | Preserves role, authority and QF-GOV-002 direct-integration boundaries |
 | CISD market semantics | CISD Strategy Specification and RP decision/contracts | Treats the current strategy document as DRAFT / NOT APPROVED |
 | Data/event schemas and hash recipes | Canonical files under `docs/04_SCHEMAS/` | Consumes existing contracts; no parallel schema authority |
 | Specialist validation and local validation | `tools/cisd-validation/`, `tools/local-validation/` | Defines adapters and boundaries; does not duplicate validators |
@@ -228,16 +228,33 @@ The following concerns span multiple layers and must have one canonical implemen
 
 Cross-cutting does not mean duplicated. Each concept must have one canonical contract and implementation boundary.
 
-### 5.2 Product capability mapping
+### 5.2 Product-level capability and Workbench-domain mapping
 
-| Product capability | Primary layers |
+The four Product Master capability groups remain the top-level QUANTFORGE product architecture. The seven Workbench domains are application/workflow boundaries mapped onto those groups; they do not create independent products, services or new engineering layers.
+
+**Product Master capability groups**
+
+| Product capability group | Primary layers |
 |---|---|
 | Research Engine | L1, L2, L3, L4, L6 |
 | Data & Evidence Foundation | L2, L3, with evidence services across all layers |
 | Validation & Quantitative Evaluation | L5, L6 |
 | Platform Integration & Controlled Operations | L7, L8 |
-| Local Control Center | Orchestration/presentation across approved L0–L7 jobs; it is not a new domain layer |
 | Governance & Knowledge | L0 and cross-cutting evidence/decision controls |
+
+**Workbench capability domains**
+
+| Workbench domain | Primary layers / boundaries |
+|---|---|
+| Engineering & Repository Management | L0 governance, repository tooling and controlled integration workflows |
+| Product Intake & Warehouse | L2 source admission, L3 identity/contracts, quarantine and artifact storage |
+| Quantitative Research | L2–L4 data and deterministic core, L6 experiments/statistics |
+| Strategy Development & Validation | L1 specifications, L4 reference behavior, L5 independent validation; empirical evaluation in L6 |
+| MT5 Operations | L7 bounded MT5 adapter and L8 operating-mode/authorization controls |
+| Evidence, Audit & Journal | Cross-cutting provenance, manifests, audit and journal persistence across L0–L8 |
+| Arena Workspace & Artifact Exchange | L0 mission authority, package quarantine/inspection, provenance and controlled integration |
+
+The Workbench desktop shell and local host orchestration coordinate approved workflows across these domains; they are presentation/orchestration concerns, not additional strategy or data-authority layers.
 
 ---
 
@@ -377,31 +394,23 @@ A future signal-capable EA is a separate L7 work package after upstream strategy
 **Current boundary**
 Risk/operations architecture may be designed as a future capability, but no live execution is authorized. No broker/account adapter or order lifecycle is part of the current initial integration.
 
-### 6.9 Local Control Center
+### 6.9 Workbench Desktop Presentation and Local Operations
 
-The Control Center is a local operator surface and orchestration layer, not a second research engine.
+Workbench is the single operator-facing desktop product. The PySide6 presentation layer invokes approved Python application services and registered workflows; it does not own strategy semantics, persistence invariants, validation rules, risk policy or broker operations.
 
-**Initial runtime**
-- PowerShell 7 entry point and process supervisor;
-- exact versioned job registry;
-- Python task executor using the approved isolated interpreter;
-- existing validation tools called through reviewed adapters;
-- synthetic-first deterministic CLI workflow;
-- JSON manifest as machine-readable source of truth;
-- Markdown report as deterministic projection;
-- SHA-256 artifact inventory and sidecar checksums;
-- evidence root outside the Git working tree.
+**Responsibility split**
+- PySide6: desktop presentation, navigation, operator input and rendering of workflow state/evidence; distribution remains gated on license/compliance review.
+- Python Core: application services, domain orchestration, typed in-process interfaces and workflow coordination.
+- PowerShell 7: bounded Windows host support, setup/diagnostics, process supervision and approved administrative automation; it is not the primary domain engine or desktop UI.
+- Existing LOC-0 contracts, Local Validation Bridge and specialist validators remain reusable subsystem capabilities; no parallel validator or competing Control Center product is created.
 
-**Initial constraints**
-- LOC-1 is synthetic-only; no MT5, network, broker, WPF or GitHub export;
-- only exact job ID/version and pinned script hash may execute;
-- no arbitrary command, shell fragment, user-supplied executable or script path;
-- sequential execution, stop-on-first-non-success and single-run lock;
-- no automatic package installation or global-Python fallback;
-- no elevation and no claim that LOC-1 is an OS sandbox.
-
-**Later presentation**
-WPF/C# may be introduced only after CLI operations and contracts are accepted. The GUI calls the same registered operations; it does not duplicate validation/domain logic.
+**Local workflow constraints**
+- Only exact registered job IDs/versions and pinned scripts may execute.
+- No arbitrary command, shell fragment, user-supplied executable or script path.
+- Preserve synthetic-first deterministic validation, structured manifests, deterministic reports and SHA-256 artifact inventories.
+- Evidence roots remain outside the Git working tree by default.
+- LOC-1 remains a historical/superseded synthetic-only implementation plan; it is not a mandate for a WPF application or a complete Workbench runtime.
+- No automatic package installation, global-Python fallback, privilege elevation or claim that process supervision is an OS sandbox.
 
 ---
 
@@ -989,7 +998,7 @@ The architecture deliberately does not invent decisions where source evidence or
 | SAD-002 | Calendar/timezone/DST provider and final policy | Canonical calendar closure and local-time contracts; unresolved Stage 2 work |
 | SAD-003 | Final dataset storage format and retention | Measured data volume, query patterns, correction lifecycle and retention requirements |
 | SAD-004 | Database adoption, if any | Benchmarks proving filesystem artifacts are insufficient; migration/replay design |
-| SAD-005 | Final WPF application packaging and update mechanism | Accepted CLI workflow, operator requirements and threat model |
+| SAD-005 | PySide6 Workbench packaging, installer and update mechanism | Accepted operator workflows, PySide6 license/compliance review, signing/integrity requirements, rollback design and threat model |
 | SAD-006 | Broker, symbol contract and execution profile | Owner-selected broker/environment, authoritative specifications and separate risk approval |
 | SAD-007 | Network-enabled provider permissions | Exact provider adapter, threat model, egress allowlist and owner approval where required |
 | SAD-008 | Performance/resource budgets | Representative workloads and measured Windows environment baselines |
@@ -1002,7 +1011,7 @@ A deferred decision is not an invitation for a developer to choose an undocument
 
 | ID | Acceptance criterion | Verification |
 |---|---|---|
-| SA-AC-001 | Architecture derives from Product Master v0.3.0 and Workbench Charter v1.0.0 and preserves QF-PROD-001..005 | Cross-document traceability review |
+| SA-AC-001 | Architecture derives from Product Master v0.4.0 and Workbench Charter v1.1.0 and preserves QF-PROD-001..005 and QF-WB-001..002 | Cross-document traceability review |
 | SA-AC-002 | Local-first Desktop-first deployment is explicit; cloud runtime is not required | Deployment and dependency review |
 | SA-AC-003 | Modular Monolith boundaries and dependency direction are explicit | Component/dependency review |
 | SA-AC-004 | L0–L8 mapping remains consistent with Engineering Architecture & Roadmap | Layer mapping review |
@@ -1016,6 +1025,7 @@ A deferred decision is not an invitation for a developer to choose an undocument
 | SA-AC-012 | Current implementation status is separated from target architecture | Status audit |
 | SA-AC-013 | Deferred decisions are visible and not silently assumed | Open-decision review |
 | SA-AC-014 | Architecture does not approve CISD strategy semantics or alter progress Gates | Strategy/governance review |
+| SA-AC-015 | All seven Workbench capability domains have explicit logical boundaries and map to the four Product Master capability groups without requiring seven deployable services | Domain/layer crosswalk and dependency review |
 
 ### 19.1 Architecture definition of done
 
@@ -1043,10 +1053,11 @@ The architecture baseline is ready for technical review when:
 
 ## 21. References
 
-1. `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.3.0.
-2. `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` v1.0.2.
-3. `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` v1.4.1.
-4. `QUANTFORGE_DECISION_REGISTER_FA.md` v1.14.4.
+1. `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` v0.4.0.
+2. `QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` v1.1.0.
+3. `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` v1.0.2.
+4. `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` v1.4.3.
+5. `QUANTFORGE_DECISION_REGISTER_FA.md` v1.14.5.
 5. `TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md`.
 6. `DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`.
 7. `docs/09_LOCAL_CONTROL_CENTER/PRODUCT_REQUIREMENTS.md`.
@@ -1068,28 +1079,36 @@ The architecture baseline is ready for technical review when:
 | 0.1.3 | 2026-11-25 | Align Decision Register reference to v1.6.0; no architecture decision changed. |
 | 0.2.0 | 2026-11-28 | Align System Architecture with Workbench Charter v1.0.0, Python Core/PySide6 stack, Arena ZIP exchange, and SQLite operational state plus versioned filesystem artifacts. |
 | 0.3.0 | 2026-11-28 | Align repository development and release lifecycle with QF-GOV-002 direct integration; update Arena ZIP promotion, release gates, canonical document references and numbering. |
-| 0.3.1 | 2026-11-28 | Synchronize canonical references to Company Operating Model v1.4.2 and Decision Register v1.14.4; clarify LOC requirements as Workbench subsystems and LOC-1 as historical. No component architecture or trading semantics changed. |
+| 0.3.1 | 2026-11-28 | Synchronize canonical references to Company Operating Model v1.4.3 and Decision Register v1.14.4; clarify LOC requirements as Workbench subsystems and LOC-1 as historical. No component architecture or trading semantics changed. |
 | 0.3.2 | 2026-11-29 | Reconcile §8.5 with QF-ARCH-003: SQLite is the embedded operational relational store; versioned filesystem artifacts remain authoritative for immutable/large payloads. Clarify that no separate database server is required. |
+| 0.4.0 | 2026-11-29 | Align technical decomposition with the seven Workbench capability domains while retaining the four Product Master groups; replace obsolete WPF presentation direction with PySide6 UI, Python Core and PowerShell 7 host-support boundaries; clarify Warehouse as a first-class domain with detailed contracts deferred. |
 
 
-## 23. QUANTFORGE Workbench architecture — 2026-11-28
+## 23. QUANTFORGE Workbench architecture — updated 2026-11-29
 
 ### 23.1 Product shell and bounded domains
 
-QUANTFORGE Workbench is the primary Windows desktop application. It is the operator-facing shell and workflow coordinator over independently testable modules:
+QUANTFORGE Workbench is the primary Windows desktop application. It is the operator-facing shell and workflow coordinator over seven independently testable capability modules:
 1. Engineering & Repository Management.
-2. Quantitative Research.
-3. Trading Operations.
-4. Evidence, Audit & Journal.
+2. Product Intake & Warehouse.
+3. Quantitative Research.
+4. Strategy Development & Validation.
+5. MT5 Operations.
+6. Evidence, Audit & Journal.
+7. Arena Workspace & Artifact Exchange.
+
+These are logical domains inside one Modular Monolith, not seven separately deployed services. The four Product Master groups remain the higher-level product architecture; the Workbench modules map onto those groups.
 
 The Workbench is not itself the strategy algorithm, deterministic backtest engine, or broker. Domain logic remains in independently testable components. The UI does not own strategy semantics, persistence invariants, risk decisions or broker execution logic.
+
+**Product Intake & Warehouse is a first-class domain boundary.** It owns intake state, original/version identity, quarantine and qualification workflow, provenance/classification records and references to immutable artifacts. Original bytes are never modified in place; inspection and engineering working copies are separate. Detailed lifecycle transitions, schemas, retention, license/security checks and promotion contracts remain an explicit architecture deliverable and must be specified before Warehouse implementation. No intake artifact is auto-executed or automatically promoted.
 
 ### 23.2 Selected implementation stack
 
 - Python Core: application services, domain orchestration, research, backtest and validation interfaces.
 - PySide6: desktop presentation layer; distribution is gated on a license/compliance review.
 - MQL5: MetaTrader-side adapter and Expert Advisor components under separate strategy and trading authorization gates.
-- PowerShell 7: Windows host support, setup, safe synchronization and administrative automation.
+- PowerShell 7: bounded Windows host support, setup, process supervision, safe synchronization and administrative automation (not the desktop UI or primary domain engine);
 - SQLite: operational relational state, job history, configuration metadata and trade/opportunity journal.
 - Versioned filesystem artifacts: large market datasets, immutable evidence, experiment outputs, logs and package payloads.
 
