@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — معماری مهندسی و نقشه‌راه توسعه شرکت
 
 - Document ID: QF-CISD-ARCH-ENG-001
-- Version: 1.0.5
+- Version: 1.0.6
 - Status: DECIDED ARCHITECTURE BASELINE / INCREMENTAL IMPLEMENTATION
 - Effective date: 2026-11-26
 - Development branch: assistant/direct-development
@@ -517,3 +517,18 @@ Arena delivery now uses Arena Workspace ZIP packages and the canonical Arena Off
 - No Schema, Resolver, hash recipe, canonicalization, migration, validator, runtime or trading code changed. No local test or PROJECT_PROGRESS_MODEL / VALIDATED Gate advanced.
 
 **Next:** Stage 2 / Step 2.6 — Timezone binding. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED. Contract Freeze and implementation remain blocked by their own gates.
+
+
+## 22. Stage 2 / Step 2.6 — Exact timezone binding design checkpoint
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE.
+
+- Calendar Closure Proposal v0.5.0 §18 defines the identity chain: exact Calendar, IANA Zone/Link key, upstream tzdb release, SHA-256 of the consumed immutable timezone-data artifact, resolver ID/version and exact TimeRule references.
+- The release label and artifact digest are distinct. If data is transformed/compiled, hash the exact runtime artifact and preserve the source-release derivation; do not claim the upstream archive's hash for different bytes.
+- The resolver must explicitly load the pinned artifact. System/host timezone data and latest installed tzdata are not fallback sources.
+- The current schema does not hash the resolver executable/build; exact runtime identity must be captured in later Resolution Assessment / Run Manifest evidence. No new schema property is approved here.
+- IANA 2026f (released 2026-10-27) is the latest release in this research snapshot, not a universal QUANTFORGE selection. Python zoneinfo data-source behavior is an implementation risk reference only.
+- AUTH-OPEN-01..12 remain open where applicable. DST fold/gap semantics are Step 2.7.
+- No schema, resolver, artifact, host setting, hash recipe, migration, executable code, local test or PROJECT_PROGRESS_MODEL / VALIDATED Gate changed.
+
+**Next:** Stage 2 / Step 2.7 — DST fold/gap semantics. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED. Contract Freeze and implementation remain blocked by their own gates.

@@ -199,4 +199,14 @@ This checkpoint records the exact pre-closeout source state. The documentation-o
 - Local values are Calendar-bound, not floating; no offset, `Z`, host timezone, silent rounding or truncation is inferred. DST resolution, interval semantics and UTC derivation remain later Stage 2 steps.
 - RFC 5545, RFC 3339 and RFC 9557 are comparison references only; no serialization or external resolver policy is adopted.
 - No JSON Schema, Resolver, hash recipe, migration code or executable implementation was changed. No local validation or engineering Gate was advanced.
-- Next technical design action: Stage 2 / Step 2.6 — Timezone Binding. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.
+- Next technical design action: Stage 2 / Step 2.7 — DST Fold/Gap Semantics. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.
+
+
+## CISD design checkpoint — Authority & Calendar Closure Step 2.6 (2026-11-30)
+
+- Step 2.6 — Exact Calendar timezone, tzdb artifact and resolver binding: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Calendar Closure Proposal v0.5.0 §18 and checklist §18 separate the IANA timezone key, upstream tzdb release, exact consumed data-artifact SHA-256, resolver ID/version and versioned TimeRule references.
+- No host/system timezone or latest installed tzdata fallback is permitted. The current schema does not pin the resolver executable/build hash; that remains a runtime evidence gap.
+- IANA release 2026f (27 October 2026) is a research snapshot, not a mandatory QUANTFORGE Calendar selection. No tzdb package or resolver was selected.
+- No JSON Schema, Resolver, hash recipe, migration code, host setting or executable implementation was changed. No local validation or engineering Gate was advanced.
+- Next technical design action: Stage 2 / Step 2.7 — DST Fold/Gap Semantics. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.

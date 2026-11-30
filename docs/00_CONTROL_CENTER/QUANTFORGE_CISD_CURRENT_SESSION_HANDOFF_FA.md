@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.63.0
+- Version: 1.64.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–64 are dated historical checkpoints. Section 65 is the latest fully read-back source checkpoint before the Step 2.5 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is the latest fully read-back source checkpoint before the Step 2.6 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2203,6 +2203,71 @@ Use one normal fast-forward commit on `assistant/direct-development` with expect
 - No changes to main, PR merge state, repository settings, Arena runtime, Windows host, MT5, Broker or trading operations were performed by this design step.
 
 ### Intended Step 2.5 documentation scope
+
+Existing paths only:
+- `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`
+- `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`
+- `README.md`
+- Project Knowledge Index
+- File Catalog & System Map
+- Current Session Handoff
+
+Use one normal fast-forward commit on `assistant/direct-development` with expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks. The Handoff's own commit remains discoverable from the live branch ref/history and is not self-referenced.
+
+
+## 66. 2026-11-30 — Step 2.6 timezone binding design review and next package
+
+### Exact source checkpoint before this design-documentation commit
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Source HEAD: `638e424213e70641f41f8d9b3b32dfaecc94b801`; Tree: `acd492e766c7347f89a7953bec3a8d47e4a5dd24`.
+- Recursive Tree: 177 entries / 157 blobs / 20 directories / 3,409,851 blob bytes; `truncated=false`.
+- Push Run `46448572979` and existing PR #2 Run `46448585537` both completed SUCCESS on exact source SHA `638e4242...`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and #2 remain OPEN / UNMERGED. No settings, permissions, PR merge state or owner-reserved ref was changed.
+
+### Existing CalendarTimezone contract observed
+
+- `iana_timezone`: Identifier.
+- `tzdb_release`: Identifier.
+- `tzdb_artifact_hash`: SHA-256 type.
+- `resolver_id` / `resolver_version`: Identifier.
+- `ambiguous_local_time_rule` / `nonexistent_local_time_rule`: embedded TimeRule with exact rule ID, version and behavior identifiers.
+- Registry contracts require canonical IANA timezone, exact tzdb release, exact data-artifact/package identity and hash, resolver implementation/version, and explicit ambiguous/nonexistent local-time behavior.
+
+### Step 2.6 design disposition
+
+- Calendar Closure Proposal v0.5.0 §18: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Canonical checklist v1.4.0 §18: design review marked complete; no normative approval or implementation authorization.
+- CISD Engineering Architecture & Roadmap v1.0.6 §22: design checkpoint recorded.
+- Exact IANA Zone/Link key is interpreted using the pinned release; preserve original key and record alias target in resolution evidence.
+- `tzdb_release` identifies the upstream release; `tzdb_artifact_hash` identifies the exact immutable timezone-data bytes actually consumed by the resolver. Transformed/compiled artifacts require deterministic packaging and derivation provenance.
+- Resolver ID/version are exact immutable contract identifiers, not a substitute for resolver executable/build digest. The current schema lacks the latter; future run/assessment evidence must capture it.
+- No fallback to Windows/system timezone data or latest installed tzdata is permitted. A missing/mismatched pin blocks resolution.
+- IANA 2026f (released 2026-10-27) is the latest release in this research snapshot and contains a Cuba future-rule correction. It is not selected as a universal QUANTFORGE timezone release.
+- Python zoneinfo data-source behavior was reviewed as a Windows implementation risk; no Python resolver/runtime was selected.
+- SHA-256 is integrity against a known digest, not issuer authenticity. Source-release provenance and any available publisher/signature evidence remain separate.
+
+### Remaining Stage 2 and Authority blockers
+
+- Stage 1 — Authority Evidence & Provenance remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain OPEN.
+- Stage 2 remains IN_PROGRESS. Steps 2.1–2.6 are complete as PROPOSED / NON-NORMATIVE design reviews only.
+- **Next action: Stage 2 / Step 2.7 — DST fold/gap semantics** for ambiguous repeated and nonexistent skipped local times.
+- Steps 2.8–2.12 remain open. Stages 3–6 remain NOT_STARTED.
+- Contract Freeze, Schema/Resolver implementation, runtime selection, migration, UTC derivation and local validation are not authorized by Step 2.6.
+- No validation percentage or PROJECT_PROGRESS_MODEL Gate is advanced.
+
+### Product and owner boundaries
+
+- QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED.
+- Next Execution Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED; strategy freeze remains an explicit Taha approval gate.
+- Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED.
+- MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No changes to main, PR merge state, repository settings, Arena runtime, Windows host, MT5, Broker or trading operations were performed by this design step.
+
+### Intended Step 2.6 documentation scope
 
 Existing paths only:
 - `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`

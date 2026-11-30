@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Authority & Calendar Closure Work-Package Checklist
 
 - Document ID: QF-CISD-WP-AUTH-CALENDAR-001
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: ACTIVE EXECUTION CHECKLIST
 - Updated: 2026-11-30
 - Branch: `assistant/direct-development`
@@ -50,7 +50,7 @@
 - [x] **2.3 Closure lifecycle:** تفکیک revision/correction، cancellation، withdrawal، revocation و temporary hold در §15 بررسی شد؛ PROPOSED / NON-NORMATIVE.
 - [x] **2.4 Scope applicability:** تطبیق دقیق feed/venue/market/instrument/class/timeframe و جداسازی effective-time و knowledge-time در Calendar Proposal §16 به‌صورت PROPOSED / NON-NORMATIVE بررسی شد.
 - [x] **2.5 Local-time grammar:** جداسازی recurring `HH:mm`، date-aware local closure endpoint و canonical UTC؛ precision و representation در Calendar Proposal §17 به‌صورت PROPOSED / NON-NORMATIVE تعریف شد.
-- [ ] **2.6 Timezone binding:** timezone همان Calendar و نسخه tzdb pin شود.
+- [x] **2.6 Timezone binding:** IANA key، release دقیق، SHA-256 artifact مصرف‌شده، resolver identity/version و منع system fallback در Calendar Proposal §18 به‌صورت PROPOSED / NON-NORMATIVE تعریف شد.
 - [ ] **2.7 DST fold/gap:** رفتار زمان ambiguous و nonexistent صریح شود.
 - [ ] **2.8 Interval semantics:** boundary، start-before-end، full-day و overnight closure تعریف شوند؛ `[start,end)` فقط در محدوده‌ای اعمال شود که قرارداد موجود اجازه می‌دهد.
 - [ ] **2.9 UTC derivation:** تبدیل deterministic local-to-UTC مستقل از host timezone تعریف شود.
@@ -125,7 +125,7 @@
 
 - Stage 0 — Baseline and document control: COMPLETE.
 - Stage 1 — Authority proposal: REVIEWED / EXIT BLOCKED (Steps 1.1–1.10 design/review complete as PROPOSED / NON-NORMATIVE; 12 blocking decisions remain OPEN).
-- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.5 design review complete as PROPOSED / NON-NORMATIVE; Step 2.6 onward remains open; no implementation).
+- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.6 design review complete as PROPOSED / NON-NORMATIVE; Step 2.7 onward remains open; no implementation).
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
@@ -271,3 +271,26 @@ Step 1.10 is complete as review only. Stage 1 is REVIEWED but not contract-froze
 **Step 2.5 conclusion:** recurring wall time, date-aware local civil time and UTC instant are distinct types of meaning. Local endpoints carry no offset or timezone suffix; their timezone comes from the exact parent Calendar. No Schema or implementation Gate advances from this design review.
 
 **Next:** Stage 2 / Step 2.6 — Timezone binding.
+
+
+## 18. Step 2.6 — Exact Calendar timezone, tzdb artifact and resolver binding
+
+**Disposition:** [x] Design review complete — `PROPOSED / NON-NORMATIVE`.
+**Not performed:** Schema edits, tzdb package selection, resolver/runtime selection, system timezone configuration, DST behavior, UTC conversion or local tests.
+
+- [x] Inventory existing `CalendarTimezone` fields and exact `Sha256` type for the tzdb artifact digest.
+- [x] Separate IANA timezone key, upstream release label, consumed data-artifact hash, resolver identity/version and TimeRule references.
+- [x] Require exact key membership and Zone/Link resolution within the pinned release; preserve alias identity and versioned target resolution.
+- [x] Define the digest as identifying the exact immutable timezone-data artifact consumed by the resolver; a release label or download URL alone is insufficient.
+- [x] Require deterministic packaging/manifest and derivation provenance for transformed/compiled data artifacts.
+- [x] Prohibit silent fallback to Windows/system timezone data or whichever tzdata package is installed.
+- [x] Record that resolver ID/version has no executable build hash in the current schema; exact runtime build identity remains a future execution-evidence requirement.
+- [x] Review IANA 2026f release, IANA tz database theory and Python zoneinfo data-source behavior as external references only.
+- [ ] Mandatory universal tzdb release — NOT SELECTED.
+- [ ] Final timezone-data package/artifact format and resolver runtime — NOT SELECTED.
+- [ ] AUTH-OPEN-01..12, source authenticity, TimeRule semantics and DST policy — remain open where applicable.
+- [ ] Contract Freeze, Schema/Resolver implementation and local validation — NOT AUTHORIZED / NOT RUN.
+
+**Step 2.6 conclusion:** release identity, exact consumed bytes and resolver identity are separate bindings. No host database or latest installed package may substitute for a missing/mismatched pin. No project validation Gate advances from this design review.
+
+**Next:** Stage 2 / Step 2.7 — DST fold/gap semantics.

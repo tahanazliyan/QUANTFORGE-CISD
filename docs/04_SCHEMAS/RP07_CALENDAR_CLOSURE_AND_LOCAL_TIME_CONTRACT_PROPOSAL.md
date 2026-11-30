@@ -1,12 +1,13 @@
 # RP-07 Calendar Closure & Local-Time Contract Proposal
 
 - Document ID: QF-RP07-CALENDAR-CLOSURE-PROPOSAL-001
-- Version: 0.4.0
+- Version: 0.5.0
 - Status: PROPOSED / NON-NORMATIVE
 - Active branch: `assistant/direct-development`
 - Initial design checkpoint: Stage 2 / Step 2.1 — Existing Calendar closure path semantics
-- Latest design checkpoint: Stage 2 / Step 2.5 — Local-time grammar (PROPOSED / NON-NORMATIVE)
-- Previous checkpoint: Step 2.4 — Scope applicability (PROPOSED / NON-NORMATIVE)
+- Latest design checkpoint: Stage 2 / Step 2.6 — Timezone binding (PROPOSED / NON-NORMATIVE)
+- Previous checkpoint: Step 2.5 — Local-time grammar (PROPOSED / NON-NORMATIVE)
+- Prior checkpoint: Step 2.4 — Scope applicability (PROPOSED / NON-NORMATIVE)
 - Prior checkpoint: Step 2.3 — Closure evidence lifecycle (PROPOSED / NON-NORMATIVE)
 - Updated: 2026-11-30
 - Scope: design and source-contract analysis only; no schema or implementation authority
@@ -827,3 +828,139 @@ These are proposed vector families. No test was run and no Stage 3 work is marke
 Step 2.5 is complete as a design review only. It distinguishes recurring minute-precision session wall times, date-aware whole-second closure endpoints and canonical UTC instants; binds local values to the exact parent Calendar context; and records precision and representation limits without changing the Schema.
 
 **Next:** Stage 2 / Step 2.6 — Timezone binding. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Contract Freeze, Schema/Resolver implementation and validation remain NOT AUTHORIZED.
+
+
+## 18. Step 2.6 — Exact Calendar timezone, tzdb artifact and resolver binding
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE. This section defines the identity and pinning requirements for timezone interpretation. It does not choose a runtime, provider, tzdb release for a production Calendar, resolver package, schema extension or DST behavior.
+
+### 18.1 Existing contract surface
+
+The current `CalendarTimezone` schema already requires:
+
+| Field | Current type | Intended binding |
+|---|---|---|
+| `iana_timezone` | `Identifier` | Exact timezone key in the pinned IANA database release |
+| `tzdb_release` | `Identifier` | Exact upstream tzdb release label |
+| `tzdb_artifact_hash` | `Sha256` | Digest of the exact immutable timezone-data artifact used by the resolver |
+| `resolver_id` | `Identifier` | Stable identity of the timezone-resolution implementation/contract |
+| `resolver_version` | `Identifier` | Exact immutable resolver version |
+| `ambiguous_local_time_rule` | `TimeRule` | Exact rule identity/version for repeated local times; behavior remains Step 2.7 |
+| `nonexistent_local_time_rule` | `TimeRule` | Exact rule identity/version for skipped local times; behavior remains Step 2.7 |
+
+This confirms that the schema has the required logical slots, but does not by itself prove that an artifact is present, authentic, loaded by the runtime, or used by the declared resolver. Structural presence is not a successful pin check.
+
+### 18.2 Candidate identity chain
+
+A reproducible Calendar time interpretation should bind the following chain:
+
+1. **Calendar artifact:** exact Calendar family/type, artifact ID, version, schema version and content hash.
+2. **Timezone key:** exact `iana_timezone` string as stored in that Calendar.
+3. **Upstream tzdb release:** exact `tzdb_release` identifier and its release metadata.
+4. **Consumed data artifact:** exact immutable timezone-data bundle or file set actually loaded by the resolver, identified by `tzdb_artifact_hash`.
+5. **Resolver contract:** exact `resolver_id` and `resolver_version`, with immutable semantics.
+6. **Time-rule identities:** exact `rule_id`, `rule_version` and declared `behavior` references carried by the CalendarTimezone; their fold/gap meaning is evaluated in Step 2.7.
+
+The fields form one consistency unit. A valid timezone name with a different data release, a correct data hash under a different resolver, or a resolver using different rule semantics is not the same Calendar time interpretation.
+
+### 18.3 IANA timezone-key validation
+
+Candidate requirements:
+
+- The exact stored key must exist in the exact pinned tzdb release as a defined **Zone** or **Link** entry.
+- Preserve the original stored key. If it is a Link/alias, resolve that alias using the mapping contained in the pinned release and record the resolved target in the later resolution evidence. Do not silently rewrite the Calendar's key to a newer preferred spelling.
+- A Link target must resolve to exactly one Zone within the same pinned artifact. Missing, cyclic or inconsistent alias resolution is a blocking identity error.
+- A display abbreviation, broker label, POSIX `TZ` expression or manually supplied numeric offset is not a replacement for a database key. A name such as an `Etc/...` key is accepted only if it exists as a valid key in the exact pinned release; its semantics come from that file, not from a guessed sign/offset.
+- Do not infer the zone from country, venue name, broker server, instrument symbol, PC locale or operator location.
+- The timezone database describes civil-time rules, not the market's sessions, holiday policy, feed behavior or publisher authority. Those remain separate Calendar-body and provenance claims.
+
+IANA defines each database timezone name as either a Zone or a Link to a Zone. Alias/link behavior is therefore versioned data, not a timeless string substitution. The pinned release must govern that lookup.
+
+### 18.4 tzdb release and artifact-hash semantics
+
+The candidate meaning of the two fields is deliberately different:
+
+- `tzdb_release` names the upstream IANA data release, such as a release tag.
+- `tzdb_artifact_hash` identifies the exact immutable timezone-data artifact that the resolver actually consumes.
+
+A release label alone is insufficient. A download URL, filename, package version, file size or operating-system package name is also insufficient without an exact digest.
+
+Candidate artifact rules:
+
+1. The resolver must load timezone data from the exact artifact identified by the declared SHA-256 digest; no undeclared system database or newer installed package may override it.
+2. If the resolver consumes the upstream data archive directly, hash the exact immutable archive bytes. If the release is compiled, repackaged or transformed into a runtime TZif bundle, hash the exact resulting bundle consumed by the resolver and preserve the derivation link to the upstream release.
+3. If the runtime consumes a directory tree rather than one archive, its packaging/manifest and digest procedure must be deterministic and versioned. The hash recipe must cover the exact path set and file bytes, not timestamps, filesystem ordering or incidental host metadata.
+4. The upstream release identity, source URL/acquisition record, original source bytes and any published signature/checksum evidence should be retained as provenance. The SHA-256 digest proves byte identity against a known digest; it does not, by itself, prove who published the artifact.
+5. The version marker inside the data release (where present) must agree with the declared `tzdb_release`. Mismatch, missing marker or unknown packaging transformation blocks the pin.
+6. A repackaged artifact must not claim the upstream release's hash unless the hashed bytes are actually the upstream artifact. Source-release provenance and consumed-runtime-artifact identity remain separate.
+
+The current schema provides one `tzdb_artifact_hash` but does not define the artifact packaging/manifest recipe or how a derived TZif bundle is linked to its upstream IANA source release. Those details remain a contract gap; no new hash field or package schema is invented here.
+
+### 18.5 Resolver and runtime binding
+
+- `resolver_id` and `resolver_version` must identify an immutable, documented resolution contract. Mutable labels such as `latest`, branch names or package ranges are not acceptable.
+- The resolver must be configured to load the pinned timezone artifact explicitly. It must not silently use the Windows host database, a Linux system package, an environment-dependent search path or whichever `tzdata` package happens to be installed.
+- A missing or unreadable pinned artifact, mismatched digest, unsupported release or resolver incompatibility yields `UNRESOLVED / BLOCKED`; do not fall back to another source.
+- The same Calendar/timezone/data/resolver tuple must produce the same timezone-rule lookup independent of host operating-system timezone and installed unrelated tzdb versions.
+- The current schema binds resolver ID/version but does not provide a resolver executable/package digest, runtime build identity or full environment manifest. For reproducible execution, the later Resolution Assessment / Run Manifest must capture the exact resolver build digest and relevant runtime identity. This is a documented evidence gap, not an implied schema field in Step 2.6.
+- The `ambiguous_local_time_rule` and `nonexistent_local_time_rule` references must remain exact and versioned; their substantive fold/gap behavior is Step 2.7 and must not be inferred from the resolver's default behavior.
+
+**Windows/Python implementation note — reference only:** Python's `zoneinfo` uses system timezone data when available and falls back to the first-party `tzdata` package if it cannot find system data. Its search path can be configured, and the documentation notes that Windows commonly lacks a standard IANA database path. This illustrates why QUANTFORGE must explicitly supply and verify the pinned data artifact; it does not select Python `zoneinfo` or the `tzdata` package as the final implementation.
+
+### 18.6 Immutable update and replay policy
+
+- A Calendar artifact remains bound to its exact IANA key, release, data-artifact hash, resolver ID/version and TimeRule identities.
+- Updating the tzdb does not mutate an existing Calendar artifact, registry entry, Dataset Manifest, Coverage Ledger or prior assessment.
+- Adoption of a newer tzdb release requires a new immutable Calendar artifact version (and its own effective interval, provenance, scope and content hash). Historical records continue to resolve using their originally pinned artifact.
+- If the exact old data artifact or resolver is unavailable, the historical assessment is not silently recomputed with current data. It is `UNREPRODUCIBLE / BLOCKED` until the pinned inputs are restored or the limitation is explicitly dispositioned.
+- A timezone-data release may correct historical rules as well as future political changes. A corrected release is a new interpretation baseline, not a retroactive rewrite of an earlier AS-KNOWN result.
+- The IANA tzdb is not a complete authority for every pre-1970 civil-time fact everywhere; use outside its stated historical coverage requires additional source evidence or a bounded limitation.
+
+### 18.7 Research snapshot and non-adoption
+
+As checked on 2026-11-30, the IANA release page identifies **2026f**, released **2026-10-27**, as the latest release. It offers separate distributions for complete data/code/extras, data-only and code-only packages. The release notes state that Cuba would remain at UTC−04 through 2027-11-07 rather than fall back on 2026-11-01. This is a concrete example of why a Calendar must pin data: a political rule update can alter the instant derived from the same future local wall time.
+
+| Source | Published concept reviewed | QUANTFORGE disposition |
+|---|---|---|
+| [IANA Time Zone Database — Release 2026f](https://www.iana.org/time-zones/releases/2026f) | Release tag/date, separate data-only and code-only distributions, and current political-rule updates | Research snapshot only. 2026f is not selected as a universal QUANTFORGE Calendar version. |
+| [IANA tz database theory and pragmatics](https://data.iana.org/time-zones/theory.html) | Zone/Link identifiers, changing rules, naming and historical-data limitations | Exact key membership/alias mapping must be checked in the pinned release; no system abbreviation or guessed offset is adopted. |
+| [Python `zoneinfo` documentation](https://docs.python.org/3/library/zoneinfo.html) | System-data-first lookup and fallback to first-party `tzdata`; configurable TZPATH; Windows data-path caveat | Implementation risk reference only; no Python resolver/runtime selection is made. |
+
+IANA timezone data defines civil-time rules; it does not authenticate a market schedule publisher or prove which market session applies. The Calendar artifact's own publisher/provenance and scope remain independent.
+
+### 18.8 Proposed failure cases and Stage 3 vectors
+
+1. Valid IANA Zone key exists in the exact pinned release and resolves uniquely.
+2. Valid Link/alias resolves to a specific Zone under the pinned release; preserve both submitted key and resolved target in evidence.
+3. Alias exists in a newer release but not in the Calendar's pinned release.
+4. Abbreviation, display label, POSIX expression or manually supplied numeric offset is not a key in the pinned artifact.
+5. `tzdb_release` and the artifact's embedded version marker disagree.
+6. The declared SHA-256 differs from the exact bytes loaded; block without fallback.
+7. Same release label with two distinct data-artifact digests is treated as two distinct artifacts, not interchangeable.
+8. Data-only source archive versus transformed/compiled runtime bundle: verify derivation and hash the artifact actually consumed.
+9. IANA data is unavailable on Windows; resolver fails closed instead of selecting the newest installed system/`tzdata` source.
+10. A host has a newer system tzdb than the Calendar's pin; the pinned Calendar still uses its declared data artifact.
+11. Resolver ID/version is unknown, mutable or incompatible with the artifact.
+12. Two runtime builds claim the same resolver ID/version but have different executable digests; execution evidence detects the mismatch.
+13. Missing pinned artifact prevents historical replay; current tzdb must not silently substitute.
+14. New tzdb release creates a new Calendar artifact/version while historical manifests/ledgers remain bound to the old one.
+15. Rule IDs/versions for ambiguous and nonexistent local time are resolved exactly; their behaviors are exercised only in Step 2.7.
+16. Pre-1970 timestamps outside the database's reliable scope are reported as limited/unresolved unless separate evidence supports the use.
+
+These are proposed vector families. No test was run and Stage 3 is not marked started by this design review.
+
+### 18.9 Explicit non-decisions and dependencies
+
+- No IANA release is selected as the mandatory version for all Calendars; the 2026f snapshot is research evidence only.
+- No final timezone-data package, archive format, TZif build, resolver library, runtime or Python/Windows configuration is selected.
+- No new schema property for resolver build hash, alias target or artifact packaging manifest is added.
+- No timezone rule behavior for ambiguous or nonexistent local times is chosen; Step 2.7 remains authoritative for fold/gap semantics.
+- Local-time interval boundaries, overnight/full-day semantics and deterministic UTC conversion remain Steps 2.8–2.9.
+- Authentication of tzdb source artifacts and publisher/authority policy remain subject to provenance and AUTH-OPEN-01..12. SHA-256 integrity alone is not authenticity.
+- No Schema, Resolver, hash recipe, canonicalization, migration, validator, runtime, backtest or trading code was changed.
+
+### 18.10 Step 2.6 disposition
+
+Step 2.6 is complete as a design review only. It defines the binding between an exact IANA key, upstream release, consumed timezone-data artifact digest, resolver identity/version and versioned TimeRule references; prohibits host-data fallback; and records the existing resolver-build-evidence gap.
+
+**Next:** Stage 2 / Step 2.7 — DST fold/gap semantics. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Contract Freeze, Schema/Resolver implementation and validation remain NOT AUTHORIZED.
