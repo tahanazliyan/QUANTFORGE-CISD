@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.3.0
+- Version: 4.4.0
 - Status: ACTIVE
 - Updated: 2026-11-30
 - Branch: `assistant/direct-development`
@@ -540,3 +540,16 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - The existing Next Execution Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED and is not replaced by QF-WB-6.
 - QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement is UNVERIFIED. QF-GOV-002 remains mandatory.
 - Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. No Runtime Test, UI Test or Stage Gate is claimed by this plan approval.
+
+
+## 18. WB1-M01 — اولین مأموریت اجرایی Workbench — 2026-11-30
+
+- Mission brief: [QUANTFORGE Workbench Stage 1 Mission 01](QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md)، Document ID `QF-WB1-M01-001`، v1.0.0.
+- Status: `TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED`.
+- هدف: اولین پوستهٔ واقعی و قابل اجرای Qt Widgets با `QMainWindow`، Navigation، Dashboard اولیه، هفت صفحهٔ capability با وضعیت صادقانهٔ `NOT IMPLEMENTED` و System Status محلی.
+- Dependency pin: `PySide6==6.12.0`; Python `>=3.11,<3.15`; تغییر UI framework در این Mission مجاز نیست.
+- File allowlist دقیق، دوازده Acceptance Criteria، تست‌های `unittest`، دستور اجرای Windows و الزامات ZIP/Evidence در Mission Brief تعریف شده‌اند.
+- Dispatch Source SHA باید از live ref در زمان تحویل به Arena خوانده شود و با `source_commit_sha` و `target_base_commit_sha` در Manifest عیناً برابر باشد.
+- Arena فقط ZIP تحویل می‌دهد؛ تا قبل از Stage 2/Importer، قرنطینه و بررسی بسته دستی و خارج از Worktree است. هیچ Arena write یا routine branch/PR مجاز نیست.
+- Arena Dispatch و Code Execution در زمان ثبت این checkpoint انجام نشده‌اند. Workbench executable هنوز `NOT IMPLEMENTED` است.
+- WB1-M01 اولین Mission مرحلهٔ ۱ است؛ WB1-M02 تا WB1-M05 و Stage-1 acceptance هنوز اجرا نشده‌اند.

@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.65.0
+- Version: 1.66.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is a historical CISD checkpoint. Section 67 records the QF-WB-6 approval and the pre-change baseline; the live branch SHA must be re-read before later writes. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is a historical CISD checkpoint. Section 67 records QF-WB-6 approval; Section 68 records WB1-M01 mission design. Both SHAs are checkpoints, not substitutes for a fresh live-ref read before dispatch or later writes. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2317,3 +2317,38 @@ Use one normal fast-forward commit on `assistant/direct-development` with expect
 ### Repository operations not included in this approval
 
 No GitHub permission, Branch Protection, Ruleset, visibility, organization, Arena runtime, Windows host, MT5 terminal, broker or account setting was changed. No Workbench runtime test or Stage Gate has been claimed.
+
+
+---
+
+## 68. 2026-11-30 — WB1-M01 Mission contract ready for Arena dispatch
+
+### Mission definition
+
+- Canonical Mission: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md`.
+- ID/version: `QF-WB1-M01-001` / v1.0.0.
+- Status: `TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED`.
+- Scope: first runnable PySide6/Qt Widgets shell; main window; nine navigation entries (Dashboard, seven capability domains, System Status); truthful placeholders and local runtime facts.
+- Runtime baseline: Python 3.11.16 on owner-reported Windows 10 Pro 22H2 x64 build 19045; `PySide6==6.12.0`, Qt Widgets. No installer or redistribution claim; license/compliance review remains an open release gate.
+- Exact create-only file allowlist, twelve acceptance criteria, Windows PowerShell test/launch sequence, genuine screenshot evidence and Arena ZIP format are in the canonical Mission Brief.
+- Stage-1 Mission sequence remains WB1-M01 through WB1-M05. This Mission does not complete Stage 1.
+
+### Dependencies and boundaries
+
+- QF-WB-6 v1.0.0 is OWNER APPROVED; Stage 1 is active.
+- Existing Python in the repository is primarily CISD validation and repository tooling. No Workbench application package existed in the inspected source tree before this Mission.
+- Existing CISD validators and schemas are not to be duplicated or modified by WB1-M01.
+- SQLite/Event Log and Job Center are deferred to WB1-M04 and WB1-M03 respectively.
+- Repository/Git/Arena ZIP importer functions belong to Stage 2; no Canonical or GitHub operations are in this Mission.
+- MT5, broker/account, trading signals/orders, Demo and LIVE remain outside scope.
+
+### Dispatch and execution status
+
+- Pre-Mission source HEAD: `515cce14abcc783b729c4db3d3dc6e6da9c86531`.
+- The source/target SHA for dispatch must be obtained from the current live `assistant/direct-development` ref immediately before dispatch and supplied identically in the package manifest. Do not dispatch using this historical parent SHA after the Mission Brief commit.
+- No direct Arena connection was available in the authoring session. This Mission Brief is stored and ready to be sent; no Arena dispatch or execution is claimed.
+- Workbench application remains `NOT IMPLEMENTED`; no local UI or Windows test has been performed by this Mission specification.
+
+### Repository operations
+
+No source code, Canonical schema, validator, GitHub setting, permission, PR or `main` ref is changed by the Mission design. Any accepted Arena package must undergo manual quarantine, complete validation and Alice's independent review before direct integration under QF-GOV-002.

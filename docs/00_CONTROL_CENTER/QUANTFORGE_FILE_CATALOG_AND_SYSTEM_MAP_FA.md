@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.29.0
+- Version: 0.30.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -449,6 +449,7 @@ Explicit Owner Authorization (live path remains closed by default)
 | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | EXISTS / APPROVED PRODUCT / TECHNICAL DIRECTION v1.1.0 / IMPLEMENTATION NOT STARTED | هویت محصول Workbench، هفت capability domain، boundaries و lifecycle | مرجع canonical قابلیت‌ها و مرزهای Workbench؛ implementation status جداگانه evidence می‌شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL ARCHITECTURE BASELINE v0.4.0 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.4.0؛ مکمل Workbench Charter v1.1.0 و مرجع canonical معماری فنی هدف |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md` | EXISTS / OWNER APPROVED v1.0.0 / IMPLEMENTATION NOT STARTED | برنامهٔ اجرایی شش‌مرحله‌ای Workbench، خروجی قابل مشاهدهٔ هر مرحله، Missionهای مرحلهٔ اول، Acceptance Gates و Arena delivery boundaries | مکمل Charter و System Architecture؛ جایگزین Roadmap P0–P9 یا مرجع معماری نیست |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md` | EXISTS / TECHNICALLY APPROVED MISSION BRIEF v1.0.0 / READY FOR ARENA DISPATCH / NOT EXECUTED | قرارداد فنی Mission نخست مرحلهٔ ۱؛ پوستهٔ runnable، UI، allowlist، تست، Evidence، stop conditions و ZIP delivery | زیرمجموعهٔ QF-WB-6؛ مجوز اجرایی محدود به همین Mission؛ implementation و acceptance فقط پس از شواهد Arena و بازبینی Alice |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md` | EXISTS / HISTORICAL / SUPERSEDED / NOT AN ACTIVE EXECUTION AUTHORIZATION | برنامه تاریخی سه‌جلسه‌ای Arena، M-0003..M-0005 و workflow مبتنی بر GitHub Agent/fork | تصمیم‌های جاری Arena Workspace ZIP Exchange و QF-GOV-002 بر این برنامه تاریخی مقدم‌اند؛ هیچ مأموریتی از وجود این سند مجاز نمی‌شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | EXISTS / APPROVED BASELINE v1.4.3 | نقش‌ها، اختیارات، Workbench، Arena ZIP intake و QF-GOV-002 | مرجع canonical مدل عملیاتی و مستقیم‌سازی توسعه روزمره |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | EXISTS / ACTIVE v1.14.5 | شناسه‌ها و status تصمیم‌های شرکت/محصول/معماری | Index تصمیم‌ها؛ rationale در اسناد canonical حوزه‌ای می‌ماند |
@@ -1269,3 +1270,13 @@ This is the exact pre-change inventory for the Step 2.6 documentation package. E
 - Stage 1 is READY TO START; WB1-M01 is the first bounded Mission to be specified. Workbench runtime and Arena ZIP importer remain NOT IMPLEMENTED.
 - QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement remains UNVERIFIED.
 - The recursive inventory for the resulting commit must be re-read after integration; the counts above are the exact parent snapshot, not the post-commit inventory.
+
+
+## 14.22 — WB1-M01 Mission Brief registration — 2026-11-30
+
+- Pre-change HEAD: `515cce14abcc783b729c4db3d3dc6e6da9c86531`; Tree: `459cc35a80a671869f87dd42f0449fbcdac0aff4`.
+- Parent inventory: 178 entries / 158 blobs / 20 directories / 3,464,120 blob bytes; `truncated=false`.
+- Added `QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md`, QF-WB1-M01-001 v1.0.0, TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED.
+- Added exact create-only file allowlist, twelve acceptance criteria, Windows launch commands, test and screenshot evidence, ZIP manifest expectations and security stop conditions.
+- No Workbench source code, executable test, UI runtime, ZIP importer or Arena dispatch was performed by this documentation change.
+- The current Mission dispatch SHA must be read again from the live branch after this commit; the parent SHA above is a pre-change snapshot, not an Arena dispatch SHA.
