@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.58.0
+- Version: 1.59.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–59 are dated historical checkpoints. Section 60 is the latest P0-B synchronization and live-evidence checkpoint as of 2026-11-30. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–60 are dated historical checkpoints. Section 61 is the latest Roadmap reference/baseline refresh checkpoint as of 2026-11-30. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1941,3 +1941,38 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 ### Closeout integrity condition
 - This closeout commit updates only the four existing documentation paths listed in §59; it creates no new branch, PR, file path or release.
 - The branch ref must advance as a normal fast-forward from `bb3787ae40fd490ba6140de454c2278e03e8076b` with an expected-HEAD guard. The resulting exact HEAD and the new commit's own Push / existing PR checks must be read back before reporting final closeout success.
+
+
+## 61. 2026-11-30 — Next Execution Roadmap source-reference and baseline refresh
+
+### Scope and authority
+- Taha authorized the next documentation step after P0-B: refresh only the Next Execution Roadmap's upstream version references and source baseline before Owner review.
+- The proposed stage order, P0–P9 sequence, critical path, acceptance criteria, risk boundaries and Gate definitions were preserved without change.
+- No approval of the Roadmap, QF-REPO-002 or any implementation mission is implied.
+
+### Live source checkpoint before this update
+- Branch: `assistant/direct-development`; source HEAD `f3b6927f389d0cda6f26b1f9cd7d2c73b091896f`; Tree `271ab3c2713b2dbc8f3f3369e05a223e650182b7`.
+- Recursive inventory: 177 entries / 157 blobs / 20 directories / 3,315,162 bytes; `truncated=false`.
+- File inventory: 99 Markdown, 11 JSON, 31 Python, 11 PowerShell, 1 YAML, 1 SVG, 2 TXT and `.gitignore`.
+- `main` remained at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. Branches observed: `assistant/direct-development`, `main`, `arena/mission-1-foundation`.
+- PR #1 and #2 remained OPEN / UNMERGED; PR #31 is CLOSED / MERGED into `assistant/direct-development`.
+- Push Run #52 (`46436048794`) and existing PR #2 Run #53 (`46436063334`) both SUCCESS on exact source SHA `f3b6927f389d0cda6f26b1f9cd7d2c73b091896f`. Push job `141908192388`; PR job `141908241665`.
+
+### Roadmap synchronization
+- Roadmap version advanced from v0.1.0 to **v0.1.1**; status remains **DRAFT / OWNER REVIEW REQUIRED**.
+- Upstream references now match the live canonical documents: Product Master v0.4.0; Workbench Charter v1.1.0; System Architecture v0.4.0; Company Operating Model v1.4.3; Decision Register v1.14.5; Arena Offline Exchange Protocol v1.1.0; QF-GOV-002 remains in force under Development & Validation Governance §18.
+- Outdated Product Master lifecycle references were corrected to §7 (Product Lifecycle and Release Gates) and §8 (Product Modes and Operating Boundaries). Workbench Charter and other source section references were aligned to the inspected headings.
+- Roadmap source baseline refreshed to the exact pre-update HEAD/Tree, recursive inventory, current branch/PR state, QF-REPO-001 limitation and exact-SHA CI evidence.
+- The P0–P9 plan, critical path, steps 0–11, order, stated benefits, acceptance criteria and Gate definitions were compared before/after and are unchanged.
+
+### Continuity index and unchanged authority boundaries
+- Project Knowledge Index advanced to v3.7.0 and now points to Roadmap v0.1.1 plus its new baseline.
+- This Current Session Handoff advanced to v1.59.0.
+- QF-REPO-002 remains v0.1.0 / DRAFT / OWNER APPROVAL REQUIRED. The Roadmap remains DRAFT / OWNER REVIEW REQUIRED.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement remains UNVERIFIED.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No changes to `main`, repository settings, permissions, PR merge state, Arena, MT5, Broker or trading operations were authorized or performed.
+
+### Closeout integrity condition
+- Intended changed paths: `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md`, `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`, `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` only.
+- Advance `assistant/direct-development` from the exact expected HEAD `f3b6927f389d0cda6f26b1f9cd7d2c73b091896f` as a normal fast-forward with an expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks before reporting completion.

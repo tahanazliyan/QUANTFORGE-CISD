@@ -1,37 +1,41 @@
 # QUANTFORGE — نقشهٔ اجرایی بعدی و مسیر بلوغ محصول
 
 - Document ID: QF-NEXT-EXECUTION-ROADMAP-001
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: DRAFT / OWNER REVIEW REQUIRED
 - Date: 2026-11-28
+- Last updated: 2026-11-30
 - Project Owner: Taha
 - Technical Authority: Alice, CTO / Chief Architect
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md`
-- Upstream authorities: Product Master v0.3.0, Workbench Charter v1.0.0, System Architecture v0.3.1, Company Operating Model v1.4.2, Decision Register v1.14.4, QF-GOV-002, Arena Offline Exchange Protocol v1.1.0
-- Companion policy proposal: QF-REPO-002 — Repository Hygiene Standard
+- Upstream authorities: Product Master v0.4.0 (APPROVED BASELINE), Workbench Charter v1.1.0 (APPROVED PRODUCT / TECHNICAL DIRECTION; IMPLEMENTATION NOT STARTED), System Architecture v0.4.0 (TECHNICAL ARCHITECTURE BASELINE; NOT IMPLEMENTED AS A COMPLETE SYSTEM), Company Operating Model v1.4.3 (APPROVED BASELINE), Decision Register v1.14.5 (ACTIVE), Development & Validation Governance §18 / QF-GOV-002, Arena Offline Exchange Protocol v1.1.0 (APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED)
+- Companion policy proposal: QF-REPO-002 v0.1.0 — Repository Hygiene Standard (DRAFT / OWNER APPROVAL REQUIRED)
 
 > **وضعیت:** این نقشه، پیشنهاد ترتیب اجرای کارهای بعدی است. تا زمان تأیید مالک، برنامهٔ اجرایی مصوب یا مجوز شروع هیچ مأموریت جدیدی محسوب نمی‌شود.
 
 ---
 
-## 1. نقطهٔ شروع تأییدشده
+## 1. Current repository baseline — 2026-11-30
 
-آخرین baseline قبل از این پیشنهاد:
+این snapshot وضعیت زندهٔ مخزن در زمان بازبینی این نسخه را ثبت می‌کند. این بخش صرفاً baseline مقایسه است و به‌تنهایی هیچ مرحله، مأموریت، Release یا مجوز عملیاتی را فعال نمی‌کند.
 
 - Branch: `assistant/direct-development`
-- Source HEAD: `7c8e3770e1cc70c30f06e8b3b70451c323c46387`
-- Tree: `a941d33284a7651a8be48ff0ddb0c6a5b8effa40`; 175 entries / 155 blobs / 20 directories; `truncated=false`.
-- File inventory: 97 Markdown, 11 JSON, 31 Python, 11 PowerShell, 1 YAML, 1 SVG, 2 TXT and .gitignore.
-- QF-REPO-001: COMPLETE WITH OWNER-ACCEPTED LIMITATION.
-- Repository Quality CI at the baseline SHA: Push Run 46163270778 and existing PR #2 Run 46163274553 both SUCCESS; 97 Markdown, 17 local targets, 0 missing targets, 0 invalid anchors, 11 JSON valid, 19 unit tests passed. The external URL inventory is offline and does not prove reachability.
-- Three branches retained: `assistant/direct-development`, `main`, `arena/mission-1-foundation`. PR #1 and #2 remain OPEN; PR #31 is CLOSED / MERGED.
+- Source HEAD: `f3b6927f389d0cda6f26b1f9cd7d2c73b091896f`
+- Tree: `271ab3c2713b2dbc8f3f3369e05a223e650182b7`; 177 entries / 157 blobs / 20 directories / 3,315,162 bytes; `truncated=false`.
+- File inventory by type: 99 Markdown, 11 JSON, 31 Python, 11 PowerShell, 1 YAML, 1 SVG, 2 TXT and `.gitignore`.
+- `main`: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` (unchanged; owner-controlled release baseline).
+- Branches observed: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`.
+- PR #1: OPEN / UNMERGED (`arena/mission-1-foundation` → `main`). PR #2: OPEN / UNMERGED (`assistant/direct-development` → `main`). PR #31: CLOSED / MERGED into `assistant/direct-development`.
+- QF-REPO-001: COMPLETE WITH OWNER-ACCEPTED LIMITATION. Effective server-side Branch Protection / Rulesets enforcement remains UNVERIFIED; owner acceptance is not a technical PASS.
+- Repository Quality CI on this exact HEAD: Push Run #52 (ID `46436048794`) and existing PR #2 Run #53 (ID `46436063334`) both completed SUCCESS. Push job `141908192388`; PR job `141908241665`.
+- Push Run #52 checks: 99 Markdown files; 23 local Markdown/HTML targets; 0 missing targets; 0 invalid anchors; 0 raw HTML href/src targets; 11 JSON files valid; 19 repository-quality unit tests passed. Offline external-resource inventory counted 118 HTTP(S) targets and made no network requests; this does not establish external URL reachability.
+- QF-REPO-002 v0.1.0: DRAFT / OWNER APPROVAL REQUIRED.
+- This Next Execution Roadmap: v0.1.1; DRAFT / OWNER REVIEW REQUIRED. The version/reference and source-snapshot refresh does not change the proposed execution sequence or approve this Roadmap.
 - Workbench executable application and Arena ZIP importer: NOT IMPLEMENTED.
 - CISD Strategy Specification: DRAFT / NOT APPROVED.
-- MT5: READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
-- Effective server-side Branch Protection / Rulesets: UNVERIFIED; Owner has accepted the limitation, not technical enforcement.
-
-این snapshot مبنای مقایسه است؛ هر اجرای بعدی باید HEAD و Checkهای live را دوباره بخواند.
+- MT5: READ_ONLY; Demo: NOT AUTHORIZED; LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
+- Before any future execution, re-read the live branch HEAD, source docs, PRs and exact-SHA checks; this snapshot becomes historical after the next commit.
 
 ## 2. بخش اول — گام‌های اجرایی با توضیح و مزیت
 
@@ -202,15 +206,19 @@
 
 ## 6. منابع و اسناد بالادستی
 
-- Product Master Specification v0.3.0 — Product lifecycle §§12–13.
-- Workbench Product Charter v1.0.0 — capability boundaries and implementation order §6.
-- System Architecture v0.3.1 — Local-first Modular Monolith, ports-and-adapters and deterministic module boundaries.
-- Company Operating Model v1.4.2 — Workbench roadmap WB-0..WB-6 and secure Arena package exchange.
-- Development & Validation Governance — QF-GOV-002 direct integration.
-- QF-REPO-001 Acceptance Report and EV-09 owner disposition.
+- Product Master Specification v0.4.0 — APPROVED BASELINE؛ Product Lifecycle and Release Gates §7؛ Product Modes and Operating Boundaries §8.
+- Workbench Product Charter v1.1.0 — APPROVED PRODUCT / TECHNICAL DIRECTION؛ seven capability domains §2؛ product lifecycle and implementation status §6.
+- System Architecture v0.4.0 — TECHNICAL ARCHITECTURE BASELINE؛ Local-first Modular Monolith §3؛ product/Workbench capability mapping §5؛ module boundaries and dependency contracts §7؛ architecture delivery sequence §17.
+- Company Operating Model v1.4.3 — APPROVED BASELINE؛ Workbench delivery roadmap §6؛ QF-GOV-002 direct integration workflow §12؛ Workbench product and architecture direction §14.
+- Decision Register v1.14.5 — ACTIVE؛ canonical index of company, Workbench, Arena and architecture decisions.
+- Development & Validation Governance — ACTIVE; QF-GOV-002 direct-development rules and routine delivery in §18.
+- Arena Offline Workspace & Artifact Exchange Protocol v1.1.0 — APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED؛ end-to-end workflow §2؛ intake/archive security §§4–5؛ staging/promotion §6.
+- QF-REPO-001 Acceptance Report and EV-09 Owner Disposition — evidence for COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement remains UNVERIFIED.
+- QF-REPO-002 v0.1.0 — DRAFT / OWNER APPROVAL REQUIRED; supplementary repository-hygiene proposal, not an active policy.
 
 ## 7. تاریخچه
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-11-28 | ایجاد نخستین نسخهٔ دو بخشی: نقشهٔ اجرایی تشریحی و مسیر فنی فشرده/وابستگی‌محور. |
+| 0.1.1 | 2026-11-30 | همگام‌سازی نسخه و وضعیت اسناد بالادستی؛ جایگزینی Snapshot قدیمی با baseline زنده و شواهد exact-SHA؛ ترتیب مراحل، معیارهای پذیرش و Gateها بدون تغییر باقی ماندند. |
