@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — معماری مهندسی و نقشه‌راه توسعه شرکت
 
 - Document ID: QF-CISD-ARCH-ENG-001
-- Version: 1.0.3
+- Version: 1.0.4
 - Status: DECIDED ARCHITECTURE BASELINE / INCREMENTAL IMPLEMENTATION
 - Effective date: 2026-11-26
 - Development branch: assistant/direct-development
@@ -487,3 +487,18 @@ Arena delivery now uses Arena Workspace ZIP packages and the canonical Arena Off
 - No schema, resolver, hash recipe, canonicalization, signature suite, migration, executable code or local test was changed or run. No PROJECT_PROGRESS_MODEL or VALIDATED Gate is advanced.
 
 **Next:** Stage 2 / Step 2.4 — Scope applicability. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED. Contract Freeze and implementation remain blocked by their own gates.
+
+
+## 19. Stage 2 / Step 2.4 — Calendar scope applicability design checkpoint
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE.
+
+- Calendar Proposal v0.3.0 §16 inventories existing RegistryScope, Calendar body and Dataset CoverageScope surfaces.
+- Candidate matching separates source feed, venue/market, canonical instrument or effective-dated class membership, timeframe, Calendar timezone context, artifact effective interval and point-in-time knowledge.
+- Exact Calendar family/ID/version/hash resolution precedes scope matching. Zero or multiple eligible matches, missing required dimensions, conflicts, effective gaps or overlaps are blocked at the affected scope.
+- Current schema does not define `market_id`; opaque `domain` is not reinterpreted as Market. Single/plural feed and venue forms, instrument-ID/class combinations and absent `effective_to` remain unresolved.
+- ISO 10383 MIC and ISO 10962 CFI were reviewed as non-adopted references. No MIC/CFI field, venue mapping, source feed, broker or instrument class authority was selected.
+- Timezone remains an immutable Calendar interpretation context; Steps 2.5–2.9 own local-time grammar, tzdb/DST and deterministic UTC derivation.
+- AUTH-OPEN-01..12 remain open where recorded. No schema, resolver, identity mapping, hash recipe, migration, executable code, local test or PROJECT_PROGRESS_MODEL Gate changed.
+
+**Next:** Stage 2 / Step 2.5 — Local-time grammar. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED. Contract Freeze and implementation remain blocked by their own gates.

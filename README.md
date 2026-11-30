@@ -168,7 +168,7 @@ This is the verified source checkpoint immediately before the final documentatio
 - Push Run #54 (`46438244190`) and existing PR #2 Run #55 (`46438259464`) both completed SUCCESS on exact HEAD `086cf315...`.
 - QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION. Branch summaries report `protected=false`; detailed branch-protection access returned 403 and the Rulesets endpoint returned 403 because GitHub Pro or public visibility is required. Effective server-side enforcement remains UNVERIFIED.
 - P0-B synchronization is COMPLETE WITH DOCUMENTED FOLLOW-UP for its defined scope. The Roadmap reference/baseline follow-up is now resolved; QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED and Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
-- Active CISD technical work remains Authority & Calendar Closure: Stage 1 is REVIEWED / EXIT BLOCKED; Stage 2 is IN_PROGRESS; Step 2.3 lifecycle design is COMPLETE AS REVIEW ONLY / PROPOSED / NON-NORMATIVE; next is Step 2.4 Scope Applicability.
+- Active CISD technical work remains Authority & Calendar Closure: Stage 1 is REVIEWED / EXIT BLOCKED; Stage 2 is IN_PROGRESS; Steps 2.3 Lifecycle and 2.4 Scope Applicability are COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE; next is Step 2.5 Local-Time Grammar.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
 This checkpoint records the exact pre-closeout source state. The documentation-only commit that updates this checkpoint is discoverable as the next child commit on `assistant/direct-development`; always re-read the branch ref before a subsequent write.
@@ -181,3 +181,12 @@ This checkpoint records the exact pre-closeout source state. The documentation-o
 - No JSON Schema, Resolver, hash recipe, canonicalization, migration code or executable implementation was changed. No local validation or engineering Gate was advanced.
 - AUTH-OPEN-01..12 remain OPEN where recorded; revocation-source/key-compromise policy and cross-issuer/cardinality policy remain unresolved.
 - Next technical design action: Stage 2 / Step 2.4 — Scope Applicability. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation are not authorized.
+
+
+## CISD design checkpoint — Authority & Calendar Closure Step 2.4 (2026-11-30)
+
+- Step 2.4 — Calendar scope applicability and exact matching: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Calendar Closure Proposal v0.3.0 §16 and checklist §16 record candidate exact matching for feed, venue/market, instrument/class and timeframe, separate effective-time and knowledge-time checks, and explicit handling of missing/ambiguous scope.
+- The current schema does not expose a distinct `market_id`; `domain` remains opaque. Source-feed/venue singular/plural forms, instrument-ID/class semantics and absent `effective_to` remain open. ISO 10383 MIC and ISO 10962 CFI are research references only; no identifier adoption was made.
+- No Schema, Resolver, hash recipe, identity mapping, migration code or executable implementation was changed. No local validation or engineering Gate was advanced.
+- Next technical design action: Stage 2 / Step 2.5 — Local-Time Grammar. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.

@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.61.0
+- Version: 1.62.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–62 are dated historical checkpoints. Section 63 is the latest fully read-back source checkpoint before the Step 2.3 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–63 are dated historical checkpoints. Section 64 is the latest fully read-back source checkpoint before the Step 2.4 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2089,6 +2089,59 @@ Canonical tracker: `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECK
 - No changes to main, PR merge state, repository settings, Arena runtime, Windows host, MT5, Broker or trading operations were performed by this design step.
 
 ### Intended Step 2.3 documentation scope
+
+Existing paths only:
+- `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`
+- `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`
+- `README.md`
+- Project Knowledge Index
+- File Catalog & System Map
+- Current Session Handoff
+
+Use one normal fast-forward commit on `assistant/direct-development` with expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks. The Handoff's own commit remains discoverable from the live branch ref/history and is not self-referenced.
+
+
+## 64. 2026-11-30 — Step 2.4 scope-applicability design review and next package
+
+### Exact source checkpoint before this design-documentation commit
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Source HEAD: `06524fae6b49b2bf654ca3347be0b60945ee6ad7`; Tree: `fe0b748686f17dd036828a268a1ecf1f7ff9abfa`.
+- Recursive Tree: 177 entries / 157 blobs / 20 directories / 3,359,785 blob bytes; `truncated=false`.
+- Push Run `46446325139` and existing PR #2 Run `46446335547` both completed SUCCESS on exact source SHA `06524fae...`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and #2 remain OPEN / UNMERGED. No settings, permissions, PR merge state or owner-reserved ref was changed.
+
+### Step 2.4 design disposition
+
+- Calendar Closure Proposal v0.3.0 §16: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Canonical checklist v1.2.0 §16: design review marked complete; no normative approval or implementation authorization.
+- CISD Engineering Architecture & Roadmap v1.0.4 §19: design checkpoint recorded.
+- The candidate scope model resolves exact Calendar family/ID/version/hash first; compares required feed, venue/market, instrument/class and timeframe dimensions; checks Calendar-body schedule; then evaluates effective interval and point-in-time knowledge separately.
+- Missing required scope dimensions are unknown, not wildcards. No display-symbol matching, implicit alias normalization, latest-version-wins or host-timezone inference.
+- Schema gap: RegistryScope has no explicit `market_id`; `domain` is opaque. Source-feed/venue singular/plural combinations, instrument-ID/class relation and absent `effective_to` future-applicability semantics remain unresolved.
+- ISO 10383 MIC and ISO 10962 CFI were reviewed as non-adopted references. No MIC/CFI mapping, source feed, broker, venue, instrument class authority or schema property was selected.
+
+### Remaining Stage 2 and Authority blockers
+
+- Stage 1 — Authority Evidence & Provenance remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain OPEN.
+- Stage 2 remains IN_PROGRESS. Steps 2.1–2.4 are complete as PROPOSED / NON-NORMATIVE design reviews only.
+- **Next action: Stage 2 / Step 2.5 — Local-Time Grammar**: date-aware endpoints, precision and representation.
+- Steps 2.6–2.12 remain open. Stages 3–6 remain NOT_STARTED.
+- Contract Freeze, Schema/Resolver implementation, migration and local validation are not authorized by Step 2.4.
+- No validation percentage or PROJECT_PROGRESS_MODEL Gate is advanced.
+
+### Product and owner boundaries
+
+- QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED.
+- Next Execution Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED; strategy freeze remains an explicit Taha approval gate.
+- Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED.
+- MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No changes to main, PR merge state, repository settings, Arena runtime, Windows host, MT5, Broker or trading operations were performed by this design step.
+
+### Intended Step 2.4 documentation scope
 
 Existing paths only:
 - `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`

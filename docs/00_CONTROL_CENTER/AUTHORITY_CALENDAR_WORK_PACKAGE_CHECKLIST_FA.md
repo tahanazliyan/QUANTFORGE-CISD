@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Authority & Calendar Closure Work-Package Checklist
 
 - Document ID: QF-CISD-WP-AUTH-CALENDAR-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: ACTIVE EXECUTION CHECKLIST
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -48,7 +48,7 @@
 - [x] **2.1 Existing path semantics:** سه مسیر به‌صورت مستقل inventory و از نظر claim granularity، مسئولیت producer/consumer، عدم‌هم‌ارزی، orphan/missing/conflict، audit trace و vector families تحلیل شدند؛ فقط PROPOSED / NON-NORMATIVE.
 - [x] **2.2 Evidence binding:** اتصال معنایی مدرک به Calendar artifact/version/hash، closure ID/type و interval دقیق در §14 بررسی شد؛ PROPOSED / NON-NORMATIVE.
 - [x] **2.3 Closure lifecycle:** تفکیک revision/correction، cancellation، withdrawal، revocation و temporary hold در §15 بررسی شد؛ PROPOSED / NON-NORMATIVE.
-- [ ] **2.4 Scope applicability:** market/venue/feed/instrument/timezone scope بر اساس نیاز مستند تعریف شود.
+- [x] **2.4 Scope applicability:** تطبیق دقیق feed/venue/market/instrument/class/timeframe و جداسازی effective-time و knowledge-time در Calendar Proposal §16 به‌صورت PROPOSED / NON-NORMATIVE بررسی شد.
 - [ ] **2.5 Local-time grammar:** گرامر date-aware، precision و representation endpointها تعریف شود.
 - [ ] **2.6 Timezone binding:** timezone همان Calendar و نسخه tzdb pin شود.
 - [ ] **2.7 DST fold/gap:** رفتار زمان ambiguous و nonexistent صریح شود.
@@ -125,13 +125,13 @@
 
 - Stage 0 — Baseline and document control: COMPLETE.
 - Stage 1 — Authority proposal: REVIEWED / EXIT BLOCKED (Steps 1.1–1.10 design/review complete as PROPOSED / NON-NORMATIVE; 12 blocking decisions remain OPEN).
-- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.3 design review complete as PROPOSED / NON-NORMATIVE; Step 2.4 onward remains open; no implementation).
+- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.4 design review complete as PROPOSED / NON-NORMATIVE; Step 2.5 onward remains open; no implementation).
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** Stage 2 / Step 2.4 — Scope applicability for market/venue/feed/instrument/timezone. Continue design-only; do not start Schema/Resolver implementation. AUTH-OPEN-01..12 remain open for the later contract-freeze gate.
+**Next action:** Stage 2 / Step 2.5 — Local-time grammar: date-aware endpoints, precision and representation. Continue design-only; no Schema/Resolver implementation. AUTH-OPEN-01..12 remain open for the later contract-freeze gate.
 
 ## 11. Step 1.9 — Failure Model checkpoint
 
@@ -225,3 +225,26 @@ Step 1.10 is complete as review only. Stage 1 is REVIEWED but not contract-froze
 **Step 2.3 conclusion:** lifecycle semantics are proposed at the design boundary only. An evidence correction is not a claim cancellation; a claim cancellation is not issuer withdrawal; and none of these is equivalent to authority revocation. No project validation Gate or progress percentage advances from this design work.
 
 **Next:** Stage 2 / Step 2.4 — Scope applicability.
+
+
+## 16. Step 2.4 — Calendar scope applicability and exact matching
+
+**Disposition:** [x] Design review complete — `PROPOSED / NON-NORMATIVE`.
+**Not performed:** Schema edits, new identifiers/fields, Resolver changes, provider selection, effective-range precedence implementation, migration code or local tests.
+
+- [x] Inventory existing `RegistryScope`, Calendar body, `CoverageScope` and Instrument Specification structures.
+- [x] Separate applicability identity, artifact effective interval and point-in-time knowledge/availability.
+- [x] Define candidate exact-match behavior for feed, venue/market, instrument/class and timeframe.
+- [x] Preserve timezone as Calendar interpretation context; prohibit host timezone inference.
+- [x] Record missing Market dimension, opaque `domain`, single/plural scope ambiguity and unresolved class-membership mapping as explicit gaps.
+- [x] Define candidate gap/overlap/ambiguity handling and local failure propagation.
+- [x] Review ISO 10383 MIC and ISO 10962 CFI as comparison references only; no identifier adoption.
+- [x] Record Stage 3 exact-match, mismatch, class-membership, version-range, cutoff and host-timezone vector families.
+- [ ] Market/domain/venue identifier contract and any schema extension — NOT AUTHORIZED.
+- [ ] RegistryScope single/plural and instrument-ID/class combination semantics — NOT FROZEN.
+- [ ] Calendar absent-`effective_to` future-applicability semantics — OPEN.
+- [ ] Contract Freeze, Schema/Resolver implementation and local validation — NOT AUTHORIZED / NOT RUN.
+
+**Step 2.4 conclusion:** scope is not a display-symbol filter. An exact Calendar reference must match every required, resolvable applicability dimension and effective-time segment, with knowledge-time assessed independently. Missing dimensions are unknown, not implicit wildcards.
+
+**Next:** Stage 2 / Step 2.5 — Local-time grammar.

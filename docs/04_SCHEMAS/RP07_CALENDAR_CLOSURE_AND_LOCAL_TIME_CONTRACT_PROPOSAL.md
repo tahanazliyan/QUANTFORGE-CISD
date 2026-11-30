@@ -1,11 +1,12 @@
 # RP-07 Calendar Closure & Local-Time Contract Proposal
 
 - Document ID: QF-RP07-CALENDAR-CLOSURE-PROPOSAL-001
-- Version: 0.2.0
+- Version: 0.3.0
 - Status: PROPOSED / NON-NORMATIVE
 - Active branch: `assistant/direct-development`
 - Initial design checkpoint: Stage 2 / Step 2.1 — Existing Calendar closure path semantics
-- Latest design checkpoint: Stage 2 / Step 2.3 — Closure evidence lifecycle (PROPOSED / NON-NORMATIVE)
+- Latest design checkpoint: Stage 2 / Step 2.4 — Scope applicability (PROPOSED / NON-NORMATIVE)
+- Previous checkpoint: Step 2.3 — Closure evidence lifecycle (PROPOSED / NON-NORMATIVE)
 - Updated: 2026-11-30
 - Scope: design and source-contract analysis only; no schema or implementation authority
 
@@ -543,3 +544,150 @@ The two cited W3C documents are Recommendations dated 15 May 2025. RFC 5545 is a
 Step 2.3 is complete as a design review only. It separates evidence-object revision, closure-claim cancellation/withdrawal and authority revocation; defines append-only lineage and point-in-time constraints; and records coverage/replay consequences and adversarial test families.
 
 **Next:** Stage 2 / Step 2.4 — Scope applicability. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Contract Freeze, Schema/Resolver implementation and validation remain NOT AUTHORIZED.
+
+
+## 16. Step 2.4 — Calendar scope applicability and exact matching
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE. This section defines candidate scope semantics and review criteria. It does not amend JSON Schema, define new fields or identifiers, select a provider, approve an external identifier scheme, or authorize Resolver implementation.
+
+### 16.1 Existing contract surfaces
+
+The current schema and companion contracts expose these separate surfaces:
+
+| Surface | Existing representation | Meaning / limitation |
+|---|---|---|
+| Registry artifact envelope | `RegistryArtifactBase.scope`, `effective_from`, optional `effective_to` | Immutable artifact applicability and market-time effectiveness; hash includes scope/effective interval |
+| RegistryScope | Optional `source_feed_id`, `source_feed_ids[]`, `venue`, `venue_ids[]`, `instrument_ids[]`, `instrument_classes[]`, `timeframes[]`, and `domain` | Opaque identifiers; schema requires at least one property but does not define all combination/matching semantics |
+| Calendar body | `calendar_family=MARKET_SESSION`, required `CalendarTimezone`, session windows, `timeframe_schedules[]`, scheduled closures and exceptional-evidence references | Calendar's actual schedule and time-interpretation context |
+| Dataset CoverageScope | Exactly one `source_feed_id`, `instrument_id`, `timeframe`, market-time start/end, `[start,end)`, Calendar reference(s), Instrument Specification reference(s), generator version and Ledger reference | Exact requested source-data partition; not a broad selector |
+| Instrument Specification | Immutable instrument ID/version and exact tick specification in the current body | Supports exact instrument/specification resolution; no general class-membership resolver is established by this structure |
+
+**Observed schema gap:** `RegistryScope` has no explicit `market_id` property. It has an opaque `domain` identifier, but no approved contract defines `domain` as a market, market segment, asset class or trading session. Do not reinterpret it as a market identity. If a consumer requires a distinct market dimension that cannot be established through an approved mapping, the affected applicability result remains UNRESOLVED / BLOCKED; do not add an assumed field in this design step.
+
+### 16.2 Separate scope, effectiveness and knowledge
+
+A Calendar selection must pass three independent tests:
+
+1. **Applicability scope:** does the exact immutable Calendar artifact cover the requested feed, venue/market, instrument or approved instrument class, and timeframe?
+2. **Effective interval:** was that Calendar version effective for the complete market-time interval being evaluated?
+3. **Knowledge / availability:** was the exact artifact and required provenance available by the consumer's evaluation cutoff?
+
+Passing one test cannot substitute for another. In particular, an artifact published after an AS-KNOWN cutoff cannot be used merely because its `effective_from` claims an earlier market-time date. A correct Calendar timezone also does not prove that the Calendar is applicable to the requested feed or instrument.
+
+### 16.3 Candidate exact-match model
+
+The consumer starts from one exact `CoverageScope`; it does not ask for "any calendar for this symbol". Candidate resolution order:
+
+1. Resolve each supplied Calendar reference by exact family/type, artifact ID, version and content hash. No display name, mutable alias, latest-version lookup or inferred version fallback.
+2. Resolve the declared scope of that immutable artifact. Preserve the distinction between source feed, venue/market, canonical instrument/class, timeframe and timezone context.
+3. Compare every dimension required by the consumer against an explicit, resolvable Calendar applicability declaration. A missing required dimension is **UNDECLARED / UNKNOWN**, not a wildcard.
+4. Verify that the Calendar body actually contains the requested `CalendarBarSchedule` / timeframe schedule. If `RegistryScope.timeframes[]` is present, the requested timeframe must also be in that explicit restriction.
+5. Verify the artifact's effective interval over the entire requested market-time segment, then independently verify point-in-time availability/authority at the evaluation cutoff.
+6. Accept only one unambiguous exact match per required time segment. Zero candidates, multiple candidates or a contradictory candidate set blocks the affected scope.
+
+This is a candidate semantic algorithm only. Final matching rules and reason-code vocabulary remain subject to contract review and Stage 3 vectors.
+
+### 16.4 Dimension-specific treatment
+
+**A. Source feed**
+
+- Compare the requested `CoverageScope.source_feed_id` with the exact source-feed identity declared for the Calendar.
+- `source_feed_id` and `source_feed_ids[]` are distinct schema forms. If both are populated, their union/intersection semantics are not defined by the schema; do not silently combine them. An inconsistent or ambiguous combination is blocked until a contract defines it.
+- A source feed is not a venue, market, broker account or display symbol. One venue can have multiple feeds with different schedules; one feed may report multiple venues. These identities must not be conflated.
+- A Calendar that does not establish a required feed relationship cannot be generalized to that feed.
+
+**B. Venue and market**
+
+- `venue` and `venue_ids[]` are opaque identifier forms in the current schema. Match only through a canonical, source-supported identity mapping; display names, broker labels and symbol suffixes are not proof.
+- `venue` and `venue_ids[]` must not be silently treated as a union or intersection when both are populated. Conflicting or ambiguous declarations block the affected match.
+- No separate `market_id` exists in the current `RegistryScope`. The opaque `domain` field is not a substitute unless a future owner-approved contract defines its vocabulary and semantics.
+- Where the consumer needs both a market and a venue distinction, preserve them as separate semantic claims. A venue identifier alone must not be assumed to prove the broader market domain.
+
+**C. Instrument and instrument class**
+
+- Prefer exact canonical `instrument_id` matching; never infer identity from `display_symbol`, a broker alias, chart label or similar-looking ticker.
+- `instrument_classes[]` can only establish applicability when membership of the exact canonical instrument in the declared class is supported by an immutable, versioned and effective-dated classification/mapping record available at the relevant cutoff.
+- The current schema does not define a general instrument-class membership resolver. A class label alone cannot prove that a particular symbol belongs to that class.
+- If both `instrument_ids[]` and `instrument_classes[]` are populated, their intended union/intersection semantics are not defined. Do not infer either; treat the combination as ambiguous until explicitly contracted.
+- Instrument identity and Instrument Specification applicability remain distinct: resolving the same instrument ID does not by itself prove the exact historical specification version.
+
+**D. Timeframe**
+
+- The requested `CoverageScope.timeframe` is exactly one timeframe.
+- It must match an explicit Calendar body `timeframe_schedules[]` entry. If the RegistryScope also declares `timeframes[]`, the requested value must be included there as well.
+- A missing RegistryScope timeframe list does not create an unrestricted timeframe wildcard; the Calendar body's actual schedule remains a required limit.
+- Multiple requested timeframes remain separate exact CoverageScope records, consistent with the Dataset Manifest contract. Do not compress them into one broad timeframe label.
+
+**E. Timezone and time interpretation**
+
+- The Calendar's `CalendarTimezone` is an interpretation context, not a preference to be matched against the PC, broker UI or operator's local timezone.
+- Preserve the exact IANA timezone, pinned tzdb release/artifact hash, resolver ID/version, ambiguous-time rule and nonexistent-time rule carried by the Calendar.
+- The applicable Calendar chooses the market-time basis; the host operating-system timezone must never select or override it.
+- Step 2.4 checks that the applicable Calendar supplies one exact timezone context. The detailed tzdb binding, DST fold/gap behavior and deterministic local-to-UTC projection remain Steps 2.5–2.9.
+
+### 16.5 Effective intervals and Calendar version selection
+
+- The Registry artifact envelope requires `effective_from`; `effective_to` is optional. The existing Registry Artifact contract states that an absent upper bound means **no declared end**, not infinite truth.
+- A requested finite coverage interval must not be treated as covered merely because it intersects an artifact's effective interval. The whole segment must be covered under the future family-specific interval rule.
+- When a requested interval crosses a Calendar version boundary, partition it into non-overlapping time segments and resolve the exact applicable immutable artifact for each segment. No single Calendar version is assumed to govern the entire period.
+- A gap between effective versions blocks the uncovered segment. Overlapping effective intervals for the same exact applicability scope are a conflict unless a separately approved family-specific precedence contract permits them.
+- No implicit latest-version-wins, nearest-date, current-version or local-machine fallback is allowed.
+- The exact semantics for an absent `effective_to` when a consumer requests future market time remain an explicit open decision. Do not convert an omitted value to an unbounded interval in code or tests by assumption.
+- Effective market-time validity and point-in-time availability remain separate: a Calendar can claim historical effectiveness yet still be unknown or unavailable at an earlier evaluation cutoff.
+
+### 16.6 Conservative failure and scope isolation
+
+Candidate outcomes (not approved reason-code enums):
+
+- **UNDECLARED:** a required applicability dimension is absent.
+- **UNRESOLVED:** an identifier or class membership cannot be resolved uniquely.
+- **MISMATCH:** an explicit feed, venue/market, instrument or timeframe conflicts with the request.
+- **AMBIGUOUS:** two scope forms or multiple artifacts produce more than one plausible match.
+- **EFFECTIVE_GAP / EFFECTIVE_OVERLAP:** the required market-time interval is not covered uniquely.
+- **NOT_KNOWN_AT_CUTOFF:** required artifact/provenance was not available by the evaluation cutoff.
+
+A failure is local to the exact affected scope/segment and its true dependency descendants. It must not globally invalidate unrelated feeds, instruments, timeframes or Calendar versions. It also must not be converted into a scheduled closure, a valid empty market or source-data completeness.
+
+### 16.7 External identifier research — comparison only
+
+| Source | Current published scope | Potential relevance | QUANTFORGE disposition |
+|---|---|---|---|
+| [ISO 10383:2012 — Market Identifier Codes](https://www.iso.org/standard/61067.html) and [current MIC publication service](https://www.iso20022.org/market-identifier-codes) | Identifies exchanges, trading platforms, regulated/non-regulated markets and trade-reporting facilities. As checked 2026-11-30, the MIC list published 09 Nov 2026 became effective 23 Nov 2026; next publication is scheduled for 14 Dec 2026. | Possible canonical venue/market-place identifier where the source/venue has a valid MIC and the correct operating/segment relationship is known. | Not adopted. MIC is not a source-feed ID, broker account ID or universal identifier for every OTC/CFD schedule. Any future use must pin the exact MIC dataset/release and its effective period. |
+| [ISO 10962:2021 — CFI](https://www.iso.org/standard/81140.html) | International classification structure for financial instruments; ISO lists Edition 5 as current and confirmed on 14 Oct 2026. | Possible external classification vocabulary relevant to a future instrument-class membership record. | Not adopted. A CFI class code is not a unique instrument ID and does not prove that a broker symbol belongs to a class at a particular time. Effective-dated membership evidence remains required. |
+
+The research does not authorize an identifier migration or schema change. Current QUANTFORGE identifiers remain typed, family-specific opaque `Identifier` values until an explicit mapping/identity contract is approved.
+
+### 16.8 Proposed Stage 3 vectors
+
+- Exact Calendar/feed/venue/instrument/timeframe match.
+- Same display symbol but different canonical instrument IDs.
+- Same instrument on two feeds with different Calendar applicability.
+- Wrong or missing source-feed identity.
+- Venue mismatch; valid MIC versus non-MIC broker/feed identifier.
+- Instrument exact-ID match; class-only match with valid effective-dated membership; missing or expired membership; ambiguous exact-ID plus class declaration.
+- Requested timeframe present in Calendar body but outside explicit RegistryScope timeframe restriction, and vice versa.
+- Opaque `domain` is not accepted as a substitute for an unrepresented market dimension.
+- Single and plural source-feed/venue representations agree, conflict or are simultaneously populated without a defined combination rule.
+- Requested range wholly within one Calendar version; range crossing a version boundary; effective gap; overlapping versions.
+- Missing `effective_to` with bounded historical request and future-dated request.
+- Calendar effective before market time but published/available after the evaluation cutoff.
+- Same inputs resolved on different host timezones produce the same selected Calendar identity; host timezone is not an applicability dimension.
+- Multiple matching Calendar artifacts, no matching artifact and contradictory scope records all produce deterministic blocked/ambiguous results.
+
+No tests were run in Step 2.4; these are candidate vector families for Stage 3 only.
+
+### 16.9 Non-decisions and dependencies
+
+- No `market_id`, MIC field, CFI field, class-membership schema or RegistryScope property is added or approved.
+- No semantics are frozen for `domain`, single/plural scope-field combinations, instrument-ID/class union/intersection or absent `effective_to`.
+- No venue, market-data provider, broker, feed, instrument-class authority or Calendar publisher is selected.
+- No identifier normalization, alias resolution, case folding, fuzzy matching or wildcard policy is approved.
+- Timezone/tzdb binding and local-time/DST/UTC derivation remain Steps 2.5–2.9.
+- Point-in-time authority/availability continues to depend on the separate Authority Evidence and RP-06 contracts; AUTH-OPEN-08..12 are not closed by this step.
+- No Schema, Resolver, hash recipe, canonicalization, migration code, validator, runtime or trading code was changed.
+
+### 16.10 Step 2.4 disposition
+
+Step 2.4 is complete as a design review only. It defines a candidate exact-scope matching model, separates feed/venue/market/instrument/class/timeframe/timezone and distinguishes applicability, effective interval and knowledge time. It records unresolved identity/schema gaps instead of inferring wildcards or broadening a Calendar's authority.
+
+**Next:** Stage 2 / Step 2.5 — Local-time grammar. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Contract Freeze, Schema/Resolver implementation and validation remain NOT AUTHORIZED.

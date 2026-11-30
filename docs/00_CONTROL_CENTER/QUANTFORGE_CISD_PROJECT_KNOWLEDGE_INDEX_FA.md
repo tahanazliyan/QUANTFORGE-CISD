@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.9.0
+- Version: 4.0.0
 - Status: ACTIVE
 - Updated: 2026-11-30
 - Branch: `assistant/direct-development`
@@ -472,9 +472,9 @@ Continue QF-REPO-001's remaining semantic/version/provenance and external-refere
 - Exact-SHA Repository Quality: Push Run #54 and existing PR #2 Run #55 both completed SUCCESS on `086cf315...`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED.
 - P0-A is CLOSED. P0-B is COMPLETE WITH DOCUMENTED FOLLOW-UP; its defined README/Index/Catalog/Handoff synchronization is complete and the Roadmap v0.1.1 source-reference refresh is complete.
 - Product Master v0.4.0, Workbench Charter v1.1.0, System Architecture v0.4.0, Company Operating Model v1.4.3 and Decision Register v1.14.5 remain the current upstream baselines.
-- This Knowledge Index is v3.9.0; File Catalog is v0.25.0; Current Session Handoff is v1.61.0; Roadmap is v0.1.1 / DRAFT / OWNER REVIEW REQUIRED; QF-REPO-002 is v0.1.0 / DRAFT / OWNER APPROVAL REQUIRED.
-- **Latest CISD design disposition:** Stage 2 / Step 2.3 — closure-evidence lifecycle, correction, cancellation and revocation semantics — COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE; see Calendar Closure Proposal v0.2.0 §15 and the canonical checklist §15.
-- **Next active CISD design action:** `AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`, Stage 2 / Step 2.4 — Scope Applicability. Design only; no Schema, Resolver, hash recipe or code implementation is authorized by this step.
+- This Knowledge Index is v4.0.0; File Catalog is v0.26.0; Current Session Handoff is v1.62.0; Roadmap is v0.1.1 / DRAFT / OWNER REVIEW REQUIRED; QF-REPO-002 is v0.1.0 / DRAFT / OWNER APPROVAL REQUIRED.
+- **Latest CISD design dispositions:** Stage 2 / Step 2.3 — Closure Evidence Lifecycle and Step 2.4 — Scope Applicability — COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE; see Calendar Closure Proposal v0.3.0 §§15–16 and canonical checklist §§15–16.
+- **Next active CISD design action:** `AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`, Stage 2 / Step 2.5 — Local-Time Grammar. Design only; no Schema, Resolver, hash recipe or code implementation is authorized by this step.
 - Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN; Stage 2 remains IN_PROGRESS; Stages 3–6 remain NOT_STARTED.
 - Workbench/Arena ZIP importer are NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - Effective GitHub Branch Protection / Rulesets enforcement remains UNVERIFIED under the current API access limitations.
@@ -490,4 +490,16 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Step 2.3 is COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE. The design separates evidence-object lifecycle, closure-claim lifecycle, authority/trust status and consumer assessment; preserves append-only lineage and point-in-time semantics; and defines proposed Coverage Ledger/replay impacts.
 - External references reviewed: RFC 5545; W3C Verifiable Credentials Data Model v2.0; W3C Bitstring Status List v1.0; RFC 3161. These are comparison sources only; no external status, identity, signature or timestamp scheme is adopted.
 - AUTH-OPEN-08..12 remain open where applicable. No Schema, Resolver, hash recipe, canonicalization, migration, executable code, local test or project progress Gate was changed.
-- Next: Stage 2 / Step 2.4 — Scope Applicability. Stage 2 remains IN_PROGRESS; Stages 3–6 remain NOT_STARTED.
+- Next: Stage 2 / Step 2.5 — Local-Time Grammar. Stage 2 remains IN_PROGRESS; Stages 3–6 remain NOT_STARTED.
+
+
+## 14. Stage 2 / Step 2.4 disposition — 2026-11-30
+
+- Canonical design: `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`, v0.3.0 §16.
+- Canonical checklist: `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`, v1.2.0 §§4, 10 and 16.
+- CISD engineering roadmap: v1.0.4 §19.
+- Step 2.4 is COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE. It separates applicability scope, artifact effective interval and knowledge/availability; defines candidate exact matching; and records unresolved schema/identity gaps.
+- Existing RegistryScope has optional feed/venue/instrument/class/timeframe/domain fields, but the schema does not define a distinct `market_id`; `domain` is not assigned Market semantics. Single/plural forms and instrument-ID/class combinations remain unresolved.
+- ISO 10383 MIC and ISO 10962 CFI are comparison references only; no MIC/CFI adoption, identifier migration, provider/venue selection or schema change.
+- AUTH-OPEN-01..12 remain open where recorded. No Schema, Resolver, hash recipe, migration, executable code, local tests or project progress Gate changed.
+- Next: Stage 2 / Step 2.5 — Local-Time Grammar. Stage 2 remains IN_PROGRESS; Stages 3–6 remain NOT_STARTED.
