@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.2.0
+- Version: 4.3.0
 - Status: ACTIVE
 - Updated: 2026-11-30
 - Branch: `assistant/direct-development`
@@ -414,7 +414,7 @@ The current repository integration branch is assistant/direct-development. The r
 
 ## 9. Current continuation rule — QF-GOV-002
 
-Continue QF-REPO-001's remaining semantic/version/provenance and external-reference acceptance audits directly on `assistant/direct-development`; do not create a routine task branch or PR. Refresh the live HEAD and inspect the exact-SHA repository-quality Check after each integration commit. Define the first Workbench implementation mission only after the remaining QF-REPO-001 acceptance gates are resolved or explicitly owner-dispositioned. QF-GOV-002 is the canonical routine-delivery rule in Development & Validation Governance §18. Do not start Workbench implementation, Arena mission execution, MT5 write access, Demo or LIVE solely because architecture documents are approved.
+QF-REPO-001 is COMPLETE WITH OWNER-ACCEPTED LIMITATION. AC-010 does not prove effective server-side Branch Protection / Rulesets enforcement; that state remains UNVERIFIED. Its active compensating controls remain QF-GOV-002 and exact-SHA repository-quality validation. On 2026-11-30 Taha explicitly approved QF-WB-6, so Workbench Stage 1 planning and bounded Mission design may proceed. Arena receives ZIP-only missions with no Canonical write/approval/merge authority. Re-read the live HEAD and inspect exact-SHA CI before every integration. No change to `main`, repository security settings or permissions is implied. Demo and LIVE remain separately owner-gated.
 
 ## 16. Repository Hygiene و نقشهٔ اجرای بعدی
 
@@ -527,3 +527,16 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Python zoneinfo may use system data or a first-party tzdata fallback; Windows lacks a standard IANA data path. These facts support explicit data pinning and fail-closed loading, but do not select a runtime.
 - The schema has no resolver executable/build digest; exact resolver build identity remains a future assessment/run-evidence requirement. No Schema, Resolver, tzdb package, host setting, hash recipe or executable implementation was changed.
 - Next: Stage 2 / Step 2.7 — DST Fold/Gap Semantics. Stage 2 remains IN_PROGRESS; Stages 3–6 remain NOT_STARTED.
+
+
+## 17. QF-WB-6 — Workbench six-stage build program — 2026-11-30
+
+- Canonical plan: [QUANTFORGE Workbench Six-Stage Build Plan](QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md), Document ID QF-WB-6-001, v1.0.0.
+- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; IMPLEMENTATION NOT STARTED.
+- Taha approved the six-stage program on 2026-11-30. This is an execution-plan approval, not evidence that any Workbench component has been built or validated.
+- The six stages build one evolving Local-first Modular Monolith: Foundation Shell; Engineering & Arena Exchange; Product Warehouse; Quantitative Data Platform; Strategy & Research Studio; MT5 Operations & Product Readiness.
+- Every Mission must deliver a real runnable application increment, UI demonstration, exact Source SHA, test evidence and known limitations. Fixture data must be marked `DEMO / FIXTURE DATA`.
+- Stage 1 is READY TO START. The first bounded Mission is WB1-M01: Bootstrap, Main Window and Navigation. Detailed Mission contract is the next execution artifact; Arena execution itself remains a ZIP-only handoff.
+- The existing Next Execution Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED and is not replaced by QF-WB-6.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement is UNVERIFIED. QF-GOV-002 remains mandatory.
+- Workbench application and Arena ZIP importer remain NOT IMPLEMENTED. No Runtime Test, UI Test or Stage Gate is claimed by this plan approval.

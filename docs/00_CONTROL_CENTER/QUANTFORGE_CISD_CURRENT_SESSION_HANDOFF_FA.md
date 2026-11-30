@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.64.0
+- Version: 1.65.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is the latest fully read-back source checkpoint before the Step 2.6 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is a historical CISD checkpoint. Section 67 records the QF-WB-6 approval and the pre-change baseline; the live branch SHA must be re-read before later writes. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2279,3 +2279,41 @@ Existing paths only:
 - Current Session Handoff
 
 Use one normal fast-forward commit on `assistant/direct-development` with expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks. The Handoff's own commit remains discoverable from the live branch ref/history and is not self-referenced.
+
+
+---
+
+## 67. 2026-11-30 — Owner approval of QF-WB-6 and Stage 1 initiation
+
+### Fresh source baseline before the QF-WB-6 plan commit
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Source HEAD: `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`.
+- Tree SHA: `eb8adc1ec90b61a1ca24436ef9c95761c73dbba1`.
+- Recursive inventory: 177 entries / 157 blobs / 20 directories / 3,436,963 blob bytes; `truncated=false`.
+- PR #2: OPEN / UNMERGED, head `e67ac9dc...`, base `main` at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- PR #1 remains OPEN / UNMERGED; no PR merge or main update is authorized.
+- Combined-status endpoint returned no status contexts; this is not evidence that CI passed. Exact-SHA workflow runs must be inspected after the documentation commit.
+- Effective GitHub Branch Protection / Rulesets enforcement remains UNVERIFIED.
+
+### Owner decision and program baseline
+
+- Taha explicitly approved QF-WB-6 on 2026-11-30.
+- Canonical plan: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md`, QF-WB-6-001 v1.0.0.
+- QF-WB-6 is an approved six-stage execution plan. It does not replace the P0–P9 Next Execution Roadmap, Product Charter, System Architecture or domain specifications.
+- Stage 1 — Workbench Foundation Shell: READY TO START.
+- First Mission: WB1-M01 — Bootstrap, Main Window and Navigation. At this checkpoint it is a design task; executable implementation and Arena execution have not started.
+- Workbench executable and integrated Arena ZIP importer remain NOT IMPLEMENTED.
+
+### Mandatory delivery boundaries
+
+- Every Mission must deliver a runnable increment of the same application, real UI evidence, Source SHA, tests, limitations and a demonstration scenario.
+- Fixture content must be labeled `DEMO / FIXTURE DATA`.
+- Arena remains a ZIP-only producer with no Canonical write/approval/merge authority. Until Workbench's importer exists, package intake remains external/manual quarantine with no auto-execution.
+- Routine accepted integration follows QF-GOV-002 directly on `assistant/direct-development`; no routine task branch or PR. `main` remains untouched.
+- MT5 begins READ_ONLY; Demo and LIVE remain independent owner gates.
+
+### Repository operations not included in this approval
+
+No GitHub permission, Branch Protection, Ruleset, visibility, organization, Arena runtime, Windows host, MT5 terminal, broker or account setting was changed. No Workbench runtime test or Stage Gate has been claimed.

@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.28.0
+- Version: 0.29.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-11-30
-- Latest audited inventory checkpoint: `638e424213e70641f41f8d9b3b32dfaecc94b801`
+- Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -448,6 +448,7 @@ Explicit Owner Authorization (live path remains closed by default)
 | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.4.0 | تعریف محصول، users/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | EXISTS / APPROVED PRODUCT / TECHNICAL DIRECTION v1.1.0 / IMPLEMENTATION NOT STARTED | هویت محصول Workbench، هفت capability domain، boundaries و lifecycle | مرجع canonical قابلیت‌ها و مرزهای Workbench؛ implementation status جداگانه evidence می‌شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL ARCHITECTURE BASELINE v0.4.0 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.4.0؛ مکمل Workbench Charter v1.1.0 و مرجع canonical معماری فنی هدف |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md` | EXISTS / OWNER APPROVED v1.0.0 / IMPLEMENTATION NOT STARTED | برنامهٔ اجرایی شش‌مرحله‌ای Workbench، خروجی قابل مشاهدهٔ هر مرحله، Missionهای مرحلهٔ اول، Acceptance Gates و Arena delivery boundaries | مکمل Charter و System Architecture؛ جایگزین Roadmap P0–P9 یا مرجع معماری نیست |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md` | EXISTS / HISTORICAL / SUPERSEDED / NOT AN ACTIVE EXECUTION AUTHORIZATION | برنامه تاریخی سه‌جلسه‌ای Arena، M-0003..M-0005 و workflow مبتنی بر GitHub Agent/fork | تصمیم‌های جاری Arena Workspace ZIP Exchange و QF-GOV-002 بر این برنامه تاریخی مقدم‌اند؛ هیچ مأموریتی از وجود این سند مجاز نمی‌شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | EXISTS / APPROVED BASELINE v1.4.3 | نقش‌ها، اختیارات، Workbench، Arena ZIP intake و QF-GOV-002 | مرجع canonical مدل عملیاتی و مستقیم‌سازی توسعه روزمره |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | EXISTS / ACTIVE v1.14.5 | شناسه‌ها و status تصمیم‌های شرکت/محصول/معماری | Index تصمیم‌ها؛ rationale در اسناد canonical حوزه‌ای می‌ماند |
@@ -1255,3 +1256,16 @@ This is the exact pre-change inventory for the Step 2.5 documentation package. E
 - Effective GitHub Branch Protection / Rulesets enforcement remains UNVERIFIED.
 
 This is the exact pre-change inventory for the Step 2.6 documentation package. Earlier sections remain historical snapshots.
+
+
+## 14.21 — QF-WB-6 approved build-plan registration — 2026-11-30
+
+- Pre-change repository: `tahanazliyan/QUANTFORGE-CISD`; branch `assistant/direct-development`.
+- Exact source HEAD before this documentation package: `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`.
+- Pre-change recursive inventory: 177 entries / 157 blobs / 20 directories; `truncated=false`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and PR #2 remain OPEN / UNMERGED.
+- Added canonical plan `QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md`, QF-WB-6-001 v1.0.0, OWNER APPROVED / IMPLEMENTATION NOT STARTED.
+- This is a documentation-only planning increment. No application source, Schema, CISD validator, MT5 adapter, broker integration or repository security setting is changed.
+- Stage 1 is READY TO START; WB1-M01 is the first bounded Mission to be specified. Workbench runtime and Arena ZIP importer remain NOT IMPLEMENTED.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement remains UNVERIFIED.
+- The recursive inventory for the resulting commit must be re-read after integration; the counts above are the exact parent snapshot, not the post-commit inventory.
