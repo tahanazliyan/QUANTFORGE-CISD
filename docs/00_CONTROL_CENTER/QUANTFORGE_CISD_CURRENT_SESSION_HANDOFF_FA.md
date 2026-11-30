@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.57.0
+- Version: 1.58.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-11-29
+- Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–58 are dated historical checkpoints. Section 59 is the latest P0-B documentation synchronization checkpoint as of 2026-11-29. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
-- Current ChatGPT room: QF-ROOM-TRANSFER-2026-11-28 (the exact UI room title is not recorded).
+> Historical-state rule: Sections 1–59 are dated historical checkpoints. Section 60 is the latest P0-B synchronization and live-evidence checkpoint as of 2026-11-30. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+- Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
@@ -1897,4 +1897,47 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 - Initial integration commit: `b460c98b8bbb703ff596527869442bdae884dfb3` (parent `04fe5ecb2312d58f65773e19ce621a60fdaa1516`); the branch was advanced normally with an expected-HEAD check, without force.
 - The integration diff contained only the four authorized paths listed above. Follow-up normalization commit: `c7b88bcf0a9e383cc33131c151d7715b7c7017e0` (parent `b460c98b8bbb703ff596527869442bdae884dfb3`); it labels the README checkpoint and inventory snapshot as pre-change.
 - The tested P0-B payload commit `c7b88bcf0a9e383cc33131c151d7715b7c7017e0` passed exact-SHA PR-triggered repository-quality Run #49 (ID `46293173785`); the `repository-quality` job (ID `141441144780`) completed SUCCESS. The workflow included Markdown/JSON validation, offline external-URL inventory and validator unit tests.
-- Live read-back at this checkpoint showed `assistant/direct-development` two commits ahead / zero behind the pre-change baseline, with the tested payload commit as the current head; `main` remained unchanged. The final evidence-sync commit below is documentation-only.
+- Live read-back at this checkpoint showed `assistant/direct-development` two commits ahead / zero behind the pre-change baseline, with `c7b88bcf0a9e383cc33131c151d7715b7c7017e0` as the tested payload HEAD; `main` remained unchanged. The subsequent evidence-sync commit is `bb3787ae40fd490ba6140de454c2278e03e8076b`; the latest read-back and its exact-SHA checks are recorded in §60.
+
+
+## 60. 2026-11-30 — P0-B final synchronization, current repository evidence and disposition
+
+### Live source checkpoint (before this closeout commit)
+
+- Pre-closeout source HEAD: `bb3787ae40fd490ba6140de454c2278e03e8076b` on `assistant/direct-development`; source Tree SHA: `8f7ee20204c4da284a8bc80e0e859a640e16a7fc`.
+- Recursive source inventory: 177 entries (157 blobs, 20 directories), 3,303,863 bytes, `truncated=false`.
+- Branch refs: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`.
+- `main` remained at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- PR #1: OPEN / unmerged; `arena/mission-1-foundation` → `main`; head `bd3de8d379b81a5872c2315ef863c2641a031dd1`.
+- PR #2: OPEN / unmerged; `assistant/direct-development` → `main`; head `bb3787ae40fd490ba6140de454c2278e03e8076b`.
+- Comparison against the pre-P0-B source `04fe5ecb2312d58f65773e19ce621a60fdaa1516`: 3 commits ahead / 0 behind. The sequence is `b460c98b8bbb703ff596527869442bdae884dfb3`, `c7b88bcf0a9e383cc33131c151d7715b7c7017e0`, `bb3787ae40fd490ba6140de454c2278e03e8076b`.
+- No branch, PR, merge, `main` update, repository setting, permission or security configuration was changed by this closeout.
+
+### Exact-SHA repository-quality evidence
+
+- Push Run #50 (ID `46293300682`) and existing PR #2 Run #51 (ID `46293306456`) both completed SUCCESS on exact source SHA `bb3787ae40fd490ba6140de454c2278e03e8076b`.
+- Push job `repository-quality`: `141441530653`; PR job: `141441548467`; all reported steps completed SUCCESS.
+- Run #50 repository validation: 99 Markdown files; 23 relative Markdown/HTML targets; 0 missing targets; 0 invalid anchors; 0 raw HTML href/src targets; 11 JSON files parsed; 0 invalid JSON; 19 unit tests passed.
+- Offline external-resource inventory counted 118 HTTP(S) targets; the inventory job reported `NETWORK REQUESTS: NONE`. This is not external URL reachability verification.
+
+- Run #50 job `141441530653` and Run #51 job `141441548467` each completed with all reported steps SUCCESS.
+- Run #50 validation scope is limited to repository-quality checks: local Markdown/HTML target existence and anchors, JSON syntax, offline external-resource inventory and 19 validator unit tests. It does not validate JSON Schema semantics, external URL reachability, Workbench runtime, strategy behavior, application security or trading readiness.
+
+### Document synchronization
+- README: current direction heading dated 2026-11-30; seven Workbench domains retained; prior dated checkpoints explicitly remain historical; latest P0-B source and CI checkpoint added.
+- Project Knowledge Index: v3.6.0; canonical references aligned to Product Master v0.4.0, Workbench Charter v1.1.0, System Architecture v0.4.0, Company Operating Model v1.4.3 and Decision Register v1.14.5.
+- File Catalog & System Map: v0.23.0; refreshed to the exact source inventory at `bb3787ae40fd490ba6140de454c2278e03e8076b` / Tree `8f7ee20204c4da284a8bc80e0e859a640e16a7fc`; 177 entries, 157 blobs, 20 directories, 3,303,863 bytes, not truncated. The older directory-family distribution remains explicitly historical.
+- Current Session Handoff: v1.58.0; this section is the current closeout checkpoint.
+- AI Start Here: v1.3.0 reviewed and not modified; it remains aligned on boot order, direct-development under QF-GOV-002 and owner-reserved merge/release authority.
+
+### P0-B disposition and remaining follow-up
+- P0-B is **COMPLETE WITH DOCUMENTED FOLLOW-UP** for its defined documentation-synchronization scope: README, Knowledge Index, File Catalog and Current Session Handoff. AI Start Here was reviewed; no change was justified.
+- QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED. It has not been activated, registered as an approved policy or treated as a new authority.
+- Next Execution Roadmap v0.1.0 remains DRAFT / OWNER REVIEW REQUIRED. Its upstream authority line still points to Product Master v0.3.0, Workbench Charter v1.0.0, System Architecture v0.3.1, Company Operating Model v1.4.2 and Decision Register v1.14.4. Refresh those references and its starting source baseline before Owner review. This follow-up is not an approval or execution authorization.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION. Effective server-side Branch Protection / Rulesets enforcement remains UNVERIFIED; this is not a technical PASS.
+- Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED. CISD Strategy Specification remains DRAFT / NOT APPROVED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No secrets, broker/account data, personal exports or private conversation contents were added.
+
+### Closeout integrity condition
+- This closeout commit updates only the four existing documentation paths listed in §59; it creates no new branch, PR, file path or release.
+- The branch ref must advance as a normal fast-forward from `bb3787ae40fd490ba6140de454c2278e03e8076b` with an expected-HEAD guard. The resulting exact HEAD and the new commit's own Push / existing PR checks must be read back before reporting final closeout success.

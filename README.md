@@ -2,7 +2,7 @@
 
 **QUANTFORGE** is a local-first, evidence-driven quantitative research and controlled trading engineering platform. CISD is the initial strategy domain. The product is being organized around **QUANTFORGE Workbench**, the primary Windows desktop application.
 
-## Current canonical direction — 2026-11-28
+## Current canonical direction — 2026-11-30
 
 - Product: QUANTFORGE Workbench.
 - Architecture: Local-first Modular Monolith.
@@ -130,3 +130,30 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - QF-REPO-001: COMPLETE WITH OWNER-ACCEPTED LIMITATION; AC-010 remains UNVERIFIED as a technical control.
 - QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED. Next Execution Roadmap remains DRAFT / OWNER REVIEW REQUIRED.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED. CISD Strategy Specification remains DRAFT / NOT APPROVED. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+
+## P0-B documentation synchronization checkpoint — 2026-11-30
+
+This is the verified source checkpoint immediately before the final documentation closeout commit. The resulting closeout commit is documentation-only and changes existing paths only; always re-read the live branch HEAD before subsequent work.
+
+
+- Pre-closeout source HEAD: `bb3787ae40fd490ba6140de454c2278e03e8076b` on `assistant/direct-development`; source Tree SHA: `8f7ee20204c4da284a8bc80e0e859a640e16a7fc`.
+- Recursive source inventory: 177 entries (157 blobs, 20 directories), 3,303,863 bytes, `truncated=false`.
+- Branch refs: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`.
+- `main` remained at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- PR #1: OPEN / unmerged; `arena/mission-1-foundation` → `main`; head `bd3de8d379b81a5872c2315ef863c2641a031dd1`.
+- PR #2: OPEN / unmerged; `assistant/direct-development` → `main`; head `bb3787ae40fd490ba6140de454c2278e03e8076b`.
+- Comparison against the pre-P0-B source `04fe5ecb2312d58f65773e19ce621a60fdaa1516`: 3 commits ahead / 0 behind. The sequence is `b460c98b8bbb703ff596527869442bdae884dfb3`, `c7b88bcf0a9e383cc33131c151d7715b7c7017e0`, `bb3787ae40fd490ba6140de454c2278e03e8076b`.
+- No branch, PR, merge, `main` update, repository setting, permission or security configuration was changed by this closeout.
+
+
+- Push Run #50 (ID `46293300682`) and existing PR #2 Run #51 (ID `46293306456`) both completed SUCCESS on exact source SHA `bb3787ae40fd490ba6140de454c2278e03e8076b`.
+- Push job `repository-quality`: `141441530653`; PR job: `141441548467`; all reported steps completed SUCCESS.
+- Run #50 repository validation: 99 Markdown files; 23 relative Markdown/HTML targets; 0 missing targets; 0 invalid anchors; 0 raw HTML href/src targets; 11 JSON files parsed; 0 invalid JSON; 19 unit tests passed.
+- Offline external-resource inventory counted 118 HTTP(S) targets; the inventory job reported `NETWORK REQUESTS: NONE`. This is not external URL reachability verification.
+
+- P0-B documentation synchronization covers README, Project Knowledge Index, File Catalog & System Map, and Current Session Handoff. AI Start Here v1.3.0 was reviewed and retained unchanged because its boot sequence and QF-GOV-002 direct-development rules remain aligned.
+- P0-B status: **COMPLETE WITH DOCUMENTED FOLLOW-UP** for the defined synchronization scope. QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED; the Next Execution Roadmap remains DRAFT / OWNER REVIEW REQUIRED.
+- Follow-up finding: the DRAFT Roadmap still cites the older upstream versions Product Master v0.3.0, Workbench Charter v1.0.0, System Architecture v0.3.1, Company Operating Model v1.4.2 and Decision Register v1.14.4. Refresh those references and its source baseline before owner review; this closeout does not approve or activate the Roadmap.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION. Effective server-side Branch Protection / Rulesets enforcement remains UNVERIFIED, not a technical PASS.
+- Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED. CISD Strategy Specification remains DRAFT / NOT APPROVED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

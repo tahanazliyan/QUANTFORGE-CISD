@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.5.0
+- Version: 3.6.0
 - Status: ACTIVE
-- Updated: 2026-11-29
+- Updated: 2026-11-30
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -437,3 +437,29 @@ Continue QF-REPO-001's remaining semantic/version/provenance and external-refere
 - QF-REPO-002 v0.1.0: DRAFT / OWNER APPROVAL REQUIRED؛ Next Execution Roadmap v0.1.0: DRAFT / OWNER REVIEW REQUIRED. هیچ‌یک Policy فعال یا مجوز اجرای Mission نیست.
 - P0-B synchronization scope: README، همین Knowledge Index، File Catalog و Current Session Handoff؛ وضعیت زنده شاخه و CI باید پیش از هر write بعدی دوباره بررسی شود.
 - Baseline زنده پیش از این بسته: 04fe5ecb2312d58f65773e19ce621a60fdaa1516 روی assistant/direct-development.
+
+
+## 11. P0-B final synchronization checkpoint — 2026-11-30
+
+### Current source snapshot
+- Pre-closeout branch HEAD: `bb3787ae40fd490ba6140de454c2278e03e8076b` on `assistant/direct-development`.
+- Tree SHA: `8f7ee20204c4da284a8bc80e0e859a640e16a7fc`; recursive inventory: 177 entries / 157 blobs / 20 directories / 3,303,863 bytes; `truncated=false`.
+- `main`: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and PR #2 remain OPEN and unmerged.
+- Exact-SHA repository-quality Push Run #50 (`46293300682`) and existing PR #2 Run #51 (`46293306456`) both SUCCESS on the source HEAD. Detailed job evidence is in Current Session Handoff §60.
+
+### Canonical document alignment
+- Product Master v0.4.0: APPROVED BASELINE.
+- Workbench Product Charter v1.1.0: APPROVED PRODUCT / TECHNICAL DIRECTION; IMPLEMENTATION NOT STARTED.
+- System Architecture v0.4.0: TECHNICAL ARCHITECTURE BASELINE; not implemented as a complete system.
+- Company Operating Model v1.4.3: APPROVED BASELINE.
+- Decision Register v1.14.5: ACTIVE.
+- This Knowledge Index: v3.6.0. File Catalog: v0.23.0. Current Session Handoff: v1.58.0.
+- AI Start Here v1.3.0 was reviewed; its boot sequence, mandatory evidence discipline and QF-GOV-002 routine direct-development branch remain current. No edit was warranted.
+
+### P0-B disposition and residual follow-up
+- P0-B documentation synchronization is **COMPLETE WITH DOCUMENTED FOLLOW-UP** for the defined scope: README, Knowledge Index, File Catalog and Current Session Handoff.
+- Historical snapshots are retained as history and explicitly labeled; they are not current status evidence.
+- QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED. Next Execution Roadmap v0.1.0 remains DRAFT / OWNER REVIEW REQUIRED.
+- The Roadmap's upstream authority line still cites Product Master v0.3.0, Workbench Charter v1.0.0, System Architecture v0.3.1, Company Operating Model v1.4.2 and Decision Register v1.14.4. Refresh its source references and starting baseline before Owner review. This is an open follow-up, not a silent approval or activation.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement remains UNVERIFIED.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
