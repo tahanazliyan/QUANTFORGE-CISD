@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.60.0
+- Version: 1.61.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–61 are dated historical checkpoints. Section 62 is the latest fully read-back source checkpoint before the post-086 documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–62 are dated historical checkpoints. Section 63 is the latest fully read-back source checkpoint before the Step 2.3 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2040,3 +2040,63 @@ Canonical tracker: `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECK
 - CISD Strategy Specification freeze/approval remains an explicit owner gate.
 - No Workbench implementation mission, Arena dispatch, Demo or LIVE operation is inferred from this handoff or from the broad technical delegation.
 - The Handoff's own closeout commit is not self-referenced in this document; its exact SHA and CI must be read from the live branch ref / Git history after the update.
+
+
+## 63. 2026-11-30 — Step 2.3 lifecycle design review and next package
+
+### Exact source checkpoint before this design-documentation commit
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Source HEAD: `95ec805120a0688facbf7e31aaeea9d2c47dbc6a`; Tree: `1fc2fc428244f6c499c07caf1ddb582ebfc12533`.
+- Recursive Tree: 177 entries / 157 blobs / 20 directories / 3,333,995 blob bytes; `truncated=false`.
+- Push Run `46443989290` and existing PR #2 Run `46444005254` both completed SUCCESS on exact source SHA `95ec8051...`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and #2 remain OPEN / UNMERGED. No settings, permissions, PR merge state or owner-reserved ref was changed.
+
+### Stage 2 numbering reconciliation
+
+- The older Stage 2 table had Step 2.3 labeled Scope Applicability and Step 2.4 labeled Closure Lifecycle.
+- Later active checkpoints in checklist §10 and Calendar Proposal §14 explicitly identified Step 2.3 as Closure Evidence Lifecycle.
+- The current checklist v1.1.0 reconciles the order: Step 2.3 = Closure Evidence Lifecycle; Step 2.4 = Scope Applicability. No Stage 2 topic is removed; only the stale numbering is corrected.
+
+### Step 2.3 design disposition
+
+- Calendar Closure Proposal v0.2.0 §15: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Canonical checklist v1.1.0 §15: design review marked complete; no normative approval or implementation authorization.
+- CISD Engineering Architecture & Roadmap v1.0.3 §18: design checkpoint recorded.
+- The proposal separates immutable evidence-object lifecycle, closure-claim lifecycle, issuer/authority trust status and consumer assessment.
+- Correction/amendment, cancellation, issuer withdrawal, revocation and temporary hold are distinct. Lineage is append-only and acyclic; timestamp-only "latest wins" is prohibited as a candidate rule.
+- Effective time, publication/issuance, observed receipt, availability/knowledge, evaluation cutoff and local recorded time remain distinct.
+- Prior Calendar/Ledger/evaluation records are preserved; any changed coverage result requires a new assessment and, if applicable, new Ledger version.
+- RFC 5545, W3C VC Data Model v2.0, W3C Bitstring Status List v1.0 and RFC 3161 were reviewed as external reference models only. No external status, signature, timestamp or identity scheme was adopted.
+
+### Remaining Stage 2 and Authority blockers
+
+- Stage 1 — Authority Evidence & Provenance remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain OPEN.
+- AUTH-OPEN-08 still blocks revocation-source/freshness/authority/effective-time/historical-key-compromise decisions.
+- AUTH-OPEN-09 still blocks cross-issuer/evidence-cardinality/conflict policy.
+- Stage 2 remains IN_PROGRESS. Step 2.3 is complete as design review only; **next action is Step 2.4 — Scope Applicability**.
+- Stages 3–6 remain NOT_STARTED. Contract Freeze, Schema/Resolver implementation, migration and local validation are not authorized by Step 2.3.
+- No validation percentage or PROJECT_PROGRESS_MODEL Gate is advanced.
+
+### Product and owner boundaries
+
+- QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED.
+- Next Execution Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED; strategy freeze remains an explicit Taha approval gate.
+- Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED.
+- MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No changes to main, PR merge state, repository settings, Arena runtime, Windows host, MT5, Broker or trading operations were performed by this design step.
+
+### Intended Step 2.3 documentation scope
+
+Existing paths only:
+- `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`
+- `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`
+- `README.md`
+- Project Knowledge Index
+- File Catalog & System Map
+- Current Session Handoff
+
+Use one normal fast-forward commit on `assistant/direct-development` with expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks. The Handoff's own commit remains discoverable from the live branch ref/history and is not self-referenced.

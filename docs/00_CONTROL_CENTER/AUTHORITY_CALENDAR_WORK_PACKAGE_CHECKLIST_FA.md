@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Authority & Calendar Closure Work-Package Checklist
 
 - Document ID: QF-CISD-WP-AUTH-CALENDAR-001
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: ACTIVE EXECUTION CHECKLIST
 - Updated: 2026-11-23
 - Branch: `assistant/direct-development`
@@ -46,9 +46,9 @@
 ## 4. Stage 2 — Calendar Closure & Local-Time Semantics
 
 - [x] **2.1 Existing path semantics:** سه مسیر به‌صورت مستقل inventory و از نظر claim granularity، مسئولیت producer/consumer، عدم‌هم‌ارزی، orphan/missing/conflict، audit trace و vector families تحلیل شدند؛ فقط PROPOSED / NON-NORMATIVE.
-- [ ] **2.2 Evidence binding:** مدرک به Calendar artifact/version/hash، closure ID/type و interval دقیق متصل شود.
-- [ ] **2.3 Scope applicability:** market/venue/feed/instrument/timezone scope بر اساس نیاز مستند تعریف شود.
-- [ ] **2.4 Closure lifecycle:** scheduled، exceptional، corrected، cancelled و conflicting notices تفکیک شوند.
+- [x] **2.2 Evidence binding:** اتصال معنایی مدرک به Calendar artifact/version/hash، closure ID/type و interval دقیق در §14 بررسی شد؛ PROPOSED / NON-NORMATIVE.
+- [x] **2.3 Closure lifecycle:** تفکیک revision/correction، cancellation، withdrawal، revocation و temporary hold در §15 بررسی شد؛ PROPOSED / NON-NORMATIVE.
+- [ ] **2.4 Scope applicability:** market/venue/feed/instrument/timezone scope بر اساس نیاز مستند تعریف شود.
 - [ ] **2.5 Local-time grammar:** گرامر date-aware، precision و representation endpointها تعریف شود.
 - [ ] **2.6 Timezone binding:** timezone همان Calendar و نسخه tzdb pin شود.
 - [ ] **2.7 DST fold/gap:** رفتار زمان ambiguous و nonexistent صریح شود.
@@ -125,13 +125,13 @@
 
 - Stage 0 — Baseline and document control: COMPLETE.
 - Stage 1 — Authority proposal: REVIEWED / EXIT BLOCKED (Steps 1.1–1.10 design/review complete as PROPOSED / NON-NORMATIVE; 12 blocking decisions remain OPEN).
-- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.2 design review complete as PROPOSED / NON-NORMATIVE; no implementation).
+- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.3 design review complete as PROPOSED / NON-NORMATIVE; Step 2.4 onward remains open; no implementation).
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
 - Stage 6 — Aggregated commit/Windows validation: NOT_STARTED.
 
-**Next action:** Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics؛ طراحی مستقل و بدون Schema/Resolver implementation. AUTH-OPEN-01..12 در Stage 4 باید بسته شوند.
+**Next action:** Stage 2 / Step 2.4 — Scope applicability for market/venue/feed/instrument/timezone. Continue design-only; do not start Schema/Resolver implementation. AUTH-OPEN-01..12 remain open for the later contract-freeze gate.
 
 ## 11. Step 1.9 — Failure Model checkpoint
 
@@ -200,3 +200,28 @@ Step 1.10 is complete as review only. Stage 1 is REVIEWED but not contract-froze
 **Step 2.2 conclusion:** evidence-object identity, closure-claim identity and Ledger consumer binding are separate layers. The Ledger's hash must not be embedded in the evidence subject when the Ledger itself references that evidence. No hash recipe or target family is selected.
 
 **Next:** Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.
+
+
+## 15. Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics
+
+**Disposition:** [x] Design review complete — `PROPOSED / NON-NORMATIVE`.
+**Not performed:** Schema edits, Resolver changes, new lifecycle enums/fields, hash/canonicalization changes, migration code, executable implementation or local tests.
+
+- [x] Separate immutable evidence-object lifecycle from closure-claim lifecycle.
+- [x] Separate event/claim cancellation and issuer withdrawal from evidence/credential/authority revocation.
+- [x] Preserve original objects and append-only correction/amendment/withdrawal/cancellation/revocation lineage.
+- [x] Define candidate acyclic lineage, exact-predecessor and fork/conflict handling; prohibit implicit latest-wins by timestamp.
+- [x] Preserve effective time, publication/issuance time, observed receipt, availability/knowledge time, evaluation cutoff and local recorded time as distinct facts.
+- [x] Define prospective cancellation versus retrospective correction as distinct semantic cases; preserve earlier AS-KNOWN assessments.
+- [x] Bound re-assessment/replay to the exact affected closure claim, Ledger interval and true dependency descendants; prohibit in-place Ledger/evidence rewriting.
+- [x] Preserve the rule that cancelled/revoked closure proof does not itself prove market openness or create source data.
+- [x] Review RFC 5545, W3C VC Data Model 2.0, W3C Bitstring Status List v1.0 and RFC 3161 as non-adopted design references.
+- [x] Record Stage 3 positive, negative, boundary, temporal, lineage-fork, revocation and deterministic-replay vector families.
+- [ ] Normative lifecycle action/status vocabulary — NOT AUTHORIZED.
+- [ ] AUTH-OPEN-08 revocation and historical key-compromise semantics — OPEN.
+- [ ] AUTH-OPEN-09 multi-issuer/evidence cardinality and conflict policy — OPEN.
+- [ ] Contract Freeze, Schema/Resolver implementation and local validation — NOT AUTHORIZED / NOT RUN.
+
+**Step 2.3 conclusion:** lifecycle semantics are proposed at the design boundary only. An evidence correction is not a claim cancellation; a claim cancellation is not issuer withdrawal; and none of these is equivalent to authority revocation. No project validation Gate or progress percentage advances from this design work.
+
+**Next:** Stage 2 / Step 2.4 — Scope applicability.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — معماری مهندسی و نقشه‌راه توسعه شرکت
 
 - Document ID: QF-CISD-ARCH-ENG-001
-- Version: 1.0.2
+- Version: 1.0.3
 - Status: DECIDED ARCHITECTURE BASELINE / INCREMENTAL IMPLEMENTATION
 - Effective date: 2026-11-26
 - Development branch: assistant/direct-development
@@ -472,3 +472,18 @@ QUANTFORGE Workbench is the primary desktop product and the operator-facing inte
 The CISD deterministic core, schemas, validators and reference model remain independently testable domain components. Workbench orchestrates them; it does not duplicate their semantics. Research/backtest, MT5 integration and trading operations remain gated by the relevant strategy, data, validation, risk and owner-authorization requirements.
 
 Arena delivery now uses Arena Workspace ZIP packages and the canonical Arena Offline Workspace & Artifact Exchange Protocol. The old Arena personal-fork/cross-fork workflow and the three-session M-0003..M-0005 program are historical/superseded for current execution. No new Arena mission starts automatically from this roadmap update.
+
+
+## 18. Stage 2 / Step 2.3 — Closure evidence lifecycle design checkpoint
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE.
+
+- Calendar Closure Proposal v0.2.0 §15 records conceptual lifecycle boundaries for immutable evidence objects, closure claims, authority/trust state and consumer assessments.
+- Correction/amendment, prospective or retrospective cancellation, issuer withdrawal, authority/evidence revocation and temporary hold are distinct.
+- Append-only predecessor lineage, acyclic graph constraints, fork/conflict handling and point-in-time evaluation are proposed; no "latest wins" or timestamp-only precedence is accepted.
+- Coverage Ledger consequences preserve prior immutable versions and limit re-evaluation to affected claims, intervals and true dependency descendants.
+- RFC 5545, W3C VC Data Model v2.0, W3C Bitstring Status List v1.0 and RFC 3161 were reviewed as non-adopted reference models.
+- AUTH-OPEN-08..12 remain open where applicable. Revocation authority/freshness/history, evidence cardinality, reason-code stability and assessment identity are not resolved by this step.
+- No schema, resolver, hash recipe, canonicalization, signature suite, migration, executable code or local test was changed or run. No PROJECT_PROGRESS_MODEL or VALIDATED Gate is advanced.
+
+**Next:** Stage 2 / Step 2.4 — Scope applicability. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED. Contract Freeze and implementation remain blocked by their own gates.

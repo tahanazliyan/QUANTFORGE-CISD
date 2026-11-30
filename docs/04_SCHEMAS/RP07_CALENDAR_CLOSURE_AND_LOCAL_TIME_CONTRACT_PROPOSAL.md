@@ -1,10 +1,12 @@
 # RP-07 Calendar Closure & Local-Time Contract Proposal
 
 - Document ID: QF-RP07-CALENDAR-CLOSURE-PROPOSAL-001
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: PROPOSED / NON-NORMATIVE
 - Active branch: `assistant/direct-development`
 - Initial design checkpoint: Stage 2 / Step 2.1 — Existing Calendar closure path semantics
+- Latest design checkpoint: Stage 2 / Step 2.3 — Closure evidence lifecycle (PROPOSED / NON-NORMATIVE)
+- Updated: 2026-11-30
 - Scope: design and source-contract analysis only; no schema or implementation authority
 
 ## 1. Purpose and governing constraints
@@ -410,3 +412,134 @@ Proposed vectors:
 Step 2.2 is complete as an identity and subject-binding design review only. It establishes the separation between immutable evidence-object identity, closure-claim subject identity and consumer-side Ledger interval binding; it also records an acyclic hash-dependency requirement.
 
 **Next:** Stage 2 / Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics.
+
+
+## 15. Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation semantics
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE. This section defines semantic boundaries and candidate acceptance constraints only. It does not define schema fields, lifecycle enums, identifiers, resolver behavior, hash recipes or normative authority policy.
+
+### 15.1 Scope and invariants
+
+The lifecycle applies across the three existing, non-interchangeable paths:
+1. `CalendarClosure.provenance_ref` — scheduled-closure provenance inside an immutable Calendar artifact;
+2. `CalendarArtifactBody.exceptional_closure_evidence_refs[]` — Calendar-level exceptional evidence membership;
+3. `CoverageLedger.non_trading_intervals[].closure_evidence_ref` — consumer-side binding of an exceptional claim to one exact interval.
+
+Keep four axes separate: **evidence-object lifecycle**, **closure-claim lifecycle**, **authority/trust status**, and **consumer assessment**. A change on one axis must not silently rewrite the others or mutate the Calendar, Ledger, evidence bytes or an earlier assessment.
+
+### 15.2 Separate lifecycle planes
+
+| Plane | Change | Candidate treatment |
+|---|---|---|
+| Calendar schedule | Session windows, scheduled closures or Calendar applicability change | New immutable Calendar artifact version; preserve prior artifact/hash |
+| Evidence object | Original notice, issuer statement, signed payload or support record | Immutable original bytes; each correction/subsequent notice is a distinct object |
+| Closure claim | Exceptional claim is issued, amended, cancelled or withdrawn | Explicit typed lineage to exact prior claim; no in-place mutation |
+| Authority / trust | Issuer, delegated role, key or proof acceptability changes | Separate Authority Evidence assessment with its own effective/known-time policy |
+| Consumer assessment | Ledger interval may/may not rely on claim at a cutoff | New immutable assessment and, where needed, new Ledger version; preserve prior results |
+
+A scheduled-closure edit is a Calendar revision, not a mutation of a `CalendarClosure`. Exceptional-closure notices may have their own append-only lifecycle, but their relation to the Calendar evidence collection and exact Ledger interval must remain explicit.
+
+### 15.3 Distinct action semantics — not an approved enum
+
+These are conceptual action classes, not proposed JSON enum values or final status labels.
+
+| Action | Meaning | Must not imply |
+|---|---|---|
+| Issue / Publish | Create the first immutable evidence object and closure claim | Publication time is not effective time, receipt time or proof of issuer authority |
+| Correct / Amend | Publish a new immutable object correcting specified prior-claim content, with exact predecessor | Prior object is not overwritten; correction does not itself mean the prior claim was never effective |
+| Cancel | State that a previously asserted closure claim no longer applies, with explicit effective meaning | Not proof that the market was open, that source data exists or that earlier as-known evaluation was wrong |
+| Withdraw | Issuer withdraws its published assertion or its support for it | Not proof that the real-world closure did not occur |
+| Revoke | Invalidate acceptability of an exact evidence object, credential, key or authority claim under a separately defined authority | Not the same as event cancellation or interval correction |
+| Temporary hold / suspension | Temporarily prevent acceptance while a bounded verification/trust issue is unresolved, if later required | Not permanent revocation; resumption needs an explicit auditable transition |
+
+The future contract must distinguish **prospective cancellation** (claim ceases to apply from a stated effective point/interval) from **retrospective correction/rescission** (issuer asserts that a previously stated claim was erroneous or did not apply for an earlier period). Both effective time and later knowledge time must be preserved. Neither generates synthetic candles or proves market activity.
+
+### 15.4 Append-only lineage and precedence
+
+Candidate invariants:
+1. Every correction, amendment, cancellation, withdrawal or revocation is a new immutable record. The original object and all earlier assessments remain available.
+2. Each lifecycle relation identifies the exact predecessor object/claim, not a mutable URI, display name, bare event label or "latest" alias. Target family and identity grammar remain deferred.
+3. Lineage must be acyclic. Self-reference, cycles, unresolved predecessors, wrong-family targets or immutable-identity mismatches are conflicts at the affected claim boundary.
+4. Two successor notices from one predecessor create a fork. Preserve both and report conflict; do not select by newest timestamp, highest arbitrary version string or last arrival.
+5. Multiple issuers/independent claims need explicit authority/scope and conflict policy. No global issuer ranking, trust priority or evidence-cardinality rule is selected here; see AUTH-OPEN-09.
+6. Source revision/sequence metadata is source-specific ordering only; it is not exact lineage, authenticated issuer identity or point-in-time proof.
+
+**iCalendar comparison:** RFC 5545 defines `STATUS:CANCELLED` as a calendar-component status and `SEQUENCE` as a revision sequence incremented by the Organizer's calendar user agent for significant revisions. This is a useful separation of component status and revision ordering, not issuer authentication or QUANTFORGE evidence lineage. A bare sequence number is not proof of precedence.
+
+### 15.5 Distinct temporal facts and point-in-time rules
+
+Keep separate:
+- **Effective time/interval:** when the closure claim is asserted to apply in market time;
+- **Issued/published time:** when issuer created or released the notice;
+- **Observed receipt:** when the system can evidence actual receipt;
+- **Availability/knowledge time:** when exact notice could be known to the consumer under approved acquisition/trust policy;
+- **Evaluation cutoff:** point-in-time boundary for an AS-KNOWN assessment;
+- **Recorded time:** when local system persisted its record; not a substitute for source publication or receipt.
+
+Candidate rules:
+1. An assessment at cutoff `T` uses only lifecycle events whose required evidence and authority state were knowable by `T`.
+2. A correction/cancellation discovered after `T` cannot silently alter an earlier AS-KNOWN result; retrospective assessment is a new immutable assessment with its own cutoff and identity.
+3. A later notice asserting retroactive effective time preserves that effective time and the later publication/knowledge time. Never backdate receipt or availability.
+4. Issuer/key revocation with possible historical compromise effects remains unresolved; AUTH-OPEN-08 must determine status source, freshness, effective/known time and historical key-compromise semantics.
+5. Uncertain ordering, unavailable receipt evidence or unknown cutoff relation yields an indeterminate/blocked result for the affected claim, not wall-clock guesswork.
+
+**Trusted timestamp comparison:** RFC 3161 time-stamps a data imprint under a TSA policy and can support proof that the imprint existed before a particular time. It does not by itself prove when QUANTFORGE received a notice, when closure was effective or whether an issuer was authorized for the market scope. No TSA is selected.
+
+### 15.6 Coverage Ledger, replay and historical consequences
+
+- Link every lifecycle event to the exact closure claim, affected Calendar artifact/version, scope and interval. Do not globally invalidate unrelated Calendar records or Ledger intervals.
+- If claim eligibility changes, create a new immutable assessment. If coverage changes, create a new Ledger version with explicit lineage; never edit a prior Ledger/content hash in place.
+- Re-evaluation/replay is limited to the exact affected claim and true dependency descendants. Sharing Calendar name, instrument symbol or issuer does not prove dependency.
+- If exceptional-closure evidence becomes unusable, the interval does not automatically become verified open-market time or admitted data. Re-evaluate against applicable Calendar and source evidence; otherwise keep it unresolved/blocked under the existing coverage contract.
+- Corrections to scheduled closures use a new immutable Calendar artifact version. Historical manifests and ledgers remain bound to their original versions.
+- Source gaps, timeouts, missing candles, incomplete synchronization and unknown finality are never closure evidence.
+
+### 15.7 Proposed Stage 3 golden-vector families
+
+1. Initial notice with exact subject, scope and effective interval.
+2. Correction creates new immutable object and preserves predecessor.
+3. Correction points to wrong evidence object, Calendar version or closure identity.
+4. Prospective cancellation versus retrospective correction at effective/knowledge-time boundaries.
+5. Cancellation published after original cutoff; earlier AS-KNOWN result remains unchanged.
+6. Withdrawal of issuer support is not interpreted as proof the market was open.
+7. Revocation of evidence/key is distinct from cancellation of market closure.
+8. Temporary hold/suspension is not silently promoted to permanent revocation.
+9. Two successor notices fork from one predecessor; deterministic handling reports conflict rather than choosing by timestamp.
+10. Cyclic, self-referential, orphaned or ambiguous lineage is rejected.
+11. Duplicate delivery of one immutable lifecycle event does not create independent evidence.
+12. Cross-issuer conflict is held for explicit authority/cardinality policy; no unapproved issuer priority is inferred.
+13. A lifecycle event affects the exact dependent Ledger interval and true descendants only.
+14. New Ledger/assessment preserves prior version and can be replayed using pinned inputs and cutoff.
+15. Later revocation/key-compromise information is assessed under AUTH-OPEN-08, not a guessed retroactive policy.
+16. Cancelled exceptional closure does not convert missing source data into scheduled closure or an admitted candle.
+
+These are proposed vector families only. No tests were run and Stage 3 is not marked started.
+
+### 15.8 External standards research and disposition
+
+| Source | Published concept reviewed | QUANTFORGE disposition |
+|---|---|---|
+| [RFC 5545 — iCalendar](https://www.rfc-editor.org/rfc/rfc5545.html) | Component `STATUS`, including `CANCELLED`; `SEQUENCE` increments for significant revisions by the Organizer | Reference pattern only; no direct status or sequence adoption |
+| [W3C Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model/) | Extensible `credentialStatus`; precise status semantics are defined by the status type | Supports type-specific status semantics; not a market-calendar contract |
+| [W3C Bitstring Status List v1.0](https://www.w3.org/TR/vc-bitstring-status-list/) | Defines non-reversible revocation separately from reversible suspension; multiple status entries can exist and may conflict | Comparison only; no status-list mechanism or issuer model adopted |
+| [RFC 3161 — Time-Stamp Protocol](https://www.rfc-editor.org/rfc/rfc3161.html) | Trusted timestamp token for a data imprint under a TSA policy | Potential future evidence type only; does not replace receipt, availability, effective-time or authority proof |
+
+The two cited W3C documents are Recommendations dated 15 May 2025. RFC 5545 is a 2009 Proposed Standard with listed updates; RFC 3161 is a 2001 Standards Track RFC. These references inform the design but do not override existing RP-07 contracts or owner authority.
+
+### 15.9 Explicit non-decisions and dependencies
+
+- No lifecycle status enum, action code, JSON field, target family, identifier grammar, revision tuple, resolver API or migration is approved.
+- No global "latest wins", issuer precedence, cardinality rule or conflict-arbitration policy is selected.
+- Revocation source, freshness, authority, effective/known-time policy and historical key-compromise effects remain blocked by AUTH-OPEN-08.
+- Multiple independent claims, shared Provenance consumer conflicts and evidence cardinality remain blocked by AUTH-OPEN-09.
+- Required/optional proof and legacy accept/quarantine/block behavior remain subject to AUTH-OPEN-10.
+- Stable reason-code namespace, severity and precedence remain subject to AUTH-OPEN-11.
+- Immutable verification-assessment identity and trust-profile snapshot remain subject to AUTH-OPEN-12.
+- Exact scope applicability is the next Stage 2 design task (Step 2.4); local-time grammar, timezone/DST and deterministic UTC derivation remain later Stage 2 tasks.
+- No Schema, Resolver, hash recipe, canonicalization, signature suite, migration code, validator, runtime or trading code was changed.
+
+### 15.10 Step 2.3 disposition
+
+Step 2.3 is complete as a design review only. It separates evidence-object revision, closure-claim cancellation/withdrawal and authority revocation; defines append-only lineage and point-in-time constraints; and records coverage/replay consequences and adversarial test families.
+
+**Next:** Stage 2 / Step 2.4 — Scope applicability. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Contract Freeze, Schema/Resolver implementation and validation remain NOT AUTHORIZED.

@@ -168,7 +168,16 @@ This is the verified source checkpoint immediately before the final documentatio
 - Push Run #54 (`46438244190`) and existing PR #2 Run #55 (`46438259464`) both completed SUCCESS on exact HEAD `086cf315...`.
 - QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION. Branch summaries report `protected=false`; detailed branch-protection access returned 403 and the Rulesets endpoint returned 403 because GitHub Pro or public visibility is required. Effective server-side enforcement remains UNVERIFIED.
 - P0-B synchronization is COMPLETE WITH DOCUMENTED FOLLOW-UP for its defined scope. The Roadmap reference/baseline follow-up is now resolved; QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED and Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
-- Active CISD technical work remains Authority & Calendar Closure: Stage 1 is REVIEWED / EXIT BLOCKED; Stage 2 is IN_PROGRESS; the next design-only action is Checklist Step 2.3 — closure-evidence lifecycle, correction, cancellation and revocation semantics.
+- Active CISD technical work remains Authority & Calendar Closure: Stage 1 is REVIEWED / EXIT BLOCKED; Stage 2 is IN_PROGRESS; Step 2.3 lifecycle design is COMPLETE AS REVIEW ONLY / PROPOSED / NON-NORMATIVE; next is Step 2.4 Scope Applicability.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
 This checkpoint records the exact pre-closeout source state. The documentation-only commit that updates this checkpoint is discoverable as the next child commit on `assistant/direct-development`; always re-read the branch ref before a subsequent write.
+
+
+## CISD design checkpoint — Authority & Calendar Closure Step 2.3 (2026-11-30)
+
+- Step 2.3 — Closure evidence lifecycle, correction, cancellation and revocation: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Calendar Closure Proposal v0.2.0 §15 and the canonical checklist record semantic distinctions, point-in-time rules, append-only lineage, conflict cases and future Golden Vector families.
+- No JSON Schema, Resolver, hash recipe, canonicalization, migration code or executable implementation was changed. No local validation or engineering Gate was advanced.
+- AUTH-OPEN-01..12 remain OPEN where recorded; revocation-source/key-compromise policy and cross-issuer/cardinality policy remain unresolved.
+- Next technical design action: Stage 2 / Step 2.4 — Scope Applicability. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation are not authorized.
