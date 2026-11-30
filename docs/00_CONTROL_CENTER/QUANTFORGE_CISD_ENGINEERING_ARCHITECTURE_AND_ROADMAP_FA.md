@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — معماری مهندسی و نقشه‌راه توسعه شرکت
 
 - Document ID: QF-CISD-ARCH-ENG-001
-- Version: 1.0.4
+- Version: 1.0.5
 - Status: DECIDED ARCHITECTURE BASELINE / INCREMENTAL IMPLEMENTATION
 - Effective date: 2026-11-26
 - Development branch: assistant/direct-development
@@ -502,3 +502,18 @@ Arena delivery now uses Arena Workspace ZIP packages and the canonical Arena Off
 - AUTH-OPEN-01..12 remain open where recorded. No schema, resolver, identity mapping, hash recipe, migration, executable code, local test or PROJECT_PROGRESS_MODEL Gate changed.
 
 **Next:** Stage 2 / Step 2.5 — Local-time grammar. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED. Contract Freeze and implementation remain blocked by their own gates.
+
+
+## 21. Stage 2 / Step 2.5 — Local-time grammar design checkpoint
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE.
+
+- Calendar Closure Proposal v0.4.0 §17 distinguishes recurring session wall time (`HH:mm`), date-aware local closure endpoints (candidate `YYYY-MM-DDTHH:mm:ss`) and canonical UTC instants.
+- Session windows retain existing minute precision. One-off local closure endpoints use a candidate fixed whole-second civil format; no offset, `Z`, fractional seconds or host-local timezone is inferred.
+- Local values are bound to the exact immutable parent Calendar and its CalendarTimezone context; a detached local value is not a globally unique instant.
+- Source precision must be preserved; no silent padding, rounding or truncation. Source values that cannot be represented faithfully remain unresolved pending a versioned precision decision.
+- RFC 5545, RFC 3339 and RFC 9557 were reviewed as non-adopted references. RFC 5545 fold/gap defaults are not adopted; future-local-time semantics are not replaced with fixed-timestamp serialization.
+- Timezone/tzdb binding remains Step 2.6; DST fold/gap Step 2.7; interval/overnight/full-day semantics Step 2.8; deterministic UTC derivation Step 2.9.
+- No Schema, Resolver, hash recipe, canonicalization, migration, validator, runtime or trading code changed. No local test or PROJECT_PROGRESS_MODEL / VALIDATED Gate advanced.
+
+**Next:** Stage 2 / Step 2.6 — Timezone binding. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED. Contract Freeze and implementation remain blocked by their own gates.

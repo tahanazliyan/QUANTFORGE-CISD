@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.62.0
+- Version: 1.63.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–63 are dated historical checkpoints. Section 64 is the latest fully read-back source checkpoint before the Step 2.4 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–64 are dated historical checkpoints. Section 65 is the latest fully read-back source checkpoint before the Step 2.5 design-documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2142,6 +2142,67 @@ Use one normal fast-forward commit on `assistant/direct-development` with expect
 - No changes to main, PR merge state, repository settings, Arena runtime, Windows host, MT5, Broker or trading operations were performed by this design step.
 
 ### Intended Step 2.4 documentation scope
+
+Existing paths only:
+- `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`
+- `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`
+- `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md`
+- `README.md`
+- Project Knowledge Index
+- File Catalog & System Map
+- Current Session Handoff
+
+Use one normal fast-forward commit on `assistant/direct-development` with expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks. The Handoff's own commit remains discoverable from the live branch ref/history and is not self-referenced.
+
+
+## 65. 2026-11-30 — Step 2.5 local-time grammar design review and next package
+
+### Exact source checkpoint before this design-documentation commit
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Source HEAD: `d57f5dfb990a5760e2416baf4135e377aa47431f`; Tree: `de54ebc4807ad22a8e5537bb057eb337422d903a`.
+- Recursive Tree: 177 entries / 157 blobs / 20 directories / 3,386,696 blob bytes; `truncated=false`.
+- Push Run `46447331074` and existing PR #2 Run `46447344954` both completed SUCCESS on exact source SHA `d57f5dfb...`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and #2 remain OPEN / UNMERGED. No settings, permissions, PR merge state or owner-reserved ref was changed.
+
+### Existing temporal surfaces inspected
+
+- `CalendarSessionWindow.weekday` plus `local_open/local_close`: weekday-based recurring wall time, currently `HH:mm` with minute precision.
+- `CalendarClosure.local_start/local_end`: currently opaque `Identifier` strings; no date-aware local-time grammar is enforced by JSON Schema.
+- `CalendarTimezone`: carries IANA timezone, tzdb release/artifact hash, resolver ID/version and ambiguous/nonexistent local-time rule identifiers.
+- `CanonicalUtcTimestamp`: date-time string with required `Z` suffix; used for resolved UTC/point-in-time values, not a local wall-time representation.
+
+### Step 2.5 design disposition
+
+- Calendar Closure Proposal v0.4.0 §17: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Canonical checklist v1.3.0 §17: design review marked complete; no normative approval or implementation authorization.
+- CISD Engineering Architecture & Roadmap v1.0.5 §21: design checkpoint recorded.
+- Recurring session windows retain exact `HH:mm` minute precision. The candidate one-off closure endpoint format is Gregorian `YYYY-MM-DDTHH:mm:ss`, whole-second precision, without UTC offset or `Z`.
+- Local values are Calendar-bound, not floating. Their timezone comes from the exact immutable parent Calendar and its CalendarTimezone context.
+- Source precision must not be silently padded, rounded or truncated. Sub-second and leap-second claims remain blocked pending an explicit versioned precision policy.
+- RFC 5545, RFC 3339 and RFC 9557 were reviewed as comparison references only. RFC 5545 fold/gap defaults and RFC 9557 timestamp serialization were not adopted for future local Calendar wall-time rules.
+- DST fold/gap behavior remains Step 2.7; interval/overnight/full-day semantics Step 2.8; deterministic UTC derivation Step 2.9.
+
+### Remaining Stage 2 and Authority blockers
+
+- Stage 1 — Authority Evidence & Provenance remains REVIEWED / EXIT BLOCKED; AUTH-OPEN-01..12 remain OPEN.
+- Stage 2 remains IN_PROGRESS. Steps 2.1–2.5 are complete as PROPOSED / NON-NORMATIVE design reviews only.
+- **Next action: Stage 2 / Step 2.6 — Timezone binding:** verify exact Calendar timezone identity, tzdb release/artifact hash, resolver identity/version and pinning requirements.
+- Steps 2.7–2.12 remain open. Stages 3–6 remain NOT_STARTED.
+- Contract Freeze, Schema/Resolver implementation, migration, UTC derivation and local validation are not authorized by Step 2.5.
+- No validation percentage or PROJECT_PROGRESS_MODEL Gate is advanced.
+
+### Product and owner boundaries
+
+- QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED.
+- Next Execution Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
+- CISD Strategy Specification remains DRAFT / NOT APPROVED; strategy freeze remains an explicit Taha approval gate.
+- Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED.
+- MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No changes to main, PR merge state, repository settings, Arena runtime, Windows host, MT5, Broker or trading operations were performed by this design step.
+
+### Intended Step 2.5 documentation scope
 
 Existing paths only:
 - `docs/04_SCHEMAS/RP07_CALENDAR_CLOSURE_AND_LOCAL_TIME_CONTRACT_PROPOSAL.md`

@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — Authority & Calendar Closure Work-Package Checklist
 
 - Document ID: QF-CISD-WP-AUTH-CALENDAR-001
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: ACTIVE EXECUTION CHECKLIST
-- Updated: 2026-11-23
+- Updated: 2026-11-30
 - Branch: `assistant/direct-development`
 - Baseline HEAD before Step 1.9 documentation increment: `c7288cf5b0704a7d43d088f2e5dea9d7c3134dc9`
 
@@ -49,7 +49,7 @@
 - [x] **2.2 Evidence binding:** اتصال معنایی مدرک به Calendar artifact/version/hash، closure ID/type و interval دقیق در §14 بررسی شد؛ PROPOSED / NON-NORMATIVE.
 - [x] **2.3 Closure lifecycle:** تفکیک revision/correction، cancellation، withdrawal، revocation و temporary hold در §15 بررسی شد؛ PROPOSED / NON-NORMATIVE.
 - [x] **2.4 Scope applicability:** تطبیق دقیق feed/venue/market/instrument/class/timeframe و جداسازی effective-time و knowledge-time در Calendar Proposal §16 به‌صورت PROPOSED / NON-NORMATIVE بررسی شد.
-- [ ] **2.5 Local-time grammar:** گرامر date-aware، precision و representation endpointها تعریف شود.
+- [x] **2.5 Local-time grammar:** جداسازی recurring `HH:mm`، date-aware local closure endpoint و canonical UTC؛ precision و representation در Calendar Proposal §17 به‌صورت PROPOSED / NON-NORMATIVE تعریف شد.
 - [ ] **2.6 Timezone binding:** timezone همان Calendar و نسخه tzdb pin شود.
 - [ ] **2.7 DST fold/gap:** رفتار زمان ambiguous و nonexistent صریح شود.
 - [ ] **2.8 Interval semantics:** boundary، start-before-end، full-day و overnight closure تعریف شوند؛ `[start,end)` فقط در محدوده‌ای اعمال شود که قرارداد موجود اجازه می‌دهد.
@@ -125,7 +125,7 @@
 
 - Stage 0 — Baseline and document control: COMPLETE.
 - Stage 1 — Authority proposal: REVIEWED / EXIT BLOCKED (Steps 1.1–1.10 design/review complete as PROPOSED / NON-NORMATIVE; 12 blocking decisions remain OPEN).
-- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.4 design review complete as PROPOSED / NON-NORMATIVE; Step 2.5 onward remains open; no implementation).
+- Stage 2 — Calendar proposal: IN_PROGRESS (Steps 2.1–2.5 design review complete as PROPOSED / NON-NORMATIVE; Step 2.6 onward remains open; no implementation).
 - Stage 3 — Golden vectors/adversarial review: NOT_STARTED.
 - Stage 4 — Contract freeze: NOT_STARTED.
 - Stage 5 — Implementation/regression: NOT_STARTED.
@@ -248,3 +248,26 @@ Step 1.10 is complete as review only. Stage 1 is REVIEWED but not contract-froze
 **Step 2.4 conclusion:** scope is not a display-symbol filter. An exact Calendar reference must match every required, resolvable applicability dimension and effective-time segment, with knowledge-time assessed independently. Missing dimensions are unknown, not implicit wildcards.
 
 **Next:** Stage 2 / Step 2.5 — Local-time grammar.
+
+
+## 17. Step 2.5 — Local-time grammar, precision and representation
+
+**Disposition:** [x] Design review complete — `PROPOSED / NON-NORMATIVE`.
+**Not performed:** Schema edits, new value types/fields, Resolver changes, UTC conversion, DST policy, interval implementation or local tests.
+
+- [x] Separate recurring session wall time, date-aware local closure endpoint and canonical UTC instant.
+- [x] Retain the existing `HH:mm` recurring session grammar at exact minute precision.
+- [x] Define a candidate whole-second Gregorian local closure endpoint grammar: `YYYY-MM-DDTHH:mm:ss`, without offset or `Z`.
+- [x] Bind local values to the exact immutable parent Calendar and its CalendarTimezone; they are not floating local values.
+- [x] Separate local civil representations from `CanonicalUtcTimestamp` and UTC effective/Coverage Ledger values.
+- [x] Record source-precision, fraction/leap-second and host-timezone limitations; prohibit silent rounding or inferred offsets.
+- [x] Review RFC 5545, RFC 3339 and RFC 9557 as non-adopted comparison references.
+- [ ] Timezone/tzdb identity, artifact pinning and resolver binding — Step 2.6.
+- [ ] DST fold/gap behavior — Step 2.7; RFC 5545 defaults are not adopted.
+- [ ] Start-before-end, overnight, full-day and boundary semantics — Step 2.8.
+- [ ] Deterministic local-to-UTC derivation — Step 2.9.
+- [ ] Schema/Resolver implementation, validation and Contract Freeze — NOT AUTHORIZED / NOT RUN.
+
+**Step 2.5 conclusion:** recurring wall time, date-aware local civil time and UTC instant are distinct types of meaning. Local endpoints carry no offset or timezone suffix; their timezone comes from the exact parent Calendar. No Schema or implementation Gate advances from this design review.
+
+**Next:** Stage 2 / Step 2.6 — Timezone binding.

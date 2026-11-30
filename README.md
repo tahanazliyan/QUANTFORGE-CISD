@@ -189,4 +189,14 @@ This checkpoint records the exact pre-closeout source state. The documentation-o
 - Calendar Closure Proposal v0.3.0 §16 and checklist §16 record candidate exact matching for feed, venue/market, instrument/class and timeframe, separate effective-time and knowledge-time checks, and explicit handling of missing/ambiguous scope.
 - The current schema does not expose a distinct `market_id`; `domain` remains opaque. Source-feed/venue singular/plural forms, instrument-ID/class semantics and absent `effective_to` remain open. ISO 10383 MIC and ISO 10962 CFI are research references only; no identifier adoption was made.
 - No Schema, Resolver, hash recipe, identity mapping, migration code or executable implementation was changed. No local validation or engineering Gate was advanced.
-- Next technical design action: Stage 2 / Step 2.5 — Local-Time Grammar. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.
+- Next technical design action: Stage 2 / Step 2.6 — Timezone Binding. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.
+
+
+## CISD design checkpoint — Authority & Calendar Closure Step 2.5 (2026-11-30)
+
+- Step 2.5 — Local-time grammar, precision and representation: COMPLETE AS DESIGN REVIEW ONLY / PROPOSED / NON-NORMATIVE.
+- Calendar Closure Proposal v0.4.0 §17 and checklist §17 distinguish recurring minute-precision `HH:mm`, candidate date-aware whole-second local closure endpoints, and canonical UTC instants.
+- Local values are Calendar-bound, not floating; no offset, `Z`, host timezone, silent rounding or truncation is inferred. DST resolution, interval semantics and UTC derivation remain later Stage 2 steps.
+- RFC 5545, RFC 3339 and RFC 9557 are comparison references only; no serialization or external resolver policy is adopted.
+- No JSON Schema, Resolver, hash recipe, migration code or executable implementation was changed. No local validation or engineering Gate was advanced.
+- Next technical design action: Stage 2 / Step 2.6 — Timezone Binding. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.

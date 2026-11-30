@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.26.0
+- Version: 0.27.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-11-30
-- Latest audited inventory checkpoint: `06524fae6b49b2bf654ca3347be0b60945ee6ad7`
+- Latest audited inventory checkpoint: `d57f5dfb990a5760e2416baf4135e377aa47431f`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -980,6 +980,7 @@ The evidence package is a snapshot-specific audit record. It does not create add
 | 0.24.0 | 2026-11-30 | Refresh active F01 canonical-version references and append the exact 086cf315 source inventory: 177 entries / 157 blobs / 20 directories / 3,322,130 blob bytes; exact-SHA Push and PR CI both SUCCESS. |
 | 0.25.0 | 2026-11-30 | Refresh the exact pre-Step-2.3 source inventory at 95ec8051: 177 entries / 157 blobs / 20 directories / 3,333,995 blob bytes; register the Step 2.3 design checkpoint. |
 | 0.26.0 | 2026-11-30 | Refresh the exact pre-Step-2.4 source inventory at 06524fae: 177 entries / 157 blobs / 20 directories / 3,359,785 blob bytes; register the Step 2.4 design checkpoint. |
+| 0.27.0 | 2026-11-30 | Refresh the exact pre-Step-2.5 source inventory at d57f5dfb: 177 entries / 157 blobs / 20 directories / 3,386,696 blob bytes; register the Step 2.5 design checkpoint. |
 
 
 ### 14.5 Historical PR #30 delivery snapshot
@@ -1217,3 +1218,21 @@ This is the exact pre-change inventory for the Step 2.3 documentation package. E
 - Effective GitHub Branch Protection / Rulesets enforcement remains UNVERIFIED.
 
 This is the exact pre-change inventory for the Step 2.4 documentation package. Earlier sections remain historical snapshots.
+
+
+## 14.19 — Pre-Step-2.5 design checkpoint inventory — 2026-11-30
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Exact source HEAD: `d57f5dfb990a5760e2416baf4135e377aa47431f`.
+- Tree SHA: `de54ebc4807ad22a8e5537bb057eb337422d903a`.
+- Recursive Tree: 177 entries / 157 blobs / 20 directories / 3,386,696 blob bytes; `truncated=false`.
+- File types: 99 Markdown, 11 JSON, 31 Python, 11 PowerShell, 1 YAML, 1 SVG, 2 TXT and 1 `.gitignore`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and #2 remain OPEN / UNMERGED.
+- Push Run `46447331074` and existing PR #2 Run `46447344954` both completed SUCCESS on exact source HEAD `d57f5dfb...`.
+- Steps 2.3 Lifecycle and 2.4 Scope Applicability are design reviews only; Step 2.5 is the next bounded design package. No schema, resolver, implementation or validation gate is inferred from this source snapshot.
+- Product Master v0.4.0; Workbench Charter v1.1.0; System Architecture v0.4.0; Company Operating Model v1.4.3; Decision Register v1.14.5 remain current upstream baselines.
+- Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED; QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED.
+- Effective GitHub Branch Protection / Rulesets enforcement remains UNVERIFIED.
+
+This is the exact pre-change inventory for the Step 2.5 documentation package. Earlier sections remain historical snapshots.

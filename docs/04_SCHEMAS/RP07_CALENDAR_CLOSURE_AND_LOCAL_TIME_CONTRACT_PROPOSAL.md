@@ -1,12 +1,13 @@
 # RP-07 Calendar Closure & Local-Time Contract Proposal
 
 - Document ID: QF-RP07-CALENDAR-CLOSURE-PROPOSAL-001
-- Version: 0.3.0
+- Version: 0.4.0
 - Status: PROPOSED / NON-NORMATIVE
 - Active branch: `assistant/direct-development`
 - Initial design checkpoint: Stage 2 / Step 2.1 — Existing Calendar closure path semantics
-- Latest design checkpoint: Stage 2 / Step 2.4 — Scope applicability (PROPOSED / NON-NORMATIVE)
-- Previous checkpoint: Step 2.3 — Closure evidence lifecycle (PROPOSED / NON-NORMATIVE)
+- Latest design checkpoint: Stage 2 / Step 2.5 — Local-time grammar (PROPOSED / NON-NORMATIVE)
+- Previous checkpoint: Step 2.4 — Scope applicability (PROPOSED / NON-NORMATIVE)
+- Prior checkpoint: Step 2.3 — Closure evidence lifecycle (PROPOSED / NON-NORMATIVE)
 - Updated: 2026-11-30
 - Scope: design and source-contract analysis only; no schema or implementation authority
 
@@ -691,3 +692,138 @@ No tests were run in Step 2.4; these are candidate vector families for Stage 3 o
 Step 2.4 is complete as a design review only. It defines a candidate exact-scope matching model, separates feed/venue/market/instrument/class/timeframe/timezone and distinguishes applicability, effective interval and knowledge time. It records unresolved identity/schema gaps instead of inferring wildcards or broadening a Calendar's authority.
 
 **Next:** Stage 2 / Step 2.5 — Local-time grammar. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Contract Freeze, Schema/Resolver implementation and validation remain NOT AUTHORIZED.
+
+
+## 17. Step 2.5 — Local-time grammar, precision and representation
+
+**Status:** COMPLETE AS DESIGN REVIEW ONLY; PROPOSED / NON-NORMATIVE. This section defines candidate value categories and canonical lexical forms. It does not amend JSON Schema, create new fields, select a timezone resolver, decide DST behavior, derive UTC instants or authorize implementation.
+
+### 17.1 Three temporal value categories must remain distinct
+
+| Category | Existing surface | Semantic meaning | Is it an instant? |
+|---|---|---|---|
+| Recurring local wall time | `CalendarSessionWindow.weekday` + `local_open` / `local_close` | A weekly market-session rule expressed in the Calendar's civil timezone | No |
+| Date-aware local civil date-time | `CalendarClosure.local_start` / `local_end` | A one-off scheduled-closure endpoint, interpreted in the exact parent Calendar's timezone context | Not until timezone resolution |
+| Canonical UTC timestamp | `CanonicalUtcTimestamp`, Registry effective bounds and Coverage Ledger interval bounds | A resolved point on the UTC timeline | Yes |
+
+Do not treat these as interchangeable representations. A weekly `HH:mm` is not a timestamp; a local civil date-time without offset is not yet a UTC instant; a UTC timestamp must not be reinterpreted as a local wall-time rule.
+
+### 17.2 Recurring session-window grammar
+
+The current `CalendarSessionWindow` schema already uses:
+
+- `weekday`: one of `MON` through `SUN`;
+- `local_open` and `local_close`: `HH:mm`;
+- `boundary_convention`: `[open,close)`.
+
+Candidate lexical contract:
+
+- Exact representation: `HH:mm`, using ASCII digits and a colon.
+- Hour range: `00`–`23`; minute range: `00`–`59`.
+- Precision: exactly one minute; seconds and fractional seconds are not represented.
+- `24:00`, 12-hour clock values, locale-specific numerals, whitespace, date components, UTC designators and numeric offsets are rejected.
+- The weekday is evaluated in the Calendar's own civil-time context; it is not the UTC weekday or the host computer's weekday.
+- `00:00` is a valid local wall time. It does not, by itself, declare a full-day session or a next-day endpoint.
+
+The existing schema's pattern establishes the basic `HH:mm` lexical shape. Semantic pairing of open/close, overnight interpretation, equal endpoints and full-day sessions remains Step 2.8; this section does not infer a day rollover when `local_close` is less than or equal to `local_open`.
+
+### 17.3 One-off closure endpoint grammar
+
+The current `CalendarClosure.local_start` and `local_end` properties are structurally typed as opaque `Identifier` strings. The schema therefore does not currently enforce a date-time grammar.
+
+**Candidate canonical local civil date-time representation:**
+
+`YYYY-MM-DDTHH:mm:ss`
+
+Candidate lexical and semantic constraints:
+
+- Four-digit Gregorian year, from `0001` through `9999`.
+- Two-digit month and day; the date must exist in the Gregorian calendar, including leap-year validation.
+- Uppercase `T` separates date and time.
+- Two-digit 24-hour clock hour (`00`–`23`), minute (`00`–`59`) and second (`00`–`59`).
+- Precision: whole seconds; fractional seconds are not part of this initial candidate grammar.
+- No trailing `Z`, numeric UTC offset, bracketed timezone annotation, locale-specific representation, whitespace or alternate date ordering.
+- Leap-second value `ss=60` is not accepted by this candidate grammar until a dedicated leap-second policy and resolver behavior are reviewed.
+- A date-only holiday, time-only closure endpoint or free-text date is not a valid value for these date-aware endpoint positions.
+
+The two endpoints are parsed independently under the same grammar. This step does not decide start-before-end, interval boundary, overnight behavior, full-day closure or timezone/DST resolution; those remain later Stage 2 work.
+
+### 17.4 Precision preservation and source fidelity
+
+- The recurring session-window representation remains minute-precision because that is the precision of the existing `local_open` / `local_close` schema fields.
+- The candidate one-off closure representation is whole-second precision. This is a proposed normalized grammar, not permission to invent precision absent from source evidence.
+- A minute-precision source endpoint may be represented with `:00` seconds only where the source's meaning explicitly defines the boundary at that exact minute boundary. Do not pad, round or truncate an uncertain time merely to satisfy the candidate grammar.
+- Source evidence with sub-second precision or a leap-second assertion must retain its original immutable bytes and remain unresolved for this contract until a versioned precision extension is reviewed.
+- If the source's precision or endpoint meaning cannot be established, the endpoint is `UNRESOLVED / BLOCKED` at the affected closure claim. Structural presence of a string is not proof of temporal precision.
+
+### 17.5 Calendar-bound local-time semantics
+
+Local values are not floating times. Their interpretation is bound to the exact immutable Calendar artifact that contains them, including its Calendar reference (family/type, artifact ID, version and content hash) and its `CalendarTimezone` context.
+
+The CalendarTimezone structure already carries:
+- IANA timezone identifier;
+- tzdb release and timezone-data artifact hash;
+- resolver ID and version;
+- ambiguous-local-time and nonexistent-local-time rule identifiers.
+
+For Step 2.5, these values establish the intended parent context only. Their identity, availability, compatibility and pin-validation rules are Step 2.6. A local endpoint copied out of its exact Calendar artifact without that context is insufficient to identify an instant.
+
+The machine's Windows timezone, current UTC offset, broker terminal display timezone, chart timezone and operator locale must not be used to interpret or repair a local value.
+
+### 17.6 Local values versus RFC 3339 / UTC values
+
+RFC 3339 defines an Internet timestamp profile using a complete date, time and UTC designator or numeric offset. The current QUANTFORGE `CanonicalUtcTimestamp` likewise requires a `Z` suffix. These are instant representations, not the proposed local civil endpoint grammar.
+
+Accordingly:
+- do not serialize a Calendar local endpoint as RFC 3339 by appending the host's current offset;
+- do not append `Z` to a local civil date-time;
+- do not copy a source-provided offset into the local endpoint string;
+- retain source-reported offsets, when present, as source evidence/attributes rather than silently making them the Calendar timezone rule;
+- after the later timezone/DST/UTC steps, resolved instants remain canonical UTC timestamps with `Z`.
+
+**RFC 9557 disposition:** RFC 9557 extends RFC 3339 timestamps with additional timezone information, but its scope does not cover future local-time values whose represented instant can change when timezone rules change. It is therefore not adopted as the serialization for recurring or future Calendar wall-time rules.
+
+### 17.7 iCalendar comparison and non-adoption
+
+RFC 5545 distinguishes floating local DATE-TIME values, UTC DATE-TIME values and local DATE-TIME values with a `TZID` reference. A local DATE-TIME without timezone association is floating and may represent different actual instants for different recipients. QUANTFORGE instead proposes that a local Calendar value inherit its timezone only from the exact immutable parent Calendar artifact.
+
+RFC 5545 also defines particular behavior for repeated and nonexistent local times. Those RFC-specific defaults are **not adopted** here. QUANTFORGE's fold/gap policy remains Step 2.7 and must be determined through its own Calendar and Authority contract, not inferred from an external standard's default.
+
+The RFC references are design comparisons only; no iCalendar serialization, recurrence engine or IXDTF timestamp format is selected.
+
+### 17.8 Proposed validation and Stage 3 vector families
+
+1. Valid weekly `HH:mm` with each allowed weekday and the exact Calendar timezone context.
+2. Invalid recurring time: `24:00`, `7:30`, `07.30`, whitespace, localized digits, offset or `Z`.
+3. Date-aware closure endpoints with valid calendar dates, leap day and year boundaries.
+4. Invalid dates: impossible month/day, non-leap February 29, year zero, malformed separators or lowercase/alternate delimiter if the candidate is kept canonical.
+5. Invalid closure time: hour 24, minute 60, second 60, fractional seconds, offset, `Z`, bracketed timezone or missing seconds.
+6. Same local civil value under two different Calendar timezone identities must not be treated as the same instant without resolution.
+7. Same exact Calendar reference and local value must not change based on host timezone or current operating-system offset.
+8. Local values detached from their exact Calendar artifact are unresolved, not floating.
+9. DST repeated and nonexistent wall times are parsed as civil values but remain unresolved until Step 2.7 defines behavior.
+10. Session close earlier than or equal to open is not silently interpreted as overnight or full-day; defer to Step 2.8.
+11. All-day/date-only and source sub-second closure claims remain blocked until an explicit representation/precision contract exists.
+12. Source minute precision may map to a second boundary only where source semantics establish that exact boundary; no rounding or truncation.
+13. Canonical UTC timestamps remain `Z`-suffixed and are not accepted as local endpoint values.
+14. Identical pinned Calendar/local inputs produce the same lexical parse result across machines; timezone-to-UTC determinism is tested only after the later resolver steps.
+
+These are proposed vector families. No test was run and no Stage 3 work is marked started by this design review.
+
+### 17.9 Explicit non-decisions and dependencies
+
+- No JSON Schema property/type/pattern is changed or approved by Step 2.5.
+- No new `LocalTime`, `LocalDateTime`, `ZonedDateTime` or custom schema definition is added.
+- No date-time value is converted to UTC in this step.
+- Timezone/tzdb identity and artifact pin validation remain Step 2.6.
+- DST ambiguous-fold and nonexistent-gap policy remains Step 2.7; RFC 5545 defaults are not adopted.
+- Start-before-end, overnight sessions, equal endpoints, full-day closures and local/UTC interval boundary semantics remain Step 2.8.
+- Deterministic local-to-UTC derivation remains Step 2.9.
+- Point-in-time availability, source precision provenance, correction and revocation remain subject to Step 2.10 and AUTH-OPEN-01..12 as applicable.
+- No Schema, Resolver, hash recipe, canonicalization, migration, validator, runtime, backtest or trading code was changed.
+
+### 17.10 Step 2.5 disposition
+
+Step 2.5 is complete as a design review only. It distinguishes recurring minute-precision session wall times, date-aware whole-second closure endpoints and canonical UTC instants; binds local values to the exact parent Calendar context; and records precision and representation limits without changing the Schema.
+
+**Next:** Stage 2 / Step 2.6 — Timezone binding. Stage 2 remains IN_PROGRESS; Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN. Contract Freeze, Schema/Resolver implementation and validation remain NOT AUTHORIZED.
