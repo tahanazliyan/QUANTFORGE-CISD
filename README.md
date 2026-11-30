@@ -18,7 +18,7 @@
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
 - Default branch: main.
 - Active development/integration branch: assistant/direct-development.
-- Pre-change exact-SHA repository-quality checkpoint at source HEAD 04fe5ecb2312d58f65773e19ce621a60fdaa1516: existing PR-triggered Run [#46273650410](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46273650410) (Run #45) completed SUCCESS on that SHA. This is the pre-P0-B baseline; always check the latest branch HEAD before subsequent writes.
+- Latest live `assistant/direct-development` HEAD at this checkpoint: `086cf3156f8b125b2ccc88efddf85cf34c1be889`; exact-SHA Push Run [#54](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46438244190) and existing PR #2 Run [#55](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46438259464) both completed SUCCESS on that SHA. The pre-P0-B `04fe5ecb...` / Run #45 snapshot remains historical.
 - PR #30 and PR #31 are CLOSED / MERGED; PR #31 was integrated by fast-forward, without a separate merge commit.
 - Retained branches: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical; not active development).
 - PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain OPEN and untouched; neither is authorized for merge.
@@ -154,6 +154,21 @@ This is the verified source checkpoint immediately before the final documentatio
 
 - P0-B documentation synchronization covers README, Project Knowledge Index, File Catalog & System Map, and Current Session Handoff. AI Start Here v1.3.0 was reviewed and retained unchanged because its boot sequence and QF-GOV-002 direct-development rules remain aligned.
 - P0-B status: **COMPLETE WITH DOCUMENTED FOLLOW-UP** for the defined synchronization scope. QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED; the Next Execution Roadmap remains DRAFT / OWNER REVIEW REQUIRED.
-- Follow-up finding: the DRAFT Roadmap still cites the older upstream versions Product Master v0.3.0, Workbench Charter v1.0.0, System Architecture v0.3.1, Company Operating Model v1.4.2 and Decision Register v1.14.4. Refresh those references and its source baseline before owner review; this closeout does not approve or activate the Roadmap.
+- Follow-up resolution: the Roadmap v0.1.1 upstream references and source baseline were refreshed in commit `086cf3156f8b125b2ccc88efddf85cf34c1be889`. The Roadmap remains DRAFT / OWNER REVIEW REQUIRED; this documentation update does not approve or activate it.
 - QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION. Effective server-side Branch Protection / Rulesets enforcement remains UNVERIFIED, not a technical PASS.
 - Workbench executable and Arena ZIP importer remain NOT IMPLEMENTED. CISD Strategy Specification remains DRAFT / NOT APPROVED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+
+## Current repository checkpoint — post-Roadmap reference refresh (2026-11-30)
+
+- Live source checkpoint: `assistant/direct-development` @ `086cf3156f8b125b2ccc88efddf85cf34c1be889`; Tree `f963abca7a126f5867d8e294627e174d0ad97ad4`; recursive inventory 177 entries / 157 blobs / 20 directories / 3,322,130 blob bytes; `truncated=false`.
+- File types: 99 Markdown, 11 JSON, 31 Python, 11 PowerShell, 1 YAML, 1 SVG, 2 TXT and 1 `.gitignore`.
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. The three branch refs are `assistant/direct-development`, `main` and historical `arena/mission-1-foundation`.
+- PR #1 (`arena/mission-1-foundation` → `main`) and PR #2 (`assistant/direct-development` → `main`) remain OPEN / UNMERGED. Neither is authorized for merge.
+- Push Run #54 (`46438244190`) and existing PR #2 Run #55 (`46438259464`) both completed SUCCESS on exact HEAD `086cf315...`.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION. Branch summaries report `protected=false`; detailed branch-protection access returned 403 and the Rulesets endpoint returned 403 because GitHub Pro or public visibility is required. Effective server-side enforcement remains UNVERIFIED.
+- P0-B synchronization is COMPLETE WITH DOCUMENTED FOLLOW-UP for its defined scope. The Roadmap reference/baseline follow-up is now resolved; QF-REPO-002 remains DRAFT / OWNER APPROVAL REQUIRED and Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
+- Active CISD technical work remains Authority & Calendar Closure: Stage 1 is REVIEWED / EXIT BLOCKED; Stage 2 is IN_PROGRESS; the next design-only action is Checklist Step 2.3 — closure-evidence lifecycle, correction, cancellation and revocation semantics.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+This checkpoint records the exact pre-closeout source state. The documentation-only commit that updates this checkpoint is discoverable as the next child commit on `assistant/direct-development`; always re-read the branch ref before a subsequent write.

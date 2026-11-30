@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.23.0
+- Version: 0.24.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-11-30
-- Latest audited inventory checkpoint: `bb3787ae40fd490ba6140de454c2278e03e8076b`
+- Latest audited inventory checkpoint: `086cf3156f8b125b2ccc88efddf85cf34c1be889`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
 
@@ -445,12 +445,12 @@ Explicit Owner Authorization (live path remains closed by default)
 
 | Planned path | Status | نقش/محتوا | وابستگی و معیار پذیرش |
 |---|---|---|---|
-| `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.3.0 | تعریف محصول، users/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | EXISTS / APPROVED PRODUCT CHARTER / IMPLEMENTATION NOT STARTED | هویت محصول Workbench، capability domains، boundaries و lifecycle | مرجع canonical قابلیت‌های محصول Workbench؛ implementation status جداگانه evidence می‌شود |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL BASELINE v0.3.0 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.3.0؛ مکمل Workbench Charter و مرجع canonical معماری فنی هدف |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.4.0 | تعریف محصول، users/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | EXISTS / APPROVED PRODUCT / TECHNICAL DIRECTION v1.1.0 / IMPLEMENTATION NOT STARTED | هویت محصول Workbench، هفت capability domain، boundaries و lifecycle | مرجع canonical قابلیت‌ها و مرزهای Workbench؛ implementation status جداگانه evidence می‌شود |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL ARCHITECTURE BASELINE v0.4.0 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.4.0؛ مکمل Workbench Charter v1.1.0 و مرجع canonical معماری فنی هدف |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md` | EXISTS / HISTORICAL / SUPERSEDED / NOT AN ACTIVE EXECUTION AUTHORIZATION | برنامه تاریخی سه‌جلسه‌ای Arena، M-0003..M-0005 و workflow مبتنی بر GitHub Agent/fork | تصمیم‌های جاری Arena Workspace ZIP Exchange و QF-GOV-002 بر این برنامه تاریخی مقدم‌اند؛ هیچ مأموریتی از وجود این سند مجاز نمی‌شود |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | EXISTS / APPROVED BASELINE v1.4.1 | نقش‌ها، اختیارات، Workbench، Arena ZIP intake و QF-GOV-002 | مرجع canonical مدل عملیاتی و مستقیم‌سازی توسعه روزمره |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | EXISTS / ACTIVE v1.14.3 | شناسه‌ها و status تصمیم‌های شرکت/محصول/معماری | Index تصمیم‌ها؛ rationale در اسناد canonical حوزه‌ای می‌ماند |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | EXISTS / APPROVED BASELINE v1.4.3 | نقش‌ها، اختیارات، Workbench، Arena ZIP intake و QF-GOV-002 | مرجع canonical مدل عملیاتی و مستقیم‌سازی توسعه روزمره |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | EXISTS / ACTIVE v1.14.5 | شناسه‌ها و status تصمیم‌های شرکت/محصول/معماری | Index تصمیم‌ها؛ rationale در اسناد canonical حوزه‌ای می‌ماند |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md` | EXISTS / APPROVED WORKFLOW v1.1.0 / IMPLEMENTATION NOT STARTED | ZIP package, quarantine, manifest/hash/path validation و direct integration | مرجع canonical intake/security Arena؛ Arena write/approval/merge authority ندارد |
 | همین سند: `QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | IN_PROGRESS در زمان ایجاد / سپس EXISTS | inventory، path ownership، family mapping، status، dependencies، planned file register و lifecycle | باید با tree واقعی و Knowledge Index همگام شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARCHITECTURE_DECISION_LOG.md` | PROPOSED / DEFERRED | فقط در صورت اثبات نیاز به تجمیع معماری؛ در حال حاضر Decision Register و سندهای canonical موجود را duplicate نکند | ایجاد فقط پس از audit ساختار تصمیم‌های فعلی |
@@ -977,6 +977,7 @@ The evidence package is a snapshot-specific audit record. It does not create add
 | 0.12.0 | 2026-11-28 | Refresh the current integration inventory to PR #30 merge commit 1a81f83...; record 146 blobs, 16 directories, 162 entries, current file types and 29-branch cleanup outcome. |
 | 0.13.0 | 2026-11-28 | Repair version-history table structure and add the verified 147-file post-merge synchronization-branch snapshot. |
 | 0.14.0 | 2026-11-28 | Refresh the current integration Tree to 151 blobs / 20 directories / 171 entries; record Workbench as primary shell, LOC as subsystem, and QF-GOV-002 direct-integration policy. |
+| 0.24.0 | 2026-11-30 | Refresh active F01 canonical-version references and append the exact 086cf315 source inventory: 177 entries / 157 blobs / 20 directories / 3,322,130 blob bytes; exact-SHA Push and PR CI both SUCCESS. |
 
 
 ### 14.5 Historical PR #30 delivery snapshot
@@ -1156,3 +1157,25 @@ This section supersedes earlier current inventory checkpoints without rewriting 
 | `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md` | Two-layer execution sequencing: detailed rationale plus compressed dependency-driven work packages P0–P9 | DRAFT / OWNER REVIEW REQUIRED |
 
 این اسناد جایگزین Product Master، System Architecture، Company Operating Model یا roadmap دامنه‌ای نمی‌شوند؛ اولی استاندارد بهداشت مخزن را پیشنهاد می‌کند و دومی ترتیب اجرایی را از اسناد مصوب استخراج می‌کند.
+
+
+## 14.16 — Post-Roadmap reference refresh inventory — 2026-11-30
+
+### Exact source snapshot
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Source HEAD: `086cf3156f8b125b2ccc88efddf85cf34c1be889`.
+- Tree SHA: `f963abca7a126f5867d8e294627e174d0ad97ad4`.
+- Recursive Tree: 177 entries; 157 blobs/files; 20 directory entries; 3,322,130 blob bytes; `truncated=false`.
+- File types: 99 Markdown, 11 JSON, 31 Python, 11 PowerShell, 1 YAML, 1 SVG, 2 TXT and 1 `.gitignore`.
+- `main`: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; observed refs: `assistant/direct-development`, `main`, `arena/mission-1-foundation`.
+- PR #1: OPEN / UNMERGED (`arena/mission-1-foundation` → `main`). PR #2: OPEN / UNMERGED (`assistant/direct-development` → `main`), head at this source SHA.
+- Exact-SHA Push Run #54 (`46438244190`) and existing PR #2 Run #55 (`46438259464`) both completed SUCCESS.
+- Branch summary returned `protected=false`; detailed Branch Protection read returned 403 and Rulesets read returned 403 (GitHub Pro or public visibility required). Effective server-side enforcement remains UNVERIFIED.
+- Product Master v0.4.0, Workbench Charter v1.1.0, System Architecture v0.4.0, Company Operating Model v1.4.3 and Decision Register v1.14.5 are the current upstream baselines.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION. QF-REPO-002 v0.1.0 remains DRAFT / OWNER APPROVAL REQUIRED. Next Execution Roadmap v0.1.1 remains DRAFT / OWNER REVIEW REQUIRED.
+- The active CISD design next action is Authority & Calendar Closure Checklist Stage 2 / Step 2.3. This is design-only; no schema, resolver, hash recipe or executable implementation follows automatically.
+- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+This is the fully read-back source snapshot immediately before the post-086 documentation closeout commit. Earlier inventory sections remain immutable historical snapshots; this section supersedes them for the observed 2026-11-30 source baseline.

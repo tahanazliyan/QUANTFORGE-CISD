@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 3.7.0
+- Version: 3.8.0
 - Status: ACTIVE
 - Updated: 2026-11-30
 - Branch: `assistant/direct-development`
@@ -464,3 +464,18 @@ Continue QF-REPO-001's remaining semantic/version/provenance and external-refere
 - Next Execution Roadmap v0.1.1 now cites the current upstream baselines (Product Master v0.4.0, Workbench Charter v1.1.0, System Architecture v0.4.0, Company Operating Model v1.4.3, Decision Register v1.14.5 and Arena Exchange Protocol v1.1.0) and the exact source snapshot at `f3b6927f389d0cda6f26b1f9cd7d2c73b091896f`. Its stages, acceptance criteria and Gates are unchanged. The Roadmap remains DRAFT / OWNER REVIEW REQUIRED and grants no execution authorization.
 - QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; effective Branch Protection / Rulesets enforcement remains UNVERIFIED.
 - Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+
+## 12. Post-086 continuity checkpoint — 2026-11-30
+
+- Latest read-back source checkpoint: `assistant/direct-development` @ `086cf3156f8b125b2ccc88efddf85cf34c1be889`; Tree `f963abca7a126f5867d8e294627e174d0ad97ad4`; 177 entries / 157 blobs / 20 directories / 3,322,130 blob bytes; `truncated=false`.
+- Exact-SHA Repository Quality: Push Run #54 and existing PR #2 Run #55 both completed SUCCESS on `086cf315...`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED.
+- P0-A is CLOSED. P0-B is COMPLETE WITH DOCUMENTED FOLLOW-UP; its defined README/Index/Catalog/Handoff synchronization is complete and the Roadmap v0.1.1 source-reference refresh is complete.
+- Product Master v0.4.0, Workbench Charter v1.1.0, System Architecture v0.4.0, Company Operating Model v1.4.3 and Decision Register v1.14.5 remain the current upstream baselines.
+- This Knowledge Index is v3.8.0; File Catalog is v0.24.0; Current Session Handoff is v1.60.0; Roadmap is v0.1.1 / DRAFT / OWNER REVIEW REQUIRED; QF-REPO-002 is v0.1.0 / DRAFT / OWNER APPROVAL REQUIRED.
+- **Next active CISD design action:** `AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`, Stage 2 / Step 2.3 — closure-evidence lifecycle, correction, cancellation and revocation semantics. Design only; no Schema, Resolver, hash recipe or code implementation is authorized by this step.
+- Stage 1 remains REVIEWED / EXIT BLOCKED with AUTH-OPEN-01..12 OPEN; Stage 2 remains IN_PROGRESS; Stages 3–6 remain NOT_STARTED.
+- Workbench/Arena ZIP importer are NOT IMPLEMENTED; CISD Strategy Specification remains DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Effective GitHub Branch Protection / Rulesets enforcement remains UNVERIFIED under the current API access limitations.
+
+The preceding dated checkpoints remain historical. Use the live branch HEAD and the dedicated work-package checklist before any later write or status change.

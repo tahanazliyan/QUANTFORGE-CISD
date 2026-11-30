@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.59.0
+- Version: 1.60.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-11-30
 
-> Historical-state rule: Sections 1–60 are dated historical checkpoints. Section 61 is the latest Roadmap reference/baseline refresh checkpoint as of 2026-11-30. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–61 are dated historical checkpoints. Section 62 is the latest fully read-back source checkpoint before the post-086 documentation closeout. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1976,3 +1976,67 @@ Continue the remaining unique-URL reachability checks and semantic/version/prove
 ### Closeout integrity condition
 - Intended changed paths: `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md`, `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md`, `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` only.
 - Advance `assistant/direct-development` from the exact expected HEAD `f3b6927f389d0cda6f26b1f9cd7d2c73b091896f` as a normal fast-forward with an expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks before reporting completion.
+
+
+## 62. 2026-11-30 — Post-086 live verification and next technical action
+
+### Exact live source checkpoint before this documentation closeout
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`.
+- Branch: `assistant/direct-development`.
+- Exact HEAD: `086cf3156f8b125b2ccc88efddf85cf34c1be889`; commit date reported by GitHub: `2026-11-30T14:22:29Z`.
+- Tree SHA: `f963abca7a126f5867d8e294627e174d0ad97ad4`; recursive Tree: 177 entries / 157 blobs / 20 directories / 3,322,130 blob bytes; `truncated=false`.
+- File types: 99 Markdown, 11 JSON, 31 Python, 11 PowerShell, 1 YAML, 1 SVG, 2 TXT and 1 `.gitignore`.
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Three branch refs: `assistant/direct-development`, `main` and historical `arena/mission-1-foundation`.
+- PR #1: OPEN / UNMERGED; head `bd3de8d379b81a5872c2315ef863c2641a031dd1`; `arena/mission-1-foundation` → `main`.
+- PR #2: OPEN / UNMERGED; head `086cf3156f8b125b2ccc88efddf85cf34c1be889`; `assistant/direct-development` → `main`.
+- Push Run #54 (ID `46438244190`) and existing PR #2 Run #55 (ID `46438259464`) both completed SUCCESS on this exact SHA.
+- No new branch or PR was created. No merge or main update occurred in the source checkpoint.
+
+### Security and repository-control limitations
+
+- Branch API summaries report `protected=false` for `assistant/direct-development` and `main`.
+- Detailed Branch Protection GET returned 403 / Resource not accessible by integration. Rulesets GET returned 403 with GitHub message requiring GitHub Pro or public repository visibility.
+- Effective server-side Branch Protection / Rulesets enforcement remains **UNVERIFIED**. Do not infer a security PASS from branch-summary fields or the owner-accepted QF-REPO-001 limitation.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; no GitHub plan, visibility, permission or security setting was changed.
+
+### Documentation and work-package status at this checkpoint
+
+- P0-A: CLOSED.
+- P0-B: COMPLETE WITH DOCUMENTED FOLLOW-UP for its defined synchronization scope. The subsequent Roadmap v0.1.1 reference/source-baseline refresh is recorded in Commit `086cf315...`; upstream references now match Product Master v0.4.0, Workbench Charter v1.1.0, System Architecture v0.4.0, Company Operating Model v1.4.3 and Decision Register v1.14.5.
+- QF-REPO-002 v0.1.0: DRAFT / OWNER APPROVAL REQUIRED.
+- Next Execution Roadmap v0.1.1: DRAFT / OWNER REVIEW REQUIRED. The version-reference refresh did not approve its stages or authorize implementation.
+- Knowledge Index before this closeout: v3.7.0. File Catalog: v0.23.0. Current Session Handoff before this closeout: v1.59.0.
+- Workbench executable and Arena ZIP importer: NOT IMPLEMENTED.
+- CISD Strategy Specification: DRAFT / NOT APPROVED.
+- MT5: READ_ONLY. Demo: NOT AUTHORIZED. LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
+
+### Active CISD technical work package — Authority & Calendar Closure
+
+Canonical tracker: `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md`.
+
+- Stage 1 — Authority Evidence & Provenance: REVIEWED / EXIT BLOCKED; Steps 1.1–1.10 are design/review only; AUTH-OPEN-01..12 remain OPEN.
+- Stage 2 — Calendar Closure & Local-Time Semantics: IN_PROGRESS; Steps 2.1 and 2.2 are complete as PROPOSED / NON-NORMATIVE design review only.
+- Stage 3 — Golden Vectors and adversarial review: NOT_STARTED.
+- Stage 4 — Contract Freeze: NOT_STARTED / NOT AUTHORIZED.
+- Stage 5 — Schema/Resolver implementation and regression: NOT_STARTED.
+- Stage 6 — aggregate integration and Windows validation: NOT_STARTED.
+- **Next action: Stage 2 / Step 2.3 — closure-evidence lifecycle, correction, cancellation and revocation semantics.**
+- Step 2.3 is design-only. Do not edit Schema, Resolver, hash/canonicalization recipes, migration code or executable implementation; do not mark any Gate or progress percentage VALIDATED based on design notes.
+
+### Post-086 documentation closeout scope
+
+- Intended existing paths only: `README.md`, Project Knowledge Index, File Catalog & System Map and this Current Session Handoff.
+- Update the active README state and resolve its obsolete Roadmap-reference follow-up note.
+- Refresh the File Catalog inventory against the exact source Tree above and correct stale current-version rows in its active canonical-document table; preserve all historical snapshots.
+- Advance the Knowledge Index and this Handoff to their next versions and identify Step 2.3 as the active next design task.
+- Use one normal fast-forward commit on `assistant/direct-development` with expected-HEAD guard; read back the final commit, changed paths and exact-SHA Push / existing PR checks.
+- No changes to `main`, repository settings, permissions, PR merge state, Arena, MT5, Broker or trading operations.
+
+### Owner-reserved gates
+
+- Taha remains the final approver for QF-REPO-002 activation and Roadmap approval.
+- CISD Strategy Specification freeze/approval remains an explicit owner gate.
+- No Workbench implementation mission, Arena dispatch, Demo or LIVE operation is inferred from this handoff or from the broad technical delegation.
+- The Handoff's own closeout commit is not self-referenced in this document; its exact SHA and CI must be read from the live branch ref / Git history after the update.
