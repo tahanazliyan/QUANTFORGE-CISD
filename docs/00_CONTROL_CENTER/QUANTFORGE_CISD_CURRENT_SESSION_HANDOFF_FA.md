@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.66.0
+- Version: 1.67.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-11-30
+- Updated: 2026-12-01
 
-> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is a historical CISD checkpoint. Section 67 records QF-WB-6 approval; Section 68 records WB1-M01 mission design. Both SHAs are checkpoints, not substitutes for a fresh live-ref read before dispatch or later writes. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is a historical CISD checkpoint. Section 67 records QF-WB-6 approval; Section 68 records WB1-M01 mission design; Section 69 records the controlled Arena directory. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2352,3 +2352,15 @@ No GitHub permission, Branch Protection, Ruleset, visibility, organization, Aren
 ### Repository operations
 
 No source code, Canonical schema, validator, GitHub setting, permission, PR or `main` ref is changed by the Mission design. Any accepted Arena package must undergo manual quarantine, complete validation and Alice's independent review before direct integration under QF-GOV-002.
+
+
+---
+
+## 69. 2026-12-01 — Root Arena controlled delivery directory
+
+- Added root path `Arena/README.md` on `assistant/direct-development`.
+- Purpose: track reviewed Arena mission deliveries and approved/sanitized post-review records.
+- Prohibited: raw/unreviewed Arena ZIPs, PAYLOAD files, rejected packages, executable outputs, secrets or raw sensitive logs in Canonical.
+- Arena Agent Mode workflow: no GitHub repository connection; upload the exact Mission Brief; build within the session workspace; download ZIP; attach it to the QUANTFORGE conversation; Alice independently quarantines/reviews it. Only accepted sanitized records may later be stored under `Arena/`.
+- This folder is not the quarantine workspace and must not be used to bypass the Arena Offline Workspace & Artifact Exchange Protocol.
+- Current Mission WB1-M01 remains READY FOR ARENA DISPATCH; no dispatch, execution, package receipt or acceptance is claimed by this directory commit.

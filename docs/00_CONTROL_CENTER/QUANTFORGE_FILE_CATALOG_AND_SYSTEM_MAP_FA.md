@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.30.0
+- Version: 0.31.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-11-30
+- Last refreshed: 2026-12-01
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1280,3 +1280,12 @@ This is the exact pre-change inventory for the Step 2.6 documentation package. E
 - Added exact create-only file allowlist, twelve acceptance criteria, Windows launch commands, test and screenshot evidence, ZIP manifest expectations and security stop conditions.
 - No Workbench source code, executable test, UI runtime, ZIP importer or Arena dispatch was performed by this documentation change.
 - The current Mission dispatch SHA must be read again from the live branch after this commit; the parent SHA above is a pre-change snapshot, not an Arena dispatch SHA.
+
+
+## 14.23 — Root Arena directory registration — 2026-12-01
+
+- Added `Arena/README.md` as the root directory entry for controlled Arena delivery records.
+- Purpose is limited to the index and approved/sanitized post-review records; it is not an intake, quarantine, extraction or execution folder.
+- Raw Arena ZIPs, unreviewed PAYLOADs, rejected packages and raw logs remain outside Canonical in accordance with the Arena Offline Exchange Protocol.
+- The Arena Agent must run without GitHub repository connection and return a session Workspace ZIP for Alice's independent review.
+- This directory creation does not represent Arena dispatch, code execution, package receipt or Mission acceptance.

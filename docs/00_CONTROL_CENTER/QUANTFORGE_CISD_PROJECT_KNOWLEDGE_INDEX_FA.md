@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.4.0
+- Version: 4.5.0
 - Status: ACTIVE
-- Updated: 2026-11-30
+- Updated: 2026-12-01
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -553,3 +553,13 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Arena فقط ZIP تحویل می‌دهد؛ تا قبل از Stage 2/Importer، قرنطینه و بررسی بسته دستی و خارج از Worktree است. هیچ Arena write یا routine branch/PR مجاز نیست.
 - Arena Dispatch و Code Execution در زمان ثبت این checkpoint انجام نشده‌اند. Workbench executable هنوز `NOT IMPLEMENTED` است.
 - WB1-M01 اولین Mission مرحلهٔ ۱ است؛ WB1-M02 تا WB1-M05 و Stage-1 acceptance هنوز اجرا نشده‌اند.
+
+
+## 19. Arena delivery records — 2026-12-01
+
+- Root directory: [Arena](../../Arena/README.md).
+- Purpose: index of reviewed Arena mission deliveries and approved, sanitized records only.
+- It is **not** a raw ZIP upload area, quarantine workspace or execution location. Unreviewed ZIPs, PAYLOAD files and rejected packages must remain outside Canonical.
+- Approved flow: Arena Agent Mode without GitHub connection → session Workspace ZIP download → attach ZIP to the QUANTFORGE conversation → Alice quarantine/review → only approved sanitized records may be registered under `Arena/`.
+- Arena has no GitHub credentials, Canonical write, approval, merge or promotion authority. Routine accepted integration remains governed by QF-GOV-002.
+- Current Mission: WB1-M01; ready for dispatch, execution not yet verified.

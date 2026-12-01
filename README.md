@@ -46,6 +46,10 @@
 | File inventory | [File Catalog & System Map](docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md) |
 | Current execution snapshot | [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) |
 
+## Arena delivery records
+
+- [Arena directory](Arena/README.md): reviewed Arena delivery records and approved/sanitized post-review summaries only. Do not upload raw ZIPs or unreviewed payloads into Canonical; return Arena ZIP packages to Alice through the QUANTFORGE conversation for quarantine and independent review.
+
 ## Security and evidence principles
 
 - No credentials, secrets, broker/account details or raw private conversation exports in Git or Arena packages.
