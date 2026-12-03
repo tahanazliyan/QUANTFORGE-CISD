@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.21.0
+- Version: 1.21.1
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -298,3 +298,9 @@
 - Scope: local read-only diagnostics; no new dependencies, persistence, background jobs, network, repository, MT5 or broker behavior.
 - Canonical references: Mission Brief `QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md`; Current Handoff §72; File Catalog §14.26; Knowledge Index §22.
 - Re-read the live branch SHA immediately before dispatch; package source and target-base SHA must be identical.
+
+## 2026-12-03 — WB1-M02 Package 002 accepted and integrated
+
+- WB1-M02 was accepted and integrated in commit 6c930c4cae5273bb0504eb4644cc6bba8fdf0308 on ssistant/direct-development.
+- Acceptance details and evidence are recorded in the sanitized closeout and Current Session Handoff §73.
+- Stage 1 remains IN PROGRESS; no main promotion or M03 execution.

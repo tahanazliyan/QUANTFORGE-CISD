@@ -217,3 +217,10 @@ This checkpoint records the exact pre-closeout source state. The documentation-o
 - IANA release 2026f (27 October 2026) is a research snapshot, not a mandatory QUANTFORGE Calendar selection. No tzdb package or resolver was selected.
 - No JSON Schema, Resolver, hash recipe, migration code, host setting or executable implementation was changed. No local validation or engineering Gate was advanced.
 - Next technical design action: Stage 2 / Step 2.7 — DST Fold/Gap Semantics. Stage 2 remains IN_PROGRESS; Contract Freeze and implementation remain unauthorized.
+## WB1-M02 — ACCEPTED / INTEGRATED (2026-12-03)
+
+- Dashboard and System Status now use five bounded, read-only local runtime checks, strict health aggregation, derived status counts and working in-memory Refresh actions.
+- Package QF-ARENA-PKG-WB1-M02-002 passed independent review and owner acceptance; exact five-file scope integrated in commit 6c930c4cae5273bb0504eb4644cc6bba8fdf0308 on ssistant/direct-development.
+- Windows 10 build 19045 / Python 3.14.7 / PySide6 6.12.0 / Qt 6.12.0; full suite 135/135; owner manually refreshed both pages in the real GUI and supplied two genuine screenshots.
+- All seven product capability domains remain NOT IMPLEMENTED; runtime health is not product or trading readiness. QF-WB-6 Stage 1 remains IN PROGRESS.
+- PySide6 distribution/license review remains an open release gate. main was not modified or promoted.

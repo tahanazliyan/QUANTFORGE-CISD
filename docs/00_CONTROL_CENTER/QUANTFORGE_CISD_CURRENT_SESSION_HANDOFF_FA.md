@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.70.0
+- Version: 1.70.1
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-03
 
@@ -2438,3 +2438,17 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Scope: local read-only runtime diagnostics, immutable snapshots, truthful Dashboard health summary, System Status details and manual Refresh.
 - Expected `NOT IMPLEMENTED` capability modules are independent of runtime health. No new dependency, SQLite, Job Center, background execution, persistence, network, Git/GitHub, telemetry, MT5, broker or order behavior.
 - Arena remains ZIP-only; quarantine and independent review remain mandatory. No M02 source implementation, runtime test, Windows demonstration or package delivery is claimed.
+---
+
+## 73. 2026-12-03 — WB1-M02 accepted and integrated
+
+- WB1-M02 — Dashboard & System Status / Local Runtime Diagnostics: **ACCEPTED / INTEGRATED**.
+- Package: QF-ARENA-PKG-WB1-M02-002; ZIP SHA-256: 008dbe7f98c782c2642973ed99e006516bae7b392a60f5cbab4e403674bd3b89.
+- Baseline parent: 2856378bec75e5d40d20acf8ddac78c35f5be974; implementation commit: 6c930c4cae5273bb0504eb4644cc6bba8fdf0308 on ssistant/direct-development.
+- Exactly five payload paths integrated (2 CREATE + 3 MODIFY); package manifest, 23/23 checksums, payload hashes, allowlist and baseline blobs verified.
+- All 13 acceptance criteria PASS. Windows 10 build 19045 x64; Python 3.14.7; PySide6/Qt 6.12.0; pip check clean; Windows full test suite 135/135; GUI exit code 0.
+- Project Owner confirms manually clicking Refresh on Dashboard and System Status before capturing two real Windows screenshots; Alice reviewed both screenshots.
+- Sanitized closeout: Arena/approved/WB1-M02/QF-WB1-M02-PKG-002-CLOSEOUT-2026-12-03.md.
+- NIT-001 remains a non-blocking whitespace-only label/detail hardening note for a separate tested change.
+- Stage 1 remains **IN PROGRESS**; seven capability domains remain **NOT IMPLEMENTED**; PySide6 distribution/license review remains OPEN; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No change to main; no PR review, approval or merge; no M03 execution.
