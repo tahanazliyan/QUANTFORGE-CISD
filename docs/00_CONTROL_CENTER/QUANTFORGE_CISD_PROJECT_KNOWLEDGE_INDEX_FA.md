@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.8.0
+- Version: 4.9.0
 - Status: ACTIVE
 - Updated: 2026-12-03
 - Branch: `assistant/direct-development`
@@ -586,9 +586,18 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 ## 22. WB1-M02 — Dashboard and System Status Mission — 2026-12-03
 
 - Canonical Mission Brief: [Workbench Stage 1 / Mission 02](QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md), Document ID `QF-WB1-M02-001`, v1.0.0.
-- Status: **TECHNICAL MISSION CONTRACT READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Status at registration (historical checkpoint): **TECHNICAL MISSION CONTRACT READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
 - Scope: local read-only runtime diagnostics, immutable snapshots, explicit health-state aggregation, Dashboard health summary, System Status detail and working Refresh actions.
 - Seven capability-domain states remain separately sourced from the immutable registry. Intentional `NOT IMPLEMENTED` capabilities must not be treated as failed runtime checks.
 - No new dependency, SQLite, Job Center, background execution, persistence, network, Git/GitHub, telemetry, MT5 or broker/order integration.
 - Arena dispatch must pin `source_commit_sha` and `target_base_commit_sha` to the same live `assistant/direct-development` SHA. The design checkpoint `5a426b0a834e389a965dfed84cdffbf161a4ad92` predates the contract registration.
-- ZIP-only delivery, quarantine, independent review and QF-GOV-002 integration rules remain mandatory. No implementation evidence or Mission acceptance is claimed.
+- ZIP-only delivery, quarantine, independent review and QF-GOV-002 integration rules remain mandatory. At this registration checkpoint, no implementation evidence or Mission acceptance was claimed; see §23 for the subsequent accepted integration.
+
+## 23. WB1-M02 — Package 002 accepted and integrated — 2026-12-03
+
+- WB1-M02 Dashboard & System Status / Local Runtime Diagnostics is **ACCEPTED / INTEGRATED**. Canonical code commit: `6c930c4cae5273bb0504eb4644cc6bba8fdf0308` on `assistant/direct-development`, parent `2856378bec75e5d40d20acf8ddac78c35f5be974`.
+- Package: `QF-ARENA-PKG-WB1-M02-002`; SHA-256 `008dbe7f98c782c2642973ed99e006516bae7b392a60f5cbab4e403674bd3b89`; exact five-file scope; no new dependencies.
+- All 13 acceptance criteria PASS. Windows 10 build 19045 x64; Python 3.14.7; PySide6/Qt 6.12.0; pip check clean; Windows suite 135/135; GUI exit code 0; Project Owner manually refreshed both pages and Alice reviewed both genuine screenshots.
+- Canonical closeout: [WB1-M02 Package 002 Closeout](../../Arena/approved/WB1-M02/QF-WB1-M02-PKG-002-CLOSEOUT-2026-12-03.md). File inventory is recorded in File Catalog §14.27; current status in Current Session Handoff §73.
+- NIT-001 remains a non-blocking hardening item. Seven capability domains remain NOT IMPLEMENTED; runtime HEALTHY is not capability or trading readiness.
+- QF-WB-6 Stage 1 remains IN PROGRESS. PySide6 distribution/license review remains OPEN; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED. No M03 execution or main promotion is implied.

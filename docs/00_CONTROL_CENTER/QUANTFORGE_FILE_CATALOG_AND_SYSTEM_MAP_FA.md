@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.34.0
+- Version: 0.35.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1329,9 +1329,20 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 ## 14.26 — WB1-M02 Mission Contract — 2026-12-03
 
 - Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md`; Document ID `QF-WB1-M02-001`, v1.0.0.
-- Status: **TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Status at registration (historical checkpoint): **TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
 - Objective: extend Dashboard and System Status with local, read-only runtime diagnostics and an evidence-derived health summary; keep capability status separate.
 - Diagnostics cover Python support, installed Workbench/PySide6 metadata, Qt/PySide compatibility and capability-registry invariants only. They must not infer storage, job, repository, market, broker or network health.
 - No new third-party dependencies, SQLite, background workers, persistence, network, telemetry, MT5, broker or order operations.
 - Design-time checkpoint `5a426b0a834e389a965dfed84cdffbf161a4ad92` predates this documentation update and is not a valid dispatch baseline. At dispatch, source and target-base SHA must both equal the current live branch SHA.
 - Exact five-path allowlist, 13 acceptance criteria, Windows GUI evidence and ZIP/quarantine rules are in the Mission Brief. Execution is NOT STARTED; no implementation or test PASS is claimed.
+
+## 14.27 — WB1-M02 Package 002 accepted implementation and closeout — 2026-12-03
+
+- Mission: WB1-M02 — Dashboard & System Status / Local Runtime Diagnostics; disposition **ACCEPTED / INTEGRATED**.
+- Package: `QF-ARENA-PKG-WB1-M02-002`; archive SHA-256 `008dbe7f98c782c2642973ed99e006516bae7b392a60f5cbab4e403674bd3b89`.
+- Baseline / implementation parent: `2856378bec75e5d40d20acf8ddac78c35f5be974`; code commit `6c930c4cae5273bb0504eb4644cc6bba8fdf0308`; first documentation commit `b64f16d95f89db990e35f194b8036c37c5e6579d`.
+- Exactly five implementation paths were integrated (2 CREATE + 3 MODIFY). The archive contained 24 regular files; `SHA256SUMS` verified 23/23 entries; all five payload manifest hashes and baseline blobs matched. No dependency or `pyproject.toml` change.
+- Acceptance: 13/13 AC PASS; Windows 10 build 19045 x64; Python 3.14.7; PySide6/Qt 6.12.0; `pip check` clean; full Windows unittest suite 135/135 PASS (exit 0); genuine GUI exit 0; Owner-confirmed manual Refresh on both pages and Alice-reviewed screenshots.
+- Sanitized closeout: `Arena/approved/WB1-M02/QF-WB1-M02-PKG-002-CLOSEOUT-2026-12-03.md`. Raw ZIP, screenshots and logs remain outside Canonical.
+- NIT-001 (whitespace-only `label`/`detail` hardening) remains non-blocking and is not included in this package.
+- Stage 1 remains IN PROGRESS; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

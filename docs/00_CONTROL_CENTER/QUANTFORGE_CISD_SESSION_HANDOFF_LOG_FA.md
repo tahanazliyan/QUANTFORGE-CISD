@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.21.1
+- Version: 1.21.2
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -301,6 +301,13 @@
 
 ## 2026-12-03 — WB1-M02 Package 002 accepted and integrated
 
-- WB1-M02 was accepted and integrated in commit 6c930c4cae5273bb0504eb4644cc6bba8fdf0308 on ssistant/direct-development.
+- WB1-M02 was accepted and integrated in commit 6c930c4cae5273bb0504eb4644cc6bba8fdf0308 on assistant/direct-development.
 - Acceptance details and evidence are recorded in the sanitized closeout and Current Session Handoff §73.
 - Stage 1 remains IN PROGRESS; no main promotion or M03 execution.
+
+
+## 2026-12-03 — WB1-M02 closeout metadata correction
+
+- Corrected two test-path entries and escaped branch-name control characters discovered during independent live GitHub read-back.
+- No implementation file, test evidence, package payload or `main` branch content changed.
+- Corrected records: sanitized WB1-M02 Package 002 closeout, README, Current Session Handoff, File Catalog and Knowledge Index.

@@ -19,8 +19,8 @@ Exactly five allowlisted paths were integrated (2 CREATE + 3 MODIFY):
 - src/quantforge_workbench/diagnostics.py — CREATE
 - src/quantforge_workbench/ui/pages/dashboard_page.py — MODIFY
 - src/quantforge_workbench/ui/pages/system_status_page.py — MODIFY
-- 	ests/workbench/test_diagnostics.py — CREATE
-- 	ests/workbench/test_ui_smoke.py — MODIFY
+- tests/workbench/test_diagnostics.py — CREATE
+- tests/workbench/test_ui_smoke.py — MODIFY
 
 The package inventory contained 24 regular files. SHA256SUMS covered all 23 files other than itself (23/23). All five payload sizes and SHA-256 values matched the manifest. Patch scope, baseline blobs, exact local target hashes and staged path inventory were checked before the code commit. No dependency or pyproject.toml change was made.
 
@@ -51,7 +51,7 @@ The package inventory contained 24 regular files. SHA256SUMS covered all 23 file
 
 ## 3. Integration provenance
 
-- Local and live remote ssistant/direct-development matched the package baseline immediately before integration.
+- Local and live remote assistant/direct-development matched the package baseline immediately before integration.
 - The three MODIFY pre-image Git blob IDs matched the reviewed baseline; both CREATE paths were absent.
 - Only the five authorized paths were staged for the implementation commit.
 - Implementation commit parent is the reviewed baseline; normal non-force push and GitHub read-back were verified.
