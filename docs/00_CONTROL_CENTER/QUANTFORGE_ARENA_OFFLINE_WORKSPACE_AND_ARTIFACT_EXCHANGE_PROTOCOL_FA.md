@@ -1,8 +1,8 @@
 # QUANTFORGE Arena Offline Workspace & Artifact Exchange Protocol
 
 - Document ID: QF-ARENA-EXCHANGE-001
-- Version: 1.1.0
-- Status: APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED
+- Version: 1.2.0
+- Status: OWNER-AUTHORIZED WORKFLOW / REPOSITORY INBOX AVAILABLE / AUTOMATED IMPORTER NOT IMPLEMENTED
 - Date: 2026-11-28
 - Canonical owner: Alice, CTO / Chief Architect
 - Product and security authority: Taha
@@ -16,7 +16,7 @@ The QUANTFORGE Workbench owns local receipt, quarantine, validation, extraction,
 
 ## 2. End-to-end workflow
 
-Arena Workspace → ZIP package → Workbench quarantine → manifest and archive validation → safe extraction outside the tracked repository → Alice technical review and validation → direct integration on assistant/direct-development → repository-quality Check.
+Arena Workspace → ZIP package → owner-selected extracted-content mirror at `Arena/incoming/<mission_id>/<package_id>/` (untrusted transport only) → copy to a fresh quarantine directory outside source/runtime paths → manifest, checksum and path validation → Alice technical review and validation → direct integration of accepted allowlisted files on assistant/direct-development → repository-quality Check.
 
 The Workbench UI may expose an Import Package action, but it must execute the full validation pipeline before extraction or staging. Accepted candidates are reviewed in an external staging workspace and then applied directly to assistant/direct-development; a Git review branch is not part of the routine path.
 
@@ -36,7 +36,9 @@ A SHA-256 match proves byte integrity against the manifest; it does not prove th
 
 ## 4. Intake and archive security
 
-- Treat the ZIP and every contained file as untrusted.
+- Treat the ZIP, repository inbox mirror and every contained file as untrusted. Uploading to GitHub does not confer trust, acceptance or execution permission.
+- The owner-authorized transport exception permits extracted package contents only at `Arena/incoming/<mission_id>/<package_id>/`. This path is isolated data storage, not a source, runtime, test-discovery, build or staging path.
+- Before analysis, copy the incoming package into a fresh quarantine directory outside source/runtime paths. Preserve the mirrored copy unchanged; perform validation on the quarantined copy.
 - Verify archive size, entry count and declared expanded size before extraction. The owner accepts the stated Arena Workspace capacity as sufficient; no additional capacity test is required by this decision.
 - Reject absolute paths, drive-qualified paths, UNC paths, parent-directory traversal, alternate data stream syntax, duplicate paths, case-folding collisions, symlinks, hardlinks, device entries and unsupported archive features.
 - Enforce per-file and total expanded-size limits; detect suspicious compression ratios and archive bombs.
@@ -54,7 +56,8 @@ Validate change scope, create/modify/delete intent, path allowlist, duplicate lo
 
 ## 6. Repository staging and promotion
 
-- Quarantine and extraction directories live outside the tracked Canonical working tree by default.
+- Repository transport mirror: `Arena/incoming/<mission_id>/<package_id>/` only. Create one immutable directory per package ID; do not overwrite or mix deliveries.
+- Quarantine and extraction directories remain outside tracked source/runtime paths. The GitHub inbox is not a quarantine or extraction workspace.
 - Verify source repository, source commit, target base commit, manifest, every file hash, path allowlist, operation type and size limit before staging.
 - Keep candidate files in an external staging workspace while Alice inspects the package and complete proposed diff.
 - After Alice accepts the technical content and scope, apply only allowlisted files directly to assistant/direct-development as part of a coherent validation package.
@@ -75,9 +78,9 @@ No secrets, passwords, PATs, API keys, SSH keys, broker credentials, account ide
 
 The owner reports Arena Workspace capacity of up to 10,000 files and 128.0 MB and has decided that no separate capacity test is required. This is an owner-accepted platform assumption, not an independently measured performance or availability guarantee. Mission packages should remain focused and avoid unnecessary duplication.
 
-## 10. Lifecycle and versioning
+## 10. Lifecycle, repository mirror and versioning
 
-Each package is immutable after intake. Revisions receive a new package_id and manifest. Retain rejected packages and audit metadata according to local retention policy; do not commit raw ZIPs or rejected payloads to Canonical. Store only approved manifests, reports and evidence that are required for project traceability.
+Each package is immutable after intake. Revisions receive a new package_id and manifest; never overwrite a prior package directory. Under the explicit Project Owner instruction dated 2026-12-03, the extracted package contents may be committed as a transport copy only under `Arena/incoming/<mission_id>/<package_id>/`. The repository is private, but Git history retains committed content; never upload secrets, credentials, personal/account data or unrelated host details. Rejected/unreviewed packages remain isolated in the incoming namespace and must never be copied into `Arena/approved/`, application source, tests, tools or runtime paths. Only sanitized, approved closeout records belong under `Arena/approved/`. Removal from the latest tree does not erase prior Git history.
 
 ## 11. Version history
 
@@ -85,3 +88,4 @@ Each package is immutable after intake. Revisions receive a new package_id and m
 |---|---|---|
 | 1.0.0 | 2026-11-28 | Establish offline Arena Workspace ZIP exchange, Workbench quarantine/validation, isolated feature-branch staging, Alice review and controlled promotion. |
 | 1.1.0 | 2026-11-28 | Adopt QF-GOV-002 direct integration on assistant/direct-development; remove routine Git feature-branch and PR staging. |
+| 1.2.0 | 2026-12-03 | Project Owner authorizes an isolated repository-side transport mirror at `Arena/incoming/<mission_id>/<package_id>/`; all incoming content remains untrusted, non-executable and subject to external quarantine and Alice's independent review. |
