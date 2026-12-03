@@ -1,8 +1,14 @@
-"""UI smoke tests for the Workbench shell (Mission WB1-M01).
+"""UI smoke tests for the Workbench shell (Mission WB1-M01, extended by WB1-M02).
 
-Covers AC-002 (factory wiring), AC-003 (window shell), AC-004 (navigation),
-AC-005 (honest placeholder pages), AC-006 (Dashboard) and AC-007 (System
-Status facts). Correction WB1-M01-CR02 replaces the CR01 single-line label
+Covers the M01 criteria AC-002 (factory wiring), AC-003 (window shell),
+AC-004 (navigation), AC-005 (honest placeholder pages), AC-006 (Dashboard)
+and AC-007 (System Status facts), plus the WB1-M02 diagnostics UI criteria
+(M02 AC-007: Dashboard runtime-health summary, derived counts, timestamp
+and working Refresh; M02 AC-008: System Status diagnostic results; M02
+AC-009: refresh replaces the in-memory snapshot only; M02 AC-010: failures
+never crash the page and never appear as PASS). Everything runs offscreen
+against the real Qt widget tree. Correction WB1-M01-CR02 replaced the CR01
+single-line label
 clipping assertion with wrapped-text layout verification (the real UI
 word-wraps long navigation labels through a custom delegate, so a
 single-line ``horizontalAdvance`` comparison is not a valid layout check)
@@ -20,6 +26,7 @@ import os
 import platform
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from importlib import metadata
 
 # Headless execution default; an explicitly set platform (e.g. on a real
@@ -29,7 +36,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import quantforge_workbench  # noqa: F401,E402
 import quantforge_workbench.app  # noqa: F401,E402
 import quantforge_workbench.ui.main_window  # noqa: F401,E402
-from PySide6.QtCore import QRect, QSize, Qt, qVersion  # noqa: E402
+from PySide6.QtCore import QRect, QSize, Qt, QThread, qVersion  # noqa: E402
 from PySide6.QtGui import QColor, QFont, QFontMetrics  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
@@ -37,10 +44,18 @@ from PySide6.QtWidgets import (  # noqa: E402
     QProgressBar,
     QPushButton,
     QListWidget,
+    QScrollArea,
     QStackedWidget,
     QWidget,
 )
 from quantforge_workbench import APP_NAME, APP_VERSION  # noqa: E402
+from quantforge_workbench.diagnostics import (  # noqa: E402
+    CHECK_IDS,
+    CheckResult,
+    CheckStatus,
+    DiagnosticsSnapshot,
+    format_checked_at,
+)
 from quantforge_workbench.domain.capability_registry import CAPABILITIES  # noqa: E402
 from quantforge_workbench.ui.main_window import (  # noqa: E402
     INITIAL_WINDOW_SIZE,
@@ -102,6 +117,55 @@ EXPECTED_NAV_LABELS: tuple[str, ...] = (
     "Arena Workspace & Artifact Exchange",
     "System Status",
 )
+
+
+#: WB1-M02 UI test fixtures: a fixed, timezone-aware snapshot timestamp
+#: (displayed values are fully determined, never read from the live clock)
+#: and an injectable fake collector.
+M02_FIXED_CHECKED_AT: datetime = datetime(
+    2026, 12, 3, 15, 4, 5, tzinfo=timezone(timedelta(hours=3, minutes=30))
+)
+
+
+def make_diagnostics_snapshot(
+    statuses: tuple[CheckStatus, ...], checked_at: datetime | None = None
+) -> DiagnosticsSnapshot:
+    """A snapshot carrying the five stable check ids in contract order."""
+    checks = tuple(
+        CheckResult(
+            check_id,
+            f"Label for {check_id}",
+            status,
+            f"Evidence for {check_id}",
+        )
+        for check_id, status in zip(CHECK_IDS, statuses)
+    )
+    return DiagnosticsSnapshot(
+        checks, checked_at if checked_at is not None else M02_FIXED_CHECKED_AT
+    )
+
+
+class FakeDiagnosticsCollector:
+    """Injectable collector: counts calls and serves queued snapshots.
+
+    With ``fail_first=True`` the first invocation raises (AC-010 page
+    tests); later invocations serve the queue so recovery is testable.
+    """
+
+    def __init__(
+        self,
+        snapshots: list[DiagnosticsSnapshot],
+        fail_first: bool = False,
+    ) -> None:
+        self.snapshots = list(snapshots)
+        self.fail_first = fail_first
+        self.calls = 0
+
+    def __call__(self) -> DiagnosticsSnapshot:
+        self.calls += 1
+        if self.fail_first and self.calls == 1:
+            raise RuntimeError("injected diagnostics failure")
+        return self.snapshots[min(self.calls - 1, len(self.snapshots) - 1)]
 
 
 class WindowShellTests(unittest.TestCase):
@@ -729,7 +793,13 @@ class CapabilityPlaceholderTests(unittest.TestCase):
             self.assertEqual(page.findChildren(QProgressBar), [], nav_id)
         dashboard = DashboardPage()
         self.addCleanup(dashboard.deleteLater)
-        self.assertEqual(dashboard.findChildren(QPushButton), [])
+        # WB1-M02 section 2.1 requires exactly one functional action on the
+        # Dashboard: the "Refresh status" diagnostics button. It is not an
+        # operational control; checkboxes and progress bars stay banned.
+        buttons = dashboard.findChildren(QPushButton)
+        self.assertEqual(len(buttons), 1)
+        self.assertEqual(buttons[0].objectName(), "dashboard_refresh_button")
+        self.assertEqual(buttons[0].text(), "Refresh status")
         self.assertEqual(dashboard.findChildren(QCheckBox), [])
         self.assertEqual(dashboard.findChildren(QProgressBar), [])
 
@@ -783,7 +853,12 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("Local development build", notice.text())
 
     def test_no_fabricated_metrics_widgets(self) -> None:
-        self.assertEqual(self.page.findChildren(QPushButton), [])
+        # WB1-M02: the only permitted QPushButton is the contract-required
+        # "Refresh status" diagnostics action; no progress bars, checkboxes
+        # or other metrics/operational widgets may appear.
+        buttons = self.page.findChildren(QPushButton)
+        self.assertEqual(len(buttons), 1)
+        self.assertEqual(buttons[0].objectName(), "dashboard_refresh_button")
         self.assertEqual(self.page.findChildren(QProgressBar), [])
         self.assertEqual(self.page.findChildren(QCheckBox), [])
 
@@ -835,7 +910,359 @@ class SystemStatusTests(unittest.TestCase):
         note = self.page.findChild(QWidget, "status_note")
         self.assertIsNotNone(note)
         self.assertIn("no network", note.text().lower())
-        self.assertEqual(self.page.findChildren(QPushButton), [])
+        # WB1-M02 section 2.2 requires exactly one functional action: the
+        # "Refresh status" diagnostics button. No other control is allowed.
+        buttons = self.page.findChildren(QPushButton)
+        self.assertEqual(len(buttons), 1)
+        self.assertEqual(buttons[0].objectName(), "system_status_refresh_button")
+        self.assertEqual(buttons[0].text(), "Refresh status")
+
+
+class DashboardDiagnosticsTests(unittest.TestCase):
+    """WB1-M02 AC-007: health summary, derived counts, timestamp, Refresh."""
+
+    def setUp(self) -> None:
+        self.snapshot = make_diagnostics_snapshot(
+            (
+                CheckStatus.PASS,
+                CheckStatus.PASS,
+                CheckStatus.UNKNOWN,
+                CheckStatus.FAIL,
+                CheckStatus.PASS,
+            )
+        )
+        self.collector = FakeDiagnosticsCollector([self.snapshot])
+        self.page = DashboardPage(collector=self.collector)
+
+    def tearDown(self) -> None:
+        self.page.deleteLater()
+
+    def _label(self, name: str) -> QWidget:
+        label = self.page.findChild(QWidget, name)
+        self.assertIsNotNone(label, name)
+        return label
+
+    def test_health_summary_is_derived_from_the_snapshot(self) -> None:
+        self.assertEqual(
+            self._label("runtime_health_overall").text(),
+            "Overall state: NOT READY",
+        )
+        self.assertEqual(
+            self._label("runtime_health_counts").text(),
+            "PASS: 3, UNKNOWN: 1, FAIL: 1",
+        )
+        self.assertEqual(
+            self._label("runtime_health_checked_at").text(),
+            f"Last local check: {format_checked_at(self.snapshot.checked_at)}",
+        )
+
+    def test_counts_are_derived_not_hardcoded(self) -> None:
+        other = make_diagnostics_snapshot((CheckStatus.UNKNOWN,) * 5)
+        page = DashboardPage(collector=FakeDiagnosticsCollector([other]))
+        self.addCleanup(page.deleteLater)
+        counts = page.findChild(QWidget, "runtime_health_counts")
+        self.assertIsNotNone(counts)
+        self.assertEqual(counts.text(), "PASS: 0, UNKNOWN: 5, FAIL: 0")
+        overall = page.findChild(QWidget, "runtime_health_overall")
+        self.assertIsNotNone(overall)
+        self.assertEqual(overall.text(), "Overall state: DEGRADED")
+
+    def test_disclaimer_separates_health_from_capability_readiness(self) -> None:
+        text = self._label("runtime_health_disclaimer").text().lower()
+        for phrase in (
+            "not product capability readiness",
+            "trading readiness",
+            "broker connectivity",
+            "release approval",
+        ):
+            self.assertIn(phrase, text)
+
+    def test_refresh_button_reruns_diagnostics_and_updates_display(self) -> None:
+        healthy = make_diagnostics_snapshot(
+            (CheckStatus.PASS,) * 5,
+            checked_at=datetime(2026, 12, 4, 8, 0, 0, tzinfo=timezone.utc),
+        )
+        self.collector.snapshots.append(healthy)
+        button = self.page.findChild(QPushButton, "dashboard_refresh_button")
+        self.assertIsNotNone(button)
+        button.click()
+        QApplication.processEvents()
+        self.assertEqual(self.collector.calls, 2)
+        self.assertEqual(
+            self._label("runtime_health_overall").text(),
+            "Overall state: HEALTHY",
+        )
+        self.assertEqual(
+            self._label("runtime_health_counts").text(),
+            "PASS: 5, UNKNOWN: 0, FAIL: 0",
+        )
+        self.assertEqual(
+            self._label("runtime_health_checked_at").text(),
+            f"Last local check: {format_checked_at(healthy.checked_at)}",
+        )
+
+    def test_refresh_button_is_enabled_and_keyboard_accessible(self) -> None:
+        buttons = self.page.findChildren(QPushButton)
+        self.assertEqual(len(buttons), 1)
+        button = buttons[0]
+        self.assertTrue(button.isEnabled())
+        self.assertNotEqual(button.focusPolicy(), Qt.FocusPolicy.NoFocus)
+
+    def test_no_progress_indicators_exist(self) -> None:
+        self.assertEqual(self.page.findChildren(QProgressBar), [])
+
+    def test_capability_cards_remain_visible_with_injected_collector(self) -> None:
+        for capability in CAPABILITIES:
+            label = self.page.findChild(
+                QWidget, f"capability_status_{capability.capability_id}"
+            )
+            self.assertIsNotNone(label, capability.capability_id)
+            self.assertEqual(label.text(), "NOT IMPLEMENTED")
+
+    def test_real_collector_produces_a_structurally_truthful_summary(self) -> None:
+        page = DashboardPage()
+        self.addCleanup(page.deleteLater)
+        counts = page.findChild(QWidget, "runtime_health_counts")
+        self.assertIsNotNone(counts)
+        parts = dict(
+            (part.split(":")[0].strip(), int(part.split(":")[1]))
+            for part in counts.text().split(",")
+        )
+        self.assertEqual(sum(parts.values()), len(CHECK_IDS))
+        overall = page.findChild(QWidget, "runtime_health_overall")
+        self.assertIsNotNone(overall)
+        self.assertIn(
+            overall.text(),
+            (
+                "Overall state: HEALTHY",
+                "Overall state: DEGRADED",
+                "Overall state: NOT READY",
+                "Overall state: UNAVAILABLE",
+            ),
+        )
+        checked = page.findChild(QWidget, "runtime_health_checked_at")
+        self.assertIsNotNone(checked)
+        self.assertRegex(
+            checked.text(),
+            r"Last local check: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}",
+        )
+
+
+class SystemStatusDiagnosticsTests(unittest.TestCase):
+    """WB1-M02 AC-008: facts preserved + full diagnostics display."""
+
+    def setUp(self) -> None:
+        self.snapshot = make_diagnostics_snapshot(
+            (
+                CheckStatus.PASS,
+                CheckStatus.FAIL,
+                CheckStatus.UNKNOWN,
+                CheckStatus.PASS,
+                CheckStatus.PASS,
+            )
+        )
+        self.collector = FakeDiagnosticsCollector([self.snapshot])
+        self.page = SystemStatusPage(collector=self.collector)
+
+    def tearDown(self) -> None:
+        self.page.deleteLater()
+
+    def test_required_facts_are_preserved(self) -> None:
+        for row in range(6):
+            label = self.page.findChild(QWidget, f"status_value_{row}")
+            self.assertIsNotNone(label, row)
+            self.assertTrue(label.text().strip())
+
+    def test_every_check_renders_id_state_label_and_detail(self) -> None:
+        for index, check in enumerate(self.snapshot.checks):
+            state = self.page.findChild(QWidget, f"diagnostics_state_{index}")
+            check_id = self.page.findChild(QWidget, f"diagnostics_id_{index}")
+            label_text = self.page.findChild(QWidget, f"diagnostics_label_{index}")
+            detail = self.page.findChild(QWidget, f"diagnostics_detail_{index}")
+            self.assertIsNotNone(state, index)
+            self.assertIsNotNone(check_id, index)
+            self.assertIsNotNone(label_text, index)
+            self.assertIsNotNone(detail, index)
+            self.assertEqual(state.text(), check.status.value)
+            self.assertEqual(check_id.text(), check.check_id)
+            self.assertEqual(label_text.text(), check.label)
+            self.assertEqual(detail.text(), check.detail)
+        blocks = [
+            widget
+            for widget in self.page.findChildren(QWidget)
+            if widget.objectName().startswith("diagnostics_check_")
+        ]
+        self.assertEqual(len(blocks), len(self.snapshot.checks))
+
+    def test_overall_state_and_timestamp(self) -> None:
+        overall = self.page.findChild(QWidget, "diagnostics_overall")
+        checked = self.page.findChild(QWidget, "diagnostics_checked_at")
+        self.assertIsNotNone(overall)
+        self.assertIsNotNone(checked)
+        self.assertEqual(overall.text(), "Overall state: NOT READY")
+        self.assertEqual(
+            checked.text(),
+            f"Last local check: {format_checked_at(self.snapshot.checked_at)}",
+        )
+
+    def test_refresh_rebuilds_rows_from_the_new_snapshot_only(self) -> None:
+        shorter = DiagnosticsSnapshot(
+            self.snapshot.checks[:3],
+            datetime(2026, 12, 4, 9, 0, 0, tzinfo=timezone.utc),
+        )
+        self.collector.snapshots.append(shorter)
+        button = self.page.findChild(QPushButton, "system_status_refresh_button")
+        self.assertIsNotNone(button)
+        button.click()
+        QApplication.processEvents()
+        self.assertEqual(self.collector.calls, 2)
+        blocks = [
+            widget
+            for widget in self.page.findChildren(QWidget)
+            if widget.objectName().startswith("diagnostics_check_")
+        ]
+        self.assertEqual(len(blocks), 3)  # replaced, not accumulated
+        self.assertIsNone(self.page.findChild(QWidget, "diagnostics_state_3"))
+        first_state = self.page.findChild(QWidget, "diagnostics_state_0")
+        self.assertIsNotNone(first_state)
+        self.assertEqual(first_state.text(), CheckStatus.PASS.value)
+
+    def test_no_thread_or_progress_objects_and_single_action(self) -> None:
+        self.assertEqual(self.page.findChildren(QThread), [])
+        self.assertEqual(self.page.findChildren(QProgressBar), [])
+        buttons = self.page.findChildren(QPushButton)
+        self.assertEqual(len(buttons), 1)
+        self.assertEqual(buttons[0].objectName(), "system_status_refresh_button")
+
+
+class DiagnosticsFailureTests(unittest.TestCase):
+    """WB1-M02 AC-010: failures never crash and never appear as PASS."""
+
+    def test_dashboard_exception_renders_explicit_unavailable(self) -> None:
+        page = DashboardPage(
+            collector=FakeDiagnosticsCollector(
+                [make_diagnostics_snapshot((CheckStatus.PASS,) * 5)],
+                fail_first=True,
+            )
+        )
+        self.addCleanup(page.deleteLater)
+        overall = page.findChild(QWidget, "runtime_health_overall")
+        counts = page.findChild(QWidget, "runtime_health_counts")
+        error = page.findChild(QWidget, "runtime_health_error")
+        checked = page.findChild(QWidget, "runtime_health_checked_at")
+        self.assertIsNotNone(overall)
+        self.assertEqual(overall.text(), "Overall state: UNAVAILABLE")
+        self.assertEqual(counts.text(), "no checks completed")
+        self.assertNotIn("PASS", counts.text())
+        self.assertEqual(checked.text(), "Last local check: unavailable")
+        self.assertIsNotNone(error)
+        self.assertFalse(error.isHidden())
+        self.assertIn("RuntimeError", error.text())
+
+    def test_system_status_exception_renders_explicit_unavailable(self) -> None:
+        page = SystemStatusPage(
+            collector=FakeDiagnosticsCollector(
+                [make_diagnostics_snapshot((CheckStatus.PASS,) * 5)],
+                fail_first=True,
+            )
+        )
+        self.addCleanup(page.deleteLater)
+        overall = page.findChild(QWidget, "diagnostics_overall")
+        error = page.findChild(QWidget, "diagnostics_error")
+        checked = page.findChild(QWidget, "diagnostics_checked_at")
+        self.assertIsNotNone(overall)
+        self.assertEqual(overall.text(), "Overall state: UNAVAILABLE")
+        self.assertEqual(checked.text(), "Last local check: unavailable")
+        self.assertIsNotNone(error)
+        self.assertFalse(error.isHidden())
+        self.assertIn("RuntimeError", error.text())
+        states = [
+            widget
+            for widget in page.findChildren(QWidget)
+            if widget.objectName().startswith("diagnostics_state_")
+        ]
+        self.assertEqual(states, [])  # no check may claim any state, let alone PASS
+
+    def test_failed_checks_render_not_ready(self) -> None:
+        snapshot = make_diagnostics_snapshot(
+            (CheckStatus.PASS, CheckStatus.PASS, CheckStatus.FAIL, CheckStatus.PASS, CheckStatus.PASS)
+        )
+        page = SystemStatusPage(collector=FakeDiagnosticsCollector([snapshot]))
+        self.addCleanup(page.deleteLater)
+        overall = page.findChild(QWidget, "diagnostics_overall")
+        self.assertEqual(overall.text(), "Overall state: NOT READY")
+        failed = page.findChild(QWidget, "diagnostics_state_2")
+        self.assertEqual(failed.text(), CheckStatus.FAIL.value)
+
+    def test_refresh_recovers_after_a_collector_failure(self) -> None:
+        healthy = make_diagnostics_snapshot(
+            (CheckStatus.PASS,) * 5,
+            checked_at=datetime(2026, 12, 4, 10, 0, 0, tzinfo=timezone.utc),
+        )
+        dashboard = DashboardPage(
+            collector=FakeDiagnosticsCollector([healthy], fail_first=True)
+        )
+        self.addCleanup(dashboard.deleteLater)
+        self.assertEqual(
+            dashboard.findChild(QWidget, "runtime_health_overall").text(),
+            "Overall state: UNAVAILABLE",
+        )
+        dashboard.findChild(QPushButton, "dashboard_refresh_button").click()
+        QApplication.processEvents()
+        self.assertEqual(
+            dashboard.findChild(QWidget, "runtime_health_overall").text(),
+            "Overall state: HEALTHY",
+        )
+        error = dashboard.findChild(QWidget, "runtime_health_error")
+        self.assertTrue(error.isHidden())
+        status = SystemStatusPage(
+            collector=FakeDiagnosticsCollector([healthy], fail_first=True)
+        )
+        self.addCleanup(status.deleteLater)
+        status.findChild(QPushButton, "system_status_refresh_button").click()
+        QApplication.processEvents()
+        self.assertEqual(
+            status.findChild(QWidget, "diagnostics_overall").text(),
+            "Overall state: HEALTHY",
+        )
+
+
+class DiagnosticsMinimumSizeTests(unittest.TestCase):
+    """WB1-M02 section 2.3: both pages readable at 1024x640; scrolling allowed."""
+
+    def test_pages_scroll_vertically_and_never_horizontally(self) -> None:
+        window = WorkbenchMainWindow()
+        self.addCleanup(window.close)
+        self.addCleanup(window.deleteLater)
+        window.resize(MINIMUM_WINDOW_SIZE)
+        window.show()
+        QApplication.processEvents()
+        stack = window.findChild(QStackedWidget, "page_stack")
+        sidebar = window.findChild(QListWidget, "navigation_list")
+        self.assertIsNotNone(stack)
+        self.assertIsNotNone(sidebar)
+        for row in (0, 8):  # Dashboard and System Status
+            # A hidden stacked page is not laid out; navigate to it exactly
+            # like the routing tests do, then let the layout settle.
+            sidebar.setCurrentRow(row)
+            QApplication.processEvents()
+            QApplication.processEvents()
+            page = stack.widget(row)
+            scroll = page.findChild(QScrollArea)
+            self.assertIsNotNone(scroll, row)
+            self.assertEqual(
+                scroll.horizontalScrollBarPolicy(),
+                Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
+                row,
+            )
+            self.assertEqual(
+                scroll.verticalScrollBarPolicy(),
+                Qt.ScrollBarPolicy.ScrollBarAsNeeded,
+                row,
+            )
+            content = scroll.widget()
+            self.assertIsNotNone(content)
+            self.assertLessEqual(content.width(), scroll.viewport().width() + 1)
 
 
 class ApplicationFactoryTests(unittest.TestCase):
