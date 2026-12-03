@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.7.0
+- Version: 4.8.0
 - Status: ACTIVE
 - Updated: 2026-12-03
 - Branch: `assistant/direct-development`
@@ -581,3 +581,14 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - GitHub remote read-back matched the commit SHA and parent; scope is 28 files. The sanitized mission closeout is [Arena/approved](../../Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md), with integration provenance in Current Session Handoff §71 and inventory in File Catalog §§14.24–14.25.
 - Repository Quality CI Run #80 completed SUCCESS on the exact integration SHA; it validates repository/documentation quality and 19 validator unit tests, not the Workbench runtime/UI suite.
 - Stage 1 remains IN PROGRESS; WB1-M02 is NEXT PLANNED / NOT STARTED. Do not infer stage completion, release, Demo or LIVE authorization.
+
+
+## 22. WB1-M02 — Dashboard and System Status Mission — 2026-12-03
+
+- Canonical Mission Brief: [Workbench Stage 1 / Mission 02](QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md), Document ID `QF-WB1-M02-001`, v1.0.0.
+- Status: **TECHNICAL MISSION CONTRACT READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Scope: local read-only runtime diagnostics, immutable snapshots, explicit health-state aggregation, Dashboard health summary, System Status detail and working Refresh actions.
+- Seven capability-domain states remain separately sourced from the immutable registry. Intentional `NOT IMPLEMENTED` capabilities must not be treated as failed runtime checks.
+- No new dependency, SQLite, Job Center, background execution, persistence, network, Git/GitHub, telemetry, MT5 or broker/order integration.
+- Arena dispatch must pin `source_commit_sha` and `target_base_commit_sha` to the same live `assistant/direct-development` SHA. The design checkpoint `5a426b0a834e389a965dfed84cdffbf161a4ad92` predates the contract registration.
+- ZIP-only delivery, quarantine, independent review and QF-GOV-002 integration rules remain mandatory. No implementation evidence or Mission acceptance is claimed.

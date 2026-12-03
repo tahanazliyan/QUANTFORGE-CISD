@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.20.0
+- Version: 1.21.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -289,3 +289,12 @@
 - Commit scope: 28 files; package payload 17/17 and package checksums 37/37 were verified during integration.
 - Repository Quality CI Run #80 passed on the exact SHA (19 repository-validator unit tests). Workbench runtime/UI evidence remains the separate evidence in the mission closeout.
 - Existing PR #2 remains OPEN / UNMERGED and follows the branch head automatically; `main` was not merged or intentionally updated. Full provenance: Current Session Handoff §71.
+
+
+## 2026-12-03 — WB1-M02 technical mission contract prepared
+
+- Registered the bounded WB1-M02 Dashboard/System Status technical contract.
+- Status: READY FOR ARENA DISPATCH / EXECUTION NOT STARTED; no source implementation or acceptance claim.
+- Scope: local read-only diagnostics; no new dependencies, persistence, background jobs, network, repository, MT5 or broker behavior.
+- Canonical references: Mission Brief `QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md`; Current Handoff §72; File Catalog §14.26; Knowledge Index §22.
+- Re-read the live branch SHA immediately before dispatch; package source and target-base SHA must be identical.

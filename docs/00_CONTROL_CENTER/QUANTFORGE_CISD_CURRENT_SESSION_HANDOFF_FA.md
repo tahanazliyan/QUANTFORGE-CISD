@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.69.0
+- Version: 1.70.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-03
 
-> Historical-state rule: Sections 1–70 are dated historical checkpoints. Section 71 records the 2026-12-03 Canonical integration and remote CI verification for WB1-M01 Package 003. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–71 are dated historical checkpoints. Section 72 records the WB1-M02 technical mission contract and dispatch boundary. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2424,3 +2424,17 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Seven capability-domain feature implementations and the Arena ZIP importer remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - Sanitized mission closeout remains `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`. Raw ZIP and raw test logs remain outside Canonical.
+
+
+---
+
+## 72. 2026-12-03 — WB1-M02 technical contract prepared
+
+- WB1-M01 remains **ACCEPTED**; QF-WB-6 Stage 1 remains **IN PROGRESS**.
+- WB1-M02 — Dashboard and System Status / Local Runtime Diagnostics: **TECHNICAL MISSION CONTRACT READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Canonical Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md`.
+- Design-time live branch checkpoint before this documentation update: `5a426b0a834e389a965dfed84cdffbf161a4ad92`; historical only, not a future package baseline.
+- Immediately before Arena dispatch, re-read `assistant/direct-development` and set `source_commit_sha` and `target_base_commit_sha` to that same exact live SHA.
+- Scope: local read-only runtime diagnostics, immutable snapshots, truthful Dashboard health summary, System Status details and manual Refresh.
+- Expected `NOT IMPLEMENTED` capability modules are independent of runtime health. No new dependency, SQLite, Job Center, background execution, persistence, network, Git/GitHub, telemetry, MT5, broker or order behavior.
+- Arena remains ZIP-only; quarantine and independent review remain mandatory. No M02 source implementation, runtime test, Windows demonstration or package delivery is claimed.

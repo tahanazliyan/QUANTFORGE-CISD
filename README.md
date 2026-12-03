@@ -11,7 +11,7 @@
 - Acceptance evidence: Arena/Linux tests 41/41; AC-011 and AC-012 reported PASS. Arena correctly records AC-010 as NOT EXECUTED. The Project Owner separately verified the real Windows GUI launch and UI behaviour on 2026-12-02; this owner-side evidence closes AC-010 for Mission acceptance.
 - Package 003: 17 create-only payload files; package SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
 - Canonical integration: commit [`c54726a1f53b5c19239d40e734726d9dd59566ff`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/c54726a1f53b5c19239d40e734726d9dd59566ff) is pushed to `assistant/direct-development`; its exact parent is `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`. GitHub read-back matched the commit SHA. Repository Quality CI Run [#80](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47086011229) passed on this exact SHA; it is repository/documentation validation, not a Workbench runtime test.
-- QF-WB-6 Stage 1: **IN PROGRESS**. WB1-M02 is next planned and **NOT STARTED**. No Stage 1 exit gate or later stage is claimed closed.
+- QF-WB-6 Stage 1: **IN PROGRESS**. WB1-M02 technical contract is **READY FOR ARENA DISPATCH / NOT STARTED**; no implementation or Stage 1 exit gate is claimed.
 - Seven capability-domain feature implementations, the full Workbench product, Arena ZIP importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow are non-order-submitting; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
 - Arena remains a ZIP-only producer. The raw ZIP and raw test logs remain outside Canonical; only sanitized, reviewed closeout metadata is retained under `Arena/approved/`.
@@ -20,9 +20,9 @@
 
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD` (Private).
 - Default branch: `main`; routine development/integration branch: `assistant/direct-development`.
-- WB1-M01 integration commit: `c54726a1f53b5c19239d40e734726d9dd59566ff` (parent `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`); live `assistant/direct-development` HEAD was read back at this SHA on 2026-12-03. Re-read the live ref before any subsequent write.
+- Design-time live `assistant/direct-development` HEAD before the WB1-M02 documentation update: `5a426b0a834e389a965dfed84cdffbf161a4ad92`. This is a historical design checkpoint, not the Arena dispatch SHA. Re-read the live ref and pin both package baseline fields to the same SHA immediately before dispatch.
 - Previous README snapshots at `086cf3156f8b125b2ccc88efddf85cf34c1be889` and Runs #54–#55 are historical, not the current branch checkpoint.
-- `main` remains owner-controlled; its observed HEAD at post-integration verification was `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`, and the WB1-M01 commit is not merged into it. Existing PR #2 (`assistant/direct-development` → `main`) automatically reflects the pushed branch head `c54726a1f53b5c19239d40e734726d9dd59566ff` and remains OPEN / UNMERGED; PR #1 was also observed OPEN. The integration script did not call a PR mutation or merge operation. Re-read PRs and `main` before any future promotion.
+- `main` remains owner-controlled; its observed HEAD at the WB1-M01 integration checkpoint was `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #2 (`assistant/direct-development` → `main`) and PR #1 remain OPEN / UNMERGED at the latest pre-M02 documentation read. No PR was edited, approved or merged by the M02 contract update; re-read PRs and `main` before any future promotion.
 - Branch-protection/ruleset enforcement remains UNVERIFIED through the current GitHub integration.## Canonical documents
 
 | Subject | Canonical document |
@@ -31,6 +31,7 @@
 | Workbench product | [Workbench Product Charter](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md) |
 | Workbench build program | [QF-WB-6 Six-Stage Build Plan](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md) — OWNER APPROVED; Stage 1 IN PROGRESS; WB1-M01 ACCEPTED |
 | First Workbench Mission | [WB1-M01 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md) — ACCEPTED; see execution closeout |
+| Second Workbench Mission | [WB1-M02 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md) — READY FOR ARENA DISPATCH / NOT STARTED |
 | System architecture | [System Architecture](docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md) |
 | Company roles and authority | [Company Operating Model](docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) |
 | Decisions | [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |

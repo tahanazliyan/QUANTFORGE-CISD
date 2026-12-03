@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.33.0
+- Version: 0.34.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1324,3 +1324,14 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Package source identity remains `QF-ARENA-PKG-WB1-M01-003.zip`, 437,103 bytes, SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`; payload inventory is detailed in §14.24.
 - [Repository Quality CI Run #80](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47086011229) completed SUCCESS on the exact integration SHA: repository validator and 19 validator unit tests passed. This is not a Workbench runtime/UI test result.
 - `main` was observed at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` and did not contain the integration commit. Existing PR #2 remains OPEN / UNMERGED; its head follows the development branch automatically. No PR merge is authorized by this record.
+
+
+## 14.26 — WB1-M02 Mission Contract — 2026-12-03
+
+- Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md`; Document ID `QF-WB1-M02-001`, v1.0.0.
+- Status: **TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Objective: extend Dashboard and System Status with local, read-only runtime diagnostics and an evidence-derived health summary; keep capability status separate.
+- Diagnostics cover Python support, installed Workbench/PySide6 metadata, Qt/PySide compatibility and capability-registry invariants only. They must not infer storage, job, repository, market, broker or network health.
+- No new third-party dependencies, SQLite, background workers, persistence, network, telemetry, MT5, broker or order operations.
+- Design-time checkpoint `5a426b0a834e389a965dfed84cdffbf161a4ad92` predates this documentation update and is not a valid dispatch baseline. At dispatch, source and target-base SHA must both equal the current live branch SHA.
+- Exact five-path allowlist, 13 acceptance criteria, Windows GUI evidence and ZIP/quarantine rules are in the Mission Brief. Execution is NOT STARTED; no implementation or test PASS is claimed.
