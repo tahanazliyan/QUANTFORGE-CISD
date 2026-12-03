@@ -12,11 +12,11 @@
 - Package 003: 17 create-only payload files; package SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
 - Canonical integration: commit [`c54726a1f53b5c19239d40e734726d9dd59566ff`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/c54726a1f53b5c19239d40e734726d9dd59566ff) is pushed to `assistant/direct-development`; its exact parent is `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`. GitHub read-back matched the commit SHA. Repository Quality CI Run [#80](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47086011229) passed on this exact SHA; it is repository/documentation validation, not a Workbench runtime test.
 - QF-WB-6 Stage 1: **IN PROGRESS**. WB1-M02 Dashboard & System Status / Local Runtime Diagnostics is **ACCEPTED / INTEGRATED** via Package 002; see the sanitized closeout and Current Session Handoff §73.
-- WB1-M03 Job Center technical contract v1.0.0 is **READY FOR OWNER REVIEW / NOT DISPATCHED**. The proposed first scope is one in-process Runtime Diagnostics job with session-only history; no SQLite/Event/Audit or LOC-1 process execution is included.
+- WB1-M03 Job Center technical contract v1.0.1 is **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**. Approved first scope: one in-process Runtime Diagnostics job, one Qt worker and session-only history; no SQLite/Event/Audit or LOC-1 process execution.
 - Seven capability-domain feature implementations, the full Workbench product, Arena ZIP importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow are non-order-submitting; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
 - Arena remains a ZIP-only producer. Owner-supplied extracted package copies may be mirrored only under `Arena/incoming/<MISSION-ID>/<PACKAGE-ID>/` as untrusted, non-executable transport records. The inbox is not a quarantine or acceptance boundary; Alice still performs independent integrity, manifest, allowlist, security and technical review. Sanitized, reviewed closeout metadata remains under `Arena/approved/`.
-- QF-WB-6 v1.0.2 remains the owner-approved build program; its version increment records M02 acceptance and the M03 review boundary, not a Stage 1 exit or trading authorization.
+- QF-WB-6 v1.0.3 remains the owner-approved build program; M03 is authorized for bounded Arena dispatch only. Stage 1 remains IN PROGRESS; no trading authorization is implied.
 ## Repository state
 
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD` (Private).

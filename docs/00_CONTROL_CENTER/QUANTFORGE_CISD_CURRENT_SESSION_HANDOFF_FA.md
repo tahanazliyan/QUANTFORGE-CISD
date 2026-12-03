@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.71.0
+- Version: 1.72.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-03
 
-> Historical-state rule: Sections 1–74 are dated historical checkpoints, including WB1-M02 contract, acceptance and integration-record normalization. Section 75 records the current WB1-M03 design proposal and Owner-review boundary. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–74 are dated historical checkpoints, including WB1-M02 contract, acceptance and integration-record normalization. Section 75 records the initial WB1-M03 design proposal. Section 76 records explicit Owner approval and Arena dispatch authorization. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2477,3 +2477,18 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Proposed exact allowlist: four source CREATE files, two source MODIFY files, three test CREATE files and one test MODIFY file; see the Mission Brief §7.
 - No source code, dependency, executable test, job run, Arena dispatch, implementation commit or M03 acceptance is claimed by this design update.
 - Next gate: Taha reviews and explicitly approves or requests changes to the M03 technical contract. Only after approval may Alice dispatch a ZIP-only Arena mission using a freshly read live source SHA.
+
+
+---
+
+## 76. 2026-12-03 — WB1-M03 Job Center approved for Arena dispatch
+
+- Taha explicitly approved the WB1-M03 technical scope on 2026-12-03.
+- Mission Brief: docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md, Document ID QF-WB1-M03-001, v1.0.1; technical requirements and 16 acceptance criteria are unchanged from v1.0.0.
+- Status: **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Design baseline before this approval metadata update: 2a4efb12e6543c116333ec480742e0ba2db42167; the actual Arena dispatch manifest must use the exact live development HEAD read immediately before dispatch as both source and target-base SHA.
+- Approved bounded scope: one first-class Job Center page and one in-process job workbench.runtime_diagnostics v1.0.0 reusing M02's collect_diagnostics; one Qt worker; maximum one active run; immutable run records; maximum 50 session-only in-memory records.
+- Job lifecycle PASSED means the task returned a valid DiagnosticsSnapshot; Runtime Health (HEALTHY / DEGRADED / NOT READY) remains a separate result and must not be conflated with execution state.
+- M03 excludes SQLite, persistence, Event/Audit Log, arbitrary scripts/commands, subprocess, PowerShell/LOC-1, scheduler, job queue, multiple workers, cancellation/timeout controls, Git/network, MT5, broker or order behavior. M04 remains a separate later Mission.
+- Exact ten-path source/test allowlist and 16 ACs are in the Mission Brief §§7–8. Arena must return an immutable ZIP under Offline Exchange Protocol v1.2.0; no Canonical write or self-approval.
+- No M03 implementation, test, GUI run, package delivery or acceptance is yet claimed. Alice's independent technical review and Taha's final acceptance remain required after package delivery.

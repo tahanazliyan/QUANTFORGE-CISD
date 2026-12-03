@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.36.0
+- Version: 0.37.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1358,3 +1358,14 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Exact ten-path source/test allowlist and 16 acceptance criteria are owned by the Mission Brief. The job-status/Runtime-Health distinction is mandatory.
 - The File Catalog's earlier physical inventory snapshot remains historical; this new Mission Brief is a subsequent canonical document addition and does not retroactively alter that snapshot.
 - WB1-M03 is awaiting explicit Owner approval; no implementation or execution is claimed. Current status: Current Session Handoff §75; QF-WB-6 §12.
+
+
+## 14.29 — WB1-M03 Job Center — Owner-approved Arena dispatch — 2026-12-03
+
+- Canonical path: QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md; Document ID QF-WB1-M03-001, v1.0.1.
+- Status: **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Taha approved the bounded Job Center scope on 2026-12-03. Approval does not constitute implementation or acceptance.
+- Scope: one in-process Runtime Diagnostics task, one dedicated Qt worker, one active run, immutable typed records and 50-record session-only history.
+- Exact ten-path allowlist, 16 ACs, thread lifetime, failure semantics and non-goals belong to the Mission Brief §§3–13.
+- Arena must return one immutable ZIP, with source and target-base SHA both equal to the exact live branch HEAD at dispatch. Alice reviews independently before integration.
+- M04 persistence/Event/Audit and LOC-1 process execution remain separate; no M03 execution or implementation is yet claimed.

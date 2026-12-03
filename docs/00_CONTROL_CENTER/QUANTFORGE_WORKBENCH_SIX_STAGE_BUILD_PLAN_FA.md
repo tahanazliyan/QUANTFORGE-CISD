@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — نقشهٔ ساخت شش‌مرحله‌ای
 
 - Document ID: QF-WB-6-001
-- Version: 1.0.2
-- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED; WB1-M03 DESIGN IN OWNER REVIEW
+- Version: 1.0.3
+- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED; WB1-M03 OWNER APPROVED / READY FOR ARENA DISPATCH
 - Approval authority: Taha, Project Owner
 - Approval date: 2026-11-30
 - Technical owner: Alice, CTO / Chief Architect
@@ -267,13 +267,14 @@ P8 و P9 (Demo/LIVE) بیرون از این برنامه و وابسته به Ow
 | 1.0.0 | 2026-11-30 | برنامهٔ شش‌مرحله‌ای Workbench با تأیید مالک ثبت شد؛ مراحل، خروجی‌های قابل مشاهده، Gateها، خردسازی مرحلهٔ اول و مرزهای Arena/Canonical تعریف شدند. |
 | 1.0.1 | 2026-12-02 | WB1-M01 Foundation Shell پذیرفته شد؛ Stage 1 همچنان IN PROGRESS است؛ WB1-M02 فقط برنامه‌ریزی شده و شروع نشده است. |
 | 1.0.2 | 2026-12-03 | WB1-M02 با 13/13 معیار پذیرش ACCEPTED / INTEGRATED شد؛ M03 فقط به‌صورت پیش‌نویس فنی برای Owner Review آماده شد و هنوز Dispatch/Execution نشده است. |
+| 1.0.3 | 2026-12-03 | مالک قرارداد فنی WB1-M03 v1.0.0 را تأیید کرد؛ Mission Brief به v1.0.1 با تغییر وضعیت صرفاً metadata ارتقا یافت و برای Arena ZIP-only Dispatch مجاز شد؛ اجرا هنوز آغاز نشده است. |
 
 ## 12. Current execution status — 2026-12-03
 
 - Stage 1: **IN PROGRESS**; no Stage exit gate or stage completion is claimed.
 - WB1-M01 — Foundation Shell: **ACCEPTED**.
 - WB1-M02 — Dashboard & System Status / Local Runtime Diagnostics: **ACCEPTED / INTEGRATED**; 13/13 Mission acceptance criteria passed. See the M02 Mission Brief §14 and sanitized Package 002 closeout.
-- WB1-M03 — Job Center: **TECHNICAL DRAFT / READY FOR OWNER REVIEW / NOT DISPATCHED / EXECUTION NOT STARTED**. The proposed scope is one bounded in-process Runtime Diagnostics job, a single Qt worker, one active run, and session-only in-memory history. Explicit Taha approval is required before Arena dispatch.
+- WB1-M03 — Job Center: **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**. Approved scope: one bounded in-process Runtime Diagnostics job, a single Qt worker, one active run and session-only in-memory history. Arena ZIP-only dispatch is authorized at a freshly pinned live source SHA; Alice's independent acceptance remains required before integration.
 - WB1-M04 — SQLite, settings and Event/Audit Log: **NOT STARTED**; it remains a separate later Mission and is not included in M03.
 - Arena ZIP importer, quarantine intake, manifest/hash/path validation, safe extraction and controlled staging remain **NOT IMPLEMENTED**.
 - This factual status update does not change the approved six-stage sequence or its Owner-reserved approvals and does not authorize any MT5/Demo/LIVE operation.

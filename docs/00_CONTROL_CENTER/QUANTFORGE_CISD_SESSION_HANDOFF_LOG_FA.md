@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.21.3
+- Version: 1.21.4
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -320,3 +320,12 @@
 - Status: READY FOR OWNER REVIEW / NOT DISPATCHED / EXECUTION NOT STARTED; explicit Taha approval is required before Arena dispatch.
 - Scope proposal: one fixed in-process Runtime Diagnostics job, one Qt worker, one active run and session-only in-memory history. No SQLite/Event/Audit, LOC-1/process execution or arbitrary commands.
 - Cross-document status: QF-WB-6 §12; Current Session Handoff §75; Knowledge Index §24; File Catalog §14.28.
+
+
+## 2026-12-03 — WB1-M03 Owner approval and Arena dispatch authorization
+
+- Taha explicitly approved WB1-M03 Mission Brief v1.0.0 technical scope; the canonical brief is now v1.0.1 with status-only approval metadata.
+- Status: OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED.
+- Approved scope: one in-process Runtime Diagnostics job, one Qt worker, one active run and session-only memory history capped at 50.
+- Arena dispatch is ZIP-only; source and target-base SHAs must equal the live branch SHA read immediately before dispatch. Alice independent technical review and Owner final acceptance remain mandatory.
+- No M03 code or execution is claimed. Cross-document references: Mission Brief, QF-WB-6 §12, Current Session Handoff §76, Knowledge Index §25, File Catalog §14.29.

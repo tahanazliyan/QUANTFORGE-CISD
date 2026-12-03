@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.10.0
+- Version: 4.11.0
 - Status: ACTIVE
 - Updated: 2026-12-03
 - Branch: `assistant/direct-development`
@@ -612,3 +612,13 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - The job execution state is separate from the returned Runtime Health state. A valid diagnostics snapshot can be Job PASSED while Runtime Health is DEGRADED or NOT READY.
 - M03 deliberately excludes SQLite, persistent history, Event/Audit Log, generic LOC-1 process execution, PowerShell, subprocess, arbitrary scripts, scheduler, queue, multiple workers, network, Git, MT5, broker or order behavior. M04 and LOC-1 retain their separate scopes.
 - Stage 1 remains IN PROGRESS. WB1-M01 and WB1-M02 are ACCEPTED; WB1-M03 is awaiting Owner review. Canonical status and source checkpoint: Current Session Handoff §75; QF-WB-6 §12.
+
+
+## 25. WB1-M03 — Job Center owner-approved dispatch — 2026-12-03
+
+- Canonical Mission Brief: QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md, Document ID QF-WB1-M03-001, v1.0.1.
+- Taha explicitly approved the technical scope on 2026-12-03. Status: **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**.
+- Approval authorizes only the bounded M03 job: one fixed in-process Runtime Diagnostics task reusing M02, one Qt worker, one active run and up to 50 session-only memory records.
+- Runtime Health and job execution state are distinct. SQLite, persistence, Event/Audit, LOC-1/process execution, arbitrary commands, scheduling, queues, network, Git and MT5 are excluded.
+- Arena dispatch must pin both source and target-base SHA to the same freshly read live development HEAD. ZIP-only return and Alice independent technical review remain mandatory.
+- Stage 1 remains IN PROGRESS; WB1-M03 has not yet been dispatched or implemented. See Current Session Handoff §76 and QF-WB-6 §12.

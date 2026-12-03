@@ -1,9 +1,9 @@
 # QUANTFORGE Workbench — Stage 1 / Mission 03
 
 - Document ID: QF-WB1-M03-001
-- Version: 1.0.0
-- Status: **TECHNICAL DRAFT / READY FOR OWNER REVIEW / NOT DISPATCHED / EXECUTION NOT STARTED**
-- Parent program: QF-WB-6-001 v1.0.2 — OWNER APPROVED / ACTIVE
+- Version: 1.0.1
+- Status: **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**
+- Parent program: QF-WB-6-001 v1.0.3 — OWNER APPROVED / ACTIVE
 - Previous Mission: WB1-M02 — ACCEPTED / INTEGRATED
 - Mission authority: Alice, CTO / Chief Architect
 - Product Owner and final authority: Taha
@@ -282,10 +282,24 @@ No WB1-M04 SQLite, settings or Event/Audit Log. No generic LOC-1/LOC-2 superviso
 
 Arena MISSION_REPORT.md must include exact source/target SHA; summary and complete file list; per-AC result; commands, tools, versions, test count, exit codes and log references; Windows launch/Run observation/screenshots or NOT EXECUTED reason; job definition and lifecycle states; thread ownership and cleanup evidence; history-bound evidence; diagnostics health versus job-state distinction; dependency/security results; deviations, failed attempts, risks and next-Mission suggestion without self-authorization.
 
-**This draft requires explicit Taha approval before Arena dispatch. Alice's independent technical acceptance is required before integration.**
+**Owner approval:** Taha explicitly approved this Mission v1.0.0 technical scope on 2026-12-03. This v1.0.1 record changes status metadata only; the technical scope and 16 acceptance criteria are unchanged. Arena dispatch is authorized only at a freshly pinned live source SHA. Alice's independent technical acceptance remains mandatory before integration.
 
-## 15. Version history
+## 16. Version history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-03 | Initial technical draft for a bounded Job Center, one in-process Runtime Diagnostics job, Qt worker ownership, single-run lifecycle, session-only history and 16 acceptance criteria. |
+| 1.0.1 | 2026-12-03 | Recorded explicit Project Owner approval and readiness for Arena dispatch; no technical requirement, file scope or acceptance criterion changed. |
+
+
+## 15. Owner approval and dispatch authorization
+
+- Owner: Taha, Project Owner.
+- Decision: **APPROVED** on 2026-12-03 in the current QUANTFORGE continuation.
+- Approved artifact: this Mission Brief v1.0.0 technical scope, now recorded as v1.0.1 with status-only metadata update.
+- Dispatch: **AUTHORIZED** for Arena ZIP-only bounded execution.
+- Execution: **NOT STARTED** until Arena accepts the dispatch and begins its work.
+- Dispatch source/target SHA: must be re-read from live assistant/direct-development immediately before dispatch; the dispatch manifest must set source_commit_sha and target_base_commit_sha to the same exact SHA.
+- Arena must not write to Canonical, access GitHub credentials, self-review, approve or merge. Return one immutable ZIP under Arena Offline Exchange Protocol v1.2.0.
+- Alice retains independent review and technical acceptance authority; Taha retains final acceptance and reserved approvals.
+- This approval does not authorize M04, LOC-1/LOC-2, arbitrary process execution, persistence, network, MT5, broker, Demo or LIVE behavior.
