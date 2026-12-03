@@ -1,0 +1,975 @@
+{
+  "fixture_id": "QF-RP07-5B3-EVIDENCE-SCHEMA-SMOKE-001",
+  "fixture_version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "CalendarRegistryArtifact.valid",
+      "record_type": "CalendarRegistryArtifact",
+      "record": {
+        "artifact_version": "1.0.0",
+        "artifact_schema_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0",
+        "scope": {
+          "source_feed_id": "feed-test"
+        },
+        "effective_from": "2026-01-01T00:00:00Z",
+        "provenance": {
+          "authority_name": "Test Authority",
+          "source_reference": "https://example.invalid/test-authority"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recorded_at": "2026-11-22T10:00:00Z",
+        "artifact_type": "CALENDAR",
+        "artifact_id": "calendar-test",
+        "artifact_body": {
+          "calendar_family": "MARKET_SESSION",
+          "timezone": {
+            "iana_timezone": "Etc/UTC",
+            "tzdb_release": "2026a",
+            "tzdb_artifact_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "resolver_id": "iana-zoneinfo",
+            "resolver_version": "1.0.0",
+            "ambiguous_local_time_rule": {
+              "rule_id": "fold-rule",
+              "rule_version": "1",
+              "behavior": "BLOCK"
+            },
+            "nonexistent_local_time_rule": {
+              "rule_id": "gap-rule",
+              "rule_version": "1",
+              "behavior": "BLOCK"
+            }
+          },
+          "weekly_session_windows": [
+            {
+              "session_id": "mon",
+              "weekday": "MON",
+              "session_label": "all-day",
+              "local_open": "00:00",
+              "local_close": "23:59",
+              "boundary_convention": "[open,close)"
+            }
+          ],
+          "timeframe_schedules": [
+            {
+              "timeframe": "M5",
+              "rule_id": "m5-bars",
+              "rule_version": "1.0.0",
+              "bar_alignment_rule": "UTC-aligned five-minute bars"
+            }
+          ],
+          "scheduled_closures": [],
+          "exceptional_closure_evidence_refs": [],
+          "market_open_close_boundary_semantics": "[open,close)"
+        }
+      }
+    },
+    {
+      "case_id": "InstrumentSpecificationRegistryArtifact.valid",
+      "record_type": "InstrumentSpecificationRegistryArtifact",
+      "record": {
+        "artifact_version": "1.0.0",
+        "artifact_schema_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0",
+        "scope": {
+          "source_feed_id": "feed-test"
+        },
+        "effective_from": "2026-01-01T00:00:00Z",
+        "provenance": {
+          "authority_name": "Test Authority",
+          "source_reference": "https://example.invalid/test-authority"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recorded_at": "2026-11-22T10:00:00Z",
+        "artifact_type": "INSTRUMENT_SPECIFICATION",
+        "artifact_id": "instrument-spec-test",
+        "artifact_body": {
+          "instrument_id": "instrument-test",
+          "specification_version": "1.0.0",
+          "tick_size": "0.00001"
+        }
+      }
+    },
+    {
+      "case_id": "PolicyRegistryArtifact.valid",
+      "record_type": "PolicyRegistryArtifact",
+      "record": {
+        "artifact_version": "1.0.0",
+        "artifact_schema_version": "1.0.0",
+        "registry_hash_recipe_version": "1.0.0",
+        "scope": {
+          "source_feed_id": "feed-test"
+        },
+        "effective_from": "2026-01-01T00:00:00Z",
+        "provenance": {
+          "authority_name": "Test Authority",
+          "source_reference": "https://example.invalid/test-authority"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recorded_at": "2026-11-22T10:00:00Z",
+        "artifact_type": "POLICY",
+        "artifact_id": "availability-test",
+        "artifact_body": {
+          "policy_id": "availability-test",
+          "policy_version": "1.0.0",
+          "policy_family": "AVAILABILITY_ASSUMPTION",
+          "policy_schema_version": "1.0.0",
+          "policy_body_schema_id": "qf-availability",
+          "policy_body_schema_version": "1.0.0",
+          "policy_body": {
+            "basis": "OBSERVED_RECEIPT"
+          },
+          "dependency_refs": []
+        }
+      }
+    },
+    {
+      "case_id": "DatasetManifest.valid",
+      "record_type": "DatasetManifest",
+      "record": {
+        "manifest_id": "manifest-test",
+        "manifest_version": "1.0.0",
+        "manifest_schema_version": "1.0.0",
+        "manifest_hash_recipe_version": "1.0.0",
+        "dataset_lineage_id": "dataset-lineage-test",
+        "lineage_mode": "AS_KNOWN_AT_TIME",
+        "source_feed_id": "feed-test",
+        "source_adapter_id": "adapter-test",
+        "source_adapter_version": "1.0.0",
+        "coverage_scopes": [
+          {
+            "source_feed_id": "feed-test",
+            "instrument_id": "instrument-test",
+            "timeframe": "M5",
+            "market_time_start": "2026-11-20T00:00:00Z",
+            "market_time_end": "2026-11-20T00:05:00Z",
+            "interval_convention": "[start,end)",
+            "calendar_artifact_refs": [
+              {
+                "artifact_type": "CALENDAR",
+                "artifact_id": "calendar-test",
+                "artifact_version": "1.0.0",
+                "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "instrument_specification_artifact_refs": [
+              {
+                "artifact_type": "INSTRUMENT_SPECIFICATION",
+                "artifact_id": "instrument-spec-test",
+                "artifact_version": "1.0.0",
+                "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            ],
+            "expected_slot_generator_version": "slotgen-1.0.0",
+            "coverage_ledger_ref": {
+              "ledger_id": "ledger-test",
+              "ledger_version": "1.0.0",
+              "hash_recipe_version": "1.0.0",
+              "content_hash": "5555555555555555555555555555555555555555555555555555555555555555"
+            },
+            "coverage_counts": {
+              "expected_slot_count": 1,
+              "admitted_revision_count": 1,
+              "missing_count": 0,
+              "unavailable_count": 0,
+              "quarantined_count": 0,
+              "unresolved_count": 0,
+              "scheduled_closure_count": 0,
+              "exceptional_closure_count": 0,
+              "unresolved_non_trading_interval_count": 0
+            }
+          }
+        ],
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "availability_basis_policy_ref": {
+          "policy_id": "availability-test",
+          "policy_version": "1.0.0",
+          "policy_family": "AVAILABILITY_ASSUMPTION",
+          "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "calendar_artifact_refs": [
+          {
+            "artifact_type": "CALENDAR",
+            "artifact_id": "calendar-test",
+            "artifact_version": "1.0.0",
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "instrument_specification_artifact_refs": [
+          {
+            "artifact_type": "INSTRUMENT_SPECIFICATION",
+            "artifact_id": "instrument-spec-test",
+            "artifact_version": "1.0.0",
+            "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "source_revision_selection_policy_ref": {
+          "policy_id": "revision-select-test",
+          "policy_version": "1.0.0",
+          "policy_family": "SOURCE_REVISION_SELECTION",
+          "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "source_revision_index_ref": {
+          "index_id": "index-test",
+          "index_version": "1.0.0",
+          "hash_recipe_version": "1.0.0",
+          "content_hash": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "coverage_ledger_ref": {
+          "ledger_id": "ledger-test",
+          "ledger_version": "1.0.0",
+          "hash_recipe_version": "1.0.0",
+          "content_hash": "5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        "synchronization_evidence_refs": [
+          {
+            "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+            "record_id": "sync-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "correction_set_refs": [],
+        "provenance": {
+          "authority_name": "Test Authority",
+          "source_reference": "https://example.invalid/test-authority"
+        },
+        "recorded_at": "2026-11-22T10:00:00Z",
+        "content_hash": "6666666666666666666666666666666666666666666666666666666666666666"
+      }
+    },
+    {
+      "case_id": "SourceRevisionIndex.valid",
+      "record_type": "SourceRevisionIndex",
+      "record": {
+        "index_id": "index-test",
+        "index_version": "1.0.0",
+        "index_schema_version": "1.0.0",
+        "index_hash_recipe_version": "1.0.0",
+        "dataset_lineage_id": "dataset-lineage-test",
+        "source_feed_id": "feed-test",
+        "entries": [
+          {
+            "candle_revision_id": "revision-test",
+            "source_lineage_id": "source-lineage-test",
+            "source_feed_id": "feed-test",
+            "instrument_id": "instrument-test",
+            "timeframe": "M5",
+            "bar_open_time": "2026-11-20T00:00:00Z",
+            "bar_close_time": "2026-11-20T00:05:00Z",
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_revision_identity": {
+              "identity_type": "PROVIDER_ISSUED",
+              "identity_value": "provider-rev-1"
+            },
+            "calendar_artifact_ref": {
+              "artifact_type": "CALENDAR",
+              "artifact_id": "calendar-test",
+              "artifact_version": "1.0.0",
+              "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "instrument_specification_artifact_ref": {
+              "artifact_type": "INSTRUMENT_SPECIFICATION",
+              "artifact_id": "instrument-spec-test",
+              "artifact_version": "1.0.0",
+              "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "availability_basis": "OBSERVED_RECEIPT",
+            "availability_time": "2026-11-20T00:05:00Z",
+            "source_admission_ref": {
+              "record_type": "SOURCE_ADMISSION_ASSESSMENT",
+              "record_id": "admission-test",
+              "hash_recipe_version": "1.0.0",
+              "content_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+            },
+            "selection_disposition": "SELECTED"
+          }
+        ],
+        "revision_entry_count": 1,
+        "content_hash": "4444444444444444444444444444444444444444444444444444444444444444",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "CoverageLedger.valid",
+      "record_type": "CoverageLedger",
+      "record": {
+        "ledger_id": "ledger-test",
+        "ledger_version": "1.0.0",
+        "ledger_schema_version": "1.0.0",
+        "ledger_hash_recipe_version": "1.0.0",
+        "coverage_scope": {
+          "source_feed_id": "feed-test",
+          "instrument_id": "instrument-test",
+          "timeframe": "M5",
+          "market_time_start": "2026-11-20T00:00:00Z",
+          "market_time_end": "2026-11-20T00:05:00Z",
+          "interval_convention": "[start,end)",
+          "calendar_artifact_refs": [
+            {
+              "artifact_type": "CALENDAR",
+              "artifact_id": "calendar-test",
+              "artifact_version": "1.0.0",
+              "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "instrument_specification_artifact_refs": [
+            {
+              "artifact_type": "INSTRUMENT_SPECIFICATION",
+              "artifact_id": "instrument-spec-test",
+              "artifact_version": "1.0.0",
+              "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "expected_slot_generator_version": "slotgen-1.0.0",
+          "coverage_counts": {
+            "expected_slot_count": 1,
+            "admitted_revision_count": 1,
+            "missing_count": 0,
+            "unavailable_count": 0,
+            "quarantined_count": 0,
+            "unresolved_count": 0,
+            "scheduled_closure_count": 0,
+            "exceptional_closure_count": 0,
+            "unresolved_non_trading_interval_count": 0
+          }
+        },
+        "expected_slot_generator_version": "slotgen-1.0.0",
+        "expected_slots": [
+          {
+            "expected_slot_id": "slot-test",
+            "bar_open_time": "2026-11-20T00:00:00Z",
+            "bar_close_time": "2026-11-20T00:05:00Z",
+            "disposition": "ADMITTED_REVISION",
+            "candle_revision_id": "revision-test",
+            "reason_codes": []
+          }
+        ],
+        "non_trading_intervals": [],
+        "accounting_status": "COMPLETE",
+        "source_data_status": "COMPLETE",
+        "coverage_counts": {
+          "expected_slot_count": 1,
+          "admitted_revision_count": 1,
+          "missing_count": 0,
+          "unavailable_count": 0,
+          "quarantined_count": 0,
+          "unresolved_count": 0,
+          "scheduled_closure_count": 0,
+          "exceptional_closure_count": 0,
+          "unresolved_non_trading_interval_count": 0
+        },
+        "content_hash": "5555555555555555555555555555555555555555555555555555555555555555",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceObservation.valid",
+      "record_type": "SourceObservation",
+      "record": {
+        "observation_id": "obs-test",
+        "record_schema_version": "1.0.0",
+        "observation_hash_recipe_version": "1.0.0",
+        "source_feed_id": "feed-test",
+        "source_endpoint_id": "endpoint-test",
+        "source_adapter_id": "adapter-test",
+        "source_adapter_version": "1.0.0",
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "instrument_id": "instrument-test",
+        "provider_symbol": "TEST",
+        "timeframe": "M5",
+        "bar_key": {
+          "raw_timestamp": "2026-11-20T00:00:00Z",
+          "time_basis": "UTC",
+          "timestamp_precision": "SECOND",
+          "normalized_bar_open_time": "2026-11-20T00:00:00Z"
+        },
+        "raw_payload_ref": "sha256://raw/8888888888888888888888888888888888888888888888888888888888888888",
+        "raw_payload_hash": "8888888888888888888888888888888888888888888888888888888888888888",
+        "acquisition_attempt_id": "attempt-1",
+        "correlation_id": "correlation-1",
+        "acquisition_started_at": "2026-11-20T00:00:00Z",
+        "acquisition_completed_at": "2026-11-20T00:05:00Z",
+        "observed_receipt_time": "2026-11-20T00:05:00Z",
+        "clock_provenance": {
+          "clock_source": "adapter",
+          "clock_id": "test-clock",
+          "precision": "MILLISECOND",
+          "uncertainty_ms": 1
+        },
+        "response_status": "OK",
+        "transport_status": "HTTP_200",
+        "source_error_codes": [],
+        "raw_finality_indicators": [
+          {
+            "indicator_name": "bar_closed",
+            "raw_value": true,
+            "source_field_path": "bar.closed"
+          }
+        ],
+        "raw_readiness_indicators": [
+          {
+            "indicator_name": "history_ready",
+            "raw_value": true,
+            "source_field_path": "history.ready"
+          }
+        ],
+        "content_hash": "9999999999999999999999999999999999999999999999999999999999999999",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceCapabilityProfile.valid",
+      "record_type": "SourceCapabilityProfile",
+      "record": {
+        "profile_id": "profile-test",
+        "profile_version": "1.0.0",
+        "profile_schema_version": "1.0.0",
+        "profile_hash_recipe_version": "1.0.0",
+        "source_feed_id": "feed-test",
+        "source_adapter_id": "adapter-test",
+        "source_adapter_version": "1.0.0",
+        "applicability_scope": {
+          "source_feed_id": "feed-test"
+        },
+        "supported_timeframes": [
+          "M15",
+          "M5"
+        ],
+        "finality_evidence_classes": [
+          "PROVIDER_EXPLICIT_FINALITY"
+        ],
+        "receipt_clock_capabilities": [
+          "MONOTONIC_LOCAL_CLOCK"
+        ],
+        "revision_identity_capability": {
+          "provider_revision_id_available": true
+        },
+        "synchronization_capabilities": [
+          "RANGE_QUERY"
+        ],
+        "evidence_grammar_version": "1.0.0",
+        "approval_provenance": {
+          "authority_name": "Test Authority",
+          "source_reference": "https://example.invalid/test-authority"
+        },
+        "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceAdmissionAssessment.valid",
+      "record_type": "SourceAdmissionAssessment",
+      "record": {
+        "assessment_id": "admission-test",
+        "record_schema_version": "1.0.0",
+        "admission_hash_recipe_version": "1.0.0",
+        "observation_refs": [
+          {
+            "record_type": "SOURCE_OBSERVATION",
+            "record_id": "obs-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "source_revision_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "revision-test"
+        },
+        "source_feed_id": "feed-test",
+        "source_lineage_id": "source-lineage-test",
+        "instrument_id": "instrument-test",
+        "timeframe": "M5",
+        "bar_key": {
+          "raw_timestamp": "2026-11-20T00:00:00Z",
+          "time_basis": "UTC",
+          "timestamp_precision": "SECOND",
+          "normalized_bar_open_time": "2026-11-20T00:00:00Z"
+        },
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "instrument_specification_artifact_ref": {
+          "artifact_type": "INSTRUMENT_SPECIFICATION",
+          "artifact_id": "instrument-spec-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_admission_policy_ref": {
+          "policy_id": "source-admission-test",
+          "policy_version": "1.0.0",
+          "policy_family": "SOURCE_ADMISSION",
+          "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "availability_basis": "OBSERVED_RECEIPT",
+        "availability_time": "2026-11-20T00:05:00Z",
+        "receipt_evidence_ref": {
+          "record_type": "SOURCE_OBSERVATION",
+          "record_id": "obs-test",
+          "hash_recipe_version": "1.0.0",
+          "content_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "market_bar_closure_outcome": "CLOSED",
+        "source_finality_class": "PROVIDER_EXPLICIT_FINALITY",
+        "finality_outcome": "FINALITY_ESTABLISHED",
+        "synchronization_assessment_ref": {
+          "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+          "record_id": "sync-test"
+        },
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "decision": "ADMITTED",
+        "reason_codes": [],
+        "validator_version": "admission-validator-1.0.0",
+        "content_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceSynchronizationAssessment.valid",
+      "record_type": "SourceSynchronizationAssessment",
+      "record": {
+        "assessment_id": "sync-test",
+        "record_schema_version": "1.0.0",
+        "synchronization_hash_recipe_version": "1.0.0",
+        "source_feed_id": "feed-test",
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "source_adapter_id": "adapter-test",
+        "source_adapter_version": "1.0.0",
+        "instrument_id": "instrument-test",
+        "provider_symbol": "TEST",
+        "timeframe": "M5",
+        "requested_range": {
+          "market_time_start": "2026-11-20T00:00:00Z",
+          "market_time_end": "2026-11-20T00:05:00Z",
+          "interval_convention": "[start,end)"
+        },
+        "acquisition_attempt_refs": [
+          "attempt-1"
+        ],
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "source_revision_snapshot_ref": {
+          "index_id": "index-test",
+          "index_version": "1.0.0",
+          "hash_recipe_version": "1.0.0",
+          "content_hash": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "returned_bounds": {
+          "first_returned_bar_key": "2026-11-20T00:00:00Z",
+          "last_returned_bar_key": "2026-11-20T00:00:00Z"
+        },
+        "expected_count": 1,
+        "returned_count": 1,
+        "missing_ranges": [],
+        "readiness_outcome": "READY_FOR_SCOPE",
+        "reason_codes": [],
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "validator_version": "sync-validator-1.0.0",
+        "content_hash": "3333333333333333333333333333333333333333333333333333333333333333",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "ValidationContextRequest.valid",
+      "record_type": "ValidationContextRequest",
+      "record": {
+        "context_request_id": "ctx-req-test",
+        "context_request_schema_version": "1.0.0",
+        "context_request_hash_recipe_version": "1.0.0",
+        "dataset_lineage_id": "dataset-lineage-test",
+        "dataset_manifest_ref": {
+          "manifest_id": "manifest-test",
+          "manifest_version": "1.0.0",
+          "content_hash": "6666666666666666666666666666666666666666666666666666666666666666"
+        },
+        "replay_mode": "AS_KNOWN_AT_TIME",
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "requested_scopes": [
+          {
+            "source_feed_id": "feed-test",
+            "instrument_id": "instrument-test",
+            "timeframe": "M5",
+            "market_time_start": "2026-11-20T00:00:00Z",
+            "market_time_end": "2026-11-20T00:05:00Z",
+            "interval_convention": "[start,end)"
+          }
+        ],
+        "specialist_id": "RP01",
+        "consumer_profile_id": "RP01-SWING",
+        "required_invariant_ids": [
+          "RP01-SWG-001"
+        ],
+        "required_policy_refs": [
+          {
+            "policy_id": "revision-select-test",
+            "policy_version": "1.0.0",
+            "policy_family": "SOURCE_REVISION_SELECTION",
+            "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "required_contract_refs": [
+          {
+            "contract_id": "RP01",
+            "contract_version": "1.0.0",
+            "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        ],
+        "source_event_bundle_refs": [
+          {
+            "bundle_id": "bundle-test",
+            "bundle_version": "1.0.0",
+            "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "requested_market_time_interval": {
+          "market_time_start": "2026-11-20T00:00:00Z",
+          "market_time_end": "2026-11-20T00:05:00Z",
+          "interval_convention": "[start,end)"
+        },
+        "validation_run_id": "run-test",
+        "resolver_version": "resolver-1.0.0",
+        "content_hash": "7777777777777777777777777777777777777777777777777777777777777777",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "ValidationContext.valid",
+      "record_type": "ValidationContext",
+      "record": {
+        "context_id": "context-test",
+        "context_schema_version": "1.0.0",
+        "context_hash_recipe_version": "1.0.0",
+        "context_request_id": "ctx-req-test",
+        "resolver_version": "resolver-1.0.0",
+        "dataset_manifest_ref": {
+          "manifest_id": "manifest-test",
+          "manifest_version": "1.0.0",
+          "content_hash": "6666666666666666666666666666666666666666666666666666666666666666"
+        },
+        "dataset_lineage_id": "dataset-lineage-test",
+        "lineage_mode": "AS_KNOWN_AT_TIME",
+        "replay_mode": "AS_KNOWN_AT_TIME",
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "requested_scopes": [
+          {
+            "source_feed_id": "feed-test",
+            "instrument_id": "instrument-test",
+            "timeframe": "M5",
+            "market_time_start": "2026-11-20T00:00:00Z",
+            "market_time_end": "2026-11-20T00:05:00Z",
+            "interval_convention": "[start,end)"
+          }
+        ],
+        "resolved_registry_artifact_refs": [
+          {
+            "artifact_type": "CALENDAR",
+            "artifact_id": "calendar-test",
+            "artifact_version": "1.0.0",
+            "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "artifact_type": "INSTRUMENT_SPECIFICATION",
+            "artifact_id": "instrument-spec-test",
+            "artifact_version": "1.0.0",
+            "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "resolved_policy_refs": [
+          {
+            "policy_id": "availability-test",
+            "policy_version": "1.0.0",
+            "policy_family": "AVAILABILITY_ASSUMPTION",
+            "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "policy_id": "revision-select-test",
+            "policy_version": "1.0.0",
+            "policy_family": "SOURCE_REVISION_SELECTION",
+            "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "source_revision_index_ref": {
+          "index_id": "index-test",
+          "index_version": "1.0.0",
+          "hash_recipe_version": "1.0.0",
+          "content_hash": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "coverage_ledger_refs": [
+          {
+            "ledger_id": "ledger-test",
+            "ledger_version": "1.0.0",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "5555555555555555555555555555555555555555555555555555555555555555"
+          }
+        ],
+        "source_admission_evidence_refs": [
+          {
+            "record_type": "SOURCE_ADMISSION_ASSESSMENT",
+            "record_id": "admission-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        ],
+        "source_synchronization_evidence_refs": [
+          {
+            "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+            "record_id": "sync-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "rp06_evidence_refs": [],
+        "specialist_id": "RP01",
+        "consumer_profile_id": "RP01-SWING",
+        "required_invariant_ids": [
+          "RP01-SWG-001"
+        ],
+        "component_resolutions": [
+          {
+            "component_id": "dataset-manifest",
+            "status": "RESOLVED",
+            "reason_codes": [],
+            "resolved_ref": {
+              "manifest_id": "manifest-test",
+              "manifest_version": "1.0.0",
+              "content_hash": "6666666666666666666666666666666666666666666666666666666666666666"
+            }
+          },
+          {
+            "component_id": "contract-rp01",
+            "status": "RESOLVED",
+            "reason_codes": [],
+            "resolved_ref": {
+              "contract_id": "RP01",
+              "contract_version": "1.0.0",
+              "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+            }
+          }
+        ],
+        "context_status": "VALIDATION_CONTEXT_READY",
+        "content_hash": "7777777777777777777777777777777777777777777777777777777777777777",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceSynchronizationAssessment.zero_returned_records.valid",
+      "record_type": "SourceSynchronizationAssessment",
+      "record": {
+        "assessment_id": "sync-empty-range-test",
+        "record_schema_version": "1.0.0",
+        "synchronization_hash_recipe_version": "1.0.0",
+        "source_feed_id": "feed-test",
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "source_adapter_id": "adapter-test",
+        "source_adapter_version": "1.0.0",
+        "instrument_id": "instrument-test",
+        "provider_symbol": "TEST",
+        "timeframe": "M5",
+        "requested_range": {
+          "market_time_start": "2026-11-21T10:00:00Z",
+          "market_time_end": "2026-11-21T10:05:00Z",
+          "interval_convention": "[start,end)"
+        },
+        "acquisition_attempt_refs": [
+          "attempt-1"
+        ],
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "source_revision_snapshot_ref": {
+          "index_id": "index-test",
+          "index_version": "1.0.0",
+          "hash_recipe_version": "1.0.0",
+          "content_hash": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "expected_count": 0,
+        "returned_count": 0,
+        "missing_ranges": [],
+        "readiness_outcome": "NOT_READY",
+        "reason_codes": [
+          "NO_DATA_RETURNED"
+        ],
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "validator_version": "sync-validator-1.0.0",
+        "content_hash": "8888888888888888888888888888888888888888888888888888888888888888",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceAdmissionAssessment.pending_unknown.valid",
+      "record_type": "SourceAdmissionAssessment",
+      "record": {
+        "assessment_id": "admission-pending-unknown",
+        "record_schema_version": "1.0.0",
+        "admission_hash_recipe_version": "1.0.0",
+        "observation_refs": [
+          {
+            "record_type": "SOURCE_OBSERVATION",
+            "record_id": "obs-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "source_revision_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "revision-test"
+        },
+        "source_feed_id": "feed-test",
+        "source_lineage_id": "source-lineage-test",
+        "instrument_id": "instrument-test",
+        "timeframe": "M5",
+        "bar_key": {
+          "raw_timestamp": "2026-11-20T00:00:00Z",
+          "time_basis": "UTC",
+          "timestamp_precision": "SECOND",
+          "normalized_bar_open_time": "2026-11-20T00:00:00Z"
+        },
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "instrument_specification_artifact_ref": {
+          "artifact_type": "INSTRUMENT_SPECIFICATION",
+          "artifact_id": "instrument-spec-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_admission_policy_ref": {
+          "policy_id": "source-admission-test",
+          "policy_version": "1.0.0",
+          "policy_family": "SOURCE_ADMISSION",
+          "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "availability_basis": "UNKNOWN",
+        "market_bar_closure_outcome": "UNKNOWN",
+        "source_finality_class": "UNPROVEN",
+        "finality_outcome": "FINALITY_UNKNOWN",
+        "synchronization_assessment_ref": {
+          "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+          "record_id": "sync-test"
+        },
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "decision": "PENDING",
+        "reason_codes": [
+          "AVAILABILITY_UNKNOWN",
+          "SOURCE_FINALITY_UNPROVEN"
+        ],
+        "validator_version": "admission-validator-1.0.0",
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recorded_at": "2026-11-22T10:00:00Z"
+      }
+    },
+    {
+      "case_id": "SourceAdmissionAssessment.simulated_bar_close.valid",
+      "record_type": "SourceAdmissionAssessment",
+      "record": {
+        "assessment_id": "admission-simulated-valid",
+        "record_schema_version": "1.0.0",
+        "admission_hash_recipe_version": "1.0.0",
+        "observation_refs": [
+          {
+            "record_type": "SOURCE_OBSERVATION",
+            "record_id": "obs-test",
+            "hash_recipe_version": "1.0.0",
+            "content_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "source_revision_ref": {
+          "record_type": "SOURCE_CANDLE_REVISION",
+          "record_id": "revision-test"
+        },
+        "source_feed_id": "feed-test",
+        "source_lineage_id": "source-lineage-test",
+        "instrument_id": "instrument-test",
+        "timeframe": "M5",
+        "bar_key": {
+          "raw_timestamp": "2026-11-20T00:00:00Z",
+          "time_basis": "UTC",
+          "timestamp_precision": "SECOND",
+          "normalized_bar_open_time": "2026-11-20T00:00:00Z"
+        },
+        "calendar_artifact_ref": {
+          "artifact_type": "CALENDAR",
+          "artifact_id": "calendar-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "instrument_specification_artifact_ref": {
+          "artifact_type": "INSTRUMENT_SPECIFICATION",
+          "artifact_id": "instrument-spec-test",
+          "artifact_version": "1.0.0",
+          "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_admission_policy_ref": {
+          "policy_id": "source-admission-test",
+          "policy_version": "1.0.0",
+          "policy_family": "SOURCE_ADMISSION",
+          "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "source_capability_profile_ref": {
+          "profile_id": "profile-test",
+          "profile_version": "1.0.0",
+          "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "availability_basis": "SIMULATED_BAR_CLOSE",
+        "availability_time": "2026-11-20T00:05:00Z",
+        "market_bar_closure_outcome": "CLOSED",
+        "source_finality_class": "APPROVED_ADAPTER_RULE",
+        "finality_outcome": "FINALITY_ESTABLISHED",
+        "synchronization_assessment_ref": {
+          "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+          "record_id": "sync-test"
+        },
+        "evaluation_cutoff": "2026-11-22T10:00:00Z",
+        "assessment_time": "2026-11-22T10:00:00Z",
+        "decision": "ADMITTED",
+        "reason_codes": [],
+        "validator_version": "admission-validator-1.0.0",
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recorded_at": "2026-11-22T10:00:00Z",
+        "availability_assumption_policy_ref": {
+          "policy_id": "availability-test",
+          "policy_version": "1.0.0",
+          "policy_family": "AVAILABILITY_ASSUMPTION",
+          "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
+    }
+  ]
+}

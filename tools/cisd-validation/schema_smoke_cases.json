@@ -1,0 +1,1317 @@
+[
+  {
+    "case_id": "CandleSnapshot.valid",
+    "event": {
+      "candle_id": "c-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "open_time": "2026-11-21T10:00:00Z",
+      "close_time": "2026-11-21T10:05:00Z",
+      "availability_time": "2026-11-21T10:05:00Z",
+      "open": 1.1,
+      "high": 1.102,
+      "low": 1.099,
+      "close": 1.101,
+      "tick_size": 0.00001,
+      "classification": "BULLISH",
+      "is_closed": true
+    }
+  },
+  {
+    "case_id": "DeliveryRun.valid",
+    "event": {
+      "run_id": "run-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "direction": "BEARISH",
+      "start_time": "2026-11-21T10:00:00Z",
+      "end_time": "2026-11-21T10:05:00Z",
+      "availability_time": "2026-11-21T10:05:00Z",
+      "origin": 1.1,
+      "run_extreme": 1.095,
+      "candle_count": 2,
+      "state": "ACTIVE"
+    }
+  },
+  {
+    "case_id": "CISDEvent.valid",
+    "event": {
+      "event_id": "cisd-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "direction": "BULLISH",
+      "run_id": "run-001",
+      "origin": 1.1,
+      "run_extreme": 1.095,
+      "confirmation_candle_id": "c-002",
+      "confirmation_close": 1.101,
+      "confirmation_time": "2026-11-21T10:10:00Z",
+      "availability_time": "2026-11-21T10:10:00Z",
+      "confirmation_type": "CLOSED_BAR_CLOSE",
+      "spec_version": "0.1.0",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test"
+    }
+  },
+  {
+    "case_id": "LiquidityLevel.valid",
+    "event": {
+      "level_id": "liq-001",
+      "symbol": "EURUSD",
+      "level_type": "PDL",
+      "price": 1.09,
+      "source_timeframe": "D1",
+      "created_time": "2026-11-20T00:00:00Z",
+      "availability_time": "2026-11-20T00:00:00Z",
+      "state": "ACTIVE"
+    }
+  },
+  {
+    "case_id": "SweepEvent.valid",
+    "event": {
+      "sweep_id": "sweep-001",
+      "level_id": "liq-001",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "direction": "BULLISH_REVERSAL",
+      "penetration_price": 1.088,
+      "penetration_amount": 0.002,
+      "sweep_extreme": 1.087,
+      "reclaim_candle_id": "c-003",
+      "reclaim_close": 1.091,
+      "penetration_time": "2026-11-21T10:00:00Z",
+      "reclaim_time": "2026-11-21T10:15:00Z",
+      "availability_time": "2026-11-21T10:15:00Z",
+      "reclaim_bars_elapsed": 1,
+      "state": "CONFIRMED",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test"
+    }
+  },
+  {
+    "case_id": "DisplacementEvidence.valid",
+    "event": {
+      "evidence_id": "disp-001",
+      "candle_id": "c-004",
+      "direction": "BULLISH",
+      "body_size": 0.002,
+      "candle_range": 0.0025,
+      "body_ratio": 0.8,
+      "atr_value": 0.002,
+      "atr_period": 14,
+      "atr_source_timeframe": "M15",
+      "availability_time": "2026-11-21T10:20:00Z",
+      "qualified": true,
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test",
+      "timeframe": "M5"
+    }
+  },
+  {
+    "case_id": "FVGEvent.valid",
+    "event": {
+      "fvg_id": "fvg-001",
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "direction": "BULLISH",
+      "first_candle_id": "c-005",
+      "third_candle_id": "c-007",
+      "lower_boundary": 1.1,
+      "upper_boundary": 1.101,
+      "width": 0.001,
+      "atr_value": 0.01,
+      "availability_time": "2026-11-21T10:25:00Z",
+      "lifecycle_state": "ACTIVE",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test"
+    }
+  },
+  {
+    "case_id": "HTFBiasSnapshot.valid",
+    "event": {
+      "snapshot_id": "bias-001",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "state": "BULLISH",
+      "as_of_time": "2026-11-21T10:00:00Z",
+      "availability_time": "2026-11-21T10:00:00Z",
+      "method": "CONFIRMED_MARKET_STRUCTURE",
+      "dataset_lineage_id": "dataset-lineage-test",
+      "instrument_id": "instrument-test",
+      "structural_transition_snapshot_id": "transition-h1-test"
+    }
+  },
+  {
+    "case_id": "ModelQualification.valid",
+    "event": {
+      "qualification_id": "qual-001",
+      "parent_setup_id": "setup-001",
+      "model_id": "C1",
+      "model_version": "0.1.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:00Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-001",
+      "sweep_event_id": "sweep-001",
+      "displacement_evidence_id": "disp-001",
+      "fvg_event_id": "fvg-001",
+      "htf_bias_snapshot_id": "bias-001"
+    }
+  },
+  {
+    "case_id": "SourceCandleRevision.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-revision-test-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_time": "2026-11-21T10:05:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001"
+      },
+      "payload": {
+        "source_observation_id": "observation-test-001",
+        "candle_revision_id": "candle-revision-test-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "provider_revision_id": "provider-revision-001"
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "source_received_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "case_id": "SourceCorrection.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-correction-test-001",
+        "event_type": "SOURCE_CORRECTION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:10:02Z",
+        "availability_time": "2026-11-21T10:10:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001"
+      },
+      "payload": {
+        "correction_record_id": "correction-test-001",
+        "source_feed_id": "feed-test-001",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "original_revision_id": "candle-revision-test-001",
+        "corrected_revision_id": "candle-revision-test-002",
+        "original_content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corrected_content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "correction_reason": "Provider historical candle correction",
+        "correction_source_received_time": "2026-11-21T10:10:00Z",
+        "correction_provenance": {
+          "source_feed_id": "feed-test-001",
+          "provenance_reference": "provider-correction-reference-001"
+        }
+      }
+    }
+  },
+  {
+    "case_id": "SwingConfirmation.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-swing-confirmation-test-001",
+        "event_type": "SWING_CONFIRMATION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SWING-001",
+        "semantic_contract_version": "0.3.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:35:02Z",
+        "availability_time": "2026-11-21T10:35:01Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001",
+        "dataset_lineage_id": "dataset-lineage-test-001"
+      },
+      "payload": {
+        "swing_id": "swing-test-001",
+        "swing_type": "SWING_HIGH",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "pivot_candle_revision_id": "candle-revision-window-4",
+        "source_window_candle_revision_ids": [
+          "candle-revision-window-1",
+          "candle-revision-window-2",
+          "candle-revision-window-3",
+          "candle-revision-window-4",
+          "candle-revision-window-5",
+          "candle-revision-window-6",
+          "candle-revision-window-7"
+        ],
+        "pivot_window_index": 3,
+        "pivot_price": "1.105",
+        "pivot_time": "2026-11-21T10:20:00Z",
+        "confirmation_candle_revision_id": "candle-revision-window-7",
+        "confirmation_time": "2026-11-21T10:35:00Z",
+        "left_confirmation_count": 3,
+        "right_confirmation_count": 3,
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "case_id": "SourceCandleRevision.unknown_availability",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-revision-unknown-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_basis": "UNKNOWN",
+        "source_lineage_id": "source-lineage-test-001"
+      },
+      "payload": {
+        "source_observation_id": "observation-test-001",
+        "candle_revision_id": "candle-revision-test-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "provider_revision_id": "provider-revision-001"
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "case_id": "SourceCandleRevision.simulated_availability",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-revision-simulated-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_time": "2026-11-21T10:05:00Z",
+        "availability_basis": "SIMULATED_BAR_CLOSE",
+        "source_lineage_id": "source-lineage-test-001",
+        "availability_assumption_ref": {
+          "policy_id": "availability-assumption-bar-close",
+          "policy_version": "1.0.0"
+        }
+      },
+      "payload": {
+        "source_observation_id": "observation-test-001",
+        "candle_revision_id": "candle-revision-test-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "provider_revision_id": "provider-revision-001"
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "case_id": "SourceCandleRevision.local_revision_identity",
+    "event": {
+      "envelope": {
+        "event_id": "event-source-revision-local-identity-001",
+        "event_type": "SOURCE_CANDLE_REVISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-SOURCE-EVIDENCE-DECISIONS-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T10:06:00Z",
+        "availability_time": "2026-11-21T10:05:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-test-001"
+      },
+      "payload": {
+        "source_observation_id": "observation-local-identity-001",
+        "candle_revision_id": "candle-revision-local-identity-001",
+        "source_feed_id": "feed-test-001",
+        "source_revision_identity": {
+          "local_observation_revision": 7
+        },
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "M5",
+        "bar_open_time": "2026-11-21T10:00:00Z",
+        "bar_close_time": "2026-11-21T10:05:00Z",
+        "source_received_time": "2026-11-21T10:05:00Z",
+        "ohlc": {
+          "open": "1.1",
+          "high": "1.102",
+          "low": "1.099",
+          "close": "1.101"
+        },
+        "instrument_specification_snapshot": {
+          "specification_version": "spec-test-1",
+          "tick_size": "0.00001"
+        },
+        "calendar_reference": {
+          "calendar_id": "test-market-calendar",
+          "calendar_version": "1.0.0"
+        },
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "case_id": "StructuralBreak.bullish.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-structural-break-bull-001",
+        "event_type": "STRUCTURAL_BREAK",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-BREAK-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "structural_break_id": "structural-break-bull-001",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "H1",
+        "break_direction": "BULLISH",
+        "source_level_id": "structural-level-high-001",
+        "source_swing_id": "swing-high-001",
+        "source_level_type": "SWING_HIGH",
+        "source_level_price": "1.105",
+        "break_candle_revision_id": "candle-revision-break-001",
+        "break_candle_close_time": "2026-11-21T11:00:00Z",
+        "break_close_price": "1.106",
+        "comparison_operator": "STRICTLY_GREATER_THAN",
+        "selection_policy_ref": {
+          "policy_id": "break-reference-selection",
+          "policy_version": "1.0.0"
+        },
+        "break_predicate_policy_ref": {
+          "policy_id": "closed-bar-break",
+          "policy_version": "1.0.0"
+        },
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "source_swing_contract_version": "1.0.0"
+      }
+    }
+  },
+  {
+    "case_id": "StructuralBreak.bearish.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-structural-break-bear-001",
+        "event_type": "STRUCTURAL_BREAK",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-BREAK-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "structural_break_id": "structural-break-bear-001",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "H1",
+        "break_direction": "BEARISH",
+        "source_level_id": "structural-level-low-001",
+        "source_swing_id": "swing-low-001",
+        "source_level_type": "SWING_LOW",
+        "source_level_price": "1.105",
+        "break_candle_revision_id": "candle-revision-break-002",
+        "break_candle_close_time": "2026-11-21T11:00:00Z",
+        "break_close_price": "1.104",
+        "comparison_operator": "STRICTLY_LESS_THAN",
+        "selection_policy_ref": {
+          "policy_id": "break-reference-selection",
+          "policy_version": "1.0.0"
+        },
+        "break_predicate_policy_ref": {
+          "policy_id": "closed-bar-break",
+          "policy_version": "1.0.0"
+        },
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "source_swing_contract_version": "1.0.0"
+      }
+    }
+  },
+  {
+    "case_id": "StructuralTransitionSnapshot.bullish.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-transition-bull-001",
+        "event_type": "STRUCTURAL_TRANSITION_SNAPSHOT",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "transition_snapshot_id": "transition-snapshot-bull-001",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "H1",
+        "structural_direction": "BULLISH",
+        "as_of_time": "2026-11-21T11:00:00Z",
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "transition_kind": "INITIALIZATION",
+        "transition_policy_ref": {
+          "policy_id": "structural-transition",
+          "policy_version": "1.0.0"
+        },
+        "source_break_event_ids": [
+          "event-structural-break-bull-001"
+        ],
+        "controlling_break_event_id": "event-structural-break-bull-001",
+        "directional_state_epoch_id": "directional-epoch-001",
+        "protection_epoch_id": "protection-epoch-001",
+        "active_protected_level_id": "protected-level-001",
+        "reason_codes": []
+      }
+    }
+  },
+  {
+    "case_id": "BOSRole.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-bos-role-001",
+        "event_type": "BOS_ROLE",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "bos_role_id": "bos-role-001",
+        "direction": "BULLISH",
+        "source_structural_break_event_id": "event-structural-break-bull-001",
+        "continuation_swing_id": "swing-high-continuation-001",
+        "pre_transition_snapshot_id": "transition-snapshot-bull-001",
+        "accepted_transition_snapshot_id": "transition-snapshot-bull-002",
+        "break_candle_revision_id": "candle-revision-break-001",
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "continuation_policy_ref": {
+          "policy_id": "continuation-selection",
+          "policy_version": "1.0.0"
+        },
+        "protection_update_outcome": "NO_STRENGTHENING_PROTECTED_ANCHOR"
+      }
+    }
+  },
+  {
+    "case_id": "MSSCandidate.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-mss-candidate-001",
+        "event_type": "MSS_CANDIDATE",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "mss_candidate_id": "mss-candidate-001",
+        "direction": "BEARISH",
+        "source_structural_break_event_id": "event-structural-break-bear-001",
+        "protected_level_id": "protected-level-001",
+        "protected_swing_id": "swing-low-protected-001",
+        "protection_epoch_id": "protection-epoch-001",
+        "pre_transition_snapshot_id": "transition-snapshot-bull-001",
+        "break_candle_revision_id": "candle-revision-break-002",
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "mss_policy_ref": {
+          "policy_id": "mss-role-policy",
+          "policy_version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "case_id": "MSSRoleAccepted.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-mss-accepted-001",
+        "event_type": "MSS_ROLE_ACCEPTED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "mss_role_id": "mss-role-001",
+        "mss_candidate_id": "mss-candidate-001",
+        "direction": "BEARISH",
+        "source_structural_break_event_id": "event-structural-break-bear-001",
+        "protected_level_id": "protected-level-001",
+        "protected_swing_id": "swing-low-protected-001",
+        "protection_epoch_id": "protection-epoch-001",
+        "pre_transition_snapshot_id": "transition-snapshot-bull-001",
+        "accepted_transition_snapshot_id": "transition-snapshot-bear-001",
+        "break_candle_revision_id": "candle-revision-break-002",
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "mss_policy_ref": {
+          "policy_id": "mss-role-policy",
+          "policy_version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "case_id": "ConsumptionRecorded.continuation_bos.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-consumption-001",
+        "event_type": "CONSUMPTION_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "consumption_record_id": "consumption-001",
+        "consumed_object_type": "SWING",
+        "consumed_object_id": "swing-high-continuation-001",
+        "purpose": "CONTINUATION_BOS",
+        "consuming_event_id": "event-bos-role-001",
+        "policy_ref": {
+          "policy_id": "continuation-consumption",
+          "policy_version": "1.0.0"
+        },
+        "directional_state_epoch_id": "directional-epoch-001",
+        "event_time": "2026-11-21T11:00:00Z",
+        "reason_code": "BOS_ACCEPTED"
+      }
+    }
+  },
+  {
+    "case_id": "ConsumptionRecorded.protected_level_reversal.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-consumption-reversal-001",
+        "event_type": "CONSUMPTION_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "consumption_record_id": "consumption-reversal-001",
+        "consumed_object_type": "PROTECTED_LEVEL",
+        "consumed_object_id": "protected-level-001",
+        "purpose": "PROTECTED_LEVEL_REVERSAL",
+        "consuming_event_id": "event-mss-candidate-001",
+        "policy_ref": {
+          "policy_id": "consumption-policy",
+          "policy_version": "1.0.0"
+        },
+        "protection_epoch_id": "protection-epoch-001",
+        "event_time": "2026-11-21T11:00:00Z",
+        "reason_code": "PROTECTED_LEVEL_BREACHED"
+      }
+    }
+  },
+  {
+    "case_id": "ConsumptionRecorded.structural_break_reference.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-consumption-break-reference-001",
+        "event_type": "CONSUMPTION_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "consumption_record_id": "consumption-break-reference-001",
+        "consumed_object_type": "SWING",
+        "consumed_object_id": "swing-high-001",
+        "purpose": "STRUCTURAL_BREAK_REFERENCE",
+        "consuming_event_id": "event-structural-break-bull-001",
+        "policy_ref": {
+          "policy_id": "consumption-policy",
+          "policy_version": "1.0.0"
+        },
+        "event_time": "2026-11-21T11:00:00Z",
+        "reason_code": "RAW_BREAK_REFERENCE_CONSUMED"
+      }
+    }
+  },
+  {
+    "case_id": "LifecycleTransition.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-lifecycletransition-valid",
+        "event_type": "LIFECYCLE_TRANSITION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4D-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T12:00:05Z",
+        "availability_time": "2026-11-21T12:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-control-test",
+        "dataset_lineage_id": "dataset-lineage-control-test"
+      },
+      "payload": {
+        "lifecycle_record_id": "lifecycle-001",
+        "subject_ref": {
+          "record_type": "SWING_CONFIRMATION",
+          "record_id": "swing-test-001"
+        },
+        "to_state": "CONFIRMED",
+        "transition_time": "2026-11-21T11:00:00Z",
+        "policy_ref": {
+          "policy_id": "swing-lifecycle",
+          "policy_version": "1.0.0"
+        },
+        "reason_code": "THREE_RIGHT_BARS_CONFIRMED"
+      }
+    }
+  },
+  {
+    "case_id": "FreshnessAssessment.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-freshnessassessment-valid",
+        "event_type": "FRESHNESS_ASSESSMENT",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4D-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T12:00:05Z",
+        "availability_time": "2026-11-21T12:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-control-test",
+        "dataset_lineage_id": "dataset-lineage-control-test"
+      },
+      "payload": {
+        "freshness_assessment_id": "freshness-001",
+        "subject_ref": {
+          "record_type": "STRUCTURAL_TRANSITION_SNAPSHOT",
+          "record_id": "transition-snapshot-bull-001"
+        },
+        "freshness_state": "FRESH",
+        "assessed_at": "2026-11-21T12:00:00Z",
+        "evaluation_cutoff": "2026-11-21T12:00:00Z",
+        "policy_ref": {
+          "policy_id": "h1-structure-freshness",
+          "policy_version": "1.0.0"
+        },
+        "evidence_event_ids": [
+          "event-transition-bull-001"
+        ],
+        "reason_codes": [
+          "POLICY_ASSESSMENT_PASS"
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "ConsumerEligibilityDecision.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-consumereligibilitydecision-valid",
+        "event_type": "CONSUMER_ELIGIBILITY_DECISION",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4D-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T12:00:05Z",
+        "availability_time": "2026-11-21T12:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-control-test",
+        "dataset_lineage_id": "dataset-lineage-control-test"
+      },
+      "payload": {
+        "eligibility_decision_id": "eligibility-001",
+        "subject_ref": {
+          "record_type": "STRUCTURAL_TRANSITION_SNAPSHOT",
+          "record_id": "transition-snapshot-bull-001"
+        },
+        "consumer_id": "consumer-c1-evaluator",
+        "decision": "ELIGIBLE",
+        "decision_time": "2026-11-21T12:00:00Z",
+        "evaluation_cutoff": "2026-11-21T12:00:00Z",
+        "policy_ref": {
+          "policy_id": "c1-eligibility",
+          "policy_version": "1.0.0"
+        },
+        "evidence_event_ids": [
+          "event-transition-bull-001",
+          "event-structural-break-bull-001"
+        ],
+        "freshness_assessment_ids": [
+          "freshness-001"
+        ],
+        "reason_codes": [
+          "ALL_REQUIRED_EVIDENCE_ELIGIBLE"
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "DependencyEdgeRecorded.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-dependencyedgerecorded-valid",
+        "event_type": "DEPENDENCY_EDGE_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4D-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T12:00:05Z",
+        "availability_time": "2026-11-21T12:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-control-test",
+        "dataset_lineage_id": "dataset-lineage-control-test"
+      },
+      "payload": {
+        "dependency_edge_id": "dependency-edge-001",
+        "upstream_ref": {
+          "record_type": "SOURCE_CORRECTION",
+          "record_id": "event-source-correction-test-001"
+        },
+        "downstream_ref": {
+          "record_type": "SWING_CONFIRMATION",
+          "record_id": "swing-test-001"
+        },
+        "dependency_policy_ref": {
+          "policy_id": "structural-break-source-dependency",
+          "policy_version": "1.0.0"
+        },
+        "edge_recorded_at": "2026-11-21T11:00:01Z",
+        "dependency_role": "SOURCE_LEVEL_EVIDENCE",
+        "reason_code": "BREAK_USES_SWING_LEVEL"
+      }
+    }
+  },
+  {
+    "case_id": "InvalidationRecorded.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-invalidationrecorded-valid",
+        "event_type": "INVALIDATION_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4D-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T12:00:05Z",
+        "availability_time": "2026-11-21T12:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-control-test",
+        "dataset_lineage_id": "dataset-lineage-control-test"
+      },
+      "payload": {
+        "invalidation_record_id": "invalidation-001",
+        "target_ref": {
+          "record_type": "SWING_CONFIRMATION",
+          "record_id": "swing-test-001"
+        },
+        "cause_ref": {
+          "record_type": "SOURCE_CORRECTION",
+          "record_id": "event-source-correction-test-001"
+        },
+        "dependency_edge_ids": [
+          "dependency-edge-001"
+        ],
+        "invalidation_time": "2026-11-21T12:00:00Z",
+        "evaluation_cutoff": "2026-11-21T12:00:00Z",
+        "reason_code": "SOURCE_REVISION_CHANGED_SWING_INPUT",
+        "affected_projection_boundary": "DATASET_LINEAGE:dataset-lineage-control-test"
+      }
+    }
+  },
+  {
+    "case_id": "ReevaluationRecorded.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-reevaluationrecorded-valid",
+        "event_type": "REEVALUATION_RECORDED",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4D-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T12:00:05Z",
+        "availability_time": "2026-11-21T12:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-control-test",
+        "dataset_lineage_id": "dataset-lineage-control-test"
+      },
+      "payload": {
+        "reevaluation_record_id": "reevaluation-001",
+        "trigger_event_id": "event-source-correction-test-001",
+        "target_refs": [
+          {
+            "record_type": "SWING_CONFIRMATION",
+            "record_id": "swing-test-001"
+          }
+        ],
+        "invalidation_record_ids": [
+          "invalidation-001"
+        ],
+        "prior_result_refs": [
+          {
+            "record_type": "SWING_CONFIRMATION",
+            "record_id": "swing-test-001"
+          }
+        ],
+        "resulting_record_refs": [
+          {
+            "record_type": "SWING_CONFIRMATION",
+            "record_id": "swing-corrected-test-001"
+          }
+        ],
+        "evaluation_cutoff": "2026-11-21T12:00:00Z",
+        "policy_ref": {
+          "policy_id": "correction-reevaluation",
+          "policy_version": "1.0.0"
+        },
+        "reason_codes": [
+          "DEPENDENCY_INPUT_CORRECTED"
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "ReplayManifest.corrected_dataset.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-replaymanifest-corrected_dataset-valid",
+        "event_type": "REPLAY_MANIFEST",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-RP07-PHASE-4D-001",
+        "semantic_contract_version": "0.1.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T12:00:05Z",
+        "availability_time": "2026-11-21T12:00:00Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-control-test",
+        "dataset_lineage_id": "dataset-lineage-corrected-001"
+      },
+      "payload": {
+        "replay_manifest_id": "replay-manifest-corrected-001",
+        "replay_mode": "CORRECTED_DATASET",
+        "input_dataset_lineage_ids": [
+          "dataset-lineage-original-001"
+        ],
+        "output_dataset_lineage_id": "dataset-lineage-corrected-001",
+        "window_start": "2026-11-20T00:00:00Z",
+        "window_end": "2026-11-21T12:00:00Z",
+        "evaluation_cutoff": "2026-11-21T12:00:00Z",
+        "contract_refs": [
+          {
+            "contract_id": "cisd-source-contract",
+            "contract_version": "1.0.0"
+          }
+        ],
+        "policy_refs": [
+          {
+            "policy_id": "corrected-replay-policy",
+            "policy_version": "1.0.0"
+          }
+        ],
+        "source_revision_selection_policy_ref": {
+          "policy_id": "latest-corrected-source-revision",
+          "policy_version": "1.0.0"
+        },
+        "parent_replay_manifest_id": "replay-manifest-as-known-001",
+        "correction_event_ids": [
+          "event-source-correction-001"
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "ModelQualification.v1.c2.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "C2",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "sweep_event_id": "sweep-event-001",
+      "displacement_evidence_id": "displacement-001",
+      "fvg_event_id": "fvg-001",
+      "htf_bias_snapshot_id": "h1-bias-001",
+      "mss_event_id": "qf-cisd:mss-role-accepted:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "MODEL_QUALIFICATION",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  {
+    "case_id": "StructuralTransitionSnapshot.unknown.pending.valid",
+    "event": {
+      "envelope": {
+        "event_id": "event-transition-unknown-pending-001",
+        "event_type": "STRUCTURAL_TRANSITION_SNAPSHOT",
+        "identity_recipe_version": "1.0.0",
+        "schema_version": "1.0.0",
+        "semantic_contract_id": "QF-CISD-STRUCTURAL-TRANSITION-001",
+        "semantic_contract_version": "1.0.0",
+        "producer_id": "quantforge.schema-test",
+        "producer_version": "0.0.0-test",
+        "recorded_at": "2026-11-21T11:00:05Z",
+        "availability_time": "2026-11-21T11:00:01Z",
+        "availability_basis": "OBSERVED_RECEIPT",
+        "source_lineage_id": "source-lineage-structural-test",
+        "dataset_lineage_id": "dataset-lineage-structural-test"
+      },
+      "payload": {
+        "transition_snapshot_id": "transition-snapshot-unknown-001",
+        "instrument": {
+          "instrument_id": "instrument-eurusd-test",
+          "display_symbol": "EURUSD",
+          "venue": "TEST"
+        },
+        "timeframe": "H1",
+        "structural_direction": "UNKNOWN",
+        "as_of_time": "2026-11-21T11:00:00Z",
+        "evaluation_cutoff": "2026-11-21T11:00:00Z",
+        "transition_policy_ref": {
+          "policy_id": "structural-transition",
+          "policy_version": "1.0.0"
+        },
+        "source_break_event_ids": [
+          "event-structural-break-bear-001"
+        ],
+        "previous_snapshot_id": "transition-snapshot-bull-001",
+        "controlling_break_event_id": "event-structural-break-bear-001",
+        "reason_codes": [
+          "PENDING_PROTECTED_LEVEL_SELECTION"
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "ModelQualification.v1.a.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "A",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "MODEL_QUALIFICATION",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  {
+    "case_id": "ModelQualification.v1.b.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "B",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "sweep_event_id": "sweep-event-001",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "MODEL_QUALIFICATION",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  {
+    "case_id": "ModelQualification.v1.c1.valid",
+    "event": {
+      "qualification_id": "qual-v1-c2-001",
+      "parent_setup_id": "setup-c2-001",
+      "model_id": "C1",
+      "model_version": "2.0.0",
+      "direction": "BULLISH",
+      "evaluation_time": "2026-11-21T10:30:00Z",
+      "availability_time": "2026-11-21T10:30:01Z",
+      "decision": "QUALIFIED",
+      "reason_codes": [],
+      "cisd_event_id": "cisd-event-001",
+      "sweep_event_id": "sweep-event-001",
+      "displacement_evidence_id": "displacement-001",
+      "fvg_event_id": "fvg-001",
+      "htf_bias_snapshot_id": "h1-bias-001",
+      "configuration_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "qualification_schema_version": "1.0.0",
+      "evaluation_cutoff": "2026-11-21T10:29:59Z",
+      "qualification_policy_ref": {
+        "policy_id": "c2-qualification",
+        "policy_version": "1.0.0",
+        "policy_family": "MODEL_QUALIFICATION",
+        "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "dataset_manifest_ref": {
+        "manifest_id": "manifest-c2",
+        "manifest_version": "1.0.0",
+        "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "dataset_lineage_id": "dataset-lineage-c2",
+      "replay_mode": "AS_KNOWN_AT_TIME",
+      "validation_context_ref": {
+        "context_id": "context-c2",
+        "hash_recipe_version": "1.0.0",
+        "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "qualification_hash_recipe_version": "1.0.0",
+      "qualification_validator_version": "qualification-validator-1.0.0",
+      "content_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  }
+]

@@ -1,0 +1,3624 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantforge.local/schemas/cisd-event-contracts.schema.json",
+  "title": "QUANTFORGE CISD Event Contracts",
+  "description": "Draft structural contracts for point-in-time CISD research events. Cross-field temporal and price invariants are specified separately and must be enforced by validators. Phase 5B-3 preserves all legacy root branches while adding an opt-in versioned ModelQualification extension; new immutable evidence families are defined separately.",
+  "type": "object",
+  "$defs": {
+    "UtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Legacy-compatible timestamp with explicit UTC designator or offset. Canonical persisted representation is UTC."
+    },
+    "Price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "NonNegativeNumber": {
+      "type": "number",
+      "minimum": 0
+    },
+    "Direction": {
+      "type": "string",
+      "enum": [
+        "BULLISH",
+        "BEARISH"
+      ]
+    },
+    "Timeframe": {
+      "type": "string",
+      "enum": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ]
+    },
+    "CandleSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candle_id",
+        "symbol",
+        "timeframe",
+        "open_time",
+        "close_time",
+        "availability_time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "tick_size",
+        "classification",
+        "is_closed"
+      ],
+      "properties": {
+        "candle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "open_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "close_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "open": {
+          "$ref": "#/$defs/Price"
+        },
+        "high": {
+          "$ref": "#/$defs/Price"
+        },
+        "low": {
+          "$ref": "#/$defs/Price"
+        },
+        "close": {
+          "$ref": "#/$defs/Price"
+        },
+        "tick_size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH",
+            "DOJI"
+          ]
+        },
+        "is_closed": {
+          "const": true
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "source_hash": {
+          "type": "string"
+        }
+      }
+    },
+    "DeliveryRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "start_time",
+        "end_time",
+        "availability_time",
+        "origin",
+        "run_extreme",
+        "candle_count",
+        "state"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "start_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "end_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "origin": {
+          "$ref": "#/$defs/Price"
+        },
+        "run_extreme": {
+          "$ref": "#/$defs/Price"
+        },
+        "candle_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "SUPERSEDED",
+            "TERMINATED",
+            "CISD_CONFIRMED",
+            "RUN_LIMIT_EXCEEDED"
+          ]
+        },
+        "first_candle_id": {
+          "type": "string"
+        },
+        "last_candle_id": {
+          "type": "string"
+        },
+        "superseded_by_run_id": {
+          "type": "string"
+        }
+      }
+    },
+    "CISDEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "run_id",
+        "origin",
+        "run_extreme",
+        "confirmation_candle_id",
+        "confirmation_close",
+        "confirmation_time",
+        "availability_time",
+        "confirmation_type",
+        "spec_version"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "$ref": "#/$defs/Price"
+        },
+        "run_extreme": {
+          "$ref": "#/$defs/Price"
+        },
+        "confirmation_candle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmation_close": {
+          "$ref": "#/$defs/Price"
+        },
+        "confirmation_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "confirmation_type": {
+          "const": "CLOSED_BAR_CLOSE"
+        },
+        "spec_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_setup_id": {
+          "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
+        }
+      }
+    },
+    "LiquidityLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level_id",
+        "symbol",
+        "level_type",
+        "price",
+        "source_timeframe",
+        "created_time",
+        "availability_time",
+        "state"
+      ],
+      "properties": {
+        "level_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level_type": {
+          "type": "string",
+          "enum": [
+            "PDH",
+            "PDL",
+            "EQUAL_HIGH",
+            "EQUAL_LOW",
+            "ASIA_HIGH",
+            "ASIA_LOW",
+            "LONDON_HIGH",
+            "LONDON_LOW",
+            "PREVIOUS_SESSION_HIGH",
+            "PREVIOUS_SESSION_LOW",
+            "SWING_HIGH",
+            "SWING_LOW"
+          ]
+        },
+        "price": {
+          "$ref": "#/$defs/Price"
+        },
+        "source_timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "created_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "CONSUMED",
+            "EXPIRED",
+            "INVALIDATED"
+          ]
+        },
+        "source_event_id": {
+          "type": "string"
+        },
+        "atr_value_at_creation": {
+          "$ref": "#/$defs/NonNegativeNumber"
+        },
+        "tolerance_price": {
+          "$ref": "#/$defs/NonNegativeNumber"
+        }
+      }
+    },
+    "SweepEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sweep_id",
+        "level_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "penetration_price",
+        "penetration_amount",
+        "sweep_extreme",
+        "reclaim_candle_id",
+        "reclaim_close",
+        "penetration_time",
+        "reclaim_time",
+        "availability_time",
+        "state"
+      ],
+      "properties": {
+        "sweep_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH_REVERSAL",
+            "BEARISH_REVERSAL"
+          ]
+        },
+        "penetration_price": {
+          "$ref": "#/$defs/Price"
+        },
+        "penetration_amount": {
+          "$ref": "#/$defs/NonNegativeNumber"
+        },
+        "sweep_extreme": {
+          "$ref": "#/$defs/Price"
+        },
+        "reclaim_candle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reclaim_close": {
+          "$ref": "#/$defs/Price"
+        },
+        "penetration_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "reclaim_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "reclaim_bars_elapsed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "CONFIRMED",
+            "FAILED_RECLAIM",
+            "EXPIRED",
+            "INVALIDATED"
+          ]
+        },
+        "parent_setup_id": {
+          "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
+        }
+      }
+    },
+    "DisplacementEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "candle_id",
+        "direction",
+        "body_size",
+        "candle_range",
+        "body_ratio",
+        "atr_value",
+        "atr_period",
+        "atr_source_timeframe",
+        "availability_time",
+        "qualified"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "body_size": {
+          "$ref": "#/$defs/NonNegativeNumber"
+        },
+        "candle_range": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "body_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "atr_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "atr_period": {
+          "const": 14
+        },
+        "atr_source_timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "qualified": {
+          "type": "boolean"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; candle_id remains a source-specific reference."
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe",
+          "description": "Exact timeframe of the displacement evidence."
+        }
+      }
+    },
+    "FVGEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fvg_id",
+        "symbol",
+        "timeframe",
+        "direction",
+        "first_candle_id",
+        "third_candle_id",
+        "lower_boundary",
+        "upper_boundary",
+        "width",
+        "atr_value",
+        "availability_time",
+        "lifecycle_state"
+      ],
+      "properties": {
+        "fvg_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "first_candle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "third_candle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lower_boundary": {
+          "$ref": "#/$defs/Price"
+        },
+        "upper_boundary": {
+          "$ref": "#/$defs/Price"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "atr_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lifecycle_state": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "MITIGATED",
+            "INVALIDATED",
+            "EXPIRED"
+          ]
+        },
+        "mitigation_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "parent_setup_id": {
+          "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this strategy evidence record."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
+        }
+      }
+    },
+    "HTFBiasSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "symbol",
+        "timeframe",
+        "state",
+        "as_of_time",
+        "availability_time",
+        "method"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH",
+            "NEUTRAL",
+            "UNKNOWN",
+            "STALE",
+            "CONFLICTED",
+            "INVALIDATED"
+          ]
+        },
+        "as_of_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "method": {
+          "const": "CONFIRMED_MARKET_STRUCTURE"
+        },
+        "source_swing_id": {
+          "type": "string"
+        },
+        "source_break_event_id": {
+          "type": "string"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId",
+          "description": "Exact immutable Dataset Manifest lineage for this bias snapshot."
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId",
+          "description": "Canonical instrument identity; symbol remains descriptive only."
+        },
+        "structural_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId",
+          "description": "Exact StructuralTransitionSnapshot payload ID projected by this H1 bias snapshot."
+        }
+      }
+    },
+    "ModelQualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualification_id",
+        "parent_setup_id",
+        "model_id",
+        "model_version",
+        "direction",
+        "evaluation_time",
+        "availability_time",
+        "decision",
+        "reason_codes"
+      ],
+      "properties": {
+        "qualification_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_setup_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C1",
+            "C2"
+          ]
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction"
+        },
+        "evaluation_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "QUALIFIED",
+            "REJECTED",
+            "PENDING",
+            "INVALID"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "cisd_event_id": {
+          "type": "string"
+        },
+        "sweep_event_id": {
+          "type": "string"
+        },
+        "displacement_evidence_id": {
+          "type": "string"
+        },
+        "fvg_event_id": {
+          "type": "string"
+        },
+        "htf_bias_snapshot_id": {
+          "type": "string"
+        },
+        "mss_event_id": {
+          "type": "string"
+        },
+        "configuration_hash": {
+          "type": "string"
+        },
+        "qualification_schema_version": {
+          "const": "1.0.0"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "qualification_policy_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policy_id",
+            "policy_version",
+            "policy_family",
+            "content_hash"
+          ],
+          "properties": {
+            "policy_id": {
+              "$ref": "#/$defs/PolicyId"
+            },
+            "policy_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "policy_family": {
+              "type": "string",
+              "const": "MODEL_QUALIFICATION"
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "dataset_manifest_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifest_id",
+            "manifest_version",
+            "content_hash"
+          ],
+          "properties": {
+            "manifest_id": {
+              "$ref": "#/$defs/NonEmptyIdentifier"
+            },
+            "manifest_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        },
+        "replay_mode": {
+          "$ref": "#/$defs/ReplayMode"
+        },
+        "validation_context_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context_id",
+            "hash_recipe_version",
+            "content_hash"
+          ],
+          "properties": {
+            "context_id": {
+              "$ref": "#/$defs/NonEmptyIdentifier"
+            },
+            "hash_recipe_version": {
+              "const": "1.0.0"
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "qualification_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "qualification_validator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pending_prerequisite_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "qualification_schema_version": {
+                "const": "1.0.0"
+              }
+            },
+            "required": [
+              "qualification_schema_version"
+            ]
+          },
+          "then": {
+            "required": [
+              "evaluation_cutoff",
+              "qualification_policy_ref",
+              "dataset_manifest_ref",
+              "dataset_lineage_id",
+              "replay_mode",
+              "validation_context_ref",
+              "qualification_hash_recipe_version",
+              "qualification_validator_version",
+              "configuration_hash",
+              "content_hash"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "A"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "B"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id",
+                    "sweep_event_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "C1"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id",
+                    "sweep_event_id",
+                    "displacement_evidence_id",
+                    "fvg_event_id",
+                    "htf_bias_snapshot_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "QUALIFIED"
+                    },
+                    "model_id": {
+                      "const": "C2"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "model_id"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "cisd_event_id",
+                    "sweep_event_id",
+                    "displacement_evidence_id",
+                    "fvg_event_id",
+                    "htf_bias_snapshot_id",
+                    "mss_event_id"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "enum": [
+                        "REJECTED",
+                        "INVALID"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "decision"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "reason_codes": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "decision": {
+                      "const": "PENDING"
+                    }
+                  },
+                  "required": [
+                    "decision"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "pending_prerequisite_refs"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "NonEmptyIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque, case-sensitive identifier. Family-specific syntax is validated only when its identity recipe is defined."
+    },
+    "CanonicalDecimal": {
+      "type": "string",
+      "pattern": "^(?:0|-?0\\.[0-9]*[1-9]|-?[1-9][0-9]*(?:\\.[0-9]*[1-9])?)$",
+      "description": "Canonical base-10 decimal string; no exponent, plus sign, unnecessary leading zeroes, or trailing fractional zeroes. Exact arithmetic is required."
+    },
+    "PositiveCanonicalDecimal": {
+      "type": "string",
+      "pattern": "^(?:0\\.[0-9]*[1-9]|[1-9][0-9]*(?:\\.[0-9]*[1-9])?)$",
+      "description": "Canonical base-10 decimal string representing a strictly positive value; no sign, exponent, unnecessary leading zeroes, or trailing fractional zeroes."
+    },
+    "EventId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed EventId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SourceLineageId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed SourceLineageId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SourceObservationId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed SourceObservationId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "CandleRevisionId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed CandleRevisionId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "DatasetLineageId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed DatasetLineageId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ReplayManifestId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ReplayManifestId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SwingId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed SwingId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "StructuralBreakId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed StructuralBreakId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "TransitionSnapshotId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed TransitionSnapshotId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ProtectedLevelId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ProtectedLevelId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "BOSRoleId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed BOSRoleId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "MSSCandidateId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed MSSCandidateId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "MSSRoleId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed MSSRoleId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ConsumptionRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ConsumptionRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "LifecycleRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed LifecycleRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "FreshnessAssessmentId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed FreshnessAssessmentId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "EligibilityDecisionId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed EligibilityDecisionId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "CorrectionRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed CorrectionRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "DependencyEdgeId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed DependencyEdgeId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "InvalidationRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed InvalidationRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ReevaluationRecordId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ReevaluationRecordId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "PolicyId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed PolicyId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ContractId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ContractId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ProducerId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ProducerId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "InstrumentId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed InstrumentId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "ReasonCode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ReasonCode alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "CorrelationId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed CorrelationId alias; opaque string identity, not an assertion of UUID or digest syntax."
+    },
+    "SetupDirection": {
+      "type": "string",
+      "enum": [
+        "BULLISH",
+        "BEARISH"
+      ]
+    },
+    "StructuralDirection": {
+      "type": "string",
+      "enum": [
+        "UNKNOWN",
+        "NEUTRAL",
+        "BULLISH",
+        "BEARISH",
+        "CONFLICTED"
+      ]
+    },
+    "LifecycleState": {
+      "type": "string",
+      "enum": [
+        "CANDIDATE",
+        "CONFIRMED",
+        "REJECTED",
+        "SUPERSEDED",
+        "INVALIDATED"
+      ]
+    },
+    "FreshnessState": {
+      "type": "string",
+      "enum": [
+        "FRESH",
+        "STALE",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "EligibilityDecision": {
+      "type": "string",
+      "enum": [
+        "ELIGIBLE",
+        "INELIGIBLE",
+        "PENDING"
+      ]
+    },
+    "AvailabilityBasis": {
+      "type": "string",
+      "enum": [
+        "OBSERVED_RECEIPT",
+        "SIMULATED_BAR_CLOSE",
+        "UNKNOWN"
+      ]
+    },
+    "ReplayMode": {
+      "type": "string",
+      "enum": [
+        "AS_KNOWN_AT_TIME",
+        "CORRECTED_DATASET"
+      ]
+    },
+    "ConsumptionPurpose": {
+      "type": "string",
+      "enum": [
+        "STRUCTURAL_BREAK_REFERENCE",
+        "CONTINUATION_BOS",
+        "PROTECTED_LEVEL_REVERSAL"
+      ]
+    },
+    "ContractReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "contract_version"
+      ],
+      "properties": {
+        "contract_id": {
+          "$ref": "#/$defs/ContractId"
+        },
+        "contract_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "PolicyReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "policy_version"
+      ],
+      "properties": {
+        "policy_id": {
+          "$ref": "#/$defs/PolicyId"
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "SourceLineageReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_lineage_id"
+      ],
+      "properties": {
+        "source_lineage_id": {
+          "$ref": "#/$defs/SourceLineageId"
+        }
+      }
+    },
+    "DatasetLineageReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_lineage_id"
+      ],
+      "properties": {
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        }
+      }
+    },
+    "ReplayManifestReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replay_manifest_id"
+      ],
+      "properties": {
+        "replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        }
+      }
+    },
+    "InstrumentIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument_id"
+      ],
+      "properties": {
+        "instrument_id": {
+          "$ref": "#/$defs/InstrumentId"
+        },
+        "display_symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "specification_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Canonical instrument identity; display_symbol is descriptive and is not an identity key."
+    },
+    "EventType": {
+      "type": "string",
+      "enum": [
+        "SOURCE_CANDLE_REVISION",
+        "SOURCE_CORRECTION",
+        "SWING_CONFIRMATION",
+        "STRUCTURAL_BREAK",
+        "STRUCTURAL_TRANSITION_SNAPSHOT",
+        "BOS_ROLE",
+        "MSS_CANDIDATE",
+        "MSS_ROLE_ACCEPTED",
+        "CONSUMPTION_RECORDED",
+        "LIFECYCLE_TRANSITION",
+        "FRESHNESS_ASSESSMENT",
+        "CONSUMER_ELIGIBILITY_DECISION",
+        "DEPENDENCY_EDGE_RECORDED",
+        "INVALIDATION_RECORDED",
+        "REEVALUATION_RECORDED",
+        "REPLAY_MANIFEST",
+        "SOURCE_HEALTH_ASSESSMENT",
+        "SOURCE_RECOVERY_RECONCILIATION"
+      ]
+    },
+    "EventEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "identity_recipe_version",
+        "schema_version",
+        "semantic_contract_id",
+        "semantic_contract_version",
+        "producer_id",
+        "producer_version",
+        "recorded_at",
+        "availability_basis"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "event_type": {
+          "$ref": "#/$defs/EventType"
+        },
+        "identity_recipe_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_contract_id": {
+          "$ref": "#/$defs/ContractId"
+        },
+        "semantic_contract_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyReference"
+          },
+          "uniqueItems": true
+        },
+        "producer_id": {
+          "$ref": "#/$defs/ProducerId"
+        },
+        "producer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "availability_basis": {
+          "$ref": "#/$defs/AvailabilityBasis"
+        },
+        "source_lineage_id": {
+          "$ref": "#/$defs/SourceLineageId"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        },
+        "replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        },
+        "causation_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventId"
+          },
+          "uniqueItems": true
+        },
+        "correlation_id": {
+          "$ref": "#/$defs/CorrelationId"
+        },
+        "availability_assumption_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "OBSERVED_RECEIPT"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time",
+              "availability_assumption_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "availability_time"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Common immutable event metadata. Payload-specific market timestamps remain in payloads; no mutable universal status is permitted."
+    },
+    "CanonicalUtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "Canonical persisted UTC timestamp with Z designator. Semantic parser must validate calendar correctness and UTC normalization."
+    },
+    "SourceRevisionIdentity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider_revision_id"
+          ],
+          "properties": {
+            "provider_revision_id": {
+              "$ref": "#/$defs/NonEmptyIdentifier"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "local_observation_revision"
+          ],
+          "properties": {
+            "local_observation_revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ],
+      "description": "Exactly one source revision identity: provider-issued revision ID or locally assigned monotonic observation revision within the logical candle key."
+    },
+    "SourceCalendarReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calendar_id",
+        "calendar_version"
+      ],
+      "properties": {
+        "calendar_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Versioned market/session calendar used to validate the bar boundary and sequence continuity."
+    },
+    "SourceInstrumentSpecificationSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specification_version",
+        "tick_size"
+      ],
+      "properties": {
+        "specification_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tick_size": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        }
+      },
+      "description": "Historical instrument specification applicable to this candle revision. Tick alignment is checked semantically using exact decimal arithmetic."
+    },
+    "SourceCandleOHLC": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "properties": {
+        "open": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "high": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "low": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "close": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        }
+      },
+      "description": "Canonical positive decimal OHLC values. Envelope ordering is a semantic invariant."
+    },
+    "SourceCandleRevisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_observation_id",
+        "candle_revision_id",
+        "source_feed_id",
+        "instrument",
+        "timeframe",
+        "bar_open_time",
+        "bar_close_time",
+        "ohlc",
+        "instrument_specification_snapshot",
+        "calendar_reference",
+        "content_hash",
+        "source_revision_identity"
+      ],
+      "properties": {
+        "source_observation_id": {
+          "$ref": "#/$defs/SourceObservationId"
+        },
+        "candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "source_feed_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision_identity": {
+          "$ref": "#/$defs/SourceRevisionIdentity"
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_open_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "bar_close_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "source_received_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "ohlc": {
+          "$ref": "#/$defs/SourceCandleOHLC"
+        },
+        "instrument_specification_snapshot": {
+          "$ref": "#/$defs/SourceInstrumentSpecificationSnapshot"
+        },
+        "calendar_reference": {
+          "$ref": "#/$defs/SourceCalendarReference"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hexadecimal SHA-256 digest of the canonical normalized revision content."
+        }
+      },
+      "description": "One immutable, admitted source-candle revision. Rejected or quarantined ingestion observations are not represented as accepted revisions by this payload."
+    },
+    "SourceCorrectionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correction_record_id",
+        "source_feed_id",
+        "instrument",
+        "timeframe",
+        "bar_open_time",
+        "original_revision_id",
+        "corrected_revision_id",
+        "original_content_hash",
+        "corrected_content_hash",
+        "correction_reason",
+        "correction_provenance"
+      ],
+      "properties": {
+        "correction_record_id": {
+          "$ref": "#/$defs/CorrectionRecordId"
+        },
+        "source_feed_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_open_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "original_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "corrected_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "original_content_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hexadecimal SHA-256 digest of the canonical normalized revision content."
+        },
+        "corrected_content_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hexadecimal SHA-256 digest of the canonical normalized revision content."
+        },
+        "correction_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correction_source_received_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "correction_provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_feed_id",
+            "provenance_reference"
+          ],
+          "properties": {
+            "source_feed_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "provenance_reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "description": "Append-only correction fact linking two immutable revisions of the same logical candle. Hash inequality, logical-key equality, trust/admission and dependency impact are semantic checks."
+    },
+    "SwingConfirmationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "swing_id",
+        "swing_type",
+        "instrument",
+        "timeframe",
+        "pivot_candle_revision_id",
+        "source_window_candle_revision_ids",
+        "pivot_window_index",
+        "pivot_price",
+        "pivot_time",
+        "confirmation_candle_revision_id",
+        "confirmation_time",
+        "left_confirmation_count",
+        "right_confirmation_count",
+        "calendar_reference"
+      ],
+      "properties": {
+        "swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "swing_type": {
+          "type": "string",
+          "enum": [
+            "SWING_HIGH",
+            "SWING_LOW"
+          ]
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "pivot_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "source_window_candle_revision_ids": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/CandleRevisionId"
+          },
+          "description": "Exactly seven source candle revision IDs in canonical market-time order: three left, pivot, three right."
+        },
+        "pivot_window_index": {
+          "const": 3
+        },
+        "pivot_price": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "pivot_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "confirmation_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "confirmation_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "left_confirmation_count": {
+          "const": 3
+        },
+        "right_confirmation_count": {
+          "const": 3
+        },
+        "calendar_reference": {
+          "$ref": "#/$defs/SourceCalendarReference"
+        }
+      },
+      "description": "Immutable strict-extreme Swing confirmation. Source-window ordering, same-lineage continuity, pivot membership, price-to-source equality, strict uniqueness, dual-pivot independence and availability ordering are semantic invariants."
+    },
+    "SourceCandleRevisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SOURCE_CANDLE_REVISION"
+                }
+              },
+              "required": [
+                "source_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/SourceCandleRevisionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for SOURCE_CANDLE_REVISION.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "envelope": {
+                "properties": {
+                  "availability_basis": {
+                    "const": "OBSERVED_RECEIPT"
+                  }
+                },
+                "required": [
+                  "availability_basis"
+                ]
+              }
+            },
+            "required": [
+              "envelope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "required": [
+                  "source_received_time"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SourceCorrectionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SOURCE_CORRECTION"
+                }
+              },
+              "required": [
+                "source_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/SourceCorrectionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for SOURCE_CORRECTION.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "envelope": {
+                "properties": {
+                  "availability_basis": {
+                    "const": "OBSERVED_RECEIPT"
+                  }
+                },
+                "required": [
+                  "availability_basis"
+                ]
+              }
+            },
+            "required": [
+              "envelope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "required": [
+                  "correction_source_received_time"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SwingConfirmationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SWING_CONFIRMATION"
+                }
+              },
+              "required": [
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/SwingConfirmationPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for SWING_CONFIRMATION."
+    },
+    "DomainEventRecord": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SourceCandleRevisionEvent"
+        },
+        {
+          "$ref": "#/$defs/SourceCorrectionEvent"
+        },
+        {
+          "$ref": "#/$defs/SwingConfirmationEvent"
+        },
+        {
+          "$ref": "#/$defs/StructuralBreakEvent"
+        },
+        {
+          "$ref": "#/$defs/StructuralTransitionSnapshotEvent"
+        },
+        {
+          "$ref": "#/$defs/BOSRoleEvent"
+        },
+        {
+          "$ref": "#/$defs/MSSCandidateEvent"
+        },
+        {
+          "$ref": "#/$defs/MSSRoleAcceptedEvent"
+        },
+        {
+          "$ref": "#/$defs/ConsumptionRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/LifecycleTransitionEvent"
+        },
+        {
+          "$ref": "#/$defs/FreshnessAssessmentEvent"
+        },
+        {
+          "$ref": "#/$defs/ConsumerEligibilityDecisionEvent"
+        },
+        {
+          "$ref": "#/$defs/DependencyEdgeRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/InvalidationRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/ReevaluationRecordedEvent"
+        },
+        {
+          "$ref": "#/$defs/ReplayManifestEvent"
+        }
+      ],
+      "description": "Strict tagged domain-event union for source, swing and RP-07 Phase 4C structural records; no generic catch-all payload."
+    },
+    "StructuralLevelId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed StructuralLevelId; exact Swing-derived structural level identity."
+    },
+    "DirectionalStateEpochId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Directional epoch; changes on accepted initialization/reversal, stable across same-direction BOS."
+    },
+    "ProtectionEpochId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Protection epoch; changes whenever active Protected Level identity changes."
+    },
+    "StructuralBreakPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_break_id",
+        "instrument",
+        "timeframe",
+        "break_direction",
+        "source_level_id",
+        "source_swing_id",
+        "source_level_type",
+        "source_level_price",
+        "break_candle_revision_id",
+        "break_candle_close_time",
+        "break_close_price",
+        "comparison_operator",
+        "selection_policy_ref",
+        "break_predicate_policy_ref",
+        "evaluation_cutoff"
+      ],
+      "properties": {
+        "structural_break_id": {
+          "$ref": "#/$defs/StructuralBreakId"
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "break_direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_level_id": {
+          "$ref": "#/$defs/StructuralLevelId"
+        },
+        "source_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "source_level_type": {
+          "type": "string",
+          "enum": [
+            "SWING_HIGH",
+            "SWING_LOW"
+          ]
+        },
+        "source_level_price": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "break_candle_close_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "break_close_price": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        },
+        "comparison_operator": {
+          "type": "string",
+          "enum": [
+            "STRICTLY_GREATER_THAN",
+            "STRICTLY_LESS_THAN"
+          ]
+        },
+        "selection_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "break_predicate_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "source_swing_contract_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Immutable raw closed-bar break evidence; exact Swing/level and policy versions are explicit.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "break_direction": {
+                "const": "BULLISH"
+              }
+            },
+            "required": [
+              "break_direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_level_type": {
+                "const": "SWING_HIGH"
+              },
+              "comparison_operator": {
+                "const": "STRICTLY_GREATER_THAN"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "break_direction": {
+                "const": "BEARISH"
+              }
+            },
+            "required": [
+              "break_direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_level_type": {
+                "const": "SWING_LOW"
+              },
+              "comparison_operator": {
+                "const": "STRICTLY_LESS_THAN"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "StructuralTransitionSnapshotPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transition_snapshot_id",
+        "instrument",
+        "timeframe",
+        "structural_direction",
+        "as_of_time",
+        "evaluation_cutoff",
+        "transition_policy_ref",
+        "source_break_event_ids",
+        "reason_codes"
+      ],
+      "properties": {
+        "transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "instrument": {
+          "$ref": "#/$defs/InstrumentIdentity"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "structural_direction": {
+          "$ref": "#/$defs/StructuralDirection"
+        },
+        "as_of_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "transition_kind": {
+          "type": "string",
+          "enum": [
+            "INITIALIZATION",
+            "CONTINUATION",
+            "REVERSAL"
+          ]
+        },
+        "transition_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "source_break_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventId"
+          },
+          "uniqueItems": true
+        },
+        "previous_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "controlling_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "directional_state_epoch_id": {
+          "$ref": "#/$defs/DirectionalStateEpochId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "active_protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "description": "Immutable per-instrument/timeframe directional snapshot; lifecycle, freshness and eligibility are absent.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "structural_direction": {
+                "enum": [
+                  "BULLISH",
+                  "BEARISH"
+                ]
+              }
+            },
+            "required": [
+              "structural_direction"
+            ]
+          },
+          "then": {
+            "required": [
+              "controlling_break_event_id",
+              "directional_state_epoch_id",
+              "protection_epoch_id",
+              "active_protected_level_id",
+              "transition_kind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "structural_direction": {
+                "enum": [
+                  "UNKNOWN",
+                  "NEUTRAL",
+                  "CONFLICTED"
+                ]
+              }
+            },
+            "required": [
+              "structural_direction"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "active_protected_level_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "transition_kind"
+                  ]
+                },
+                {
+                  "required": [
+                    "directional_state_epoch_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "protection_epoch_id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "structural_direction": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "structural_direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BOSRolePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bos_role_id",
+        "direction",
+        "source_structural_break_event_id",
+        "continuation_swing_id",
+        "pre_transition_snapshot_id",
+        "accepted_transition_snapshot_id",
+        "break_candle_revision_id",
+        "evaluation_cutoff",
+        "continuation_policy_ref",
+        "protection_update_outcome"
+      ],
+      "properties": {
+        "bos_role_id": {
+          "$ref": "#/$defs/BOSRoleId"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_structural_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "continuation_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "pre_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "accepted_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "continuation_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "protection_update_outcome": {
+          "type": "string",
+          "enum": [
+            "PROTECTION_UPDATED",
+            "NO_STRENGTHENING_PROTECTED_ANCHOR",
+            "AMBIGUOUS_PROTECTION_UPDATE"
+          ]
+        },
+        "previous_protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "new_protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        }
+      },
+      "description": "Accepted same-direction BOS role, linked to exact source break, Swing, snapshots and protection result."
+    },
+    "MSSCandidatePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mss_candidate_id",
+        "direction",
+        "source_structural_break_event_id",
+        "protected_level_id",
+        "protected_swing_id",
+        "protection_epoch_id",
+        "pre_transition_snapshot_id",
+        "break_candle_revision_id",
+        "evaluation_cutoff",
+        "mss_policy_ref"
+      ],
+      "properties": {
+        "mss_candidate_id": {
+          "$ref": "#/$defs/MSSCandidateId"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_structural_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "protected_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "pre_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "mss_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        }
+      },
+      "description": "Protected-level breach candidate; not an accepted MSS and cannot satisfy C2."
+    },
+    "MSSRoleAcceptedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mss_role_id",
+        "mss_candidate_id",
+        "direction",
+        "source_structural_break_event_id",
+        "protected_level_id",
+        "protected_swing_id",
+        "protection_epoch_id",
+        "pre_transition_snapshot_id",
+        "accepted_transition_snapshot_id",
+        "break_candle_revision_id",
+        "evaluation_cutoff",
+        "mss_policy_ref"
+      ],
+      "properties": {
+        "mss_role_id": {
+          "$ref": "#/$defs/MSSRoleId"
+        },
+        "mss_candidate_id": {
+          "$ref": "#/$defs/MSSCandidateId"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "BULLISH",
+            "BEARISH"
+          ]
+        },
+        "source_structural_break_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "protected_level_id": {
+          "$ref": "#/$defs/ProtectedLevelId"
+        },
+        "protected_swing_id": {
+          "$ref": "#/$defs/SwingId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "pre_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "accepted_transition_snapshot_id": {
+          "$ref": "#/$defs/TransitionSnapshotId"
+        },
+        "break_candle_revision_id": {
+          "$ref": "#/$defs/CandleRevisionId"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "mss_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        }
+      },
+      "description": "Accepted MSS role linked to candidate and exact pre-break/accepted snapshots."
+    },
+    "ConsumptionRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consumption_record_id",
+        "consumed_object_type",
+        "consumed_object_id",
+        "purpose",
+        "consuming_event_id",
+        "policy_ref",
+        "event_time",
+        "reason_code"
+      ],
+      "properties": {
+        "consumption_record_id": {
+          "$ref": "#/$defs/ConsumptionRecordId"
+        },
+        "consumed_object_type": {
+          "type": "string",
+          "enum": [
+            "SWING",
+            "PROTECTED_LEVEL"
+          ]
+        },
+        "consumed_object_id": {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        },
+        "purpose": {
+          "$ref": "#/$defs/ConsumptionPurpose"
+        },
+        "consuming_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "directional_state_epoch_id": {
+          "$ref": "#/$defs/DirectionalStateEpochId"
+        },
+        "protection_epoch_id": {
+          "$ref": "#/$defs/ProtectionEpochId"
+        },
+        "event_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Append-only purpose-scoped consumption; BOS uses directional epoch, protected reversal uses protection epoch, raw break reference follows RP-02.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "CONTINUATION_BOS"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "directional_state_epoch_id"
+            ],
+            "properties": {
+              "consumed_object_type": {
+                "const": "SWING"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "PROTECTED_LEVEL_REVERSAL"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "protection_epoch_id"
+            ],
+            "properties": {
+              "consumed_object_type": {
+                "const": "PROTECTED_LEVEL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "STRUCTURAL_BREAK_REFERENCE"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "properties": {
+              "consumed_object_type": {
+                "const": "SWING"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "StructuralBreakEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "STRUCTURAL_BREAK"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/StructuralBreakPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for STRUCTURAL_BREAK."
+    },
+    "StructuralTransitionSnapshotEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "STRUCTURAL_TRANSITION_SNAPSHOT"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/StructuralTransitionSnapshotPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for STRUCTURAL_TRANSITION_SNAPSHOT."
+    },
+    "BOSRoleEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "BOS_ROLE"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/BOSRolePayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for BOS_ROLE."
+    },
+    "MSSCandidateEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "MSS_CANDIDATE"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/MSSCandidatePayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for MSS_CANDIDATE."
+    },
+    "MSSRoleAcceptedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "MSS_ROLE_ACCEPTED"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/MSSRoleAcceptedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for MSS_ROLE_ACCEPTED."
+    },
+    "ConsumptionRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "CONSUMPTION_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "source_lineage_id",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ConsumptionRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for CONSUMPTION_RECORDED."
+    },
+    "RecordReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_id": {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      },
+      "description": "Exact typed record/entity reference; semantic validation resolves it in the declared lineage."
+    },
+    "LifecycleTransitionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lifecycle_record_id",
+        "subject_ref",
+        "to_state",
+        "transition_time",
+        "policy_ref",
+        "reason_code"
+      ],
+      "properties": {
+        "lifecycle_record_id": {
+          "$ref": "#/$defs/LifecycleRecordId"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "from_state": {
+          "$ref": "#/$defs/LifecycleState"
+        },
+        "to_state": {
+          "$ref": "#/$defs/LifecycleState"
+        },
+        "predecessor_lifecycle_record_id": {
+          "$ref": "#/$defs/LifecycleRecordId"
+        },
+        "transition_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "from_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "predecessor_lifecycle_record_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "predecessor_lifecycle_record_id"
+            ]
+          },
+          "then": {
+            "required": [
+              "from_state"
+            ]
+          }
+        }
+      ],
+      "description": "Append-only lifecycle transition; state graph is subject-family policy governed."
+    },
+    "FreshnessAssessmentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "freshness_assessment_id",
+        "subject_ref",
+        "freshness_state",
+        "assessed_at",
+        "evaluation_cutoff",
+        "policy_ref",
+        "evidence_event_ids",
+        "reason_codes"
+      ],
+      "properties": {
+        "freshness_assessment_id": {
+          "$ref": "#/$defs/FreshnessAssessmentId"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "freshness_state": {
+          "$ref": "#/$defs/FreshnessState"
+        },
+        "assessed_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/EventId"
+          }
+        },
+        "source_revision_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/CandleRevisionId"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Point-in-time freshness assessment; no numeric TTL is encoded by this payload."
+    },
+    "ConsumerEligibilityDecisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligibility_decision_id",
+        "subject_ref",
+        "consumer_id",
+        "decision",
+        "decision_time",
+        "evaluation_cutoff",
+        "policy_ref",
+        "evidence_event_ids",
+        "reason_codes"
+      ],
+      "properties": {
+        "eligibility_decision_id": {
+          "$ref": "#/$defs/EligibilityDecisionId"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "consumer_id": {
+          "$ref": "#/$defs/ConsumerId"
+        },
+        "decision": {
+          "$ref": "#/$defs/EligibilityDecision"
+        },
+        "decision_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/EventId"
+          }
+        },
+        "freshness_assessment_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/FreshnessAssessmentId"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Consumer-specific point-in-time eligibility decision, not a trade or risk authorization."
+    },
+    "DependencyEdgeRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dependency_edge_id",
+        "upstream_ref",
+        "downstream_ref",
+        "dependency_policy_ref",
+        "edge_recorded_at",
+        "dependency_role",
+        "reason_code"
+      ],
+      "properties": {
+        "dependency_edge_id": {
+          "$ref": "#/$defs/DependencyEdgeId"
+        },
+        "upstream_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "downstream_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "dependency_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "edge_recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "dependency_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "One direct append-only causal dependency edge."
+    },
+    "InvalidationRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "invalidation_record_id",
+        "target_ref",
+        "cause_ref",
+        "dependency_edge_ids",
+        "invalidation_time",
+        "evaluation_cutoff",
+        "reason_code",
+        "affected_projection_boundary"
+      ],
+      "properties": {
+        "invalidation_record_id": {
+          "$ref": "#/$defs/InvalidationRecordId"
+        },
+        "target_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "cause_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "dependency_edge_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/DependencyEdgeId"
+          }
+        },
+        "invalidation_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_projection_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Causally scoped invalidation; dependency path must resolve in semantic validation."
+    },
+    "ReevaluationRecordedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reevaluation_record_id",
+        "trigger_event_id",
+        "target_refs",
+        "evaluation_cutoff",
+        "policy_ref",
+        "reason_codes"
+      ],
+      "properties": {
+        "reevaluation_record_id": {
+          "$ref": "#/$defs/ReevaluationRecordId"
+        },
+        "trigger_event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "target_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          }
+        },
+        "invalidation_record_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/InvalidationRecordId"
+          }
+        },
+        "prior_result_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          }
+        },
+        "resulting_record_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          }
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Append-only reevaluation record; it does not mutate prior results or assert eligibility."
+    },
+    "ReplayManifestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replay_manifest_id",
+        "replay_mode",
+        "input_dataset_lineage_ids",
+        "output_dataset_lineage_id",
+        "window_start",
+        "window_end",
+        "evaluation_cutoff",
+        "contract_refs",
+        "policy_refs",
+        "source_revision_selection_policy_ref"
+      ],
+      "properties": {
+        "replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        },
+        "replay_mode": {
+          "$ref": "#/$defs/ReplayMode"
+        },
+        "input_dataset_lineage_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/DatasetLineageId"
+          }
+        },
+        "output_dataset_lineage_id": {
+          "$ref": "#/$defs/DatasetLineageId"
+        },
+        "window_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "window_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "contract_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ContractReference"
+          }
+        },
+        "policy_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/PolicyReference"
+          }
+        },
+        "source_revision_selection_policy_ref": {
+          "$ref": "#/$defs/PolicyReference"
+        },
+        "parent_replay_manifest_id": {
+          "$ref": "#/$defs/ReplayManifestId"
+        },
+        "correction_event_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/EventId"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "replay_mode": {
+                "const": "CORRECTED_DATASET"
+              }
+            },
+            "required": [
+              "replay_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "correction_event_ids"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "replay_mode": {
+                "const": "AS_KNOWN_AT_TIME"
+              }
+            },
+            "required": [
+              "replay_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "correction_event_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "description": "Immutable replay input/output lineage manifest; corrected replay is isolated from as-known history."
+    },
+    "ConsumerId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/NonEmptyIdentifier"
+        }
+      ],
+      "description": "Typed ConsumerId alias."
+    },
+    "LifecycleTransitionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "LIFECYCLE_TRANSITION"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/LifecycleTransitionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for LIFECYCLE_TRANSITION."
+    },
+    "FreshnessAssessmentEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "FRESHNESS_ASSESSMENT"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/FreshnessAssessmentPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for FRESHNESS_ASSESSMENT."
+    },
+    "ConsumerEligibilityDecisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "CONSUMER_ELIGIBILITY_DECISION"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ConsumerEligibilityDecisionPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for CONSUMER_ELIGIBILITY_DECISION."
+    },
+    "DependencyEdgeRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "DEPENDENCY_EDGE_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/DependencyEdgeRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for DEPENDENCY_EDGE_RECORDED."
+    },
+    "InvalidationRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "INVALIDATION_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/InvalidationRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for INVALIDATION_RECORDED."
+    },
+    "ReevaluationRecordedEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "REEVALUATION_RECORDED"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ReevaluationRecordedPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for REEVALUATION_RECORDED."
+    },
+    "ReplayManifestEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope",
+        "payload"
+      ],
+      "properties": {
+        "envelope": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EventEnvelope"
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "REPLAY_MANIFEST"
+                }
+              },
+              "required": [
+                "event_type",
+                "dataset_lineage_id"
+              ]
+            }
+          ]
+        },
+        "payload": {
+          "$ref": "#/$defs/ReplayManifestPayload"
+        }
+      },
+      "description": "Discriminated domain event wrapper for REPLAY_MANIFEST."
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CandleSnapshot"
+    },
+    {
+      "$ref": "#/$defs/DeliveryRun"
+    },
+    {
+      "$ref": "#/$defs/CISDEvent"
+    },
+    {
+      "$ref": "#/$defs/LiquidityLevel"
+    },
+    {
+      "$ref": "#/$defs/SweepEvent"
+    },
+    {
+      "$ref": "#/$defs/DisplacementEvidence"
+    },
+    {
+      "$ref": "#/$defs/FVGEvent"
+    },
+    {
+      "$ref": "#/$defs/HTFBiasSnapshot"
+    },
+    {
+      "$ref": "#/$defs/ModelQualification"
+    },
+    {
+      "$ref": "#/$defs/DomainEventRecord"
+    }
+  ]
+}
