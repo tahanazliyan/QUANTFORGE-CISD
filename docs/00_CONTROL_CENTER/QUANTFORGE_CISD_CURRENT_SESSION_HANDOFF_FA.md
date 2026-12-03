@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.67.0
+- Version: 1.68.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-01
+- Updated: 2026-12-02
 
-> Historical-state rule: Sections 1–65 are dated historical checkpoints. Section 66 is a historical CISD checkpoint. Section 67 records QF-WB-6 approval; Section 68 records WB1-M01 mission design; Section 69 records the controlled Arena directory. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–69 are dated historical checkpoints. Section 70 records WB1-M01 Package 003 execution and acceptance. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2364,3 +2364,26 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Arena Agent Mode workflow: no GitHub repository connection; upload the exact Mission Brief; build within the session workspace; download ZIP; attach it to the QUANTFORGE conversation; Alice independently quarantines/reviews it. Only accepted sanitized records may later be stored under `Arena/`.
 - This folder is not the quarantine workspace and must not be used to bypass the Arena Offline Workspace & Artifact Exchange Protocol.
 - Current Mission WB1-M01 remains READY FOR ARENA DISPATCH; no dispatch, execution, package receipt or acceptance is claimed by this directory commit.
+
+## 70. 2026-12-02 — WB1-M01 Package 003 execution and acceptance
+
+### Mission and package
+
+- WB1-M01 — Workbench Foundation Shell / Main Window and Navigation: **ACCEPTED**.
+- Arena package: `QF-ARENA-PKG-WB1-M01-003.zip`; 437,103 bytes; SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
+- Manifest/archive audit: 17/17 payloads matched actual paths, sizes and SHA-256; patch scope is 17 create-only additions, with no deletion, rename or out-of-allowlist change.
+- Package `source_commit_sha` and `target_base_commit_sha` both equal `8fabd7144b7db7912fd90560f47e00cf6f28c39a`.
+
+### Evidence and acceptance
+
+- Arena/Linux: 41/41 tests PASS; AC-011 and AC-012 scans PASS; AC-010 explicitly NOT EXECUTED by Arena.
+- Alice static review: all 16 Python files AST parsed; no blocking architecture/scope/dependency defect. Qt runtime tests were not rerun in Alice's environment because PySide6 was unavailable.
+- Project Owner Windows evidence (2026-12-02 18:22:17 +03:30): Windows 10 Pro build 19045; Python 3.14.7; PySide6/Qt 6.12.0; editable install success; `pip check` clean; Windows tests 41/41; real GUI process Exit Code 0; shutdown PASS; manual Dashboard/navigation/selected-state/long-label checks accepted by Owner.
+- AC-010 is closed by the separate Owner-side Windows evidence, not by Arena.
+
+### Current boundaries
+
+- WB1-M01: ACCEPTED. Stage 1: IN PROGRESS. WB1-M02: NEXT PLANNED / NOT STARTED.
+- Seven capability-domain feature implementations and Arena ZIP importer remain NOT IMPLEMENTED.
+- PySide6 distribution/license review remains open. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Sanitized closeout: `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`. Raw ZIP/logs remain outside Canonical.

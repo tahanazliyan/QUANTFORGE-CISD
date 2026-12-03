@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.31.0
+- Version: 0.32.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-01
+- Last refreshed: 2026-12-02
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -123,7 +123,7 @@
 
 ### 2.1 تعریف محصول
 
-QUANTFORGE یک سامانه مهندسی و پژوهش کمی برای تعریف، بازسازی قطعی، اعتبارسنجی، ارزیابی و در مراحل بعد اجرای کنترل‌شده استراتژی معاملاتی مبتنی بر CISD است. در وضعیت فعلی، محصول **پلتفرم معاملاتی آماده یا EA عملیاتی نیست**؛ foundation قراردادها، داده، validation و حاکمیت در حال تکمیل است. QUANTFORGE Workbench محصول دسکتاپ اصلی و shell اپراتوری آینده است، اما خود Workbench هنوز NOT IMPLEMENTED است.
+QUANTFORGE یک سامانه مهندسی و پژوهش کمی برای تعریف، بازسازی قطعی، اعتبارسنجی، ارزیابی و در مراحل بعد اجرای کنترل‌شده استراتژی معاملاتی مبتنی بر CISD است. محصول هنوز **پلتفرم معاملاتی آماده یا EA عملیاتی نیست**؛ اما Foundation Shell دسکتاپ QUANTFORGE Workbench در WB1-M01 پیاده‌سازی و پذیرفته شده است. این پذیرش به معنی تکمیل capability featureها، موتور پژوهش/بک‌تست، اتصال MT5 یا Arena ZIP importer نیست؛ این اجزا همچنان NOT IMPLEMENTED هستند.
 
 چشم‌انداز محصول در چهار قابلیت مکمل دیده می‌شود:
 
@@ -446,9 +446,9 @@ Explicit Owner Authorization (live path remains closed by default)
 | Planned path | Status | نقش/محتوا | وابستگی و معیار پذیرش |
 |---|---|---|---|
 | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | EXISTS / APPROVED BASELINE v0.4.0 | تعریف محصول، users/actors، capabilities، scope، non-goals، release boundaries و معیار موفقیت | مرجع canonical تعریف محصول؛ پنج تصمیم اولیه QF-PROD-001..005 مصوب هستند |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | EXISTS / APPROVED PRODUCT / TECHNICAL DIRECTION v1.1.0 / IMPLEMENTATION NOT STARTED | هویت محصول Workbench، هفت capability domain، boundaries و lifecycle | مرجع canonical قابلیت‌ها و مرزهای Workbench؛ implementation status جداگانه evidence می‌شود |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | EXISTS / APPROVED PRODUCT / TECHNICAL DIRECTION v1.1.1 / FOUNDATION SHELL ACCEPTED; FEATURE IMPLEMENTATIONS NOT IMPLEMENTED | هویت محصول Workbench، هفت capability domain، boundaries و lifecycle | مرجع canonical قابلیت‌ها و مرزهای Workbench؛ implementation status جداگانه evidence می‌شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | EXISTS / TECHNICAL ARCHITECTURE BASELINE v0.4.0 / NOT IMPLEMENTED AS A COMPLETE SYSTEM | معماری منطقی/فیزیکی، لایه‌ها، component boundaries، data flow، trust boundaries، deployment و technology decisions | مشتق از Product Master v0.4.0؛ مکمل Workbench Charter v1.1.0 و مرجع canonical معماری فنی هدف |
-| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md` | EXISTS / OWNER APPROVED v1.0.0 / IMPLEMENTATION NOT STARTED | برنامهٔ اجرایی شش‌مرحله‌ای Workbench، خروجی قابل مشاهدهٔ هر مرحله، Missionهای مرحلهٔ اول، Acceptance Gates و Arena delivery boundaries | مکمل Charter و System Architecture؛ جایگزین Roadmap P0–P9 یا مرجع معماری نیست |
+| `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md` | EXISTS / OWNER APPROVED v1.0.1 / STAGE 1 IN PROGRESS; WB1-M01 ACCEPTED | برنامهٔ اجرایی شش‌مرحله‌ای Workbench، خروجی قابل مشاهدهٔ هر مرحله، Missionهای مرحلهٔ اول، Acceptance Gates و Arena delivery boundaries | مکمل Charter و System Architecture؛ جایگزین Roadmap P0–P9 یا مرجع معماری نیست |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md` | EXISTS / TECHNICALLY APPROVED MISSION BRIEF v1.0.0 / READY FOR ARENA DISPATCH / NOT EXECUTED | قرارداد فنی Mission نخست مرحلهٔ ۱؛ پوستهٔ runnable، UI، allowlist، تست، Evidence، stop conditions و ZIP delivery | زیرمجموعهٔ QF-WB-6؛ مجوز اجرایی محدود به همین Mission؛ implementation و acceptance فقط پس از شواهد Arena و بازبینی Alice |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_THREE_SESSION_BUILD_PROGRAM_FA.md` | EXISTS / HISTORICAL / SUPERSEDED / NOT AN ACTIVE EXECUTION AUTHORIZATION | برنامه تاریخی سه‌جلسه‌ای Arena، M-0003..M-0005 و workflow مبتنی بر GitHub Agent/fork | تصمیم‌های جاری Arena Workspace ZIP Exchange و QF-GOV-002 بر این برنامه تاریخی مقدم‌اند؛ هیچ مأموریتی از وجود این سند مجاز نمی‌شود |
 | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | EXISTS / APPROVED BASELINE v1.4.3 | نقش‌ها، اختیارات، Workbench، Arena ZIP intake و QF-GOV-002 | مرجع canonical مدل عملیاتی و مستقیم‌سازی توسعه روزمره |
@@ -1289,3 +1289,29 @@ This is the exact pre-change inventory for the Step 2.6 documentation package. E
 - Raw Arena ZIPs, unreviewed PAYLOADs, rejected packages and raw logs remain outside Canonical in accordance with the Arena Offline Exchange Protocol.
 - The Arena Agent must run without GitHub repository connection and return a session Workspace ZIP for Alice's independent review.
 - This directory creation does not represent Arena dispatch, code execution, package receipt or Mission acceptance.
+
+## 14.24 — WB1-M01 Package 003 accepted payload inventory — 2026-12-02
+
+WB1-M01 disposition: **ACCEPTED**. Package 003 archive: 437,103 bytes; SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`. All payload paths, sizes and SHA-256 values were checked against the actual ZIP members.
+
+| # | Path | Bytes | SHA-256 |
+|---:|---|---:|---|
+| 1 | `pyproject.toml` | 359 | `52d827cd300fdb1fbb3feeae108fdaae42d5ef1539ed52903b1500173bd709bf` |
+| 2 | `src/quantforge_workbench/__init__.py` | 1216 | `9f25601d69ee153f8cb57a92b566b06f68eb1df787142638169dda230614393b` |
+| 3 | `src/quantforge_workbench/__main__.py` | 396 | `10a54435c4dec103625562b914b431dd32080d32cac79dae5c8bdba8880c75c2` |
+| 4 | `src/quantforge_workbench/app.py` | 1846 | `4bcb9f3f94b232e715415368015cfab46bf8923cc58e37eb2acf52c73f6a41c1` |
+| 5 | `src/quantforge_workbench/domain/__init__.py` | 390 | `541ad8a9cce4185d81944b08c4832fc972dfb5465ef715b02514c1d1fe695c9b` |
+| 6 | `src/quantforge_workbench/domain/capability_registry.py` | 6385 | `53ef96a35a1837cf18c554871a4e74936eb17297d8ab9733b0edd6339913bdd7` |
+| 7 | `src/quantforge_workbench/ui/__init__.py` | 413 | `220c50dd5c4e12264720bcc899afc13003435d1dc8d87e00de79652f3b3854fd` |
+| 8 | `src/quantforge_workbench/ui/main_window.py` | 16367 | `9803eaef77dfe78015cfe8652414671f78d75103ab356b4ec3e4672188f52e2b` |
+| 9 | `src/quantforge_workbench/ui/navigation.py` | 2004 | `43c6b44acb8b80365e18f5cfa7957fefb8c4a7b73bb67820b7a0317635c4f89f` |
+| 10 | `src/quantforge_workbench/ui/pages/__init__.py` | 352 | `7000d86661deac77dafcb0af254f46029332eb279cda513e01cb989e7321b85b` |
+| 11 | `src/quantforge_workbench/ui/pages/dashboard_page.py` | 3961 | `7bc735b53fc788a9077880eee192b9493511a980879494d1027afdd207fcdc34` |
+| 12 | `src/quantforge_workbench/ui/pages/module_placeholder_page.py` | 2591 | `76697844b3e4df169384cca240630a0aec1d92ddf4b0cd764c9f943df3452904` |
+| 13 | `src/quantforge_workbench/ui/pages/system_status_page.py` | 3678 | `129c3045690eea542a0fcea8668d6d5cc7b18e08f099c143404fc3b342340624` |
+| 14 | `tests/__init__.py` | 139 | `6a36365ad104e385e55bffae25b27c140de1d746a1c0b6fa07bc9b98171d4542` |
+| 15 | `tests/workbench/__init__.py` | 176 | `84e2c033a0316873f4db8aed1686d3f9e75d9b8821f32a15f36e25443fae0d14` |
+| 16 | `tests/workbench/test_capability_registry.py` | 3047 | `c79983a372eb53538589a3eee1ad452773e8e8f4dd06e355c233b7aa3ad1cdf8` |
+| 17 | `tests/workbench/test_ui_smoke.py` | 38951 | `7beeadb3e985fedb469527dfb246908789a9764eeac9c76e5a7dbc51080f6c2c` |
+
+Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. The Python package and tests are the accepted Foundation Shell. Seven capability-domain feature implementations and the Arena ZIP importer remain NOT IMPLEMENTED. Arena/Linux evidence: 41/41 tests; Arena AC-010 NOT EXECUTED; separate Project Owner Windows GUI verification; Alice static AST review of 16 Python files (no Qt runtime rerun in Alice's environment). Raw ZIP, screenshots and raw test logs are not Canonical inventory files. Sanitized closeout: `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`.

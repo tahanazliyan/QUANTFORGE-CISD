@@ -27,7 +27,7 @@ A SHA-256 match proves byte integrity against a known digest; it does not prove 
 
 - Mission: `WB1-M01` — Workbench Foundation Shell / Main Window and Navigation.
 - Canonical Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md`.
-- Status at directory creation: `READY FOR ARENA DISPATCH`; Arena execution and independent acceptance have not yet been verified.
+- Status: `WB1-M01 ACCEPTED` on 2026-12-02. See [sanitized Package 003 closeout](approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md). Arena's AC-010 remains NOT EXECUTED in its own report; the Project Owner's separate Windows evidence closes that criterion.
 - Arena returns a ZIP only. Alice reviews it; accepted changes are integrated directly on `assistant/direct-development` under QF-GOV-002.
 
 ## Canonical references

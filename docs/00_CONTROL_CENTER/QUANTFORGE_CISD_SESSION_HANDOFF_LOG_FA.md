@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.18.0
+- Version: 1.19.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -275,3 +275,9 @@
 - Updated Knowledge Index v3.4.0, File Catalog v0.21.0, README, Current Handoff v1.54.0 and Next-Room Prompt v1.19.0 to expose the proposals.
 - Proposed sequence keeps the approved product architecture: hygiene foundation; CISD specification; contracts/fixtures; Workbench WB-1; deterministic core; quantitative validation; MT5 read-only; Signal/Shadow; Demo/LIVE as separate owner gates.
 - No implementation mission, branch/PR, main promotion, GitHub setting or permission change was authorized by these draft documents. Owner review is the next gate.
+
+## 2026-12-02 — WB1-M01 Package 003 accepted
+
+- WB1-M01 Foundation Shell accepted after 17/17 payload integrity checks, Arena/Linux 41/41 test evidence, independent static review and separate Project Owner Windows GUI verification.
+- Stage 1 remains IN PROGRESS; WB1-M02 is planned next and NOT STARTED. Capability-domain feature implementations and Arena ZIP importer remain NOT IMPLEMENTED.
+- Sanitized canonical record: `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`; Current Session Handoff §70.

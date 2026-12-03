@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — Stage 1 / Mission 01
 
 - Document ID: QF-WB1-M01-001
-- Version: 1.0.0
-- Status: TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED
+- Version: 1.0.1
+- Status: TECHNICAL MISSION CONTRACT / EXECUTED / ACCEPTED (WB1-M01)
 - Parent program: QF-WB-6-001 v1.0.0 — OWNER APPROVED
 - Mission authority: Alice, CTO / Chief Architect
 - Product Owner: Taha
@@ -13,7 +13,7 @@
 - Python baseline: 3.11.16
 - UI baseline: PySide6 6.12.0 / Qt Widgets
 
-> **Execution status:** This document authorizes the technical scope of WB1-M01 under the owner-approved QF-WB-6 program. It is not evidence that Arena has received the Mission, code has been written, or the application runs. Immediately before dispatch, read the live `assistant/direct-development` HEAD and provide that exact SHA as both `source_commit_sha` and `target_base_commit_sha` in the package manifest. Never use a remembered or guessed SHA.
+> **Execution and acceptance status (2026-12-02):** The original §§1–12 remain the scope and acceptance contract for WB1-M01. Package 003 was delivered by Arena, independently reviewed, and accepted after separate Project Owner Windows verification. The package source/target baseline is `8fabd7144b7db7912fd90560f47e00cf6f28c39a`; the Canonical integration parent is recorded in the closeout record. Dispatch instructions in the historical process sections are not a statement that dispatch remains pending.
 
 ---
 
@@ -223,3 +223,28 @@ Arena's `MISSION_REPORT.md` must include:
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-11-30 | First bounded Mission contract for the visible Workbench Foundation Shell. |
+| 1.0.1 | 2026-12-02 | ثبت اجرای واقعی و پذیرش WB1-M01 با تفکیک شواهد Arena از اجرای GUI ویندوز توسط مالک؛ §§1–12 قرارداد اصلی حفظ شدند. |
+
+## 13. Execution, evidence and acceptance record — 2026-12-02
+
+### 13.1 Package identity and integrity
+
+- Package: `QF-ARENA-PKG-WB1-M01-003.zip`; size 437,103 bytes; SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
+- Manifest declares exactly 17 payload files; all 17 actual paths, byte sizes and SHA-256 digests matched. The patch contains 17 create-only additions and no deletion, rename or out-of-allowlist path.
+- `SHA256SUMS`: 37/37 listed entries verified. The checksum list does not hash itself; the producer's later integrity-verification log is also excluded. The claim is limited to the 37 declared entries.
+- Package `source_commit_sha` and `target_base_commit_sha` both equal `8fabd7144b7db7912fd90560f47e00cf6f28c39a`.
+
+### 13.2 Execution and validation provenance
+
+- Arena/Linux report: 41/41 tests passed; AC-011 PASS; AC-012 PASS. Arena records AC-010 as **NOT EXECUTED**, because Arena did not perform the Project Owner's interactive Windows launch.
+- Independent static review: all 16 Python source/test files passed AST syntax parsing; no blocking architecture, scope or dependency defect was identified. Qt runtime tests were not re-executed in Alice's review environment because PySide6 was unavailable there.
+- Project Owner Windows report (2026-12-02 18:22:17 +03:30): Windows 10 Pro build 19045; Python 3.14.7; PySide6 / Qt 6.12.0; editable installation succeeded; `pip check` clean; Windows tests 41/41; real GUI process Exit Code 0; shutdown PASS. The Owner manually verified Dashboard, minimum-size navigation, selected states and long Navigation label behaviour and explicitly accepted the result.
+- AC-010 is closed by the separate Owner-side Windows evidence, not by Arena's report.
+
+### 13.3 Disposition and boundaries
+
+- Mission disposition: **ACCEPTED**.
+- Accepted implementation is limited to the Foundation Shell: application entry point, main window, navigation, capability registry, initial Dashboard, truthful placeholder pages and read-only System Status.
+- Seven capability-domain feature implementations remain NOT IMPLEMENTED. The Arena ZIP importer, quarantine, path/manifest/hash validation, safe extraction and controlled staging remain NOT IMPLEMENTED. Stage 1 remains IN PROGRESS; WB1-M02 is next planned and NOT STARTED.
+- PySide6 distribution/license review remains an open release gate. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Sanitized record: `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`.

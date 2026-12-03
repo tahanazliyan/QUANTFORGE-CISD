@@ -2,38 +2,34 @@
 
 **QUANTFORGE** is a local-first, evidence-driven quantitative research and controlled trading engineering platform. CISD is the initial strategy domain. The product is being organized around **QUANTFORGE Workbench**, the primary Windows desktop application.
 
-## Current canonical direction — 2026-11-30
+## Current canonical direction — 2026-12-02
 
 - Product: QUANTFORGE Workbench.
 - Architecture: Local-first Modular Monolith.
-- Stack direction: Python Core, PySide6 desktop UI (license review required before distribution), MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal, versioned filesystem artifacts.
-- Workbench capability domains (seven, as defined by Charter v1.1.0): Engineering & Repository Management; Product Intake & Warehouse; Quantitative Research; Strategy Development & Validation; MT5 Operations; Evidence, Audit & Journal; Arena Workspace & Artifact Exchange. These are bounded modules in one Local-first Modular Monolith, not seven products or microservices. The Product Master retains its separate four-group, higher-level product framing.
-- Arena: isolated Workspace producer that returns structured ZIP packages. Workbench quarantines and validates outputs externally; Alice reviews the package/diff and integrates accepted files directly on assistant/direct-development.
-- Local OpenHands/WSL/Docker Agent runtime: not selected; historical only.
-- MT5: READ_ONLY initially. Signal-only and Shadow are non-order-submitting. Demo requires separate explicit authorization. LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
-- Implementation status: Workbench application and Arena ZIP importer are NOT IMPLEMENTED. Architecture approval is not implementation or validation evidence.
-- Build program: QF-WB-6 v1.0.0 is OWNER APPROVED (2026-11-30); Stage 1 is READY TO START and WB1-M01 is the first bounded Mission. No runtime implementation or test is claimed.
-- WB1-M01 Mission contract v1.0.0 is stored in Canonical and is READY FOR ARENA DISPATCH; Arena execution, application runtime and acceptance are NOT EXECUTED.
-
+- Stack direction: Python Core, PySide6 desktop UI (distribution/license review remains an open gate), MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal and versioned filesystem artifacts.
+- WB1-M01: **ACCEPTED**. Package 003 delivered the bounded Foundation Shell: application entry point, main window, navigation, capability registry, initial Dashboard, truthful capability placeholders and read-only System Status.
+- Acceptance evidence: Arena/Linux tests 41/41; AC-011 and AC-012 reported PASS. Arena correctly records AC-010 as NOT EXECUTED. The Project Owner separately verified the real Windows GUI launch and UI behaviour on 2026-12-02; this owner-side evidence closes AC-010 for Mission acceptance.
+- Package 003: 17 create-only payload files; package SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
+- QF-WB-6 Stage 1: **IN PROGRESS**. WB1-M02 is next planned and **NOT STARTED**. No Stage 1 exit gate or later stage is claimed closed.
+- Seven capability-domain feature implementations, the full Workbench product, Arena ZIP importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
+- PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow are non-order-submitting; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
+- Arena remains a ZIP-only producer. The raw ZIP and raw test logs remain outside Canonical; only sanitized, reviewed closeout metadata is retained under `Arena/approved/`.
+- QF-WB-6 v1.0.0 remains the owner-approved build program. This update does not close Stage 1 or authorize trading.
 ## Repository state
 
-- Canonical repository: tahanazliyan/QUANTFORGE-CISD (Private).
-- Default branch: main.
-- Active development/integration branch: assistant/direct-development.
-- Latest live `assistant/direct-development` HEAD at this checkpoint: `086cf3156f8b125b2ccc88efddf85cf34c1be889`; exact-SHA Push Run [#54](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46438244190) and existing PR #2 Run [#55](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46438259464) both completed SUCCESS on that SHA. The pre-P0-B `04fe5ecb...` / Run #45 snapshot remains historical.
-- PR #30 and PR #31 are CLOSED / MERGED; PR #31 was integrated by fast-forward, without a separate merge commit.
-- Retained branches: assistant/direct-development (routine development), main (owner-controlled release baseline), arena/mission-1-foundation (historical; not active development).
-- PR #1 (arena/mission-1-foundation → main) and PR #2 (assistant/direct-development → main) remain OPEN and untouched; neither is authorized for merge.
-- Branch-protection/ruleset enforcement is UNVERIFIED through the current GitHub integration.
-
-## Canonical documents
+- Canonical repository: `tahanazliyan/QUANTFORGE-CISD` (Private).
+- Default branch: `main`; routine development/integration branch: `assistant/direct-development`.
+- Pre-integration parent freshly re-read on 2026-12-03: `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`. This is the exact parent baseline for this integration, not the resulting HEAD. Always read the live ref before further writes.
+- Previous README snapshots at `086cf3156f8b125b2ccc88efddf85cf34c1be889` and Runs #54–#55 are historical, not the current branch checkpoint.
+- `main` remains owner-controlled and is not modified by this integration. PR status is deliberately not asserted here; no PR is changed or merged by this operation.
+- Branch-protection/ruleset enforcement remains UNVERIFIED through the current GitHub integration.## Canonical documents
 
 | Subject | Canonical document |
 |---|---|
 | Product scope | [Product Master](docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md) |
 | Workbench product | [Workbench Product Charter](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md) |
-| Workbench build program | [QF-WB-6 Six-Stage Build Plan](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md) — OWNER APPROVED; implementation not started |
-| First Workbench Mission | [WB1-M01 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md) — READY FOR ARENA DISPATCH; execution not started |
+| Workbench build program | [QF-WB-6 Six-Stage Build Plan](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md) — OWNER APPROVED; Stage 1 IN PROGRESS; WB1-M01 ACCEPTED |
+| First Workbench Mission | [WB1-M01 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md) — ACCEPTED; see execution closeout |
 | System architecture | [System Architecture](docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md) |
 | Company roles and authority | [Company Operating Model](docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) |
 | Decisions | [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |

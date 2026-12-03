@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.5.0
+- Version: 4.6.0
 - Status: ACTIVE
-- Updated: 2026-12-01
+- Updated: 2026-12-02
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -563,3 +563,13 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Approved flow: Arena Agent Mode without GitHub connection → session Workspace ZIP download → attach ZIP to the QUANTFORGE conversation → Alice quarantine/review → only approved sanitized records may be registered under `Arena/`.
 - Arena has no GitHub credentials, Canonical write, approval, merge or promotion authority. Routine accepted integration remains governed by QF-GOV-002.
 - Current Mission: WB1-M01; ready for dispatch, execution not yet verified.
+
+## 20. WB1-M01 — Foundation Shell delivery and acceptance — 2026-12-02
+
+- Mission `WB1-M01` is **ACCEPTED**. The deliverable is limited to the Foundation Shell; the seven capability-domain feature implementations remain NOT IMPLEMENTED.
+- Package `QF-ARENA-PKG-WB1-M01-003.zip`: 437,103 bytes; SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`; 17/17 payload files matched the Manifest paths, sizes and SHA-256 values.
+- Arena/Linux evidence reports 41/41 tests PASS and leaves AC-010 NOT EXECUTED. The Project Owner separately ran and manually checked the real Windows GUI; this owner-side evidence closes AC-010 without rewriting Arena's report.
+- Alice's static review parsed all 16 Python files and identified no blocking architecture/scope/dependency defect; Qt runtime was not rerun in Alice's environment (PySide6 unavailable).
+- Sanitized record: [WB1-M01 Package 003 Closeout](../../Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md). Raw ZIP and raw logs remain outside Canonical.
+- Stage 1 remains IN PROGRESS; WB1-M02 is next planned but NOT STARTED. Arena ZIP importer remains NOT IMPLEMENTED. PySide6 distribution/license review remains open.
+- No Stage 1 completion, release, Demo or LIVE trading authorization is implied.

@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — نقشهٔ ساخت شش‌مرحله‌ای
 
 - Document ID: QF-WB-6-001
-- Version: 1.0.0
-- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; IMPLEMENTATION NOT STARTED
+- Version: 1.0.1
+- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 ACCEPTED
 - Approval authority: Taha, Project Owner
 - Approval date: 2026-11-30
 - Technical owner: Alice, CTO / Chief Architect
@@ -265,3 +265,12 @@ P8 و P9 (Demo/LIVE) بیرون از این برنامه و وابسته به Ow
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-11-30 | برنامهٔ شش‌مرحله‌ای Workbench با تأیید مالک ثبت شد؛ مراحل، خروجی‌های قابل مشاهده، Gateها، خردسازی مرحلهٔ اول و مرزهای Arena/Canonical تعریف شدند. |
+| 1.0.1 | 2026-12-02 | WB1-M01 Foundation Shell پذیرفته شد؛ Stage 1 همچنان IN PROGRESS است؛ WB1-M02 فقط برنامه‌ریزی شده و شروع نشده است. |
+
+## 12. Current execution status — 2026-12-02
+
+- Stage 1: **IN PROGRESS**; no Stage exit gate or stage completion is claimed.
+- WB1-M01 — Foundation Shell: **ACCEPTED**; see the Mission Brief §13 and sanitized Arena closeout record.
+- WB1-M02: **NEXT PLANNED / NOT STARTED**; its own scope and acceptance criteria must be defined before execution.
+- Arena ZIP importer, quarantine intake, manifest/hash/path validation, safe extraction and controlled staging remain **NOT IMPLEMENTED**.
+- This status update does not change the six-stage sequence, Owner-reserved approvals, or independent MT5/Demo/LIVE authorization gates.

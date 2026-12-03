@@ -1,9 +1,9 @@
 # QUANTFORGE Workbench — Product Charter
 
 - Document ID: QF-WORKBENCH-CHARTER-001
-- Version: 1.1.0
-- Status: APPROVED PRODUCT / TECHNICAL DIRECTION; IMPLEMENTATION NOT STARTED
-- Date: 2026-11-29
+- Version: 1.1.1
+- Status: APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL IMPLEMENTED / ACCEPTED; REMAINING CAPABILITIES NOT IMPLEMENTED
+- Date: 2026-12-02
 - Product Owner and final authority: Taha
 - Technical owner: Alice, CTO / Chief Architect
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD
@@ -109,7 +109,7 @@ The presentation layer must not own strategy semantics, persistence rules, risk 
 
 ## 6. Product lifecycle and implementation status
 
-This charter records an approved product/technical direction. It does not claim that Workbench, its UI, its backtest engine, MT5 adapter, Demo workflow, update mechanism or LIVE controls have been implemented or validated.
+This charter records an approved product/technical direction. WB1-M01 has delivered and accepted the bounded Foundation Shell (application entry point, main window, navigation, capability registry, initial Dashboard, truthful placeholders and read-only System Status). It does not claim that the seven capability-domain feature sets, full Workbench, Arena ZIP importer, backtest engine, MT5 adapter, Demo workflow, update mechanism or LIVE controls are implemented or validated. PySide6 distribution/license review remains open.
 
 Implementation must proceed in dependency order: repository integrity and package exchange; core contracts and persistence; deterministic research and backtest; MT5 read-only; signal/shadow; Demo only after explicit approval; LIVE only after a separate owner-approved product, risk, security and release decision.
 
@@ -124,3 +124,11 @@ This document owns the Workbench product identity, seven capability domains and 
 | 1.0.0 | 2026-11-28 | Establish Workbench as the primary Windows desktop product and define its four capability domains, stack direction, security boundaries and implementation-status constraints. |
 | 1.0.1 | 2026-11-29 | Align repository operations with active QF-GOV-002: routine direct integration on assistant/direct-development; branches/PRs are exceptional or owner-authorized release-only. |
 | 1.1.0 | 2026-11-29 | Expand the Workbench capability model to seven bounded domains; establish Product Intake & Warehouse, Strategy Development & Validation and Arena Workspace & Artifact Exchange boundaries; clarify single-Modular-Monolith delivery. |
+
+## 9. Implementation acceptance update — 2026-12-02
+
+WB1-M01 delivered and accepted the bounded Foundation Shell only: application entry point, Qt main window, navigation, typed capability registry, initial Dashboard, truthful placeholder pages and read-only System Status. The seven capability-domain feature sets, full Workbench workflows, Arena ZIP importer, backtest/research engines, MT5 adapter, Demo workflow, update mechanism and LIVE controls remain NOT IMPLEMENTED. The PySide6 distribution/license review remains an open release gate. Successful local installation and GUI execution do not establish redistribution permission.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.1 | 2026-12-02 | Record acceptance of the bounded WB1-M01 Foundation Shell; preserve NOT IMPLEMENTED status for capability features and the Arena importer; keep PySide6 distribution/license review open. |

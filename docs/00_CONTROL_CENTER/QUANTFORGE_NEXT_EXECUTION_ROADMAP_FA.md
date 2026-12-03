@@ -1,15 +1,15 @@
 # QUANTFORGE — نقشهٔ اجرایی بعدی و مسیر بلوغ محصول
 
 - Document ID: QF-NEXT-EXECUTION-ROADMAP-001
-- Version: 0.1.1
+- Version: 0.1.2
 - Status: DRAFT / OWNER REVIEW REQUIRED
 - Date: 2026-11-28
-- Last updated: 2026-11-30
+- Last updated: 2026-12-02
 - Project Owner: Taha
 - Technical Authority: Alice, CTO / Chief Architect
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md`
-- Upstream authorities: Product Master v0.4.0 (APPROVED BASELINE), Workbench Charter v1.1.0 (APPROVED PRODUCT / TECHNICAL DIRECTION; IMPLEMENTATION NOT STARTED), System Architecture v0.4.0 (TECHNICAL ARCHITECTURE BASELINE; NOT IMPLEMENTED AS A COMPLETE SYSTEM), Company Operating Model v1.4.3 (APPROVED BASELINE), Decision Register v1.14.5 (ACTIVE), Development & Validation Governance §18 / QF-GOV-002, Arena Offline Exchange Protocol v1.1.0 (APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED)
+- Upstream authorities: Product Master v0.4.0 (APPROVED BASELINE), Workbench Charter v1.1.1 (APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL ACCEPTED; FEATURE IMPLEMENTATIONS NOT IMPLEMENTED), System Architecture v0.4.0 (TECHNICAL ARCHITECTURE BASELINE; NOT IMPLEMENTED AS A COMPLETE SYSTEM), Company Operating Model v1.4.3 (APPROVED BASELINE), Decision Register v1.14.5 (ACTIVE), Development & Validation Governance §18 / QF-GOV-002, Arena Offline Exchange Protocol v1.1.0 (APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED)
 - Companion policy proposal: QF-REPO-002 v0.1.0 — Repository Hygiene Standard (DRAFT / OWNER APPROVAL REQUIRED)
 
 > **وضعیت:** این نقشه، پیشنهاد ترتیب اجرای کارهای بعدی است. تا زمان تأیید مالک، برنامهٔ اجرایی مصوب یا مجوز شروع هیچ مأموریت جدیدی محسوب نمی‌شود.
@@ -222,3 +222,12 @@
 |---|---|---|
 | 0.1.0 | 2026-11-28 | ایجاد نخستین نسخهٔ دو بخشی: نقشهٔ اجرایی تشریحی و مسیر فنی فشرده/وابستگی‌محور. |
 | 0.1.1 | 2026-11-30 | همگام‌سازی نسخه و وضعیت اسناد بالادستی؛ جایگزینی Snapshot قدیمی با baseline زنده و شواهد exact-SHA؛ ترتیب مراحل، معیارهای پذیرش و Gateها بدون تغییر باقی ماندند. |
+
+## 8. Workbench execution status note — 2026-12-02 (factual; does not activate this Roadmap)
+
+- WB1-M01 Foundation Shell: **ACCEPTED**. Package 003 contains 17 create-only payload files; archive SHA-256: `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
+- Arena's AC-010 remains NOT EXECUTED; separate Project Owner Windows GUI evidence closes that criterion for Mission acceptance.
+- QF-WB-6 Stage 1 remains IN PROGRESS; WB1-M02 is NEXT PLANNED / NOT STARTED. The Arena ZIP importer and seven capability-domain feature implementations remain NOT IMPLEMENTED.
+- This factual update does not approve, activate or replace this Roadmap. Its status remains **DRAFT / OWNER REVIEW REQUIRED**; QF-WB-6 remains the separate owner-approved build plan.
+
+| 0.1.2 | 2026-12-02 | ثبت وضعیت واقعی پذیرش WB1-M01 و باقی‌ماندن Stage 1 در حال اجرا؛ سند همچنان Draft و نیازمند بررسی مالک است. |
