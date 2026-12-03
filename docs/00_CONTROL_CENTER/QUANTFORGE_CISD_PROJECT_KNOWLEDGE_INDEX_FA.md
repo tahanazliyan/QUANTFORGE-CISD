@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.9.0
+- Version: 4.10.0
 - Status: ACTIVE
 - Updated: 2026-12-03
 - Branch: `assistant/direct-development`
@@ -601,3 +601,14 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Canonical closeout: [WB1-M02 Package 002 Closeout](../../Arena/approved/WB1-M02/QF-WB1-M02-PKG-002-CLOSEOUT-2026-12-03.md). File inventory is recorded in File Catalog §14.27; current status in Current Session Handoff §73.
 - NIT-001 remains a non-blocking hardening item. Seven capability domains remain NOT IMPLEMENTED; runtime HEALTHY is not capability or trading readiness.
 - QF-WB-6 Stage 1 remains IN PROGRESS. PySide6 distribution/license review remains OPEN; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED. No M03 execution or main promotion is implied.
+
+
+## 24. WB1-M03 — Job Center technical draft — 2026-12-03
+
+- Canonical Mission Brief: QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md, Document ID QF-WB1-M03-001, v1.0.0.
+- Status: **TECHNICAL DRAFT / READY FOR OWNER REVIEW / NOT DISPATCHED / EXECUTION NOT STARTED**. The six-stage programme is Owner-approved; this Mission-specific contract still requires explicit Taha approval before Arena dispatch.
+- Proposed scope: first-class Job Center navigation/page and a single real in-process Workbench task, workbench.runtime_diagnostics v1.0.0, reusing M02's collect_diagnostics.
+- The proposed control plane has one Qt worker, at most one active run, immutable typed records and a 50-record in-memory session history. No fake/preloaded runs.
+- The job execution state is separate from the returned Runtime Health state. A valid diagnostics snapshot can be Job PASSED while Runtime Health is DEGRADED or NOT READY.
+- M03 deliberately excludes SQLite, persistent history, Event/Audit Log, generic LOC-1 process execution, PowerShell, subprocess, arbitrary scripts, scheduler, queue, multiple workers, network, Git, MT5, broker or order behavior. M04 and LOC-1 retain their separate scopes.
+- Stage 1 remains IN PROGRESS. WB1-M01 and WB1-M02 are ACCEPTED; WB1-M03 is awaiting Owner review. Canonical status and source checkpoint: Current Session Handoff §75; QF-WB-6 §12.

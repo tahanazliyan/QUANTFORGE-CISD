@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — نقشهٔ ساخت شش‌مرحله‌ای
 
 - Document ID: QF-WB-6-001
-- Version: 1.0.1
-- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 ACCEPTED
+- Version: 1.0.2
+- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED; WB1-M03 DESIGN IN OWNER REVIEW
 - Approval authority: Taha, Project Owner
 - Approval date: 2026-11-30
 - Technical owner: Alice, CTO / Chief Architect
@@ -266,11 +266,14 @@ P8 و P9 (Demo/LIVE) بیرون از این برنامه و وابسته به Ow
 |---|---|---|
 | 1.0.0 | 2026-11-30 | برنامهٔ شش‌مرحله‌ای Workbench با تأیید مالک ثبت شد؛ مراحل، خروجی‌های قابل مشاهده، Gateها، خردسازی مرحلهٔ اول و مرزهای Arena/Canonical تعریف شدند. |
 | 1.0.1 | 2026-12-02 | WB1-M01 Foundation Shell پذیرفته شد؛ Stage 1 همچنان IN PROGRESS است؛ WB1-M02 فقط برنامه‌ریزی شده و شروع نشده است. |
+| 1.0.2 | 2026-12-03 | WB1-M02 با 13/13 معیار پذیرش ACCEPTED / INTEGRATED شد؛ M03 فقط به‌صورت پیش‌نویس فنی برای Owner Review آماده شد و هنوز Dispatch/Execution نشده است. |
 
-## 12. Current execution status — 2026-12-02
+## 12. Current execution status — 2026-12-03
 
 - Stage 1: **IN PROGRESS**; no Stage exit gate or stage completion is claimed.
-- WB1-M01 — Foundation Shell: **ACCEPTED**; see the Mission Brief §13 and sanitized Arena closeout record.
-- WB1-M02: **NEXT PLANNED / NOT STARTED**; its own scope and acceptance criteria must be defined before execution.
+- WB1-M01 — Foundation Shell: **ACCEPTED**.
+- WB1-M02 — Dashboard & System Status / Local Runtime Diagnostics: **ACCEPTED / INTEGRATED**; 13/13 Mission acceptance criteria passed. See the M02 Mission Brief §14 and sanitized Package 002 closeout.
+- WB1-M03 — Job Center: **TECHNICAL DRAFT / READY FOR OWNER REVIEW / NOT DISPATCHED / EXECUTION NOT STARTED**. The proposed scope is one bounded in-process Runtime Diagnostics job, a single Qt worker, one active run, and session-only in-memory history. Explicit Taha approval is required before Arena dispatch.
+- WB1-M04 — SQLite, settings and Event/Audit Log: **NOT STARTED**; it remains a separate later Mission and is not included in M03.
 - Arena ZIP importer, quarantine intake, manifest/hash/path validation, safe extraction and controlled staging remain **NOT IMPLEMENTED**.
-- This status update does not change the six-stage sequence, Owner-reserved approvals, or independent MT5/Demo/LIVE authorization gates.
+- This factual status update does not change the approved six-stage sequence or its Owner-reserved approvals and does not authorize any MT5/Demo/LIVE operation.

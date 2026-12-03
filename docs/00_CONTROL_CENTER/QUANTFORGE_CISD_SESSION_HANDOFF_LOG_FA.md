@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.21.2
+- Version: 1.21.3
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -311,3 +311,12 @@
 - Corrected two test-path entries and escaped branch-name control characters discovered during independent live GitHub read-back.
 - No implementation file, test evidence, package payload or `main` branch content changed.
 - Corrected records: sanitized WB1-M02 Package 002 closeout, README, Current Session Handoff, File Catalog and Knowledge Index.
+
+
+## 2026-12-03 — WB1-M03 Job Center technical draft prepared
+
+- After WB1-M02 acceptance/integration, Alice prepared the bounded WB1-M03 technical contract for the Job Center.
+- Mission Brief: docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md, v1.0.0.
+- Status: READY FOR OWNER REVIEW / NOT DISPATCHED / EXECUTION NOT STARTED; explicit Taha approval is required before Arena dispatch.
+- Scope proposal: one fixed in-process Runtime Diagnostics job, one Qt worker, one active run and session-only in-memory history. No SQLite/Event/Audit, LOC-1/process execution or arbitrary commands.
+- Cross-document status: QF-WB-6 §12; Current Session Handoff §75; Knowledge Index §24; File Catalog §14.28.

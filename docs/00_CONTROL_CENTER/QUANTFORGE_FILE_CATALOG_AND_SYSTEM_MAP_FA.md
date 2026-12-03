@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.35.0
+- Version: 0.36.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -1346,3 +1346,15 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Sanitized closeout: `Arena/approved/WB1-M02/QF-WB1-M02-PKG-002-CLOSEOUT-2026-12-03.md`. Raw ZIP, screenshots and logs remain outside Canonical.
 - NIT-001 (whitespace-only `label`/`detail` hardening) remains non-blocking and is not included in this package.
 - Stage 1 remains IN PROGRESS; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+
+## 14.28 — WB1-M03 Job Center technical draft — 2026-12-03
+
+- Canonical path: docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md; Document ID QF-WB1-M03-001, v1.0.0.
+- Status: **TECHNICAL DRAFT / READY FOR OWNER REVIEW / NOT DISPATCHED / EXECUTION NOT STARTED**.
+- Purpose: define the bounded first Job Center page and one in-process Workbench task that reuses the accepted M02 diagnostics collector.
+- Proposed implementation boundary: one immutable registered task, one Qt worker, one active run, typed immutable JobRun records and a maximum 50-record session-only in-memory history.
+- No SQLite, persistent history, Event/Audit Log, PowerShell/LOC-1 process execution, subprocess, arbitrary scripts, scheduler, queue, Git/network or MT5/broker/order behavior.
+- Exact ten-path source/test allowlist and 16 acceptance criteria are owned by the Mission Brief. The job-status/Runtime-Health distinction is mandatory.
+- The File Catalog's earlier physical inventory snapshot remains historical; this new Mission Brief is a subsequent canonical document addition and does not retroactively alter that snapshot.
+- WB1-M03 is awaiting explicit Owner approval; no implementation or execution is claimed. Current status: Current Session Handoff §75; QF-WB-6 §12.
