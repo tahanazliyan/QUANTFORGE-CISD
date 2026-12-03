@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.68.0
+- Version: 1.69.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-02
+- Updated: 2026-12-03
 
-> Historical-state rule: Sections 1–69 are dated historical checkpoints. Section 70 records WB1-M01 Package 003 execution and acceptance. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–70 are dated historical checkpoints. Section 71 records the 2026-12-03 Canonical integration and remote CI verification for WB1-M01 Package 003. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2387,3 +2387,40 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Seven capability-domain feature implementations and Arena ZIP importer remain NOT IMPLEMENTED.
 - PySide6 distribution/license review remains open. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - Sanitized closeout: `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`. Raw ZIP/logs remain outside Canonical.
+
+
+---
+
+## 71. 2026-12-03 — WB1-M01 Package 003 Canonical integration and remote verification
+
+### Commit and branch provenance
+
+- Canonical integration: **PUSHED / REMOTE-VERIFIED** on `assistant/direct-development`.
+- Commit: `c54726a1f53b5c19239d40e734726d9dd59566ff`.
+- Exact parent: `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`; GitHub compare reports one commit ahead and zero behind from that parent.
+- Commit message: `WB1-M01: integrate accepted Foundation Shell package 003`.
+- Commit scope: 28 files — 17 new payload files, 10 documentation updates and one sanitized closeout record; 2,251 insertions / 47 deletions.
+- Local execution report recorded successful ordinary push and clean working tree. Independent GitHub branch read-back and commit inspection returned the same SHA, parent and 28-file scope.
+- GitHub reports the commit signature as **unsigned** (`verification.reason=unsigned`). The SHA, parent, branch ref and remote tree were separately verified; no signed-commit requirement was asserted by this Mission.
+
+### Continuous integration
+
+- GitHub Actions: [QUANTFORGE Repository Quality — Run #80](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47086011229), event `push`, exact head SHA `c54726a1f53b5c19239d40e734726d9dd59566ff`: **COMPLETED / SUCCESS**.
+- Repository validator: 103 Markdown files scanned; 39 relative Markdown/HTML targets; 11 JSON files parsed; zero missing relative targets, invalid Markdown anchors or invalid JSON files.
+- External-resource inventory: 133 URL occurrences / 98 unique resources, inventoried offline (external reachability was not tested).
+- Repository-validator unit tests: 19/19 PASS.
+- CI scope is repository/documentation quality. This run did **not** execute the Workbench PySide6 runtime/UI suite; the separate Arena/Linux and Project Owner Windows evidence remains recorded in §70 and the sanitized closeout.
+
+### GitHub governance snapshot after push
+
+- `assistant/direct-development` HEAD: `c54726a1f53b5c19239d40e734726d9dd59566ff`.
+- `main` observed HEAD: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; this integration commit is not merged into `main`.
+- Existing PR #2 (`assistant/direct-development` → `main`) automatically reflects the updated branch head and remains **OPEN / UNMERGED**. PR #1 was also observed OPEN. No PR edit, review, approval or merge operation was performed.
+- Branch-protection / Ruleset enforcement remains UNVERIFIED; the branch endpoint reports `protected=false`, which is not sufficient to establish absence of repository/organization rulesets.
+
+### Mission and product boundaries
+
+- WB1-M01 remains **ACCEPTED**; QF-WB-6 Stage 1 remains **IN PROGRESS**; WB1-M02 remains **NEXT PLANNED / NOT STARTED**.
+- Seven capability-domain feature implementations and the Arena ZIP importer remain **NOT IMPLEMENTED**.
+- PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Sanitized mission closeout remains `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`. Raw ZIP and raw test logs remain outside Canonical.

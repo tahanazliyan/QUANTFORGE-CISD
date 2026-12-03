@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.32.0
+- Version: 0.33.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-02
+- Last refreshed: 2026-12-03
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1315,3 +1315,12 @@ WB1-M01 disposition: **ACCEPTED**. Package 003 archive: 437,103 bytes; SHA-256 `
 | 17 | `tests/workbench/test_ui_smoke.py` | 38951 | `7beeadb3e985fedb469527dfb246908789a9764eeac9c76e5a7dbc51080f6c2c` |
 
 Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. The Python package and tests are the accepted Foundation Shell. Seven capability-domain feature implementations and the Arena ZIP importer remain NOT IMPLEMENTED. Arena/Linux evidence: 41/41 tests; Arena AC-010 NOT EXECUTED; separate Project Owner Windows GUI verification; Alice static AST review of 16 Python files (no Qt runtime rerun in Alice's environment). Raw ZIP, screenshots and raw test logs are not Canonical inventory files. Sanitized closeout: `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`.
+
+
+## 14.25 — WB1-M01 Package 003 Canonical integration — 2026-12-03
+
+- Integration commit: `c54726a1f53b5c19239d40e734726d9dd59566ff`; exact parent: `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`.
+- Branch: `assistant/direct-development`; GitHub live ref read-back matched the commit SHA. Commit scope: 28 files (17 payload additions, 10 documentation modifications, one sanitized closeout record).
+- Package source identity remains `QF-ARENA-PKG-WB1-M01-003.zip`, 437,103 bytes, SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`; payload inventory is detailed in §14.24.
+- [Repository Quality CI Run #80](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47086011229) completed SUCCESS on the exact integration SHA: repository validator and 19 validator unit tests passed. This is not a Workbench runtime/UI test result.
+- `main` was observed at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` and did not contain the integration commit. Existing PR #2 remains OPEN / UNMERGED; its head follows the development branch automatically. No PR merge is authorized by this record.

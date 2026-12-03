@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.6.0
+- Version: 4.7.0
 - Status: ACTIVE
-- Updated: 2026-12-02
+- Updated: 2026-12-03
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -573,3 +573,11 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Sanitized record: [WB1-M01 Package 003 Closeout](../../Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md). Raw ZIP and raw logs remain outside Canonical.
 - Stage 1 remains IN PROGRESS; WB1-M02 is next planned but NOT STARTED. Arena ZIP importer remains NOT IMPLEMENTED. PySide6 distribution/license review remains open.
 - No Stage 1 completion, release, Demo or LIVE trading authorization is implied.
+
+
+## 21. WB1-M01 — Canonical integration checkpoint — 2026-12-03
+
+- WB1-M01 Package 003 was integrated and pushed to `assistant/direct-development` in commit `c54726a1f53b5c19239d40e734726d9dd59566ff`, with exact parent `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`.
+- GitHub remote read-back matched the commit SHA and parent; scope is 28 files. The sanitized mission closeout is [Arena/approved](../../Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md), with integration provenance in Current Session Handoff §71 and inventory in File Catalog §§14.24–14.25.
+- Repository Quality CI Run #80 completed SUCCESS on the exact integration SHA; it validates repository/documentation quality and 19 validator unit tests, not the Workbench runtime/UI suite.
+- Stage 1 remains IN PROGRESS; WB1-M02 is NEXT PLANNED / NOT STARTED. Do not infer stage completion, release, Demo or LIVE authorization.

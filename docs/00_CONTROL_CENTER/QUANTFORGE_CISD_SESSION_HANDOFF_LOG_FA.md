@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.19.0
+- Version: 1.20.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -281,3 +281,11 @@
 - WB1-M01 Foundation Shell accepted after 17/17 payload integrity checks, Arena/Linux 41/41 test evidence, independent static review and separate Project Owner Windows GUI verification.
 - Stage 1 remains IN PROGRESS; WB1-M02 is planned next and NOT STARTED. Capability-domain feature implementations and Arena ZIP importer remain NOT IMPLEMENTED.
 - Sanitized canonical record: `Arena/approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md`; Current Session Handoff §70.
+
+
+## 2026-12-03 — WB1-M01 Package 003 Canonical integration verified
+
+- Canonical commit `c54726a1f53b5c19239d40e734726d9dd59566ff` pushed to `assistant/direct-development` with exact parent `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`; GitHub read-back matched.
+- Commit scope: 28 files; package payload 17/17 and package checksums 37/37 were verified during integration.
+- Repository Quality CI Run #80 passed on the exact SHA (19 repository-validator unit tests). Workbench runtime/UI evidence remains the separate evidence in the mission closeout.
+- Existing PR #2 remains OPEN / UNMERGED and follows the branch head automatically; `main` was not merged or intentionally updated. Full provenance: Current Session Handoff §71.
