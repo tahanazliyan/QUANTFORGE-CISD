@@ -14,7 +14,7 @@
 - QF-WB-6 Stage 1: **IN PROGRESS**. WB1-M02 technical contract is **READY FOR ARENA DISPATCH / NOT STARTED**; no implementation or Stage 1 exit gate is claimed.
 - Seven capability-domain feature implementations, the full Workbench product, Arena ZIP importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow are non-order-submitting; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
-- Arena remains a ZIP-only producer. The raw ZIP and raw test logs remain outside Canonical; only sanitized, reviewed closeout metadata is retained under `Arena/approved/`.
+- Arena remains a ZIP-only producer. Owner-supplied extracted package copies may be mirrored only under `Arena/incoming/<MISSION-ID>/<PACKAGE-ID>/` as untrusted, non-executable transport records. The inbox is not a quarantine or acceptance boundary; Alice still performs independent integrity, manifest, allowlist, security and technical review. Sanitized, reviewed closeout metadata remains under `Arena/approved/`.
 - QF-WB-6 v1.0.0 remains the owner-approved build program. This update does not close Stage 1 or authorize trading.
 ## Repository state
 
@@ -46,12 +46,13 @@
 
 ## Arena delivery records
 
-- [Arena directory](Arena/README.md): reviewed Arena delivery records and approved/sanitized post-review summaries only. Do not upload raw ZIPs or unreviewed payloads into Canonical; return Arena ZIP packages to Alice through the QUANTFORGE conversation for quarantine and independent review.
+- [Arena directory](Arena/README.md): approved/sanitized closeouts plus the isolated, untrusted package mirror under `Arena/incoming/`. Files in the inbox are data-only; never execute, import into the Workbench runtime or integrate them before Alice's independent review.
 
 ## Security and evidence principles
 
 - No credentials, secrets, broker/account details or raw private conversation exports in Git or Arena packages.
 - Arena output is untrusted; no automatic execution or direct canonical promotion.
+- `Arena/incoming/` is a transport-only mirror. Its contents are not approved source, build inputs or executable test material.
 - Every validation claim identifies its exact source commit, tool/runtime, input identity, command, exit code, logs, result and limitations.
 - A commit is not a test; a passing test is not trading authorization.
 - Routine work is committed directly to assistant/direct-development under QF-GOV-002; do not create task branches or routine PRs. No direct push to main. A PR to main is opened only after Taha explicitly authorizes a release candidate, with a successful repository-quality Check for its exact SHA and explicit owner release approval.
