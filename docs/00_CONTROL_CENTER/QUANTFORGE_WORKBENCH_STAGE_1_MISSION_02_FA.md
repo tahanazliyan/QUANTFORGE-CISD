@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — Stage 1 / Mission 02
 
 - Document ID: QF-WB1-M02-001
-- Version: 1.0.0
-- Status: TECHNICAL MISSION CONTRACT / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED
+- Version: 1.0.1
+- Status: **MISSION ACCEPTED / INTEGRATED** (technical requirements unchanged from v1.0.0; Stage 1 remains IN PROGRESS)
 - Parent program: QF-WB-6-001 v1.0.1 — OWNER APPROVED / ACTIVE
 - Previous Mission: WB1-M01 — ACCEPTED
 - Mission authority: Alice, CTO / Chief Architect
@@ -235,3 +235,16 @@ Arena `MISSION_REPORT.md` must include exact source/target SHA; summary and comp
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-03 | Initial bounded M02 contract: local runtime diagnostics, truthful health aggregation, Dashboard/System Status refresh, exact allowlist and 13 acceptance criteria. |
+| 1.0.1 | 2026-12-03 | Updated execution status to ACCEPTED / INTEGRATED and added the verified closeout reference; no technical requirements or acceptance criteria changed. |
+
+
+## 14. Execution and acceptance record — 2026-12-03
+
+- Disposition: **ACCEPTED / INTEGRATED**. This section records execution status; the technical contract and its 13 acceptance criteria remain unchanged from v1.0.0.
+- Package: `QF-ARENA-PKG-WB1-M02-002`; archive SHA-256: `008dbe7f98c782c2642973ed99e006516bae7b392a60f5cbab4e403674bd3b89`.
+- Reviewed baseline / implementation commit parent: `2856378bec75e5d40d20acf8ddac78c35f5be974`.
+- Implementation commit: `6c930c4cae5273bb0504eb4644cc6bba8fdf0308` on `assistant/direct-development`; exactly five allowlisted paths (2 CREATE + 3 MODIFY), no dependency or `pyproject.toml` change.
+- Acceptance: **13/13 criteria PASS**. Windows 10 build 19045 x64; Python 3.14.7; PySide6 / Qt 6.12.0; `pip check` clean; full Windows `unittest` suite 135/135 PASS (exit 0); real GUI exit 0; Project Owner confirmed manual Refresh on Dashboard and System Status and Alice reviewed both genuine screenshots.
+- Sanitized closeout: `Arena/approved/WB1-M02/QF-WB1-M02-PKG-002-CLOSEOUT-2026-12-03.md`. Raw ZIP, raw logs and screenshots remain outside Canonical.
+- NIT-001 (whitespace-only `label` / `detail` hardening) remains non-blocking and is not included in this Mission.
+- QF-WB-6 Stage 1 remains **IN PROGRESS**. Seven capability domains remain **NOT IMPLEMENTED**. PySide6 distribution / license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
