@@ -61,6 +61,11 @@ class PreparePackageTests(unittest.TestCase):
         with self.assertRaises(PackageValidationError):
             prepare_archive(self.archive, self.output, commit_sha="e" * 40, event_name="push")
 
+    def test_case_colliding_implicit_directory_components_are_rejected(self) -> None:
+        self._write_zip([("Folder/first.txt", b"one"), ("folder/second.txt", b"two")])
+        with self.assertRaises(PackageValidationError):
+            prepare_archive(self.archive, self.output, commit_sha="f" * 40, event_name="push")
+
 
 if __name__ == "__main__":
     unittest.main()
