@@ -87,11 +87,29 @@ def _validate_members(infos: list[zipfile.ZipInfo]) -> tuple[list[tuple[zipfile.
     validated: list[tuple[zipfile.ZipInfo, str, bool]] = []
     seen: dict[str, tuple[str, bool]] = {}
     regular_files: set[str] = set()
+    implicit_directories: dict[str, str] = {}
     total_bytes = 0
 
     for info in infos:
         name, is_dir = _validated_member_name(info)
         key = name.casefold()
+
+        # Windows filesystems are case-insensitive by default. Check every
+        # directory component, including implicit parents absent from ZIP
+        # directory entries, so Foo/a and foo/b cannot alias after extraction.
+        parts = name.split("/")
+        directory_parts = parts if is_dir else parts[:-1]
+        prefix_parts: list[str] = []
+        for part in directory_parts:
+            prefix_parts.append(part)
+            directory_name = "/".join(prefix_parts)
+            directory_key = directory_name.casefold()
+            previous_spelling = implicit_directories.setdefault(directory_key, directory_name)
+            if previous_spelling != directory_name:
+                raise PackageValidationError(
+                    f"ZIP contains case-colliding directory components: "
+                    f"{previous_spelling!r} and {directory_name!r}"
+                )
         if key in seen:
             raise PackageValidationError(f"ZIP contains duplicate or case-colliding paths: {name!r}")
         seen[key] = (name, is_dir)
