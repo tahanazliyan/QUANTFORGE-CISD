@@ -2492,3 +2492,41 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - M03 excludes SQLite, persistence, Event/Audit Log, arbitrary scripts/commands, subprocess, PowerShell/LOC-1, scheduler, job queue, multiple workers, cancellation/timeout controls, Git/network, MT5, broker or order behavior. M04 remains a separate later Mission.
 - Exact ten-path source/test allowlist and 16 ACs are in the Mission Brief §§7–8. Arena must return an immutable ZIP under Offline Exchange Protocol v1.2.0; no Canonical write or self-approval.
 - No M03 implementation, test, GUI run, package delivery or acceptance is yet claimed. Alice's independent technical review and Taha's final acceptance remain required after package delivery.
+
+
+---
+
+## 77. 2026-12-07 — WB1-M03 R1-DOCFIX package review and Arena ZIP bridge
+
+### Arena ZIP transport bridge
+
+- Added the independent GitHub Actions workflow `.github/workflows/arena-package-bridge.yml` on `assistant/direct-development`.
+- The workflow handles one root-level ZIP per commit under `OF Arena/`; it validates ZIP CRCs and paths, rejects traversal, links/special files, encryption, unsupported compression, duplicate/case-colliding paths and configured size/count excesses, then uploads an extracted review bundle as a 14-day Actions artifact.
+- The bridge uses `contents: read`, checkout with `persist-credentials: false`, and runs no Arena payload. Extraction success is transport-only; it does not approve or integrate the package.
+- Helper: `tools/arena-package-bridge/prepare_package.py`; six security/positive tests are in `tools/arena-package-bridge/tests/test_prepare_package.py`.
+- First two bridge attempts failed due to workflow-expression escaping and insufficient checkout depth. Both causes were diagnosed from actual GitHub job logs and corrected. Do not treat those attempts as PASS.
+- Final bridge execution: [Run #4](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47853692098), workflow head `7d7696e6b1cd41ae6a7d8b1054128cf0e5b69e16`: **COMPLETED / SUCCESS**; selection, 6/6 tests, package validation/extraction and artifact upload all passed.
+- Artifact: ID `16073428419`, name `qf-arena-QF-ARENA-PKG-WB1-M03-001-R1-DOCFIX-47853692098`, 299,024 bytes, SHA-256 `6108f38a51f16e774aefb53cadeb8f097b75b6e93ff9d9eb4ae3a90100d3e072`; expiry `2026-12-21T15:24:42Z`.
+- Alice downloaded the Actions artifact and independently verified the downloaded ZIP SHA-256 against the Actions artifact digest. The artifact ZIP CRC test passed.
+
+### R1-DOCFIX identity, integrity and comparison
+
+- Package: `QF-ARENA-PKG-WB1-M03-001-R1-DOCFIX.zip`; size 150,583 bytes; SHA-256 `c9d3f6b48559337713afd39736c1263cf023a6f14c7efdbcd25b4d7ca1bfa24d`.
+- The ZIP SHA-256 independently recomputed from the artifact's preserved `source/` copy matches both the bridge extraction report and the source archive identity.
+- ZIP CRC/integrity passed. The package's 39 `SHA256SUMS` entries all match; all 40 regular-file records in the outer extraction report match the extracted file size and SHA-256.
+- Inner R1 archive was separately integrity-tested; SHA-256 matches the retained R1 identity `bb6ab9fd201664a69787fa26eedc627d954b65e7cf5c986a6df61c328953a822`.
+- Byte-for-byte comparison between R1 and R1-DOCFIX found exactly three changed package files: `FINAL_VALIDATION_REPORT.md`, `PACKAGE_MANIFEST.json`, and derived `SHA256SUMS`.
+- All 26/26 PAYLOAD files are byte-identical to R1; `CHANGES.patch` is byte-identical to R1; `MISSION_REPORT.md` is byte-identical to the R0 historical record (SHA-256 `9942bd2c5550dfdfa4c9983b189817bca2b9bdbcaa8fc18252c70cd14b852fba`).
+- R1-DOCFIX corrects AC-014 documentation from the stale 203 count to the executed 205 tests (203 existing + 2 R1 regression tests), 0 failures, 0 errors, exit code 0. The corrected execution summary reports five full-suite executions × 205 tests and five lifecycle-only executions × 2 tests.
+- Alice independent DOCFIX package/documentation audit: **PASS** for archive identity, internal checksum coverage, extraction consistency and documentation-only delta. This is not Mission acceptance and does not substitute for the prior R1 source review.
+
+### M03 status and next gate
+
+- R1 implementation/source review finding (worker QObject lifecycle cleanup) remains corrected and source-review status remains **PASS** based on the R1 review record.
+- AC-001 through AC-015 are reported PASS in the package evidence; Arena's test evidence is Linux/offscreen and is not Windows evidence.
+- WB1-M03-AC-016 remains **NOT EXECUTED**. It requires a genuine Windows 10 x64 GUI session, Python/PySide6/Qt versions, exact package/source identity, full test count and exit code, real GUI exit code, a manual Run diagnostics click, and genuine EMPTY/PASSED screenshots.
+- Mission status remains **BLOCKED / NOT ACCEPTED** until AC-016 evidence is received and independently reviewed by Alice, followed by Taha's final acceptance.
+- No Arena PAYLOAD files were integrated. No Workbench source/test file, dependency, or `main` ref was changed by the bridge or DOCFIX review.
+- Current `assistant/direct-development` HEAD at this handoff update: `9509349693c5ecf5ee6ae1a9d44e84fd060339b1`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Repository Quality CI on current HEAD: [Run #116](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47853699540), **COMPLETED / SUCCESS**.
+- Next action: collect genuine Owner-side Windows AC-016 evidence from the exact R1-DOCFIX PAYLOAD, without modifying the package files; then Alice reviews the evidence. Stage 1 remains IN PROGRESS.
