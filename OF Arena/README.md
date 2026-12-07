@@ -7,7 +7,7 @@ This directory is the Owner-controlled transport inbox for Arena-produced ZIP pa
 1. Upload one package ZIP per Git commit to this directory on assistant/direct-development.
 2. Do not unpack, rename, or edit the Arena ZIP after upload. Preserve the original filename and bytes.
 3. A push containing one root-level ZIP starts the QUANTFORGE Arena Package Bridge workflow automatically. Upload exactly one ZIP per commit; multiple ZIPs in one commit fail closed.
-4. The workflow validates ZIP structure and CRCs, rejects unsafe paths, symlinks/special files, encrypted entries, unsupported compression, duplicate/case-colliding names, and packages exceeding configured size/count limits. It then extracts the files into a review bundle and publishes a 14-day GitHub Actions artifact.
+4. The workflow validates ZIP structure and CRCs, rejects unsafe paths, symlinks/special files, encrypted entries, unsupported compression, duplicate/case-colliding path components (including implicit parent directories), and packages exceeding configured size/count limits. It then extracts the files into a review bundle and publishes a 14-day GitHub Actions artifact.
 5. The original ZIP remains in this inbox. The extracted artifact is a transport copy for Alice's inspection, not a canonical source tree or an approval boundary.
 
 ## Security and authority
