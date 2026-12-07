@@ -1,0 +1,133 @@
+name: QUANTFORGE Arena Package Bridge
+
+on:
+  push:
+    branches:
+      - assistant/direct-development
+    paths:
+      - '.github/workflows/arena-package-bridge.yml'
+      - 'OF Arena/*.zip'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arena-package-bridge-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-and-extract:
+    name: Validate and extract untrusted Arena ZIP
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, immutable commit SHA
+        with:
+          persist-credentials: false
+
+      - name: Select exactly one package
+        id: select
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' changed_files < <(git diff-tree --no-commit-id --name-only -r -z "$GITHUB_SHA")
+          packages=()
+          bridge_workflow_changed=false
+          for changed in "\${changed_files[@]}"; do
+            if [[ "$changed" == "OF Arena/"*.zip ]]; then
+              packages+=("$changed")
+            fi
+            if [[ "$changed" == ".github/workflows/arena-package-bridge.yml" ]]; then
+              bridge_workflow_changed=true
+            fi
+          done
+
+          if (( \${#packages[@]} == 1 )); then
+            selected="\${packages[0]}"
+          elif (( \${#packages[@]} > 1 )); then
+            echo "ERROR: one ZIP per commit is required; found \${#packages[@]}." >&2
+            exit 2
+          elif [[ "$bridge_workflow_changed" == "true" ]]; then
+            # One-time bootstrap: process the already-uploaded DOCFIX package.
+            selected="OF Arena/QF-ARENA-PKG-WB1-M03-001-R1-DOCFIX.zip"
+          else
+            echo "ERROR: no Arena ZIP was changed in this commit." >&2
+            exit 2
+          fi
+
+          if [[ ! "$selected" =~ ^OF\ Arena/[A-Za-z0-9._-]+\.zip$ ]]; then
+            echo "ERROR: package_path must be a root-level ZIP inside OF Arena/." >&2
+            exit 2
+          fi
+          if [[ ! -f "$selected" || -L "$selected" ]]; then
+            echo "ERROR: package file is missing or is not a regular file: $selected" >&2
+            exit 2
+          fi
+          printf 'package_path=%s\n' "$selected" >> "$GITHUB_OUTPUT"
+          echo "Selected package: $selected"
+
+      - name: Run bridge security tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tools/arena-package-bridge/tests -v
+
+      - name: Validate, extract and create review bundle
+        id: prepare
+        shell: bash
+        env:
+          PACKAGE_PATH: \${{ steps.select.outputs.package_path }}
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/arena-bridge"
+          python3 tools/arena-package-bridge/prepare_package.py \
+            --archive "$PACKAGE_PATH" \
+            --output-dir "$output_dir" \
+            --commit "$GITHUB_SHA" \
+            --event "$GITHUB_EVENT_NAME" | tee "$RUNNER_TEMP/arena-bridge.log"
+
+          package_id="$(sed -n 's/^package_id=//p' "$RUNNER_TEMP/arena-bridge.log")"
+          archive_sha256="$(sed -n 's/^archive_sha256=//p' "$RUNNER_TEMP/arena-bridge.log")"
+          test -n "$package_id"
+          test -n "$archive_sha256"
+          printf 'package_id=%s\n' "$package_id" >> "$GITHUB_OUTPUT"
+          printf 'archive_sha256=%s\n' "$archive_sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Upload extracted review bundle
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, verified immutable commit SHA
+        with:
+          name: qf-arena-\${{ steps.prepare.outputs.package_id }}-\${{ github.run_id }}
+          path: \${{ runner.temp }}/arena-bridge/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
+
+      - name: Publish extraction summary
+        shell: bash
+        env:
+          PACKAGE_PATH: \${{ steps.select.outputs.package_path }}
+          PACKAGE_ID: \${{ steps.prepare.outputs.package_id }}
+          ARCHIVE_SHA256: \${{ steps.prepare.outputs.archive_sha256 }}
+          ARTIFACT_ID: \${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_URL: \${{ steps.upload.outputs.artifact-url }}
+          ARTIFACT_DIGEST: \${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          {
+            echo '## QUANTFORGE Arena Package Bridge'
+            echo
+            echo "- Source package: $PACKAGE_PATH"
+            echo "- Package ID: $PACKAGE_ID"
+            echo "- Source ZIP SHA-256: $ARCHIVE_SHA256"
+            echo "- Artifact ID: $ARTIFACT_ID"
+            echo "- Artifact digest: $ARTIFACT_DIGEST"
+            echo "- Artifact URL: $ARTIFACT_URL"
+            echo '- ZIP structure / CRC / path-safety checks: PASS'
+            echo '- Payload review: NOT REVIEWED'
+            echo '- Package acceptance: NOT ACCEPTED'
+            echo '- Payload execution: NOT PERFORMED'
+            echo '- Retention: 14 days'
+          } >> "$GITHUB_STEP_SUMMARY"
