@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: arena-package-bridge-\${{ github.ref }}
+  group: arena-package-bridge-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -35,7 +35,7 @@ jobs:
           mapfile -d '' changed_files < <(git diff-tree --no-commit-id --name-only -r -z "$GITHUB_SHA")
           packages=()
           bridge_workflow_changed=false
-          for changed in "\${changed_files[@]}"; do
+          for changed in "${changed_files[@]}"; do
             if [[ "$changed" == "OF Arena/"*.zip ]]; then
               packages+=("$changed")
             fi
@@ -44,10 +44,10 @@ jobs:
             fi
           done
 
-          if (( \${#packages[@]} == 1 )); then
-            selected="\${packages[0]}"
-          elif (( \${#packages[@]} > 1 )); then
-            echo "ERROR: one ZIP per commit is required; found \${#packages[@]}." >&2
+          if (( ${#packages[@]} == 1 )); then
+            selected="${packages[0]}"
+          elif (( ${#packages[@]} > 1 )); then
+            echo "ERROR: one ZIP per commit is required; found ${#packages[@]}." >&2
             exit 2
           elif [[ "$bridge_workflow_changed" == "true" ]]; then
             # One-time bootstrap: process the already-uploaded DOCFIX package.
@@ -78,7 +78,7 @@ jobs:
         id: prepare
         shell: bash
         env:
-          PACKAGE_PATH: \${{ steps.select.outputs.package_path }}
+          PACKAGE_PATH: ${{ steps.select.outputs.package_path }}
         run: |
           set -euo pipefail
           output_dir="$RUNNER_TEMP/arena-bridge"
@@ -99,8 +99,8 @@ jobs:
         id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, verified immutable commit SHA
         with:
-          name: qf-arena-\${{ steps.prepare.outputs.package_id }}-\${{ github.run_id }}
-          path: \${{ runner.temp }}/arena-bridge/
+          name: qf-arena-${{ steps.prepare.outputs.package_id }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/arena-bridge/
           if-no-files-found: error
           retention-days: 14
           compression-level: 6
@@ -108,12 +108,12 @@ jobs:
       - name: Publish extraction summary
         shell: bash
         env:
-          PACKAGE_PATH: \${{ steps.select.outputs.package_path }}
-          PACKAGE_ID: \${{ steps.prepare.outputs.package_id }}
-          ARCHIVE_SHA256: \${{ steps.prepare.outputs.archive_sha256 }}
-          ARTIFACT_ID: \${{ steps.upload.outputs.artifact-id }}
-          ARTIFACT_URL: \${{ steps.upload.outputs.artifact-url }}
-          ARTIFACT_DIGEST: \${{ steps.upload.outputs.artifact-digest }}
+          PACKAGE_PATH: ${{ steps.select.outputs.package_path }}
+          PACKAGE_ID: ${{ steps.prepare.outputs.package_id }}
+          ARCHIVE_SHA256: ${{ steps.prepare.outputs.archive_sha256 }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
         run: |
           set -euo pipefail
           {
