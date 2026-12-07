@@ -69,6 +69,7 @@ jobs:
           printf 'package_path=%s\n' "$selected" >> "$GITHUB_OUTPUT"
           echo "Selected package: $selected"
 
+      # Regression coverage includes case-insensitive implicit directory collisions.
       - name: Run bridge security tests
         shell: bash
         run: |
