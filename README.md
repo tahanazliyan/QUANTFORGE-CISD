@@ -16,7 +16,7 @@
 - Seven capability-domain feature implementations, the full Workbench product, Arena ZIP importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow are non-order-submitting; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
 - Arena remains a ZIP-only producer. Owner-supplied extracted package copies may be mirrored only under `Arena/incoming/<MISSION-ID>/<PACKAGE-ID>/` as untrusted, non-executable transport records. The inbox is not a quarantine or acceptance boundary; Alice still performs independent integrity, manifest, allowlist, security and technical review. Sanitized, reviewed closeout metadata remains under `Arena/approved/`.
-- QF-WB-6 v1.0.4 remains the owner-approved build plan. WB1-M03 is accepted and integrated on the development branch; this does not promote to `main`. Stage 1 remains IN PROGRESS; no trading authorization is implied.
+- QF-WB-6 v1.0.5 remains the owner-approved build plan. WB1-M03 is accepted and integrated on the development branch; this does not promote to `main`. Stage 1 remains IN PROGRESS; no trading authorization is implied.
 ## Repository state
 
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD` (GitHub visibility: **PUBLIC**, live metadata verified 2026-12-08).

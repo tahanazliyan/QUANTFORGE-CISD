@@ -233,14 +233,14 @@
 | 0.1.2 | 2026-12-02 | ثبت وضعیت واقعی پذیرش WB1-M01 و باقی‌ماندن Stage 1 در حال اجرا؛ سند همچنان Draft و نیازمند بررسی مالک است. |
 
 
-## 9. WB1-M03 factual closeout — 2026-12-08 (does not activate this Roadmap)
+## 9. WB1-M03 factual closeout — 2026-12-08 (pre-integration acceptance checkpoint; see §10 for later integration state)
 
 - WB1-M03 Job Center & In-Memory Job Lifecycle: **OWNER ACCEPTED / MISSION CLOSED** by Taha's explicit decision `APPROVED — ACCEPT WB1-M03 MISSION`.
 - AC-016: **VERIFIED / PASS**. Windows 10 Build 19045 x64; Python 3.14.7; PySide6/Qt 6.12.0; pip check exit 0; full unittest suite 205/205 exit 0; real GUI exit 0; manual Run diagnostics click confirmed; Job State PASSED; Runtime Health HEALTHY.
 - R2-TESTFIX package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. Alice independently reviewed the FIX1 evidence bundle and both screenshot files.
 - The Mission is accepted, but the ten-path R2 payload is **NOT YET INTEGRATED** into `assistant/direct-development`. Integration, exact-SHA read-back and Repository Quality CI remain a separate pending engineering action. `main` is unchanged.
 - QF-WB-6 Stage 1 remains IN PROGRESS; WB1-M04 remains NOT STARTED; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
-- This note records facts only. Roadmap status remains **DRAFT / OWNER REVIEW REQUIRED** and no new Mission is activated.
+- This note records the Owner-acceptance facts at the pre-integration checkpoint; §10 records the subsequent successful payload integration. Roadmap status remains **DRAFT / OWNER REVIEW REQUIRED** and no new Mission is activated.
 
 | Version | Date | Change |
 |---|---|---|
