@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — Stage 1 / Mission 03
 
 - Document ID: QF-WB1-M03-001
-- Version: 1.0.1
-- Status: **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**
+- Version: 1.0.2
+- Status: **OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATION PENDING**
 - Parent program: QF-WB-6-001 v1.0.3 — OWNER APPROVED / ACTIVE
 - Previous Mission: WB1-M02 — ACCEPTED / INTEGRATED
 - Mission authority: Alice, CTO / Chief Architect
@@ -290,6 +290,7 @@ Arena MISSION_REPORT.md must include exact source/target SHA; summary and comple
 |---|---|---|
 | 1.0.0 | 2026-12-03 | Initial technical draft for a bounded Job Center, one in-process Runtime Diagnostics job, Qt worker ownership, single-run lifecycle, session-only history and 16 acceptance criteria. |
 | 1.0.1 | 2026-12-03 | Recorded explicit Project Owner approval and readiness for Arena dispatch; no technical requirement, file scope or acceptance criterion changed. |
+| 1.0.2 | 2026-12-08 | Recorded completion of all 16 ACs, independent AC-016 Windows evidence review and Taha's final Owner acceptance. Technical scope and allowlist are unchanged; canonical payload integration remains a separate pending action. |
 
 
 ## 15. Owner approval and dispatch authorization
@@ -303,3 +304,15 @@ Arena MISSION_REPORT.md must include exact source/target SHA; summary and comple
 - Arena must not write to Canonical, access GitHub credentials, self-review, approve or merge. Return one immutable ZIP under Arena Offline Exchange Protocol v1.2.0.
 - Alice retains independent review and technical acceptance authority; Taha retains final acceptance and reserved approvals.
 - This approval does not authorize M04, LOC-1/LOC-2, arbitrary process execution, persistence, network, MT5, broker, Demo or LIVE behavior.
+
+
+## 17. Final acceptance and closeout — 2026-12-08
+
+- Owner decision: `APPROVED — ACCEPT WB1-M03 MISSION`; Mission disposition: **OWNER ACCEPTED / MISSION CLOSED**.
+- R2 package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- R2 changed only `tests/workbench/test_ui_smoke.py` relative to R1-DOCFIX; the style-aware scrollbar assertion is the sole payload delta. No runtime source or dependency changed in R2.
+- AC-016: **VERIFIED / PASS**. Windows 10 x64 Build 19045; Python 3.14.7; PySide6/Qt 6.12.0; pip check exit 0; 205 tests, exit 0; real GUI exit 0; manual Run diagnostics click confirmed; Job State PASSED; Runtime Health HEALTHY.
+- Alice independently verified the bridge artifact, R2 source archive hash, all 51 package checksum records, report/log consistency, and both original screenshots. Screenshot hashes: EMPTY `d4ca8822cdb2aa094905e6a914ba7eb3329fcff154d1bec9e340d265f160c6f0`; PASSED `eb240b32fb120066970511eb82090723d55fc349c517643afad5e239753f87d7`.
+- Sanitized canonical closeout: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
+- **Integration is not claimed.** The ten-path R2 payload has not yet been promoted to `assistant/direct-development`; exact-scope integration, read-back and exact-SHA CI remain pending. No change to `main` is authorized or performed.
+- WB1-M04 remains NOT STARTED. Stage 1 remains IN PROGRESS; all seven capability domains remain NOT IMPLEMENTED. PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
