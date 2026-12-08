@@ -1,15 +1,15 @@
 # QUANTFORGE — نقشهٔ اجرایی بعدی و مسیر بلوغ محصول
 
 - Document ID: QF-NEXT-EXECUTION-ROADMAP-001
-- Version: 0.1.2
+- Version: 0.1.3
 - Status: DRAFT / OWNER REVIEW REQUIRED
 - Date: 2026-11-28
-- Last updated: 2026-12-02
+- Last updated: 2026-12-08
 - Project Owner: Taha
 - Technical Authority: Alice, CTO / Chief Architect
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md`
-- Upstream authorities: Product Master v0.4.0 (APPROVED BASELINE), Workbench Charter v1.1.1 (APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL ACCEPTED; FEATURE IMPLEMENTATIONS NOT IMPLEMENTED), System Architecture v0.4.0 (TECHNICAL ARCHITECTURE BASELINE; NOT IMPLEMENTED AS A COMPLETE SYSTEM), Company Operating Model v1.4.3 (APPROVED BASELINE), Decision Register v1.14.5 (ACTIVE), Development & Validation Governance §18 / QF-GOV-002, Arena Offline Exchange Protocol v1.1.0 (APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED)
+- Upstream authorities: Product Master v0.4.0 (APPROVED BASELINE), Workbench Charter v1.1.2 (APPROVED PRODUCT / TECHNICAL DIRECTION; WB1-M03 MISSION ACCEPTED; M03 PAYLOAD INTEGRATION PENDING; REMAINING CAPABILITY DOMAINS NOT IMPLEMENTED), System Architecture v0.4.0 (TECHNICAL ARCHITECTURE BASELINE; NOT IMPLEMENTED AS A COMPLETE SYSTEM), Company Operating Model v1.4.3 (APPROVED BASELINE), Decision Register v1.14.5 (ACTIVE), Development & Validation Governance §18 / QF-GOV-002, Arena Offline Exchange Protocol v1.1.0 (APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED)
 - Companion policy proposal: QF-REPO-002 v0.1.0 — Repository Hygiene Standard (DRAFT / OWNER APPROVAL REQUIRED)
 
 > **وضعیت:** این نقشه، پیشنهاد ترتیب اجرای کارهای بعدی است. تا زمان تأیید مالک، برنامهٔ اجرایی مصوب یا مجوز شروع هیچ مأموریت جدیدی محسوب نمی‌شود.
@@ -231,3 +231,17 @@
 - This factual update does not approve, activate or replace this Roadmap. Its status remains **DRAFT / OWNER REVIEW REQUIRED**; QF-WB-6 remains the separate owner-approved build plan.
 
 | 0.1.2 | 2026-12-02 | ثبت وضعیت واقعی پذیرش WB1-M01 و باقی‌ماندن Stage 1 در حال اجرا؛ سند همچنان Draft و نیازمند بررسی مالک است. |
+
+
+## 9. WB1-M03 factual closeout — 2026-12-08 (does not activate this Roadmap)
+
+- WB1-M03 Job Center & In-Memory Job Lifecycle: **OWNER ACCEPTED / MISSION CLOSED** by Taha's explicit decision `APPROVED — ACCEPT WB1-M03 MISSION`.
+- AC-016: **VERIFIED / PASS**. Windows 10 Build 19045 x64; Python 3.14.7; PySide6/Qt 6.12.0; pip check exit 0; full unittest suite 205/205 exit 0; real GUI exit 0; manual Run diagnostics click confirmed; Job State PASSED; Runtime Health HEALTHY.
+- R2-TESTFIX package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. Alice independently reviewed the FIX1 evidence bundle and both screenshot files.
+- The Mission is accepted, but the ten-path R2 payload is **NOT YET INTEGRATED** into `assistant/direct-development`. Integration, exact-SHA read-back and Repository Quality CI remain a separate pending engineering action. `main` is unchanged.
+- QF-WB-6 Stage 1 remains IN PROGRESS; WB1-M04 remains NOT STARTED; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- This note records facts only. Roadmap status remains **DRAFT / OWNER REVIEW REQUIRED** and no new Mission is activated.
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.3 | 2026-12-08 | Record factual WB1-M03 Owner acceptance and AC-016 verification; explicitly preserve pending payload integration and Draft / Owner Review status. |
