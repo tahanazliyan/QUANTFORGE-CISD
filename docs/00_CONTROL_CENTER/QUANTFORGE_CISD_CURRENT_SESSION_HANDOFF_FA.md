@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.72.0
+- Version: 1.73.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-03
+- Updated: 2026-12-08
 
-> Historical-state rule: Sections 1–74 are dated historical checkpoints, including WB1-M02 contract, acceptance and integration-record normalization. Section 75 records the initial WB1-M03 design proposal. Section 76 records explicit Owner approval and Arena dispatch authorization. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–77 are dated historical checkpoints, including WB1-M03 design, dispatch, R1/R1-DOCFIX review and the R2 evidence process. Section 78 is the latest WB1-M03 Owner acceptance and AC-016 closeout checkpoint. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -2530,3 +2530,42 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Current `assistant/direct-development` HEAD at this handoff update: `9509349693c5ecf5ee6ae1a9d44e84fd060339b1`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
 - Repository Quality CI on current HEAD: [Run #116](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47853699540), **COMPLETED / SUCCESS**.
 - Next action: collect genuine Owner-side Windows AC-016 evidence from the exact R1-DOCFIX PAYLOAD, without modifying the package files; then Alice reviews the evidence. Stage 1 remains IN PROGRESS.
+
+
+## 78. 2026-12-08 — WB1-M03 Owner acceptance, AC-016 verification and documentation synchronization
+
+### Owner decision and Mission status
+
+- Taha explicitly issued `APPROVED — ACCEPT WB1-M03 MISSION`. WB1-M03 is **OWNER ACCEPTED / MISSION CLOSED**.
+- Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md`, now v1.0.2; final acceptance is recorded in §17.
+- Parent plan: QF-WB-6-001 v1.0.4; Stage 1 remains IN PROGRESS.
+
+### Final package and Windows evidence
+
+- Package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- AC-016: **VERIFIED / PASS**. Windows 10 Build 19045 x64; Python 3.14.7; PySide6/Qt 6.12.0; pip check exit 0; 205/205 unittest tests exit 0; GUI exit 0; manual Run diagnostics click confirmed; Job State PASSED; Runtime Health HEALTHY.
+- Evidence bridge run: `47890436842`; artifact ID `16091613216`. Alice downloaded and independently inspected the bridge bundle, verified the nested source package SHA, 51/51 package sidecar records, report/log consistency, screenshot hashes and both original screenshots visually.
+- EMPTY screenshot SHA-256: `d4ca8822cdb2aa094905e6a914ba7eb3329fcff154d1bec9e340d265f160c6f0`.
+- PASSED screenshot SHA-256: `eb240b32fb120066970511eb82090723d55fc349c517643afad5e239753f87d7`.
+- Sanitized Owner acceptance record: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
+
+### Integration boundary and current repository facts
+
+- **Mission acceptance is not payload integration.** R2's seven CREATE and three MODIFY paths remain NOT YET INTEGRATED into `assistant/direct-development`. The current integration must be performed against the then-live HEAD, after checking the three MODIFY paths for intervening changes; the historical dispatch base must not be reset or substituted.
+- Exact-scope integration, independent read-back and exact-SHA Repository Quality CI remain pending. No source payload is claimed present until those checks pass.
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1 and #2 remain OPEN / UNMERGED.
+- Repository GitHub visibility is PUBLIC according to live repository metadata checked 2026-12-08. Branch API summaries report `protected=false`; effective Rulesets enforcement remains UNVERIFIED. Do not repeat the obsolete claim that the repository is private or that a private-repository plan restriction is the established cause.
+- QF-REPO-001 remains COMPLETE WITH OWNER-ACCEPTED LIMITATION; this is not a technical PASS for branch protection.
+
+### Workbench state and next action
+
+- WB1-M01 and WB1-M02: ACCEPTED / INTEGRATED.
+- WB1-M03: OWNER ACCEPTED / MISSION CLOSED; PAYLOAD INTEGRATION PENDING.
+- WB1-M04: NOT STARTED. Stage 1: IN PROGRESS. Seven capability domains: NOT IMPLEMENTED. PySide6 distribution/license review: OPEN.
+- MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Next engineering action: apply only the exact ten-path R2 allowlist to the live development branch, preserving all unrelated changes; verify resulting blobs and full tests/CI on exact SHA. No `main` merge or release without explicit Owner authorization.
+
+### Documentation synchronization
+
+- README, Mission Brief, Six-Stage Build Plan, Product Charter, Knowledge Index, File Catalog, Session Handoff Log and Draft Roadmap were updated to reflect the accepted Mission and the separate pending integration state.
+- This section supersedes older M03 status snapshots in sections 75–77; those remain immutable historical checkpoints.
