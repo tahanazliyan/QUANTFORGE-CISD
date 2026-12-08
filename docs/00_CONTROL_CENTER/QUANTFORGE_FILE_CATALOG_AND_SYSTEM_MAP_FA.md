@@ -1,12 +1,12 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.37.0
+- Version: 0.38.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-03
+- Last refreshed: 2026-12-08
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1369,3 +1369,14 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Exact ten-path allowlist, 16 ACs, thread lifetime, failure semantics and non-goals belong to the Mission Brief §§3–13.
 - Arena must return one immutable ZIP, with source and target-base SHA both equal to the exact live branch HEAD at dispatch. Alice reviews independently before integration.
 - M04 persistence/Event/Audit and LOC-1 process execution remain separate; no M03 execution or implementation is yet claimed.
+
+
+## 14.30 — WB1-M03 Job Center — Owner accepted / AC-016 verified — 2026-12-08
+
+- Canonical Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md`; Document ID `QF-WB1-M03-001`, v1.0.2; status **OWNER ACCEPTED / MISSION CLOSED**.
+- Sanitized closeout: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
+- Final package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- AC-016 Windows evidence: 205/205 tests PASS, pip check PASS, real GUI exit 0, manual Run confirmed, Job PASSED, Runtime Health HEALTHY. Alice independently checked the FIX1 bridge artifact and screenshot hashes.
+- Source/evidence artifact: bridge run `47890436842`, artifact ID `16091613216`; evidence report and images are preserved in the artifact, not copied as raw evidence into Canonical.
+- The ten-path M03 payload is **NOT YET INTEGRATED**. Its seven CREATE and three MODIFY paths remain an explicit pending engineering action; do not inventory those source files as present in the live repository until exact-SHA read-back confirms them.
+- Stage 1 remains IN PROGRESS; WB1-M04 NOT STARTED; seven capability domains NOT IMPLEMENTED; PySide6 distribution/license review OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
