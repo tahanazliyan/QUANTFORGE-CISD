@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.20.3
+- Version: 1.20.4
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-08
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest design-review baseline; must be re-read live before work): `5f89e836e881698945eae01a59b33fdc2d4933f8`
+- Snapshot SHA (latest Mission Brief documentation checkpoint; must be re-read live before work): `a896682c72c0bac23833116c5a9c92642cb69002`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §83 برای WB1-M04 Mission Brief و §82 برای آخرین Read-back/CI.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §84 برای آخرین Commit/CI و §83 برای WB1-M04 Mission Brief.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -64,12 +64,12 @@
 |---|---|
 | Repository visibility | PUBLIC |
 | Default / release branch | `main` |
-| آخرین `assistant/direct-development` HEAD در Snapshot پیش از این همگام‌سازی | `e4feb4b6306c4bec69b3a11b968da027cd2ecdbc` |
+| آخرین `assistant/direct-development` HEAD در Snapshot مستنداتی | `a896682c72c0bac23833116c5a9c92642cb69002` |
 | `main` HEAD | `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` |
-| آخرین Tree کامل بررسی‌شده | 241 entries؛ 203 blobs؛ 38 tree entries؛ 4,480,943 bytes؛ `truncated=false` |
+| آخرین Tree کامل بررسی‌شده | 242 entries؛ 204 blobs؛ 38 tree entries؛ 4,516,090 bytes؛ `truncated=false` |
 | Branch inventory | 3 branches |
 | PR #1 / #2 | OPEN / UNMERGED |
-| CI روی آخرین SHA | Push #163 SUCCESS؛ PR Check #164 SUCCESS |
+| CI روی آخرین SHA | Push #167 SUCCESS؛ PR Check #168 SUCCESS |
 
 ### Commitهای مهم M03
 
@@ -79,8 +79,8 @@
   - `4dc0448db3cc39f860ee2292d24966506343fa4d` — همگام‌سازی اصلی اسناد و closeout.
   - `331cc5e0a5be163d6c107ab7845ceb807067d3d2` — اصلاح نهایی README و Roadmap.
 - آخرین Repository Quality روی SHA فعلی:
-  - [Push Run #159 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48094684779)
-  - [PR Check #160 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48094702305)
+  - [Push Run #167 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48098196079)
+  - [PR Check #168 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48098211631)
 - CI Integration M03 روی SHA خود Integration نیز موفق بود:
   - [Push Run #155 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385)
   - [PR Check #156 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)

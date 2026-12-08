@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.78.0
+- Version: 1.79.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-08
 
@@ -2724,4 +2724,19 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Required Owner action: accept/reject exact Mission Brief v0.1.0. Suggested approval token: `APPROVED — ACCEPT WB1-M04 MISSION v0.1.0`.
 - After acceptance, Arena receives only sanitized scope-limited inputs and returns ZIP; Alice quarantines, validates, tests and independently reviews before direct integration under QF-GOV-002.
 - `main`, PR #1/#2, repository settings, permissions, Rulesets, Demo and LIVE remain unchanged and unauthorized.
+
+
+
+## 84. 2026-12-08 — Mission Brief draft commit and exact-SHA validation
+
+- The six-file documentation package that registered WB1-M04 Mission Brief v0.1.0 was committed directly to `assistant/direct-development` as `a896682c72c0bac23833116c5a9c92642cb69002`, parent `5f89e836e881698945eae01a59b33fdc2d4933f8`.
+- Exact changed paths: the new WB1-M04 Mission Brief, Six-Stage Build Plan, Company Operating Model, Knowledge Index, Current Session Handoff and root continuation prompt. No source code, tests, dependencies, database file, local environment or GitHub settings were changed.
+- Remote read-back confirmed all six files. The new Mission Brief is v0.1.0, DRAFT / OWNER REVIEW REQUIRED / NOT APPROVED / NOT DISPATCHED; the inspected artifact contains 22 AC rows, 20 CREATE paths and 6 MODIFY paths.
+- Exact-SHA Repository Quality Push Run #167: [48098196079 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48098196079).
+- Exact-SHA Repository Quality PR Check #168: [48098211631 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48098211631).
+- Both Actions runs report head SHA `a896682c72c0bac23833116c5a9c92642cb69002`. These are repository-quality checks; no Workbench runtime test or M04 AC has been executed.
+- Post-commit recursive Tree: 242 entries, 204 blobs, 38 tree entries, 4,516,090 blob bytes, `truncated=false`.
+- The development branch was read back at `a896682c72c0bac23833116c5a9c92642cb69002`; `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Repository visibility remains PUBLIC. The three known branch refs remain; PR #1 and PR #2 are OPEN / UNMERGED and target `main`. No PR or `main` change was made.
+- WB1-M04 execution remains **NOT STARTED**. No Arena dispatch, ZIP delivery, implementation, SQLite schema/migration execution, local database creation or Windows test was performed. Explicit Owner acceptance of the exact Mission Brief v0.1.0 is still required.
 
