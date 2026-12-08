@@ -23,8 +23,8 @@
 - Default branch: `main`; routine development/integration branch: `assistant/direct-development`.
 - WB1-M02 Package 002 baseline / implementation parent: `2856378bec75e5d40d20acf8ddac78c35f5be974`. Implementation commit: `6c930c4cae5273bb0504eb4644cc6bba8fdf0308`; first sanitized documentation commit: `b64f16d95f89db990e35f194b8036c37c5e6579d`. Both descend directly from the reviewed baseline on `assistant/direct-development`.
 - Previous README snapshots at `086cf3156f8b125b2ccc88efddf85cf34c1be889` and Runs #54–#55 are historical, not the current branch checkpoint.
-- `main` remains owner-controlled; its live HEAD was re-read after WB1-M02 integration as `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` and remained unchanged. PR #2 (`assistant/direct-development` → `main`) and PR #1 remain OPEN / UNMERGED at the latest pre-M02 documentation read. No PR was edited, approved or merged by the M02 contract update; re-read PRs and `main` before any future promotion.
-- Branch-protection/ruleset enforcement remains UNVERIFIED through the current GitHub integration.
+- Live repository state re-read 2026-12-08: `assistant/direct-development` is the routine development branch; `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #1 and #2 remain OPEN / UNMERGED. No PR was edited, approved or merged during the WB1-M03 closeout/documentation synchronization. Re-read PRs and `main` before any future promotion.
+- Branch API summaries report `protected=false`; effective Rulesets enforcement remains UNVERIFIED. Repository visibility is PUBLIC (verified 2026-12-08).
 
 ## Canonical documents
 
@@ -35,6 +35,7 @@
 | Workbench build program | [QF-WB-6 Six-Stage Build Plan](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md) — OWNER APPROVED; Stage 1 IN PROGRESS; WB1-M01 ACCEPTED |
 | First Workbench Mission | [WB1-M01 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md) — ACCEPTED; see execution closeout |
 | Second Workbench Mission | [WB1-M02 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md) — ACCEPTED / INTEGRATED; see Package 002 closeout |
+| Third Workbench Mission | [WB1-M03 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md) — OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; payload integration pending; see [M03 closeout](Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md) |
 | System architecture | [System Architecture](docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md) |
 | Company roles and authority | [Company Operating Model](docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) |
 | Decisions | [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |
