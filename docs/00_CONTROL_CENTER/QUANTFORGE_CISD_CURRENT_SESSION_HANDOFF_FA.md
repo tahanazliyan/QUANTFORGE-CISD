@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.80.0
+- Version: 1.81.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-08
 
@@ -2769,3 +2769,17 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - The Mission Brief's 22 ACs remain NOT EXECUTED. Successful repository-documentation CI, where applicable, must not be represented as M04 runtime acceptance.
 - Current next action: produce the exact-HEAD Arena dispatch artifacts and hand them to Taha for manual upload to Arena Workspace; then wait for the immutable ZIP to be attached for quarantine and independent Alice review.
 - Stage 1 remains IN PROGRESS; WB1-M05 and the Stage-1 exit gate remain separate. `main`, PR #1/#2, MT5 write access, Demo and LIVE remain unchanged and unauthorized.
+
+
+## 86. 2026-12-08 — Owner approval synchronization commit and exact-SHA CI
+
+- The Owner approval record and aligned control documents were committed directly to `assistant/direct-development` as `ab32d33ca618153f58252cb9c1c6ac6d0b116551`, parent `0961a02fced20dc37ec8d5a8e34f2beace72db90`.
+- Exact changed paths (5): `QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_OWNER_APPROVAL_FA.md` (CREATE), Workbench Six-Stage Build Plan, Company Operating Model, Knowledge Index and Current Session Handoff (MODIFY).
+- Remote read-back confirmed all five paths. Document versions: Owner Approval v1.0.0; Build Plan v1.0.8; Company Operating Model v1.4.6; Knowledge Index v4.17.0; Handoff v1.80.0.
+- Exact-SHA Repository Quality Push Run #171: [48100185272 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48100185272).
+- Exact-SHA Repository Quality PR Check #172: [48100198439 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48100198439).
+- Both workflow runs completed with conclusion `success` for head SHA `ab32d33ca618153f58252cb9c1c6ac6d0b116551`.
+- Recursive Tree after this commit: 243 entries, 205 blobs, 38 tree entries, 4,528,706 blob bytes, `truncated=false`.
+- The live `main` ref remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #1/#2 remain OPEN / UNMERGED and target `main`; no release, PR, branch-protection, Ruleset, permission or repository-setting operation was performed.
+- These are documentation and repository-quality checks only. No WB1-M04 runtime AC, Workbench test, SQLite migration, database creation, Windows GUI validation or source implementation was executed.
+- Final Arena Source SHA and target-base SHA must be pinned again after the next continuity synchronization. The resulting exact SHA is to be copied identically into the Arena instructions and JSON manifest; do not infer it from this historical snapshot.

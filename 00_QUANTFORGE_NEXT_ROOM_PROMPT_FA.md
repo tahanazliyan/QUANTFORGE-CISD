@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.20.4
+- Version: 1.20.5
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-08
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest Mission Brief documentation checkpoint; must be re-read live before work): `a896682c72c0bac23833116c5a9c92642cb69002`
+- Snapshot SHA (Owner approval documentation checkpoint; re-read live before work): `ab32d33ca618153f58252cb9c1c6ac6d0b116551`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §84 برای آخرین Commit/CI و §83 برای WB1-M04 Mission Brief.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §86 برای آخرین Commit/CI، §85 برای Owner approval و Mission Brief v0.1.0.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -64,12 +64,12 @@
 |---|---|
 | Repository visibility | PUBLIC |
 | Default / release branch | `main` |
-| آخرین `assistant/direct-development` HEAD در Snapshot مستنداتی | `a896682c72c0bac23833116c5a9c92642cb69002` |
+| `assistant/direct-development` HEAD در Snapshot ثبت پذیرش مالک | `ab32d33ca618153f58252cb9c1c6ac6d0b116551` |
 | `main` HEAD | `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` |
-| آخرین Tree کامل بررسی‌شده | 242 entries؛ 204 blobs؛ 38 tree entries؛ 4,516,090 bytes؛ `truncated=false` |
+| Tree کامل پس از ثبت پذیرش مالک | 243 entries؛ 205 blobs؛ 38 tree entries؛ 4,528,706 bytes؛ `truncated=false` |
 | Branch inventory | 3 branches |
 | PR #1 / #2 | OPEN / UNMERGED |
-| CI روی آخرین SHA | Push #167 SUCCESS؛ PR Check #168 SUCCESS |
+| CI روی Commit ثبت پذیرش مالک `ab32d33c…` | Push #171 SUCCESS؛ PR Check #172 SUCCESS |
 
 ### Commitهای مهم M03
 
@@ -79,8 +79,8 @@
   - `4dc0448db3cc39f860ee2292d24966506343fa4d` — همگام‌سازی اصلی اسناد و closeout.
   - `331cc5e0a5be163d6c107ab7845ceb807067d3d2` — اصلاح نهایی README و Roadmap.
 - آخرین Repository Quality روی SHA فعلی:
-  - [Push Run #167 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48098196079)
-  - [PR Check #168 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48098211631)
+  - [Push Run #171 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48100185272)
+  - [PR Check #172 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48100198439)
 - CI Integration M03 روی SHA خود Integration نیز موفق بود:
   - [Push Run #155 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385)
   - [PR Check #156 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)
@@ -102,12 +102,12 @@ Workbench یک **Local-first Modular Monolith** با Python Core و PySide6 Widg
 
 ### QF-WB-6 / Stage 1
 
-- QF-WB-6-001 v1.0.7: OWNER APPROVED / ACTIVE EXECUTION PLAN.
+- QF-WB-6-001 v1.0.8: OWNER APPROVED / ACTIVE EXECUTION PLAN.
 - Stage 1: **IN PROGRESS**؛ هیچ Stage Exit یا تکمیل Stage ادعا نشده است.
 - WB1-M01 Foundation Shell: ACCEPTED / INTEGRATED.
 - WB1-M02 Dashboard & System Status / Local Runtime Diagnostics: ACCEPTED / INTEGRATED.
 - WB1-M03 Job Center & In-Memory Job Lifecycle: **OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED**.
-- WB1-M04 SQLite، Settings و Event/Audit Log: Mission Brief v0.1.0 **DRAFT / OWNER REVIEW REQUIRED**؛ Execution **NOT STARTED**؛ Arena Dispatch یا implementation تا تأیید صریح Owner مجاز نیست.
+- WB1-M04 SQLite، Settings و Event/Audit Log: Mission Brief v0.1.0 **OWNER APPROVED**؛ مجوز آماده‌سازی و ZIP-only Arena production صادر شده است. اجرای واقعی upload/dispatch و دریافت ZIP هنوز ثبت نشده‌اند؛ implementation و integration **NOT STARTED** هستند.
 - هفت قابلیت دامنه‌ای Workbench هنوز NOT IMPLEMENTED هستند؛ Arena ZIP importer، quarantine intake و GUI package workflow نیز NOT IMPLEMENTED هستند.
 
 ## 7. مرجع و شواهد M03
@@ -156,16 +156,19 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 - ۲۳ فایل Python `.pyc` تولیدشده در اجرای تست، به Backup قابل‌بازگشت خارج از Repository منتقل شده و Hash/Size آن‌ها بررسی شده است؛ Backup را بی‌دلیل حذف یا Restore نکن.
 - مسیرهای محلی صرفاً snapshot گزارش‌شده‌اند؛ دستیار به filesystem محلی Owner دسترسی مستقیم ندارد. برای عملیات محلی، اسکریپت PowerShell با گزارش، حفظ Exit Code و Clipboard تحویل بده؛ PASS فقط پس از نتیجهٔ واقعی اعلام شود.
 
-## 10. اقدام پیشنهادی بعدی — بدون فعال‌سازی خودکار
+## 10. اقدام بعدی — اجرای مجاز گام Arena برای WB1-M04
 
-گام بعدی قابل بررسی، **تعریف و طراحی Mission مستقل WB1-M04** مطابق QF-WB-6 §12 است: SQLite، Settings و Event/Audit Log.
+Mission Brief v0.1.0 و دامنهٔ دقیق آن با عبارت صریح Owner پذیرفته شده است؛ برای پذیرش دوبارهٔ همان Mission سؤال نکن.
 
-اما:
-- WB1-M04 هنوز NOT STARTED است.
-- Scope و Mission Brief آن هنوز باید تدوین و از نظر وابستگی‌ها/مرزها بازبینی شود.
-- هیچ Arena dispatch، کدنویسی، تغییر Schema، SQLite migration، Event/Audit implementation یا Commit مربوط به M04 را پیش از تأیید صریح Taha آغاز نکن.
-- ابتدا Boot Sequence و وضعیت زنده را کامل کن؛ سپس بهترین پیشنهاد فنی محدود برای گام بعدی را به Owner ارائه بده.
-- هیچ سؤال تکراری دربارهٔ تصمیم‌ها یا داده‌هایی که در اسناد جاری ثبت شده‌اند نپرس. فقط در صورت وجود یک تصمیم واقعاً Owner-reserved یا ورودی ضروریِ مفقود سؤال کن.
+1. پس از این Snapshot، HEAD زندهٔ `assistant/direct-development` و نبودن 20 مسیر CREATE / وجود 6 مسیر MODIFY را دوباره بخوان و در فایل‌های Dispatch pin کن.
+2. بستهٔ ورودی Sanitized شامل Mission Brief تأییدشده، دستورالعمل Arena و Source Context محدود را به Taha تحویل بده. در این محیط، دسترسی مستقیم به Arena Workspace تأیید نشده است؛ بنابراین upload واقعی را ادعا نکن.
+3. Taha فایل‌های `.md` و `.json` آماده‌شده را در Arena Workspace بارگذاری می‌کند. Arena فقط ZIP تولید می‌کند؛ هیچ GitHub write/approve/merge یا Canonical access ندارد.
+4. پس از دریافت ZIP در گفتگو، آن را خارج از مخزن قرنطینه کن؛ manifest، base SHA، عملیات، مسیرها، تعداد entryها، اندازه‌ها و SHA-256ها را بررسی کن. هیچ script/binary خروجی Arena را اجرا نکن.
+5. سپس Alice diff، migration، transactionality، thread ownership، serializer، tests، security scan و Windows GUI evidence را مستقل بررسی می‌کند. Integration مستقیم روی `assistant/direct-development` تنها پس از قبولی همه Gateها انجام می‌شود.
+
+**مرزها:** تا پیش از ZIP معتبر و Review، هیچ Source implementation، SQLite/database creation، migration، test acceptance یا integration برای M04 انجام‌شده نیست. `main`، PR #1/#2، repo settings/permissions، MT5 write، Demo و LIVE خارج از این مجوزند.
+
+هیچ سؤال تکراری دربارهٔ Mission approval نپرس؛ تنها ورودی بعدی، فایل‌های Arena و ZIP بازگشتی آن است.
 
 ## 11. الگوی کار و گزارش‌دهی
 
