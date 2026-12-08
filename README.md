@@ -2,7 +2,7 @@
 
 **QUANTFORGE** is a local-first, evidence-driven quantitative research and controlled trading engineering platform. CISD is the initial strategy domain. The product is being organized around **QUANTFORGE Workbench**, the primary Windows desktop application.
 
-## Current canonical direction — 2026-12-03
+## Current canonical direction — 2026-12-08
 
 - Product: QUANTFORGE Workbench.
 - Architecture: Local-first Modular Monolith.
@@ -12,14 +12,14 @@
 - Package 003: 17 create-only payload files; package SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
 - Canonical integration: commit [`c54726a1f53b5c19239d40e734726d9dd59566ff`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/c54726a1f53b5c19239d40e734726d9dd59566ff) is pushed to `assistant/direct-development`; its exact parent is `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`. GitHub read-back matched the commit SHA. Repository Quality CI Run [#80](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47086011229) passed on this exact SHA; it is repository/documentation validation, not a Workbench runtime test.
 - QF-WB-6 Stage 1: **IN PROGRESS**. WB1-M02 Dashboard & System Status / Local Runtime Diagnostics is **ACCEPTED / INTEGRATED** via Package 002; see the sanitized closeout and Current Session Handoff §73.
-- WB1-M03 Job Center technical contract v1.0.1 is **OWNER APPROVED / READY FOR ARENA DISPATCH / EXECUTION NOT STARTED**. Approved first scope: one in-process Runtime Diagnostics job, one Qt worker and session-only history; no SQLite/Event/Audit or LOC-1 process execution.
+- WB1-M03 Job Center: **OWNER ACCEPTED / MISSION CLOSED**. AC-016 is **VERIFIED / PASS** from the Owner's Windows 10 x64 evidence and Alice's independent review. R2-TESTFIX archive SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. The accepted payload is **NOT YET INTEGRATED** into the canonical development branch; integration is a separate exact-scope engineering action. See `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
 - Seven capability-domain feature implementations, the full Workbench product, Arena ZIP importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow are non-order-submitting; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
 - Arena remains a ZIP-only producer. Owner-supplied extracted package copies may be mirrored only under `Arena/incoming/<MISSION-ID>/<PACKAGE-ID>/` as untrusted, non-executable transport records. The inbox is not a quarantine or acceptance boundary; Alice still performs independent integrity, manifest, allowlist, security and technical review. Sanitized, reviewed closeout metadata remains under `Arena/approved/`.
-- QF-WB-6 v1.0.3 remains the owner-approved build program; M03 is authorized for bounded Arena dispatch only. Stage 1 remains IN PROGRESS; no trading authorization is implied.
+- QF-WB-6 v1.0.3 remains the owner-approved build program. WB1-M03 is accepted but not yet integrated. Stage 1 remains IN PROGRESS; no trading authorization is implied.
 ## Repository state
 
-- Canonical repository: `tahanazliyan/QUANTFORGE-CISD` (Private).
+- Canonical repository: `tahanazliyan/QUANTFORGE-CISD` (GitHub visibility: **PUBLIC**, live metadata verified 2026-12-08).
 - Default branch: `main`; routine development/integration branch: `assistant/direct-development`.
 - WB1-M02 Package 002 baseline / implementation parent: `2856378bec75e5d40d20acf8ddac78c35f5be974`. Implementation commit: `6c930c4cae5273bb0504eb4644cc6bba8fdf0308`; first sanitized documentation commit: `b64f16d95f89db990e35f194b8036c37c5e6579d`. Both descend directly from the reviewed baseline on `assistant/direct-development`.
 - Previous README snapshots at `086cf3156f8b125b2ccc88efddf85cf34c1be889` and Runs #54–#55 are historical, not the current branch checkpoint.
@@ -93,11 +93,11 @@ Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_
 - Recursive Tree at tested package HEAD: 154 blobs, 20 directories, 174 entries, 3,219,607 bytes, `truncated=false`.
 - Branch refs: `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`; exactly three refs. PR #1 and #2 remain OPEN to `main`; PR #31 is CLOSED / MERGED by fast-forward.
 - `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
-- Latest exact-SHA repository-quality Push Run [#46127940146](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127940146) and existing PR #2 Run [#46127944462](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127944462) both completed SUCCESS.
+- Historical repository-quality runs above are superseded by live checks recorded in the latest Current Session Handoff. Always read current exact-SHA Actions before claiming CI status.
 - Source-checkpoint CI: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 11 JSON; 19 unit tests PASS. Push Run 46161917501 and existing PR #2 Run 46161922276 both SUCCESS on exact SHA 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67.
 - External URL audit classified 112 occurrences / 80 unique resources. Per-URL outcomes are recorded in QF_EXTERNAL_URL_AUDIT_RESULTS.json; inaccessible sources retain UNVERIFIED statuses.
-- Branch protection / Rulesets server-side enforcement remains UNVERIFIED; the Rulesets API returned 403 because GitHub requires Pro or public visibility for this private repository. No security setting was changed.
-- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Workbench and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Branch API summaries report `protected=false`; effective Rulesets / required enforcement remain **UNVERIFIED**. The repository is PUBLIC; the earlier explanation that a private-repository plan restriction caused the Rulesets read failure is obsolete and must not be repeated without fresh evidence. No security setting was changed.
+- QF-REPO-001 is **COMPLETE WITH OWNER-ACCEPTED LIMITATION**; this is not a technical PASS for effective branch protection, which remains UNVERIFIED. Workbench capability-domain implementations and Arena ZIP importer remain NOT IMPLEMENTED. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - This section supersedes the older e20d0b2... repository-quality snapshot above; earlier content remains historical evidence.
 
 ## Historical QF-REPO-001 second-pass status — 2026-11-28 (superseded by Owner disposition)
@@ -227,3 +227,12 @@ This checkpoint records the exact pre-closeout source state. The documentation-o
 - Windows 10 build 19045 / Python 3.14.7 / PySide6 6.12.0 / Qt 6.12.0; full suite 135/135; owner manually refreshed both pages in the real GUI and supplied two genuine screenshots.
 - All seven product capability domains remain NOT IMPLEMENTED; runtime health is not product or trading readiness. QF-WB-6 Stage 1 remains IN PROGRESS.
 - PySide6 distribution/license review remains an open release gate. main was not modified or promoted.
+
+
+## WB1-M03 owner closeout — 2026-12-08
+
+- Taha issued `APPROVED — ACCEPT WB1-M03 MISSION`; Mission status is **OWNER ACCEPTED / CLOSED**.
+- AC-016: **VERIFIED / PASS**; Windows 10 Build 19045 x64, Python 3.14.7, PySide6/Qt 6.12.0, pip check exit 0, 205/205 tests exit 0, GUI exit 0, manual Run click confirmed, Job PASSED, Runtime Health HEALTHY, both original screenshots independently hash-checked and visually reviewed.
+- R2 package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`, SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- Acceptance does not mean payload integration. Seven M03 CREATE paths and three MODIFY paths remain pending integration to `assistant/direct-development`; `main` remains unchanged.
+- Detailed sanitized record: [WB1-M03 Closeout](Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md).
