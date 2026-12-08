@@ -1,9 +1,9 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.5
+- Version: 1.14.6
 - Status: ACTIVE
-- Last updated: 2026-11-29
+- Last updated: 2026-12-08
 
 ## Canonical rule
 
@@ -89,6 +89,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.14.0 | 2026-11-28 | Select QUANTFORGE Workbench and Arena Workspace ZIP exchange; supersede personal-fork/cross-fork and local OpenHands runtime decisions; clarify SQLite operational state plus immutable filesystem artifacts. |
 | 1.14.4 | 2026-11-28 | Second-pass alignment: correct QF-ARENA-007 short title to ZIP quarantine/Alice direct integration; confirm QF-GOV-002 routine branch policy and QF-ARENA-008/QF-SEC-003 boundaries. 48 IDs unchanged. |
 | 1.14.5 | 2026-11-29 | Align QF-WB-001 with the approved seven-domain Workbench Charter and refresh the canonical Product Master version reference. No new decision ID or implementation status is inferred. |
+| 1.14.6 | 2026-12-08 | Record the Project Owner's explicit PUBLIC visibility disposition for `tahanazliyan/QUANTFORGE-CISD`; supersede QF-FIN-001's prior private-by-default clause only for this canonical repository. Other repositories and all sensitive-data prohibitions remain unchanged. |
 
 
 ## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint
@@ -106,7 +107,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 - Immediate engineering priority is canonical governance alignment followed by a separately scoped Workbench implementation mission. The former M-0003..M-0005 three-session program is superseded and does not define the current delivery plan.
 - Strategy semantics must be formally resolved and approved before executable strategy claims. CISD remains DRAFT / NOT APPROVED until then.
 - GitHub Pro, ChatGPT Pro and paid Arena capabilities are deferred. The Product Owner will reconsider them only after actual funds have been received from a withdrawal and the financial position permits the expense.
-- Keep repositories Private; do not make them public or bypass security/governance requirements to avoid subscription costs.
+- **Repository visibility disposition (2026-12-08):** The Project Owner explicitly reconfirmed and accepted `PUBLIC` visibility for the canonical repository `tahanazliyan/QUANTFORGE-CISD`. This is a repository-specific exception to the prior private-by-default direction; the prior direction remains for any other repository unless separately changed by the Owner. Treat all current and historical Git content in this canonical repository as publicly readable. This disposition does not relax the prohibition on secrets, credentials, broker/account data, raw private conversations or unrelated host details. Any future visibility change remains Owner-reserved.
 - No live trading, broker/account access, order execution or profitability claim is authorized by this decision.
 
 

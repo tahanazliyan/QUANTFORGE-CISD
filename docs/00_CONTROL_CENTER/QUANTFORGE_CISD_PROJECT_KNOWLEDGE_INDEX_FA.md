@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.14.0
+- Version: 4.15.0
 - Status: ACTIVE
 - Updated: 2026-12-08
 - Branch: `assistant/direct-development`
@@ -38,7 +38,7 @@
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
 | معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.4.0؛ System Architecture v0.4.0 TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM؛ جزئیات implementation status همچنان در Handoff و شواهد |
 | تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.4.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
-| دامنه و هفت حوزه عملیاتی Workbench | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | مرجع canonical capability domains و مرزهای محصول Workbench؛ v1.1.0 APPROVED PRODUCT / TECHNICAL DIRECTION؛ IMPLEMENTATION NOT STARTED |
+| دامنه و هفت حوزه عملیاتی Workbench | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | مرجع canonical capability domains و مرزهای محصول Workbench؛ v1.1.4 APPROVED PRODUCT / TECHNICAL DIRECTION؛ WB1-M03 ACCEPTED / INTEGRATED؛ remaining capability features NOT IMPLEMENTED |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
 | توسعه مستقیم، شاخه انتشار، PRهای استثنایی و اعتبارسنجی | `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md` | QF-GOV-002 برای توسعه روزمره؛ QF-GOV-001 فقط برای PR استثنایی مجازشده |
 | تعریف استراتژی و قواعد بازار | `docs/03_STRATEGY/` | هر قاعده در سند دامنه‌ای خودش؛ از تکرار در handoff پرهیز شود |
@@ -657,3 +657,16 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED; AC-016 VERIFIED / PASS. WB1-M04 NOT STARTED; Stage 1 IN PROGRESS.
 - `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; no release or promotion. Effective Rulesets enforcement remains UNVERIFIED under the Owner-accepted limitation.
 - Read the live HEAD and current Canonical documents again at the start of the successor room. The prompt snapshot never substitutes for live verification.
+
+
+## 29. Owner visibility disposition and current documentation baseline — 2026-12-08
+
+- The Project Owner explicitly reconfirmed `PUBLIC` visibility for the canonical repository `tahanazliyan/QUANTFORGE-CISD`. This applies only to this repository; the prior private-by-default direction remains for other repositories unless separately changed by the Owner.
+- Decision authority: QF-FIN-001, versioned in Decision Register v1.14.6. All commits and Git history in the canonical repository must be treated as publicly readable; the ban on secrets, credentials, broker/account data, raw private conversations and unrelated host details is unchanged.
+- Arena Offline Workspace & Artifact Exchange Protocol is now v1.2.1; its ZIP immutability, quarantine, validation and no-auto-execution rules are unchanged.
+- Company Operating Model is v1.4.4; QF-REPO-001 AC-010 remains OWNER-ACCEPTED WITH LIMITATION, not a technical PASS. Effective Branch Protection / Rulesets enforcement remains UNVERIFIED.
+- Workbench Six-Stage Build Plan is v1.0.6 and remains OWNER APPROVED / ACTIVE. Stage 1 is IN PROGRESS; WB1-M01/M02 accepted and integrated; WB1-M03 owner accepted, closed and integrated; WB1-M04 remains NOT STARTED.
+- The live baseline before this documentation update was `f0c568e5b76306877ad74b9371a1cdbe2dc8b5e4`. Repository visibility was PUBLIC; branch refs were the three known branches; PR #1 and #2 remained OPEN / UNMERGED targeting `main`; exact-HEAD Repository Quality Push #161 and PR Check #162 were SUCCESS. Recursive Tree: 241 entries, 203 blobs, 38 tree entries, 4,471,282 blob bytes, `truncated=false`.
+- No change to `main`, PRs, GitHub settings, permissions, Rulesets, Demo/LIVE authority or M04 execution is authorized by this documentation checkpoint.
+- Next technical action for consideration: prepare a bounded WB1-M04 Mission Brief for Owner review. Do not dispatch Arena or implement SQLite/schema/migrations/Event/Audit behavior before the separate explicit Owner approval.
+

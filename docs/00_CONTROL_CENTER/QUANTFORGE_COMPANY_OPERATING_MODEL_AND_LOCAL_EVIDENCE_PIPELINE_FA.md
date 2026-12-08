@@ -1,10 +1,10 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.3
+- Version: 1.4.4
 - Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
-- Last updated: 2026-11-29
+- Last updated: 2026-12-08
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
 - AI execution workforce: Arena
@@ -214,10 +214,10 @@ Arena Workspace may produce bounded implementation packages. Workbench performs 
 - Fail closed on dirty worktree, unknown source base, invalid archive, path traversal, duplicate/case-colliding paths, hash mismatch, unexpected file type, unapproved delete or incomplete evidence.
 - No GitHub write credential or approval/merge permission is provided to Arena.
 - Alice reviews technical content; Taha retains owner-reserved product, security, account and capital decisions.
-- Effective branch protection/rulesets are currently UNVERIFIED through the connected API; merge remains BLOCKED until verified.
+- Effective server-side branch protection/Rulesets enforcement remains **UNVERIFIED**. QF-REPO-001 AC-010 was explicitly dispositioned by the Project Owner on 2026-11-28 as **ACCEPTED WITH LIMITATION**; this is a risk acceptance, not a technical PASS or proof of enforcement. Routine integration on `assistant/direct-development` continues under QF-GOV-002 and exact-SHA repository-quality checks. PR #1/#2 and all promotion or merge to `main` remain subject to the Owner-controlled release boundary; this disposition does not authorize either PR or any `main` change.
 - No Live trading, order submission or capital exposure is authorized by this architecture.
 
-## 8. Acceptance and implementation status
+## 8. Historical acceptance and implementation status — 2026-11-29
 
 As of 2026-11-29:
 - Workbench product/technical direction: APPROVED / SPECIFIED in Workbench Charter v1.1.0 and System Architecture v0.4.0; seven capability domains are defined, while executable application workflows remain NOT IMPLEMENTED.
@@ -235,9 +235,22 @@ As of 2026-11-29:
 - QF-REPO-001: the repository-quality validator was extended to inspect raw HTML href/src and local Markdown anchors. Exact checkpoint `e20d0b2adb54833316b44fd24d565a8e2a08e910` passed CI: 96 Markdown files, 17 local targets, 0 missing paths, 0 invalid anchors, 10 JSON files and 15 tests. External URL reachability remains separate; AC-010 remains UNVERIFIED.
 - Local working-tree state and effective GitHub ruleset enforcement: UNVERIFIED.
 
-## 9. Immediate next action
+## 8.1 Current Workbench execution checkpoint — 2026-12-08
 
-Continue the remaining QF-REPO-001 acceptance audits and resolve or owner-disposition AC-010 without claiming unverified repository controls. Routine work proceeds directly on assistant/direct-development under QF-GOV-002; do not create an additional Git branch or PR for ordinary documentation or implementation packages. Only after the canonical documents are consistent should Taha and Alice define the first Workbench implementation mission. No Arena mission is started by this document update. M-0003..M-0005 remain historical/blocked under the superseded three-session GitHub-Agent model; no new session count or execution authorization is inferred.
+This factual checkpoint supersedes the 2026-11-29 implementation snapshot above where later evidence exists; it does not alter the approved product scope or activate a new Mission.
+
+- Workbench Charter: v1.1.4, APPROVED PRODUCT / TECHNICAL DIRECTION.
+- QF-WB-6-001: v1.0.5, OWNER APPROVED / ACTIVE; Stage 1 remains **IN PROGRESS**.
+- WB1-M01: ACCEPTED / INTEGRATED.
+- WB1-M02: ACCEPTED / INTEGRATED.
+- WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED by exact-scope commit `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`; AC-016 remains VERIFIED / PASS on the recorded Windows evidence.
+- WB1-M04 (SQLite, settings and Event/Audit Log): **NOT STARTED**. No implementation, migration or Arena dispatch is authorized by this status note.
+- The seven capability-domain feature sets, Arena ZIP importer, quarantine intake and Workbench package workflow remain **NOT IMPLEMENTED**.
+- PySide6 distribution/license review remains **OPEN**. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+## 9. Historical immediate next action — 2026-11-29 (superseded by current Workbench checkpoint)
+
+The paragraph below records the 2026-11-29 continuation proposal only. It is retained as historical context and is not the current next action. Current continuation is recorded in Current Session Handoff §81: consider preparing a bounded WB1-M04 Mission Brief for Owner review; WB1-M04 remains NOT STARTED and no implementation, schema/migration change or Arena dispatch may begin before the required explicit Owner approval.
 
 ## 10. Change control
 
@@ -291,3 +304,4 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.4.1 | 2026-11-28 | Align QF-GOV-002 cross-references with Development & Validation Governance §18, reconcile the post-governance Workbench/Arena delivery model, and record the extended repository-quality validator checkpoint. |
 | 1.4.2 | 2026-11-28 | Reconcile active Arena ZIP/Workbench/Python Core direction across roles and Local Operations; remove stale personal-fork/PR wording and duplicate metadata. |
 | 1.4.3 | 2026-11-29 | Align the company operating model with the seven-domain Workbench Charter; establish Product Intake & Warehouse as a first-class domain; clarify Python Core/PySide6 application/presentation and PowerShell 7 host-support boundaries. QF-GOV-002 is unchanged. |
+| 1.4.4 | 2026-12-08 | Reconcile QF-REPO-001 AC-010's Owner-accepted limitation with active QF-GOV-002 controls; record the current M01–M03 integration and M04 not-started status; clarify the historical next-action snapshot. No change to owner release authority or Workbench scope. |

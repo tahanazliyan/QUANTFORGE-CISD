@@ -1,7 +1,7 @@
 # QUANTFORGE Arena Offline Workspace & Artifact Exchange Protocol
 
 - Document ID: QF-ARENA-EXCHANGE-001
-- Version: 1.2.0
+- Version: 1.2.1
 - Status: OWNER-AUTHORIZED WORKFLOW / REPOSITORY INBOX AVAILABLE / AUTOMATED IMPORTER NOT IMPLEMENTED
 - Date: 2026-11-28
 - Canonical owner: Alice, CTO / Chief Architect
@@ -80,7 +80,7 @@ The owner reports Arena Workspace capacity of up to 10,000 files and 128.0 MB an
 
 ## 10. Lifecycle, repository mirror and versioning
 
-Each package is immutable after intake. Revisions receive a new package_id and manifest; never overwrite a prior package directory. Under the explicit Project Owner instruction dated 2026-12-03, the extracted package contents may be committed as a transport copy only under `Arena/incoming/<mission_id>/<package_id>/`. The repository is private, but Git history retains committed content; never upload secrets, credentials, personal/account data or unrelated host details. Rejected/unreviewed packages remain isolated in the incoming namespace and must never be copied into `Arena/approved/`, application source, tests, tools or runtime paths. Only sanitized, approved closeout records belong under `Arena/approved/`. Removal from the latest tree does not erase prior Git history.
+Each package is immutable after intake. Revisions receive a new package_id and manifest; never overwrite a prior package directory. Under the explicit Project Owner instruction dated 2026-12-03, the extracted package contents may be committed as a transport copy only under `Arena/incoming/<mission_id>/<package_id>/`. The canonical repository `tahanazliyan/QUANTFORGE-CISD` is `PUBLIC`, explicitly reconfirmed by the Project Owner on 2026-12-08 (see QF-FIN-001 in the Decision Register). Treat all committed content and Git history as publicly readable. This disposition applies only to this repository; it does not authorize uploading secrets, credentials, broker/account data, raw private conversations or unrelated host details. Rejected/unreviewed packages remain isolated in the incoming namespace and must never be copied into `Arena/approved/`, application source, tests, tools or runtime paths. Only sanitized, approved closeout records belong under `Arena/approved/`. Removal from the latest tree does not erase prior Git history.
 
 ## 11. Version history
 
@@ -89,3 +89,4 @@ Each package is immutable after intake. Revisions receive a new package_id and m
 | 1.0.0 | 2026-11-28 | Establish offline Arena Workspace ZIP exchange, Workbench quarantine/validation, isolated feature-branch staging, Alice review and controlled promotion. |
 | 1.1.0 | 2026-11-28 | Adopt QF-GOV-002 direct integration on assistant/direct-development; remove routine Git feature-branch and PR staging. |
 | 1.2.0 | 2026-12-03 | Project Owner authorizes an isolated repository-side transport mirror at `Arena/incoming/<mission_id>/<package_id>/`; all incoming content remains untrusted, non-executable and subject to external quarantine and Alice's independent review. |
+| 1.2.1 | 2026-12-08 | Record the Owner-confirmed PUBLIC visibility of the canonical repository and replace the superseded private-visibility statement; package immutability, quarantine, untrusted-input and promotion boundaries remain unchanged. |

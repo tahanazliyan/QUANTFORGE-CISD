@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.20.0
+- Version: 1.20.1
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-08
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (must be re-read live before work): `331cc5e0a5be163d6c107ab7845ceb807067d3d2`
+- Snapshot SHA (pre-sync baseline; must be re-read live before work): `f0c568e5b76306877ad74b9371a1cdbe2dc8b5e4`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §80 برای آخرین بستهٔ انتقال و §79 برای Integration M03.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §81 برای آخرین تصمیم/همگام‌سازی و §79 برای Integration M03.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -48,7 +48,7 @@
 
 ## 4. Governance و قواعد Git
 
-- مخزن Canonical: `tahanazliyan/QUANTFORGE-CISD`؛ آخرین metadata زنده در 2026-12-08 آن را **PUBLIC** نشان می‌داد. این وضعیت را هنگام Boot دوباره بررسی کن.
+- مخزن Canonical: `tahanazliyan/QUANTFORGE-CISD`؛ مالک پروژه در 2026-12-08 وضعیت **PUBLIC** همین مخزن Canonical را صریحاً تأیید کرد؛ این تصمیم در QF-FIN-001 نسخه‌دار ثبت شده و فقط به همین مخزن محدود است. وضعیت زنده را هنگام Boot دوباره بررسی کن.
 - توسعهٔ عادی فقط روی `assistant/direct-development` و طبق QF-GOV-002 انجام می‌شود.
 - Branch مخصوص Task و PR عادی ایجاد نکن. تغییرات عادی را با Commit منسجم مستقیم روی شاخهٔ توسعه ثبت کن.
 - `main` شاخهٔ Release و تحت کنترل Owner است. بدون دستور صریح Taha آن را تغییر نده، Merge نکن، Release نکن و روی آن Push نکن.
@@ -64,12 +64,12 @@
 |---|---|
 | Repository visibility | PUBLIC |
 | Default / release branch | `main` |
-| آخرین `assistant/direct-development` HEAD | `331cc5e0a5be163d6c107ab7845ceb807067d3d2` |
+| آخرین `assistant/direct-development` HEAD در Snapshot پیش از این همگام‌سازی | `f0c568e5b76306877ad74b9371a1cdbe2dc8b5e4` |
 | `main` HEAD | `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` |
-| آخرین Tree کامل بررسی‌شده | 241 entries؛ 203 blobs؛ 38 tree entries؛ 4,462,967 bytes؛ `truncated=false` |
+| آخرین Tree کامل بررسی‌شده | 241 entries؛ 203 blobs؛ 38 tree entries؛ 4,471,282 bytes؛ `truncated=false` |
 | Branch inventory | 3 branches |
 | PR #1 / #2 | OPEN / UNMERGED |
-| CI روی آخرین SHA | Push #159 SUCCESS؛ PR Check #160 SUCCESS |
+| CI روی آخرین SHA | Push #161 SUCCESS؛ PR Check #162 SUCCESS |
 
 ### Commitهای مهم M03
 
@@ -79,8 +79,8 @@
   - `4dc0448db3cc39f860ee2292d24966506343fa4d` — همگام‌سازی اصلی اسناد و closeout.
   - `331cc5e0a5be163d6c107ab7845ceb807067d3d2` — اصلاح نهایی README و Roadmap.
 - آخرین Repository Quality روی SHA فعلی:
-  - [Push Run #159 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48071478643)
-  - [PR Check #160 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48071493116)
+  - [Push Run #159 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48074085977)
+  - [PR Check #160 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48074101612)
 - CI Integration M03 روی SHA خود Integration نیز موفق بود:
   - [Push Run #155 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385)
   - [PR Check #156 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)
@@ -102,7 +102,7 @@ Workbench یک **Local-first Modular Monolith** با Python Core و PySide6 Widg
 
 ### QF-WB-6 / Stage 1
 
-- QF-WB-6-001 v1.0.5: OWNER APPROVED / ACTIVE EXECUTION PLAN.
+- QF-WB-6-001 v1.0.6: OWNER APPROVED / ACTIVE EXECUTION PLAN.
 - Stage 1: **IN PROGRESS**؛ هیچ Stage Exit یا تکمیل Stage ادعا نشده است.
 - WB1-M01 Foundation Shell: ACCEPTED / INTEGRATED.
 - WB1-M02 Dashboard & System Status / Local Runtime Diagnostics: ACCEPTED / INTEGRATED.

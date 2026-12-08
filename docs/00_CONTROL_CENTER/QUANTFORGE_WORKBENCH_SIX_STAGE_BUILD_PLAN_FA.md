@@ -1,7 +1,7 @@
 # QUANTFORGE Workbench — نقشهٔ ساخت شش‌مرحله‌ای
 
 - Document ID: QF-WB-6-001
-- Version: 1.0.5
+- Version: 1.0.6
 - Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED / INTEGRATED; WB1-M03 OWNER ACCEPTED / CLOSED / PAYLOAD INTEGRATED
 - Approval authority: Taha, Project Owner
 - Approval date: 2026-11-30
@@ -26,10 +26,10 @@
 این سند برنامهٔ اجرایی ساخت Workbench را مالک است؛ اما جایگزین یا اصلاح‌کنندهٔ خاموش اسناد زیر نیست:
 
 - Product Master v0.4.0 — مرجع دامنه و هدف کلی محصول.
-- Workbench Product Charter v1.1.0 — مرجع هویت Workbench و هفت Capability Domain.
+- Workbench Product Charter v1.1.4 — مرجع هویت Workbench و هفت Capability Domain.
 - System Architecture v0.4.0 — مرجع معماری فنی، مرز ماژول‌ها، داده و امنیت.
-- Company Operating Model v1.4.3 — مرجع نقش‌ها، اختیارات و مدل همکاری.
-- Arena Offline Workspace & Artifact Exchange Protocol v1.1.0 — مرجع ساختار ZIP، قرنطینه، اعتبارسنجی و تبادل.
+- Company Operating Model v1.4.4 — مرجع نقش‌ها، اختیارات و مدل همکاری.
+- Arena Offline Workspace & Artifact Exchange Protocol v1.2.1 — مرجع ساختار ZIP، قرنطینه، اعتبارسنجی و تبادل.
 - Development & Validation Governance §18 / QF-GOV-002 — مرجع اجباری تحویل عادی روی شاخهٔ توسعه.
 - Decision Register — مرجع شناسه و وضعیت تصمیم‌ها.
 
@@ -270,6 +270,7 @@ P8 و P9 (Demo/LIVE) بیرون از این برنامه و وابسته به Ow
 | 1.0.3 | 2026-12-03 | مالک قرارداد فنی WB1-M03 v1.0.0 را تأیید کرد؛ Mission Brief به v1.0.1 با تغییر وضعیت صرفاً metadata ارتقا یافت و برای Arena ZIP-only Dispatch مجاز شد؛ اجرا هنوز آغاز نشده است. |
 | 1.0.4 | 2026-12-08 | WB1-M03 با تصمیم نهایی Owner پذیرفته شد؛ AC-016 شواهد Windows را با PASS گذراند؛ وضعیت Mission به ACCEPTED / CLOSED تغییر کرد. در آن checkpoint، Payload هنوز در شاخه توسعه یکپارچه نشده بود. |
 | 1.0.5 | 2026-12-08 | یکپارچه‌سازی دقیق ده مسیر R2 در assistant/direct-development با Commit eaa70e7 تأیید شد؛ Remote read-back و CI دقیق همان SHA موفق‌اند؛ Stage 1 همچنان IN PROGRESS است. |
+| 1.0.6 | 2026-12-08 | Cross-reference versions aligned with Workbench Product Charter v1.1.4, Company Operating Model v1.4.4 and Arena Exchange Protocol v1.2.1. WB1-M04 remains NOT STARTED; no new Mission authorization is created. |
 
 ## 12. Current execution status — 2026-12-08
 

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.75.0
+- Version: 1.76.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-08
 
@@ -2634,3 +2634,44 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Boot order: AI Start Here → Knowledge Index → Current Session Handoff → live GitHub state → canonical Product/Governance/Workbench docs.
 - گام بعدی پیشنهادی: طراحی Mission Brief محدود WB1-M04 بر اساس QF-WB-6 §12؛ M04 هنوز مجوز اجرا یا Arena dispatch ندارد و به Owner Approval جداگانه نیاز خواهد داشت.
 - این §80، مرجع بستهٔ انتقال فعلی است و از اتاق جدید می‌خواهد SHAها و وضعیت زنده را قبل از هر write دوباره بررسی کند.
+
+
+## 81. 2026-12-08 — Owner-confirmed PUBLIC repository visibility and documentation synchronization
+
+### Owner decision and repository visibility
+
+- Taha explicitly confirmed that the canonical repository `tahanazliyan/QUANTFORGE-CISD` may remain **PUBLIC** and authorized a versioned correction to QF-FIN-001.
+- This decision is limited to this canonical repository. The previous private-by-default direction remains applicable to any other repository unless separately changed by the Owner.
+- Decision Register: v1.14.6; QF-FIN-001 now records the explicit PUBLIC disposition and the unchanged ban on secrets, credentials, broker/account data, raw private conversations and unrelated host details.
+- Arena Offline Workspace & Artifact Exchange Protocol: v1.2.1; §10 no longer describes the canonical repository as private. ZIP immutability, external quarantine, untrusted package handling, Alice review and no-auto-execution remain unchanged.
+
+### Live GitHub baseline before this documentation commit
+
+- Repository metadata: `visibility=public`; default branch `main`.
+- `assistant/direct-development` HEAD: `f0c568e5b76306877ad74b9371a1cdbe2dc8b5e4`; `main`: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Branch inventory: `assistant/direct-development`, `main`, `arena/mission-1-foundation`; branch API reports `protected=false` for all three.
+- Recursive Tree at the development HEAD: 241 entries, 203 blobs, 38 tree entries, 4,471,282 blob bytes, `truncated=false`.
+- Repository Quality Push Run #161: [48074085977 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48074085977); PR Check #162: [48074101612 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48074101612). Both head SHAs exactly match `f0c568e5b76306877ad74b9371a1cdbe2dc8b5e4`.
+- PR #1 and #2 remain OPEN / UNMERGED, each targeting `main`. At this pre-update read, PR #1 head was `bd3de8d379b81a5872c2315ef863c2641a031dd1`; PR #2 head matched the development HEAD. No PR was modified.
+- GitHub Rulesets list was empty in the connected read; branch-protection detail returned HTTP 403. Effective server-side enforcement remains **UNVERIFIED**. QF-REPO-001 AC-010 remains **OWNER-ACCEPTED WITH LIMITATION**, not a technical PASS.
+
+### Canonical synchronization completed in this checkpoint
+
+- Decision Register v1.14.6 — QF-FIN-001 corrected for this repository only.
+- Arena Offline Exchange Protocol v1.2.1 — stale private-visibility wording corrected.
+- Company Operating Model v1.4.4 — QF-REPO-001 compensating-control wording clarified; M03 integration and current M04 status recorded; old 2026-11-29 next-action text marked historical.
+- Workbench Six-Stage Build Plan v1.0.6 — current upstream document versions aligned.
+- Knowledge Index v4.15.0 — current Charter / Arena versions and latest Owner visibility disposition indexed.
+- Root continuation prompt v1.20.1 — snapshot baseline, Tree size, CI runs and latest Handoff section updated.
+- This Handoff v1.76.0 records the current checkpoint. The post-commit development HEAD must be taken from the live ref/read-back; this section intentionally records the pre-update source SHA rather than attempting a self-referential commit SHA.
+
+### Workbench status and next action
+
+- WB1-M01 / M02: ACCEPTED / INTEGRATED.
+- WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED; AC-016 VERIFIED / PASS.
+- QF-WB-6 v1.0.6: OWNER APPROVED / ACTIVE; Stage 1 remains **IN PROGRESS**.
+- WB1-M04: **NOT STARTED**. No implementation, schema change, SQLite migration, Event/Audit implementation or Arena dispatch is included in this documentation work.
+- Seven capability-domain feature sets and Arena ZIP importer / quarantine GUI remain NOT IMPLEMENTED. PySide6 distribution/license review remains OPEN.
+- MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED. `main` remains owner-controlled; no release was performed.
+- Next bounded technical step for consideration: prepare a WB1-M04 Mission Brief for Owner review. Separate explicit Owner approval remains required before Arena dispatch or implementation.
+
