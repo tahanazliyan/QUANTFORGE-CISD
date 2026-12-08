@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.79.0
+- Version: 1.80.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-08
 
@@ -2740,3 +2740,32 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Repository visibility remains PUBLIC. The three known branch refs remain; PR #1 and PR #2 are OPEN / UNMERGED and target `main`. No PR or `main` change was made.
 - WB1-M04 execution remains **NOT STARTED**. No Arena dispatch, ZIP delivery, implementation, SQLite schema/migration execution, local database creation or Windows test was performed. Explicit Owner acceptance of the exact Mission Brief v0.1.0 is still required.
 
+
+
+
+## 85. 2026-12-08 — Owner acceptance of WB1-M04 Mission v0.1.0
+
+### Owner decision and exact approved artifact
+
+- Taha submitted the exact approval statement: **`APPROVED — ACCEPT WB1-M04 MISSION v0.1.0`**.
+- This accepts Mission Brief `QF-WB1-M04-001`, version `0.1.0`, as written; the approved artifact is `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md`, remote blob SHA `3a8445a6fde958d41a9ad2906f8b550b69392edb`.
+- The acceptance covers the exact scope, policy, 22 Acceptance Criteria and 26-path allowlist (20 CREATE + 6 MODIFY). No technical scope change has been made to the approved Brief.
+- Versioned approval record: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_OWNER_APPROVAL_FA.md`, Document ID `QF-WB1-M04-AUTH-001`, v1.0.0.
+
+### Pre-dispatch repository verification
+
+- Live repository visibility: PUBLIC; default branch: `main`.
+- Immediately before this approval-record synchronization, the live `assistant/direct-development` HEAD was `0961a02fced20dc37ec8d5a8e34f2beace72db90`; its commit tree was `217826949f3bfdd9c52e52a9b8bf98675c9743e0`.
+- Recursive Tree: 242 entries, 204 blobs, 38 tree entries, `truncated=false`.
+- All 20 approved CREATE paths were absent; all 6 approved MODIFY paths existed. The two commits between the original design-review source `5f89e836e881698945eae01a59b33fdc2d4933f8` and the pre-authorization HEAD changed only documentation; no Workbench source or tests changed in that interval.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #1 and PR #2 remain OPEN / UNMERGED and target `main`. No PR, branch, repository setting, permission or Ruleset was modified.
+
+### Authorization and execution boundary
+
+- Owner authorization now permits Alice to perform the final live source/path pin and prepare/supply sanitized inputs for ZIP-only Arena production under the approved Mission Brief and Arena Exchange Protocol.
+- The final source SHA must be read again after this documentation synchronization and placed identically in the dispatch instructions and manifest. Do not use a historical SHA as the final pin.
+- Arena upload/dispatch and ZIP receipt are not yet evidenced in this session. No Arena package has been received, extracted or executed.
+- No source implementation, test modification, SQLite schema/migration execution, local database creation, Windows runtime validation, direct integration or release has been performed for M04.
+- The Mission Brief's 22 ACs remain NOT EXECUTED. Successful repository-documentation CI, where applicable, must not be represented as M04 runtime acceptance.
+- Current next action: produce the exact-HEAD Arena dispatch artifacts and hand them to Taha for manual upload to Arena Workspace; then wait for the immutable ZIP to be attached for quarantine and independent Alice review.
+- Stage 1 remains IN PROGRESS; WB1-M05 and the Stage-1 exit gate remain separate. `main`, PR #1/#2, MT5 write access, Demo and LIVE remain unchanged and unauthorized.

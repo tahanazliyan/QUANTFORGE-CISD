@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.16.0
+- Version: 4.17.0
 - Status: ACTIVE
 - Updated: 2026-12-08
 - Branch: `assistant/direct-development`
@@ -684,3 +684,12 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - No implementation, database schema/migration execution, Arena dispatch, ZIP production, application test, local environment change or `main` change was performed in preparing this Mission Brief.
 - Next action: Owner reviews and explicitly accepts or rejects the exact v0.1.0 scope. Suggested approval token: `APPROVED — ACCEPT WB1-M04 MISSION v0.1.0`. After approval, Alice will pin a fresh source SHA and prepare ZIP-only Arena dispatch; no automatic approval or dispatch is inferred.
 
+
+
+## 31. WB1-M04 Owner acceptance and ZIP-only dispatch authorization — 2026-12-08
+
+- Owner approval record: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_OWNER_APPROVAL_FA.md`, Document ID `QF-WB1-M04-AUTH-001`, v1.0.0.
+- Taha explicitly accepted the exact `QF-WB1-M04-001` Mission Brief v0.1.0 with the statement: `APPROVED — ACCEPT WB1-M04 MISSION v0.1.0`. The approved Mission Brief artifact is identified by blob SHA `3a8445a6fde958d41a9ad2906f8b550b69392edb`; its 22 ACs and exact 26-path allowlist are unchanged.
+- The live pre-authorization source checkpoint was `0961a02fced20dc37ec8d5a8e34f2beace72db90`; recursive Tree had 242 entries and `truncated=false`. All 20 CREATE paths were absent and all 6 MODIFY paths were present. The diff from the earlier design-review source `5f89e836e881698945eae01a59b33fdc2d4933f8` contains only documentation paths and no Workbench code/test changes.
+- Authorization: Alice may perform a final live HEAD/path recheck and prepare the approved sanitized Arena ZIP-only work order. Actual Arena upload/dispatch, Arena ZIP receipt, payload execution, code integration and local database/migration execution must each be evidenced separately.
+- No changes to `main`, PR #1/#2, repository visibility/settings/permissions, branch rulesets, broker/MT5/Demo/LIVE authority or Stage-1 completion are implied. Stage 1 remains IN PROGRESS; all seven Capability Domains remain NOT IMPLEMENTED.

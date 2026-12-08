@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — نقشهٔ ساخت شش‌مرحله‌ای
 
 - Document ID: QF-WB-6-001
-- Version: 1.0.7
-- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED / INTEGRATED; WB1-M03 OWNER ACCEPTED / CLOSED / PAYLOAD INTEGRATED; WB1-M04 BRIEF DRAFT / OWNER REVIEW REQUIRED / EXECUTION NOT STARTED
+- Version: 1.0.8
+- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED / INTEGRATED; WB1-M03 OWNER ACCEPTED / CLOSED / PAYLOAD INTEGRATED; WB1-M04 OWNER APPROVED / MISSION v0.1.0 ACCEPTED / ARENA ZIP-ONLY DISPATCH AUTHORIZED AFTER FINAL SOURCE PIN / IMPLEMENTATION NOT STARTED
 - Approval authority: Taha, Project Owner
 - Approval date: 2026-11-30
 - Technical owner: Alice, CTO / Chief Architect
@@ -190,7 +190,7 @@ Roadmap موجود `QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md` همچنان سند
 | WB1-M01 | Bootstrap، Main Window و Navigation | اولین پنجرهٔ واقعی، Sidebar و صفحات هفت حوزه |
 | WB1-M02 | Dashboard و System Status | نمایش صادقانهٔ وضعیت واقعی اجزای برنامه |
 | WB1-M03 | Job Center | مشاهدهٔ Jobهای واقعی و چرخهٔ وضعیت آن‌ها |
-| WB1-M04 | SQLite، تنظیمات و Event/Audit Log | [Mission Brief v0.1.0 — DRAFT / OWNER REVIEW REQUIRED](QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md)؛ ذخیره/بازیابی Metadata و ثبت رویداد |
+| WB1-M04 | SQLite، تنظیمات و Event/Audit Log | [Mission Brief v0.1.0 — OWNER APPROVED](QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md)؛ Scope/AC/Allowlist ثابت؛ آماده‌سازی Dispatch ZIP-only پس از Pin نهایی |
 | WB1-M05 | Regression، UX، Windows packaging و Stage-1 acceptance | نسخهٔ قابل اجرای تثبیت‌شده و بستهٔ پذیرش |
 
 **قاعدهٔ مرحلهٔ اول:** هر Mission باید برنامه را قابل اجرا نگه دارد. M01 تنها پوسته و Navigation اولیه را می‌سازد؛ M03 و M04 مجاز نیستند قبل از Missionهای وابسته، عملکرد Job یا Persistence را به‌صورت نمایشی جا بزنند.
@@ -272,6 +272,7 @@ P8 و P9 (Demo/LIVE) بیرون از این برنامه و وابسته به Ow
 | 1.0.5 | 2026-12-08 | یکپارچه‌سازی دقیق ده مسیر R2 در assistant/direct-development با Commit eaa70e7 تأیید شد؛ Remote read-back و CI دقیق همان SHA موفق‌اند؛ Stage 1 همچنان IN PROGRESS است. |
 | 1.0.6 | 2026-12-08 | Cross-reference versions aligned with Workbench Product Charter v1.1.4, Company Operating Model v1.4.4 and Arena Exchange Protocol v1.2.1. WB1-M04 remains NOT STARTED; no new Mission authorization is created. |
 | 1.0.7 | 2026-12-08 | Register WB1-M04 Mission Brief v0.1.0 as DRAFT / OWNER REVIEW REQUIRED; record the 22 proposed ACs and exact 26-path allowlist. Stage 1 remains IN PROGRESS; no Arena dispatch or implementation is authorized. |
+| 1.0.8 | 2026-12-08 | Taha explicitly accepted the exact WB1-M04 Mission Brief v0.1.0. Record Owner approval and authorize sanitized ZIP-only Arena dispatch after a final live source pin; implementation/integration, database creation and Stage-1 closure remain pending. |
 
 ## 12. Current execution status — 2026-12-08
 
@@ -279,6 +280,6 @@ P8 و P9 (Demo/LIVE) بیرون از این برنامه و وابسته به Ow
 - WB1-M01 — Foundation Shell: **ACCEPTED**.
 - WB1-M02 — Dashboard & System Status / Local Runtime Diagnostics: **ACCEPTED / INTEGRATED**; 13/13 Mission acceptance criteria passed. See the M02 Mission Brief §14 and sanitized Package 002 closeout.
 - WB1-M03 — Job Center: **OWNER ACCEPTED / MISSION CLOSED / INTEGRATED**. All 16 ACs are accepted; AC-016 is **VERIFIED / PASS** on the Owner's Windows 10 x64 evidence, independently reviewed by Alice. R2-TESTFIX archive SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. Exact ten-path integration commit: [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53) on `assistant/direct-development`; GitHub read-back and exact-SHA Repository Quality push run #155 and PR check both SUCCESS.
-- WB1-M04 — SQLite, settings and Event/Audit Log: Mission Brief v0.1.0 **DRAFT / OWNER REVIEW REQUIRED**; execution remains **NOT STARTED**. No Arena dispatch, schema/migration change or implementation is authorized before explicit Owner approval of the exact Brief.
+- WB1-M04 — SQLite, settings and Event/Audit Log: Mission Brief v0.1.0 **OWNER APPROVED / MISSION ACCEPTED** by Taha on 2026-12-08. Alice is authorized to pin the fresh live source SHA and prepare/supply a sanitized ZIP-only Arena work order. Actual Arena submission and payload delivery are not yet verified; implementation, integration and SQLite/database execution remain **NOT STARTED**.
 - Arena ZIP importer, quarantine intake, manifest/hash/path validation, safe extraction and controlled staging remain **NOT IMPLEMENTED**.
 - The accepted Mission is closed and its ten-path payload is integrated under QF-GOV-002 on `assistant/direct-development`; exact-scope verification, read-back and exact-SHA CI are complete. This factual update does not change the approved six-stage sequence, complete Stage 1, start M04, or authorize any MT5/Demo/LIVE operation.
