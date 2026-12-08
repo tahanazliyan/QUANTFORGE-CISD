@@ -1,9 +1,9 @@
 # QUANTFORGE Workbench — Product Charter
 
 - Document ID: QF-WORKBENCH-CHARTER-001
-- Version: 1.1.1
-- Status: APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL IMPLEMENTED / ACCEPTED; REMAINING CAPABILITIES NOT IMPLEMENTED
-- Date: 2026-12-02
+- Version: 1.1.2
+- Status: APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL ACCEPTED; WB1-M03 MISSION ACCEPTED / PAYLOAD INTEGRATION PENDING; REMAINING CAPABILITY DOMAINS NOT IMPLEMENTED
+- Date: 2026-12-08
 - Product Owner and final authority: Taha
 - Technical owner: Alice, CTO / Chief Architect
 - Canonical repository: tahanazliyan/QUANTFORGE-CISD
@@ -132,3 +132,14 @@ WB1-M01 delivered and accepted the bounded Foundation Shell only: application en
 | Version | Date | Change |
 |---|---|---|
 | 1.1.1 | 2026-12-02 | Record acceptance of the bounded WB1-M01 Foundation Shell; preserve NOT IMPLEMENTED status for capability features and the Arena importer; keep PySide6 distribution/license review open. |
+
+
+## 10. WB1-M03 Mission acceptance update — 2026-12-08
+
+WB1-M03 Job Center & In-Memory Job Lifecycle has been **OWNER ACCEPTED / MISSION CLOSED** by Taha. All 16 Mission acceptance criteria are accepted; AC-016 is **VERIFIED / PASS** based on the exact R2-TESTFIX package and genuine Windows 10 x64 GUI evidence. The Windows run used Python 3.14.7, PySide6/Qt 6.12.0, passed pip check, passed 205/205 tests, exited the GUI with code 0, and recorded Job State PASSED separately from Runtime Health HEALTHY. Alice independently verified the evidence bundle and both screenshot files.
+
+This Mission acceptance is not a claim that the M03 payload is already integrated. Its seven CREATE and three MODIFY paths remain pending controlled integration on `assistant/direct-development`. The seven Workbench capability-domain feature sets remain NOT IMPLEMENTED; Stage 1 remains IN PROGRESS; PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.2 | 2026-12-08 | Record Owner acceptance of WB1-M03 and AC-016 verification; explicitly distinguish Mission acceptance from pending canonical payload integration. |
