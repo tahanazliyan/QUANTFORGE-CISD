@@ -1,9 +1,9 @@
 # QUANTFORGE Workbench — Stage 1 / Mission 03
 
 - Document ID: QF-WB1-M03-001
-- Version: 1.0.2
-- Status: **OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATION PENDING**
-- Parent program: QF-WB-6-001 v1.0.3 — OWNER APPROVED / ACTIVE
+- Version: 1.0.3
+- Status: **OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATED**
+- Parent program: QF-WB-6-001 v1.0.5 — OWNER APPROVED / ACTIVE
 - Previous Mission: WB1-M02 — ACCEPTED / INTEGRATED
 - Mission authority: Alice, CTO / Chief Architect
 - Product Owner and final authority: Taha
@@ -15,7 +15,7 @@
 - UI baseline: PySide6 6.12.0 / Qt Widgets
 - Design baseline at draft registration: 1eed50e36228d561f6408e2181e4885197efbef0
 
-> **Current disposition (2026-12-08): OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATION PENDING.** The technical scope below is the approved Mission contract. Dispatch and execution instructions in earlier sections are retained as historical process records; §17 is the authoritative final acceptance record. No `main` release or trading authorization is implied.
+> **Current disposition (2026-12-08): OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATED.** The technical scope below is the approved Mission contract. Dispatch and execution instructions in earlier sections are retained as historical process records; §17 is the authoritative final acceptance record. No `main` release or trading authorization is implied.
 
 ---
 
@@ -290,7 +290,8 @@ Arena MISSION_REPORT.md must include exact source/target SHA; summary and comple
 |---|---|---|
 | 1.0.0 | 2026-12-03 | Initial technical draft for a bounded Job Center, one in-process Runtime Diagnostics job, Qt worker ownership, single-run lifecycle, session-only history and 16 acceptance criteria. |
 | 1.0.1 | 2026-12-03 | Recorded explicit Project Owner approval and readiness for Arena dispatch; no technical requirement, file scope or acceptance criterion changed. |
-| 1.0.2 | 2026-12-08 | Recorded completion of all 16 ACs, independent AC-016 Windows evidence review and Taha's final Owner acceptance. Technical scope and allowlist are unchanged; canonical payload integration remains a separate pending action. |
+| 1.0.2 | 2026-12-08 | Recorded completion of all 16 ACs, independent AC-016 Windows evidence review and Taha's final Owner acceptance. At that acceptance checkpoint, canonical payload integration remained pending; superseded by v1.0.3. |
+| 1.0.3 | 2026-12-08 | Recorded successful exact ten-path integration on assistant/direct-development, remote read-back and exact-SHA Repository Quality CI success. Technical scope, allowlist and 16 ACs are unchanged. |
 
 
 ## 15. Historical owner approval and dispatch authorization — 2026-12-03 (superseded by §17)
@@ -315,5 +316,18 @@ Arena MISSION_REPORT.md must include exact source/target SHA; summary and comple
 - AC-016: **VERIFIED / PASS**. Windows 10 x64 Build 19045; Python 3.14.7; PySide6/Qt 6.12.0; pip check exit 0; 205 tests, exit 0; real GUI exit 0; manual Run diagnostics click confirmed; Job State PASSED; Runtime Health HEALTHY.
 - Alice independently verified the bridge artifact, R2 source archive hash, all 51 package checksum records, report/log consistency, and both original screenshots. Screenshot hashes: EMPTY `d4ca8822cdb2aa094905e6a914ba7eb3329fcff154d1bec9e340d265f160c6f0`; PASSED `eb240b32fb120066970511eb82090723d55fc349c517643afad5e239753f87d7`.
 - Sanitized canonical closeout: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
-- **Integration is not claimed.** The ten-path R2 payload has not yet been promoted to `assistant/direct-development`; exact-scope integration, read-back and exact-SHA CI remain pending. No change to `main` is authorized or performed.
+- At the time of this Owner acceptance checkpoint, the ten-path R2 payload had not yet been integrated. The subsequent controlled integration, remote read-back and exact-SHA CI outcome are recorded in §18. No change to `main` is authorized or performed.
 - WB1-M04 remains NOT STARTED. Stage 1 remains IN PROGRESS; all seven capability domains remain NOT IMPLEMENTED. PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+## 18. Canonical payload integration and exact-SHA CI — 2026-12-08
+
+- Integration disposition: **INTEGRATED / VERIFIED** on canonical development branch `assistant/direct-development`.
+- Accepted source package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- Integration commit: [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53); parent `b128c913896d5c98ed1468e54ecc52a1cf170280`.
+- Commit inventory: exactly the ten paths in §7 — seven CREATE and three MODIFY; no other path. The ten staged/committed Git blobs were independently checked against the R2 payload. Sixteen unchanged baseline payload records were verified before application.
+- Windows pre-commit verification: Python 3.14.7 x64, PySide6 6.12.0, Qt 6.12.0; `pip check` exit 0; full unittest suite 205/205, exit 0.
+- Push exit code 0; live GitHub development branch read-back matched `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`.
+- Repository Quality Push Run #155: [48069369385 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385); PR Check [48069382760 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760); both run head SHAs exactly match the integration commit.
+- The 14 pre-existing M02 Arena inbox files remained intact and SHA-256 matched; 23 generated Python bytecode files were moved to reversible external backup and hash/size verified. Neither group entered the M03 commit.
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; no release or merge to `main` was performed or authorized.
+- Mission acceptance and Stage completion remain distinct: WB1-M03 is OWNER ACCEPTED / CLOSED / INTEGRATED; QF-WB-6 Stage 1 remains IN PROGRESS; WB1-M04 remains NOT STARTED. Seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

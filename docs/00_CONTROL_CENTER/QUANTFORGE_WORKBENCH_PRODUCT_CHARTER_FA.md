@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — Product Charter
 
 - Document ID: QF-WORKBENCH-CHARTER-001
-- Version: 1.1.2
-- Status: APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL ACCEPTED; WB1-M03 MISSION ACCEPTED / PAYLOAD INTEGRATION PENDING; REMAINING CAPABILITY DOMAINS NOT IMPLEMENTED
+- Version: 1.1.3
+- Status: APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL ACCEPTED; WB1-M03 MISSION ACCEPTED / PAYLOAD INTEGRATED; REMAINING CAPABILITY DOMAINS NOT IMPLEMENTED
 - Date: 2026-12-08
 - Product Owner and final authority: Taha
 - Technical owner: Alice, CTO / Chief Architect
@@ -143,3 +143,13 @@ This Mission acceptance is not a claim that the M03 payload is already integrate
 | Version | Date | Change |
 |---|---|---|
 | 1.1.2 | 2026-12-08 | Record Owner acceptance of WB1-M03 and AC-016 verification; explicitly distinguish Mission acceptance from pending canonical payload integration. |
+
+## 11. WB1-M03 canonical integration update — 2026-12-08
+
+WB1-M03 Job Center & In-Memory Job Lifecycle remains **OWNER ACCEPTED / MISSION CLOSED** and is now **INTEGRATED** into the canonical development branch `assistant/direct-development` by exact-scope commit [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53). The commit contains exactly the ten approved Mission paths (seven CREATE and three MODIFY), with no dependency or out-of-scope change. The accepted R2 package SHA-256 is `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. The Owner's Windows test suite passed 205/205 before commit, and GitHub Repository Quality push run #155 plus its PR check both succeeded on the exact commit SHA.
+
+This integration does not complete QF-WB-6 Stage 1. WB1-M04 remains NOT STARTED; the seven capability-domain feature sets and Arena importer remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. `main` remains unchanged; no release or trading authorization is implied. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.3 | 2026-12-08 | Record exact-scope WB1-M03 payload integration and exact-SHA Repository Quality CI success; retain Stage 1 and capability-domain limitations. |

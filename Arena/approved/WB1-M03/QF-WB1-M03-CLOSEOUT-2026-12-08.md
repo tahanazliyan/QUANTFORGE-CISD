@@ -2,15 +2,16 @@
 
 - Record ID: QF-WB1-M03-CLOSEOUT-2026-12-08
 - Mission: WB1-M03 — Job Center & In-Memory Job Lifecycle
-- Mission Brief: QF-WB1-M03-001 v1.0.1
-- Parent: QF-WB-6-001 v1.0.3 — OWNER APPROVED / ACTIVE
+- Mission Brief: QF-WB1-M03-001 v1.0.3
+- Parent: QF-WB-6-001 v1.0.5 — OWNER APPROVED / ACTIVE
 - Decision authority: Taha, Project Owner
 - Technical review: Alice, CTO / Chief Architect
 - Decision date: 2026-12-08
 - Status: **OWNER ACCEPTED / MISSION CLOSED**
-- Implementation status: **NOT INTEGRATED — payload promotion remains a separate controlled engineering action**
+- Implementation status: **INTEGRATED / VERIFIED on assistant/direct-development; main unchanged**
 - Development branch at record creation: `assistant/direct-development`
-- Development HEAD at record creation: `35d2ac8d896d66e166a89de46d253083e43e71f7`
+- Development HEAD at original acceptance-record creation: `35d2ac8d896d66e166a89de46d253083e43e71f7`
+- M03 integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (parent `b128c913896d5c98ed1468e54ecc52a1cf170280`)
 - `main`: unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`
 
 ## 1. Owner decision
@@ -65,9 +66,16 @@ Independent checks:
 
 ## 5. Integration and release boundary
 
-This acceptance record does not claim that R2 payload files are already integrated into the canonical development branch. At the time of this record, the seven CREATE paths are absent from the live branch; the three MODIFY paths remain at their pre-M03 versions. A separate exact-scope integration action is required on `assistant/direct-development`, followed by read-back and exact-SHA Repository Quality CI.
+At the time the Owner acceptance record was first created, the seven CREATE paths were absent and the three MODIFY paths remained at their pre-M03 versions. The subsequent controlled integration is now complete:
 
-No change to `main` is authorized or performed. PR #1 and PR #2 remain OPEN / UNMERGED. No Demo or LIVE trading authorization is created.
+- R2 package SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- Exact-scope integration commit: [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53) on `assistant/direct-development`; exactly seven CREATE and three MODIFY paths.
+- Windows full unittest before commit: 205/205, exit 0; persistent Python 3.14.7 x64 / PySide6 6.12.0 / Qt 6.12.0; pip check exit 0.
+- Push exit 0 and live branch read-back matched the integration commit.
+- Repository Quality Push Run #155 [SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385) and PR check [SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760); both correspond to the exact integration SHA.
+- The 14 pre-existing M02 Arena inbox files were preserved with all SHA-256 values matching; 23 generated .pyc files were moved to reversible backup outside the repository and hash/size verified.
+
+`main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. No merge/release to `main` is authorized or performed. PR #1/#2 state was not re-queried as part of this integration check; do not infer a change to them. No Demo or LIVE trading authorization is created.
 
 ## 6. Continuing constraints and next engineering action
 
@@ -76,12 +84,12 @@ No change to `main` is authorized or performed. PR #1 and PR #2 remain OPEN / UN
 - Seven capability domains remain NOT IMPLEMENTED.
 - PySide6 distribution/license review remains OPEN.
 - MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
-- Next engineering action: independently apply the exact 10-path R2 allowlist to the current live `assistant/direct-development` HEAD (not the historical dispatch base), preserve all unrelated commits, verify the three MODIFY files have no conflicting intervening edits, run exact-SHA CI, and record integration separately. Do not merge to `main` without explicit Owner release approval.
+- M03 integration is complete; no further M03 payload promotion is pending. Any future Mission (including WB1-M04) requires its own Owner-approved scope and dispatch. Do not merge to `main` without explicit Owner release approval.
 
 ## 7. Provenance
 
-- Current Session Handoff: §78.
+- Current Session Handoff: §79.
 - Six-Stage Build Plan: §12.
-- Knowledge Index: §26.
-- File Catalog: §14.30.
+- Knowledge Index: §27.
+- File Catalog: §14.31.
 - This record is a sanitized canonical closeout; raw local machine paths and unrelated personal data are intentionally excluded.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.12.0
+- Version: 4.13.0
 - Status: ACTIVE
 - Updated: 2026-12-08
 - Branch: `assistant/direct-development`
@@ -634,3 +634,15 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Closeout record: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
 - **Mission acceptance is not integration.** The ten-path payload is NOT YET INTEGRATED into `assistant/direct-development`; exact-scope integration, read-back and exact-SHA CI remain pending. `main` is unchanged.
 - WB1-M04 remains NOT STARTED; Stage 1 remains IN PROGRESS; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+## 27. WB1-M03 — exact-scope integration verified — 2026-12-08
+
+- Canonical Mission Brief: `QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md`, Document ID `QF-WB1-M03-001`, v1.0.3; status **OWNER ACCEPTED / MISSION CLOSED; PAYLOAD INTEGRATED**.
+- Owner decision remains `APPROVED — ACCEPT WB1-M03 MISSION`; AC-016 remains **VERIFIED / PASS** on the exact R2-TESTFIX package.
+- Integrated package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- Canonical integration commit: [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53) on `assistant/direct-development`; parent `b128c913896d5c98ed1468e54ecc52a1cf170280`; exactly 10 allowlisted paths (7 CREATE + 3 MODIFY).
+- Windows pre-commit verification: Python 3.14.7 x64, PySide6/Qt 6.12.0, pip check exit 0, 205/205 tests exit 0. Remote push/read-back exact SHA verified.
+- Exact-SHA Repository Quality CI: Push Run #155 **SUCCESS** ([https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385)); PR check **SUCCESS** ([https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)).
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; no release or promotion is implied.
+- WB1-M04 remains NOT STARTED; Stage 1 remains IN PROGRESS; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- This §27 supersedes §26 only for the current integration state; §26 remains the accurate Owner-acceptance checkpoint before integration.

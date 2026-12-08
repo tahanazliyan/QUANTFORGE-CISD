@@ -1,8 +1,8 @@
 # QUANTFORGE Workbench — نقشهٔ ساخت شش‌مرحله‌ای
 
 - Document ID: QF-WB-6-001
-- Version: 1.0.4
-- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED / INTEGRATED; WB1-M03 OWNER ACCEPTED / CLOSED; M03 PAYLOAD INTEGRATION PENDING
+- Version: 1.0.5
+- Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; STAGE 1 IN PROGRESS; WB1-M01 AND WB1-M02 ACCEPTED / INTEGRATED; WB1-M03 OWNER ACCEPTED / CLOSED / PAYLOAD INTEGRATED
 - Approval authority: Taha, Project Owner
 - Approval date: 2026-11-30
 - Technical owner: Alice, CTO / Chief Architect
@@ -268,14 +268,15 @@ P8 و P9 (Demo/LIVE) بیرون از این برنامه و وابسته به Ow
 | 1.0.1 | 2026-12-02 | WB1-M01 Foundation Shell پذیرفته شد؛ Stage 1 همچنان IN PROGRESS است؛ WB1-M02 فقط برنامه‌ریزی شده و شروع نشده است. |
 | 1.0.2 | 2026-12-03 | WB1-M02 با 13/13 معیار پذیرش ACCEPTED / INTEGRATED شد؛ M03 فقط به‌صورت پیش‌نویس فنی برای Owner Review آماده شد و هنوز Dispatch/Execution نشده است. |
 | 1.0.3 | 2026-12-03 | مالک قرارداد فنی WB1-M03 v1.0.0 را تأیید کرد؛ Mission Brief به v1.0.1 با تغییر وضعیت صرفاً metadata ارتقا یافت و برای Arena ZIP-only Dispatch مجاز شد؛ اجرا هنوز آغاز نشده است. |
-| 1.0.4 | 2026-12-08 | WB1-M03 با تصمیم نهایی Owner پذیرفته شد؛ AC-016 شواهد Windows را با PASS گذراند؛ وضعیت Mission به ACCEPTED / CLOSED تغییر کرد. Payload هنوز در شاخه توسعه یکپارچه نشده و Stage 1 همچنان IN PROGRESS است. |
+| 1.0.4 | 2026-12-08 | WB1-M03 با تصمیم نهایی Owner پذیرفته شد؛ AC-016 شواهد Windows را با PASS گذراند؛ وضعیت Mission به ACCEPTED / CLOSED تغییر کرد. در آن checkpoint، Payload هنوز در شاخه توسعه یکپارچه نشده بود. |
+| 1.0.5 | 2026-12-08 | یکپارچه‌سازی دقیق ده مسیر R2 در assistant/direct-development با Commit eaa70e7 تأیید شد؛ Remote read-back و CI دقیق همان SHA موفق‌اند؛ Stage 1 همچنان IN PROGRESS است. |
 
 ## 12. Current execution status — 2026-12-08
 
 - Stage 1: **IN PROGRESS**; no Stage exit gate or stage completion is claimed.
 - WB1-M01 — Foundation Shell: **ACCEPTED**.
 - WB1-M02 — Dashboard & System Status / Local Runtime Diagnostics: **ACCEPTED / INTEGRATED**; 13/13 Mission acceptance criteria passed. See the M02 Mission Brief §14 and sanitized Package 002 closeout.
-- WB1-M03 — Job Center: **OWNER ACCEPTED / MISSION CLOSED**. All 16 ACs are accepted; AC-016 is **VERIFIED / PASS** on the Owner's Windows 10 x64 evidence, independently reviewed by Alice. R2-TESTFIX archive SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. **Payload integration is still pending**; no code integration is implied by Mission acceptance. See the sanitized closeout under `Arena/approved/WB1-M03/`.
+- WB1-M03 — Job Center: **OWNER ACCEPTED / MISSION CLOSED / INTEGRATED**. All 16 ACs are accepted; AC-016 is **VERIFIED / PASS** on the Owner's Windows 10 x64 evidence, independently reviewed by Alice. R2-TESTFIX archive SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. Exact ten-path integration commit: [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53) on `assistant/direct-development`; GitHub read-back and exact-SHA Repository Quality push run #155 and PR check both SUCCESS.
 - WB1-M04 — SQLite, settings and Event/Audit Log: **NOT STARTED**; it remains a separate later Mission and is not included in M03.
 - Arena ZIP importer, quarantine intake, manifest/hash/path validation, safe extraction and controlled staging remain **NOT IMPLEMENTED**.
-- The accepted Mission is closed, but its ten-path payload must still be integrated under QF-GOV-002 on `assistant/direct-development`, with exact-scope verification and exact-SHA CI. This factual update does not change the approved six-stage sequence, complete Stage 1, start M04, or authorize any MT5/Demo/LIVE operation.
+- The accepted Mission is closed and its ten-path payload is integrated under QF-GOV-002 on `assistant/direct-development`; exact-scope verification, read-back and exact-SHA CI are complete. This factual update does not change the approved six-stage sequence, complete Stage 1, start M04, or authorize any MT5/Demo/LIVE operation.

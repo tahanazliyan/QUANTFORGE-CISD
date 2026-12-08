@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.22.0
+- Version: 1.23.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -339,3 +339,12 @@
 - Sanitized closeout: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
 - Mission acceptance and source integration are separate. The exact ten-path payload is NOT YET INTEGRATED; integration/read-back/exact-SHA CI remain pending. `main` unchanged.
 - Canonical references: Mission Brief §17, QF-WB-6 §12, Current Session Handoff §78, Knowledge Index §26, File Catalog §14.30. Stage 1 remains IN PROGRESS; M04 NOT STARTED.
+
+## 2026-12-08 — WB1-M03 exact-scope payload integration and CI verification
+
+- The accepted R2-TESTFIX package (`49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`) was integrated on `assistant/direct-development` in commit [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53); exact ten-path scope: seven CREATE and three MODIFY.
+- Windows validation on the persistent Python 3.14.7 / PySide6 6.12.0 / Qt 6.12.0 environment passed `pip check` and 205/205 tests before commit.
+- Push exit 0 and GitHub read-back matched the exact commit SHA. Repository Quality push run #155 and PR check both completed SUCCESS on this SHA ([push](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385); [PR check](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)).
+- The 14 pre-existing M02 incoming files remain untracked and hash-identical; 23 generated .pyc files were moved to a reversible external backup with hashes verified. Nothing from M02 was staged or committed.
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. M03 is now **OWNER ACCEPTED / INTEGRATED**; Stage 1 remains IN PROGRESS and M04 NOT STARTED.
+- Canonical references: Mission Brief §18, QF-WB-6 §12, Current Session Handoff §79, Knowledge Index §27, File Catalog §14.31, M03 closeout §8.

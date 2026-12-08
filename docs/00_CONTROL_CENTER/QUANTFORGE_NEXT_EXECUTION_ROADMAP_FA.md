@@ -1,7 +1,7 @@
 # QUANTFORGE — نقشهٔ اجرایی بعدی و مسیر بلوغ محصول
 
 - Document ID: QF-NEXT-EXECUTION-ROADMAP-001
-- Version: 0.1.3
+- Version: 0.1.4
 - Status: DRAFT / OWNER REVIEW REQUIRED
 - Date: 2026-11-28
 - Last updated: 2026-12-08
@@ -9,7 +9,7 @@
 - Technical Authority: Alice, CTO / Chief Architect
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Canonical path: `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md`
-- Upstream authorities: Product Master v0.4.0 (APPROVED BASELINE), Workbench Charter v1.1.2 (APPROVED PRODUCT / TECHNICAL DIRECTION; WB1-M03 MISSION ACCEPTED; M03 PAYLOAD INTEGRATION PENDING; REMAINING CAPABILITY DOMAINS NOT IMPLEMENTED), System Architecture v0.4.0 (TECHNICAL ARCHITECTURE BASELINE; NOT IMPLEMENTED AS A COMPLETE SYSTEM), Company Operating Model v1.4.3 (APPROVED BASELINE), Decision Register v1.14.5 (ACTIVE), Development & Validation Governance §18 / QF-GOV-002, Arena Offline Exchange Protocol v1.1.0 (APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED)
+- Upstream authorities: Product Master v0.4.0 (APPROVED BASELINE), Workbench Charter v1.1.3 (APPROVED PRODUCT / TECHNICAL DIRECTION; WB1-M03 MISSION ACCEPTED AND PAYLOAD INTEGRATED; REMAINING CAPABILITY DOMAINS NOT IMPLEMENTED), System Architecture v0.4.0 (TECHNICAL ARCHITECTURE BASELINE; NOT IMPLEMENTED AS A COMPLETE SYSTEM), Company Operating Model v1.4.3 (APPROVED BASELINE), Decision Register v1.14.5 (ACTIVE), Development & Validation Governance §18 / QF-GOV-002, Arena Offline Exchange Protocol v1.1.0 (APPROVED WORKFLOW / IMPLEMENTATION NOT STARTED)
 - Companion policy proposal: QF-REPO-002 v0.1.0 — Repository Hygiene Standard (DRAFT / OWNER APPROVAL REQUIRED)
 
 > **وضعیت:** این نقشه، پیشنهاد ترتیب اجرای کارهای بعدی است. تا زمان تأیید مالک، برنامهٔ اجرایی مصوب یا مجوز شروع هیچ مأموریت جدیدی محسوب نمی‌شود.
@@ -245,3 +245,17 @@
 | Version | Date | Change |
 |---|---|---|
 | 0.1.3 | 2026-12-08 | Record factual WB1-M03 Owner acceptance and AC-016 verification; explicitly preserve pending payload integration and Draft / Owner Review status. |
+
+## 10. WB1-M03 integration checkpoint — 2026-12-08 (factual update only; does not activate this Roadmap)
+
+- WB1-M03 Job Center & In-Memory Job Lifecycle: **OWNER ACCEPTED / MISSION CLOSED**; AC-016 **VERIFIED / PASS**.
+- The exact ten-path R2-TESTFIX payload is integrated on `assistant/direct-development` in commit [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53); parent `b128c913896d5c98ed1468e54ecc52a1cf170280`; exactly 7 CREATE + 3 MODIFY paths.
+- Package SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. The Windows full suite passed 205/205 before commit; runtime was Python 3.14.7 x64 / PySide6 6.12.0 / Qt 6.12.0.
+- GitHub push/read-back matched the exact integration SHA. Repository Quality push run #155 and PR check both completed SUCCESS ([push](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385); [PR check](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)).
+- `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. No release, merge to `main`, M04 activation or trading authorization is implied.
+- Stage 1 remains IN PROGRESS; WB1-M04 remains NOT STARTED; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Roadmap remains **DRAFT / OWNER REVIEW REQUIRED**. This factual update does not approve or activate the Roadmap or authorize a new Mission.
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.4 | 2026-12-08 | Record exact-scope WB1-M03 integration, remote read-back and exact-SHA Repository Quality CI success; keep the Roadmap Draft and preserve all Stage 1/product/trading gates. |
