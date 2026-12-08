@@ -39,6 +39,7 @@ import quantforge_workbench.ui.main_window  # noqa: F401,E402
 from PySide6.QtCore import QRect, QSize, Qt, QThread, qVersion  # noqa: E402
 from PySide6.QtGui import QColor, QFont, QFontMetrics  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
+    QAbstractItemView,
     QApplication,
     QCheckBox,
     QProgressBar,
@@ -76,6 +77,9 @@ from quantforge_workbench.ui.main_window import (  # noqa: E402
 )
 from quantforge_workbench.ui.navigation import NAV_ITEMS  # noqa: E402
 from quantforge_workbench.ui.pages.dashboard_page import DashboardPage  # noqa: E402
+from quantforge_workbench.ui.pages.job_center_page import (  # noqa: E402
+    JobCenterPage,
+)
 from quantforge_workbench.ui.pages.module_placeholder_page import (  # noqa: E402
     ModulePlaceholderPage,
 )
@@ -105,9 +109,11 @@ def tearDownModule() -> None:
     _QT_APPLICATION = None
 
 
-#: The nine navigation labels in the mandated order (Mission section 2.2).
+#: The ten navigation labels in the mandated order (M01 section 2.2 +
+#: M03 section 2.1: Job Center inserted immediately after Dashboard).
 EXPECTED_NAV_LABELS: tuple[str, ...] = (
     "Dashboard",
+    "Job Center",
     "Engineering & Repository Management",
     "Product Intake & Warehouse",
     "Quantitative Research",
@@ -200,7 +206,7 @@ class WindowShellTests(unittest.TestCase):
         self.assertIsNotNone(stack)
         self.assertGreaterEqual(sidebar.width(), 200)
         self.assertGreater(stack.width(), 600)
-        self.assertEqual(sidebar.count(), 9)
+        self.assertEqual(sidebar.count(), 10)
 
     def test_sidebar_and_stack_are_children_of_the_central_widget(self) -> None:
         central = self.window.centralWidget()
@@ -212,7 +218,7 @@ class WindowShellTests(unittest.TestCase):
 
 
 class NavigationTests(unittest.TestCase):
-    """AC-004: exactly nine entries, mandated order, correct page routing."""
+    """AC-004 + WB1-M03 AC-013: exactly ten entries, mandated order, routing."""
 
     def setUp(self) -> None:
         self.window = WorkbenchMainWindow()
@@ -221,10 +227,10 @@ class NavigationTests(unittest.TestCase):
         self.window.close()
         self.window.deleteLater()
 
-    def test_exactly_nine_navigation_entries(self) -> None:
+    def test_exactly_ten_navigation_entries(self) -> None:
         sidebar = self.window.findChild(QListWidget, "navigation_list")
-        self.assertEqual(sidebar.count(), 9)
-        self.assertEqual(len(NAV_ITEMS), 9)
+        self.assertEqual(sidebar.count(), 10)
+        self.assertEqual(len(NAV_ITEMS), 10)
 
     def test_navigation_labels_in_mandated_order(self) -> None:
         sidebar = self.window.findChild(QListWidget, "navigation_list")
@@ -234,15 +240,17 @@ class NavigationTests(unittest.TestCase):
     def test_capability_labels_come_from_the_registry(self) -> None:
         sidebar = self.window.findChild(QListWidget, "navigation_list")
         registry_titles = tuple(capability.title for capability in CAPABILITIES)
+        # M03: the seven capability rows shifted from indices 1-7 to 2-8
+        # because Job Center was inserted immediately after Dashboard.
         sidebar_titles = tuple(
-            sidebar.item(index).text() for index in range(1, 8)
+            sidebar.item(index).text() for index in range(2, 9)
         )
         self.assertEqual(sidebar_titles, registry_titles)
 
     def test_each_entry_opens_its_intended_page(self) -> None:
         sidebar = self.window.findChild(QListWidget, "navigation_list")
         stack = self.window.findChild(QStackedWidget, "page_stack")
-        self.assertEqual(stack.count(), 9)
+        self.assertEqual(stack.count(), 10)
         for row, item in enumerate(NAV_ITEMS):
             sidebar.setCurrentRow(row)
             QApplication.processEvents()
@@ -251,6 +259,9 @@ class NavigationTests(unittest.TestCase):
             self.assertEqual(page.property("nav_id"), item.nav_id)
             if item.kind == "dashboard":
                 self.assertIsInstance(page, DashboardPage)
+            elif item.kind == "job_center":
+                # WB1-M03 section 2.1: control-plane page, row 1.
+                self.assertIsInstance(page, JobCenterPage)
             elif item.kind == "capability":
                 self.assertIsInstance(page, ModulePlaceholderPage)
                 self.assertEqual(page.capability.title, item.label)
@@ -290,10 +301,10 @@ NAV_SELECTED_TEXT_RGB = (255, 255, 255)  # selected-row label text
 #: are not reproducible on Linux, so the stress test scales the live
 #: application font by this factor before building the window: wide
 #: enough that the long labels must word-wrap (reproducing the CR02
-#: failure mode) while nine wrapped rows still fit the 1024x640 viewport
+#: failure mode) while the wrapped rows still fit the 1024x640 viewport
 #: without a scrollbar. This is a Linux-side simulation of wider platform
 #: font metrics — it is NOT a Windows measurement and NOT Windows
-#: verification (AC-010 stays NOT EXECUTED).
+#: verification (the M01 Windows AC stays NOT EXECUTED).
 WIDE_FONT_STRESS_FACTOR = 1.30
 
 
@@ -396,10 +407,15 @@ class NavigationGeometryTests(unittest.TestCase):
                 f"for {label!r} (label clipped or missing)",
             )
 
-    def test_nine_non_overlapping_row_rectangles_inside_viewport(self) -> None:
-        """CR01 (1) + CR02: uniform, metric-driven, non-overlapping rows."""
+    def test_ten_non_overlapping_row_rectangles_inside_viewport(self) -> None:
+        """CR01 (1) + CR02: uniform, metric-driven, non-overlapping rows.
+
+        WB1-M03 AC-013: the tenth row (Job Center, inserted after
+        Dashboard) follows the identical uniform, non-overlapping
+        geometry contract as the nine original rows.
+        """
         rects = self._rects()
-        self.assertEqual(len(rects), 9)
+        self.assertEqual(len(rects), 10)
         expected_height = navigation_row_height(self.nav.font())
         self.assertGreaterEqual(expected_height, NAV_ROW_HEIGHT_MIN)
         viewport_height = self.nav.viewport().height()
@@ -505,10 +521,10 @@ class NavigationGeometryTests(unittest.TestCase):
             self.assertIn(label, EXPECTED_NAV_LABELS)
 
     def test_no_unwanted_scrollbars_at_minimum_window_size(self) -> None:
-        """CR02: nine wrapped rows fit 1024x640 without scrollbars.
+        """CR02: the wrapped rows fit 1024x640 without scrollbars.
 
         The sidebar keeps its mandated 300 px width; the metric-driven row
-        height must still let all nine rows fit the minimum-size viewport
+        height must still let all ten rows fit the minimum-size viewport
         so navigation stays usable without unwanted scrollbars (CR01
         preserved the no-horizontal-scrollbar rule; CR02 adds the vertical
         rule that wrapped rows must respect).
@@ -536,7 +552,7 @@ class NavigationGeometryTests(unittest.TestCase):
                 self.assertGreaterEqual(rect.top(), 0, f"row {index}")
                 self.assertLessEqual(rect.bottom(), viewport_height, f"row {index}")
         else:
-            # An extreme platform font scale can make nine wrapped rows
+            # An extreme platform font scale can make the wrapped rows
             # genuinely taller than the 640 px minimum viewport. A
             # scrollbar is then necessary, not "unwanted": shrinking the
             # font or using non-uniform rows is forbidden by the mission.
@@ -555,7 +571,7 @@ class NavigationGeometryTests(unittest.TestCase):
     def test_every_row_renders_its_full_wrapped_label(self) -> None:
         """CR02: every label's wrapped lines all carry glyph ink.
 
-        Selects each of the nine rows in turn and verifies, on the real
+        Selects each of the ten rows in turn and verifies, on the real
         painted widget, that every wrapped-line band of that row contains
         glyph pixels: a clipped, elided or missing line would leave its
         band empty. Complements the geometric fit checks above with
@@ -580,7 +596,9 @@ class NavigationGeometryTests(unittest.TestCase):
 
     def test_selected_state_confined_to_its_own_row(self) -> None:
         """CR01 (4): painted selection stays inside the selected row only."""
-        for selected in (0, 5, 8):  # Dashboard, MT5 Operations, System Status
+        # M03: indices shifted by the Job Center insertion — 0 = Dashboard,
+        # 6 = MT5 Operations, 9 = System Status (same semantic rows).
+        for selected in (0, 6, 9):  # Dashboard, MT5 Operations, System Status
             with self.subTest(selected_row=selected):
                 self.nav.setCurrentRow(selected)
                 QApplication.processEvents()
@@ -645,11 +663,33 @@ class NavigationGeometryTests(unittest.TestCase):
         ``WIDE_FONT_STRESS_FACTOR`` before building a second window: the
         single-line width of the long labels then exceeds the reserved
         text width (the CR02 failure mode), and the production code must
-        adapt — uniform, grown row heights that fit every wrapped label,
-        nine non-overlapping rows inside the 1024x640 viewport, no
-        scrollbars, complete glyph ink in every wrapped line band, and the
-        selection still confined to its own row. This is a simulation on
-        Linux with simulated wide metrics — NOT Windows verification.
+        adapt — the checks performed here are:
+
+        * ten uniform, metric-driven, non-overlapping rows (the tenth,
+          Job Center, included) inside the 1024x640 minimum viewport
+          whenever the wrapped rows fit it;
+        * horizontal scrolling is prohibited unconditionally (the row
+          text wraps instead of widening the view);
+        * vertical scrolling is prohibited when all rows fit the
+          viewport (``maximum() == 0``);
+        * when the calculated content genuinely exceeds the viewport, a
+          vertical scrollbar is permitted — and expected to have a
+          positive range;
+        * that scrollbar's *numeric range* is style-dependent: Qt selects
+          the default vertical scroll mode from the active widget style
+          (``QStyle::SH_ItemView_ScrollMode``), so the view may scroll
+          ``ScrollPerItem`` (range in rows) or ``ScrollPerPixel`` (range
+          in pixels). Exact pixel-range equality is therefore asserted
+          only in ``ScrollPerPixel`` mode; item-based scrolling is
+          checked for a positive range instead (see the R2 testfix note
+          in FINAL_VALIDATION_REPORT.md);
+        * complete glyph ink in every wrapped line band, and the
+          selection still confined to its own row.
+
+        Because vertical scrolling is permitted for genuine overflow,
+        this stress test does NOT guarantee "no scrollbars" in that case.
+        This is a simulation on Linux with simulated wide metrics — NOT
+        Windows verification.
         """
         app = QApplication.instance()
         self.assertIsNotNone(app)
@@ -727,23 +767,37 @@ class NavigationGeometryTests(unittest.TestCase):
             )
 
         # Scrollbars: horizontal never; vertical only if the simulated
-        # wide metrics make nine wrapped rows genuinely taller than the
+        # wide metrics make the wrapped rows genuinely taller than the
         # minimum viewport (then necessary, not "unwanted" — the full
         # contract is asserted in the minimum-size scrollbar test):
         self.assertEqual(nav.horizontalScrollBar().maximum(), 0)
+        vertical_scrollbar = nav.verticalScrollBar()
         if rows_fit:
-            self.assertEqual(nav.verticalScrollBar().maximum(), 0)
+            self.assertEqual(vertical_scrollbar.maximum(), 0)
         else:
-            self.assertEqual(
-                nav.verticalScrollBar().maximum(), content_height - viewport_height
-            )
+            # Qt selects the default scroll mode from the active style.
+            # ScrollPerItem and ScrollPerPixel use different scrollbar
+            # units, so a pixel-height difference is only comparable in
+            # ScrollPerPixel mode.
+            self.assertGreater(vertical_scrollbar.maximum(), 0)
+            if (
+                nav.verticalScrollMode()
+                == QAbstractItemView.ScrollMode.ScrollPerPixel
+            ):
+                self.assertEqual(
+                    vertical_scrollbar.maximum(),
+                    content_height - viewport_height,
+                )
 
         # Rendered pixels: the long row's selection stays confined and its
-        # wrapped lines all carry ink (nothing clipped):
-        nav.setCurrentRow(1)
+        # wrapped lines all carry ink (nothing clipped). M03: the first
+        # capability row ("Engineering & Repository Management", the
+        # longest label) shifted from index 1 to index 2 with the Job
+        # Center insertion.
+        nav.setCurrentRow(2)
         QApplication.processEvents()
         image = nav.grab().toImage()
-        rect = rects[1]
+        rect = rects[2]
         mid_y = (rect.top() + rect.bottom()) // 2
         self.assertEqual(self._classify(image, rect.left() + 6, mid_y), "fill")
         if rect.top() - 3 >= 0:
@@ -1241,7 +1295,7 @@ class DiagnosticsMinimumSizeTests(unittest.TestCase):
         sidebar = window.findChild(QListWidget, "navigation_list")
         self.assertIsNotNone(stack)
         self.assertIsNotNone(sidebar)
-        for row in (0, 8):  # Dashboard and System Status
+        for row in (0, 1, 9):  # Dashboard, Job Center (M03) and System Status
             # A hidden stacked page is not laid out; navigate to it exactly
             # like the routing tests do, then let the layout settle.
             sidebar.setCurrentRow(row)

@@ -4,10 +4,18 @@ Implements Mission WB1-M01 section 2.1: one ``QMainWindow`` titled
 "QUANTFORGE Workbench", minimum size 1024x640, initial size 1280x800, a
 persistent left navigation sidebar (a ``QListWidget``, fully keyboard
 operable with a visible selected state and a readable focus indication) and
-a central ``QStackedWidget`` page host. The nine navigation entries come
-from :mod:`quantforge_workbench.ui.navigation`; the styling is a restrained
+a central ``QStackedWidget`` page host. The navigation entries come
+from :mod:`quantforge_workbench.ui.navigation` (ten entries since
+Mission WB1-M03 section 2.1: Job Center inserted immediately after
+Dashboard); the styling is a restrained
 dark-neutral Qt stylesheet with a muted blue accent. Native system fonts
 are used and there are no external images, fonts or decorative assets.
+
+Mission WB1-M03 section 4 adds the Job Center close guard: while a
+diagnostics run is active the window rejects/defers closing with a clear
+operator message — the running ``QThread`` is never destroyed or
+force-terminated, and closing becomes possible again only after the
+bounded task finishes and thread cleanup is confirmed.
 
 Correction WB1-M01-CR02 (Windows navigation label clipping): the default
 ``QListWidget`` item painting renders every label on a single line and
@@ -48,10 +56,19 @@ from PySide6.QtWidgets import (
 
 from .. import APP_NAME, APP_VERSION
 from ..domain.capability_registry import get_capability
+from ..job_controller import JobController
 from .navigation import NAV_ITEMS, NavItem
 from .pages.dashboard_page import DashboardPage
+from .pages.job_center_page import JobCenterPage
 from .pages.module_placeholder_page import ModulePlaceholderPage
 from .pages.system_status_page import SystemStatusPage
+
+#: Operator message shown when a close is rejected because a Job Center
+#: run is still active (Mission WB1-M03 section 4).
+JOB_CLOSE_GUARD_MESSAGE = (
+    "Job Center: a diagnostics run is still active — wait for it to "
+    "finish before closing."
+)
 
 #: Mission WB1-M01 section 2.1: minimum window size.
 MINIMUM_WINDOW_SIZE = QSize(1024, 640)
@@ -73,7 +90,7 @@ SIDEBAR_WIDTH = 300
 #: of the longest navigation label plus vertical padding, floored at
 #: ``NAV_ROW_HEIGHT_MIN`` (the CR01 usability floor, which also keeps the
 #: appearance on typical narrow-font platforms identical to package -002).
-#: All nine rows share this single height, so rows can never overlap and
+#: All rows share this single height, so rows can never overlap and
 #: the selected state always has room for its fill and accent bar.
 #:
 #: The stylesheet must NOT use vertical ``::item`` padding: QSS vertical
@@ -143,7 +160,7 @@ def wrapped_navigation_line_count(
 def navigation_row_height(font: QFont, text_width: int = NAV_TEXT_WIDTH) -> int:
     """Uniform navigation row height for the given font (CR02).
 
-    The tallest wrapped label (worst case across all nine mandated
+    The tallest wrapped label (worst case across all mandated
     labels) plus vertical padding, floored at ``NAV_ROW_HEIGHT_MIN``.
     Computed from the live system font metrics, so every platform's font
     — narrow Linux defaults or the wider Windows metrics that exposed the
@@ -295,12 +312,24 @@ QListWidget#navigation_list:focus {
 class WorkbenchMainWindow(QMainWindow):
     """The single main window of the QUANTFORGE Workbench shell."""
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        parent: QWidget | None = None,
+        *,
+        job_controller: JobController | None = None,
+    ) -> None:
         super().__init__(parent)
         self.setWindowTitle(APP_NAME)
         self.setMinimumSize(MINIMUM_WINDOW_SIZE)
         self.resize(INITIAL_WINDOW_SIZE)
         self.setStyleSheet(_APP_STYLE_SHEET)
+
+        #: GUI-thread-owned job lifecycle + session-only history
+        #: (Mission WB1-M03 section 4). The optional injection is a test
+        #: seam; production uses the fixed PRODUCTION_JOBS registry.
+        self.job_controller = (
+            job_controller if job_controller is not None else JobController(self)
+        )
 
         central = QWidget(self)
         central.setObjectName("central_area")
@@ -347,7 +376,7 @@ class WorkbenchMainWindow(QMainWindow):
         return sidebar
 
     def _build_navigation_list(self) -> QListWidget:
-        """The nine mandated navigation entries, in order (section 2.2).
+        """The mandated navigation entries, in order (M01 §2.2 + M03 §2.1).
 
         Row geometry is computed from the live system font metrics (CR02):
         every row receives the same height — the wrapped height of the
@@ -380,7 +409,12 @@ class WorkbenchMainWindow(QMainWindow):
         stack = QStackedWidget(self)
         stack.setObjectName("page_stack")
         for item in NAV_ITEMS:
-            stack.addWidget(self._build_page(item))
+            if item.kind == "job_center":
+                stack.addWidget(
+                    JobCenterPage(controller=self.job_controller)
+                )
+            else:
+                stack.addWidget(self._build_page(item))
         return stack
 
     @staticmethod
@@ -400,3 +434,22 @@ class WorkbenchMainWindow(QMainWindow):
         """Show the page that belongs to the selected navigation entry."""
         if 0 <= row < self.page_stack.count():
             self.page_stack.setCurrentIndex(row)
+
+    # -- Mission WB1-M03 section 4: close guard -------------------------------
+
+    def closeEvent(self, event) -> None:  # noqa: N802 — Qt override
+        """Reject/defer closing while a Job Center run is active.
+
+        The running ``QThread`` is never destroyed and never
+        force-terminated (``QThread.terminate()`` is not used anywhere
+        in this codebase). The close event is ignored and the operator
+        gets a clear message; closing becomes possible again only after
+        the bounded task finishes and the controller's thread cleanup —
+        connected to the real ``QThread.finished`` signal — has
+        completed.
+        """
+        if self.job_controller.is_active():
+            event.ignore()
+            self.statusBar().showMessage(JOB_CLOSE_GUARD_MESSAGE, 8000)
+            return
+        super().closeEvent(event)
