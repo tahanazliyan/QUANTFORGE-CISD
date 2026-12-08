@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.81.0
+- Version: 1.82.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-08
 
@@ -2783,3 +2783,16 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - The live `main` ref remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #1/#2 remain OPEN / UNMERGED and target `main`; no release, PR, branch-protection, Ruleset, permission or repository-setting operation was performed.
 - These are documentation and repository-quality checks only. No WB1-M04 runtime AC, Workbench test, SQLite migration, database creation, Windows GUI validation or source implementation was executed.
 - Final Arena Source SHA and target-base SHA must be pinned again after the next continuity synchronization. The resulting exact SHA is to be copied identically into the Arena instructions and JSON manifest; do not infer it from this historical snapshot.
+
+
+## 87. 2026-12-08 — Final pre-Arena source checkpoint and exact-SHA validation
+
+- Continuity synchronization commit: `2a75dac156e348314e129bf306c330c9a5597922`, parent `ab32d33ca618153f58252cb9c1c6ac6d0b116551`; exact changed paths were the Handoff and root continuation prompt only.
+- The commit records the Owner-approved WB1-M04 v0.1.0 state, versions Handoff v1.81.0 and root prompt v1.20.5, and the prior approval-record CI result.
+- Exact-SHA Repository Quality Push Run #173: [48100620230 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48100620230).
+- Exact-SHA Repository Quality PR Check #174: [48100641470 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48100641470).
+- Both workflows completed with conclusion `success` for head SHA `2a75dac156e348314e129bf306c330c9a5597922`.
+- Remote recursive Tree at this checkpoint: tree SHA `f1bc5cb7bdd1f72ece9252345031b0e9a2523a99`; 243 entries, 205 blobs, 38 trees, 4,531,766 blob bytes, `truncated=false`.
+- Final pre-dispatch path check at this checkpoint: all 20 approved CREATE paths absent and all 6 MODIFY paths present. No Workbench source/test path was changed by the continuity commit.
+- This checkpoint is the basis for final post-sync pinning. The exact source and target-base SHA to be written into the actual Arena input pack must be re-read from the live branch after this record is committed.
+- Owner approval remains VERIFIED; Arena upload/dispatch and ZIP receipt remain pending. No implementation, database file, schema/migration run, Workbench test, Windows GUI validation or AC acceptance has occurred. Stage 1 remains IN PROGRESS; `main` remains Owner-controlled.
