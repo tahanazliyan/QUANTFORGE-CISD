@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.11.0
+- Version: 4.12.0
 - Status: ACTIVE
-- Updated: 2026-12-03
+- Updated: 2026-12-08
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -622,3 +622,15 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Runtime Health and job execution state are distinct. SQLite, persistence, Event/Audit, LOC-1/process execution, arbitrary commands, scheduling, queues, network, Git and MT5 are excluded.
 - Arena dispatch must pin both source and target-base SHA to the same freshly read live development HEAD. ZIP-only return and Alice independent technical review remain mandatory.
 - Stage 1 remains IN PROGRESS; WB1-M03 has not yet been dispatched or implemented. See Current Session Handoff §76 and QF-WB-6 §12.
+
+
+## 26. WB1-M03 — Job Center accepted / AC-016 verified — 2026-12-08
+
+- Canonical Mission Brief: `QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md`, Document ID `QF-WB1-M03-001`, v1.0.2; status **OWNER ACCEPTED / MISSION CLOSED**.
+- Owner decision: `APPROVED — ACCEPT WB1-M03 MISSION`.
+- Final package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`; SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- AC-016: **VERIFIED / PASS**. Windows 10 Build 19045 x64; Python 3.14.7; PySide6/Qt 6.12.0; pip check exit 0; 205/205 tests exit 0; real GUI exit 0; one manual Run diagnostics click confirmed; Job State PASSED; Runtime Health HEALTHY.
+- Alice independently reviewed the bridge artifact, package SHA-256, 51/51 package sidecar records, report/log consistency and the two genuine screenshots. EMPTY SHA-256 `d4ca8822cdb2aa094905e6a914ba7eb3329fcff154d1bec9e340d265f160c6f0`; PASSED SHA-256 `eb240b32fb120066970511eb82090723d55fc349c517643afad5e239753f87d7`.
+- Closeout record: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
+- **Mission acceptance is not integration.** The ten-path payload is NOT YET INTEGRATED into `assistant/direct-development`; exact-scope integration, read-back and exact-SHA CI remain pending. `main` is unchanged.
+- WB1-M04 remains NOT STARTED; Stage 1 remains IN PROGRESS; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
