@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.13.0
+- Version: 4.14.0
 - Status: ACTIVE
 - Updated: 2026-12-08
 - Branch: `assistant/direct-development`
@@ -646,3 +646,14 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; no release or promotion is implied.
 - WB1-M04 remains NOT STARTED; Stage 1 remains IN PROGRESS; seven capability domains remain NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - This §27 supersedes §26 only for the current integration state; §26 remains the accurate Owner-acceptance checkpoint before integration.
+
+## 28. Room transition — review and handoff prompt v1.20.0 — 2026-12-08
+
+- Current root continuation prompt: `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`, Document ID `QF-NEXT-ROOM-PROMPT-001`, v1.20.0; navigation/boot aid only, not a replacement for Governance or canonical specifications.
+- Latest handoff: `QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` §80; Handoff v1.75.0.
+- Handoff Log: `QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` v1.24.0.
+- Stage 1 of room transfer (live repository review): COMPLETE; Stage 2 (contradiction/documentation sync and M03 integration): COMPLETE; Stage 3 (root prompt and room-transition package): COMPLETE after exact-SHA CI on the handoff commit.
+- Current pre-handoff development baseline: `331cc5e0a5be163d6c107ab7845ceb807067d3d2`; M03 integration commit `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`; latest Tree at `331cc5e0a5be163d6c107ab7845ceb807067d3d2`: 241 entries / 203 blobs / 38 tree entries / `truncated=false`.
+- WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED; AC-016 VERIFIED / PASS. WB1-M04 NOT STARTED; Stage 1 IN PROGRESS.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; no release or promotion. Effective Rulesets enforcement remains UNVERIFIED under the Owner-accepted limitation.
+- Read the live HEAD and current Canonical documents again at the start of the successor room. The prompt snapshot never substitutes for live verification.

@@ -1,13 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.39.0
+- Version: 0.40.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-12-08
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
+- Latest complete live Tree snapshot (2026-12-08, `331cc5e0a5be163d6c107ab7845ceb807067d3d2`): 241 entries = 203 blobs + 38 tree entries; 4,462,967 bytes; `truncated=false`.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -252,7 +253,7 @@ Explicit Owner Authorization (live path remains closed by default)
 |---|---|---|---|
 | `README.md` | F01/F13 | EXISTS | نقطه معرفی و نمای مدیریتی مخزن؛ باید خلاصه و لینک‌دهنده بماند؛ بلوک progress در صورت تولید از مدل canonical، منبع مستقل وزن‌دهی نیست. |
 | `.gitignore` | F14 | EXISTS | کنترل فایل‌های محلی/موقتی که نباید وارد version control شوند؛ هر تغییر باید با مسیرهای evidence و tooling بررسی شود. |
-| `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | F01/F13 | EXISTS / ACTIVE HANDOFF PROMPT | پرامپت انتقال اتاق؛ نقش Arena-first، مأموریت‌های M-0003..M-0005، موانع شناخته‌شده، شواهد محلی و Boot Sequence اتاق بعدی. این فایل پس از snapshot تاریخی Catalog اضافه شده و شمارش کامل Tree هنوز refresh نشده است. |
+| `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | F01/F13 | EXISTS / ACTIVE NAVIGATION / CONTINUATION PROMPT v1.20.0 | پرامپت انتقال اتاق؛ خلاصهٔ وضعیت زندهٔ مخزن، نقش‌ها و اختیارات، Workbench، WB1-M01..M03، محدودیت‌ها و Boot Sequence اتاق بعدی. Navigation only؛ مرجعیت با Governance و اسناد Canonical است. |
 
 ### 4.2 Governance، معماری و continuity — `docs/00_CONTROL_CENTER/` (16 فایل)
 
@@ -1393,3 +1394,12 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. No main promotion/release.
 - Stage 1 remains IN PROGRESS; WB1-M04 NOT STARTED; seven capability domains NOT IMPLEMENTED; PySide6 distribution/license review OPEN. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - §14.30 remains an accurate pre-integration acceptance snapshot; this §14.31 is the latest implementation inventory checkpoint.
+
+## 14.32 — Root Next-Room Prompt v1.20.0 and transition inventory — 2026-12-08
+
+- Root path: `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`; Document ID `QF-NEXT-ROOM-PROMPT-001`; version **1.20.0**; status **ACTIVE NAVIGATION / CONTINUATION PROMPT**.
+- The prompt replaces the stale 2026-11-28 snapshot that incorrectly described the repository as Private, listed four instead of seven Workbench capability domains, and directed the successor to the pre-Workbench QF-REPO-001 external-URL audit as its immediate next action.
+- Current prompt binds the successor to Current Session Handoff §80, Knowledge Index §28, AI Start Here v1.3.0 and live GitHub re-verification before any write.
+- Latest full live Tree snapshot at `331cc5e0a5be163d6c107ab7845ceb807067d3d2`: 241 entries / 203 blobs / 38 tree entries / 4,462,967 bytes; `truncated=false`.
+- Stage 1 and Stage 2 of the three-stage room-transfer process are COMPLETE; Stage 3 prompt/handoff package is recorded in this version. No M04 execution or `main` release is authorized.
+- This is a navigation/continuity entry; all technical and governance meanings remain owned by their canonical documents.

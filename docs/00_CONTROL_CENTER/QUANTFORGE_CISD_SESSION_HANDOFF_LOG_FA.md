@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.23.0
+- Version: 1.24.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -347,4 +347,13 @@
 - Push exit 0 and GitHub read-back matched the exact commit SHA. Repository Quality push run #155 and PR check both completed SUCCESS on this SHA ([push](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385); [PR check](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)).
 - The 14 pre-existing M02 incoming files remain untracked and hash-identical; 23 generated .pyc files were moved to a reversible external backup with hashes verified. Nothing from M02 was staged or committed.
 - `main` remains unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. M03 is now **OWNER ACCEPTED / INTEGRATED**; Stage 1 remains IN PROGRESS and M04 NOT STARTED.
-- Canonical references: Mission Brief §18, QF-WB-6 §12, Current Session Handoff §79, Knowledge Index §27, File Catalog §14.31, M03 closeout §8.
+- Canonical references: Mission Brief §18, QF-WB-6 §12, Current Session Handoff §79, Knowledge Index §27, File Catalog §14.31, M03 closeout §5.
+
+## 2026-12-08 — انتقال به اتاق جدید؛ مراحل ۱ تا ۳ تکمیل شد
+
+- Stage 1: Repository Review — COMPLETE؛ وضعیت زندهٔ GitHub، Branchها، PRها، Tree، Commitها، Actions و Canonical docs بررسی شدند.
+- Stage 2: Contradiction Resolution / Documentation Sync / M03 Integration — COMPLETE؛ دقیقاً ۱۰ مسیر R2 در `assistant/direct-development` یکپارچه شد؛ Integration commit `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`، exact-SHA CI SUCCESS.
+- آخرین baseline پیش از این بستهٔ انتقال: `331cc5e0a5be163d6c107ab7845ceb807067d3d2`؛ `main` همچنان `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` و بدون تغییر.
+- Stage 3: Root Next-Room Prompt به نسخهٔ 1.20.0 ارتقا یافت؛ Current Session Handoff §80، Knowledge Index §28 و File Catalog §14.32 بستهٔ انتقال را ارجاع می‌دهند.
+- گام بعدی پیشنهادی در اتاق جدید: طراحی WB1-M04 Mission Brief؛ M04 هنوز NOT STARTED و بدون Owner approval مجوز dispatch/implementation ندارد.
+- Canonical references: AI Start Here, Current Session Handoff §80, Knowledge Index §28, File Catalog §14.32, Root Prompt v1.20.0, QF-WB-6 §12.

@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.74.0
+- Version: 1.75.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-08
 
-> Historical-state rule: Sections 1–78 are dated historical checkpoints, including WB1-M03 design, dispatch, R1/R1-DOCFIX review, R2 evidence and Owner acceptance. Section 79 is the latest WB1-M03 integration and exact-SHA CI checkpoint. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–79 are dated checkpoints, including WB1-M03 design, dispatch, Owner acceptance and exact-scope integration. Section 80 is the latest room-transition checkpoint and links the current root continuation prompt. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.20.0, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -2596,3 +2596,41 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - WB1-M04: NOT STARTED. QF-WB-6 Stage 1 remains IN PROGRESS; seven capability domains remain NOT IMPLEMENTED; Arena importer remains NOT IMPLEMENTED; PySide6 distribution/license review remains OPEN.
 - MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - This §79 supersedes the pending-integration status recorded in §78. Section 78 remains an accurate historical record of the Owner acceptance checkpoint before the separate integration operation.
+
+## 80. 2026-12-08 — سه‌مرحلهٔ انتقال اتاق؛ بازبینی مخزن، همگام‌سازی و پرامپت جدید
+
+### نتیجهٔ بازبینی مراحل ۱ و ۲
+
+- Stage 1 (Repository Review): COMPLETE. Live GitHub repository metadata، branch inventory، PR #1/#2، recursive Tree، Commitها، CI و اسناد Canonical بازبینی شدند.
+- Stage 2 (Contradiction Resolution / Documentation Sync / M03 Integration): COMPLETE. بستهٔ R2-TESTFIX با ده مسیر دقیق Mission روی `assistant/direct-development` یکپارچه شد؛ Commit، Push، Read-back و exact-SHA CI موفق‌اند.
+- M03 implementation commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`، Parent `b128c913896d5c98ed1468e54ecc52a1cf170280`؛ دقیقاً ۷ CREATE + ۳ MODIFY.
+- Final documentation baseline before this handoff packet: `331cc5e0a5be163d6c107ab7845ceb807067d3d2`; Root prompt به v1.20.0 ارتقا یافت و اسناد انتقال مرتبط در همین بسته همگام می‌شوند.
+- آخرین Tree بررسی‌شده در SHA `331cc5e0a5be163d6c107ab7845ceb807067d3d2`: 241 entries، 203 blobs، 38 tree entries، 4,462,967 bytes، `truncated=false`.
+- Repository visibility: PUBLIC؛ Branchها: `assistant/direct-development`، `main`، `arena/mission-1-foundation` (historical).
+- PR #1 و #2 در آخرین بررسی OPEN / UNMERGED بودند. `main` برابر `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` باقی ماند.
+- Rulesets / effective branch protection: UNVERIFIED؛ QF-REPO-001 همچنان COMPLETE WITH OWNER-ACCEPTED LIMITATION، نه Technical PASS.
+
+### M03 Integration و CI
+
+- R2 package SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`؛ AC-016: VERIFIED / PASS؛ 205/205 Windows tests، GUI exit 0، Job PASSED، Runtime Health HEALTHY.
+- Integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`؛ Push/read-back موفق.
+- Integration CI: Push #155 و PR #156 SUCCESS.
+- Documentation sync CI: Push #157/#159 و PR #158/#160 SUCCESS؛ #159/#160 روی SHA `331cc5e0a5be163d6c107ab7845ceb807067d3d2` اجرا شدند.
+- `main` بدون تغییر؛ هیچ Merge یا Release مجاز/اجرا نشده است.
+
+### وضعیت جاری Workbench
+
+- WB1-M01 و WB1-M02: ACCEPTED / INTEGRATED.
+- WB1-M03: OWNER ACCEPTED / MISSION CLOSED / INTEGRATED.
+- WB1-M04: NOT STARTED.
+- QF-WB-6 v1.0.5: OWNER APPROVED / ACTIVE؛ Stage 1: IN PROGRESS.
+- هفت capability-domain feature set، Arena ZIP importer و Workbench quarantine GUI: NOT IMPLEMENTED.
+- PySide6 distribution/license review: OPEN.
+- MT5 READ_ONLY؛ Demo NOT AUTHORIZED؛ LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+### پرامپت اتاق بعدی
+
+- Root prompt: `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md`, v1.20.0؛ Navigation / Continuation Prompt.
+- Boot order: AI Start Here → Knowledge Index → Current Session Handoff → live GitHub state → canonical Product/Governance/Workbench docs.
+- گام بعدی پیشنهادی: طراحی Mission Brief محدود WB1-M04 بر اساس QF-WB-6 §12؛ M04 هنوز مجوز اجرا یا Arena dispatch ندارد و به Owner Approval جداگانه نیاز خواهد داشت.
+- این §80، مرجع بستهٔ انتقال فعلی است و از اتاق جدید می‌خواهد SHAها و وضعیت زنده را قبل از هر write دوباره بررسی کند.

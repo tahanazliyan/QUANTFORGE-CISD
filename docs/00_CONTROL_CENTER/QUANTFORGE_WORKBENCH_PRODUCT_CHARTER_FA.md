@@ -1,7 +1,7 @@
 # QUANTFORGE Workbench — Product Charter
 
 - Document ID: QF-WORKBENCH-CHARTER-001
-- Version: 1.1.3
+- Version: 1.1.4
 - Status: APPROVED PRODUCT / TECHNICAL DIRECTION; FOUNDATION SHELL ACCEPTED; WB1-M03 MISSION ACCEPTED / PAYLOAD INTEGRATED; REMAINING CAPABILITY DOMAINS NOT IMPLEMENTED
 - Date: 2026-12-08
 - Product Owner and final authority: Taha
@@ -134,11 +134,11 @@ WB1-M01 delivered and accepted the bounded Foundation Shell only: application en
 | 1.1.1 | 2026-12-02 | Record acceptance of the bounded WB1-M01 Foundation Shell; preserve NOT IMPLEMENTED status for capability features and the Arena importer; keep PySide6 distribution/license review open. |
 
 
-## 10. WB1-M03 Mission acceptance update — 2026-12-08
+## 10. WB1-M03 Owner-acceptance checkpoint before payload integration — 2026-12-08 (historical snapshot; superseded by §11)
 
 WB1-M03 Job Center & In-Memory Job Lifecycle has been **OWNER ACCEPTED / MISSION CLOSED** by Taha. All 16 Mission acceptance criteria are accepted; AC-016 is **VERIFIED / PASS** based on the exact R2-TESTFIX package and genuine Windows 10 x64 GUI evidence. The Windows run used Python 3.14.7, PySide6/Qt 6.12.0, passed pip check, passed 205/205 tests, exited the GUI with code 0, and recorded Job State PASSED separately from Runtime Health HEALTHY. Alice independently verified the evidence bundle and both screenshot files.
 
-This Mission acceptance is not a claim that the M03 payload is already integrated. Its seven CREATE and three MODIFY paths remain pending controlled integration on `assistant/direct-development`. The seven Workbench capability-domain feature sets remain NOT IMPLEMENTED; Stage 1 remains IN PROGRESS; PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+At the moment of this Owner-acceptance checkpoint, the M03 payload had not yet been integrated; its seven CREATE and three MODIFY paths were pending controlled integration on `assistant/direct-development`. The later integration outcome is recorded in §11. The seven Workbench capability-domain feature sets remain NOT IMPLEMENTED; Stage 1 remains IN PROGRESS; PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
 | Version | Date | Change |
 |---|---|---|
@@ -153,3 +153,4 @@ This integration does not complete QF-WB-6 Stage 1. WB1-M04 remains NOT STARTED;
 | Version | Date | Change |
 |---|---|---|
 | 1.1.3 | 2026-12-08 | Record exact-scope WB1-M03 payload integration and exact-SHA Repository Quality CI success; retain Stage 1 and capability-domain limitations. |
+| 1.1.4 | 2026-12-08 | Clarify that §10 is the pre-integration Owner-acceptance snapshot and §11 records the later successful integration, removing an apparent chronology contradiction. |

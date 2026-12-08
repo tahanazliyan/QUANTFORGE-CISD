@@ -1,155 +1,178 @@
-# QUANTFORGE — Next-Room Continuation Prompt
+# QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.19.0
+- Version: 1.20.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
-- Updated: 2026-11-28
-- Repository: tahanazliyan/QUANTFORGE-CISD
-- Integration branch: assistant/direct-development
+- Updated: 2026-12-08
+- Repository: `tahanazliyan/QUANTFORGE-CISD`
+- Default / release branch: `main`
+- Routine development branch: `assistant/direct-development`
+- Snapshot SHA (must be re-read live before work): `331cc5e0a5be163d6c107ab7845ceb807067d3d2`
 
-## 1. Mission
+> **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
-Continue QUANTFORGE under the canonical governance system. QF-REPO-001 is COMPLETE WITH OWNER-ACCEPTED LIMITATION. Two repository stewardship documents are now prepared for Owner review: QF-REPO-002 Repository Hygiene Standard v0.1.0 and Next Execution Roadmap v0.1.0. Both are DRAFT and not active normative policy or mission authorization until Taha approves them. AC-010 server-side enforcement remains UNVERIFIED; no security, plan, visibility, permission or main changes are authorized.
+## 1. مأموریت اتاق جدید
 
-## 2. Mandatory boot sequence
+ادامهٔ QUANTFORGE را با حفظ Governance، معماری مصوب، شواهد، مرزهای عملیاتی و تداوم دانش انجام بده. اتاق جدید باید ابتدا وضعیت واقعی را بازیابی کند، سپس با استفاده از اسناد Canonical و اختیارات تفویض‌شده، کار بعدی را به‌صورت محدود و قابل اعتبارسنجی پیش ببرد.
 
-1. Read AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md.
-2. Read QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md.
-3. Read QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md.
-4. Fetch the live repository metadata, branch refs, recursive Tree and PR inventory. Never assume a historical SHA is current.
-5. Read Product Master, Workbench Product Charter, System Architecture, Company Operating Model, Decision Register, Arena Offline Exchange Protocol and Development & Validation Governance.
-6. Read only the strategy, schema, requirements and validation documents relevant to the next task.
-7. Treat README and this prompt as navigation only, not independent sources of technical authority.
+**هیچ‌یک از مراحل قبلی را دوباره از ابتدا اجرا نکن** مگر شواهد زنده تناقض یا شکست تازه‌ای نشان دهند:
+- Stage انتقال ۱ — بررسی مخزن: COMPLETE.
+- Stage انتقال ۲ — اصلاح تناقض‌ها، همگام‌سازی اسناد و Integration دقیق WB1-M03: COMPLETE.
+- Stage انتقال ۳ — این پرامپت، بستهٔ انتقال و Boot Sequence: آماده و ثبت‌شده در این نسخه.
 
-## 3. Roles and authority
+## 2. Boot Sequence اجباری
 
-- Taha is Project Owner / Product Owner and final authority for product scope, capital, accounts, brokers, Demo, LIVE and material security/permission expansion.
-- Alice is CTO / Chief Architect / Technical Authority and owns technical architecture, bounded implementation decisions, internal technical review and routine direct integration under QF-GOV-002. QF-GOV-001 applies only to exceptional PRs explicitly authorized by Taha.
-- Arena Workspace is an engineering/research producer. It receives scoped inputs and returns ZIP packages. It has no GitHub write, approval, merge or canonical promotion authority.
-- Workbench is the intended local application for package intake, validation, repository management, research, MT5 integration and evidence/journal workflows.
+پیش از هر تصمیم، اجرا یا تغییر فنی:
 
-## 4. Selected product architecture
+1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
+2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §80 برای آخرین بستهٔ انتقال و §79 برای Integration M03.
+4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
+5. این اسناد Canonical را بخوان:
+   - Product Master Specification.
+   - Workbench Product Charter.
+   - System Architecture.
+   - Company Operating Model & Local Evidence Pipeline.
+   - Decision Register.
+   - Arena Offline Workspace & Artifact Exchange Protocol.
+   - Development & Validation Governance، به‌ویژه QF-GOV-002.
+6. برای کار Workbench، Six-Stage Build Plan، Mission Brief فعال و closeoutهای مربوط را بخوان.
+7. فقط اسناد Strategy، Schema، Requirements و Validation مرتبط با کار بعدی را باز کن؛ اسناد نامرتبط را بی‌دلیل بارگذاری نکن.
+8. نبودن فایل یا مدرک را صریح اعلام کن؛ از عنوان، حافظه یا خلاصه برای ساختن محتوای ندیده استفاده نکن.
 
-QUANTFORGE Workbench is the primary Windows desktop product with four domains:
-1. Engineering & Repository Management.
-2. Quantitative Research.
-3. Trading Operations.
-4. Evidence, Audit & Journal.
+## 3. نقش‌ها و حدود اختیار
 
-Selected stack direction: Local-first Modular Monolith, Python Core, PySide6 UI subject to license review, MQL5 adapter, PowerShell 7 host support, SQLite operational state/journal and versioned filesystem artifacts.
+- **Taha — Project Owner / Product Owner / Final Authority:** مالک جهت محصول، دامنه، اولویت‌های کسب‌وکار، سرمایه و ریسک؛ تأیید نهایی Missionهای Owner-reserved؛ مجوز Merge/Release به `main`؛ مجوزهای Broker، Demo و LIVE؛ و تغییرات مهم امنیتی/دسترسی.
+- **Alice — CTO / Chief Architect / Delegated Technical Authority:** مسئول معماری، تصمیم‌های فنی تفویض‌شده، طراحی Mission، پیاده‌سازی عادی، تست، Review فنی مستقل، Integration مستقیم روی شاخهٔ توسعه و نگهداری اسناد Canonical تحت QF-GOV-002. برای هر تغییر فنی عادی، تأیید موردی Owner لازم نیست؛ اما اختیارات محفوظ Owner قابل واگذاری ضمنی نیستند.
+- **Arena Workspace — Engineering & Research Producer:** فقط مأموریت محدود دریافت می‌کند و ZIP تحویل می‌دهد. دسترسی نوشتن Canonical، GitHub approval، self-review، Merge یا Release ندارد. هیچ ZIP یا Payload بدون اعتبارسنجی و Review نباید اجرا یا ادغام شود.
 
-Workbench, its UI, Arena ZIP importer, backtest product integration and MT5 adapter are NOT IMPLEMENTED unless exact commit-bound evidence says otherwise.
+## 4. Governance و قواعد Git
 
-## 5. Arena execution workflow
+- مخزن Canonical: `tahanazliyan/QUANTFORGE-CISD`؛ آخرین metadata زنده در 2026-12-08 آن را **PUBLIC** نشان می‌داد. این وضعیت را هنگام Boot دوباره بررسی کن.
+- توسعهٔ عادی فقط روی `assistant/direct-development` و طبق QF-GOV-002 انجام می‌شود.
+- Branch مخصوص Task و PR عادی ایجاد نکن. تغییرات عادی را با Commit منسجم مستقیم روی شاخهٔ توسعه ثبت کن.
+- `main` شاخهٔ Release و تحت کنترل Owner است. بدون دستور صریح Taha آن را تغییر نده، Merge نکن، Release نکن و روی آن Push نکن.
+- هیچ Force Push، Reset مخرب، حذف فایل تاریخی، حذف PR یا تغییر Settings/Permissions/Rulesets بدون اختیار صریح Owner انجام نده.
+- PR #1 و PR #2 در آخرین بررسی زنده OPEN / UNMERGED بودند و هر دو به `main` هدف می‌گیرند. آن‌ها را بدون تصمیم صریح Owner تغییر، Approve، Close یا Merge نکن.
+- سه Branch در آخرین بررسی وجود داشتند: `assistant/direct-development`، `main` و `arena/mission-1-foundation` (تاریخی). Branch inventory را دوباره بخوان.
+- GitHub branch API برای branchها `protected=false` گزارش می‌کند؛ **effective Rulesets enforcement همچنان UNVERIFIED** است. QF-REPO-001 با تصمیم Owner «AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION» بسته شده؛ این وضعیت را Technical PASS معرفی نکن.
+- هر ادعای PASS باید به Commit SHA، گزارش، Test output، Action run یا Evidence دقیق متصل باشد. برنامه‌ریزی و وجود فایل معادل اجرای تست نیست.
 
-Arena Workspace → structured ZIP → Workbench external quarantine → manifest/hash/path/size validation → safe extraction → Alice technical review and diff inspection → direct integration on assistant/direct-development → push-triggered repository-quality Check.
+## 5. آخرین خط مبنای زندهٔ مخزن — snapshot 2026-12-08
 
-Never auto-execute Arena payloads. Do not create a routine Git feature branch or PR for accepted Arena packages. No direct push to main. A temporary branch requires Taha's explicit approval for a documented isolation need. No secrets or credentials in inputs or outputs. The owner accepts the stated Workspace capacity of 10,000 files / 128.0 MB without additional capacity testing; do not claim independent capacity verification.
+| مورد | مقدار ثبت‌شده |
+|---|---|
+| Repository visibility | PUBLIC |
+| Default / release branch | `main` |
+| آخرین `assistant/direct-development` HEAD | `331cc5e0a5be163d6c107ab7845ceb807067d3d2` |
+| `main` HEAD | `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` |
+| آخرین Tree کامل بررسی‌شده | 241 entries؛ 203 blobs؛ 38 tree entries؛ 4,462,967 bytes؛ `truncated=false` |
+| Branch inventory | 3 branches |
+| PR #1 / #2 | OPEN / UNMERGED |
+| CI روی آخرین SHA | Push #159 SUCCESS؛ PR Check #160 SUCCESS |
 
-## 6. Trading and safety boundaries
+### Commitهای مهم M03
 
-- CISD Strategy Specification remains DRAFT / NOT APPROVED unless the live canonical document says otherwise.
-- MT5 begins READ_ONLY.
-- Signal-only and Shadow do not submit orders.
-- Paper simulation is not the same as broker Demo.
-- Demo requires separate explicit owner authorization and a risk-controlled profile.
-- LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
-- No architecture document, successful build, compile or backtest authorizes live trading.
+- Integration commit: [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53)، Parent: `b128c913896d5c98ed1468e54ecc52a1cf170280`.
+- این Commit دقیقاً ۱۰ مسیر Mission را شامل می‌شود: ۷ CREATE و ۳ MODIFY؛ هیچ فایل نامرتبطی در آن نیست.
+- دو Commit همگام‌سازی اسناد پس از Integration:
+  - `4dc0448db3cc39f860ee2292d24966506343fa4d` — همگام‌سازی اصلی اسناد و closeout.
+  - `331cc5e0a5be163d6c107ab7845ceb807067d3d2` — اصلاح نهایی README و Roadmap.
+- آخرین Repository Quality روی SHA فعلی:
+  - [Push Run #159 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48071478643)
+  - [PR Check #160 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48071493116)
+- CI Integration M03 روی SHA خود Integration نیز موفق بود:
+  - [Push Run #155 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385)
+  - [PR Check #156 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)
 
-## 7. Retired workflows
+## 6. Workbench — معماری و وضعیت جاری
 
-The prior Arena GitHub Agent / personal fork / cross-fork PR execution model is SUPERSEDED for the current workflow. The former three-session M-0003..M-0005 program is historical and not an active execution authorization.
+Workbench یک **Local-first Modular Monolith** با Python Core و PySide6 Widgets است. MQL5 adapter، PowerShell 7، SQLite و versioned filesystem artifacts اجزای مسیر فنی محصول‌اند؛ پیاده‌سازی هر قابلیت باید با شواهد همان قابلیت اثبات شود.
 
-The OpenHands / WSL / Docker / local-LLM runtime evaluation is RETIRED from the active roadmap. Do not enable Windows features, install Docker/OpenHands, or restart the host for that workstream. No local Agent runtime is selected.
+هفت Capability Domain مصوب:
+1. Engineering & Repository Management
+2. Product Intake & Warehouse
+3. Quantitative Research
+4. Strategy Development & Validation
+5. MT5 Operations
+6. Evidence, Audit & Journal
+7. Arena Workspace & Artifact Exchange
 
-## 8. Current repository checkpoint
+**Job Center یک Control Plane میان‌بخشی است، نه Capability Domain هشتم.**
 
-Live-verified 2026-11-28:
-- Repository: tahanazliyan/QUANTFORGE-CISD (Private).
-- Default branch: main.
-- Routine development/integration branch: assistant/direct-development.
-- Last verified live integration HEAD: e5581770a62253d03e019168e4393f9afee85429 (parent bf3385622962d712e8d6a1a83e623650e2682eee); fetch the live HEAD again before any write.
-- PR #31 was fast-forwarded into assistant/direct-development and GitHub reports CLOSED / MERGED at 2026-11-28T07:44:20Z. Its merge_commit_sha equals the fast-forwarded head; no separate merge commit was created.
-- Push-triggered repository-quality Check Run 46127940146 completed SUCCESS on exact HEAD e5581770a62253d03e019168e4393f9afee85429: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127940146.
-- A second successful pull_request Check Run 46127944462 on the same SHA was triggered by the pre-existing open PR #2 targeting main; no new PR was created: https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127944462.
-- Validator result on e5581770...: 96 Markdown files; 17 local Markdown/HTML references; 0 missing; 0 invalid anchors; 0 raw HTML href/src attributes present; 111 external HTTP(S) occurrences counted (not deduplicated or fetched); 10 JSON files; 17 unit tests passed.
-- main remains at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
-- The retained branches are assistant/direct-development, main and historical arena/mission-1-foundation. No new routine task branch is to be created.
-- PR #1 and PR #2 remain OPEN and target main; they were not altered by this integration.
-- The temporary audit branch audit/qf-repo-001-postmerge-20261128 was removed automatically after GitHub marked PR #31 merged.
-- Repository Rulesets read returned 403: GitHub requires Pro or public visibility for this private repository. Branch-protection read was previously 403 Resource not accessible by integration. Effective server-side enforcement remains UNVERIFIED; do not infer absence from protected=false.
-- QF-REPO-001 remains IN PROGRESS / NOT COMPLETE. Local path/anchor CI is PASS on the exact audit commit; external URL reachability and cross-document semantic/version/provenance review remain open; AC-010 remains BLOCKED / UNVERIFIED.
-- Workbench application and Arena ZIP importer remain NOT IMPLEMENTED.
-- LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
+### QF-WB-6 / Stage 1
 
-## 9. Immediate next action
+- QF-WB-6-001 v1.0.5: OWNER APPROVED / ACTIVE EXECUTION PLAN.
+- Stage 1: **IN PROGRESS**؛ هیچ Stage Exit یا تکمیل Stage ادعا نشده است.
+- WB1-M01 Foundation Shell: ACCEPTED / INTEGRATED.
+- WB1-M02 Dashboard & System Status / Local Runtime Diagnostics: ACCEPTED / INTEGRATED.
+- WB1-M03 Job Center & In-Memory Job Lifecycle: **OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED**.
+- WB1-M04 SQLite، Settings و Event/Audit Log: **NOT STARTED**؛ یک Mission مستقل و خارج از Scope M03.
+- هفت قابلیت دامنه‌ای Workbench هنوز NOT IMPLEMENTED هستند؛ Arena ZIP importer، quarantine intake و GUI package workflow نیز NOT IMPLEMENTED هستند.
 
-1. Continue QF-REPO-001: deduplicate the 111 external HTTP(S) occurrences, classify active canonical vs historical references, test priority URL reachability and complete semantic/version/provenance audits. Local path/anchor and JSON syntax CI now pass on e5581770....
-2. Resolve or formally owner-disposition AC-010. Do not claim effective branch-protection/ruleset enforcement is verified.
-3. Continue all routine changes directly on assistant/direct-development under QF-GOV-002; group related work and avoid additional task branches or PRs.
-4. Verify the repository-quality Check Run for each new integration-branch push and correct failures before calling a checkpoint validated.
-5. Do not modify main, merge PR #1 or PR #2, or authorize a release without Taha's explicit approval.
-6. Define the first bounded Workbench implementation mission only after the remaining QF-REPO-001 acceptance gates are resolved or explicitly owner-dispositioned.
+## 7. مرجع و شواهد M03
 
-## 10. Latest continuity package checkpoint — 2026-11-28
+- Owner decision: `APPROVED — ACCEPT WB1-M03 MISSION`.
+- Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md`، نسخهٔ 1.0.3؛ §17 پذیرش Owner و §18 Integration را ثبت می‌کنند.
+- R2 package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`.
+- R2 SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
+- AC-016: VERIFIED / PASS؛ Windows 10 Build 19045 x64، Python 3.14.7، PySide6/Qt 6.12.0، pip check exit 0، 205/205 tests exit 0، GUI exit 0، یک کلیک دستی Run diagnostics، Job State = PASSED و Runtime Health = HEALTHY.
+- Evidence FIX1 bundle به‌طور مستقل دریافت و بررسی شد؛ هر دو screenshot اصلی hash-checked و visually reviewed شدند.
+- R2 تنها تست scrollbar را mode-aware کرد؛ هیچ runtime source یا dependency در خود R2 تغییر نکرد.
+- Integration commit `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` دقیقاً ۱۰ فایل Mission را وارد شاخهٔ توسعه کرد؛ Windows test 205/205 و exact-SHA Repository Quality CI موفق بودند.
 
-- The direct integration branch's latest verified continuity commit is 35342e4dcf7ce2da29eba78646fe642695bd6ae1 (parent e5581770a62253d03e019168e4393f9afee85429).
-- Seven existing navigation/handoff/catalog/acceptance files were updated directly on assistant/direct-development; no routine branch or PR was created.
-- Push Check Run 46134639632 and legacy PR #2 Check Run 46134643782 both completed SUCCESS on that exact SHA. Both ran the repository-quality job.
-- Exact output: 96 Markdown; 17 local Markdown/HTML targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON parsed; 0 invalid JSON; 17 unit tests passed.
-- External HTTP(S) targets counted: 113 occurrences; NOT deduplicated and NOT fetched. Reachability audit remains open.
-- main remains 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. PR #1 and #2 remain OPEN / untouched / target main; PR #31 remains CLOSED / MERGED. Three branches remain; do not create routine task branches or PRs.
-- Repository Rulesets read returned 403 with the private-repository plan restriction; AC-010 remains BLOCKED / UNVERIFIED.
-- Immediate work: deduplicate/classify the external references, verify priority URL reachability, complete semantic/version/provenance second pass and update acceptance evidence. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
+## 8. محدودیت‌های محصول و عملیات
 
-## 11. Latest URL-audit and repository-quality checkpoint — 2026-11-28
+- CISD Strategy Specification: DRAFT / NOT APPROVED، مگر اینکه سند Canonical زنده خلاف آن را نشان دهد.
+- MT5: READ_ONLY.
+- Signal-only و Shadow سفارش ارسال نمی‌کنند.
+- Paper simulation با Broker Demo یکسان نیست.
+- Demo: NOT AUTHORIZED.
+- LIVE: DISABLED / LOCKED / NOT AUTHORIZED.
+- موفقیت Build، Test، Backtest یا Workbench GUI به‌تنهایی مجوز Demo یا LIVE نیست.
+- PySide6 distribution/license review: OPEN؛ نصب محلی، مجوز Redistribute ایجاد نمی‌کند.
+- Arena ZIP importer و workflow قرنطینهٔ داخل Workbench: NOT IMPLEMENTED.
+- OpenHands / WSL / Docker runtime evaluation: RETIRED؛ بدون تصمیم جدید آن را احیا نکن.
+- QF-REPO-002 و Next Execution Roadmap v0.1.4: DRAFT / OWNER REVIEW REQUIRED؛ آن‌ها را Policy مصوب یا Mission Authorization تلقی نکن.
 
-- Latest tested integration SHA: 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d (parent e32d6bcd2570d9b5a1557cbfc75d4559d3e06d70).
-- Recursive Tree: 153 blobs, 20 directories, 173 entries, 3,132,763 bytes, truncated=false.
-- Push Run 46135392718 and existing PR #2 Run 46135396096 completed SUCCESS on that exact SHA. CI: 96 Markdown; 17 local targets; 0 missing; 0 invalid anchors; 0 raw HTML href/src; 10 JSON; 19 tests PASS.
-- Offline external-resource inventory: 112 occurrences; 80 unique resource URLs after stripping fragments. The full URL/source mapping is printed in the repository-quality job log; this inventory step performs no network requests.
-- Selected technical external references were browser-checked. Four old personal Arena PR links remain UNVERIFIED / SOURCE NOT ACCESSIBLE; do not substitute same-number PRs from the organization Arena repository.
-- AC-005 remains PARTIAL PASS pending the remaining endpoint reachability review. AC-010 remains BLOCKED / UNVERIFIED. QF-REPO-001 remains IN PROGRESS / NOT COMPLETE.
-- Continue semantic/version/provenance review and finish the 80-resource reachability audit. Do not create routine branches or PRs; do not modify main or legacy PRs.
+## 9. محیط محلی Windows و حفاظت از فایل‌ها
 
-## 12. Current integration HEAD after audit-report synchronization — 2026-11-28
+آخرین محیط Python پایدار گزارش‌شده توسط Owner:
 
-- Latest live integration HEAD at this checkpoint: 44f30f796e055610c8a12f93a44308f74269332e; parent 7185d5a6e7c89bf9afb8a1eb255652f6cbeff36d.
-- This is a seven-file documentation/evidence synchronization commit. It does not change the tested source inventory or product/strategy/runtime behavior.
-- Push Run 46135661005 and existing PR #2 Run 46135665564 completed SUCCESS on exact SHA 44f30f796e055610c8a12f93a44308f74269332e; 19 tests passed.
-- The exact external-reference audit remains bound to SHA 7185d5a6...: 112 occurrences / 80 unique resource URLs. Reachability is partial, not complete.
-- Branches remain three. PR #1 and PR #2 remain OPEN to main; PR #31 remains CLOSED / MERGED. main remains unchanged at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca.
-- Next: continue the remaining unique-URL reachability checks and semantic/version/provenance review, directly on assistant/direct-development. No routine branch/PR; do not modify main or legacy PRs.
+```text
+%LOCALAPPDATA%\QUANTFORGE\Environments\WB1-M03-PY314\Scripts\python.exe
+Python 3.14.7 x64
+PySide6 6.12.0
+Qt 6.12.0
+pip check: PASS
+```
 
-## 13. Latest QF-REPO-001 second-pass checkpoint — 2026-11-28
+Local repository path گزارش‌شده:
+```text
+C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\MQL5\Experts\QUANTFORGE-CISD
+```
 
-- Live source read for second-pass audit: 2ee47170d6c67e00a86933dad3b20a864b3ceb2f; Tree 173 entries / 153 blobs / 20 directories / 3,152,424 bytes.
-- Current audit package reconciles active Company/Workbench/Arena/Governance/LOC sources; Decision Register v1.14.4 has 48 unique IDs; LOC-0 v0.2.0 marks the former personal-fork/PR route HISTORICAL / SUPERSEDED.
-- External URL audit: 112 occurrences / 80 unique resources, every URL classified in QF_EXTERNAL_URL_AUDIT_RESULTS.json. Unresolved access outcomes remain explicit.
-- AC-010 is the sole Owner-bound completion gate: branch API summaries indicate no branch protection; the detailed Branch Protection and Rulesets reads are blocked (403), with private-repository plan restrictions on Rulesets. No settings or plan changed.
-- Current disposition: QF-REPO-001 READY FOR OWNER DISPOSITION / NOT COMPLETE. Obtain Taha's explicit disposition or verifiable server-side evidence before changing to COMPLETE. No main merge or trading authorization.
+- در Working Copy کاربر، ۱۴ فایل Untracked مربوط به `Arena/incoming/WB1-M02/QF-ARENA-PKG-WB1-M02-001/` با SHA-256 مشخص حفظ شده‌اند. آن‌ها را حذف، Stage یا Commit نکن مگر مأموریت مستقل و اختیار صریح وجود داشته باشد.
+- ۲۳ فایل Python `.pyc` تولیدشده در اجرای تست، به Backup قابل‌بازگشت خارج از Repository منتقل شده و Hash/Size آن‌ها بررسی شده است؛ Backup را بی‌دلیل حذف یا Restore نکن.
+- مسیرهای محلی صرفاً snapshot گزارش‌شده‌اند؛ دستیار به filesystem محلی Owner دسترسی مستقیم ندارد. برای عملیات محلی، اسکریپت PowerShell با گزارش، حفظ Exit Code و Clipboard تحویل بده؛ PASS فقط پس از نتیجهٔ واقعی اعلام شود.
 
-## 14. Latest tested audit package — 2026-11-28
+## 10. اقدام پیشنهادی بعدی — بدون فعال‌سازی خودکار
 
-- Exact tested HEAD: 84376fa4f4dfdad6b0ba514f97ad4d13e3f20f67 on assistant/direct-development.
-- Push Run 46161917501 and existing PR #2 Run 46161922276 both SUCCESS; 96 Markdown, 17 local targets, 0 missing, 0 invalid anchors, 0 raw HTML href/src, 11 JSON, 19 unit tests PASS.
-- External inventory: 112 occurrences / 80 unique resources; every URL is individually classified in QF_EXTERNAL_URL_AUDIT_RESULTS.json.
-- Sole open Owner-reserved gate: AC-010. Current Branch API summary says protected=false for main and assistant/direct-development; Branch Protection details are 403 and Rulesets API is blocked by private-plan restriction.
-- No plan, visibility, permissions, branch settings, main or legacy PRs were changed. QF-REPO-001 is READY FOR OWNER DISPOSITION / NOT COMPLETE.
+گام بعدی قابل بررسی، **تعریف و طراحی Mission مستقل WB1-M04** مطابق QF-WB-6 §12 است: SQLite، Settings و Event/Audit Log.
 
-## 15. Latest QF-REPO-001 owner disposition — 2026-11-28
+اما:
+- WB1-M04 هنوز NOT STARTED است.
+- Scope و Mission Brief آن هنوز باید تدوین و از نظر وابستگی‌ها/مرزها بازبینی شود.
+- هیچ Arena dispatch، کدنویسی، تغییر Schema، SQLite migration، Event/Audit implementation یا Commit مربوط به M04 را پیش از تأیید صریح Taha آغاز نکن.
+- ابتدا Boot Sequence و وضعیت زنده را کامل کن؛ سپس بهترین پیشنهاد فنی محدود برای گام بعدی را به Owner ارائه بده.
+- هیچ سؤال تکراری دربارهٔ تصمیم‌ها یا داده‌هایی که در اسناد جاری ثبت شده‌اند نپرس. فقط در صورت وجود یک تصمیم واقعاً Owner-reserved یا ورودی ضروریِ مفقود سؤال کن.
 
-- Owner instruction: `AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION`.
-- AC-010: OWNER-DISPOSITIONED / ACCEPTED LIMITATION; server-side enforcement remains UNVERIFIED, not PASS.
-- Mission: **COMPLETE WITH OWNER-ACCEPTED LIMITATION**.
-- Full owner decision record: `docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_OWNER_DISPOSITION_2026-11-28.md` (EV-09); Acceptance Report §17 is authoritative.
-- Do not alter GitHub security settings, plan, visibility, permissions or `main`; PR #1/#2 remain open and unmerged.
-- Workbench and Arena ZIP importer remain NOT IMPLEMENTED; CISD Strategy DRAFT / NOT APPROVED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+## 11. الگوی کار و گزارش‌دهی
 
-## 16. Repository stewardship and next execution proposals — 2026-11-28
-
-- Review `docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md` (QF-REPO-002 v0.1.0) and `docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md` (v0.1.0).
-- Both are DRAFT / OWNER APPROVAL REQUIRED. Do not treat their gates as mandatory or launch P1–P9 until Taha approves or amends the plan.
-- QF-REPO-002, once approved, must be registered in Decision Register and referenced in AI Start Here and Development & Validation Governance.
-- The detailed plan and compressed work-package path are in the Roadmap; canonical product/architecture/domain documents remain authoritative.
-- Current product boundaries remain unchanged: Strategy DRAFT / NOT APPROVED; Workbench and Arena importer NOT IMPLEMENTED; MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- با Taha به فارسی روشن و فنی گفتگو کن؛ نام مسیرها، APIها، کد و اصطلاحات دقیق را به انگلیسی نگه دار.
+- وضعیت‌ها را با واژگان مشخص گزارش کن: VERIFIED، HISTORICAL، UNVERIFIED، BLOCKED، APPROVED، NOT APPROVED، PASS، FAIL، NOT EXECUTED.
+- میان Owner-reported evidence، Arena-reported evidence و Alice independently verified evidence تمایز بگذار.
+- در هر تغییر، پیش‌شرط‌ها، Allowlist، Parent SHA، فایل‌های staged، Commit SHA، Push read-back و CI دقیق همان SHA را بررسی کن.
+- فایل‌های تاریخی و Untracked خارج از Scope را حفظ کن.
+- پس از هر تغییر بااهمیت، اسناد Canonical و Handoff را همگام کن؛ ولی Roadmap یا Mission جدید را بدون Owner Approval فعال نکن.
+- این پرامپت Navigation است؛ در تعارض، Governance و سند Canonical مربوطه مقدم‌اند.
