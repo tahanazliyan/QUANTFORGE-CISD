@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.21.4
+- Version: 1.22.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -329,3 +329,13 @@
 - Approved scope: one in-process Runtime Diagnostics job, one Qt worker, one active run and session-only memory history capped at 50.
 - Arena dispatch is ZIP-only; source and target-base SHAs must equal the live branch SHA read immediately before dispatch. Alice independent technical review and Owner final acceptance remain mandatory.
 - No M03 code or execution is claimed. Cross-document references: Mission Brief, QF-WB-6 §12, Current Session Handoff §76, Knowledge Index §25, File Catalog §14.29.
+
+
+## 2026-12-08 — WB1-M03 final Owner acceptance and AC-016 closeout
+
+- Taha issued `APPROVED — ACCEPT WB1-M03 MISSION`; WB1-M03 is **OWNER ACCEPTED / MISSION CLOSED**.
+- R2-TESTFIX package SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`; AC-016 is **VERIFIED / PASS** from Windows 10 x64 evidence (205/205 tests, pip check 0, real GUI exit 0, manual Run confirmed, Job PASSED, Runtime Health HEALTHY).
+- Alice independently reviewed bridge artifact `16091613216`, source archive hash, 51/51 package sidecar records, report/log consistency and both original screenshots.
+- Sanitized closeout: `Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md`.
+- Mission acceptance and source integration are separate. The exact ten-path payload is NOT YET INTEGRATED; integration/read-back/exact-SHA CI remain pending. `main` unchanged.
+- Canonical references: Mission Brief §17, QF-WB-6 §12, Current Session Handoff §78, Knowledge Index §26, File Catalog §14.30. Stage 1 remains IN PROGRESS; M04 NOT STARTED.
