@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.15.0
+- Version: 4.16.0
 - Status: ACTIVE
 - Updated: 2026-12-08
 - Branch: `assistant/direct-development`
@@ -532,6 +532,7 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 ## 17. QF-WB-6 — Workbench six-stage build program — 2026-11-30
 
 - Canonical plan: [QUANTFORGE Workbench Six-Stage Build Plan](QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md), Document ID QF-WB-6-001, v1.0.0.
+| WB1-M04 Mission Brief — SQLite, Settings & Event/Audit Log | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md` | QF-WB1-M04-001 v0.1.0; DRAFT / OWNER REVIEW REQUIRED; proposed scope, allowlist, ACs and dispatch gate. |
 - Status: OWNER APPROVED / ACTIVE EXECUTION PLAN; IMPLEMENTATION NOT STARTED.
 - Taha approved the six-stage program on 2026-11-30. This is an execution-plan approval, not evidence that any Workbench component has been built or validated.
 - The six stages build one evolving Local-first Modular Monolith: Foundation Shell; Engineering & Arena Exchange; Product Warehouse; Quantitative Data Platform; Strategy & Research Studio; MT5 Operations & Product Readiness.
@@ -669,4 +670,17 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - The live baseline before this documentation update was `f0c568e5b76306877ad74b9371a1cdbe2dc8b5e4`. Repository visibility was PUBLIC; branch refs were the three known branches; PR #1 and #2 remained OPEN / UNMERGED targeting `main`; exact-HEAD Repository Quality Push #161 and PR Check #162 were SUCCESS. Recursive Tree: 241 entries, 203 blobs, 38 tree entries, 4,471,282 blob bytes, `truncated=false`.
 - No change to `main`, PRs, GitHub settings, permissions, Rulesets, Demo/LIVE authority or M04 execution is authorized by this documentation checkpoint.
 - Next technical action for consideration: prepare a bounded WB1-M04 Mission Brief for Owner review. Do not dispatch Arena or implement SQLite/schema/migrations/Event/Audit behavior before the separate explicit Owner approval.
+
+
+
+## 30. WB1-M04 — Mission Brief prepared for Owner review — 2026-12-08
+
+- Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md`, Document ID `QF-WB1-M04-001`, v0.1.0 — **DRAFT / OWNER REVIEW REQUIRED / NOT APPROVED / NOT DISPATCHED**.
+- Parent execution plan: QF-WB-6-001 v1.0.7 — OWNER APPROVED / ACTIVE; Stage 1 remains IN PROGRESS.
+- Scope proposed: local SQLite operational persistence and schema versioning; persisted M03 Job history; fixed non-sensitive Settings; operational append-only Event/Audit Log; interrupted-run recovery; visible fail-closed storage behavior.
+- Design preserves Python Core / PySide6 presentation separation, GUI-thread-only SQLite access, stdlib sqlite3, no new dependency, no CISD market-event schema changes, no navigation expansion and no trading capability.
+- Acceptance criteria: WB1-M04-AC-001 through AC-022. Proposed exact allowlist: 20 CREATE + 6 MODIFY paths.
+- Draft source baseline reviewed: `5f89e836e881698945eae01a59b33fdc2d4933f8`. This SHA is historical for draft review only; a new exact live HEAD must be pinned after any Owner approval and before dispatch.
+- No implementation, database schema/migration execution, Arena dispatch, ZIP production, application test, local environment change or `main` change was performed in preparing this Mission Brief.
+- Next action: Owner reviews and explicitly accepts or rejects the exact v0.1.0 scope. Suggested approval token: `APPROVED — ACCEPT WB1-M04 MISSION v0.1.0`. After approval, Alice will pin a fresh source SHA and prepare ZIP-only Arena dispatch; no automatic approval or dispatch is inferred.
 

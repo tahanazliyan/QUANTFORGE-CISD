@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.20.2
+- Version: 1.20.3
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-08
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest verified pre-handoff baseline; must be re-read live before work): `e4feb4b6306c4bec69b3a11b968da027cd2ecdbc`
+- Snapshot SHA (latest design-review baseline; must be re-read live before work): `5f89e836e881698945eae01a59b33fdc2d4933f8`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §82 برای آخرین Read-back/CI و §79 برای Integration M03.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §83 برای WB1-M04 Mission Brief و §82 برای آخرین Read-back/CI.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -102,12 +102,12 @@ Workbench یک **Local-first Modular Monolith** با Python Core و PySide6 Widg
 
 ### QF-WB-6 / Stage 1
 
-- QF-WB-6-001 v1.0.6: OWNER APPROVED / ACTIVE EXECUTION PLAN.
+- QF-WB-6-001 v1.0.7: OWNER APPROVED / ACTIVE EXECUTION PLAN.
 - Stage 1: **IN PROGRESS**؛ هیچ Stage Exit یا تکمیل Stage ادعا نشده است.
 - WB1-M01 Foundation Shell: ACCEPTED / INTEGRATED.
 - WB1-M02 Dashboard & System Status / Local Runtime Diagnostics: ACCEPTED / INTEGRATED.
 - WB1-M03 Job Center & In-Memory Job Lifecycle: **OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED**.
-- WB1-M04 SQLite، Settings و Event/Audit Log: **NOT STARTED**؛ یک Mission مستقل و خارج از Scope M03.
+- WB1-M04 SQLite، Settings و Event/Audit Log: Mission Brief v0.1.0 **DRAFT / OWNER REVIEW REQUIRED**؛ Execution **NOT STARTED**؛ Arena Dispatch یا implementation تا تأیید صریح Owner مجاز نیست.
 - هفت قابلیت دامنه‌ای Workbench هنوز NOT IMPLEMENTED هستند؛ Arena ZIP importer، quarantine intake و GUI package workflow نیز NOT IMPLEMENTED هستند.
 
 ## 7. مرجع و شواهد M03

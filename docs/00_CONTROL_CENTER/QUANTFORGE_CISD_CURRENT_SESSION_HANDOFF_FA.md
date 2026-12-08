@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.77.0
+- Version: 1.78.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-08
 
@@ -2688,4 +2688,40 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Post-commit recursive Tree: 241 entries, 203 blobs, 38 tree entries, 4,480,943 blob bytes, `truncated=false`.
 - Repository metadata remains PUBLIC; `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #1 and PR #2 remain OPEN / UNMERGED and target `main`; PR #2 head now equals the verified development commit. No PR was changed or merged.
 - This verification records the preceding documentation commit and its exact-SHA CI. The successor room must still re-read the current live branch ref and Actions before any subsequent write.
+
+
+
+## 83. 2026-12-08 — WB1-M04 Mission Brief v0.1.0 prepared for Owner review
+
+### Live baseline and M03 preservation
+
+- Repository metadata: PUBLIC; default branch `main`.
+- Live development source at design review: `5f89e836e881698945eae01a59b33fdc2d4933f8`; `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Exact-HEAD Repository Quality Push Run #165: [48095010571 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48095010571); PR Check #166: [48095029102 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48095029102). Both runs match the source SHA above.
+- Recursive Tree at the source baseline: 241 entries, 203 blobs, 38 tree entries, 4,482,722 blob bytes, `truncated=false`.
+- Branches remain `assistant/direct-development`, `main`, `arena/mission-1-foundation`. PR #1 and PR #2 remain OPEN / UNMERGED, both targeting `main`; neither was modified.
+- M01/M02 remain accepted/integrated. M03 remains OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED; AC-016 remains VERIFIED / PASS on the previously inspected Windows evidence. No M03 code or test was changed in this design work.
+
+### Source-code and architecture review
+
+- Reviewed current `JobController`, `JobRun` domain contract, fixed job registry, Job Center page, application assembly and main window.
+- Confirmed Job history is currently in-memory, capped at 50, and not persisted; the controller owns lifecycle updates on the GUI thread, while the worker executes only the fixed diagnostics callable.
+- Confirmed no SQLite, Settings, operational Audit or Migration implementation exists in the current Workbench source tree.
+- Reviewed System Architecture §8.5 / QF-ARCH-003, §9.4, §14 and Workbench Six-Stage Build Plan §3/§5/§12. SQLite is the approved embedded operational store; versioned filesystem artifacts remain authoritative for large and immutable evidence.
+
+### Mission Brief prepared
+
+- New canonical draft: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md`, QF-WB1-M04-001 v0.1.0 — **DRAFT / OWNER REVIEW REQUIRED / NOT APPROVED / NOT DISPATCHED**.
+- Proposed scope: SQLite schema/migrations, M03 Job history persistence, fixed non-sensitive Settings, operational append-only Event/Audit Log, interrupted-run recovery and fail-closed storage behavior.
+- Proposed data path: `%LOCALAPPDATA%\QUANTFORGE\Workbench\workbench.sqlite3`; Python stdlib `sqlite3`; one GUI-thread-owned connection; no new package dependency.
+- Proposed exact allowlist: 20 CREATE + 6 MODIFY paths. Proposed ACs: WB1-M04-AC-001 through AC-022.
+- Plan updated to QF-WB-6-001 v1.0.7; Company Operating Model v1.4.5; Knowledge Index v4.16.0; this Handoff v1.78.0; root prompt v1.20.3. These updates record a DRAFT only and do not alter the Owner-approved QF-WB-6 scope.
+
+### Approval and execution boundary
+
+- WB1-M04 execution remains **NOT STARTED**. No Arena dispatch, ZIP production, implementation, SQLite schema/migration execution, local filesystem/database creation, application test or release was performed.
+- The draft source SHA is a review snapshot only. If Owner accepts the exact Brief, Alice must re-read and pin the fresh live development HEAD before Arena dispatch.
+- Required Owner action: accept/reject exact Mission Brief v0.1.0. Suggested approval token: `APPROVED — ACCEPT WB1-M04 MISSION v0.1.0`.
+- After acceptance, Arena receives only sanitized scope-limited inputs and returns ZIP; Alice quarantines, validates, tests and independently reviews before direct integration under QF-GOV-002.
+- `main`, PR #1/#2, repository settings, permissions, Rulesets, Demo and LIVE remain unchanged and unauthorized.
 

@@ -1,7 +1,7 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.4
+- Version: 1.4.5
 - Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
 - Decision date: 2026-11-24
 - Last updated: 2026-12-08
@@ -240,17 +240,17 @@ As of 2026-11-29:
 This factual checkpoint supersedes the 2026-11-29 implementation snapshot above where later evidence exists; it does not alter the approved product scope or activate a new Mission.
 
 - Workbench Charter: v1.1.4, APPROVED PRODUCT / TECHNICAL DIRECTION.
-- QF-WB-6-001: v1.0.5, OWNER APPROVED / ACTIVE; Stage 1 remains **IN PROGRESS**.
+- QF-WB-6-001: v1.0.7, OWNER APPROVED / ACTIVE; Stage 1 remains **IN PROGRESS**.
 - WB1-M01: ACCEPTED / INTEGRATED.
 - WB1-M02: ACCEPTED / INTEGRATED.
 - WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED by exact-scope commit `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`; AC-016 remains VERIFIED / PASS on the recorded Windows evidence.
-- WB1-M04 (SQLite, settings and Event/Audit Log): **NOT STARTED**. No implementation, migration or Arena dispatch is authorized by this status note.
+- WB1-M04 (SQLite, settings and Event/Audit Log): **EXECUTION NOT STARTED**; Mission Brief v0.1.0 is **DRAFT / OWNER REVIEW REQUIRED**. No implementation, migration or Arena dispatch is authorized.
 - The seven capability-domain feature sets, Arena ZIP importer, quarantine intake and Workbench package workflow remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains **OPEN**. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
 ## 9. Historical immediate next action — 2026-11-29 (superseded by current Workbench checkpoint)
 
-The paragraph below records the 2026-11-29 continuation proposal only. It is retained as historical context and is not the current next action. Current continuation is recorded in Current Session Handoff §81: consider preparing a bounded WB1-M04 Mission Brief for Owner review; WB1-M04 remains NOT STARTED and no implementation, schema/migration change or Arena dispatch may begin before the required explicit Owner approval.
+The paragraph below records the 2026-11-29 continuation proposal only. It is retained as historical context and is not the current next action. Current continuation is recorded in Current Session Handoff §83: WB1-M04 Mission Brief v0.1.0 has been prepared for Owner review; execution remains NOT STARTED and no implementation, schema/migration change or Arena dispatch may begin before explicit Owner approval.
 
 ## 10. Change control
 
@@ -305,3 +305,4 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.4.2 | 2026-11-28 | Reconcile active Arena ZIP/Workbench/Python Core direction across roles and Local Operations; remove stale personal-fork/PR wording and duplicate metadata. |
 | 1.4.3 | 2026-11-29 | Align the company operating model with the seven-domain Workbench Charter; establish Product Intake & Warehouse as a first-class domain; clarify Python Core/PySide6 application/presentation and PowerShell 7 host-support boundaries. QF-GOV-002 is unchanged. |
 | 1.4.4 | 2026-12-08 | Reconcile QF-REPO-001 AC-010's Owner-accepted limitation with active QF-GOV-002 controls; record the current M01–M03 integration and M04 not-started status; clarify the historical next-action snapshot. No change to owner release authority or Workbench scope. |
+| 1.4.5 | 2026-12-08 | Record the WB1-M04 Mission Brief v0.1.0 as DRAFT / OWNER REVIEW REQUIRED, while keeping execution NOT STARTED and all implementation/dispatch gates intact. |
