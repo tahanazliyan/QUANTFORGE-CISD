@@ -15,7 +15,7 @@
 - UI baseline: PySide6 6.12.0 / Qt Widgets
 - Design baseline at draft registration: 1eed50e36228d561f6408e2181e4885197efbef0
 
-> This is a technical proposal for Taha's review. It does not authorize Arena dispatch or implementation. At dispatch, re-read the live branch and set both package fields source_commit_sha and target_base_commit_sha to that same exact SHA.
+> **Current disposition (2026-12-08): OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATION PENDING.** The technical scope below is the approved Mission contract. Dispatch and execution instructions in earlier sections are retained as historical process records; §17 is the authoritative final acceptance record. No `main` release or trading authorization is implied.
 
 ---
 
@@ -293,12 +293,13 @@ Arena MISSION_REPORT.md must include exact source/target SHA; summary and comple
 | 1.0.2 | 2026-12-08 | Recorded completion of all 16 ACs, independent AC-016 Windows evidence review and Taha's final Owner acceptance. Technical scope and allowlist are unchanged; canonical payload integration remains a separate pending action. |
 
 
-## 15. Owner approval and dispatch authorization
+## 15. Historical owner approval and dispatch authorization — 2026-12-03 (superseded by §17)
 
 - Owner: Taha, Project Owner.
 - Decision: **APPROVED** on 2026-12-03 in the current QUANTFORGE continuation.
 - Approved artifact: this Mission Brief v1.0.0 technical scope, now recorded as v1.0.1 with status-only metadata update.
 - Dispatch: **AUTHORIZED** for Arena ZIP-only bounded execution.
+- Historical status note: the `EXECUTION NOT STARTED` and dispatch-readiness statements in this section describe the 2026-12-03 checkpoint only. They were superseded by the completed execution and final acceptance recorded in §17 on 2026-12-08.
 - Execution: **NOT STARTED** until Arena accepts the dispatch and begins its work.
 - Dispatch source/target SHA: must be re-read from live assistant/direct-development immediately before dispatch; the dispatch manifest must set source_commit_sha and target_base_commit_sha to the same exact SHA.
 - Arena must not write to Canonical, access GitHub credentials, self-review, approve or merge. Return one immutable ZIP under Arena Offline Exchange Protocol v1.2.0.
