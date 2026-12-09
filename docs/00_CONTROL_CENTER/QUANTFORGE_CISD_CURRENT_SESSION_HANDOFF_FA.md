@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.83.0
+- Version: 1.84.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-09
 
@@ -2839,3 +2839,31 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 5. Keep Arena as the approved workflow until Taha explicitly approves a workforce-model change.
 
 No changes to `main`, PRs, repository settings, GitHub permissions, Rulesets, broker/MT5/Demo/LIVE authorization or M04 integration are made by this checkpoint.
+
+## 89. 2026-12-09 — Canonical documentation synchronization and OpenCode pilot registration
+
+### Documentation synchronization commits
+
+- Commit 1: `5322a5c1cb9ebdcfbe716fdfeab52b7cee3da90d` (parent `9e98b80289dcc95ad6f6d850b5795a41c6f59a71`) updated six canonical documents: README, Current Session Handoff, root continuation prompt, Knowledge Index, File Catalog and Decision Register. It registered QF-AGENT-008 as **PROPOSED / NOT APPROVED** without changing the approved Arena workforce model.
+- Repository Quality Push Run #48360075891 and PR Check Run #48360090862 failed at relative Markdown target validation because README linked the OpenCode Pilot document before that new file existed in the first documentation commit. The job log identified the missing relative target twice. This was a documentation sequencing failure, not a Workbench code/test failure; it is retained here rather than hidden.
+- Commit 2: `8b458930e10530bd6c65d006b608faf97f9e1891` (parent `5322a5c1cb9ebdcfbe716fdfeab52b7cee3da90d`) added `AGENTS.md`, the proposed OpenCode Engineering Workflow Pilot and synchronized `Arena/README.md` plus `Arena/incoming/README.md` with the PUBLIC transport-only model and current WB1-M04 status.
+- Repository Quality Push Run #48360242142 and PR Check Run #48360258640 both completed SUCCESS on the exact Commit 2 SHA. All steps succeeded: Markdown/relative paths/JSON validation, external URL inventory (offline) and repository validator unit tests.
+
+### Current canonical source after Commit 2 (pre-this continuity update)
+
+- `assistant/direct-development`: `8b458930e10530bd6c65d006b608faf97f9e1891`.
+- Tree: `886e899a5ed321f85a9b4d07b0fd15664b349fce`; 246 entries, 208 blobs, 38 trees; `truncated=false`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Branch inventory remains `assistant/direct-development`, `main`, `arena/mission-1-foundation`. PR #1 and #2 remain OPEN / UNMERGED, targeting `main`.
+- Repository visibility remains PUBLIC. Rulesets / effective branch protection remain UNVERIFIED under the existing Owner-accepted limitation.
+
+### OpenCode pilot registration — no adoption implied
+
+- `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md` v0.1.0 is a **PROPOSED / NOT APPROVED / NOT ACTIVE** pilot document. Decision Register v1.14.7 adds QF-AGENT-008 with the same proposed disposition.
+- Root `AGENTS.md` provides project-specific instructions; it is not a technical sandbox or permission enforcement boundary.
+- No `opencode.json(c)`, `.opencode/` agents/skills/commands or MCP servers have been added. Those remain gated on a read-only local diagnostic of the Owner's installed OpenCode version and effective global/project/system configuration.
+- DeepSeek V4.1 Flash Free uses the hosted OpenCode Console inference service, not local LLM inference. Its free availability is time-limited according to the current official catalogue. Do not send secrets/private files and do not enable paid fallback or auto-recharge.
+- Arena remains the currently approved bounded ZIP producer under QF-ORG-003/QF-ORG-004. OpenCode has not been approved as a replacement. User's explicit workforce-model decision remains required before that change.
+- Next step: run the supplied read-only OpenCode Windows diagnostic; only then author and test project-scoped permissions, agents and Skills.
+
+No M04 source code was integrated, no M04 AC was accepted, and no main/PR/repository settings/permissions/broker/MT5/Demo/LIVE operation was changed by these documentation commits.
