@@ -1,7 +1,7 @@
 # QUANTFORGE — استاندارد اجرای امن عملیات PowerShell و Git
 
 - Document ID: QF-OPS-001
-- Version: 0.1.0
+- Version: 0.1.1
 - Status: DRAFT / OWNER REVIEW REQUIRED
 - Date: 2026-12-09
 - Project Owner: Taha
@@ -90,6 +90,20 @@ if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; throw 'PowerShell sy
 - خروجی PASS در Dry Run به معنی آپلود موفق نیست.
 - انتقال واقعی فقط با گزینهٔ عملیاتی صریح و پس از بررسی خروجی Dry Run مجاز است.
 - پس از Push، Remote commit و اجرای Bridge باید جداگانه تأیید شوند.
+
+### OPS-006 — شکست DNS پیش از بررسی Remote با Git
+
+**رخداد:** 2026-12-09، اسکریپت Safe Fast-Forward Sync هنگام اجرای `git ls-remote origin refs/heads/assistant/direct-development` با exit code 128 متوقف شد: `Could not resolve host: github.com`.
+
+**اثر و مرز:** کنترل‌های محلی شامل Repository root، Origin، branch، Local HEAD مورد انتظار و Working Tree clean پیش از درخواست Remote اجرا شده بودند. شکست در مرحلهٔ DNS رخ داد؛ بنابراین `fetch` و `pull --ff-only` فراخوانی نشدند و هیچ تغییر Git ناشی از Sync انجام نشد.
+
+**پیشگیری:**
+- پیش از تکرار Git Sync، DNS سیستم با `Resolve-DnsName github.com -Type A -DnsOnly` بررسی شود.
+- آدرس‌های DNS پیکربندی‌شده با `Get-DnsClientServerAddress` ثبت و هر resolver با `Resolve-DnsName -Server <DNS-IP>` جداگانه آزمایش شود.
+- پس از موفقیت DNS، ارتباط HTTPS با `Test-NetConnection github.com -Port 443` بررسی شود.
+- این مراحل فقط تشخیصی و read-only هستند؛ DNS، proxy، VPN، adapter یا firewall بدون تشخیص ریشه‌ای تغییر نکنند.
+- تا زمانی که DNS و HTTPS قابل دسترسی نیستند، `git ls-remote`, `fetch` و `pull` را پشت‌سرهم تکرار نکنید. ابتدا خطای شبکه را ثبت و رفع کنید؛ سپس Remote SHA دوباره با مقدار pin شده مقایسه شود.
+- خطای DNS را با PASS محلی یا موفقیت اسکریپت همگام‌سازی اشتباه نگیرید؛ وضعیت باید BLOCKED باقی بماند.
 
 ---
 
@@ -202,3 +216,4 @@ if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; throw 'PowerShell sy
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-09 | پیش‌نویس اولیه بر اساس رخدادهای واقعی اجرای PowerShell، inventory فایل‌های untracked/ignored، تفاوت Local/Remote HEAD و قواعد Arena Package Bridge. |
+| 0.1.1 | 2026-12-09 | ثبت OPS-006 برای شکست DNS پیش از Git remote verification و الزام به تشخیص read-only شبکه پیش از تکرار Sync. |
