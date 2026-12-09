@@ -1,6 +1,6 @@
 # Arena — Controlled Delivery Records
 
-**Purpose:** This directory contains an isolated repository-side mirror for owner-supplied Arena package contents and a separate index of approved, sanitized closeout records. `incoming/` is untrusted data storage only—not a quarantine workspace, source directory or execution environment.
+**Purpose:** This directory contains an isolated repository-side transport mirror for owner-supplied Arena package contents and a separate index of approved, sanitized closeout records. `incoming/` is untrusted data storage only—not a quarantine workspace, source directory or execution environment.
 
 ## Mandatory delivery workflow
 
@@ -9,7 +9,7 @@
 3. Upload the exact Mission Brief Markdown file and give the Agent the Mission-specific execution prompt and Source/Target SHA supplied by Alice.
 4. Ask Arena to create and test the allowlisted files in its own session workspace. Arena must not push, commit, create a PR or change Canonical.
 5. Download the completed workspace as one ZIP from the Arena session.
-6. Either attach the ZIP to the QUANTFORGE conversation, or mirror the extracted package contents under `incoming/<MISSION-ID>/<PACKAGE-ID>/` so Alice can inspect them from the private repository. The repository mirror is only a transport copy and does not replace quarantine or verification.
+6. Either attach the ZIP to the QUANTFORGE conversation, or mirror the extracted package contents under `incoming/<MISSION-ID>/<PACKAGE-ID>/` so Alice can inspect them from the public repository. The repository mirror is only a transport copy and does not replace quarantine or verification.
 7. Alice independently validates the package. Only after technical acceptance may approved, sanitized reports or evidence summaries be added under `approved/`; no unreviewed file may be copied into source/runtime paths.
 
 ## Incoming package mirror (`incoming/`)
@@ -43,13 +43,14 @@ Never upload or commit here:
 
 A SHA-256 match proves byte integrity against a known digest; it does not prove producer trust, correctness, safety or authorization.
 
-## Current mission
+## Current mission — 2026-12-09
 
-- Mission: `WB1-M01` — Workbench Foundation Shell / Main Window and Navigation.
-- Canonical Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md`.
-- Status: `WB1-M01 ACCEPTED` on 2026-12-02. See [sanitized Package 003 closeout](approved/WB1-M01/QF-WB1-M01-PKG-003-CLOSEOUT-2026-12-02.md). Arena's AC-010 remains NOT EXECUTED in its own report; the Project Owner's separate Windows evidence closes that criterion.
-- Next mission: `WB1-M02` — package intake and independent review are pending; no acceptance is claimed.
-- Arena returns a ZIP only. Alice reviews it; accepted changes are integrated directly on `assistant/direct-development` under QF-GOV-002.
+- WB1-M01: ACCEPTED / INTEGRATED.
+- WB1-M02: ACCEPTED / INTEGRATED.
+- WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED at `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`.
+- WB1-M04: Mission Brief v0.1.0 OWNER APPROVED; Arena Packages 005 and 006 have been received in the conversation but remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED. Revision 006 has two open manifest/report consistency findings; Revision 007 is requested but not yet received. AC-007, AC-016 and AC-020 Windows evidence remains NOT EXECUTED.
+- OpenCode is under evaluation as a project-local engineering pilot; it is not an approved replacement for Arena. See the proposed OpenCode Engineering Workflow Pilot.
+- Stage 1 remains IN PROGRESS. Arena returns ZIP only; Alice reviews independently; accepted changes integrate directly on `assistant/direct-development` under QF-GOV-002.
 
 ## Canonical references
 
