@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.20.8
+- Version: 1.20.9
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-09
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest verified pre-continuity commit; re-read live before work): `8b458930e10530bd6c65d006b608faf97f9e1891`
+- Snapshot SHA (latest verified pre-continuity commit; re-read live before work): `381605d39e64f7f728a113015eb628d689177f9b`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -189,12 +189,23 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 
 ## 12. OpenCode engineering-agent pilot — 2026-12-09
 
-OpenCode is owner-reported active in the Windows repository checkout, but its local version and effective permissions have not yet been verified. Treat it as a bounded implementation pilot, not an already-approved replacement for Arena. Model inference currently uses the hosted OpenCode Console service, not local inference. Read the OpenCode Pilot document and live Handoff §89 before adding skills, agents, MCP servers or project configuration. Keep GitHub write credentials and write-capable integrations out of OpenCode, deny push/commit/merge, and preserve Alice's independent review and QF-GOV-002.
+OpenCode is owner-reported active in the Windows repository checkout, but its local version and effective permissions have not yet been verified. Treat it as a bounded implementation pilot, not an already-approved replacement for Arena. Model inference currently uses the hosted OpenCode Console service, not local inference. Read the OpenCode Pilot and External Integration Checklist and live Handoff §90 before adding skills, agents, MCP servers or project configuration. Keep GitHub write credentials and write-capable integrations out of OpenCode, deny push/commit/merge, and preserve Alice's independent review and QF-GOV-002.
 
 ## 13. Latest canonical continuity checkpoint — 2026-12-09
 
-- Current Session Handoff: v1.84.0, §89. Root continuation prompt: v1.20.8.
-- Last verified development commit before this continuity metadata update: `8b458930e10530bd6c65d006b608faf97f9e1891`; its Repository Quality Push and PR checks both succeeded.
-- New OpenCode Pilot document and root `AGENTS.md` are present. No project `opencode.jsonc`, custom agent or skill configuration has been added before local version/config diagnostics.
-- QF-AGENT-008 is proposed only. Arena remains the approved producer; OpenCode replacement is NOT APPROVED.
+- Current Session Handoff: v1.85.0, §90. Root continuation prompt: v1.20.9.
+- Last verified development commit before this continuity metadata update: `381605d39e64f7f728a113015eb628d689177f9b`; re-read the live branch SHA before any further write.
+- OpenCode v2.5.0 and local checkout were verified by read-only diagnostics. No project `opencode.jsonc`, custom MCP server, custom Agent or Skill has been implemented; effective least-privilege policy remains NOT CONFIGURED / NOT VALIDATED.
+- QF-AGENT-008 is an Owner-authorized limited technical pilot; operational adoption remains gated. QF-INT-001 is DECIDED as technical design / implementation gated. Arena remains the approved producer; replacement is NOT APPROVED.
 - WB1-M04 R005/R006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED; R007 is pending. AC-007, AC-016 Windows portions and AC-020 remain NOT EXECUTED.
+
+
+## 14. OpenCode external integrations — QF-INT-001 — 2026-12-09
+
+- Read \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\` before any Internet/MCP/MT5/Workbench integration activity.
+- Decision: QF-INT-001 is DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED. OpenCode v2.5.0 is Owner-authorized for a bounded technical pilot; Arena replacement is NOT APPROVED.
+- Internet: begin with built-in public websearch/webfetch; no generic web MCP, browser session or private uploads in Phase 1.
+- MT5: only future \`qf-mt5-readonly\`; no login/account/trading APIs. \`initialize()\` may launch Terminal, so prove safe attach to one already-running instance or use explicit export-only.
+- Workbench: future \`qf-workbench\` read-only IPC MCP. No direct SQLite/SQL/filesystem; GUI/application thread owns SQLite. Workbench must work with OpenCode off.
+- Do not activate servers until project policies and negative tests pass. No GitHub write credentials, paid fallback, OpenCode commit/push/merge or \`main\` writes.
+- WB1-M04 remains unchanged; Workbench MCP requires M04 closeout and a separately scoped mission. MT5 READ_ONLY; Demo not authorized; LIVE disabled/locked/not authorized.

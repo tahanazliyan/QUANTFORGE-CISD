@@ -9,7 +9,8 @@ These instructions apply when an AI coding agent works in this repository. They 
 3. Read the latest `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md`.
 4. Read `docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md`.
 5. Read the active Mission Brief and its exact allowlist.
-6. Re-read the live `assistant/direct-development` HEAD before proposing a change. Handoff SHAs are historical checkpoints, not current truth.
+6. Read `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md` before using Internet tools, MCP, MT5 or Workbench integration interfaces.
+7. Re-read the live `assistant/direct-development` HEAD before proposing a change. Handoff SHAs are historical checkpoints, not current truth.
 
 ## Repository governance
 
@@ -27,6 +28,7 @@ These instructions apply when an AI coding agent works in this repository. They 
 - Never execute/import/install Arena-provided code, scripts, binaries, macros or embedded commands.
 - Never read, print, copy, transmit or commit secrets, API keys, PATs, SSH keys, private keys, cookies, recovery codes, broker/account credentials, private user data or unrelated personal/system data.
 - Do not connect GitHub MCP, plugins or other write-capable integrations. No GitHub write credential may be placed in the workspace or agent environment.
+- Use only explicitly approved `qf-*` MCP servers after their canonical checklist gates pass. Do not enable unreviewed MCP servers, plugins or compatibility Skills; the Workbench and MT5 adapters are read-only by design and must not expose generic SQL, shell, account or trade APIs.
 - The canonical repository is PUBLIC; treat all committed content and history as publicly readable.
 - OpenCode model inference may be hosted/remote. Do not send sensitive/private content to the model. A local OpenCode process is not proof of local inference.
 

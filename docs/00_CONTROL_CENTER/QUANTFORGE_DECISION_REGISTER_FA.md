@@ -1,7 +1,7 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.7
+- Version: 1.14.8
 - Status: ACTIVE
 - Last updated: 2026-12-09
 
@@ -30,7 +30,7 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-AGENT-002 | OpenHands Agent Canvas + Agent Server with per-conversation isolated Docker execution is the local runtime candidate; Rootless WSL2 compatibility remains unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3–4, 7 |
 | QF-AGENT-003 | Agent hosting and LLM inference are independent; zero API cost requires local inference and no Cloud fallback | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
 | QF-AGENT-004 | Local Agent execution begins in offline Patch Mode; no GitHub credential or direct write path is provided to the Agent | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3.3, 8–9 |
-| QF-AGENT-008 | OpenCode project-local engineering pilot | PROPOSED / NOT APPROVED | OpenCode Engineering Workflow Pilot §1; Handoff §88 |
+| QF-AGENT-008 | OpenCode project-local engineering pilot (bounded technical pilot; Arena replacement not approved) | AUTHORIZED LIMITED PILOT / ADOPTION GATES OPEN | OpenCode Engineering Workflow Pilot §§1, 10–12; Handoff §90 |
 | QF-AGENT-005 | Official all-in-one Agent Canvas Docker image requiring --privileged is rejected; Agent execution must not receive Docker Socket | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §3.4 |
 | QF-AGENT-006 | Frontend-only Canvas + trusted host Agent Server using per-conversation Docker runtime is the revised local candidate; WSL Rootless/AppArmor compatibility is unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3.3–3.6 |
 
@@ -69,6 +69,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARCH-004 | Use typed in-process interfaces and versioned JSON/structured arguments across process boundaries; no local HTTP service required initially | DECIDED | System Architecture §3.4 |
 | QF-ARCH-005 | Former standalone Local Control Center product-shell decision | SUPERSEDED | System Architecture §3.4 |
 | QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
+| QF-INT-001 | Optional OpenCode external integration: public Internet research, read-only MT5 observer and read-only Workbench IPC observer; no Workbench AI runtime dependency | DECIDED — DESIGN / IMPLEMENTATION GATED | OpenCode External Integration Checklist; System Architecture §24 |
 | QF-ARENA-001 | Arena Workspace is a delegated non-canonical producer; canonical specifications and release authority remain in the private product repository | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol |
 | QF-ARENA-002 | Confidential authority documents may be transferred to Arena only after its execution repository is verified Private and access is least-privilege | SUPERSEDED | Arena Three-Session Build Program §3 |
 | QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | SUPERSEDED | Arena Three-Session Build Program §4, §7 |
@@ -91,6 +92,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.14.4 | 2026-11-28 | Second-pass alignment: correct QF-ARENA-007 short title to ZIP quarantine/Alice direct integration; confirm QF-GOV-002 routine branch policy and QF-ARENA-008/QF-SEC-003 boundaries. 48 IDs unchanged. |
 | 1.14.5 | 2026-11-29 | Align QF-WB-001 with the approved seven-domain Workbench Charter and refresh the canonical Product Master version reference. No new decision ID or implementation status is inferred. |
 | 1.14.6 | 2026-12-08 | Record the Project Owner's explicit PUBLIC visibility disposition for `tahanazliyan/QUANTFORGE-CISD`; supersede QF-FIN-001's prior private-by-default clause only for this canonical repository. Other repositories and all sensitive-data prohibitions remain unchanged. |
+| 1.14.8 | 2026-12-09 | Record the Owner-authorized limited OpenCode pilot and QF-INT-001 technical design for optional Internet, read-only MT5 and read-only Workbench IPC integration; implementation remains gated, Arena remains approved, and Workbench has no AI runtime dependency. |
 
 
 ## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint
@@ -180,9 +182,19 @@ QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the current Arena W
 
 ## QF-AGENT-008 — OpenCode project-local engineering pilot — 2026-12-09
 
-- **Status: PROPOSED / NOT APPROVED / NOT ACTIVE.** Taha reports that OpenCode is running in the Windows QUANTFORGE repository checkout with DeepSeek V4.1 Flash Free selected. Local version, configuration sources, permissions, MCP/plugins and effective working-tree state have not yet been independently inspected.
-- Proposal: evaluate OpenCode as a locally operated coding-agent interface that can inspect, plan, edit, run approved validation commands and prepare diffs inside the existing local checkout under project-scoped controls. Model inference uses the OpenCode-hosted Console endpoint, not local inference. OpenCode currently lists DeepSeek V4.1 Flash Free as free for a limited time and states zero-retention / no model training for this model; this provider policy and offer must be rechecked when used.
-- The pilot starts with read-only audit and a documentation-only bounded task. Project-scoped Agents and Skills may be added after local version/configuration inspection. Shell commands default to Ask; destructive Git operations, push/commit/merge, external-directory access and write-capable GitHub integrations must be denied.
-- OpenCode receives no PAT, SSH key, GitHub write token, broker credential, local account data or unrelated private files. It does not self-approve, commit, push, create PRs, merge or release. Alice remains architecture owner/reviewer; Taha retains owner-reserved authority.
-- **No Arena replacement is decided.** QF-ORG-003 and QF-ORG-004 remain DECIDED; Arena remains the currently approved bounded ZIP producer until Taha explicitly approves a workforce-model change. This pilot proposal does not change QF-LOC-003 or QF-PROD-002 and does not create an AI dependency inside the Workbench runtime.
-- Canonical proposal: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md`. This register entry records a proposal only; implementation, validation and adoption remain separate statuses.
+- **Status: OWNER-AUTHORIZED LIMITED TECHNICAL PILOT / OPERATIONAL ADOPTION GATES OPEN.** Taha authorized the bounded project-local OpenCode pilot and its three external-integration design tracks. This is not authorization to replace Arena or to enable any unreviewed MCP server.
+- Local read-only diagnostics verified OpenCode v2.5.0 at the user-level executable path, PowerShell 7.7.0, project checkout on \`assistant/direct-development\` at \`381605d39e64f7f728a113015eb628d689177f9b\`, clean working tree at the diagnostic checkpoint, no MCP servers and no plugins. Global config is schema-only. Effective least-privilege permissions are NOT yet configured/validated; built-in agents contain broad defaults.
+- The Owner-reported DeepSeek V4.1 Flash Free session identity is not independently verified by the diagnostic. Inference is hosted through OpenCode Console, not local. Re-check model/provider/usage terms; no paid fallback, billing or auto-recharge without separate Owner approval.
+- Project-scoped configuration, hard policy, Agents, Skills and Commands may be implemented only after the external-integration checklist's security gates and negative tests. OpenCode may not receive PAT/SSH/GitHub write credentials, broker/account credentials or unrelated private data. It may not commit, push, create PRs, merge or release. Alice reviews changes and exact-SHA evidence; Taha retains owner-reserved authority.
+- **Arena replacement remains NOT APPROVED.** QF-ORG-003/QF-ORG-004 remain DECIDED and Arena remains the approved bounded ZIP producer. No change to QF-LOC-003 or QF-PROD-002; Workbench must not depend on AI/MCP at runtime.
+- Canonical details: \`QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md\` and \`QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`.
+
+## QF-INT-001 — OpenCode optional external integration — 2026-12-09
+
+- **Status: DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED / NOT IMPLEMENTED.** The Owner authorized a bounded design and controlled pilot for three independent channels: (1) public Internet research through OpenCode built-in websearch/webfetch; (2) a local \`qf-mt5-readonly\` MCP server exposing only sanitized, bounded market-data observation; and (3) a local \`qf-workbench\` MCP server using versioned Windows IPC to read Workbench application-service projections.
+- Workbench remains a Local-first Modular Monolith. OpenCode/MCP is an optional external developer/operator adapter, not a Workbench runtime dependency. No local HTTP/TCP service or microservice is introduced. Workbench continues to own the SQLite connection on its GUI/application thread; MCP must not open the database or issue arbitrary SQL.
+- MT5 remains structurally READ_ONLY. No login/account/balance/equity/position/order or AutoTrading tools. Because official MT5 \`initialize()\` can launch Terminal if needed, direct attachment must prove it cannot start/switch a Terminal; otherwise use explicit export-only. Direct MCP observations are not canonical research datasets until admitted through the manifest/validation pipeline.
+- The initial Workbench MCP is read-only and returns only fixed status, bounded Job/Audit projections, approved non-sensitive Settings and health. No write-capable tools in v1. Workbench MCP implementation is gated on WB1-M04 acceptance/closeout and a separate mission; M04 scope/allowlist is unchanged.
+- OpenCode uses hosted inference for the currently reported model; never send secrets/private or account data. Deny unreviewed MCP/plugins/Skills, GitHub writes and destructive Git commands. Actual config and negative enforcement tests remain pending.
+- Canonical execution checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`; technical topology: System Architecture §24.
+- This decision does not change Arena's approved role, any Workbench mission, broker/account access, Demo, LIVE, \`main\`, GitHub settings or release authorization.

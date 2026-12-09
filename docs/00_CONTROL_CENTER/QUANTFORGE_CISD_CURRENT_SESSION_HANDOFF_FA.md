@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.84.0
+- Version: 1.85.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-09
 
@@ -2867,3 +2867,55 @@ No changes to `main`, PRs, repository settings, GitHub permissions, Rulesets, br
 - Next step: run the supplied read-only OpenCode Windows diagnostic; only then author and test project-scoped permissions, agents and Skills.
 
 No M04 source code was integrated, no M04 AC was accepted, and no main/PR/repository settings/permissions/broker/MT5/Demo/LIVE operation was changed by these documentation commits.
+
+
+## 90. 2026-12-09 — QF-INT-001 OpenCode external-integration design and actionable checklist
+
+### Live baseline before this documentation synchronization
+
+- Repository: \`tahanazliyan/QUANTFORGE-CISD\`.
+- Routine development branch: \`assistant/direct-development\`.
+- Pre-update branch HEAD: \`381605d39e64f7f728a113015eb628d689177f9b\`.
+- Pre-update Tree: \`daa4db8c438ced807e9515707c0c4156843eab36\`; 246 entries / 208 blobs / 38 tree entries; \`truncated=false\`.
+- \`main\` remains \`2cfe5ce1151132b0f4874fb70b87c3206d8543ca\`. No main changes are authorized.
+
+### OpenCode local diagnostics — Owner-run, read-only
+
+- OpenCode v2.5.0 executable and PowerShell 7.7.0 were verified.
+- Local checkout identity: correct QUANTFORGE repository; branch \`assistant/direct-development\`; HEAD \`381605d39e64f7f728a113015eb628d689177f9b\`; Working Tree clean at the diagnostic.
+- Global config \`~/.config/opencode/opencode.jsonc\` contains only the JSON Schema declaration. No project OpenCode config existed at the diagnostic.
+- \`opencode mcp list\`: exit 0, no MCP servers configured. \`opencode plugin list\`: exit 0, no plugins found.
+- Built-in agents include broad default allow policies. Effective project least-privilege policy is NOT CONFIGURED / NOT VALIDATED.
+- Global compatibility surfaces exist: \`~/.claude/CLAUDE.md\` (Ruflo instruction), two byte-identical \`hf-cli\` compatibility Skills, and one opaque \`~/.agents/hooks/hooks.json\` event. Do not mutate global Claude/Ruflo/Agents files in this project scope; gate the project session through effective policy.
+- DeepSeek V4.1 Flash Free is Owner-reported. Active session model identity is NOT independently verified. Inference is hosted through OpenCode Console, not local.
+
+### Owner-authorized QF-INT-001 design
+
+Taha authorized recording and beginning a bounded technical pilot for three independent channels:
+
+1. Public Internet research through OpenCode built-in \`websearch\` / \`webfetch\`, with public-source-only handling, source/date traceability and no browser-session/private-data access.
+2. A future local stdio MCP \`qf-mt5-readonly\` limited to sanitized terminal status and bounded market data. No login/account/balance/equity/position/order/AutoTrading/trade API. MetaTrader5 \`initialize()\` can launch a Terminal if needed; safe attach to one already-running exact instance must be proven, otherwise use explicit user-selected export-only. Direct MCP observations are not canonical datasets until Workbench data admission succeeds.
+3. A future local stdio MCP \`qf-workbench\` using versioned JSON over fixed Windows IPC (Qt QLocalSocket/QLocalServer) to call allowlisted Workbench Application Services. No direct SQLite/SQL/WAL/SHM or filesystem access. Workbench GUI/application thread remains the sole SQLite connection owner. If Workbench is unavailable, return \`WORKBENCH_UNAVAILABLE\` with no DB fallback.
+
+Canonical execution checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`; technical design: System Architecture §24; decision identity: QF-INT-001.
+
+### Boundaries and status
+
+- QF-INT-001: DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED. No actual MCP server, project config, Agent, Skill or connection is implemented/activated by this documentation change.
+- QF-AGENT-008: Owner-authorized limited OpenCode technical pilot; operational adoption gates remain open. Arena replacement is NOT APPROVED; QF-ORG-003/QF-ORG-004 remain unchanged.
+- Workbench remains Local-first Modular Monolith; no AI/MCP runtime dependency, no local HTTP/TCP service or microservice.
+- WB1-M04 remains at its existing approved scope; no new AC/path or integration is added. Workbench MCP requires M04 acceptance/closeout and a separate mission.
+- MT5 remains READ_ONLY. Signal-only/Shadow do not submit orders; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
+- No GitHub write credentials, write-capable MCP or plugin, OpenCode commit/push/PR/merge/release, main write, broker credential or account data is allowed.
+- No Arena ZIP content may be executed. Existing Arena intake/quarantine workflow remains active.
+
+### Next actions
+
+1. Create project-scoped \`opencode.jsonc\` only after the current source/policy is backed up; test hard denies and actual effective permission behavior.
+2. Enable public built-in Internet research after provider/cost/data-flow checks.
+3. Design and test the MT5 read-only bridge; if no-launch attachment cannot be proven, use explicit export-only.
+4. After WB1-M04 owner acceptance/closeout, define a separate Workbench IPC mission and allowlist; preserve GUI-thread SQLite ownership.
+5. Add project Agents, Skills and Commands only after effective policy and integration gates pass.
+6. Complete a documentation-only OpenCode pilot, Alice review and exact-SHA Repository Quality CI. Only later consider a separate Owner decision about Arena's role.
+
+No MT5/Workbench connection was activated, no code was integrated, no Arena role was changed, and no main/PR/repository security/broker/Demo/LIVE authorization was modified by this checkpoint.

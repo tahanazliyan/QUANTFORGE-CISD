@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.18.0
+- Version: 4.19.0
 - Status: ACTIVE
 - Updated: 2026-12-09
 - Branch: `assistant/direct-development`
@@ -37,6 +37,7 @@
 |---|---|---|
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
 | معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.4.0؛ System Architecture v0.4.0 TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM؛ جزئیات implementation status همچنان در Handoff و شواهد |
+| اتصال‌های بیرونی OpenCode، MCP، اینترنت، MT5 و Workbench | `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md` | تنها مرجع checklist اجرا و Gateها؛ System Architecture §24 مالک توپولوژی فنی و Decision Register مالک شناسه QF-INT-001 است. طراحی به معنی پیاده‌سازی/فعال‌سازی نیست. |
 | تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.4.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
 | دامنه و هفت حوزه عملیاتی Workbench | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | مرجع canonical capability domains و مرزهای محصول Workbench؛ v1.1.4 APPROVED PRODUCT / TECHNICAL DIRECTION؛ WB1-M03 ACCEPTED / INTEGRATED؛ remaining capability features NOT IMPLEMENTED |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
@@ -702,3 +703,17 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - OpenCode engineering workflow pilot: `QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md`, PROPOSED / NOT APPROVED / NOT ACTIVE. It does not change the approved Arena role or QF-LOC-003/QF-PROD-002.
 - Root `AGENTS.md` is the project-local OpenCode instruction entrypoint; it does not itself enforce permissions. Actual agent/config/skill permission setup remains gated on a read-only local OpenCode version/configuration diagnostic.
 - Current source checkpoint before this documentation commit: `9e98b80289dcc95ad6f6d850b5795a41c6f59a71` / tree `95a9858342930fbf96579a95db0ed83c1bac7b17`. Re-read live refs before any subsequent writes.
+
+
+## 33. QF-INT-001 — OpenCode Internet / MT5 / Workbench integrations — 2026-12-09
+
+- Canonical decision: QF-INT-001, Decision Register v1.14.8 — DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED.
+- Canonical execution checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`, QF-OPENCODE-INTEGRATION-001 v0.1.0.
+- Technical topology: \`docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md\` §24. OpenCode is an optional external developer/operator adapter, not a Workbench runtime dependency.
+- Channel design: built-in public websearch/webfetch; \`qf-mt5-readonly\` local stdio MCP with no account/trade APIs; \`qf-workbench\` local stdio MCP over bounded Windows IPC to Workbench application services, never direct SQLite/SQL.
+- Owner-run diagnostic: OpenCode v2.5.0 and PowerShell 7.7.0 verified; local checkout was clean at \`381605d39e64f7f728a113015eb628d689177f9b\`; zero MCP servers and zero plugins were found. Effective least-privilege policies are not yet configured or validated.
+- DeepSeek V4.1 Flash Free is Owner-reported; active session model identity was not independently verified. Inference is hosted, not local. Do not send secrets/private/account data; no paid fallback or auto-recharge.
+- MT5 remains READ_ONLY. \`initialize()\` launch semantics are a hard design gate; no terminal launch/switch/login. If safe attachment cannot be proven, use explicit export-only.
+- Workbench remains Local-first Modular Monolith, GUI-thread SQLite ownership unchanged; no HTTP/TCP, microservice, MCP write tool or AI runtime dependency. Workbench MCP waits until M04 closeout and a separate mission.
+- Arena remains the approved ZIP producer. Replacement is NOT APPROVED.
+- Actual project config, MCP servers, agents, skills, runtime connections and all validation gates remain NOT IMPLEMENTED / NOT EXECUTED until separately evidenced.

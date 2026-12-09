@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — نقطه ورود هوش مصنوعی و پروتکل عملیاتی پایدار
 
 - Document ID: QF-CISD-AI-BOOT-001
-- Version: 1.3.0
+- Version: 1.3.1
 - Status: ACTIVE / MANDATORY
 - Effective date: 2026-11-26
 - Applies to: every ChatGPT room and every assistant instance working on this repository
@@ -252,3 +252,4 @@ The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active Q
 - Every continuation begins with a live GitHub HEAD/PR/Tree read. Handoff SHAs are historical checkpoints.
 - Never claim mergeability, branch protection, ruleset state, test PASS or implementation without exact current evidence.
 - MT5 begins READ_ONLY; Demo requires separate authorization; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
+- For OpenCode, MCP, Internet, MT5 or Workbench external-integration work, read and follow `QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md` and Decision QF-INT-001. Design status is not implementation evidence; do not activate unreviewed connections. Workbench has no AI runtime dependency, WB1-M04 scope remains closed to expansion, and Arena remains the approved ZIP producer until a separate Owner workforce decision.

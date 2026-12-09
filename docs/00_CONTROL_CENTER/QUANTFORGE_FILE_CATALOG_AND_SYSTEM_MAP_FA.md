@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.41.0
+- Version: 0.42.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-12-09
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
-- Latest complete live Tree snapshot before this documentation synchronization (2026-12-09, `9e98b80289dcc95ad6f6d850b5795a41c6f59a71` / tree `95a9858342930fbf96579a95db0ed83c1bac7b17`): 244 entries = 206 blobs + 38 tree entries; 4,549,910 bytes; `truncated=false`.
+- Latest verified complete live Tree snapshot before this documentation synchronization (2026-12-09, `381605d39e64f7f728a113015eb628d689177f9b` / tree `daa4db8c438ced807e9515707c0c4156843eab36`): 246 entries = 208 blobs + 38 tree entries; `truncated=false`. This supersedes the older 9e98b802 inventory snapshot; byte total is intentionally omitted here.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1412,3 +1412,15 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - The owner-reported OpenCode installation is not in the repository tree. At the audited HEAD there is no `opencode.json`, `opencode.jsonc`, `.opencode/`, root `AGENTS.md`, custom OpenCode agent or skill. This inventory fact is scoped to the audited GitHub Tree, not the Owner's uninspected local working copy.
 - New governance proposal: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md` (DRAFT / PROPOSED / NOT APPROVED).
 - New root `AGENTS.md` gives project-specific agent instructions but is not a technical permission boundary; effective OpenCode permissions must be configured and tested separately.
+
+
+## 14.34 — OpenCode external integration checklist and decision — 2026-12-09
+
+- New canonical checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`, QF-OPENCODE-INTEGRATION-001 v0.1.0.
+- Related canonical architecture: System Architecture v0.5.0 §24; Decision Register v1.14.8 QF-INT-001 and updated QF-AGENT-008; OpenCode Pilot v0.2.0.
+- Updated control/navigation references: AI Start Here v1.3.1, AGENTS.md, Knowledge Index v4.19.0, Current Session Handoff v1.85.0, Root Prompt v1.20.9 and README.
+- Scope is documentation/decision/checklist only: no project OpenCode config, MCP server, Agent, Skill, Workbench source, MT5 adapter or Workbench IPC code was created or activated.
+- Baseline before this documentation update: \`assistant/direct-development\` HEAD \`381605d39e64f7f728a113015eb628d689177f9b\`; Tree \`daa4db8c438ced807e9515707c0c4156843eab36\`; 246 entries / 208 blobs / 38 tree entries / \`truncated=false\`.
+- OpenCode v2.5.0 and local Git identity were verified by Owner-run read-only diagnostics. MCP servers: none configured; plugins: none found; effective least-privilege policy: NOT CONFIGURED / NOT VALIDATED.
+- QF-INT-001 is design-authorized, implementation-gated. Internet, MT5 and Workbench MCP activation remain NOT EXECUTED. MT5 READ_ONLY; Workbench GUI thread retains SQLite ownership; M04 scope unchanged.
+- Arena remains the approved ZIP producer; no workforce-model replacement or product runtime AI dependency is authorized.
