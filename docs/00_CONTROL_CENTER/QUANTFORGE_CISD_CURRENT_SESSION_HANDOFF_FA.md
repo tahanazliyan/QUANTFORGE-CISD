@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.82.0
+- Version: 1.83.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-08
+- Updated: 2026-12-09
 
 > Historical-state rule: Sections 1–79 are dated checkpoints, including WB1-M03 design, dispatch, Owner acceptance and exact-scope integration. Section 80 is the latest room-transition checkpoint and links the current root continuation prompt. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
@@ -2796,3 +2796,46 @@ No source code, Canonical schema, validator, GitHub setting, permission, PR or `
 - Final pre-dispatch path check at this checkpoint: all 20 approved CREATE paths absent and all 6 MODIFY paths present. No Workbench source/test path was changed by the continuity commit.
 - This checkpoint is the basis for final post-sync pinning. The exact source and target-base SHA to be written into the actual Arena input pack must be re-read from the live branch after this record is committed.
 - Owner approval remains VERIFIED; Arena upload/dispatch and ZIP receipt remain pending. No implementation, database file, schema/migration run, Workbench test, Windows GUI validation or AC acceptance has occurred. Stage 1 remains IN PROGRESS; `main` remains Owner-controlled.
+
+## 88. 2026-12-09 — WB1-M04 package review and OpenCode engineering-agent pilot preparation
+
+### Live repository checkpoint before this synchronization
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`; visibility **PUBLIC**; default branch `main`.
+- Live `assistant/direct-development` HEAD before this documentation commit: `9e98b80289dcc95ad6f6d850b5795a41c6f59a71`; Tree SHA: `95a9858342930fbf96579a95db0ed83c1bac7b17`.
+- Recursive Tree: 244 entries = 206 blobs + 38 trees; 4,549,910 blob bytes; `truncated=false`.
+- Branch inventory: `assistant/direct-development`, `main`, `arena/mission-1-foundation`.
+- `main`: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`, unchanged.
+- PR #1 and #2 remain OPEN / UNMERGED and target `main`; no PR or release operation was performed.
+- Exact-SHA Repository Quality Push Run #48274352392 and PR Check Run #48274358632 both completed SUCCESS on `9e98b80289dcc95ad6f6d850b5795a41c6f59a71`. The combined-status endpoint returned no status entries; the two workflow runs and their repository-quality jobs were inspected directly.
+- Effective GitHub Rulesets / Branch Protection enforcement remains UNVERIFIED under the existing Owner-accepted limitation. QF-GOV-002 remains the mandatory operational control.
+
+### WB1-M04 — package review state
+
+- Mission Brief `QF-WB1-M04-001 v0.1.0` remains OWNER APPROVED; exact scope is 22 ACs and 26 paths (20 CREATE + 6 MODIFY). No Mission scope change.
+- Revision 005 ZIP: `QF-ARENA-PKG-WB1-M04-005.zip`, SHA-256 `a68b5ab33625e5856b2fd086747d8cc83b4774c97e407e0d57d5c37bb3e45770`, 259,341 bytes / 44 entries. Integrity, path safety, checksums and 26/26 patch reconstruction were independently verified.
+- Revision 006 ZIP: `QF-ARENA-PKG-WB1-M04-006.zip`, SHA-256 `42fe34537b44b691fcf097af56dd620b41f61495710551d63f7c83d223f9ab56`, 262,182 bytes / 44 entries. Its 26-file PAYLOAD and CHANGES.patch are byte-identical to Revision 005; the five corrected test logs preserve line counts and 331-test result lines.
+- Revision 006 remains **UNTRUSTED / NOT ACCEPTED** due to two findings: (1) `PACKAGE_MANIFEST.json` contains an outdated SHA-256 for `MISSION_REPORT.md`; (2) `MISSION_REPORT.md` still identifies itself as Revision 005 / supersedes 004 and the manifest's pending gates also refer to the prior package. The separate Revision 006 checksum sidecar has not been received in this room.
+- Alice requested documentation/integrity-only Revision 007. It must preserve the 26-file Payload, `CHANGES.patch` and five redacted logs byte-for-byte, correct report/manifest identity and hashes, and deliver a new sidecar. Revision 007 has not yet been received.
+- Independent validation already performed on the 005/006 Payload: 26/26 patch reconstruction, 26 Python files compile, 21 SQLite database tests and 17 Settings service tests passed in the review environment (38 total). Full 331-test runs, runtime persistence/restart, recovery and write-barrier evidence remain Arena-produced unless separately rerun in the trusted Windows environment.
+- AC-007 and AC-016 Windows GUI halves and AC-020 Windows 10 x64 persistence/restart evidence remain **NOT EXECUTED**. No M04 payload has been integrated; no SQLite production database/migration has been run; Stage 1 remains IN PROGRESS.
+
+### OpenCode — Owner-reported activation and controlled pilot
+
+- Taha reports that OpenCode has been launched from the Windows QUANTFORGE repository checkout and `DeepSeek V4.1 Flash Free` is active. The exact local OpenCode version, executable path, effective config sources, permissions, global MCP/plugin list and local Git status have **NOT YET BEEN INSPECTED**.
+- The official OpenCode Console model catalogue lists `deepseek-v4.1-flash-free` at the hosted OpenCode inference endpoint; it describes the free offer as limited-time and states zero-retention / no model training for this model. This is hosted inference, not a local model. See `https://opencode.ai/docs/console/models`.
+- The approved three-role model has **not** been changed. Arena remains the authorized bounded ZIP producer under QF-ORG-003/QF-ORG-004; OpenCode is a proposed local-workspace engineering pilot only. Replacement of Arena requires a separate explicit Owner decision.
+- New draft: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md` — PROPOSED / NOT APPROVED / NOT ACTIVE.
+- The remote repository at this checkpoint contains no `opencode.json(c)`, `.opencode/`, `AGENTS.md`, custom OpenCode agents or skills. A read-only local diagnostic is the next prerequisite before adding version-sensitive configuration.
+- Required pilot boundaries: no GitHub token/SSH/PAT in OpenCode; no GitHub write-capable MCP/plugin; no OpenCode commit/push/merge/PR; no main writes; shell commands Ask by default; deny destructive Git operations and external-directory access; keep secrets, broker/account data and unrelated personal files out of prompts and model requests; Alice reviews all diffs and tests.
+- OpenCode must never execute Arena package content. ZIP intake continues through the current quarantine/verification protocol until a separately validated local workflow replaces it.
+
+### Repository continuity and next work
+
+1. Receive Revision 007 ZIP and Sidecar; rerun archive, manifest, checksum, payload-immutability and evidence-document consistency checks.
+2. Run the read-only OpenCode Windows diagnostic: version, command path, debug paths/config/agents, project/global config inventory (names and sizes only), current branch/HEAD and working-tree status. Do not print secret values.
+3. After version/config inspection, create and validate project-scoped OpenCode configuration, `AGENTS.md`, least-privilege custom agents and reusable Skills. Do not assume the selected model is offline/local; do not enable paid fallback or write-capable integrations.
+4. Pilot OpenCode on a bounded documentation-only task first; compare patch quality, scope adherence, test/evidence honesty and resource/usage stability before considering implementation work.
+5. Keep Arena as the approved workflow until Taha explicitly approves a workforce-model change.
+
+No changes to `main`, PRs, repository settings, GitHub permissions, Rulesets, broker/MT5/Demo/LIVE authorization or M04 integration are made by this checkpoint.

@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.17.0
+- Version: 4.18.0
 - Status: ACTIVE
-- Updated: 2026-12-08
+- Updated: 2026-12-09
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -693,3 +693,12 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - The live pre-authorization source checkpoint was `0961a02fced20dc37ec8d5a8e34f2beace72db90`; recursive Tree had 242 entries and `truncated=false`. All 20 CREATE paths were absent and all 6 MODIFY paths were present. The diff from the earlier design-review source `5f89e836e881698945eae01a59b33fdc2d4933f8` contains only documentation paths and no Workbench code/test changes.
 - Authorization: Alice may perform a final live HEAD/path recheck and prepare the approved sanitized Arena ZIP-only work order. Actual Arena upload/dispatch, Arena ZIP receipt, payload execution, code integration and local database/migration execution must each be evidenced separately.
 - No changes to `main`, PR #1/#2, repository visibility/settings/permissions, branch rulesets, broker/MT5/Demo/LIVE authority or Stage-1 completion are implied. Stage 1 remains IN PROGRESS; all seven Capability Domains remain NOT IMPLEMENTED.
+
+## 32. WB1-M04 package review and OpenCode pilot — 2026-12-09
+
+- Canonical M04 approval remains `QF-WB1-M04-001 v0.1.0`; its exact 26-path allowlist and 22 ACs are unchanged.
+- Arena packages 005 and 006 are **UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED**. R006 has two report/manifest consistency findings; R007 has been requested but is not yet received. Handoff §88 owns the exact review state.
+- Windows parts of AC-007, AC-016 and AC-020 remain NOT EXECUTED. Do not infer completion from Arena Linux/headless test reports.
+- OpenCode engineering workflow pilot: `QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md`, PROPOSED / NOT APPROVED / NOT ACTIVE. It does not change the approved Arena role or QF-LOC-003/QF-PROD-002.
+- Root `AGENTS.md` is the project-local OpenCode instruction entrypoint; it does not itself enforce permissions. Actual agent/config/skill permission setup remains gated on a read-only local OpenCode version/configuration diagnostic.
+- Current source checkpoint before this documentation commit: `9e98b80289dcc95ad6f6d850b5795a41c6f59a71` / tree `95a9858342930fbf96579a95db0ed83c1bac7b17`. Re-read live refs before any subsequent writes.

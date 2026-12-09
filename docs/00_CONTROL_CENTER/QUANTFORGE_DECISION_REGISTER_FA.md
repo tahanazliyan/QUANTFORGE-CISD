@@ -1,9 +1,9 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.6
+- Version: 1.14.7
 - Status: ACTIVE
-- Last updated: 2026-12-08
+- Last updated: 2026-12-09
 
 ## Canonical rule
 
@@ -30,6 +30,7 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-AGENT-002 | OpenHands Agent Canvas + Agent Server with per-conversation isolated Docker execution is the local runtime candidate; Rootless WSL2 compatibility remains unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3–4, 7 |
 | QF-AGENT-003 | Agent hosting and LLM inference are independent; zero API cost requires local inference and no Cloud fallback | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
 | QF-AGENT-004 | Local Agent execution begins in offline Patch Mode; no GitHub credential or direct write path is provided to the Agent | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3.3, 8–9 |
+| QF-AGENT-008 | OpenCode project-local engineering pilot | PROPOSED / NOT APPROVED | OpenCode Engineering Workflow Pilot §1; Handoff §88 |
 | QF-AGENT-005 | Official all-in-one Agent Canvas Docker image requiring --privileged is rejected; Agent execution must not receive Docker Socket | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §3.4 |
 | QF-AGENT-006 | Frontend-only Canvas + trusted host Agent Server using per-conversation Docker runtime is the revised local candidate; WSL Rootless/AppArmor compatibility is unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3.3–3.6 |
 
@@ -176,3 +177,12 @@ All Arena ZIP content is untrusted. No secrets or credentials; reject unsafe pat
 ## Supersession record — 2026-11-28
 
 QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the current Arena Workspace execution model. QF-AGENT-001..007 are retired from the active local-runtime roadmap; no OpenHands, WSL/Docker Agent runtime or local LLM is selected. QF-ARENA-001, QF-ARENA-004, QF-ARENA-005, QF-ARENA-007, QF-SEC-001, QF-EVD-002, QF-GOV-001 (exception-only) and QF-GOV-002 (routine direct integration) remain applicable within the revised workflow. Historical decision records are retained; supersession does not imply implementation.
+
+## QF-AGENT-008 — OpenCode project-local engineering pilot — 2026-12-09
+
+- **Status: PROPOSED / NOT APPROVED / NOT ACTIVE.** Taha reports that OpenCode is running in the Windows QUANTFORGE repository checkout with DeepSeek V4.1 Flash Free selected. Local version, configuration sources, permissions, MCP/plugins and effective working-tree state have not yet been independently inspected.
+- Proposal: evaluate OpenCode as a locally operated coding-agent interface that can inspect, plan, edit, run approved validation commands and prepare diffs inside the existing local checkout under project-scoped controls. Model inference uses the OpenCode-hosted Console endpoint, not local inference. OpenCode currently lists DeepSeek V4.1 Flash Free as free for a limited time and states zero-retention / no model training for this model; this provider policy and offer must be rechecked when used.
+- The pilot starts with read-only audit and a documentation-only bounded task. Project-scoped Agents and Skills may be added after local version/configuration inspection. Shell commands default to Ask; destructive Git operations, push/commit/merge, external-directory access and write-capable GitHub integrations must be denied.
+- OpenCode receives no PAT, SSH key, GitHub write token, broker credential, local account data or unrelated private files. It does not self-approve, commit, push, create PRs, merge or release. Alice remains architecture owner/reviewer; Taha retains owner-reserved authority.
+- **No Arena replacement is decided.** QF-ORG-003 and QF-ORG-004 remain DECIDED; Arena remains the currently approved bounded ZIP producer until Taha explicitly approves a workforce-model change. This pilot proposal does not change QF-LOC-003 or QF-PROD-002 and does not create an AI dependency inside the Workbench runtime.
+- Canonical proposal: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md`. This register entry records a proposal only; implementation, validation and adoption remain separate statuses.

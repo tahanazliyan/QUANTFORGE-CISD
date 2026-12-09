@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.40.0
+- Version: 0.41.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-08
+- Last refreshed: 2026-12-09
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
-- Latest complete live Tree snapshot (2026-12-08, `331cc5e0a5be163d6c107ab7845ceb807067d3d2`): 241 entries = 203 blobs + 38 tree entries; 4,462,967 bytes; `truncated=false`.
+- Latest complete live Tree snapshot before this documentation synchronization (2026-12-09, `9e98b80289dcc95ad6f6d850b5795a41c6f59a71` / tree `95a9858342930fbf96579a95db0ed83c1bac7b17`): 244 entries = 206 blobs + 38 tree entries; 4,549,910 bytes; `truncated=false`.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1403,3 +1403,12 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Latest full live Tree snapshot at `331cc5e0a5be163d6c107ab7845ceb807067d3d2`: 241 entries / 203 blobs / 38 tree entries / 4,462,967 bytes; `truncated=false`.
 - Stage 1 and Stage 2 of the three-stage room-transfer process are COMPLETE; Stage 3 prompt/handoff package is recorded in this version. No M04 execution or `main` release is authorized.
 - This is a navigation/continuity entry; all technical and governance meanings remain owned by their canonical documents.
+
+## 14.33 — WB1-M04 review and OpenCode pilot inventory — 2026-12-09
+
+- Exact audited source snapshot before this documentation commit: `assistant/direct-development` HEAD `9e98b80289dcc95ad6f6d850b5795a41c6f59a71`; Tree SHA `95a9858342930fbf96579a95db0ed83c1bac7b17`; 244 entries / 206 blobs / 38 tree entries / 4,549,910 bytes / `truncated=false`.
+- Current canonical M04 Mission Brief: `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md`, QF-WB1-M04-001 v0.1.0; Owner approved; 20 CREATE + 6 MODIFY paths.
+- Packages 005 and 006 are external uploaded artifacts, not present in the GitHub tree. Both remain unaccepted and unintegrated. R006 documentation/manifest findings are pending correction in requested R007. Package payload files are not tracked as Workbench source.
+- The owner-reported OpenCode installation is not in the repository tree. At the audited HEAD there is no `opencode.json`, `opencode.jsonc`, `.opencode/`, root `AGENTS.md`, custom OpenCode agent or skill. This inventory fact is scoped to the audited GitHub Tree, not the Owner's uninspected local working copy.
+- New governance proposal: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md` (DRAFT / PROPOSED / NOT APPROVED).
+- New root `AGENTS.md` gives project-specific agent instructions but is not a technical permission boundary; effective OpenCode permissions must be configured and tested separately.

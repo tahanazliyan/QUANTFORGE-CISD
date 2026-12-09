@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.20.6
+- Version: 1.20.7
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
-- Updated: 2026-12-08
+- Updated: 2026-12-09
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest pre-Arena source checkpoint; re-read live before work): `2a75dac156e348314e129bf306c330c9a5597922`
+- Snapshot SHA (pre-documentation synchronization; re-read live before work): `9e98b80289dcc95ad6f6d850b5795a41c6f59a71`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -107,7 +107,7 @@ Workbench یک **Local-first Modular Monolith** با Python Core و PySide6 Widg
 - WB1-M01 Foundation Shell: ACCEPTED / INTEGRATED.
 - WB1-M02 Dashboard & System Status / Local Runtime Diagnostics: ACCEPTED / INTEGRATED.
 - WB1-M03 Job Center & In-Memory Job Lifecycle: **OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED**.
-- WB1-M04 SQLite، Settings و Event/Audit Log: Mission Brief v0.1.0 **OWNER APPROVED**؛ مجوز آماده‌سازی و ZIP-only Arena production صادر شده است. اجرای واقعی upload/dispatch و دریافت ZIP هنوز ثبت نشده‌اند؛ implementation و integration **NOT STARTED** هستند.
+- WB1-M04: Mission Brief v0.1.0 **OWNER APPROVED**؛ Arena revisions 005 و 006 دریافت شده‌اند اما هر دو **UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED** هستند. Revision 006 دو Finding اسنادی باز دارد؛ Revision 007 درخواست شده و هنوز دریافت نشده است. AC-007، AC-016 و AC-020 بخش‌های Windows همچنان NOT EXECUTED هستند.
 - هفت قابلیت دامنه‌ای Workbench هنوز NOT IMPLEMENTED هستند؛ Arena ZIP importer، quarantine intake و GUI package workflow نیز NOT IMPLEMENTED هستند.
 
 ## 7. مرجع و شواهد M03
@@ -156,19 +156,26 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 - ۲۳ فایل Python `.pyc` تولیدشده در اجرای تست، به Backup قابل‌بازگشت خارج از Repository منتقل شده و Hash/Size آن‌ها بررسی شده است؛ Backup را بی‌دلیل حذف یا Restore نکن.
 - مسیرهای محلی صرفاً snapshot گزارش‌شده‌اند؛ دستیار به filesystem محلی Owner دسترسی مستقیم ندارد. برای عملیات محلی، اسکریپت PowerShell با گزارش، حفظ Exit Code و Clipboard تحویل بده؛ PASS فقط پس از نتیجهٔ واقعی اعلام شود.
 
-## 10. اقدام بعدی — اجرای مجاز گام Arena برای WB1-M04
+## 10. WB1-M04 و OpenCode — وضعیت و گام بعدی
 
-Mission Brief v0.1.0 و دامنهٔ دقیق آن با عبارت صریح Owner پذیرفته شده است؛ برای پذیرش دوبارهٔ همان Mission سؤال نکن.
+### WB1-M04
 
-1. پس از این Snapshot، HEAD زندهٔ `assistant/direct-development` و نبودن 20 مسیر CREATE / وجود 6 مسیر MODIFY را دوباره بخوان و در فایل‌های Dispatch pin کن.
-2. بستهٔ ورودی Sanitized شامل Mission Brief تأییدشده، دستورالعمل Arena و Source Context محدود را به Taha تحویل بده. در این محیط، دسترسی مستقیم به Arena Workspace تأیید نشده است؛ بنابراین upload واقعی را ادعا نکن.
-3. Taha فایل‌های `.md` و `.json` آماده‌شده را در Arena Workspace بارگذاری می‌کند. Arena فقط ZIP تولید می‌کند؛ هیچ GitHub write/approve/merge یا Canonical access ندارد.
-4. پس از دریافت ZIP در گفتگو، آن را خارج از مخزن قرنطینه کن؛ manifest، base SHA، عملیات، مسیرها، تعداد entryها، اندازه‌ها و SHA-256ها را بررسی کن. هیچ script/binary خروجی Arena را اجرا نکن.
-5. سپس Alice diff، migration، transactionality، thread ownership، serializer، tests، security scan و Windows GUI evidence را مستقل بررسی می‌کند. Integration مستقیم روی `assistant/direct-development` تنها پس از قبولی همه Gateها انجام می‌شود.
+- Mission Brief v0.1.0 و ۲۶ مسیر مجاز (۲۰ CREATE + ۶ MODIFY) با تصمیم صریح Owner تأیید شده‌اند.
+- Revision 005 و Revision 006 فقط ZIPهای untrusted هستند؛ هیچ‌کدام پذیرفته یا یکپارچه نشده‌اند.
+- Revision 006 به‌دلیل هش اشتباه `MISSION_REPORT.md` در Manifest و هویت/سوابق stale گزارش، نیازمند Revision 007 اسنادی است. تا آن زمان هیچ source integration مجاز نیست.
+- AC-007، AC-016 و AC-020 برای شواهد Windows هنوز NOT EXECUTED هستند. ادعاهای ۳۳۱ تست Arena را از آزمون‌های مستقلی که واقعاً تکرار شده‌اند تفکیک کن.
+- پس از دریافت R007، Alice باید ZIP، Sidecar، Manifest، SHA256SUMS، immutability payload و report identity را دوباره بررسی کند.
 
-**مرزها:** تا پیش از ZIP معتبر و Review، هیچ Source implementation، SQLite/database creation، migration، test acceptance یا integration برای M04 انجام‌شده نیست. `main`، PR #1/#2، repo settings/permissions، MT5 write، Demo و LIVE خارج از این مجوزند.
+### OpenCode
 
-هیچ سؤال تکراری دربارهٔ Mission approval نپرس؛ تنها ورودی بعدی، فایل‌های Arena و ZIP بازگشتی آن است.
+- Owner گزارش کرده OpenCode در checkout ویندوزی QUANTFORGE فعال شده و مدل DeepSeek V4.1 Flash Free انتخاب شده است؛ نسخه، مسیر اجرایی، effective config، permissions، MCP/plugins و وضعیت محلی Git هنوز با ابزار تشخیصی read-only تأیید نشده‌اند.
+- OpenCode فعلاً **PILOT PROPOSAL / NOT APPROVED AS ARENA REPLACEMENT** است. مدل فعلی inference میزبانی‌شده در OpenCode Console دارد و مدل محلی/offline نیست؛ رایگان‌بودن آن طبق فهرست رسمی موقت است.
+- پیش از ساخت config/Agent/Skill، اسکریپت read-only را اجرا کن و نسخه، مسیرها، منابع config و Git status را گزارش بده؛ مقادیر API key/token را هرگز چاپ نکن.
+- هیچ GitHub credential، write-capable MCP، OpenCode commit/push/merge/PR، main write یا Git history rewrite مجاز نیست. Shell به‌طور پیش‌فرض Ask؛ Git mutating commands باید Deny؛ external directories و فایل‌های secret باید مسدود شوند.
+- ابتدا یک pilot کم‌ریسک documentation-only اجرا شود. Alice تمام diff و evidence را بررسی می‌کند. Arena workflow تا تصمیم صریح Owner برقرار می‌ماند.
+- مرجع: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md`.
+
+**گام‌های بعدی به ترتیب:** دریافت و بازبینی R007؛ اجرای تشخیص read-only OpenCode؛ سپس ساخت project-scoped AGENTS/config/agents/skills با permissionهای محدود؛ در پایان pilot مستنداتی. هیچ M04 integration یا Arena replacement از این مراحل به‌طور ضمنی مجاز نمی‌شود.
 
 ## 11. الگوی کار و گزارش‌دهی
 
@@ -179,3 +186,7 @@ Mission Brief v0.1.0 و دامنهٔ دقیق آن با عبارت صریح Owne
 - فایل‌های تاریخی و Untracked خارج از Scope را حفظ کن.
 - پس از هر تغییر بااهمیت، اسناد Canonical و Handoff را همگام کن؛ ولی Roadmap یا Mission جدید را بدون Owner Approval فعال نکن.
 - این پرامپت Navigation است؛ در تعارض، Governance و سند Canonical مربوطه مقدم‌اند.
+
+## 12. OpenCode engineering-agent pilot — 2026-12-09
+
+OpenCode is owner-reported active in the Windows repository checkout, but its local version and effective permissions have not yet been verified. Treat it as a bounded implementation pilot, not an already-approved replacement for Arena. Model inference currently uses the hosted OpenCode Console service, not local inference. Read the OpenCode Pilot document and live Handoff §88 before adding skills, agents, MCP servers or project configuration. Keep GitHub write credentials and write-capable integrations out of OpenCode, deny push/commit/merge, and preserve Alice's independent review and QF-GOV-002.

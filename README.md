@@ -2,21 +2,21 @@
 
 **QUANTFORGE** is a local-first, evidence-driven quantitative research and controlled trading engineering platform. CISD is the initial strategy domain. The product is being organized around **QUANTFORGE Workbench**, the primary Windows desktop application.
 
-## Current canonical direction — 2026-12-08
+## Current canonical direction — 2026-12-09
 
-- Product: QUANTFORGE Workbench.
-- Architecture: Local-first Modular Monolith.
-- Stack direction: Python Core, PySide6 desktop UI (distribution/license review remains an open gate), MQL5 platform adapter, PowerShell 7 Windows support, SQLite operational state/journal and versioned filesystem artifacts.
-- WB1-M01: **ACCEPTED**. Package 003 delivered the bounded Foundation Shell: application entry point, main window, navigation, capability registry, initial Dashboard, truthful capability placeholders and read-only System Status.
-- Acceptance evidence: Arena/Linux tests 41/41; AC-011 and AC-012 reported PASS. Arena correctly records AC-010 as NOT EXECUTED. The Project Owner separately verified the real Windows GUI launch and UI behaviour on 2026-12-02; this owner-side evidence closes AC-010 for Mission acceptance.
-- Package 003: 17 create-only payload files; package SHA-256 `a9fd9cabfd18c25831f526f5f18913f8d33e6a8894e4bb373fb52c6e7462d150`.
-- Canonical integration: commit [`c54726a1f53b5c19239d40e734726d9dd59566ff`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/c54726a1f53b5c19239d40e734726d9dd59566ff) is pushed to `assistant/direct-development`; its exact parent is `c4fa3cfb2baed56e38b193edf0b34868a20dc4ec`. GitHub read-back matched the commit SHA. Repository Quality CI Run [#80](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/47086011229) passed on this exact SHA; it is repository/documentation validation, not a Workbench runtime test.
-- QF-WB-6 Stage 1: **IN PROGRESS**. WB1-M02 Dashboard & System Status / Local Runtime Diagnostics is **ACCEPTED / INTEGRATED** via Package 002; see the sanitized closeout and Current Session Handoff §73.
-- WB1-M03 Job Center: **OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATED**. The exact ten-path R2-TESTFIX payload was committed and pushed to `assistant/direct-development` in [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53); exact-SHA Repository Quality push and PR checks both succeeded ([push run #155](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385), [PR check](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)). R2 archive SHA-256: `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`. Windows evidence: 205/205 tests, GUI exit 0, Job PASSED, Runtime Health HEALTHY. `main` remains unchanged.
-- Seven capability-domain feature implementations, the full Workbench product, Arena ZIP importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
-- PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow are non-order-submitting; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
-- Arena remains a ZIP-only producer. Owner-supplied extracted package copies may be mirrored only under `Arena/incoming/<MISSION-ID>/<PACKAGE-ID>/` as untrusted, non-executable transport records. The inbox is not a quarantine or acceptance boundary; Alice still performs independent integrity, manifest, allowlist, security and technical review. Sanitized, reviewed closeout metadata remains under `Arena/approved/`.
-- QF-WB-6 v1.0.5 remains the owner-approved build plan. WB1-M03 is accepted and integrated on the development branch; this does not promote to `main`. Stage 1 remains IN PROGRESS; no trading authorization is implied.
+- Product: QUANTFORGE Workbench; architecture: Local-first Modular Monolith.
+- Stack direction: Python Core, PySide6 desktop UI (distribution/license review remains OPEN), MQL5 adapter, PowerShell 7 support, SQLite operational state/journal and versioned filesystem artifacts.
+- WB1-M01: **ACCEPTED / INTEGRATED** — bounded Foundation Shell.
+- WB1-M02: **ACCEPTED / INTEGRATED** — Dashboard, System Status and local runtime diagnostics.
+- WB1-M03: **OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED** at `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`; AC-016 VERIFIED / PASS from genuine Windows evidence; exact-SHA Repository Quality checks passed.
+- WB1-M04: Mission Brief v0.1.0 is **OWNER APPROVED** (22 ACs; exact 26-path allowlist). Arena packages 005 and 006 have been delivered but remain **UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED**. Revision 006 retains two open documentation findings (Mission Report checksum mismatch and stale report/package identity); a corrected Revision 007 is requested but not yet received. AC-007, AC-016 and AC-020 remain **NOT EXECUTED** for the Windows GUI / Windows persistence evidence. No M04 code has been integrated.
+- Independent M04 package review confirmed ZIP integrity, SHA inventories and 26/26 patch reconstruction; 38 database/settings tests ran independently in the review environment. Full 331-test and runtime evidence remains Arena-produced and has not been fully reproduced independently.
+- OpenCode: the Owner reports that OpenCode is running in the Windows repository checkout with `DeepSeek V4.1 Flash Free` selected. A bounded engineering-agent pilot is being prepared. **OpenCode is not yet an approved replacement for Arena**; current AI-workforce decisions remain in force until an explicit Owner disposition. Its model inference uses the hosted OpenCode Console service; it is not local LLM inference. The free offer is documented as temporary.
+- Seven Workbench capability-domain feature implementations, the complete Workbench product, the package importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
+- PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow do not submit orders; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
+- Arena remains the currently approved ZIP-only producer while the OpenCode pilot is evaluated. All packages remain untrusted until independent Alice review; no automatic execution or promotion.
+- QF-WB-6 Stage 1 remains **IN PROGRESS**. Mission approval, package production, technical acceptance, integration and stage closure are separate states.
+
 ## Repository state
 
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD` (GitHub visibility: **PUBLIC**, live metadata verified 2026-12-08).
@@ -37,6 +37,7 @@
 | Second Workbench Mission | [WB1-M02 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md) — ACCEPTED / INTEGRATED; see Package 002 closeout |
 | Third Workbench Mission | [WB1-M03 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md) — OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATED at commit `eaa70e7`; see [M03 closeout](Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md) |
 | System architecture | [System Architecture](docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md) |
+| OpenCode engineering-agent pilot (proposal) | [OpenCode Engineering Workflow Pilot](docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md) — PROPOSED / NOT APPROVED; not yet an Arena replacement |
 | Company roles and authority | [Company Operating Model](docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) |
 | Decisions | [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |
 | Arena ZIP exchange | [Arena Offline Exchange Protocol](docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md) |
@@ -237,3 +238,10 @@ This checkpoint records the exact pre-closeout source state. The documentation-o
 - R2 package: `QF-ARENA-PKG-WB1-M03-001-R2-TESTFIX.zip`, SHA-256 `49cd014d0433d789bcd49d42fe4e6dde6d635a7229aa4738bbf748657b83bab3`.
 - Integration was subsequently completed after Owner acceptance: exact ten-path R2 payload commit [`eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`](https://github.com/tahanazliyan/QUANTFORGE-CISD/commit/eaa70e7abe3d942e7317561f0cc1d5f671fb2d53) on `assistant/direct-development`; exact-SHA Repository Quality push and PR checks both succeeded ([#155](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069369385), [PR check](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48069382760)).
 - Detailed sanitized record: [WB1-M03 Closeout](Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md).
+
+## OpenCode engineering-agent pilot — 2026-12-09
+
+- Owner-reported: OpenCode is running in the Windows repository checkout with DeepSeek V4.1 Flash Free selected.
+- The audited remote tree at `9e98b802` contains no OpenCode project configuration, custom agents, skills or `AGENTS.md`. A project-scoped setup is being staged after a read-only local version/configuration inventory.
+- This is a pilot proposal only. The approved Arena execution role and QF-ORG-003/QF-ORG-004 remain unchanged until Taha explicitly decides otherwise.
+- See [OpenCode Engineering Workflow Pilot](docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md).
