@@ -708,12 +708,12 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 ## 33. QF-INT-001 — OpenCode Internet / MT5 / Workbench integrations — 2026-12-09
 
 - Canonical decision: QF-INT-001, Decision Register v1.14.8 — DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED.
-- Canonical execution checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`, QF-OPENCODE-INTEGRATION-001 v0.1.0.
-- Technical topology: \`docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md\` §24. OpenCode is an optional external developer/operator adapter, not a Workbench runtime dependency.
-- Channel design: built-in public websearch/webfetch; \`qf-mt5-readonly\` local stdio MCP with no account/trade APIs; \`qf-workbench\` local stdio MCP over bounded Windows IPC to Workbench application services, never direct SQLite/SQL.
-- Owner-run diagnostic: OpenCode v2.5.0 and PowerShell 7.7.0 verified; local checkout was clean at \`381605d39e64f7f728a113015eb628d689177f9b\`; zero MCP servers and zero plugins were found. Effective least-privilege policies are not yet configured or validated.
+- Canonical execution checklist: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md`, QF-OPENCODE-INTEGRATION-001 v0.1.0.
+- Technical topology: `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` §24. OpenCode is an optional external developer/operator adapter, not a Workbench runtime dependency.
+- Channel design: built-in public websearch/webfetch; `qf-mt5-readonly` local stdio MCP with no account/trade APIs; `qf-workbench` local stdio MCP over bounded Windows IPC to Workbench application services, never direct SQLite/SQL.
+- Owner-run diagnostic: OpenCode v2.5.0 and PowerShell 7.7.0 verified; local checkout was clean at `381605d39e64f7f728a113015eb628d689177f9b`; zero MCP servers and zero plugins were found. Effective least-privilege policies are not yet configured or validated.
 - DeepSeek V4.1 Flash Free is Owner-reported; active session model identity was not independently verified. Inference is hosted, not local. Do not send secrets/private/account data; no paid fallback or auto-recharge.
-- MT5 remains READ_ONLY. \`initialize()\` launch semantics are a hard design gate; no terminal launch/switch/login. If safe attachment cannot be proven, use explicit export-only.
+- MT5 remains READ_ONLY. `initialize()` launch semantics are a hard design gate; no terminal launch/switch/login. If safe attachment cannot be proven, use explicit export-only.
 - Workbench remains Local-first Modular Monolith, GUI-thread SQLite ownership unchanged; no HTTP/TCP, microservice, MCP write tool or AI runtime dependency. Workbench MCP waits until M04 closeout and a separate mission.
 - Arena remains the approved ZIP producer. Replacement is NOT APPROVED.
 - Actual project config, MCP servers, agents, skills, runtime connections and all validation gates remain NOT IMPLEMENTED / NOT EXECUTED until separately evidenced.

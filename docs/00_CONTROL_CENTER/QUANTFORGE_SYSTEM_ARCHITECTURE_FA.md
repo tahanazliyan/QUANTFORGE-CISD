@@ -1139,7 +1139,7 @@ This architecture update is a technical baseline only. Workbench executable appl
 ## 24. OpenCode external developer integration — QF-INT-001
 
 **Status:** DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED / NOT A WORKBENCH RUNTIME DEPENDENCY  
-**Canonical execution checklist:** \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`  
+**Canonical execution checklist:** `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md`  
 **Decision authority:** Taha for product/security/account/release boundaries; Alice for delegated technical design and review.
 
 ### 24.1 Boundary and purpose
@@ -1148,9 +1148,9 @@ OpenCode is an optional local developer/operator interface. Its external connect
 
 Three channels are designed:
 
-1. public Internet research via OpenCode built-in \`websearch\` and \`webfetch\`;
-2. a separate local \`qf-mt5-readonly\` MCP adapter for strictly bounded market-data observation;
-3. a separate local \`qf-workbench\` MCP adapter for read-only observation of Workbench application-service projections.
+1. public Internet research via OpenCode built-in `websearch` and `webfetch`;
+2. a separate local `qf-mt5-readonly` MCP adapter for strictly bounded market-data observation;
+3. a separate local `qf-workbench` MCP adapter for read-only observation of Workbench application-service projections.
 
 MCP is an optional adapter/process boundary, not a new domain module or distributed Workbench architecture. Local MCP servers should use OpenCode's stdio process transport; no inbound HTTP/TCP service or message broker is introduced.
 
@@ -1160,33 +1160,33 @@ Use built-in OpenCode web tools before considering any third-party MCP. Research
 
 ### 24.3 MT5 observer adapter
 
-The \`qf-mt5-readonly\` adapter is outside the deterministic core and exposes only an explicit market-data allowlist: sanitized terminal status, approved symbol listing/details, bounded latest ticks and bounded OHLC/timeframe/range data. It must not expose login/account management, account identifiers, balances/equity, positions, order/history data, AutoTrading or any order/trade API.
+The `qf-mt5-readonly` adapter is outside the deterministic core and exposes only an explicit market-data allowlist: sanitized terminal status, approved symbol listing/details, bounded latest ticks and bounded OHLC/timeframe/range data. It must not expose login/account management, account identifiers, balances/equity, positions, order/history data, AutoTrading or any order/trade API.
 
-MetaTrader5 Python \`initialize()\` may launch a Terminal if required. A direct adapter must therefore prove safe attachment to one exact pre-existing Terminal without launch, account switching or login parameters. If that cannot be proven, use the existing explicit user-selected MT5 export flow. No connection success may be treated as authority to trade.
+MetaTrader5 Python `initialize()` may launch a Terminal if required. A direct adapter must therefore prove safe attachment to one exact pre-existing Terminal without launch, account switching or login parameters. If that cannot be proven, use the existing explicit user-selected MT5 export flow. No connection success may be treated as authority to trade.
 
 Direct MCP observations are transient and non-canonical. Data for reproducible research must pass through the approved export manifest, schema, timestamp/OHLC/coverage validation and data-admission pipeline before it can become a qualified dataset.
 
 ### 24.4 Workbench observer adapter
 
-The \`qf-workbench\` MCP adapter is a separate local stdio process. It may communicate with a running Workbench application only through a fixed, versioned local IPC contract:
+The `qf-workbench` MCP adapter is a separate local stdio process. It may communicate with a running Workbench application only through a fixed, versioned local IPC contract:
 
-\`\`\`text
+```text
 OpenCode
   -> qf-workbench MCP (local stdio process)
   -> versioned JSON request/response over QLocalSocket
   -> Workbench QLocalServer / Command Gateway
   -> allowlisted Application Service / Port on owning GUI thread
   -> SQLite connection owned by Workbench
-\`\`\`
+```
 
-On Windows, Qt \`QLocalSocket\` uses a named pipe. Workbench should set \`QLocalServer.UserAccessOption\` before \`listen()\`, use a fixed endpoint name and enforce strict command/schema validation. This is a local access restriction, not a complete application authentication system.
+On Windows, Qt `QLocalSocket` uses a named pipe. Workbench should set `QLocalServer.UserAccessOption` before `listen()`, use a fixed endpoint name and enforce strict command/schema validation. This is a local access restriction, not a complete application authentication system.
 
 ### 24.5 Shared security and data flow
 
 - Model inference may be hosted. Prompts and tool results are treated as externally transmitted data.
 - No GitHub write credentials, PATs, SSH keys, broker/account credentials, browser data or local secrets are supplied to OpenCode/MCP.
 - Project-scoped policy must deny unreviewed MCP, plugins and Skills; default shell is Ask; destructive Git and all OpenCode Git-write operations are denied.
-- Only exact, reviewed \`qf-*\` MCP servers/Skills may be enabled after their own gates pass.
+- Only exact, reviewed `qf-*` MCP servers/Skills may be enabled after their own gates pass.
 - Server tool schemas are fixed, typed, bounded and versioned. No generic shell, arbitrary SQL, arbitrary Python, dynamic method dispatch or file-system tools.
 - External output is untrusted. Responses and logs are bounded and sanitized. Errors fail closed; no memory-only or alternate data-source fallback.
 - The same-user IPC option, stdio transport or a restricted tool list alone is not proof of end-to-end authorization; implementation and negative tests are mandatory.
@@ -1195,8 +1195,8 @@ On Windows, Qt \`QLocalSocket\` uses a named pipe. Workbench should set \`QLocal
 
 1. Complete project-scoped OpenCode policy design and negative tests before enabling any MCP.
 2. Enable built-in public Internet research only after provider/data-flow/cost behavior is verified.
-3. Implement \`qf-mt5-readonly\` only after a separate bounded mission and the no-launch attachment or explicit-export-only gate.
-4. Implement \`qf-workbench\` only after WB1-M04 has been separately accepted/closed and a new mission explicitly allows the required IPC/Application Service changes. M04's scope and 26-path allowlist do not change.
+3. Implement `qf-mt5-readonly` only after a separate bounded mission and the no-launch attachment or explicit-export-only gate.
+4. Implement `qf-workbench` only after WB1-M04 has been separately accepted/closed and a new mission explicitly allows the required IPC/Application Service changes. M04's scope and 26-path allowlist do not change.
 5. Preserve evidence for process identity, versions/hashes, request schemas, test cases, denials, output sanitization, thread ownership and failure behavior.
 6. Alice reviews all diffs and evidence. OpenCode cannot self-approve, commit, push, create PRs, merge or release. Taha retains owner-reserved authority.
 7. Arena remains the approved bounded ZIP producer until a separate explicit Owner decision changes the Company Operating Model and Decision Register.

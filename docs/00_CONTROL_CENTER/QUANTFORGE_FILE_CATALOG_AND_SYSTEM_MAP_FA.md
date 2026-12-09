@@ -1416,11 +1416,11 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 
 ## 14.34 — OpenCode external integration checklist and decision — 2026-12-09
 
-- New canonical checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`, QF-OPENCODE-INTEGRATION-001 v0.1.0.
+- New canonical checklist: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md`, QF-OPENCODE-INTEGRATION-001 v0.1.0.
 - Related canonical architecture: System Architecture v0.5.0 §24; Decision Register v1.14.8 QF-INT-001 and updated QF-AGENT-008; OpenCode Pilot v0.2.0.
 - Updated control/navigation references: AI Start Here v1.3.1, AGENTS.md, Knowledge Index v4.19.0, Current Session Handoff v1.85.0, Root Prompt v1.20.9 and README.
 - Scope is documentation/decision/checklist only: no project OpenCode config, MCP server, Agent, Skill, Workbench source, MT5 adapter or Workbench IPC code was created or activated.
-- Baseline before this documentation update: \`assistant/direct-development\` HEAD \`381605d39e64f7f728a113015eb628d689177f9b\`; Tree \`daa4db8c438ced807e9515707c0c4156843eab36\`; 246 entries / 208 blobs / 38 tree entries / \`truncated=false\`.
+- Baseline before this documentation update: `assistant/direct-development` HEAD `381605d39e64f7f728a113015eb628d689177f9b`; Tree `daa4db8c438ced807e9515707c0c4156843eab36`; 246 entries / 208 blobs / 38 tree entries / `truncated=false`.
 - OpenCode v2.5.0 and local Git identity were verified by Owner-run read-only diagnostics. MCP servers: none configured; plugins: none found; effective least-privilege policy: NOT CONFIGURED / NOT VALIDATED.
 - QF-INT-001 is design-authorized, implementation-gated. Internet, MT5 and Workbench MCP activation remain NOT EXECUTED. MT5 READ_ONLY; Workbench GUI thread retains SQLite ownership; M04 scope unchanged.
 - Arena remains the approved ZIP producer; no workforce-model replacement or product runtime AI dependency is authorized.

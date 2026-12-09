@@ -202,10 +202,10 @@ OpenCode is owner-reported active in the Windows repository checkout, but its lo
 
 ## 14. OpenCode external integrations — QF-INT-001 — 2026-12-09
 
-- Read \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\` before any Internet/MCP/MT5/Workbench integration activity.
+- Read `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md` before any Internet/MCP/MT5/Workbench integration activity.
 - Decision: QF-INT-001 is DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED. OpenCode v2.5.0 is Owner-authorized for a bounded technical pilot; Arena replacement is NOT APPROVED.
 - Internet: begin with built-in public websearch/webfetch; no generic web MCP, browser session or private uploads in Phase 1.
-- MT5: only future \`qf-mt5-readonly\`; no login/account/trading APIs. \`initialize()\` may launch Terminal, so prove safe attach to one already-running instance or use explicit export-only.
-- Workbench: future \`qf-workbench\` read-only IPC MCP. No direct SQLite/SQL/filesystem; GUI/application thread owns SQLite. Workbench must work with OpenCode off.
-- Do not activate servers until project policies and negative tests pass. No GitHub write credentials, paid fallback, OpenCode commit/push/merge or \`main\` writes.
+- MT5: only future `qf-mt5-readonly`; no login/account/trading APIs. `initialize()` may launch Terminal, so prove safe attach to one already-running instance or use explicit export-only.
+- Workbench: future `qf-workbench` read-only IPC MCP. No direct SQLite/SQL/filesystem; GUI/application thread owns SQLite. Workbench must work with OpenCode off.
+- Do not activate servers until project policies and negative tests pass. No GitHub write credentials, paid fallback, OpenCode commit/push/merge or `main` writes.
 - WB1-M04 remains unchanged; Workbench MCP requires M04 closeout and a separately scoped mission. MT5 READ_ONLY; Demo not authorized; LIVE disabled/locked/not authorized.

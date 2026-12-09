@@ -165,14 +165,14 @@ The pilot is not adopted as the default engineering executor until all gates pas
 ## 10. Current status and next action
 
 - OpenCode version/path: **VERIFIED** — v2.5.0; executable path and local repository checkout were recorded in the Owner-run diagnostic.
-- Local Git state at the diagnostic: **VERIFIED** — \`assistant/direct-development\`, HEAD \`381605d39e64f7f728a113015eb628d689177f9b\`, clean.
+- Local Git state at the diagnostic: **VERIFIED** — `assistant/direct-development`, HEAD `381605d39e64f7f728a113015eb628d689177f9b`, clean.
 - Global config: schema-only; no project config yet. Built-in agents include broad default allow rules; effective least-privilege is **NOT CONFIGURED / NOT VALIDATED**.
 - MCP: **NONE CONFIGURED**. Plugins: **NONE FOUND**. Background service exit was 0 but exact status remains UNVERIFIED after redaction.
-- Claude/Ruflo compatibility instructions, identical global \`hf-cli\` Skills and one opaque Agent hook are present. Their global files are not to be edited/deleted as part of this project pilot; project policy must prevent unapproved tools from being used.
+- Claude/Ruflo compatibility instructions, identical global `hf-cli` Skills and one opaque Agent hook are present. Their global files are not to be edited/deleted as part of this project pilot; project policy must prevent unapproved tools from being used.
 - Owner-reported model: DeepSeek V4.1 Flash Free; active session model identity remains **NOT VERIFIED**. Inference is hosted OpenCode Console, not local.
 - QF-INT-001 authorizes a design/controlled pilot for built-in public Internet research, read-only MT5 observation and read-only Workbench IPC observation. No server, Agent, Skill, project policy or connection is yet implemented/activated.
 - Arena remains approved. Replacement is **NOT APPROVED**.
-- Canonical execution checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`.
+- Canonical execution checklist: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md`.
 
 ## 11. Sources and version history
 
@@ -195,11 +195,11 @@ Official OpenCode documentation (reviewed 2026-12-09):
 
 ## 12. QF-INT-001 external integration design — 2026-12-09
 
-Read and follow the canonical operational checklist: \`docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md\`.
+Read and follow the canonical operational checklist: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md`.
 
-- Internet research starts with built-in public \`websearch\` / \`webfetch\`; no generic third-party web MCP is required for Phase 1.
-- \`qf-mt5-readonly\` is a future local stdio MCP; no account/trade tools. It must not use a connection method that launches or switches a terminal. Export-only is the fallback.
-- \`qf-workbench\` is a future local stdio MCP over a fixed versioned Windows IPC contract. Workbench application services and its GUI-thread SQLite owner remain authoritative; no direct DB/SQL or HTTP/TCP.
+- Internet research starts with built-in public `websearch` / `webfetch`; no generic third-party web MCP is required for Phase 1.
+- `qf-mt5-readonly` is a future local stdio MCP; no account/trade tools. It must not use a connection method that launches or switches a terminal. Export-only is the fallback.
+- `qf-workbench` is a future local stdio MCP over a fixed versioned Windows IPC contract. Workbench application services and its GUI-thread SQLite owner remain authoritative; no direct DB/SQL or HTTP/TCP.
 - No integration is active merely because this design is recorded. Complete project policy, negative tests and separate implementation gates first.
 - WB1-M04 remains unchanged. Workbench MCP implementation needs M04 closeout and a separate mission.
 - Arena remains the approved bounded ZIP producer. No workforce-model replacement is decided.
