@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.86.0
+- Version: 1.87.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-10
 
-> Historical-state rule: Sections 1–90 are dated checkpoints. Section 91 records the latest 2026-12-10 Owner-directed OpenCode execution-method change for WB1-M04 and current blockers. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–91 are dated checkpoints. Section 92 records the latest verified 2026-12-10 documentation commit, exact-SHA CI and baseline artifact. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.0, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.1, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -2982,3 +2982,45 @@ No MT5/Workbench connection was activated, no code was integrated, no Arena role
 - MT5 READ_ONLY; Signal-only/Shadow no orders; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - No main, PR, repository permissions, Rulesets, secrets, broker/account, Demo or LIVE operation was changed by this documentation synchronization.
 - Stage 1 remains IN PROGRESS; no M04 AC is accepted and no implementation or integration is claimed.
+
+## 92. 2026-12-10 — Documentation synchronization commit, exact-SHA CI and baseline script
+
+### 92.1 Canonical documentation commit — VERIFIED
+
+- Commit: `bb7af2c0314b84b82c65b385ab8ae114f0c2b821` on `assistant/direct-development`; parent `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`.
+- Tree: `b4cfbbb8c7bf3194858202e9c06aacda55036f65`; recursive read-back: 248 entries = 210 blobs + 38 tree entries; `truncated=false`.
+- Compare parent → new HEAD: exactly 14 changed paths (one CREATE: the new WB1-M04 execution Addendum; 13 MODIFY: Owner Approval, Company Operating Model, Decision Register, Development Governance, OpenCode Workflow, AGENTS, AI Start Here, README, Arena README, Knowledge Index, Current Handoff, continuation prompt and File Catalog). No `src/` or `tests/` path changed.
+- Exact M04 path state remains 20/20 CREATE absent and 6/6 MODIFY present. The tracked GitHub tree still contains no OpenCode `opencode.jsonc` or `.opencode/` files; the four local policy files remain local/untracked.
+- Branch read-back confirms `assistant/direct-development` HEAD is the commit above. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+
+### 92.2 Exact-SHA Repository Quality CI — PASS
+
+- Push workflow Run #191: [48596116014 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48596116014), exact head SHA `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`.
+- PR Check Run #192: [48596135588 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48596135588), same exact head SHA.
+- Both jobs completed SUCCESS for Markdown relative-path/anchor validation, JSON syntax validation, offline external-URL inventory and repository-quality validator unit tests.
+- The combined-status endpoint returned no status contexts; the two exact-head GitHub Actions workflow runs and jobs were fetched directly and both reported `completed / success`.
+- These checks do **not** execute the Workbench unit tests, create SQLite, test persistence/restart or accept M04 ACs.
+
+### 92.3 PowerShell Workbench baseline artifact — prepared, not executed
+
+- Artifact: `QF-M04-WORKBENCH-BASELINE.ps1`.
+- SHA-256: `dd6af7a4b917c16ae53b03e8b6317567d5f40974f1a4f16308b5f5cc860ed7d7`.
+- Expected local branch: `assistant/direct-development`; expected HEAD is exactly `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`.
+- It verifies repository root/branch/HEAD, no tracked/staged changes, and allows only the four known local untracked OpenCode policy files. It rechecks the exact 20/20 and 6/6 M04 path boundary.
+- It creates `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv` only if absent, using `C:\Python314\python.exe` Python 3.14.7 x64; installs only `PySide6==6.12.0` into that venv if missing; verifies Qt 6.12.0 and `pip check`; runs the Workbench test suite under `tests/` plus Repository Quality unit tests; logs all native output/exit codes and checks Git status unchanged.
+- The script has **NOT BEEN EXECUTED**. No venv has been created, no PySide package installed by this script and no Workbench test count/exit code is yet known. Current baseline remains BLOCKED / NOT EXECUTED.
+
+### 92.4 Current governance and safety disposition
+
+- QF-AGENT-009 is Owner-approved for WB1-M04 only. qf-planner/qf-reviewer remain read-only; qf-implementer remains limited to the exact 26 Mission paths. Shell/Git writes/MCP/plugins/Skills/external paths/commit/push/PR/merge/main write remain denied to OpenCode.
+- Arena R005/R006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED; R007 is not a prerequisite.
+- Branch API continues to report `protected=false` and Rulesets list was empty; effective server-side branch protection remains UNVERIFIED. Do not equate the QF-GOV-002 process rule with verified GitHub enforcement.
+- PR #1 and PR #2 remain OPEN / UNMERGED. No PR was merged or edited; no main, repository security setting, permission, secret, broker/account, Demo or LIVE operation was changed.
+- Stage 1 remains IN PROGRESS; no M04 source implementation, SQLite migration, AC acceptance or Windows GUI/restart evidence is claimed.
+
+### 92.5 Next executable gate
+
+1. Download `QF-M04-WORKBENCH-BASELINE.ps1` from this conversation.
+2. Verify its SHA-256 against the value above using `Get-FileHash`.
+3. Run it from PowerShell 7 only after the local checkout is fast-forwarded to the exact expected HEAD.
+4. Stop and report the full log if environment setup or any test fails. Do not edit M04 source before the fresh baseline passes.

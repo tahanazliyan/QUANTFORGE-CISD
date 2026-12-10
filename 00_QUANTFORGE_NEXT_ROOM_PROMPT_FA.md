@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.21.0
+- Version: 1.21.1
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-10
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (live baseline before this documentation synchronization; re-read live before work): `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`
+- Snapshot SHA (latest verified documentation commit; re-read live before work): `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §91 برای تصمیم جدید OpenCode، وضعیت واقعی Baseline و SHA/CI؛ §85 و §86 برای سابقهٔ Owner Approval و Mission v0.1.0.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §92 برای Commit مستنداتی، CI دقیق SHA و اسکریپت Baseline؛ §91 برای تصمیم OpenCode و گیت‌های اجرا؛ §85 و §86 برای سابقهٔ Owner Approval و Mission v0.1.0.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -200,14 +200,14 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 
 ## 12. OpenCode M04 execution — 2026-12-10
 
-OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes have been reported. QF-AGENT-009 authorizes it as the bounded local engineering interface for WB1-M04 only. This is not permission to enable broader tools or integrations. Follow the exact 26-path Mission allowlist, keep Shell/Git writes/MCP/plugins/Skills/external paths denied, and require a fresh exact-HEAD Windows Workbench baseline before editing source. Alice owns review, validation and all Git commits. See Addendum QF-WB1-M04-EXEC-ADD-001 and Handoff §91.
+OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes have been reported. QF-AGENT-009 authorizes it as the bounded local engineering interface for WB1-M04 only. This is not permission to enable broader tools or integrations. Follow the exact 26-path Mission allowlist, keep Shell/Git writes/MCP/plugins/Skills/external paths denied, and require a fresh exact-HEAD Windows Workbench baseline before editing source. Alice owns review, validation and all Git commits. See Addendum QF-WB1-M04-EXEC-ADD-001 and latest Handoff §92.
 
 ## 13. Latest canonical continuity checkpoint — 2026-12-10
 
-- Current Session Handoff: v1.86.0, §91. Root continuation prompt: v1.21.0.
-- Live pre-synchronization development HEAD: `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`; re-read the live branch after the documentation commit and before local sync.
-- Repository Tree: 247 entries, `truncated=false`; exact M04 path baseline 20/20 CREATE absent and 6/6 MODIFY present.
-- Repository Quality Push Run #189 and PR Check Run #190 both SUCCESS on the exact pre-sync SHA. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; branch summaries report protected=false and the Rulesets list was empty, so effective server enforcement remains UNVERIFIED.
+- Current Session Handoff: v1.87.0, §92. Root continuation prompt: v1.21.1.
+- Latest verified development HEAD: `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`; re-read the live branch before any new work.
+- Repository Tree: 248 entries, `truncated=false`; exact M04 path baseline 20/20 CREATE absent and 6/6 MODIFY present.
+- Repository Quality Push Run #191 and PR Check Run #192 both SUCCESS on exact SHA `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; branch summaries report protected=false and the Rulesets list was empty, so effective server enforcement remains UNVERIFIED.
 - OpenCode v2.5.1 local config and three agents have Owner-run positive/negative policy probes; one read-only-agent write probe remains INCONCLUSIVE. Project config files remain local/untracked.
 - QF-AGENT-009 authorizes OpenCode for WB1-M04 only. Arena R005/R006 remain untrusted; R007 is not a prerequisite.
 - Workbench Python/PySide baseline is BLOCKED / NOT EXECUTED because all four inspected interpreters lacked PySide6. No M04 code has been integrated.
