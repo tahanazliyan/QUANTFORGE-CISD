@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.46.0
+- Version: 0.47.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-12-10
-- Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
-- Latest verified complete live Tree snapshot immediately before this documentation continuity sync (2026-12-10, HEAD `31f526be4a8960b410b7feff77b289f98a3755f4` / tree `5835b356a3feb48485a7030a3968d3d74e25673a`): 248 entries = 210 blobs + 38 tree entries; `truncated=false`. Exact recursive read-back completed after the final baseline-gate continuity sync.
+- Latest audited inventory checkpoint before this documentation-only continuity update: `751da2128562deb71ef1aab3e3cb66a9d0dc896b` (tree `689887b4feb24bdaddafed377d986b1c797f2fc0`).
+- Latest verified complete live Tree snapshot immediately before this documentation-only continuity update (2026-12-10, HEAD `751da2128562deb71ef1aab3e3cb66a9d0dc896b` / tree `689887b4feb24bdaddafed377d986b1c797f2fc0`): 248 entries = 210 blobs + 38 tree entries; `truncated=false`. Exact recursive read-back completed before the baseline PASS was registered.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1469,3 +1469,16 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Baseline runner: `QF-M04-WORKBENCH-BASELINE.ps1`, SHA-256 `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`. It checks local HEAD against live origin, prepares Python 3.14.7 / PySide6 6.12.0 venv, pip-checks and runs Workbench + repository quality unit tests.
 - Both scripts are local operator artifacts, not tracked/committed. Neither has been executed; no local sync, environment setup, PySide install or test pass is claimed.
 - This documentation sync modifies only Handoff, continuation prompt and File Catalog. No application/test source, M04 allowlist path or main branch is changed.
+
+## 14.39 — WB1-M04 pre-implementation Workbench baseline PASS — 2026-12-10
+
+- Owner-run safe fast-forward: **PASS**; local `assistant/direct-development` advanced from `3a15e132ef005598df8cf1ed3fa16308dd2e6a48` to exact remote HEAD `751da2128562deb71ef1aab3e3cb66a9d0dc896b`. The four local OpenCode policy files remained untracked and preserved.
+- Owner-run baseline script: `QF-M04-WORKBENCH-BASELINE-v2.ps1`, SHA-256 `0AF7CD5594F80A1E4B845A3B4A7669F439D06455BA2F8AE4E1F95D03B2B224A3`; execution report timestamp `2026-12-10T20:56:19.7933068+03:30`, exit code 0.
+- Environment verified: Python 3.14.7 x64; PySide6 6.12.0; Qt 6.12.0; SQLite 3.50.4; `pip check` clean.
+- Exact M04 structural preflight: 20/20 CREATE paths absent; 6/6 MODIFY paths present.
+- Existing Workbench regression suite: 205/205 PASS; Repository Quality unit suite: 19/19 PASS; total 224/224; both test process exit codes and final script exit code were 0.
+- Log path on the Owner's Windows system: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-M04-WORKBENCH-BASELINE-20261210-205619\QF-M04-WORKBENCH-BASELINE.log`. Qt font/size-hint warnings were printed during offscreen tests, but no test failed.
+- This is a pre-implementation regression baseline only. It does not claim that any M04 AC passed, that M04 source or migration exists, or that AC-020's genuine GUI restart test has been performed. The exact 22-AC / 26-path Mission scope remains unchanged; source implementation remains NOT STARTED.
+- No physical repository inventory entry was added by this checkpoint. The continuity update modifies existing documentation only; local operator scripts and four OpenCode project-policy files are not tracked Canonical files.
+- Next action: read-only `qf-planner` prepares the bounded plan; Alice independently reviews it before qf-implementer source edits. Re-run the exact-HEAD baseline before the first source edit after the continuity commit advances the branch.
+

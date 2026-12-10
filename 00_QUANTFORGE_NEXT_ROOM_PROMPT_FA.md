@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.21.3
+- Version: 1.21.4
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-10
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest verified continuity baseline; re-read live before work): `31f526be4a8960b410b7feff77b289f98a3755f4`
+- Snapshot SHA (verified parent before this documentation-only continuity update; re-read live before work): `751da2128562deb71ef1aab3e3cb66a9d0dc896b`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §94 برای دو اسکریپت محلی و ترتیب همگام‌سازی/Baseline؛ §93 برای Commit continuity و CI؛ §92 برای Commit حاکمیتی؛ §91 برای تصمیم OpenCode و گیت‌های اجرا؛ §85 و §86 برای سابقهٔ Owner Approval و Mission v0.1.0.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §95 برای Safe Fast-forward و Baseline PASS و گام qf-planner؛ §94 برای اسکریپت‌های محلی و توالی اجرا؛ §93 و §92 برای Commitهای continuity و governance؛ §91 برای تصمیم OpenCode و گیت‌های اجرا؛ §85 و §86 برای سابقهٔ Owner Approval و Mission v0.1.0.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -34,7 +34,7 @@
    - System Architecture.
    - Company Operating Model & Local Evidence Pipeline.
    - Decision Register.
-   - WB1-M04 Execution Method Addendum و Owner Approval Record v1.1.0.
+   - WB1-M04 Execution Method Addendum و Owner Approval Record v1.2.0.
    - OpenCode Engineering Workflow و Decision Register QF-AGENT-009.
    - Arena Offline Workspace & Artifact Exchange Protocol فقط در صورت بررسی ZIP ورودی/تاریخی.
    - Development & Validation Governance، به‌ویژه QF-GOV-002.
@@ -67,12 +67,12 @@
 |---|---|
 | Repository visibility | PUBLIC |
 | Default / release branch | `main` |
-| `assistant/direct-development` HEAD پیش از همگام‌سازی فعلی | `3a15e132ef005598df8cf1ed3fa16308dd2e6a48` |
+| `assistant/direct-development` HEAD پس از Safe Fast-forward و Baseline محلی | `751da2128562deb71ef1aab3e3cb66a9d0dc896b` (parent of this documentation-only update) |
 | `main` HEAD | `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` |
-| Tree کامل در Baseline زنده | 247 entries؛ `truncated=false` |
+| Tree کامل در Baseline زنده | 248 entries؛ `truncated=false` |
 | Branch inventory | 3 branches |
 | PR #1 / #2 | OPEN / UNMERGED |
-| CI روی Baseline زنده `3a15e132…` | Push Run #189 SUCCESS؛ PR Check Run #190 SUCCESS |
+| CI روی parent baseline `751da212…` | Push Run #197 SUCCESS؛ PR Check Run #198 SUCCESS |
 
 ### Commitهای مهم M03
 
@@ -164,7 +164,7 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 ### WB1-M04 — Mission فنی ثابت
 
 - Mission Brief QF-WB1-M04-001 v0.1.0 و Owner approval اولیه VERIFIED هستند.
-- ۲۲ AC و دقیقاً ۲۶ مسیر مجاز (۲۰ CREATE + ۶ MODIFY) تغییر نکرده‌اند. در Remote Tree مربوط به SHA `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`، تمام ۲۰ CREATE غایب و تمام ۶ MODIFY حاضر بودند.
+- ۲۲ AC و دقیقاً ۲۶ مسیر مجاز (۲۰ CREATE + ۶ MODIFY) تغییر نکرده‌اند. در Remote Tree مربوط به parent SHA `751da2128562deb71ef1aab3e3cb66a9d0dc896b` و در Baseline محلی، تمام ۲۰ CREATE غایب و تمام ۶ MODIFY حاضر بودند.
 - Addendum QF-WB1-M04-EXEC-ADD-001 v1.0.0 و Owner Approval Record v1.1.0 روش اجرا را به OpenCode محلی تغییر داده‌اند.
 - Arena R005/R006 همچنان UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED هستند؛ R007 دیگر پیش‌نیاز نیست. هیچ payload Arena را اجرا، import، apply یا integrate نکن.
 - M04 source implementation، SQLite migration و تمام ACهای runtime هنوز NOT STARTED / NOT EXECUTED هستند.
@@ -180,12 +180,14 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 
 ### Baseline / blocker / next action
 
-- چهار مفسر بررسی‌شده (Python 3.14.7، 3.13.14، 3.11.16 و schema-venv) همگی PySide6 و بستهٔ quantforge-workbench را فاقد بودند.
-- محیط Workbench مستقل در `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv` هنوز ایجاد نشده است.
-- Fresh Workbench baseline: **BLOCKED / NOT EXECUTED**. سابقهٔ 205/205 در M03 فقط تاریخی است و جای Baseline تازه در SHA جاری را نمی‌گیرد.
-- اسکریپت PowerShell مستقل برای ساخت محیط، نصب فقط PySide6==6.12.0، pip check و اجرای تست‌ها آماده شده، اما هنوز اجرا نشده است.
-- قبل از اولین Source edit: Local checkout را با fast-forward به Remote HEAD جدید همگام کن؛ tracked worktree را clean تأیید کن؛ ۲۰/۲۰ و ۶/۶ مسیر را بازبینی کن؛ محیط و تست‌ها را Pass کن؛ effective OpenCode policy را دوباره بخوان.
-- پس از Pass شدن Gateها: Planner plan؛ Implementer فقط ۲۶ مسیر؛ Alice review و PowerShell validation؛ سپس یک Commit منسجم توسط Alice روی assistant/direct-development و exact-SHA CI.
+- Dedicated Workbench environment: **VERIFIED / PASS** at `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv` using Python 3.14.7 x64, PySide6 6.12.0, Qt 6.12.0 and SQLite 3.50.4; `pip check` reported no broken requirements.
+- Fresh pre-implementation baseline at exact parent HEAD `751da2128562deb71ef1aab3e3cb66a9d0dc896b`: **PASS**. Workbench suite 205/205 and Repository Quality unit suite 19/19; aggregate 224/224, all exits 0. Runner v2 SHA-256: `0AF7CD5594F80A1E4B845A3B4A7669F439D06455BA2F8AE4E1F95D03B2B224A3`.
+- Log: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-M04-WORKBENCH-BASELINE-20261210-205619\QF-M04-WORKBENCH-BASELINE.log`.
+- Qt offscreen tests emitted font-directory and `propagateSizeHints()` warnings; all tests still passed. PySide6 distribution/license review remains OPEN.
+- This PASS is the existing-source regression baseline only. It does not claim M04 AC acceptance, a schema/migration, or AC-020 genuine GUI restart evidence.
+- Next action: after synchronizing the local checkout to the latest documentation commit, invoke only qf-planner in read-only mode and request an implementation plan; do not edit source.
+- Alice must independently review the plan. Only after that review and resolution of open technical issues may qf-implementer edit the exact 26 allowed paths.
+- Before the first source edit, rerun Baseline v2 against the exact live HEAD because the documentation-only continuity commit advances the branch.
 - Stage 1 IN PROGRESS؛ `main` و PR #1/#2 بدون تغییر و خارج از اختیار این Mission هستند.
 
 ## 11. الگوی کار و گزارش‌دهی
@@ -200,18 +202,19 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 
 ## 12. OpenCode M04 execution — 2026-12-10
 
-OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes have been reported. QF-AGENT-009 authorizes it as the bounded local engineering interface for WB1-M04 only. This is not permission to enable broader tools or integrations. Follow the exact 26-path Mission allowlist, keep Shell/Git writes/MCP/plugins/Skills/external paths denied, and require a fresh exact-HEAD Windows Workbench baseline before editing source. Alice owns review, validation and all Git commits. See Addendum QF-WB1-M04-EXEC-ADD-001 and latest Handoff §92.
+OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes have been reported. QF-AGENT-009 authorizes it as the bounded local engineering interface for WB1-M04 only. This is not permission to enable broader tools or integrations. Follow the exact 26-path Mission allowlist, keep Shell/Git writes/MCP/plugins/Skills/external paths denied, and require a fresh exact-HEAD Workbench baseline before the first source edit. The baseline at parent SHA 751da212... passed 224/224 existing-source and repository-quality tests; see Handoff §95. Alice owns plan review, validation and all Git commits.
 
 ## 13. Latest canonical continuity checkpoint — 2026-12-10
 
-- Current Session Handoff: v1.89.0, §94. Root continuation prompt: v1.21.3.
-- Latest verified development HEAD: `31f526be4a8960b410b7feff77b289f98a3755f4`; re-read the live branch before any new work.
-- Repository Tree: 248 entries, `truncated=false`; exact M04 path baseline 20/20 CREATE absent and 6/6 MODIFY present.
-- Repository Quality Push Run #195 and PR Check Run #196 both SUCCESS on exact SHA `31f526be4a8960b410b7feff77b289f98a3755f4`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; branch summaries report protected=false and the Rulesets list was empty, so effective server enforcement remains UNVERIFIED.
-- OpenCode v2.5.1 local config and three agents have Owner-run positive/negative policy probes; one read-only-agent write probe remains INCONCLUSIVE. Project config files remain local/untracked.
-- QF-AGENT-009 authorizes OpenCode for WB1-M04 only. Arena R005/R006 remain untrusted; R007 is not a prerequisite.
-- Workbench Python/PySide baseline is BLOCKED / NOT EXECUTED because all four inspected interpreters lacked PySide6. No M04 code has been integrated.
-
+- Current Session Handoff: v1.90.0, §95. Root continuation prompt: v1.21.4.
+- Last fully verified development parent before this documentation-only update: `751da2128562deb71ef1aab3e3cb66a9d0dc896b`; parent tree `689887b4feb24bdaddafed377d986b1c797f2fc0`, 248 entries / 210 blobs / 38 tree entries, `truncated=false`. Re-read the live branch after this documentation commit before local work.
+- Safe local fast-forward to `751da212...`: **PASS**; local and remote HEAD matched; four expected local OpenCode files preserved; no tracked/index changes.
+- Workbench pre-implementation baseline at that exact parent SHA: **PASS**; Python 3.14.7 x64 / PySide6 6.12.0 / Qt 6.12.0 / SQLite 3.50.4; `pip check` clean; Workbench tests 205/205 and Repository Quality tests 19/19; aggregate 224/224, all exit codes 0. Runner v2 hash and full log are recorded in Handoff §95.
+- The baseline is not M04 acceptance evidence: no M04 source implementation, migration, AC acceptance or AC-020 GUI restart proof exists.
+- Repository Quality Push Run #197 and PR Check Run #198 were SUCCESS on the exact parent SHA `751da212...`. The parent snapshot records `main` at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`, PR #1/#2 OPEN / UNMERGED, and effective branch/ruleset enforcement UNVERIFIED; refresh these live before any Git decision.
+- OpenCode v2.5.1 is authorized only as the bounded WB1-M04 engineering interface. qf-planner/qf-reviewer remain read-only; qf-implementer is limited to the exact 26 Mission paths. The read-only-agent write probe remains INCONCLUSIVE. The four local project config files remain untracked and must not be committed.
+- QF-AGENT-009 remains separate from QF-INT-001. No MCP, plugins, Skills, external integration, GitHub write credentials or paid fallback are authorized. Arena R005/R006 remain untrusted; R007 is not a prerequisite.
+- Next: synchronize to this continuity commit; use qf-planner read-only to prepare a bounded plan; Alice reviews it; rerun the exact-HEAD baseline before first source edit. Mission v0.1.0 scope remains 22 ACs / 26 paths.
 
 ## 14. OpenCode external integrations — QF-INT-001 — 2026-12-09
 
@@ -225,4 +228,8 @@ OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes h
 
 ## 15. Final local execution sequence — 2026-12-10
 
-Two local PowerShell artifacts are prepared, not run: `QF-SAFE-FAST-FORWARD-DEV.ps1` (SHA-256 `714a142e55f558a2516d67cc5f4e5855dc86a21861a575c9dc4cb3b73fb6284e`) safely fast-forwards only a clean `assistant/direct-development` checkout and preserves the four OpenCode untracked files; `QF-M04-WORKBENCH-BASELINE.ps1` (SHA-256 `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`) checks live remote parity, creates the dedicated venv if absent, installs pinned PySide6 6.12.0, checks dependencies and runs tests. Verify both hashes; run safe sync first, then baseline. M04 source implementation remains blocked until a fresh PASS.
+- Previously verified Safe Fast-forward script: `QF-SAFE-FAST-FORWARD-DEV.ps1`, SHA-256 `714a142e55f558a2516d67cc5f4e5855dc86a21861a575c9dc4cb3b73fb6284e`. Its run to parent HEAD `751da212...` passed and preserved the four local untracked OpenCode files.
+- Workbench baseline runner v2: `QF-M04-WORKBENCH-BASELINE-v2.ps1`, SHA-256 `0AF7CD5594F80A1E4B845A3B4A7669F439D06455BA2F8AE4E1F95D03B2B224A3`. Owner verified the hash, ran it at parent HEAD `751da212...`, and reported PASS (205 Workbench + 19 Repository Quality tests; aggregate 224/224; exit 0). Full Windows log path is recorded in Handoff §95.
+- The documentation update advances the remote branch beyond the baseline's parent SHA. First run the Safe Fast-forward script again from PowerShell 7 to synchronize local checkout to the new live `assistant/direct-development` head; do not delete or stage the four local OpenCode policy files.
+- Then open OpenCode from the repository root and invoke only `qf-planner` in read-only mode. Ask for a plan only; explicitly prohibit source edits, test edits, schema/migration execution, shell or Git operations. Keep its output for Alice's independent review.
+- Before qf-implementer's first source edit, rerun Baseline v2 on the exact then-current live HEAD and require PASS. Only after Alice reviews the plan and all gates are satisfied may qf-implementer edit the exact 26 Mission paths. Alice owns independent review, PowerShell validation and all commits.

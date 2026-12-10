@@ -1,7 +1,7 @@
 # QUANTFORGE Workbench — WB1-M04 Owner Approval Record
 
 - Document ID: QF-WB1-M04-AUTH-001
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: **OWNER APPROVED / OPENCODE M04 EXECUTION AUTHORIZED / INTEGRATION AFTER ALICE REVIEW UNDER QF-GOV-002**
 - Original Mission approval date: 2026-12-08
 - Execution-method approval date: 2026-12-10
@@ -98,11 +98,12 @@ This approval does not authorize:
 - Owner acceptance of Mission v0.1.0: **VERIFIED**.
 - Owner approval of OpenCode execution-method change: **VERIFIED**; Addendum QF-WB1-M04-EXEC-ADD-001 v1.0.0.
 - Mission scope: **APPROVED / UNCHANGED**; 22 ACs and exact 26-path allowlist.
-- Live remote baseline at method-change review: **3a15e132ef005598df8cf1ed3fa16308dd2e6a48**; local checkout must fast-forward to the new documentation commit before execution.
+- Historical live remote baseline at method-change review: `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`. Subsequent Owner-run Safe Fast-forward: **PASS**; local and remote development HEAD both `751da2128562deb71ef1aab3e3cb66a9d0dc896b` at baseline execution.
+- Exact M04 structural preflight at that HEAD: **PASS** — 20/20 CREATE paths absent and 6/6 MODIFY paths present.
 - OpenCode local policy: **PARTIALLY VERIFIED** from Owner-run reports; one read-only Agent write probe remains INCONCLUSIVE.
-- Fresh Python 3.14.7 / PySide6 6.12.0 Workbench environment: **NOT ESTABLISHED**.
-- Fresh M04 Workbench test baseline: **BLOCKED / NOT EXECUTED**.
-- M04 source implementation / SQLite migration: **NOT STARTED**.
+- Dedicated Python 3.14.7 x64 / PySide6 6.12.0 / Qt 6.12.0 environment: **VERIFIED / PASS**; SQLite runtime 3.50.4; `pip check` clean.
+- Fresh pre-implementation Workbench regression baseline: **PASS** — 205/205 Workbench tests and 19/19 Repository Quality unit tests; aggregate 224/224, all exits 0. Baseline v2 SHA-256 `0AF7CD5594F80A1E4B845A3B4A7669F439D06455BA2F8AE4E1F95D03B2B224A3`; complete report/log details are recorded in Addendum v1.0.1 and Current Session Handoff §95.
+- M04 source implementation / SQLite migration: **NOT STARTED**. No M04 AC has been accepted.
 - Arena R005/R006: **UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED**; R007 is not a prerequisite and remains NOT REQUESTED under this route.
 - Integration: authorized only after Alice review and validation under QF-GOV-002; no main release authorization.
 - Stage 1: **IN PROGRESS**.
@@ -113,3 +114,4 @@ This approval does not authorize:
 |---|---|---|
 | 1.0.0 | 2026-12-08 | Record the Project Owner's exact acceptance of WB1-M04 Mission Brief v0.1.0 and the then-authorized Arena ZIP-only dispatch route; this execution method was superseded on 2026-12-10 without changing the technical Mission. |
 | 1.1.0 | 2026-12-10 | Record the Owner-approved OpenCode execution-method change for WB1-M04 only; preserve all 22 ACs, exact 26-path allowlist, Alice review, QF-GOV-002 integration and owner-controlled main release. |
+| 1.2.0 | 2026-12-10 | Update technical execution status with the Owner-run exact-HEAD pre-implementation baseline PASS; no change to the original Owner-approved Mission scope or reserved authority. |

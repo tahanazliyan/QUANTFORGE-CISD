@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.89.0
+- Version: 1.90.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-10
 
-> Historical-state rule: Sections 1–91 are dated checkpoints. Section 92 records the latest verified 2026-12-10 documentation commit, exact-SHA CI and baseline artifact. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–94 are dated checkpoints. Section 95 records the verified 2026-12-10 local fast-forward and pre-implementation Workbench baseline PASS. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.3, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.4, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -3085,3 +3085,35 @@ Download the script from the current conversation, verify SHA-256 `6cd39a3df1279
 3. Run `QF-SAFE-FAST-FORWARD-DEV.ps1` first. If it reports BLOCKED due to unknown changes, dirty tracked state or divergent history, stop and send the full log; never bypass the guard.
 4. After its PASS, run `QF-M04-WORKBENCH-BASELINE.ps1`. It independently rechecks the live remote SHA before creating the venv or installing PySide6.
 5. Do not start M04 implementation until the Workbench baseline reports PASS and the complete test count/exit codes are observed.
+
+
+## 95. 2026-12-10 — Safe local synchronization and Workbench pre-implementation baseline PASS
+
+### 95.1 Owner-run fast-forward and baseline evidence
+
+- Safe fast-forward report: **PASS** on `assistant/direct-development`; initial local HEAD `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`; remote and final local HEAD both `751da2128562deb71ef1aab3e3cb66a9d0dc896b`. Exit code 0. The four expected local OpenCode configuration files were preserved and tracked/index state remained unchanged.
+- Baseline runner v2: `QF-M04-WORKBENCH-BASELINE-v2.ps1`; SHA-256 `0AF7CD5594F80A1E4B845A3B4A7669F439D06455BA2F8AE4E1F95D03B2B224A3`. Owner verified this hash before execution.
+- Baseline report timestamp: `2026-12-10T20:56:19.7933068+03:30`; branch `assistant/direct-development`; remote HEAD and local HEAD both `751da2128562deb71ef1aab3e3cb66a9d0dc896b`; process exit code 0; result **PASS**.
+- Exact pre-implementation path preflight: all 20/20 CREATE paths absent and all 6/6 MODIFY paths present.
+- Dedicated environment: `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv`; Python 3.14.7 x64; PySide6 6.12.0; Qt 6.12.0; SQLite runtime 3.50.4; `pip check`: “No broken requirements found.”
+- Workbench suite: **205 tests, OK** (5.109 seconds, exit 0). Repository Quality unit suite: **19 tests, OK** (0.307 seconds, exit 0). Aggregate: **224/224 tests passed**, with final process exit code 0.
+- The Qt offscreen test output included font-directory and `propagateSizeHints()` warnings; the test runner still reported both suites as OK. These warnings are not represented as test failures.
+- Final log: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-M04-WORKBENCH-BASELINE-20261210-205619\QF-M04-WORKBENCH-BASELINE.log`.
+- The baseline script reported that Git working-tree status was unchanged. No tracked source/test file, Mission path, dependency declaration, SQLite database or schema was changed by the baseline run.
+
+### 95.2 Status boundaries
+
+- Pre-implementation Workbench environment and regression baseline: **VERIFIED / PASS** at parent source HEAD `751da2128562deb71ef1aab3e3cb66a9d0dc896b`.
+- This result validates the existing Workbench baseline only. It does **not** pass or accept any of WB1-M04 AC-001 through AC-022; it does not demonstrate M04 persistence, SQLite migration, Event/Audit behavior, or AC-020's genuine Windows GUI restart-persistence evidence.
+- WB1-M04 source implementation and SQLite migration remain **NOT STARTED**. No M04 AC is accepted. Exact technical scope remains 22 ACs and the immutable 26-path allowlist (20 CREATE + 6 MODIFY).
+- OpenCode policy evidence remains **PARTIALLY VERIFIED**; the read-only-agent write-denial probe remains INCONCLUSIVE. This baseline does not elevate that probe or authorize additional tools.
+- PySide6 distribution/license review remains OPEN. Stage 1 remains IN PROGRESS. MT5 remains READ_ONLY; Demo remains NOT AUTHORIZED; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
+- `main` was not changed by the local workflow. This update does not merge or alter PR #1/#2 and does not change repository settings or Rulesets.
+
+### 95.3 Next authorized technical step
+
+- First synchronize the local checkout to the latest live `assistant/direct-development` HEAD after this documentation-only continuity commit, using the existing safe fast-forward operator script and preserving the four local untracked OpenCode configuration files.
+- Then invoke only `qf-planner` in read-only mode from the repository root to prepare a bounded implementation plan against Mission v0.1.0, the execution Addendum, Owner Approval Record v1.2.0, System Architecture, existing M03 behavior and all 22 ACs / 26 allowed paths.
+- Alice must independently review that plan and resolve any specification, dependency, schema, path, thread-ownership or failure-semantics issue before qf-implementer is enabled for source edits.
+- Before the first source edit, rerun the baseline runner against the then-current exact live HEAD (documentation-only commits may have advanced the branch); require the full preflight and tests to PASS again. qf-implementer remains limited to the exact 26 Mission paths; no shell, Git writes, MCP, plugins, Skills, external paths, commits, pushes, PRs, merges or `main` writes.
+

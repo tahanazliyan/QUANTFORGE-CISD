@@ -1,8 +1,8 @@
 # WB1-M04 — OpenCode Execution Method Addendum
 
 - Document ID: QF-WB1-M04-EXEC-ADD-001
-- Version: 1.0.0
-- Status: OWNER APPROVED / EXECUTION-METHOD CHANGE ONLY / BASELINE GATE OPEN
+- Version: 1.0.1
+- Status: OWNER APPROVED / EXECUTION-METHOD CHANGE ONLY / PRE-IMPLEMENTATION BASELINE PASSED / PLANNING GATE NEXT
 - Effective date: 2026-12-10
 - Parent Mission: QF-WB1-M04-001 v0.1.0
 - Owner: Taha
@@ -71,6 +71,21 @@ Implementation must not begin until the following are directly evidenced:
 
 At Addendum creation, items 1–3 were verified against remote SHA 3a15e132ef005598df8cf1ed3fa16308dd2e6a48; local re-sync to the new documentation commit is still required. Items 4–5 are BLOCKED / NOT EXECUTED because the four Python interpreters inspected by the Owner did not contain PySide6. A separate PowerShell baseline script has been prepared; it has not yet been executed.
 
+### 5.1 Subsequent Owner-run pre-implementation verification — 2026-12-10
+
+The later Safe Fast-forward and Baseline v2 reports supersede the open status above for gates 1–5:
+
+- Gate 1: PASS — local repository identity and branch verified; local HEAD and live `origin/assistant/direct-development` both equaled `751da2128562deb71ef1aab3e3cb66a9d0dc896b`.
+- Gate 2: PASS — tracked worktree and index clean; only the four known local OpenCode project-policy files were untracked and preserved; the baseline script confirmed Git status unchanged.
+- Gate 3: PASS — 20/20 CREATE paths absent and 6/6 MODIFY paths present.
+- Gate 4: PASS — dedicated Python 3.14.7 x64 virtual environment; PySide6 6.12.0; Qt 6.12.0; `pip check` clean.
+- Gate 5: PASS — Workbench suite 205/205 and Repository Quality unit suite 19/19; aggregate 224/224; all test and final script exit codes 0.
+- Evidence: `QF-M04-WORKBENCH-BASELINE-v2.ps1`, SHA-256 `0AF7CD5594F80A1E4B845A3B4A7669F439D06455BA2F8AE4E1F95D03B2B224A3`; report timestamp `2026-12-10T20:56:19.7933068+03:30`; log `C:\Users\a\Downloads\QF-Transfer-Logs\QF-M04-WORKBENCH-BASELINE-20261210-205619\QF-M04-WORKBENCH-BASELINE.log`.
+- Gate 6: no new OpenCode configuration change is reported; its existing Owner-run evidence remains PARTIALLY VERIFIED. In particular, the read-only-agent write-denial probe is still INCONCLUSIVE and complete higher-priority policy enforcement is not claimed. Keep all existing restrictions; do not broaden tools or permissions.
+
+This PASS is the pre-implementation regression baseline only. It does not satisfy any M04 AC, prove M04 persistence or GUI restart behavior, or authorize source changes outside the original Mission. The branch has subsequently advanced through a documentation-only continuity update; fast-forward to the new live HEAD before invoking qf-planner. Repeat the exact-HEAD baseline before the first source edit.
+
+
 ## 6. Recorded OpenCode policy evidence
 
 Owner-run report dated 2026-12-10 records OpenCode v2.5.1 and the following project configuration hashes:
@@ -111,8 +126,8 @@ The selected OpenCode inference route is hosted, not local. Never send secrets, 
 - OpenCode as WB1-M04 engineering interface: OWNER APPROVED on 2026-12-10.
 - Agent edit scope: exact 26 Mission paths only.
 - OpenCode policy evidence: PARTIALLY VERIFIED; read-only Agent runtime denial probe remains INCONCLUSIVE.
-- Fresh Python/PySide6 environment: NOT ESTABLISHED.
-- Current Workbench test baseline: BLOCKED / NOT EXECUTED.
+- Fresh Python/PySide6 environment: VERIFIED / PASS (Python 3.14.7 x64; PySide6 / Qt 6.12.0; SQLite runtime 3.50.4; pip check clean).
+- Current pre-implementation Workbench regression baseline: **PASS** — 205/205 Workbench tests and 19/19 Repository Quality unit tests; aggregate 224/224; all exits 0. This does not claim M04 AC acceptance.
 - M04 source implementation: NOT STARTED.
 - M04 acceptance, integration and Stage 1 closure: NOT CLAIMED.
 
@@ -121,3 +136,4 @@ The selected OpenCode inference route is hosted, not local. Never send secrets, 
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-10 | Record the Owner-directed replacement of Arena ZIP-only engineering delivery with bounded local OpenCode execution for WB1-M04; preserve the Mission v0.1.0 scope and all review, validation and release gates. |
+| 1.0.1 | 2026-12-10 | Record the Owner-run exact-HEAD pre-implementation baseline PASS (224 tests) and advance the next gate to read-only qf-planner planning; preserve all Mission scope, policy and integration restrictions. |
