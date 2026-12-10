@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.44.0
+- Version: 0.45.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-12-10
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
-- Latest verified complete live Tree snapshot immediately before this documentation continuity sync (2026-12-10, HEAD `bb7af2c0314b84b82c65b385ab8ae114f0c2b821` / tree `b4cfbbb8c7bf3194858202e9c06aacda55036f65`): 248 entries = 210 blobs + 38 tree entries; `truncated=false`. Exact recursive read-back completed after the prior documentation sync.
+- Latest verified complete live Tree snapshot immediately before this documentation continuity sync (2026-12-10, HEAD `f9a8d2b0da4cf89f88b2474a387af37de2973b83` / tree `2e2eebdd4e5eb5aa66752b2c3e39c908ceb6a6c6`): 248 entries = 210 blobs + 38 tree entries; `truncated=false`. Exact recursive read-back completed after the second continuity sync.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1451,3 +1451,12 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Workbench Python 3.14.7 / PySide6 6.12.0 dedicated environment and fresh tests remain BLOCKED / NOT EXECUTED; no implementation or M04 AC is accepted.
 - The documentation continuity sync that records this entry changes the Handoff, continuation prompt and Catalog only; it creates no new tracked file and does not change application or test source.
 - `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; effective Rulesets/branch protection remain UNVERIFIED.
+
+## 14.37 — Continuity CI and remote-aware Workbench baseline runner — 2026-12-10
+
+- Continuity commit: `f9a8d2b0da4cf89f88b2474a387af37de2973b83`; parent `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`; tree `2e2eebdd4e5eb5aa66752b2c3e39c908ceb6a6c6`; 248 entries, `truncated=false`.
+- Exact-SHA Repository Quality Push Run #193 (`48597079455`) and PR Check Run #194 (`48597096355`) both SUCCESS on `f9a8d2b0da4cf89f88b2474a387af37de2973b83`.
+- Final local artifact `QF-M04-WORKBENCH-BASELINE.ps1` SHA-256: `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`.
+- The script compares local HEAD with the current `origin/assistant/direct-development` SHA via read-only `git ls-remote`; no hardcoded commit is embedded. It preserves the four local OpenCode untracked files, stops on unknown workspace changes, rechecks M04's exact path allowlist and executes the Python/PySide/pip/test baseline without Git write operations.
+- The script is not part of Canonical Git and has not been run. Python/PySide environment and fresh Workbench baseline remain BLOCKED / NOT EXECUTED.
+- This continuity update is documentation-only; no application, test or M04 allowlist source file is modified.

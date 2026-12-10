@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.87.0
+- Version: 1.88.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-10
 
 > Historical-state rule: Sections 1–91 are dated checkpoints. Section 92 records the latest verified 2026-12-10 documentation commit, exact-SHA CI and baseline artifact. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.1, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.2, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -3004,10 +3004,10 @@ No MT5/Workbench connection was activated, no code was integrated, no Arena role
 ### 92.3 PowerShell Workbench baseline artifact — prepared, not executed
 
 - Artifact: `QF-M04-WORKBENCH-BASELINE.ps1`.
-- SHA-256: `dd6af7a4b917c16ae53b03e8b6317567d5f40974f1a4f16308b5f5cc860ed7d7`.
-- Expected local branch: `assistant/direct-development`; expected HEAD is exactly `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`.
-- It verifies repository root/branch/HEAD, no tracked/staged changes, and allows only the four known local untracked OpenCode policy files. It rechecks the exact 20/20 and 6/6 M04 path boundary.
-- It creates `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv` only if absent, using `C:\Python314\python.exe` Python 3.14.7 x64; installs only `PySide6==6.12.0` into that venv if missing; verifies Qt 6.12.0 and `pip check`; runs the Workbench test suite under `tests/` plus Repository Quality unit tests; logs all native output/exit codes and checks Git status unchanged.
+- SHA-256: `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`.
+- Expected local branch: `assistant/direct-development`. The script reads `origin/assistant/direct-development` with read-only `git ls-remote` at runtime and requires local HEAD to match that live remote SHA; it is not pinned to a stale fixed commit.
+- It verifies repository root/branch, local-vs-remote HEAD, no tracked/staged changes, and allows only the four known local untracked OpenCode policy files. It rechecks the exact 20/20 and 6/6 M04 path boundary.
+- It creates `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv` only if absent, using `C:\Python314\python.exe` Python 3.14.7 x64; installs only `PySide6==6.12.0` into that venv if missing; verifies Qt 6.12.0 and `pip check`; runs the unit tests under `tests/` plus Repository Quality unit tests; logs native output/exit codes and checks Git status unchanged.
 - The script has **NOT BEEN EXECUTED**. No venv has been created, no PySide package installed by this script and no Workbench test count/exit code is yet known. Current baseline remains BLOCKED / NOT EXECUTED.
 
 ### 92.4 Current governance and safety disposition
@@ -3024,3 +3024,27 @@ No MT5/Workbench connection was activated, no code was integrated, no Arena role
 2. Verify its SHA-256 against the value above using `Get-FileHash`.
 3. Run it from PowerShell 7 only after the local checkout is fast-forwarded to the exact expected HEAD.
 4. Stop and report the full log if environment setup or any test fails. Do not edit M04 source before the fresh baseline passes.
+
+
+## 93. 2026-12-10 — Continuity synchronization and remote-aware baseline runner
+
+### 93.1 Second documentation commit and exact-SHA CI
+
+- Commit: `f9a8d2b0da4cf89f88b2474a387af37de2973b83` on `assistant/direct-development`; parent `bb7af2c0314b84b82c65b385ab8ae114f0c2b821`; tree `2e2eebdd4e5eb5aa66752b2c3e39c908ceb6a6c6`.
+- This commit modifies only three existing continuity documents: Current Session Handoff, root continuation prompt and File Catalog. Tree remains 248 entries / 210 blobs / 38 tree entries; no source/test file or allowlist path changed.
+- Exact-SHA Repository Quality Push Run #193: [48597079455 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48597079455).
+- Exact-SHA Repository Quality PR Check Run #194: [48597096355 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48597096355). Both jobs passed Markdown relative targets/anchors, JSON syntax, offline URL inventory and repository-quality validator unit tests.
+- Branch read-back confirms `assistant/direct-development` HEAD is `f9a8d2b0da4cf89f88b2474a387af37de2973b83`; `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+
+### 93.2 Finalized remote-aware baseline script
+
+- Final artifact: `QF-M04-WORKBENCH-BASELINE.ps1`.
+- Final SHA-256: `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`.
+- It reads the live `origin/assistant/direct-development` ref using read-only `git ls-remote`; it requires local HEAD to equal that remote SHA. It therefore remains valid after later documentation-only commits and does not embed a fixed stale HEAD.
+- It keeps the exact allowed untracked OpenCode configuration files, rejects unknown untracked files without deleting them, rejects tracked/staged changes, verifies M04's exact 20/20 CREATE-absent and 6/6 MODIFY-present baseline, prepares the dedicated Python 3.14.7 / PySide6 6.12.0 venv if absent, runs `pip check`, runs `unittest discover -s tests` and Repository Quality unit tests, records outputs/exit codes and confirms Git status is unchanged.
+- This script is a local Windows operator artifact and is not committed to the PUBLIC repository.
+- It has **NOT BEEN EXECUTED**. No venv or PySide6 installation is claimed. Baseline remains BLOCKED / NOT EXECUTED.
+
+### 93.3 Current next gate
+
+Download the script from the current conversation, verify SHA-256 `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`, then run it from PowerShell 7 in the local repository checkout. It will stop automatically unless the local branch and HEAD match the current live remote, and it will not alter Git history or tracked repository files.
