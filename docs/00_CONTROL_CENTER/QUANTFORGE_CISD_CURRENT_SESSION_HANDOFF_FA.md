@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.88.0
+- Version: 1.89.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-10
 
 > Historical-state rule: Sections 1–91 are dated checkpoints. Section 92 records the latest verified 2026-12-10 documentation commit, exact-SHA CI and baseline artifact. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.2, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.3, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -3048,3 +3048,40 @@ No MT5/Workbench connection was activated, no code was integrated, no Arena role
 ### 93.3 Current next gate
 
 Download the script from the current conversation, verify SHA-256 `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`, then run it from PowerShell 7 in the local repository checkout. It will stop automatically unless the local branch and HEAD match the current live remote, and it will not alter Git history or tracked repository files.
+
+
+## 94. 2026-12-10 — Safe local fast-forward helper and exact-SHA CI for the final continuity record
+
+### 94.1 Latest canonical branch checkpoint
+
+- Current development branch before this continuity record: `assistant/direct-development` at `31f526be4a8960b410b7feff77b289f98a3755f4`; parent `f9a8d2b0da4cf89f88b2474a387af37de2973b83`; tree `5835b356a3feb48485a7030a3968d3d74e25673a`; 248 entries, `truncated=false`.
+- Exact-SHA Repository Quality Push Run #195: [48597724982 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48597724982).
+- Exact-SHA Repository Quality PR Check Run #196: [48597741108 — SUCCESS](https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/48597741108). Both passed Markdown relative targets/anchors, JSON syntax, offline URL inventory and repository-quality validator unit tests.
+- Comparison of 31f526... against f9a8d... showed exactly three existing documentation files modified (Handoff, root continuation prompt, File Catalog). No source/test code or M04 paths changed. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+
+### 94.2 Two separate local operator scripts — prepared, not executed
+
+**A. Safe local fast-forward helper**
+
+- Artifact: `QF-SAFE-FAST-FORWARD-DEV.ps1`.
+- SHA-256: `714a142e55f558a2516d67cc5f4e5855dc86a21861a575c9dc4cb3b73fb6284e`.
+- Verifies repository root and the exact `assistant/direct-development` branch; checks tracked/staged cleanliness; allows only the four known untracked OpenCode config files; records their SHA-256/absence states; reads `origin/assistant/direct-development`; fetches that branch and uses only `git merge --ff-only` when the local branch is strictly behind. It stops on local-ahead/divergent history or any unknown untracked file. It never uses reset, clean, checkout, switch, force, or history rewrite.
+- After synchronization it verifies local HEAD equals the fetched/live remote SHA, original Git status is unchanged, and the four local OpenCode file states/hashes are preserved.
+
+**B. Workbench Baseline runner**
+
+- Artifact: `QF-M04-WORKBENCH-BASELINE.ps1`.
+- SHA-256: `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`.
+- Reads `origin/assistant/direct-development` with read-only `git ls-remote` and requires local HEAD to match the live remote SHA; no fixed commit is embedded.
+- Verifies repository identity/branch/status, known untracked-file boundary, and M04 20/20 CREATE-absent + 6/6 MODIFY-present. Creates the dedicated `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv` only if absent, using Python 3.14.7 x64; installs only pinned `PySide6==6.12.0` if absent; verifies Qt 6.12.0 and `pip check`; runs `unittest discover -s tests` and Repository Quality unit tests; logs output and exit codes and verifies Git status unchanged.
+
+- Both scripts are local operator artifacts and are **NOT committed** to the PUBLIC repository.
+- Neither script has been executed. No fast-forward, venv creation, package installation or test run is claimed. Fresh Workbench baseline remains BLOCKED / NOT EXECUTED.
+
+### 94.3 Required operator sequence
+
+1. Download both scripts and their SHA-256 sidecars from this conversation.
+2. Verify each script hash before execution.
+3. Run `QF-SAFE-FAST-FORWARD-DEV.ps1` first. If it reports BLOCKED due to unknown changes, dirty tracked state or divergent history, stop and send the full log; never bypass the guard.
+4. After its PASS, run `QF-M04-WORKBENCH-BASELINE.ps1`. It independently rechecks the live remote SHA before creating the venv or installing PySide6.
+5. Do not start M04 implementation until the Workbench baseline reports PASS and the complete test count/exit codes are observed.

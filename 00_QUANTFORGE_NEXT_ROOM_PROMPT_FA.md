@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.21.2
+- Version: 1.21.3
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-10
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest verified continuity commit; re-read live before work): `f9a8d2b0da4cf89f88b2474a387af37de2973b83`
+- Snapshot SHA (latest verified continuity baseline; re-read live before work): `31f526be4a8960b410b7feff77b289f98a3755f4`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §93 برای Commit نهایی continuity، CI دقیق SHA و نسخهٔ remote-aware اسکریپت Baseline؛ §92 برای Commit حاکمیتی و CI آن؛ §91 برای تصمیم OpenCode و گیت‌های اجرا؛ §85 و §86 برای سابقهٔ Owner Approval و Mission v0.1.0.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §94 برای دو اسکریپت محلی و ترتیب همگام‌سازی/Baseline؛ §93 برای Commit continuity و CI؛ §92 برای Commit حاکمیتی؛ §91 برای تصمیم OpenCode و گیت‌های اجرا؛ §85 و §86 برای سابقهٔ Owner Approval و Mission v0.1.0.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -204,10 +204,10 @@ OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes h
 
 ## 13. Latest canonical continuity checkpoint — 2026-12-10
 
-- Current Session Handoff: v1.88.0, §93. Root continuation prompt: v1.21.2.
-- Latest verified development HEAD: `f9a8d2b0da4cf89f88b2474a387af37de2973b83`; re-read the live branch before any new work.
+- Current Session Handoff: v1.89.0, §94. Root continuation prompt: v1.21.3.
+- Latest verified development HEAD: `31f526be4a8960b410b7feff77b289f98a3755f4`; re-read the live branch before any new work.
 - Repository Tree: 248 entries, `truncated=false`; exact M04 path baseline 20/20 CREATE absent and 6/6 MODIFY present.
-- Repository Quality Push Run #193 and PR Check Run #194 both SUCCESS on exact SHA `f9a8d2b0da4cf89f88b2474a387af37de2973b83`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; branch summaries report protected=false and the Rulesets list was empty, so effective server enforcement remains UNVERIFIED.
+- Repository Quality Push Run #195 and PR Check Run #196 both SUCCESS on exact SHA `31f526be4a8960b410b7feff77b289f98a3755f4`. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; branch summaries report protected=false and the Rulesets list was empty, so effective server enforcement remains UNVERIFIED.
 - OpenCode v2.5.1 local config and three agents have Owner-run positive/negative policy probes; one read-only-agent write probe remains INCONCLUSIVE. Project config files remain local/untracked.
 - QF-AGENT-009 authorizes OpenCode for WB1-M04 only. Arena R005/R006 remain untrusted; R007 is not a prerequisite.
 - Workbench Python/PySide baseline is BLOCKED / NOT EXECUTED because all four inspected interpreters lacked PySide6. No M04 code has been integrated.
@@ -222,3 +222,7 @@ OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes h
 - Workbench: future `qf-workbench` read-only IPC MCP. No direct SQLite/SQL/filesystem; GUI/application thread owns SQLite. Workbench must work with OpenCode off.
 - Do not activate servers until project policies and negative tests pass. No GitHub write credentials, paid fallback, OpenCode commit/push/merge or `main` writes.
 - WB1-M04 technical scope remains unchanged. Workbench MCP still requires M04 closeout and a separately scoped mission. MT5 READ_ONLY; Demo not authorized; LIVE disabled/locked/not authorized.
+
+## 15. Final local execution sequence — 2026-12-10
+
+Two local PowerShell artifacts are prepared, not run: `QF-SAFE-FAST-FORWARD-DEV.ps1` (SHA-256 `714a142e55f558a2516d67cc5f4e5855dc86a21861a575c9dc4cb3b73fb6284e`) safely fast-forwards only a clean `assistant/direct-development` checkout and preserves the four OpenCode untracked files; `QF-M04-WORKBENCH-BASELINE.ps1` (SHA-256 `6cd39a3df1279e035de33d97203e2d7ce069607a8c5b5218a6b0d902ff845179`) checks live remote parity, creates the dedicated venv if absent, installs pinned PySide6 6.12.0, checks dependencies and runs tests. Verify both hashes; run safe sync first, then baseline. M04 source implementation remains blocked until a fresh PASS.
