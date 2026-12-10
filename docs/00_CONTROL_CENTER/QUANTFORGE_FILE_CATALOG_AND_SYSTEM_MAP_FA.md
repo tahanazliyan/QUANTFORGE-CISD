@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.42.0
+- Version: 0.43.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-09
+- Last refreshed: 2026-12-10
 - Latest audited inventory checkpoint (pre-plan baseline): `e67ac9dc266a134c4df10fd0652f7ca1fab27f59`
-- Latest verified complete live Tree snapshot before this documentation synchronization (2026-12-09, `381605d39e64f7f728a113015eb628d689177f9b` / tree `daa4db8c438ced807e9515707c0c4156843eab36`): 246 entries = 208 blobs + 38 tree entries; `truncated=false`. This supersedes the older 9e98b802 inventory snapshot; byte total is intentionally omitted here.
+- Latest verified complete live Tree snapshot immediately before this documentation synchronization (2026-12-10, HEAD `3a15e132ef005598df8cf1ed3fa16308dd2e6a48` / tree `4af76b5ddd33e40998e888dd544d9189363db388`): 247 entries = 209 blobs + 38 tree entries; `truncated=false`. This is the exact parent inventory. The current documentation sync adds one new file and modifies 13 existing files; expected post-sync inventory is 248 entries = 210 blobs + 38 tree entries, subject to remote read-back.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -704,6 +704,7 @@ LOC-1 می‌تواند پیش از کامل‌شدن EA ساخته شود، ز�
 | تعریف محصول، outcomes و scope | `QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | System Architecture، Catalog، Handoff، Decision Register |
 | معماری فنی سیستم، components، interfaces و deployment | `QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | Engineering Architecture & Roadmap، Product Master، LOC specifications، Catalog، Handoff |
 | معماری کلان/roadmap | `QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | Product Master، System Architecture، Catalog |
+| روش اجرای WB1-M04 و مرز Agentها | `QF-WB1-M04-EXECUTION-ADDENDUM-001.md` | فقط روش تحویل مهندسی Mission v0.1.0؛ ۲۲ AC و ۲۶ مسیر immutable؛ Owner Approval Record و Decision Register مرجع اختیار هستند |
 | مدل عملیاتی/LOC | `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | LOC requirements/plan |
 | قواعد CISD | `docs/03_STRATEGY/` و تصمیم‌های RP مربوط | requirements، code، report |
 | requirements | `docs/04_REQUIREMENTS/` و traceability مربوط | strategy، test report |
@@ -1424,3 +1425,18 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - OpenCode v2.5.0 and local Git identity were verified by Owner-run read-only diagnostics. MCP servers: none configured; plugins: none found; effective least-privilege policy: NOT CONFIGURED / NOT VALIDATED.
 - QF-INT-001 is design-authorized, implementation-gated. Internet, MT5 and Workbench MCP activation remain NOT EXECUTED. MT5 READ_ONLY; Workbench GUI thread retains SQLite ownership; M04 scope unchanged.
 - Arena remains the approved ZIP producer; no workforce-model replacement or product runtime AI dependency is authorized.
+
+
+## 14.35 — Owner-approved OpenCode execution method for WB1-M04 and current inventory — 2026-12-10
+
+- Owner decision: Taha approved the replacement of Arena ZIP-only production with the constrained local OpenCode workflow for WB1-M04. Canonical method record: `docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md`, QF-WB1-M04-EXEC-ADD-001 v1.0.0.
+- The original Mission Brief `QF-WB1-M04-001 v0.1.0` and Owner-approved technical scope remain unchanged: 22 ACs; exact 26-path allowlist (20 CREATE + 6 MODIFY). The live pre-sync tree confirms 20/20 CREATE absent and 6/6 MODIFY present; no M04 implementation source/test file exists.
+- Owner Approval Record is now v1.1.0; Decision Register v1.14.9 / QF-AGENT-009; Company Operating Model v1.4.7; Development & Validation Governance §19; OpenCode Engineering Workflow v0.3.0; AI Start Here v1.4.0; Knowledge Index v4.20.0; continuation prompt v1.21.0; Current Session Handoff v1.86.0.
+- OpenCode v2.5.1 local agent roles: qf-planner read-only/default, qf-implementer exact 26-path edit exceptions only, qf-reviewer read-only. Reported runtime probes: one permitted edit PASS, one out-of-scope denial PASS, shell denial PASS, nested permitted-path create PASS; read-only-agent write probe INCONCLUSIVE. All 26 paths and higher-priority host-policy enforcement are not individually verified.
+- Local OpenCode config files remain local/untracked, not in the Canonical Tree: `opencode.jsonc` and `.opencode/agents/qf-{planner,implementer,reviewer}.md`. Do not stage or commit these files.
+- Arena package revisions 005/006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED. Revision 007 is no longer a prerequisite for this route; future Arena-originated artifacts remain optional and untrusted.
+- Four inspected Python interpreters lacked PySide6. Dedicated Workbench Python 3.14.7 / PySide6 6.12.0 environment, `pip check` and fresh full Workbench test baseline remain BLOCKED / NOT EXECUTED. M04 implementation has not started.
+- Baseline immediately before this documentation sync: development HEAD `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`; Tree `4af76b5ddd33e40998e888dd544d9189363db388`; 247 entries / 209 blobs / 38 tree entries; `truncated=false`.
+- Exact pre-sync source validation: Repository Quality Push Run #189 and PR Check Run #190 both SUCCESS on the exact parent SHA. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; branch summaries report `protected=false`; Rulesets list was empty, so effective server protection remains UNVERIFIED.
+- This sync creates one canonical Addendum and modifies 13 existing tracked documents; expected post-sync inventory: 248 entries / 210 blobs / 38 trees. Re-fetch the committed tree and confirm the exact count after the documentation commit.
+- No source implementation, dependency, DB migration, M04 test, AC acceptance, main release or broker/MT5/Demo/LIVE authorization is part of this inventory update. Stage 1 remains IN PROGRESS.

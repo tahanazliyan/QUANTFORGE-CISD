@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — نقطه ورود هوش مصنوعی و پروتکل عملیاتی پایدار
 
 - Document ID: QF-CISD-AI-BOOT-001
-- Version: 1.3.1
+- Version: 1.4.0
 - Status: ACTIVE / MANDATORY
-- Effective date: 2026-11-26
+- Effective date: 2026-12-10
 - Applies to: every ChatGPT room and every assistant instance working on this repository
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active development branch: `assistant/direct-development`
@@ -42,14 +42,14 @@
 - تمام ادعاهای اجرایی را به Commit، گزارش، تست و دامنه واقعی آن متصل کن.
 - محدودیت ابزار یا نبود شواهد را شفاف بیان کن.
 
-### مدل عملیاتی شرکت و نقش Arena — فعال از 2026-11-24
+### مدل عملیاتی جاری و مرز OpenCode — به‌روزرسانی 2026-12-10
 
-- مدل مصوب سه‌نقشی: Taha = Founder/CEO/Product & Capital Owner؛ Alice = CTO/Chief Architect/Technical Director؛ Arena = AI Engineering & Research Employee.
-- سه ستون عملیاتی: AI Workforce، Local Operations، Knowledge & Evidence.
-- Arena مجاز است مأموریت‌های مهندسی و پژوهشی قابل‌توجه اما bounded اجرا کند؛ هر مأموریت باید scope، allowlist، ورودی پالایش‌شده، acceptance criteria، evidence و stop condition داشته باشد.
-- Alice مالک معماری، طراحی مأموریت و Review است؛ Arena خروجی خودش را approve نمی‌کند.
-- Arena identity مستقل یا least-privilege فرض نشود؛ ممیزی M-0001 هویت admin مالک را مشاهده کرد.
-- مرجع canonical: `QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` و `QUANTFORGE_DECISION_REGISTER_FA.md`.
+- Taha = Project Owner / Product Owner / final authority؛ Alice = CTO / Chief Architect / delegated technical authority.
+- OpenCode ابزار اجرای محلی و محدود است، نه شخص، کارمند مستقل یا مرجع تصمیم‌گیری. در WB1-M04، qf-implementer فقط ۲۶ مسیر مصوب را ویرایش می‌کند؛ qf-planner و qf-reviewer فقط خواندنی هستند.
+- OpenCode shell، Git writes، GitHub credentials، MCP، plugins، Skills، دسترسی خارج Workspace، commit، push، PR، merge و main write ندارد.
+- Alice مالک معماری، Mission، بررسی مستقل Diff، اجرای تست‌ها و Commit تجمیعی روی assistant/direct-development است.
+- Arena دیگر مجری فعال مهندسی WB1-M04 نیست. ZIPهای تاریخی/ورودی آن untrusted هستند؛ Revision 007 پیش‌نیاز اجرای M04 نیست.
+- مرجع canonical: Company Operating Model، Decision Register QF-AGENT-009، OpenCode Engineering Workflow و WB1-M04 Execution Addendum.
 
 ### اختیارات محفوظ مالک پروژه
 
@@ -244,7 +244,8 @@ The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active Q
 ## 14. Current Workbench and Arena boot rules
 
 - QUANTFORGE Workbench is the primary Windows desktop product. Read the Workbench Product Charter and System Architecture.
-- Arena Workspace is a scoped producer that returns a ZIP. Workbench quarantines, validates, extracts and stages packages. Arena has no GitHub write credentials or promotion authority.
+- OpenCode is the active local engineering interface for WB1-M04 under QF-AGENT-009 and the exact 26-path Mission allowlist. It cannot run shell or Git writes; Alice validates and integrates under QF-GOV-002.
+- Arena ZIP exchange is an optional/historical artifact-intake route only. Any Arena package is untrusted and inert until quarantined and independently reviewed; Arena is not the active M04 engineer.
 - The canonical Arena ZIP rules are in QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md.
 - Use assistant/direct-development as the single routine development/integration branch under QF-GOV-002; ordinary work is committed directly there, without task branches or PRs. main is the owner-controlled release baseline. QF-GOV-001 applies only to exceptional PRs explicitly authorized by Taha.
 - Inspect the repository-quality GitHub Actions Check Run for the exact integration commit after each push; a failed Check must be corrected before that commit is treated as a validated checkpoint.
@@ -252,4 +253,4 @@ The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active Q
 - Every continuation begins with a live GitHub HEAD/PR/Tree read. Handoff SHAs are historical checkpoints.
 - Never claim mergeability, branch protection, ruleset state, test PASS or implementation without exact current evidence.
 - MT5 begins READ_ONLY; Demo requires separate authorization; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
-- For OpenCode, MCP, Internet, MT5 or Workbench external-integration work, read and follow `QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md` and Decision QF-INT-001. Design status is not implementation evidence; do not activate unreviewed connections. Workbench has no AI runtime dependency, WB1-M04 scope remains closed to expansion, and Arena remains the approved ZIP producer until a separate Owner workforce decision.
+- For WB1-M04 engineering, read the execution Addendum and Owner Approval Record v1.1.0. Fresh exact-HEAD preflight and Workbench test baseline must pass before any source edit. Do not expand the 26-path allowlist. QF-INT-001 remains separate and gated; Workbench has no AI/MCP runtime dependency. For any external integration, read the OpenCode External Integration Checklist. MT5 remains READ_ONLY; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.

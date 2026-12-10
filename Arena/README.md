@@ -2,7 +2,11 @@
 
 **Purpose:** This directory contains an isolated repository-side transport mirror for owner-supplied Arena package contents and a separate index of approved, sanitized closeout records. `incoming/` is untrusted data storage only—not a quarantine workspace, source directory or execution environment.
 
-## Mandatory delivery workflow
+## Historical / optional external ZIP intake workflow
+
+This protocol is retained for historical packages and any future explicitly requested Arena-originated artifact. It is not the active engineering delivery method for WB1-M04. The Owner approved the local OpenCode route on 2026-12-10 under QF-AGENT-009. Do not request or wait for Arena Revision 007 for the active M04 Mission.
+
+
 
 1. Start a fresh session in [Arena Agent Mode](https://arena.ai/agent).
 2. Do **not** connect the QUANTFORGE GitHub repository. Keep the GitHub connector disabled. Do not grant repository write access, approve OAuth access or provide a PAT, password, SSH key or other credential.
@@ -48,9 +52,10 @@ A SHA-256 match proves byte integrity against a known digest; it does not prove 
 - WB1-M01: ACCEPTED / INTEGRATED.
 - WB1-M02: ACCEPTED / INTEGRATED.
 - WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED at `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`.
-- WB1-M04: Mission Brief v0.1.0 OWNER APPROVED; Arena Packages 005 and 006 have been received in the conversation but remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED. Revision 006 has two open manifest/report consistency findings; Revision 007 is requested but not yet received. AC-007, AC-016 and AC-020 Windows evidence remains NOT EXECUTED.
-- OpenCode is under evaluation as a project-local engineering pilot; it is not an approved replacement for Arena. See the proposed OpenCode Engineering Workflow Pilot.
-- Stage 1 remains IN PROGRESS. Arena returns ZIP only; Alice reviews independently; accepted changes integrate directly on `assistant/direct-development` under QF-GOV-002.
+- WB1-M04: Mission Brief v0.1.0 remains OWNER APPROVED with 22 ACs and the exact 26-path allowlist. Owner-approved Addendum QF-WB1-M04-EXEC-ADD-001 v1.0.0 designates constrained local OpenCode execution as the M04 engineering route. Fresh Python/PySide6 environment and test baseline remain BLOCKED / NOT EXECUTED; no M04 source code is integrated.
+- Arena packages 005/006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED. Revision 007 is no longer required for M04 and is not the active delivery dependency.
+- OpenCode v2.5.1 uses qf-planner (read-only), qf-implementer (exact 26-path edit exceptions only) and qf-reviewer (read-only). Shell/Git writes/MCP/plugins/Skills/external paths remain denied; Alice reviews and commits under QF-GOV-002.
+- Stage 1 remains IN PROGRESS. Arena ZIP intake remains optional/historical; it does not authorize M04 engineering execution.
 
 ## Canonical references
 

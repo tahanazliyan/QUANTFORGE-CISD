@@ -1,9 +1,9 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.8
+- Version: 1.14.9
 - Status: ACTIVE
-- Last updated: 2026-12-09
+- Last updated: 2026-12-10
 
 ## Canonical rule
 
@@ -11,10 +11,10 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 
 | Decision ID | Short title | Status | Canonical source |
 |---|---|---|---|
-| QF-ORG-001 | Three-role company model: Taha / Alice / Arena | DECIDED | Company Operating Model §2 |
+| QF-ORG-001 | Taha Owner / Alice technical authority / bounded non-authoritative AI tools | DECIDED / UPDATED | Company Operating Model §2 |
 | QF-ORG-002 | AI Workforce / Local Operations / Knowledge & Evidence pillars | DECIDED | Company Operating Model §3 |
-| QF-ORG-003 | Arena as substantial bounded engineering/research executor | DECIDED | Company Operating Model §§2, 7 |
-| QF-ORG-004 | Alice architecture owner and reviewer; no self-approval by Arena | DECIDED | Company Operating Model §§2, 7 |
+| QF-ORG-003 | Arena as substantial bounded engineering/research executor | SUPERSEDED for active repository engineering | Company Operating Model §§2, 7; QF-AGENT-009 |
+| QF-ORG-004 | Alice architecture owner and reviewer; no agent self-approval | DECIDED | Company Operating Model §§2, 7; QF-AGENT-009 |
 | QF-LOC-001 | Windows Local Control Center over existing scripts | SUPERSEDED | Company Operating Model §5 |
 | QF-LOC-002 | Python + PowerShell first; WPF later | SUPERSEDED | Company Operating Model §§5–6 |
 | QF-LOC-003 | No local AI model or AI API dependency | DECIDED | Company Operating Model §§3, 5 |
@@ -30,14 +30,14 @@ This register is an index of decision IDs, not a duplicate specification. Full r
 | QF-AGENT-002 | OpenHands Agent Canvas + Agent Server with per-conversation isolated Docker execution is the local runtime candidate; Rootless WSL2 compatibility remains unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3–4, 7 |
 | QF-AGENT-003 | Agent hosting and LLM inference are independent; zero API cost requires local inference and no Cloud fallback | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§2, 5 |
 | QF-AGENT-004 | Local Agent execution begins in offline Patch Mode; no GitHub credential or direct write path is provided to the Agent | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3.3, 8–9 |
-| QF-AGENT-008 | OpenCode project-local engineering pilot (bounded technical pilot; Arena replacement not approved) | AUTHORIZED LIMITED PILOT / ADOPTION GATES OPEN | OpenCode Engineering Workflow Pilot §§1, 10–12; Handoff §90 |
+| QF-AGENT-008 | Historical OpenCode technical pilot | SUPERSEDED for active engineering delivery by QF-AGENT-009 | Handoff §90; QF-AGENT-009 |
 | QF-AGENT-005 | Official all-in-one Agent Canvas Docker image requiring --privileged is rejected; Agent execution must not receive Docker Socket | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §3.4 |
 | QF-AGENT-006 | Frontend-only Canvas + trusted host Agent Server using per-conversation Docker runtime is the revised local candidate; WSL Rootless/AppArmor compatibility is unverified | SUPERSEDED | Local Agent Runtime & Zero-Cost Policy §§3.3–3.6 |
 
 | QF-WB-001 | QUANTFORGE Workbench is the primary Windows desktop product with seven bounded capability domains in one Modular Monolith | APPROVED | Workbench Product Charter §§1–2 |
 | QF-WB-002 | Python Core, PySide6 UI subject to license review, MQL5 adapter, PowerShell 7 support, SQLite operational state and versioned filesystem artifacts | DECIDED | Workbench Product Charter §3; System Architecture |
 
-| QF-ARENA-008 | Arena Workspace returns structured ZIP packages; Workbench quarantines, validates and Alice integrates accepted content directly on assistant/direct-development | APPROVED | Arena Offline Workspace & Artifact Exchange Protocol |
+| QF-ARENA-008 | Historical/optional Arena ZIP artifact intake and quarantine protocol | RETAINED / OPTIONAL INPUT ONLY | Arena Offline Workspace & Artifact Exchange Protocol; not the active M04 engineering delivery route |
 | QF-SEC-003 | Arena ZIPs are untrusted; quarantine, secure extraction, manifest/hash/path checks and Alice review precede direct integration; no auto-execution | DECIDED | Arena Offline Workspace & Artifact Exchange Protocol §§3–6 |
 
 ## Status semantics
@@ -70,12 +70,13 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARCH-005 | Former standalone Local Control Center product-shell decision | SUPERSEDED | System Architecture §3.4 |
 | QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
 | QF-INT-001 | Optional OpenCode external integration: public Internet research, read-only MT5 observer and read-only Workbench IPC observer; no Workbench AI runtime dependency | DECIDED — DESIGN / IMPLEMENTATION GATED | OpenCode External Integration Checklist; System Architecture §24 |
+| QF-AGENT-009 | Owner-approved local OpenCode engineering execution for bounded Workbench Missions; Arena replaced as active M04 engineering executor | OWNER APPROVED / ACTIVE FOR WB1-M04; BASELINE GATES OPEN | QF-WB1-M04-EXEC-ADD-001; OpenCode Engineering Workflow Pilot; Company Operating Model |
 | QF-ARENA-001 | Arena Workspace is a delegated non-canonical producer; canonical specifications and release authority remain in the private product repository | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol |
 | QF-ARENA-002 | Confidential authority documents may be transferred to Arena only after its execution repository is verified Private and access is least-privilege | SUPERSEDED | Arena Three-Session Build Program §3 |
 | QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | SUPERSEDED | Arena Three-Session Build Program §4, §7 |
 | QF-ARENA-004 | Research/validation MVP target; unresolved strategy semantics, MT5 write access and LIVE trading remain unauthorized | DECIDED | Product Master; Workbench Product Charter |
 | QF-ARENA-005 | Readiness requires reproducible evidence and independent review; unmet criteria remain PARTIAL / NOT READY | DECIDED | Arena Offline Exchange Protocol; Development Governance |
-| QF-ARENA-007 | Arena Workspace is the primary bounded producer of scoped ZIP packages; Workbench quarantines/validates and Alice reviews/directly integrates accepted files | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol; Company Operating Model §§7, 12, 14 |
+| QF-ARENA-007 | Arena Workspace as primary bounded engineering ZIP producer | SUPERSEDED for active Workbench engineering | Historical decision retained; current M04 delivery is QF-AGENT-009; ZIP intake remains optional/untrusted |
 
 
 ## Version History
@@ -92,7 +93,8 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.14.4 | 2026-11-28 | Second-pass alignment: correct QF-ARENA-007 short title to ZIP quarantine/Alice direct integration; confirm QF-GOV-002 routine branch policy and QF-ARENA-008/QF-SEC-003 boundaries. 48 IDs unchanged. |
 | 1.14.5 | 2026-11-29 | Align QF-WB-001 with the approved seven-domain Workbench Charter and refresh the canonical Product Master version reference. No new decision ID or implementation status is inferred. |
 | 1.14.6 | 2026-12-08 | Record the Project Owner's explicit PUBLIC visibility disposition for `tahanazliyan/QUANTFORGE-CISD`; supersede QF-FIN-001's prior private-by-default clause only for this canonical repository. Other repositories and all sensitive-data prohibitions remain unchanged. |
-| 1.14.8 | 2026-12-09 | Record the Owner-authorized limited OpenCode pilot and QF-INT-001 technical design for optional Internet, read-only MT5 and read-only Workbench IPC integration; implementation remains gated, Arena remains approved, and Workbench has no AI runtime dependency. |
+| 1.14.8 | 2026-12-09 | Record the Owner-authorized limited OpenCode pilot and QF-INT-001 technical design for optional Internet, read-only MT5 and read-only Workbench IPC integration; implementation remains gated and Workbench has no AI runtime dependency. |
+| 1.14.9 | 2026-12-10 | Record QF-AGENT-009: Owner-approved constrained OpenCode execution for WB1-M04; supersede Arena as active engineering executor while preserving optional untrusted artifact intake, Mission scope, Alice review and owner-controlled release. |
 
 
 ## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint
@@ -114,12 +116,12 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 - No live trading, broker/account access, order execution or profitability claim is authorized by this decision.
 
 
-## QF-ARENA-007 — Arena ZIP production and Alice direct integration — 2026-11-28
+## QF-ARENA-007 — Historical Arena ZIP production and Alice direct integration — 2026-11-28
 
-**Status:** DECIDED.  
-**Decision:** Arena Workspace is the primary bounded engineering/research producer for approved missions and returns structured ZIP packages. Workbench performs secure intake, validation and external staging; Alice reviews and directly integrates accepted files on assistant/direct-development under QF-GOV-002. QF-GOV-001 applies only to explicitly authorized exceptional PRs. Taha authorizes mission scope, sensitive input sharing and package intake. Arena has no GitHub write, approval, merge or canonical promotion authority.  
-**Constraints:** No secrets or credentials; no automatic execution; no direct Canonical write; no strategy/risk semantic approval; no broker/account write; Demo requires separate authorization; LIVE remains disabled and unauthorized.  
-**Evidence:** Product Owner direction dated 2026-11-28; Arena Offline Workspace & Artifact Exchange Protocol v1.0.0.
+**Status:** HISTORICAL / SUPERSEDED FOR ACTIVE WB1-M04 ENGINEERING ON 2026-12-10.  
+**Historical decision:** Arena Workspace was the bounded engineering/research ZIP producer for approved missions. Its artifacts required quarantine, integrity/scope validation and Alice's independent review before direct integration under QF-GOV-002.  
+**Current disposition:** Arena is not the active engineering executor for WB1-M04. ZIP intake remains an optional external-artifact protocol; every Arena artifact remains untrusted and inert until separately authorized, quarantined and reviewed.  
+**Superseding decision:** QF-AGENT-009 and Addendum QF-WB1-M04-EXEC-ADD-001 v1.0.0. This supersession does not accept or integrate any Arena package.
 
 ## QF-AGENT-001..004 — Local Agent Runtime and zero-cost policy — 2026-11-26
 
@@ -178,16 +180,15 @@ All Arena ZIP content is untrusted. No secrets or credentials; reject unsafe pat
 
 ## Supersession record — 2026-11-28
 
-QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the current Arena Workspace execution model. QF-AGENT-001..007 are retired from the active local-runtime roadmap; no OpenHands, WSL/Docker Agent runtime or local LLM is selected. QF-ARENA-001, QF-ARENA-004, QF-ARENA-005, QF-ARENA-007, QF-SEC-001, QF-EVD-002, QF-GOV-001 (exception-only) and QF-GOV-002 (routine direct integration) remain applicable within the revised workflow. Historical decision records are retained; supersession does not imply implementation.
+QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the prior Arena Workspace execution model. QF-AGENT-001..007 are retired from the active local-runtime roadmap; no OpenHands, WSL/Docker Agent runtime or local LLM is selected. QF-ARENA-001, QF-ARENA-004, QF-ARENA-005, QF-SEC-001, QF-EVD-002, QF-GOV-001 (exception-only) and QF-GOV-002 (routine direct integration) remain applicable within their current boundaries. QF-ARENA-007 is historical and superseded for active WB1-M04 engineering by QF-AGENT-009. Historical records are retained; supersession does not imply implementation.
 
-## QF-AGENT-008 — OpenCode project-local engineering pilot — 2026-12-09
+## QF-AGENT-008 — Historical OpenCode project-local technical pilot — 2026-12-09
 
-- **Status: OWNER-AUTHORIZED LIMITED TECHNICAL PILOT / OPERATIONAL ADOPTION GATES OPEN.** Taha authorized the bounded project-local OpenCode pilot and its three external-integration design tracks. This is not authorization to replace Arena or to enable any unreviewed MCP server.
-- Local read-only diagnostics verified OpenCode v2.5.0 at the user-level executable path, PowerShell 7.7.0, project checkout on `assistant/direct-development` at `381605d39e64f7f728a113015eb628d689177f9b`, clean working tree at the diagnostic checkpoint, no MCP servers and no plugins. Global config is schema-only. Effective least-privilege permissions are NOT yet configured/validated; built-in agents contain broad defaults.
-- The Owner-reported DeepSeek V4.1 Flash Free session identity is not independently verified by the diagnostic. Inference is hosted through OpenCode Console, not local. Re-check model/provider/usage terms; no paid fallback, billing or auto-recharge without separate Owner approval.
-- Project-scoped configuration, hard policy, Agents, Skills and Commands may be implemented only after the external-integration checklist's security gates and negative tests. OpenCode may not receive PAT/SSH/GitHub write credentials, broker/account credentials or unrelated private data. It may not commit, push, create PRs, merge or release. Alice reviews changes and exact-SHA evidence; Taha retains owner-reserved authority.
-- **Arena replacement remains NOT APPROVED.** QF-ORG-003/QF-ORG-004 remain DECIDED and Arena remains the approved bounded ZIP producer. No change to QF-LOC-003 or QF-PROD-002; Workbench must not depend on AI/MCP at runtime.
-- Canonical details: `QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md` and `QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md`.
+- **Status: HISTORICAL / SUPERSEDED FOR ACTIVE WB1-M04 ENGINEERING DELIVERY BY QF-AGENT-009.** This pilot established the initial OpenCode technical evaluation and QF-INT-001 external-integration design. It did not authorize Arena replacement at that time.
+- The 2026-12-09 local baseline and OpenCode v2.5.0 diagnostics remain historical. They must not be used as evidence for the later v2.5.1 configuration, current branch HEAD or current effective permissions.
+- OpenCode inference was reported through the hosted OpenCode Console route, not local inference. No paid fallback, billing or auto-recharge is authorized.
+- The current M04 execution-method decision is separately recorded in QF-AGENT-009 and QF-WB1-M04-EXEC-ADD-001 v1.0.0. QF-INT-001 remains a separate external-integration design and is not activated by QF-AGENT-009.
+- Historical reference: `QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md` v0.2.0 and Handoff §90. Current controls are in the v0.3.0 workflow and Handoff §91.
 
 ## QF-INT-001 — OpenCode optional external integration — 2026-12-09
 
@@ -197,4 +198,17 @@ QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the current Arena W
 - The initial Workbench MCP is read-only and returns only fixed status, bounded Job/Audit projections, approved non-sensitive Settings and health. No write-capable tools in v1. Workbench MCP implementation is gated on WB1-M04 acceptance/closeout and a separate mission; M04 scope/allowlist is unchanged.
 - OpenCode uses hosted inference for the currently reported model; never send secrets/private or account data. Deny unreviewed MCP/plugins/Skills, GitHub writes and destructive Git commands. Actual config and negative enforcement tests remain pending.
 - Canonical execution checklist: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md`; technical topology: System Architecture §24.
-- This decision does not change Arena's approved role, any Workbench mission, broker/account access, Demo, LIVE, `main`, GitHub settings or release authorization.
+- This external-integration decision does not activate or expand QF-AGENT-009, change the M04 technical Mission, authorize Arena execution, broker/account access, Demo, LIVE, `main`, GitHub settings or release.
+
+
+## QF-AGENT-009 — Owner-approved bounded OpenCode engineering execution — 2026-12-10
+
+- **Status: OWNER APPROVED / ACTIVE FOR WB1-M04 ONLY / PRE-IMPLEMENTATION GATES OPEN.** Taha accepted Alice's recommendation to replace Arena ZIP-only production with local OpenCode engineering execution for WB1-M04 and instructed project synchronization.
+- The approved Mission remains QF-WB1-M04-001 v0.1.0: 22 ACs and the exact 26-path allowlist (20 CREATE + 6 MODIFY). No scope, schema, dependency, acceptance criterion or file path is added.
+- OpenCode v2.5.1 is the local agent host. qf-planner and qf-reviewer are read-only; qf-implementer may edit only the 26 exact Mission paths. Shell, Git writes, MCP, plugins, Skills, external paths, credentials and main writes remain denied.
+- Owner-run configuration evidence includes PASS for one permitted edit, one out-of-allowlist denial, one shell denial and a nested permitted-path create probe. A read-only-agent write-denial probe remains INCONCLUSIVE because no write tool was exposed. All 26 path-specific probes and higher-priority host-policy enforcement are not claimed.
+- A fresh Windows baseline is mandatory before the first source edit. Four inspected Python interpreters had no PySide6; Python 3.14.7 / PySide6 6.12.0 environment and full Workbench baseline remain BLOCKED / NOT EXECUTED. Historical M03 205/205 evidence is not a fresh baseline for the current HEAD.
+- OpenCode cannot commit, push, create PRs, merge, move refs, change settings, or write main. Alice independently reviews and validates all diffs; after passing gates Alice may make one coherent direct-development commit under QF-GOV-002 and verify exact-SHA CI.
+- Arena packages 005/006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED. Revision 007 is not required for this route. Any future Arena-originated artifact remains optional untrusted input subject to quarantine.
+- This decision does not change QF-INT-001, Workbench's no-AI-runtime-dependency rule, MT5 READ_ONLY, Demo NOT AUTHORIZED or LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Canonical method record: `docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md`.

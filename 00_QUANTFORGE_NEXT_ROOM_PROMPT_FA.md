@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.20.9
+- Version: 1.21.0
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
-- Updated: 2026-12-09
+- Updated: 2026-12-10
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest verified pre-continuity commit; re-read live before work): `381605d39e64f7f728a113015eb628d689177f9b`
+- Snapshot SHA (live baseline before this documentation synchronization; re-read live before work): `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -26,7 +26,7 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §87 برای آخرین Commit/CI و pin قبل از Arena، §85 برای Owner approval و Mission Brief v0.1.0.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ به‌ویژه §91 برای تصمیم جدید OpenCode، وضعیت واقعی Baseline و SHA/CI؛ §85 و §86 برای سابقهٔ Owner Approval و Mission v0.1.0.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
    - Product Master Specification.
@@ -34,7 +34,9 @@
    - System Architecture.
    - Company Operating Model & Local Evidence Pipeline.
    - Decision Register.
-   - Arena Offline Workspace & Artifact Exchange Protocol.
+   - WB1-M04 Execution Method Addendum و Owner Approval Record v1.1.0.
+   - OpenCode Engineering Workflow و Decision Register QF-AGENT-009.
+   - Arena Offline Workspace & Artifact Exchange Protocol فقط در صورت بررسی ZIP ورودی/تاریخی.
    - Development & Validation Governance، به‌ویژه QF-GOV-002.
 6. برای کار Workbench، Six-Stage Build Plan، Mission Brief فعال و closeoutهای مربوط را بخوان.
 7. فقط اسناد Strategy، Schema، Requirements و Validation مرتبط با کار بعدی را باز کن؛ اسناد نامرتبط را بی‌دلیل بارگذاری نکن.
@@ -44,7 +46,8 @@
 
 - **Taha — Project Owner / Product Owner / Final Authority:** مالک جهت محصول، دامنه، اولویت‌های کسب‌وکار، سرمایه و ریسک؛ تأیید نهایی Missionهای Owner-reserved؛ مجوز Merge/Release به `main`؛ مجوزهای Broker، Demo و LIVE؛ و تغییرات مهم امنیتی/دسترسی.
 - **Alice — CTO / Chief Architect / Delegated Technical Authority:** مسئول معماری، تصمیم‌های فنی تفویض‌شده، طراحی Mission، پیاده‌سازی عادی، تست، Review فنی مستقل، Integration مستقیم روی شاخهٔ توسعه و نگهداری اسناد Canonical تحت QF-GOV-002. برای هر تغییر فنی عادی، تأیید موردی Owner لازم نیست؛ اما اختیارات محفوظ Owner قابل واگذاری ضمنی نیستند.
-- **Arena Workspace — Engineering & Research Producer:** فقط مأموریت محدود دریافت می‌کند و ZIP تحویل می‌دهد. دسترسی نوشتن Canonical، GitHub approval، self-review، Merge یا Release ندارد. هیچ ZIP یا Payload بدون اعتبارسنجی و Review نباید اجرا یا ادغام شود.
+- **OpenCode — local bounded engineering interface:** برای WB1-M04 به‌صورت Owner-approved و فقط با qf-planner (read-only)، qf-implementer (فقط ۲۶ مسیر Mission) و qf-reviewer (read-only) مجاز است. Shell، Git writes، GitHub credential، MCP، plugins، Skills، external paths، commit، push، PR، merge و main write ممنوع‌اند. Alice معماری، Review مستقل، تست و Commit را انجام می‌دهد.
+- **Arena Workspace:** دیگر مجری فعال مهندسی M04 نیست. بسته‌های 005/006 همچنان untrusted و ادغام‌نشده‌اند؛ Revision 007 پیش‌نیاز نیست. هر ورودی Arena در آینده اختیاری و untrusted است و باید قرنطینه/بازبینی شود.
 
 ## 4. Governance و قواعد Git
 
@@ -58,18 +61,18 @@
 - GitHub branch API برای branchها `protected=false` گزارش می‌کند؛ **effective Rulesets enforcement همچنان UNVERIFIED** است. QF-REPO-001 با تصمیم Owner «AC-010 OWNER-DISPOSITION: ACCEPTED WITH LIMITATION» بسته شده؛ این وضعیت را Technical PASS معرفی نکن.
 - هر ادعای PASS باید به Commit SHA، گزارش، Test output، Action run یا Evidence دقیق متصل باشد. برنامه‌ریزی و وجود فایل معادل اجرای تست نیست.
 
-## 5. آخرین خط مبنای زندهٔ مخزن — snapshot 2026-12-08
+## 5. آخرین خط مبنای زندهٔ مخزن — snapshot پیش از همگام‌سازی 2026-12-10
 
 | مورد | مقدار ثبت‌شده |
 |---|---|
 | Repository visibility | PUBLIC |
 | Default / release branch | `main` |
-| `assistant/direct-development` HEAD در Snapshot پیش از Arena | `2a75dac156e348314e129bf306c330c9a5597922` |
+| `assistant/direct-development` HEAD پیش از همگام‌سازی فعلی | `3a15e132ef005598df8cf1ed3fa16308dd2e6a48` |
 | `main` HEAD | `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` |
-| Tree کامل در Snapshot پیش از Arena | 243 entries؛ 205 blobs؛ 38 tree entries؛ 4,531,766 bytes؛ `truncated=false` |
+| Tree کامل در Baseline زنده | 247 entries؛ `truncated=false` |
 | Branch inventory | 3 branches |
 | PR #1 / #2 | OPEN / UNMERGED |
-| CI روی آخرین Snapshot `2a75dac1…` | Push #173 SUCCESS؛ PR Check #174 SUCCESS |
+| CI روی Baseline زنده `3a15e132…` | Push Run #189 SUCCESS؛ PR Check Run #190 SUCCESS |
 
 ### Commitهای مهم M03
 
@@ -156,26 +159,34 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 - ۲۳ فایل Python `.pyc` تولیدشده در اجرای تست، به Backup قابل‌بازگشت خارج از Repository منتقل شده و Hash/Size آن‌ها بررسی شده است؛ Backup را بی‌دلیل حذف یا Restore نکن.
 - مسیرهای محلی صرفاً snapshot گزارش‌شده‌اند؛ دستیار به filesystem محلی Owner دسترسی مستقیم ندارد. برای عملیات محلی، اسکریپت PowerShell با گزارش، حفظ Exit Code و Clipboard تحویل بده؛ PASS فقط پس از نتیجهٔ واقعی اعلام شود.
 
-## 10. WB1-M04 و OpenCode — وضعیت و گام بعدی
+## 10. WB1-M04 و OpenCode — وضعیت جاری 2026-12-10
 
-### WB1-M04
+### WB1-M04 — Mission فنی ثابت
 
-- Mission Brief v0.1.0 و ۲۶ مسیر مجاز (۲۰ CREATE + ۶ MODIFY) با تصمیم صریح Owner تأیید شده‌اند.
-- Revision 005 و Revision 006 فقط ZIPهای untrusted هستند؛ هیچ‌کدام پذیرفته یا یکپارچه نشده‌اند.
-- Revision 006 به‌دلیل هش اشتباه `MISSION_REPORT.md` در Manifest و هویت/سوابق stale گزارش، نیازمند Revision 007 اسنادی است. تا آن زمان هیچ source integration مجاز نیست.
-- AC-007، AC-016 و AC-020 برای شواهد Windows هنوز NOT EXECUTED هستند. ادعاهای ۳۳۱ تست Arena را از آزمون‌های مستقلی که واقعاً تکرار شده‌اند تفکیک کن.
-- پس از دریافت R007، Alice باید ZIP، Sidecar، Manifest، SHA256SUMS، immutability payload و report identity را دوباره بررسی کند.
+- Mission Brief QF-WB1-M04-001 v0.1.0 و Owner approval اولیه VERIFIED هستند.
+- ۲۲ AC و دقیقاً ۲۶ مسیر مجاز (۲۰ CREATE + ۶ MODIFY) تغییر نکرده‌اند. در Remote Tree مربوط به SHA `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`، تمام ۲۰ CREATE غایب و تمام ۶ MODIFY حاضر بودند.
+- Addendum QF-WB1-M04-EXEC-ADD-001 v1.0.0 و Owner Approval Record v1.1.0 روش اجرا را به OpenCode محلی تغییر داده‌اند.
+- Arena R005/R006 همچنان UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED هستند؛ R007 دیگر پیش‌نیاز نیست. هیچ payload Arena را اجرا، import، apply یا integrate نکن.
+- M04 source implementation، SQLite migration و تمام ACهای runtime هنوز NOT STARTED / NOT EXECUTED هستند.
 
-### OpenCode
+### OpenCode — وضعیت محلی گزارش‌شده و مرز اجرا
 
-- Owner گزارش کرده OpenCode در checkout ویندوزی QUANTFORGE فعال شده و مدل DeepSeek V4.1 Flash Free انتخاب شده است؛ نسخه، مسیر اجرایی، effective config، permissions، MCP/plugins و وضعیت محلی Git هنوز با ابزار تشخیصی read-only تأیید نشده‌اند.
-- OpenCode فعلاً **PILOT PROPOSAL / NOT APPROVED AS ARENA REPLACEMENT** است. مدل فعلی inference میزبانی‌شده در OpenCode Console دارد و مدل محلی/offline نیست؛ رایگان‌بودن آن طبق فهرست رسمی موقت است.
-- پیش از ساخت config/Agent/Skill، اسکریپت read-only را اجرا کن و نسخه، مسیرها، منابع config و Git status را گزارش بده؛ مقادیر API key/token را هرگز چاپ نکن.
-- هیچ GitHub credential، write-capable MCP، OpenCode commit/push/merge/PR، main write یا Git history rewrite مجاز نیست. Shell به‌طور پیش‌فرض Ask؛ Git mutating commands باید Deny؛ external directories و فایل‌های secret باید مسدود شوند.
-- ابتدا یک pilot کم‌ریسک documentation-only اجرا شود. Alice تمام diff و evidence را بررسی می‌کند. Arena workflow تا تصمیم صریح Owner برقرار می‌ماند.
-- مرجع: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md`.
+- نسخهٔ OpenCode: 2.5.1، طبق گزارش Owner-run.
+- Agentها: qf-planner (read-only/default)، qf-implementer (edit فقط روی ۲۶ مسیر)، qf-reviewer (read-only).
+- گزارش config apply موفق؛ hashهای چهار فایل محلی در Handoff §91 و OpenCode Engineering Workflow v0.3.0 ثبت شده‌اند. این فایل‌ها untracked محلی‌اند؛ هرگز Stage یا Commit نکن.
+- Runtime probes: مجاز edit PASS؛ خارج Allowlist DENY PASS؛ shell DENY PASS؛ nested path create PASS. Read-only-agent write probe INCONCLUSIVE است؛ همه ۲۶ مسیر یا host/system enforcement به‌صورت جداگانه تست نشده‌اند.
+- No shell, Git writes, GitHub credentials, MCP, plugins, Skills, external paths, commit, push, PR, merge, ref mutation, settings changes or main writes.
+- Inference مدل گزارش‌شده Hosted/OpenCode Console است، نه Local. هیچ paid fallback یا billing مجاز نیست.
 
-**گام‌های بعدی به ترتیب:** دریافت و بازبینی R007؛ اجرای تشخیص read-only OpenCode؛ سپس ساخت project-scoped AGENTS/config/agents/skills با permissionهای محدود؛ در پایان pilot مستنداتی. هیچ M04 integration یا Arena replacement از این مراحل به‌طور ضمنی مجاز نمی‌شود.
+### Baseline / blocker / next action
+
+- چهار مفسر بررسی‌شده (Python 3.14.7، 3.13.14، 3.11.16 و schema-venv) همگی PySide6 و بستهٔ quantforge-workbench را فاقد بودند.
+- محیط Workbench مستقل در `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv` هنوز ایجاد نشده است.
+- Fresh Workbench baseline: **BLOCKED / NOT EXECUTED**. سابقهٔ 205/205 در M03 فقط تاریخی است و جای Baseline تازه در SHA جاری را نمی‌گیرد.
+- اسکریپت PowerShell مستقل برای ساخت محیط، نصب فقط PySide6==6.12.0، pip check و اجرای تست‌ها آماده شده، اما هنوز اجرا نشده است.
+- قبل از اولین Source edit: Local checkout را با fast-forward به Remote HEAD جدید همگام کن؛ tracked worktree را clean تأیید کن؛ ۲۰/۲۰ و ۶/۶ مسیر را بازبینی کن؛ محیط و تست‌ها را Pass کن؛ effective OpenCode policy را دوباره بخوان.
+- پس از Pass شدن Gateها: Planner plan؛ Implementer فقط ۲۶ مسیر؛ Alice review و PowerShell validation؛ سپس یک Commit منسجم توسط Alice روی assistant/direct-development و exact-SHA CI.
+- Stage 1 IN PROGRESS؛ `main` و PR #1/#2 بدون تغییر و خارج از اختیار این Mission هستند.
 
 ## 11. الگوی کار و گزارش‌دهی
 
@@ -187,25 +198,27 @@ C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF20131E8DDB\
 - پس از هر تغییر بااهمیت، اسناد Canonical و Handoff را همگام کن؛ ولی Roadmap یا Mission جدید را بدون Owner Approval فعال نکن.
 - این پرامپت Navigation است؛ در تعارض، Governance و سند Canonical مربوطه مقدم‌اند.
 
-## 12. OpenCode engineering-agent pilot — 2026-12-09
+## 12. OpenCode M04 execution — 2026-12-10
 
-OpenCode is owner-reported active in the Windows repository checkout, but its local version and effective permissions have not yet been verified. Treat it as a bounded implementation pilot, not an already-approved replacement for Arena. Model inference currently uses the hosted OpenCode Console service, not local inference. Read the OpenCode Pilot and External Integration Checklist and live Handoff §90 before adding skills, agents, MCP servers or project configuration. Keep GitHub write credentials and write-capable integrations out of OpenCode, deny push/commit/merge, and preserve Alice's independent review and QF-GOV-002.
+OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes have been reported. QF-AGENT-009 authorizes it as the bounded local engineering interface for WB1-M04 only. This is not permission to enable broader tools or integrations. Follow the exact 26-path Mission allowlist, keep Shell/Git writes/MCP/plugins/Skills/external paths denied, and require a fresh exact-HEAD Windows Workbench baseline before editing source. Alice owns review, validation and all Git commits. See Addendum QF-WB1-M04-EXEC-ADD-001 and Handoff §91.
 
-## 13. Latest canonical continuity checkpoint — 2026-12-09
+## 13. Latest canonical continuity checkpoint — 2026-12-10
 
-- Current Session Handoff: v1.85.0, §90. Root continuation prompt: v1.20.9.
-- Last verified development commit before this continuity metadata update: `381605d39e64f7f728a113015eb628d689177f9b`; re-read the live branch SHA before any further write.
-- OpenCode v2.5.0 and local checkout were verified by read-only diagnostics. No project `opencode.jsonc`, custom MCP server, custom Agent or Skill has been implemented; effective least-privilege policy remains NOT CONFIGURED / NOT VALIDATED.
-- QF-AGENT-008 is an Owner-authorized limited technical pilot; operational adoption remains gated. QF-INT-001 is DECIDED as technical design / implementation gated. Arena remains the approved producer; replacement is NOT APPROVED.
-- WB1-M04 R005/R006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED; R007 is pending. AC-007, AC-016 Windows portions and AC-020 remain NOT EXECUTED.
+- Current Session Handoff: v1.86.0, §91. Root continuation prompt: v1.21.0.
+- Live pre-synchronization development HEAD: `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`; re-read the live branch after the documentation commit and before local sync.
+- Repository Tree: 247 entries, `truncated=false`; exact M04 path baseline 20/20 CREATE absent and 6/6 MODIFY present.
+- Repository Quality Push Run #189 and PR Check Run #190 both SUCCESS on the exact pre-sync SHA. `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #1/#2 remain OPEN / UNMERGED; branch summaries report protected=false and the Rulesets list was empty, so effective server enforcement remains UNVERIFIED.
+- OpenCode v2.5.1 local config and three agents have Owner-run positive/negative policy probes; one read-only-agent write probe remains INCONCLUSIVE. Project config files remain local/untracked.
+- QF-AGENT-009 authorizes OpenCode for WB1-M04 only. Arena R005/R006 remain untrusted; R007 is not a prerequisite.
+- Workbench Python/PySide baseline is BLOCKED / NOT EXECUTED because all four inspected interpreters lacked PySide6. No M04 code has been integrated.
 
 
 ## 14. OpenCode external integrations — QF-INT-001 — 2026-12-09
 
 - Read `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md` before any Internet/MCP/MT5/Workbench integration activity.
-- Decision: QF-INT-001 is DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED. OpenCode v2.5.0 is Owner-authorized for a bounded technical pilot; Arena replacement is NOT APPROVED.
+- Decision: QF-INT-001 remains DECIDED TECHNICAL DESIGN / IMPLEMENTATION GATED and is separate from QF-AGENT-009. OpenCode v2.5.1 is Owner-approved for WB1-M04 bounded engineering only; no external MCP/MT5/Workbench connections are activated.
 - Internet: begin with built-in public websearch/webfetch; no generic web MCP, browser session or private uploads in Phase 1.
 - MT5: only future `qf-mt5-readonly`; no login/account/trading APIs. `initialize()` may launch Terminal, so prove safe attach to one already-running instance or use explicit export-only.
 - Workbench: future `qf-workbench` read-only IPC MCP. No direct SQLite/SQL/filesystem; GUI/application thread owns SQLite. Workbench must work with OpenCode off.
 - Do not activate servers until project policies and negative tests pass. No GitHub write credentials, paid fallback, OpenCode commit/push/merge or `main` writes.
-- WB1-M04 remains unchanged; Workbench MCP requires M04 closeout and a separately scoped mission. MT5 READ_ONLY; Demo not authorized; LIVE disabled/locked/not authorized.
+- WB1-M04 technical scope remains unchanged. Workbench MCP still requires M04 closeout and a separately scoped mission. MT5 READ_ONLY; Demo not authorized; LIVE disabled/locked/not authorized.

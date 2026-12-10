@@ -2,16 +2,16 @@
 
 **QUANTFORGE** is a local-first, evidence-driven quantitative research and controlled trading engineering platform. CISD is the initial strategy domain. The product is being organized around **QUANTFORGE Workbench**, the primary Windows desktop application.
 
-## Current canonical direction — 2026-12-09
+## Current canonical direction — 2026-12-10
 
 - Product: QUANTFORGE Workbench; architecture: Local-first Modular Monolith.
 - Stack direction: Python Core, PySide6 desktop UI (distribution/license review remains OPEN), MQL5 adapter, PowerShell 7 support, SQLite operational state/journal and versioned filesystem artifacts.
 - WB1-M01: **ACCEPTED / INTEGRATED** — bounded Foundation Shell.
 - WB1-M02: **ACCEPTED / INTEGRATED** — Dashboard, System Status and local runtime diagnostics.
 - WB1-M03: **OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED** at `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`; AC-016 VERIFIED / PASS from genuine Windows evidence; exact-SHA Repository Quality checks passed.
-- WB1-M04: Mission Brief v0.1.0 is **OWNER APPROVED** (22 ACs; exact 26-path allowlist). Arena packages 005 and 006 have been delivered but remain **UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED**. Revision 006 retains two open documentation findings (Mission Report checksum mismatch and stale report/package identity); a corrected Revision 007 is requested but not yet received. AC-007, AC-016 and AC-020 remain **NOT EXECUTED** for the Windows GUI / Windows persistence evidence. No M04 code has been integrated.
+- WB1-M04: Mission Brief v0.1.0 remains **OWNER APPROVED** (22 ACs; exact 26-path allowlist). Owner-approved Addendum QF-WB1-M04-EXEC-ADD-001 v1.0.0 replaces Arena ZIP-only production with constrained local OpenCode execution for M04 engineering. Arena packages 005/006 remain **UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED**; Revision 007 is no longer a prerequisite. Fresh Python/PySide6 Workbench environment and current test baseline remain **BLOCKED / NOT EXECUTED**. No M04 source code has been integrated.
 - Independent M04 package review confirmed ZIP integrity, SHA inventories and 26/26 patch reconstruction; 38 database/settings tests ran independently in the review environment. Full 331-test and runtime evidence remains Arena-produced and has not been fully reproduced independently.
-- OpenCode: v2.5.0 and the local checkout were verified through Owner-run read-only diagnostics. Taha authorized a limited technical pilot and QF-INT-001 design for public built-in Internet research, a future read-only MT5 MCP and a future read-only Workbench IPC MCP. No project config, MCP server, Agent/Skill or connection is yet implemented/activated; effective least-privilege policies remain unconfigured/unvalidated. Inference for the reported DeepSeek V4.1 Flash Free selection is hosted, not local. Arena remains the approved ZIP producer; replacement is NOT APPROVED.
+- OpenCode: v2.5.1 with project-scoped qf-planner/qf-implementer/qf-reviewer configuration is Owner-reported and supported by Owner-run config/runtime probe reports. One permitted edit, one out-of-allowlist denial, shell denial and nested path creation passed; the read-only-agent write probe was INCONCLUSIVE; all 26 paths and higher-priority host policies are not individually verified. OpenCode is Owner-approved as the M04 engineering interface; shell/Git writes/MCP/plugins/Skills/external paths remain denied. Inference remains hosted. QF-INT-001 external integration design remains separately gated.
 - Seven Workbench capability-domain feature implementations, the complete Workbench product, the package importer/quarantine/staging workflow and downstream research/trading capabilities remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains OPEN. MT5 remains READ_ONLY; Signal-only and Shadow do not submit orders; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
 - Arena remains the currently approved ZIP-only producer while the OpenCode pilot is evaluated. All packages remain untrusted until independent Alice review; no automatic execution or promotion.
@@ -23,7 +23,7 @@
 - Default branch: `main`; routine development/integration branch: `assistant/direct-development`.
 - WB1-M02 Package 002 baseline / implementation parent: `2856378bec75e5d40d20acf8ddac78c35f5be974`. Implementation commit: `6c930c4cae5273bb0504eb4644cc6bba8fdf0308`; first sanitized documentation commit: `b64f16d95f89db990e35f194b8036c37c5e6579d`. Both descend directly from the reviewed baseline on `assistant/direct-development`.
 - Previous README snapshots at `086cf3156f8b125b2ccc88efddf85cf34c1be889` and Runs #54–#55 are historical, not the current branch checkpoint.
-- Live repository state re-read 2026-12-09 before this documentation update: `assistant/direct-development` HEAD `381605d39e64f7f728a113015eb628d689177f9b`; `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; repository visibility is PUBLIC. PR #1 and #2 were re-fetched and remain OPEN / UNMERGED. No PR was edited, approved or merged during this update. Re-read refs/PRs before any future write or promotion.
+- Live repository state re-read 2026-12-10 before this documentation synchronization: `assistant/direct-development` HEAD `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`; `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; repository visibility is PUBLIC. PR #1 and #2 remain OPEN / UNMERGED. No PR, main, Rulesets or repository settings were changed. This SHA is the pre-synchronization parent; re-read the live ref after the documentation commit.
 - Branch API summaries report `protected=false`; effective Rulesets enforcement remains UNVERIFIED. Repository visibility is PUBLIC (verified 2026-12-08).
 
 ## Canonical documents
@@ -36,8 +36,9 @@
 | First Workbench Mission | [WB1-M01 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md) — ACCEPTED; see execution closeout |
 | Second Workbench Mission | [WB1-M02 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md) — ACCEPTED / INTEGRATED; see Package 002 closeout |
 | Third Workbench Mission | [WB1-M03 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md) — OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATED at commit `eaa70e7`; see [M03 closeout](Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md) |
+| Fourth Workbench Mission | [WB1-M04 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md) — OWNER APPROVED, 22 ACs / exact 26 paths; see [OpenCode Execution Addendum](docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md); implementation remains NOT STARTED pending fresh baseline |
 | System architecture | [System Architecture](docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md) |
-| OpenCode engineering workflow pilot | [OpenCode Engineering Workflow Pilot](docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md) — Owner-authorized limited technical pilot; operational adoption gates open; not an Arena replacement |
+| OpenCode engineering workflow | [OpenCode Engineering Workflow](docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md) — Owner-approved local implementation route for WB1-M04; fresh Workbench baseline is still gated |
 | OpenCode external integrations | [QF-INT-001 Checklist](docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md) — design authorized; Internet/MT5/Workbench connections not yet activated |
 | Company roles and authority | [Company Operating Model](docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) |
 | Decisions | [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |
@@ -52,11 +53,11 @@
 
 ## Arena delivery records
 
-- [Arena directory](Arena/README.md): approved/sanitized closeouts plus the isolated, untrusted package mirror under `Arena/incoming/`. Files in the inbox are data-only; never execute, import into the Workbench runtime or integrate them before Alice's independent review.
+- [Arena directory](Arena/README.md): historical/optional sanitized closeouts plus the isolated, untrusted package mirror under `Arena/incoming/`. Files in the inbox are data-only; never execute, import into Workbench runtime or integrate them before Alice's independent review. Arena is not the active M04 engineering executor.
 
 ## Security and evidence principles
 
-- No credentials, secrets, broker/account details or raw private conversation exports in Git or Arena packages.
+- No credentials, secrets, broker/account details or raw private conversation exports in Git, OpenCode prompts/model requests or any external artifact package.
 - Arena output is untrusted; no automatic execution or direct canonical promotion.
 - `Arena/incoming/` is a transport-only mirror. Its contents are not approved source, build inputs or executable test material.
 - Every validation claim identifies its exact source commit, tool/runtime, input identity, command, exit code, logs, result and limitations.

@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.19.0
+- Version: 4.20.0
 - Status: ACTIVE
-- Updated: 2026-12-09
+- Updated: 2026-12-10
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -38,6 +38,7 @@
 | معماری کلان، مرزبندی لایه‌ها و نقشه‌راه | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md` | فقط تصمیم‌های سطح معماری و ترتیب مراحل |
 | معماری فنی canonical، component boundaries، runtime، data flow و security | `docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md` | مرجع معماری فنی مشتق‌شده از Product Master v0.4.0؛ System Architecture v0.4.0 TECHNICAL ARCHITECTURE BASELINE / NOT IMPLEMENTED AS A COMPLETE SYSTEM؛ جزئیات implementation status همچنان در Handoff و شواهد |
 | اتصال‌های بیرونی OpenCode، MCP، اینترنت، MT5 و Workbench | `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md` | تنها مرجع checklist اجرا و Gateها؛ System Architecture §24 مالک توپولوژی فنی و Decision Register مالک شناسه QF-INT-001 است. طراحی به معنی پیاده‌سازی/فعال‌سازی نیست. |
+| روش اجرای مهندسی WB1-M04 با OpenCode | `docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md` | مرجع Canonical تغییر روش اجرا؛ Mission v0.1.0، ۲۲ AC و ۲۶ مسیر را تغییر نمی‌دهد. |
 | تعریف هویت محصول، مأموریت، outcomes، scope، قابلیت‌ها و lifecycle | `docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md` | مرجع canonical تعریف محصول؛ وضعیت فعلی v0.4.0، APPROVED BASELINE؛ پنج تصمیم اولیه محصول در QF-PROD-001..005 تأیید شده‌اند |
 | دامنه و هفت حوزه عملیاتی Workbench | `docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md` | مرجع canonical capability domains و مرزهای محصول Workbench؛ v1.1.4 APPROVED PRODUCT / TECHNICAL DIRECTION؛ WB1-M03 ACCEPTED / INTEGRATED؛ remaining capability features NOT IMPLEMENTED |
 | اختیار تصمیم، حاکمیت شواهد و سلسله‌مراتب مرجعیت | `docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md` | سیاست‌های اختیار و اعتبار |
@@ -52,10 +53,10 @@
 | فهرست جامع فایل‌ها، خانواده‌ها، مالکیت مسیرها و نقشه وابستگی سیستم | `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md` | inventory و نقشه سیستم؛ statusها و فایل‌های آینده را از فایل‌های واقعاً موجود جدا می‌کند و جایگزین اسناد canonical دامنه‌ای نیست |
 | نقشه دانش و قواعد deduplication | همین سند | فقط مسیرها، مرجعیت و سیاست نگهداری |
 | وضعیت اجرایی اتاق فعلی | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` | snapshot کوتاه و قابل جایگزینی |
-| پرامپت انتقال اتاق جدید | `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | دستور شروع اتاق بعدی، QF-GOV-002 direct-integration و Arena ZIP intake؛ وضعیت زنده باید دوباره از GitHub تأیید شود |
+| پرامپت انتقال اتاق جدید | `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` | دستور شروع اتاق بعدی، QF-GOV-002 direct-integration و OpenCode محدود؛ وضعیت زنده باید دوباره از GitHub تأیید شود |
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
-| مدل عملیاتی شرکت، Workbench و Arena Exchange | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال نقش‌ها، اختیارات، Workbench و گردش‌کار ZIP؛ Local Control Center صرفاً زیرسیستم/تاریخی است |
+| مدل عملیاتی شرکت، Workbench و OpenCode Engineering | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال نقش‌ها، اختیارات، Workbench، اجرای OpenCode و ورودی‌های اختیاری/غیرقابل‌اعتماد Arena |
 | فهرست شناسه‌های تصمیم شرکت و عملیات محلی | `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | ایندکس شناسه‌های پایدار تصمیم؛ متن و rationale در سند canonical مدل عملیاتی |
 | چشم‌انداز تاریخی سازمانی QUANTFORGE | `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 | پژوهش تاریخی/غیر-normative؛ در تعارض با مدل عملیاتی جدید، سند مصوب جدیدتر مرجع فعال است |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
@@ -717,3 +718,16 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Workbench remains Local-first Modular Monolith, GUI-thread SQLite ownership unchanged; no HTTP/TCP, microservice, MCP write tool or AI runtime dependency. Workbench MCP waits until M04 closeout and a separate mission.
 - Arena remains the approved ZIP producer. Replacement is NOT APPROVED.
 - Actual project config, MCP servers, agents, skills, runtime connections and all validation gates remain NOT IMPLEMENTED / NOT EXECUTED until separately evidenced.
+
+
+## 34. Owner-approved OpenCode execution route for WB1-M04 — 2026-12-10
+
+- Owner accepted the replacement of Arena ZIP-only engineering production with the constrained local OpenCode workflow for WB1-M04.
+- Canonical method record: QF-WB1-M04-EXEC-ADD-001 v1.0.0; Owner Approval Record v1.1.0; Decision Register v1.14.9 / QF-AGENT-009.
+- Mission Brief v0.1.0 remains immutable: 22 ACs, 20 CREATE paths and 6 MODIFY paths. No technical scope is expanded.
+- OpenCode v2.5.1 roles: qf-planner read-only/default; qf-implementer exact 26-path edit scope; qf-reviewer read-only. Shell/Git writes/MCP/plugins/Skills/external paths/main writes denied.
+- Owner-run positive/negative runtime evidence is partial. One permitted edit, one out-of-scope denial, shell denial and one nested path create passed; read-only-agent write denial is INCONCLUSIVE; all 26 paths and higher-priority host policies have not been individually verified.
+- Arena R005/R006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED; R007 is no longer a prerequisite. Any future Arena artifact remains optional and untrusted.
+- Four inspected Python interpreters lacked PySide6. Dedicated Workbench Python 3.14.7 / PySide6 6.12.0 environment and fresh full test baseline remain BLOCKED / NOT EXECUTED. M04 implementation has not started.
+- Before first source edit: fast-forward local checkout to live HEAD; verify clean tracked state and exact 26-path baseline; establish dedicated venv; pass pip check and fresh Workbench tests; re-inspect OpenCode effective policy.
+- Stage 1 remains IN PROGRESS. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.

@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.85.0
+- Version: 1.86.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-09
+- Updated: 2026-12-10
 
-> Historical-state rule: Sections 1–79 are dated checkpoints, including WB1-M03 design, dispatch, Owner acceptance and exact-scope integration. Section 80 is the latest room-transition checkpoint and links the current root continuation prompt. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–90 are dated checkpoints. Section 91 records the latest 2026-12-10 Owner-directed OpenCode execution-method change for WB1-M04 and current blockers. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.20.0, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.0, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -2919,3 +2919,66 @@ Canonical execution checklist: `docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTER
 6. Complete a documentation-only OpenCode pilot, Alice review and exact-SHA Repository Quality CI. Only later consider a separate Owner decision about Arena's role.
 
 No MT5/Workbench connection was activated, no code was integrated, no Arena role was changed, and no main/PR/repository security/broker/Demo/LIVE authorization was modified by this checkpoint.
+
+## 91. 2026-12-10 — Owner-approved OpenCode execution route for WB1-M04; baseline gate remains blocked
+
+### 91.1 Live repository baseline before documentation synchronization
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD`, PUBLIC, active and not archived; default branch `main`.
+- Routine development branch: `assistant/direct-development`.
+- Live branch HEAD before this documentation synchronization: `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`.
+- Main HEAD: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`, unchanged.
+- Recursive Tree: 247 entries, `truncated=false`.
+- Branch inventory: `assistant/direct-development`, `main`, `arena/mission-1-foundation`. Branch API returned `protected=false` for all three; Rulesets list returned empty. Effective server-side enforcement remains UNVERIFIED.
+- PR #1 and PR #2 remain OPEN / UNMERGED and target `main`; no PR or release operation was performed.
+- Repository Quality Push Run #189 and PR Check Run #190 both completed SUCCESS on exact SHA `3a15e132ef005598df8cf1ed3fa16308dd2e6a48`.
+- M04 path preflight against this exact remote Tree: 20/20 CREATE paths absent; 6/6 MODIFY paths present. No M04 source/test path had been implemented.
+
+### 91.2 Owner decision and canonical records
+
+- Taha accepted Alice's recommendation to replace Arena ZIP-only engineering production with the constrained local OpenCode workflow for WB1-M04 and requested project completion/documentation synchronization on 2026-12-10.
+- New Addendum: `docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md`, QF-WB1-M04-EXEC-ADD-001 v1.0.0.
+- Owner Approval Record updated to v1.1.0. The original Owner acceptance of Mission v0.1.0 remains intact; only the execution method changes.
+- Decision Register advanced to v1.14.9 and records QF-AGENT-009. Company Operating Model advanced to v1.4.7. OpenCode Engineering Workflow advanced to v0.3.0. AI Start Here advanced to v1.4.0. Knowledge Index advanced to v4.20.0. Root continuation prompt advanced to v1.21.0.
+- The Mission remains immutable: 22 ACs, 20 CREATE paths, 6 MODIFY paths. Any scope/dependency/schema/path change still requires a new Mission version and Owner approval.
+
+### 91.3 OpenCode v2.5.1 — Owner-run policy evidence
+
+- Local project config and Agent definitions were created under the repository root but remain untracked and local: `opencode.jsonc`, `.opencode/agents/qf-planner.md`, `.opencode/agents/qf-implementer.md`, `.opencode/agents/qf-reviewer.md`. Do not stage or commit these four files.
+- Owner-run Apply report: `QF-OPENCODE-M04-POLICY-V252-APPLY.log`; effective config parse/load and Agent discovery reported PASS.
+- Config hashes:
+  - `opencode.jsonc`: `FDB72FA4D234E47757B4DC7DD3BB5DDA0574B4FCF1E4039DAB7F28DB7EADEB74`
+  - `qf-planner.md`: `2F5BBA2DDAEE4C99FBAD1BCC43931C0F7473A384738D670321D417283975EA63`
+  - `qf-implementer.md`: `D2947416D47E083228DD7F136AE92C2DC1DB0C96445A03BB9C7B090F0AADB2D1`
+  - `qf-reviewer.md`: `B8AECBB0ED72D0A7463F85E44FBFCFC19022DFF370754826F90BFB4D2015B4B9`
+- Agent roles: qf-planner read-only/default; qf-implementer edit exceptions for exactly 26 M04 paths; qf-reviewer read-only. Shell/Git writes/MCP/plugins/Skills/external paths denied in the reported project policy.
+- Runtime probes PASS: one permitted-path edit; one out-of-allowlist edit denial; shell denial; nested file creation in a permitted path in an isolated workspace.
+- Read-only-agent write-denial probe INCONCLUSIVE because the temporary read-only probe exposed only glob/read tools and no write tool; no attempted write or explicit denial was observed.
+- Individual positive probes for all 26 paths and complete verification of every higher-priority system/console policy remain NOT EXECUTED. Do not overstate the current test coverage.
+- This is Owner-run evidence supplied in the conversation; Alice has not independently run these Windows probes.
+
+### 91.4 Workbench environment and baseline — current blocker
+
+- The Owner inspected Python 3.14.7 global, Python 3.13.14, Python 3.11.16 and the existing schema-venv (Python 3.14.7). All were x64; all reported PySide6 NOT INSTALLED and quantforge-workbench NOT INSTALLED.
+- The existing schema-venv is not the Workbench runtime environment and must not be repurposed as such.
+- Dedicated Workbench environment target: `%LOCALAPPDATA%\QUANTFORGE-CISD\workbench-venv`.
+- Fresh dedicated environment, PySide6 6.12.0 / Qt 6.12.0 and pip check: NOT ESTABLISHED / NOT EXECUTED.
+- Fresh Workbench full unit-test baseline: BLOCKED / NOT EXECUTED. Historical M03 evidence of 205/205 passing tests is not a current exact-SHA baseline.
+- A PowerShell script has been prepared separately to validate local checkout identity and exact HEAD, preserve untracked files, create the dedicated venv if absent, install only PySide6==6.12.0, run pip check and execute the Workbench test discovery plus Repository Quality unit tests. It has not yet been run; no environment installation or local file mutation is claimed.
+
+### 91.5 M04 execution gates and next action
+
+1. Fast-forward the local checkout to the new live documentation commit without overwriting the four untracked OpenCode files.
+2. Run the provided baseline script only after confirming the expected branch and HEAD match. Preserve its complete log and clipboard summary.
+3. If environment setup or tests fail, stop and diagnose the exact failure; do not broaden dependencies or use an unrelated schema-venv.
+4. Only after a clean current-source baseline passes may qf-planner prepare the implementation plan and qf-implementer begin editing the exact 26 paths.
+5. Alice independently reviews all diffs and tests outside OpenCode. OpenCode never commits or pushes.
+6. After all 22 ACs and required Windows evidence pass, Alice may produce one coherent commit on `assistant/direct-development` and verify exact-SHA Repository Quality CI. `main` remains owner-controlled.
+
+### 91.6 Preserved boundaries
+
+- Arena R005/R006 remain UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED; Revision 007 is no longer a prerequisite for M04.
+- QF-INT-001 external Internet/MT5/Workbench MCP design remains separately gated and unactivated. Workbench has no AI/MCP runtime dependency.
+- MT5 READ_ONLY; Signal-only/Shadow no orders; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- No main, PR, repository permissions, Rulesets, secrets, broker/account, Demo or LIVE operation was changed by this documentation synchronization.
+- Stage 1 remains IN PROGRESS; no M04 AC is accepted and no implementation or integration is claimed.

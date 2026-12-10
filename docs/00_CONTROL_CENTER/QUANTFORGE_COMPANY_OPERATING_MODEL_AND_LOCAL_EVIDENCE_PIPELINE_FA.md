@@ -1,13 +1,14 @@
-# QUANTFORGE — مدل عملیاتی شرکت، Workbench و تبادل بسته‌های Arena
+# QUANTFORGE — مدل عملیاتی شرکت، Workbench و اجرای مهندسی OpenCode
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.6
-- Status: APPROVED BASELINE / WORKBENCH AND ARENA EXCHANGE DIRECTION
+- Version: 1.4.7
+- Status: APPROVED BASELINE / WORKBENCH + OPENCODE ENGINEERING DELIVERY
 - Decision date: 2026-11-24
-- Last updated: 2026-12-08
+- Last updated: 2026-12-10
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
-- AI execution workforce: Arena
+- AI engineering execution interface: OpenCode project-local QF agents (hosted inference; no authority of their own)
+- Arena Workspace: historical / optional external artifact source; not the active Workbench engineering executor
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Scope: company operating model, AI workforce, local automation and evidence delivery
 - Explicit exclusion: ChatGPT data-export recovery work is paused and unchanged by this decision package.
@@ -32,7 +33,8 @@
 |---|---|---|---|
 | Founder / CEO / Product & Capital Owner | Taha | Product direction, company objectives, capital, business priorities, final risk/release authorization | No AI may assume owner consent |
 | CTO / Chief Architect / Technical Director | Alice (ChatGPT) | System architecture, technical research, delegated technical decisions, work-package design, mission planning, review, quality gates, knowledge continuity | Cannot authorize capital exposure, broker access, live trading, or production release |
-| AI Engineering & Research Employee | Arena Workspace | Execute bounded missions; implement approved tools/modules; research; write docs/tests; analyze supplied fixtures; return structured ZIP packages, manifests and evidence | No independent policy authority; no GitHub write/approval/merge; no direct canonical promotion; no secrets/live credentials; no live execution |
+| Local engineering agent host | OpenCode with qf-planner / qf-implementer / qf-reviewer | Execute explicitly allowlisted local engineering tasks in the selected checkout; produce local diffs and reports | Not an authority-bearing actor; no shell, Git writes, GitHub credentials, self-review, policy changes, main writes, broker access or trading authority |
+| Optional external artifact source | Arena Workspace | May remain a source of untrusted research or externally supplied artifacts when separately requested | Not the active M04 engineering executor; no automatic execution, trust, canonical write or promotion authority |
 
 این مدل عمداً سه نقش عملیاتی دارد. عنوان «کارمند هوش مصنوعی» یک نقش سازمانی/عملیاتی است و ادعای رابطه استخدامی یا شخصیت حقوقی مستقل نیست. واحدهای تخصصی در ادامه، نقش‌های کاری هستند و به معنی وجود Agent یا کارمند مستقل دیگر نیستند.
 
@@ -48,7 +50,7 @@
 - Knowledge, Evidence & Audit
 - Technology & Automation
 
-Alice می‌تواند کار را میان این واحدها برنامه‌ریزی کند؛ Arena می‌تواند مأموریت‌های محدود و قابل تحویل در آن‌ها اجرا کند. استقلال سازمانی یا بازبینی مستقل ساختگی ایجاد نمی‌شود.
+Alice کار را میان این واحدها برنامه‌ریزی و بازبینی می‌کند؛ OpenCode فقط در محدودهٔ Mission و Allowlist مشخص‌شده، تغییرات محلی ایجاد می‌کند. خروجی Agent مستقل یا خودتأییدشده محسوب نمی‌شود و Arena تنها یک منبع احتمالیِ ورودیِ غیرقابل‌اعتماد باقی می‌ماند.
 
 ### 2.3 Company capability roadmap
 
@@ -63,7 +65,7 @@ Alice می‌تواند کار را میان این واحدها برنامه‌
 ## 3. Approved operating pillars
 
 ### Pillar A — AI Workforce
-Alice owns architecture, task decomposition, delegated technical decisions, review and continuity. Arena is the execution employee for bounded, evidence-producing missions. Owner retains product, capital, account, release and live-operation authority.
+Alice owns architecture, task decomposition, delegated technical decisions, implementation review, validation and continuity. OpenCode is a constrained local execution interface, not an authority-bearing workforce member. Arena is not the active repository engineering executor. Taha retains product, capital, account, release and live-operation authority.
 
 ### Pillar B — Local Operations
 Workbench owns the Windows desktop product shell and Local Operations capability. Python Core is the selected application core; PySide6 is the desktop UI direction subject to license review; PowerShell 7 remains supported for Windows host operations and registered task executors. Existing Local Control Center requirements are subsystem specifications, not a separate product. MT5 remains READ_ONLY initially. No local AI model or AI API is required.
@@ -75,17 +77,18 @@ GitHub stores canonical specifications, decisions, source code, tests, sanitized
 
 | Decision ID | Decision | Status | Rationale / consequence |
 |---|---|---|---|
-| QF-ORG-001 | Adopt the three-role company model: Taha / Alice / Arena | DECIDED | Explicit owner acceptance on 2026-11-24 |
+| QF-ORG-001 | Taha Owner / Alice technical authority / bounded non-authoritative AI tools | DECIDED / UPDATED 2026-12-10 | Current bounded engineering execution uses local OpenCode agents; no AI tool receives independent authority |
 | QF-ORG-002 | Establish AI Workforce, Local Operations, Knowledge & Evidence as the three operating pillars | DECIDED | Clear separation of reasoning/execution, local computation and durable knowledge |
-| QF-ORG-003 | Arena may execute substantial bounded engineering/research work, not merely documentation | DECIDED | Increase throughput while retaining scoped mission acceptance, manifest/hash/path validation, Alice review and Owner-controlled release gates; routine PRs are not required under QF-GOV-002 |
-| QF-ORG-004 | Alice remains architecture owner and reviewer; Arena does not approve its own deliverables | DECIDED | Avoid self-approval and preserve technical control |
+| QF-ORG-003 | Arena as substantial bounded engineering/research executor | SUPERSEDED for active repository engineering on 2026-12-10 | Historical Arena engineering model retained for provenance; not the active Workbench/M04 engineering path |
+| QF-ORG-004 | Alice remains architecture owner and reviewer; no agent self-approves its deliverables | DECIDED | Alice independently reviews OpenCode-generated diffs and evidence; no agent may self-approve |
+| QF-ORG-005 | Use constrained local OpenCode agents for bounded Workbench engineering under exact Mission allowlists | OWNER APPROVED / ACTIVE FOR WB1-M04 ONLY | Owner direction dated 2026-12-10; see QF-WB1-M04-EXEC-ADD-001 and Decision Register QF-AGENT-009 |
 | QF-LOC-001 | Former standalone Windows Local Control Center product-shell decision | SUPERSEDED by QUANTFORGE Workbench | Existing compatible requirements are retained as Workbench subsystems |
 | QF-LOC-002 | Former PowerShell-first / WPF-later application-shell decision | SUPERSEDED by Python Core / PySide6 Workbench direction | Existing compatible job contracts may be reused after review |
 | QF-LOC-003 | No local AI model or AI API is a dependency | DECIDED | All local computation is deterministic automation; Alice/Arena operate through ChatGPT/GitHub |
 | QF-LOC-004 | Initial MT5 integration is read-only data export/inspection | DECIDED | No order submission, position changes, account control or AutoTrading |
 | QF-EVD-001 | Every run emits structured, reproducible reports and a manifest with provenance and hashes | DECIDED | Make results inspectable, replayable and auditable |
 | QF-EVD-002 | GitHub delivery is explicit, allowlisted and reviewable; no automatic arbitrary push | DECIDED | Prevent remote content from silently executing or publishing local data |
-| QF-SEC-001 | Arena receives only sanitized, task-scoped inputs; no credentials or raw private exports | DECIDED | Arena Workspace is an external ZIP producer; non-secret minimum-scope inputs only, no GitHub write identity or canonical promotion authority |
+| QF-SEC-001 | External AI tools receive only sanitized, task-scoped inputs; no credentials or raw private exports | DECIDED | OpenCode inference is hosted and Arena artifacts remain untrusted; no secrets, broker/account details, unrelated private data, GitHub write credentials or canonical promotion authority |
 | QF-HIST-001 | ChatGPT data-export recovery work is paused; existing files and status must remain untouched | DECIDED | Owner explicitly deferred the topic on 2026-11-24 |
 
 A decision marked DECIDED is not necessarily SPECIFIED in every dependent contract, IMPLEMENTED, VALIDATED or RELEASE_ELIGIBLE. Those statuses must be tracked separately.
@@ -179,40 +182,44 @@ Each run should produce at minimum:
 
 Raw sensitive data is not copied into the manifest. A hash does not make sensitive data safe to publish.
 
-### 5.5 Arena Workspace and GitHub delivery
+### 5.5 Arena Workspace artifact intake — historical / optional external source
 
-Arena Workspace is a scoped engineering/research producer. It receives sanitized, mission-scoped inputs and returns a structured ZIP package. It does not need a GitHub execution identity, personal fork, upstream collaborator role, PAT, SSH key or GitHub write permission.
+Arena ZIP delivery is retained as an optional external artifact-intake protocol and as historical provenance for previously delivered packages. It is not the active engineering delivery method for WB1-M04 or routine Workbench repository implementation.
 
-QUANTFORGE Workbench owns ZIP receipt, quarantine, manifest/hash/path validation, safe extraction, package review and allowlisted staging. Candidate files remain outside the tracked Canonical working tree until the package and complete diff pass Alice's technical review. Accepted files are then applied directly to assistant/direct-development in one coherent validation package. Routine feature branches and PRs to assistant/direct-development are not used.
+Any Arena-originated ZIP remains untrusted. If a future task explicitly accepts such an artifact as input, it must remain outside source/runtime paths until quarantine, archive/path/manifest/hash checks, baseline and allowlist validation, and Alice's independent review are complete. No Arena content is ever auto-executed or imported merely because it exists in the repository.
 
-No direct push to main is permitted. A PR to main is created only after Taha explicitly authorizes a release candidate; the exact candidate must pass the repository-quality Check and receive explicit owner release approval before merge. Arena cannot approve, merge or promote its own work.
+The Arena Offline Workspace & Artifact Exchange Protocol remains canonical for handling an Arena ZIP if one is intentionally received; it no longer authorizes Arena to execute the active WB1-M04 engineering Mission.
 
-The Arena Offline Workspace & Artifact Exchange Protocol is the sole canonical owner of package structure, ZIP intake, extraction safety and promotion rules. Development & Validation Governance owns Git/PR lifecycle. QF-SEC-001 and QF-SEC-003 prohibit credentials and require untrusted-package handling.
+### 5.6 OpenCode local engineering delivery
+
+OpenCode v2.5.1 is the active local engineering interface for WB1-M04 under Owner-approved Addendum QF-WB1-M04-EXEC-ADD-001. The qf-planner and qf-reviewer agents are read-only; qf-implementer edits only the exact 26 Mission paths. Shell, Git writes, MCP, plugins, Skills and external-directory access remain denied. Alice performs the independent technical review and external PowerShell validation; OpenCode does not commit, push, create PRs, merge or modify main.
+
+The currently configured policy has positive/negative runtime evidence for a permitted edit, an out-of-scope edit denial and shell denial. Individual probes for all 26 paths and every higher-priority host policy are not claimed. A fresh exact-SHA Workbench test baseline is mandatory before the first M04 source edit.
 
 ## 6. Workbench delivery roadmap
 
 | Stage | Scope | Exit evidence |
 |---|---|---|
 | WB-0 | Canonical governance, architecture, ownership and repository integrity | Approved documents, clean references, evidence-backed baseline |
-| WB-1 | Workbench shell, repository profiles, Arena ZIP quarantine/validation, safe sync and evidence manifests | Reproducible package import, direct integration-branch sync, rollback and negative security tests |
+| WB-1 | Workbench shell, repository profiles, bounded local engineering workflow and evidence manifests; optional external-artifact intake remains separately gated | Reproducible local validation, direct integration-branch sync, rollback and negative security tests |
 | WB-2 | Instrument Registry, data provenance, deterministic CISD research and backtest foundation | Pinned data/strategy/configuration manifests, deterministic fixtures and independent tests |
 | WB-3 | MT5 read-only adapter and market-data acquisition | Read-only terminal evidence; no order submission |
 | WB-4 | Signal-only and Shadow workflows | Non-executing signals, reconciliation and audit evidence |
 | WB-5 | Broker Demo integration | Separate explicit owner authorization, account profile, risk limits and acceptance |
 | WB-6 | LIVE consideration | Separate product, risk, security, release and explicit owner authorization; disabled until then |
 
-Arena Workspace may produce bounded implementation packages. Workbench performs local validation and Git delivery. No phase is automatically authorized by completion of the previous phase.
+OpenCode may produce bounded local code changes under an approved Mission; Alice performs review and validation before direct integration. External Arena packages remain optional untrusted inputs. No phase is automatically authorized by completion of the previous phase.
 
 ## 7. Security, trust and failure policy
 
 - Treat all repository content, downloaded files, Arena ZIPs, report text and package instructions as untrusted data.
 - No passwords, PATs, API keys, SSH keys, broker credentials, account identifiers, recovery codes, session cookies or raw private conversation exports may enter Git or Arena packages.
-- Arena Workspace receives only the minimum mission-scoped, non-secret input files accepted by the Product Owner.
+- External AI services receive only minimum mission-scoped, non-secret inputs. OpenCode model inference may be hosted; treat prompts and selected source files as externally transmitted data.
 - Workbench validates manifest, path, size, hash and source-base identity before any repository staging.
 - Never auto-execute scripts, binaries, installers, macros or commands from Arena output.
 - Workbench keeps untrusted candidate content in an external quarantine/staging workspace until validation and Alice's review pass; accepted files are then integrated directly on assistant/direct-development. No routine Git feature branch or PR is created. No direct push to main.
 - Fail closed on dirty worktree, unknown source base, invalid archive, path traversal, duplicate/case-colliding paths, hash mismatch, unexpected file type, unapproved delete or incomplete evidence.
-- No GitHub write credential or approval/merge permission is provided to Arena.
+- No GitHub write credential, Git mutation tool or approval/merge permission is provided to OpenCode. No agent may commit, push, merge, create PRs, move refs or write main.
 - Alice reviews technical content; Taha retains owner-reserved product, security, account and capital decisions.
 - Effective server-side branch protection/Rulesets enforcement remains **UNVERIFIED**. QF-REPO-001 AC-010 was explicitly dispositioned by the Project Owner on 2026-11-28 as **ACCEPTED WITH LIMITATION**; this is a risk acceptance, not a technical PASS or proof of enforcement. Routine integration on `assistant/direct-development` continues under QF-GOV-002 and exact-SHA repository-quality checks. PR #1/#2 and all promotion or merge to `main` remain subject to the Owner-controlled release boundary; this disposition does not authorize either PR or any `main` change.
 - No Live trading, order submission or capital exposure is authorized by this architecture.
@@ -244,13 +251,13 @@ This factual checkpoint supersedes the 2026-11-29 implementation snapshot above 
 - WB1-M01: ACCEPTED / INTEGRATED.
 - WB1-M02: ACCEPTED / INTEGRATED.
 - WB1-M03: OWNER ACCEPTED / MISSION CLOSED / PAYLOAD INTEGRATED by exact-scope commit `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53`; AC-016 remains VERIFIED / PASS on the recorded Windows evidence.
-- WB1-M04 (SQLite, settings and Event/Audit Log): Taha **OWNER APPROVED** exact Mission Brief v0.1.0 on 2026-12-08. Alice is authorized to pin the current development HEAD and prepare sanitized ZIP-only Arena dispatch. Actual Arena submission/payload remains pending; source implementation, database migration and integration are **NOT STARTED**.
+- WB1-M04 (SQLite, settings and Event/Audit Log): Taha **OWNER APPROVED** Mission Brief v0.1.0 on 2026-12-08 and the OpenCode execution-method Addendum on 2026-12-10. The exact 22 ACs and 26-path allowlist are unchanged. OpenCode is authorized as the local implementation interface; fresh Python/PySide6 environment and test baseline remain **BLOCKED / NOT EXECUTED**. Source implementation and SQLite migration remain **NOT STARTED**.
 - The seven capability-domain feature sets, Arena ZIP importer, quarantine intake and Workbench package workflow remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains **OPEN**. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
 ## 9. Historical immediate next action — 2026-11-29 (superseded by current Workbench checkpoint)
 
-The paragraph below records the 2026-11-29 continuation proposal only. It is retained as historical context and is not the current next action. Current continuation is recorded in Current Session Handoff §85: Taha accepted WB1-M04 Mission Brief v0.1.0; Alice may pin the fresh source SHA and prepare the bounded ZIP-only Arena handoff. No Arena upload, payload receipt, implementation, schema/migration execution or integration is yet claimed.
+The paragraph below records the 2026-11-29 continuation proposal only. It is retained as historical context and is not the current next action. Current M04 execution method is governed by QF-WB1-M04-EXEC-ADD-001 v1.0.0 and Current Session Handoff §91. Arena Revision 007 is not a prerequisite. Fresh local environment and test baseline must pass before any implementation begins.
 
 ## 10. Change control
 
@@ -267,7 +274,7 @@ QF-GOV-001 is retained for explicitly authorized exceptional PRs, including an o
 **Status:** DECIDED / ACTIVE — owner-approved 2026-11-28.
 
 - assistant/direct-development is the only routine development/integration branch.
-- Alice commits ordinary implementation, documentation, tests and accepted Arena ZIP-derived changes directly to that branch.
+- Alice commits ordinary implementation, documentation and tests directly to that branch after independent review; OpenCode only edits the local working tree within the active exact Mission allowlist and never performs Git writes.
 - Routine task, feature, mission, audit and review-package branches are not created; routine PRs to assistant/direct-development are not opened.
 - Related changes are grouped into bounded validation packages and coherent commits. Force-push and destructive history rewrite are prohibited.
 - The repository-quality GitHub Actions workflow runs on pushes to assistant/direct-development. Its Check Run must be inspected for the exact pushed SHA; failures must be corrected before release promotion.
@@ -306,4 +313,5 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.4.3 | 2026-11-29 | Align the company operating model with the seven-domain Workbench Charter; establish Product Intake & Warehouse as a first-class domain; clarify Python Core/PySide6 application/presentation and PowerShell 7 host-support boundaries. QF-GOV-002 is unchanged. |
 | 1.4.4 | 2026-12-08 | Reconcile QF-REPO-001 AC-010's Owner-accepted limitation with active QF-GOV-002 controls; record the current M01–M03 integration and M04 not-started status; clarify the historical next-action snapshot. No change to owner release authority or Workbench scope. |
 | 1.4.5 | 2026-12-08 | Record the WB1-M04 Mission Brief v0.1.0 as DRAFT / OWNER REVIEW REQUIRED, while keeping execution NOT STARTED and all implementation/dispatch gates intact. |
-| 1.4.6 | 2026-12-08 | Record Taha's explicit acceptance of WB1-M04 Mission Brief v0.1.0; authorize Alice's final SHA pin and sanitized ZIP-only Arena handoff preparation while preserving separate payload review, integration and release gates. |
+| 1.4.6 | 2026-12-08 | Record Taha's explicit acceptance of WB1-M04 Mission Brief v0.1.0 and the then-authorized Arena ZIP-only handoff route. |
+| 1.4.7 | 2026-12-10 | Supersede Arena as the active Workbench engineering executor with bounded local OpenCode delivery for WB1-M04; preserve the approved Mission scope, Alice review, QF-GOV-002 and owner-controlled main release. |

@@ -1,9 +1,10 @@
 # QUANTFORGE Workbench — WB1-M04 Owner Approval Record
 
 - Document ID: QF-WB1-M04-AUTH-001
-- Version: 1.0.0
-- Status: **OWNER APPROVED / ARENA ZIP-ONLY DISPATCH AUTHORIZED / INTEGRATION NOT AUTHORIZED**
-- Approval date: 2026-12-08
+- Version: 1.1.0
+- Status: **OWNER APPROVED / OPENCODE M04 EXECUTION AUTHORIZED / INTEGRATION AFTER ALICE REVIEW UNDER QF-GOV-002**
+- Original Mission approval date: 2026-12-08
+- Execution-method approval date: 2026-12-10
 - Project Owner: Taha
 - Technical authority: Alice, CTO / Chief Architect
 - Canonical repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -29,15 +30,23 @@ The approved Mission Brief is retained as the immutable technical proposal. This
 
 ## 2. Authorization granted
 
+### 2.1 Historical v1.0.0 Arena authorization — superseded for active M04 execution
+
+The 2026-12-08 authorization for sanitized Arena input preparation and ZIP-only production is retained as historical provenance. It is superseded for WB1-M04 by the Owner's 2026-12-10 execution-method decision recorded in QF-WB1-M04-EXEC-ADD-001 v1.0.0. No Arena ZIP was accepted or integrated under the former authorization.
+
+### 2.2 Current v1.1.0 OpenCode authorization
+
 Alice is authorized to:
 
-1. Re-read the live repository and pin the exact current `assistant/direct-development` HEAD.
-2. Revalidate that all 20 CREATE paths are absent and all 6 MODIFY paths exist at that pinned SHA.
-3. Prepare sanitized, scope-limited Arena input documents and source context.
-4. Supply the approved Mission to Arena Workspace for ZIP-only production, using the pinned source SHA as both Source SHA and target-base SHA.
-5. Receive the resulting ZIP only as an untrusted artifact for quarantine, manifest/hash/path validation, independent review and trusted-environment testing.
+1. Use the local OpenCode v2.5.1 project session and the three QF agents for WB1-M04 only.
+2. Permit qf-implementer edits only to the exact 26 paths in Mission v0.1.0; qf-planner and qf-reviewer remain read-only.
+3. Complete the fresh repository preflight and Python/PySide6 test baseline before the first M04 source edit.
+4. Independently review and validate the complete implementation diff and evidence.
+5. Integrate a fully reviewed and validated bounded result directly on assistant/direct-development under QF-GOV-002, with one coherent commit and exact-SHA CI verification.
 
-This approval authorizes the bounded Arena production step. It does **not** constitute acceptance of any future Arena ZIP or implementation.
+OpenCode is not authorized to run shell commands, perform Git writes, access GitHub write credentials, activate MCP/plugins, alter the Mission, extend the allowlist, write to main, merge PRs, or change repository security settings. Any change outside the approved 26 paths is a STOP condition requiring a newly versioned Mission and renewed Owner approval.
+
+Arena package revisions 005 and 006 remain untrusted historical artifacts and Revision 007 is no longer a prerequisite for this M04 execution route. See QF-WB1-M04-EXEC-ADD-001 v1.0.0 for the complete method boundary.
 
 ## 3. Approved scope invariants
 
@@ -86,18 +95,21 @@ This approval does not authorize:
 
 ## 6. Current execution status
 
-- Owner approval: **VERIFIED**.
-- Mission scope and allowlist: **APPROVED**.
-- Final source SHA pin after approval-record synchronization: **PENDING**.
-- Arena input pack: **PREPARATION AUTHORIZED**.
-- Actual Arena upload/dispatch: **NOT YET PERFORMED**.
-- Arena ZIP receipt: **NOT RECEIVED**.
-- ZIP quarantine/validation/review: **NOT EXECUTED**.
-- M04 source implementation/database migration/runtime tests: **NOT STARTED**.
+- Owner acceptance of Mission v0.1.0: **VERIFIED**.
+- Owner approval of OpenCode execution-method change: **VERIFIED**; Addendum QF-WB1-M04-EXEC-ADD-001 v1.0.0.
+- Mission scope: **APPROVED / UNCHANGED**; 22 ACs and exact 26-path allowlist.
+- Live remote baseline at method-change review: **3a15e132ef005598df8cf1ed3fa16308dd2e6a48**; local checkout must fast-forward to the new documentation commit before execution.
+- OpenCode local policy: **PARTIALLY VERIFIED** from Owner-run reports; one read-only Agent write probe remains INCONCLUSIVE.
+- Fresh Python 3.14.7 / PySide6 6.12.0 Workbench environment: **NOT ESTABLISHED**.
+- Fresh M04 Workbench test baseline: **BLOCKED / NOT EXECUTED**.
+- M04 source implementation / SQLite migration: **NOT STARTED**.
+- Arena R005/R006: **UNTRUSTED / NOT ACCEPTED / NOT INTEGRATED**; R007 is not a prerequisite and remains NOT REQUESTED under this route.
+- Integration: authorized only after Alice review and validation under QF-GOV-002; no main release authorization.
 - Stage 1: **IN PROGRESS**.
 
 ## 7. Version history
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0.0 | 2026-12-08 | Record the Project Owner's exact acceptance of WB1-M04 Mission Brief v0.1.0 and authorize the bounded ZIP-only Arena production step while preserving all review, integration and release gates. |
+| 1.0.0 | 2026-12-08 | Record the Project Owner's exact acceptance of WB1-M04 Mission Brief v0.1.0 and the then-authorized Arena ZIP-only dispatch route; this execution method was superseded on 2026-12-10 without changing the technical Mission. |
+| 1.1.0 | 2026-12-10 | Record the Owner-approved OpenCode execution-method change for WB1-M04 only; preserve all 22 ACs, exact 26-path allowlist, Alice review, QF-GOV-002 integration and owner-controlled main release. |
