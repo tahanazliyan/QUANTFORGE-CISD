@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.90.0
+- Version: 1.91.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-10
+- Updated: 2026-12-11
 
-> Historical-state rule: Sections 1–94 are dated checkpoints. Section 95 records the verified 2026-12-10 local fast-forward and pre-implementation Workbench baseline PASS. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–95 are dated checkpoints. Section 96 records the 2026-12-11 OpenCode Session publication, qf-planner read-only plan and Alice's conditional review. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.4, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.5, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -3116,4 +3116,53 @@ Download the script from the current conversation, verify SHA-256 `6cd39a3df1279
 - Then invoke only `qf-planner` in read-only mode from the repository root to prepare a bounded implementation plan against Mission v0.1.0, the execution Addendum, Owner Approval Record v1.2.0, System Architecture, existing M03 behavior and all 22 ACs / 26 allowed paths.
 - Alice must independently review that plan and resolve any specification, dependency, schema, path, thread-ownership or failure-semantics issue before qf-implementer is enabled for source edits.
 - Before the first source edit, rerun the baseline runner against the then-current exact live HEAD (documentation-only commits may have advanced the branch); require the full preflight and tests to PASS again. qf-implementer remains limited to the exact 26 Mission paths; no shell, Git writes, MCP, plugins, Skills, external paths, commits, pushes, PRs, merges or `main` writes.
+
+
+
+## 96. 2026-12-11 — OpenCode Planner archive published and Alice technical review
+
+### 96.1 Public publication and read-back
+
+- Owner-run Session publication v2: **PASS**, process exit code 0; branch `assistant/direct-development`; commit `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`; remote `ls-remote` read-back exactly matched the commit.
+- Commit parent: `8b1b2e1862d4d6b330f264f936d31b98a26fc9c0`. It contains exactly two newly added Markdown files; no source, tests, configuration or Mission path changed.
+- Session archive: `docs/00_CONTROL_CENTER/SESSION_ARCHIVE/2026-12-11/session-5858aa06-0169-49d5-9103-44b83cc28a00.md`; source SHA-256 `175d180f828602546f2e4911f8a67ed773b519f7e3e2a20455f85ac5e2b786d7`; normalized archive SHA-256 `51990e45cb8587f0ec19e17d5f78725cd59a1954bd7593c6c97246b0d3494f36`; 11,213 lines.
+- Efficiency backlog: `docs/00_CONTROL_CENTER/QF-OPENCODE-ENGINEERING-EFFICIENCY-BACKLOG.md`; SHA-256 `8623c1b97888909398b950986d64f3daeeef5467cb6110755ca2dca5aa4ee5fd`.
+- Export settings recorded in the archive/backlog: Markdown / project / Thinking excluded / Tools excluded. Thus the archive contains the visible conversation and final plan, but not the complete tool-call trace. Do not treat it as a full execution audit log.
+- Exact-SHA Repository Quality CI: Push Run `48740114613` SUCCESS and PR Check Run `48740123527` SUCCESS on `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`.
+- Read-back at this commit: complete Tree 252 entries (212 blobs + 40 trees), `truncated=false`. `main` remained `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+
+### 96.2 Planner deliverable and scope review
+
+- Alice read the final Planner deliverable in the published Session archive (final plan begins at line 10,344). It contains all seven requested parts: implementation sequence, 22-row AC traceability matrix, per-file plan for 20 CREATE + 6 MODIFY paths, schema/migration and transaction design, failure/recovery matrix, security/data-minimization review, and risks/ambiguities/STOP conditions.
+- Planner states READ-ONLY: no source edit, file creation, test execution, migration, Git operation or other agent invocation. No M04 Acceptance Criterion is claimed as passed.
+- The plan respects the 26-path allowlist at a structural level and preserves the 10-entry navigation, seven NOT_IMPLEMENTED capability statuses, single worker, latest-50 UI history and GUI-thread SQLite ownership.
+- Alice's independent disposition: **CONDITIONAL REVIEW / NOT APPROVED FOR IMPLEMENTATION YET**. Overall structure is usable, but technical refinements below must be incorporated before qf-implementer is enabled.
+
+### 96.3 Blocking and material technical review findings
+
+1. **Migration constant-validator defect — BLOCKER.** The proposed SQL literal helper accepts only `[a-z0-9._]`, yet it is used to build the `JobState` CHECK list from uppercase values (`PREPARED`, `RUNNING`, etc.). As written, it rejects every JobState literal and prevents fresh schema-v1 migration. Correct the allowlist to admit uppercase ASCII letters while continuing to reject quotes, whitespace, semicolons and all user-controlled values; add positive tests for every fixed enum and negative tests for unsafe characters.
+2. **Schema v1 must be reconciled exactly with M03 before DDL is frozen.** The proposed `error_detail <= 128` and per-state CHECKs must be verified against every valid `JobRun` construction/transition in `domain/job_models.py` and `job_controller.py`. In particular, do not silently truncate `type(exc).__name__`; establish the safe class-name bound before migration and ensure all real M03 state shapes round-trip. This is a pre-migration gate, not a post-release adjustment.
+3. **Initial PREPARED persistence failure semantics — BLOCKER TO CLARIFY.** The plan proposes marking an in-memory record `INDETERMINATE / NOT SAVED` even though the PREPARED+audit transaction failed and the worker was never launched. That does not evidence an indeterminate execution. Revise this to a truthful blocked/not-started operator outcome (explicitly NOT SAVED if represented transiently), or a safe start error without a run row; never claim INDETERMINATE or launch a worker. No memory-only execution fallback is permitted.
+4. **Storage status vocabulary — revise for AC-022.** The proposed `StorageHealth.HEALTHY` and `Storage: HEALTHY` wording risks confusion with M02 `HealthStatus.HEALTHY`. Use storage-specific terminology such as `AVAILABLE / DEGRADED / UNAVAILABLE` and a dedicated Storage label/widget; do not alter M02 health enums, five checks or aggregation.
+5. **Diagnostics codec dependency direction — review before implementation.** `diagnostics.py` imports `PySide6.QtCore.qVersion`. A codec inside `sqlite_job_run_repository.py` that imports `DiagnosticsSnapshot` may therefore pull Qt into the infrastructure adapter. Confirm this does not violate the Mission's presentation/application boundary; keep Qt/UI types out of domain and worker-facing code, and test repository imports without constructing a QApplication.
+6. **Schema and UI proof details.** Add explicit schema tests for every `JobRun` state emitted by current M03 code, all fixed SQL literal lists, and the exact database table/index/trigger inventory. In persistent Job Center mode, preserve the unallowlisted `test_job_center_page.py` strings/object names byte-for-byte; only the memory-only path uses those existing constants.
+
+### 96.4 Alice's bounded interpretation of Planner ambiguities A1–A6
+
+- A1 startup failure: use a safe generic startup error and return non-zero before showing the main window; an injected `error_reporter` is a test seam only.
+- A2 corrupt settings JSON: fail closed at startup; defaults are for missing keys, not silently substituted for corrupt stored values.
+- A3 BLOCKED events: persist the BLOCKED records produced by the existing M03 controller (e.g. active-run guard / unknown-job request) with fixed reason codes whenever storage is healthy; never add arbitrary data.
+- A4 persistence badges: label a record SAVED only after successful commit or successful hydration; label failed/unpersisted records NOT SAVED. No positive label may be inferred from an attempted write.
+- A5 page text: preserve the existing constants and exact memory-only rendering; use distinct truthful text only when the controller is in persistent mode.
+- A6 close-time failure: show a safe warning and allow normal close; append `application.closed` only if the storage gate still permits writes, and never claim an unsuccessful settings/audit write was saved.
+
+These are technical interpretations within Mission v0.1.0; they do not extend the scope or grant new authority. The PREPARED-failure disposition in item 3 still requires an explicit plan correction before implementation.
+
+### 96.5 Current gates and next actions
+
+- Current verified development HEAD at this checkpoint: `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`; branch `assistant/direct-development`. The current checkout was fast-forwarded to `8b1b2e1...` before planning; the later `3eeb4d7...` commit contains only the two publication Markdown files.
+- Previous Workbench baseline PASS (205 + 19 = 224) was executed at parent source HEAD `751da2128562deb71ef1aab3e3cb66a9d0dc896b`. It is valid historical pre-implementation evidence, but must be re-run against the exact live HEAD before the first source edit.
+- M04 implementation remains **NOT STARTED**; all 22 ACs remain **NOT EXECUTED / NOT ACCEPTED**. qf-implementer remains **NOT ENABLED FOR THIS PLAN** pending revised plan and Alice review.
+- Do not install DCP/Sleev, change OpenCode configuration, add Skills/plugins/MCP, or modify the Mission while WB1-M04 execution gates are active.
+- `main`, PR #1/#2, repository settings, MT5, Demo and LIVE remain untouched.
 

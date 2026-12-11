@@ -1,8 +1,8 @@
 # WB1-M04 — OpenCode Execution Method Addendum
 
 - Document ID: QF-WB1-M04-EXEC-ADD-001
-- Version: 1.0.1
-- Status: OWNER APPROVED / EXECUTION-METHOD CHANGE ONLY / PRE-IMPLEMENTATION BASELINE PASSED / PLANNING GATE NEXT
+- Version: 1.0.2
+- Status: OWNER APPROVED / EXECUTION-METHOD CHANGE ONLY / PLANNER REVIEW CONDITIONAL / IMPLEMENTATION GATE CLOSED
 - Effective date: 2026-12-10
 - Parent Mission: QF-WB1-M04-001 v0.1.0
 - Owner: Taha
@@ -131,9 +131,10 @@ The selected OpenCode inference route is hosted, not local. Never send secrets, 
 - M04 source implementation: NOT STARTED.
 - M04 acceptance, integration and Stage 1 closure: NOT CLAIMED.
 
-## 10. Version history
+## 11. Version history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-10 | Record the Owner-directed replacement of Arena ZIP-only engineering delivery with bounded local OpenCode execution for WB1-M04; preserve the Mission v0.1.0 scope and all review, validation and release gates. |
 | 1.0.1 | 2026-12-10 | Record the Owner-run exact-HEAD pre-implementation baseline PASS (224 tests) and advance the next gate to read-only qf-planner planning; preserve all Mission scope, policy and integration restrictions. |
+| 1.0.2 | 2026-12-11 | Record the published read-only Planner plan and Alice's conditional technical review; keep the exact 22-AC / 26-path scope unchanged and close the implementation gate pending correction of identified design blockers. |

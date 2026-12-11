@@ -2,13 +2,13 @@
 
 - Record ID: QF-OPENCODE-EFFICIENCY-BACKLOG-001
 - Created: 2026-12-11
-- Status: **CAPTURED / RESEARCHED / NOT IMPLEMENTED / DEFERRED UNTIL WB1-M04 PLANNER REVIEW**
+- Status: **CAPTURED / RESEARCHED / PLANNER REVIEWED WITH BLOCKERS / NOT IMPLEMENTED / DEFERRED DURING WB1-M04**
 - Current project: `tahanazliyan/QUANTFORGE-CISD`
 - Current project branch at capture: `assistant/direct-development`
 - Current repository HEAD at capture: `8b1b2e1862d4d6b330f264f936d31b98a26fc9c0`
 - Current OpenCode task: WB1-M04 read-only planning with `qf-planner`
 
-> This is a working backlog record only. It is not a Canonical QUANTFORGE policy, Mission, authorization, OpenCode config, plugin installation, Skill, MCP activation, or repository commit. Do not change the active WB1-M04 planning session to implement this backlog. Resume only after the Planner report has been completed, exported, and independently reviewed.
+> This is a working backlog record only. It is not a Canonical QUANTFORGE policy, Mission, authorization, OpenCode config, plugin installation, Skill, MCP activation, or repository commit. The Planner report is now completed, exported and reviewed; efficiency work remains deferred while WB1-M04 planning/implementation gates are active. Do not install plugins or change OpenCode configuration under the active Mission.
 
 ## 1. Owner's objectives captured
 
@@ -362,7 +362,52 @@ The first improvement should not be a third-party plugin. Implement and measure 
 ## 15. Current status update — 2026-12-11
 
 - Safe local fast-forward to commit `8b1b2e1862d4d6b330f264f936d31b98a26fc9c0`: OWNER-REPORTED PASS, exit 0; exact remote/local HEAD matched; four expected local OpenCode configuration files were preserved.
-- Current exported session file is present on the Owner's local checkout according to the Owner report; not yet uploaded or read back by Alice at this point.
-- Backlog transfer to the PUBLIC Canonical repository is requested and will be performed alongside the named session export by `QF-OPENCODE-SESSION-PUBLISH.ps1` after the credential scan and explicit publication confirmation. Script status: PREPARED / NOT EXECUTED.
-- Planner result: NOT YET INDEPENDENTLY REVIEWED by Alice; do not activate qf-implementer before reviewing the exported content.
-- DCP/Sleev: RESEARCHED / NOT INSTALLED. Immediate first implementation target is the native Session Start/Close checkpoint workflow and measurable token benchmark, after the Planner review.
+- Session archive and backlog are now publicly published and remotely read back in commit `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`; exact paths and hashes are recorded in §16.
+- Owner-run publication script v2 completed with PASS; exact two-file commit and remote read-back verified. See §16.
+- Planner result: **REVIEWED WITH BLOCKERS / NOT APPROVED FOR IMPLEMENTATION** by Alice. qf-implementer remains disabled pending plan corrections and a new independent review.
+- DCP/Sleev: RESEARCHED / NOT INSTALLED. The native Session Start/Close checkpoint workflow and measurable token benchmark remain deferred until WB1-M04 reaches a stable implementation/closeout boundary.
+
+
+## 16. Published Planner session and Alice's independent technical review — 2026-12-11
+
+### 16.1 Publication evidence
+
+- Owner-run publication result: **PASS**, exit code 0.
+- Commit: `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`; parent `8b1b2e1862d4d6b330f264f936d31b98a26fc9c0`; exactly two Markdown files; push and remote ref read-back verified.
+- Session archive: `docs/00_CONTROL_CENTER/SESSION_ARCHIVE/2026-12-11/session-5858aa06-0169-49d5-9103-44b83cc28a00.md`; raw source SHA-256 `175d180f828602546f2e4911f8a67ed773b519f7e3e2a20455f85ac5e2b786d7`; normalized archive SHA-256 `51990e45cb8587f0ec19e17d5f78725cd59a1954bd7593c6c97246b0d3494f36`; 11,213 lines.
+- Backlog archive SHA-256: `8623c1b97888909398b950986d64f3daeeef5467cb6110755ca2dca5aa4ee5fd`.
+- Export was Markdown/project with Thinking and Tools excluded. It provides visible messages and the final Planner deliverable, not the complete tool-call audit trace.
+- Exact-SHA Repository Quality Push Run `48740114613` and PR Check Run `48740123527` were SUCCESS.
+
+### 16.2 Planner result assessment
+
+The final plan provides all requested sections: architecture-aligned sequence; 22-row AC-to-file-to-test matrix; exact 26-path per-file plan; SQLite schema/migration/transaction proposal; failure/recovery table; security/data-minimization review; risks, ambiguities and STOP conditions. It remains READ-ONLY and makes no AC acceptance claim.
+
+Alice's disposition is **CONDITIONAL / NOT APPROVED FOR IMPLEMENTATION**. Required corrections:
+
+1. **DDL constant-validator blocker:** the proposed character allowlist `[a-z0-9._]` rejects uppercase `JobState` values such as `PREPARED` and `RUNNING`; allow uppercase ASCII too, still reject unsafe SQL characters, and test every constant.
+2. **Frozen schema v1 alignment:** verify each SQL state-shape CHECK and the `error_detail <=128` bound against all current M03 `JobRun` construction/transition paths. Never silently truncate; resolve before applying the first migration.
+3. **PREPARED write failure semantics:** when PREPARED+audit cannot commit, no worker has started. Do not label the attempt INDETERMINATE. Use a truthful blocked/not-started outcome (explicitly NOT SAVED if represented transiently) or safe start error; never launch a worker or fall back to memory-only execution.
+4. **Storage/M02 vocabulary:** prefer storage-specific `AVAILABLE / DEGRADED / UNAVAILABLE` labels, not `Storage: HEALTHY`, to make AC-022 separation unambiguous. Do not change M02 health semantics.
+5. **Diagnostics codec boundary:** `diagnostics.py` imports PySide6; review the planned serializer's dependency direction so SQLite infrastructure does not improperly pull UI/Qt concerns into persistence.
+6. Add direct schema round-trip/negative tests for every current M03 JobState shape and fixed SQL enum list. Preserve the unallowlisted `test_job_center_page.py` expectations unchanged in memory-only mode.
+
+### 16.3 Alice's bounded interpretations
+
+- Startup storage failure: safe generic message, non-zero exit, no main window; injectable error reporter only for tests.
+- Corrupt settings JSON: fail closed; defaults only for missing keys.
+- BLOCKED records: persist the blocked records created by current M03 controller flows whenever storage is healthy, with fixed reason codes.
+- Persistence labels: SAVED only after a successful commit or hydration; NOT SAVED on failure.
+- UI text: preserve exact memory-only constants; use separate text in persistent mode.
+- Close-time failure: warn and allow close; append `application.closed` only while the storage gate permits writes.
+
+The PREPARED-failure handling and DDL/schema blockers must be reflected in the plan before implementation.
+
+### 16.4 Current work disposition
+
+- M04 source implementation: **NOT STARTED**.
+- M04 AC-001 through AC-022: **NOT EXECUTED / NOT ACCEPTED**.
+- qf-implementer: **NOT ENABLED FOR THIS PLAN**.
+- Previous baseline 224/224 remains verified at source parent SHA `751da2128562deb71ef1aab3e3cb66a9d0dc896b`; rerun on the exact live HEAD before first source edit.
+- DCP/Sleev, memory plugins, new Skills/MCP and OpenCode config changes remain NOT INSTALLED / NOT APPROVED while WB1-M04 is active.
+

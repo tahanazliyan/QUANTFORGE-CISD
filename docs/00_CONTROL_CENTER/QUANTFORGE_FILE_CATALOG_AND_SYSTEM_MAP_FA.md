@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.47.0
+- Version: 0.48.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-10
-- Latest audited inventory checkpoint before this documentation-only continuity update: `751da2128562deb71ef1aab3e3cb66a9d0dc896b` (tree `689887b4feb24bdaddafed377d986b1c797f2fc0`).
-- Latest verified complete live Tree snapshot immediately before this documentation-only continuity update (2026-12-10, HEAD `751da2128562deb71ef1aab3e3cb66a9d0dc896b` / tree `689887b4feb24bdaddafed377d986b1c797f2fc0`): 248 entries = 210 blobs + 38 tree entries; `truncated=false`. Exact recursive read-back completed before the baseline PASS was registered.
+- Last refreshed: 2026-12-11
+- Latest audited inventory checkpoint before this documentation-only review update: `3eeb4d780ff8a4525a6974151d5a27607c04bfcd` (tree inventory verified at 252 entries; `truncated=false`).
+- Latest verified complete live Tree snapshot before this documentation-only review update (2026-12-11, HEAD `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`): 252 entries = 212 blobs + 40 tree entries; `truncated=false`.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1482,3 +1482,16 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - No physical repository inventory entry was added by this checkpoint. The continuity update modifies existing documentation only; local operator scripts and four OpenCode project-policy files are not tracked Canonical files.
 - Next action: read-only `qf-planner` prepares the bounded plan; Alice independently reviews it before qf-implementer source edits. Re-run the exact-HEAD baseline before the first source edit after the continuity commit advances the branch.
 
+
+
+## 14.40 — OpenCode Session archive publication and WB1-M04 Planner review — 2026-12-11
+
+- Publication commit: `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`; parent `8b1b2e1862d4d6b330f264f936d31b98a26fc9c0`; exact two-file diff; remote read-back PASS.
+- New published files:
+  - `docs/00_CONTROL_CENTER/SESSION_ARCHIVE/2026-12-11/session-5858aa06-0169-49d5-9103-44b83cc28a00.md` — 11,213 lines; normalized archive SHA-256 `51990e45cb8587f0ec19e17d5f78725cd59a1954bd7593c6c97246b0d3494f36`.
+  - `docs/00_CONTROL_CENTER/QF-OPENCODE-ENGINEERING-EFFICIENCY-BACKLOG.md` — SHA-256 `8623c1b97888909398b950986d64f3daeeef5467cb6110755ca2dca5aa4ee5fd`.
+- Exact-SHA CI on publication commit: Push Run `48740114613` SUCCESS; PR Check Run `48740123527` SUCCESS.
+- The Planner final plan is in the published Session archive beginning at line 10,344. Its 22-row AC matrix and 26-path per-file plan were reviewed against Mission v0.1.0 and current M03 source. No source/tests/config path changed in the publication.
+- Alice review disposition: **CONDITIONAL / NOT APPROVED FOR IMPLEMENTATION** until the SQL constant-validation regex, schema-v1/M03 shape alignment, initial PREPARED-write failure semantics, storage-status vocabulary, and DiagnosticsSnapshot codec dependency direction are corrected/clarified. Full findings and bounded A1–A6 interpretations are in Current Session Handoff §96 and the Efficiency Backlog §16.
+- M04 remains NOT STARTED; no AC accepted. Previous 224-test baseline is valid at parent source SHA `751da212...`; re-run against exact live HEAD before first Source Edit.
+ 
