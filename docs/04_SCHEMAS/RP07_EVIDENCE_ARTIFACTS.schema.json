@@ -1,0 +1,3564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantforge.local/schemas/rp07-evidence-artifacts.schema.json",
+  "title": "QUANTFORGE RP-07 Immutable Evidence Artifacts",
+  "description": "Closed Draft 2020-12 schemas for immutable registry, dataset, source and validation-context evidence. Schema validity is not semantic validation or trading authorization.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CalendarRegistryArtifact"
+    },
+    {
+      "$ref": "#/$defs/InstrumentSpecificationRegistryArtifact"
+    },
+    {
+      "$ref": "#/$defs/PolicyRegistryArtifact"
+    },
+    {
+      "$ref": "#/$defs/DatasetManifest"
+    },
+    {
+      "$ref": "#/$defs/SourceRevisionIndex"
+    },
+    {
+      "$ref": "#/$defs/CoverageLedger"
+    },
+    {
+      "$ref": "#/$defs/SourceObservation"
+    },
+    {
+      "$ref": "#/$defs/SourceCapabilityProfile"
+    },
+    {
+      "$ref": "#/$defs/SourceAdmissionAssessment"
+    },
+    {
+      "$ref": "#/$defs/SourceSynchronizationAssessment"
+    },
+    {
+      "$ref": "#/$defs/ValidationContextRequest"
+    },
+    {
+      "$ref": "#/$defs/ValidationContext"
+    }
+  ],
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "CanonicalUtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "CanonicalDecimal": {
+      "type": "string",
+      "pattern": "^(?:0|-?0\\.[0-9]*[1-9]|-?[1-9][0-9]*(?:\\.[0-9]*[1-9])?)$"
+    },
+    "PositiveCanonicalDecimal": {
+      "type": "string",
+      "pattern": "^(?:0\\.[0-9]*[1-9]|[1-9][0-9]*(?:\\.[0-9]*[1-9])?)$"
+    },
+    "Timeframe": {
+      "type": "string",
+      "enum": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ]
+    },
+    "AvailabilityBasis": {
+      "type": "string",
+      "enum": [
+        "OBSERVED_RECEIPT",
+        "SIMULATED_BAR_CLOSE",
+        "UNKNOWN"
+      ]
+    },
+    "ReplayMode": {
+      "type": "string",
+      "enum": [
+        "AS_KNOWN_AT_TIME",
+        "CORRECTED_DATASET"
+      ]
+    },
+    "RecordReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "ContractReference": {
+      "type": "object",
+      "properties": {
+        "contract_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "contract_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "contract_id",
+        "contract_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "RegistryArtifactReference": {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "type": "string",
+          "enum": [
+            "CALENDAR",
+            "INSTRUMENT_SPECIFICATION",
+            "POLICY"
+          ]
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "artifact_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "artifact_id",
+        "artifact_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "PolicyArtifactReference": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "policy_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "policy_family": {
+          "type": "string",
+          "enum": [
+            "AVAILABILITY_ASSUMPTION",
+            "BREAK_REFERENCE_SELECTOR",
+            "CONSUMER_ELIGIBILITY",
+            "CONTINUATION_SELECTOR",
+            "FRESHNESS",
+            "MODEL_QUALIFICATION",
+            "OBSERVABILITY_FLOOR",
+            "PROTECTED_LEVEL_SELECTOR",
+            "SOURCE_ADMISSION",
+            "SOURCE_REVISION_SELECTION",
+            "STRUCTURAL_TRANSITION"
+          ]
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "policy_id",
+        "policy_version",
+        "policy_family",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "DatasetManifestReference": {
+      "type": "object",
+      "properties": {
+        "manifest_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "manifest_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "manifest_id",
+        "manifest_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceRevisionIndexReference": {
+      "type": "object",
+      "properties": {
+        "index_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "index_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "index_id",
+        "index_version",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "CoverageLedgerReference": {
+      "type": "object",
+      "properties": {
+        "ledger_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "ledger_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "ledger_id",
+        "ledger_version",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceEvidenceReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "SOURCE_OBSERVATION",
+            "SOURCE_ADMISSION_ASSESSMENT",
+            "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+            "SOURCE_CAPABILITY_PROFILE",
+            "SOURCE_REVISION_INDEX",
+            "COVERAGE_LEDGER",
+            "DATASET_MANIFEST"
+          ]
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceCapabilityProfileReference": {
+      "type": "object",
+      "properties": {
+        "profile_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "profile_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "profile_id",
+        "profile_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationContextReference": {
+      "type": "object",
+      "properties": {
+        "context_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "context_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "RequestedRange": {
+      "type": "object",
+      "properties": {
+        "market_time_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "market_time_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "interval_convention": {
+          "const": "[start,end)"
+        }
+      },
+      "required": [
+        "market_time_start",
+        "market_time_end",
+        "interval_convention"
+      ],
+      "additionalProperties": false
+    },
+    "RegistryScope": {
+      "type": "object",
+      "properties": {
+        "scope_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_feed_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "venue": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "venue_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "instrument_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "instrument_classes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "timeframes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Timeframe"
+          },
+          "uniqueItems": true
+        },
+        "domain": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "Provenance": {
+      "type": "object",
+      "properties": {
+        "authority_name": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_reference": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "authority_evidence_ref": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "publication_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "acquired_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "publisher_version": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "authority_name",
+        "source_reference"
+      ],
+      "additionalProperties": false
+    },
+    "RegistryArtifactBase": {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "type": "string",
+          "enum": [
+            "CALENDAR",
+            "INSTRUMENT_SPECIFICATION",
+            "POLICY"
+          ]
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "artifact_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "artifact_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "registry_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "scope": {
+          "$ref": "#/$defs/RegistryScope"
+        },
+        "effective_from": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "effective_to": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "artifact_body": {
+          "type": "object"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "artifact_id",
+        "artifact_version",
+        "artifact_schema_version",
+        "registry_hash_recipe_version",
+        "scope",
+        "effective_from",
+        "artifact_body",
+        "provenance",
+        "content_hash",
+        "recorded_at"
+      ]
+    },
+    "TimeRule": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "rule_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "behavior": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "rule_id",
+        "rule_version",
+        "behavior"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarTimezone": {
+      "type": "object",
+      "properties": {
+        "iana_timezone": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "tzdb_release": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "tzdb_artifact_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "resolver_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "resolver_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "ambiguous_local_time_rule": {
+          "$ref": "#/$defs/TimeRule"
+        },
+        "nonexistent_local_time_rule": {
+          "$ref": "#/$defs/TimeRule"
+        }
+      },
+      "required": [
+        "iana_timezone",
+        "tzdb_release",
+        "tzdb_artifact_hash",
+        "resolver_id",
+        "resolver_version",
+        "ambiguous_local_time_rule",
+        "nonexistent_local_time_rule"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarSessionWindow": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "weekday": {
+          "type": "string",
+          "enum": [
+            "MON",
+            "TUE",
+            "WED",
+            "THU",
+            "FRI",
+            "SAT",
+            "SUN"
+          ]
+        },
+        "session_label": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "local_open": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "local_close": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "boundary_convention": {
+          "const": "[open,close)"
+        }
+      },
+      "required": [
+        "session_id",
+        "weekday",
+        "session_label",
+        "local_open",
+        "local_close",
+        "boundary_convention"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarBarSchedule": {
+      "type": "object",
+      "properties": {
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "rule_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "rule_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "bar_alignment_rule": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "timeframe",
+        "rule_id",
+        "rule_version",
+        "bar_alignment_rule"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarClosure": {
+      "type": "object",
+      "properties": {
+        "closure_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "local_start": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "local_end": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reason_code": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "provenance_ref": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "closure_id",
+        "local_start",
+        "local_end",
+        "reason_code",
+        "provenance_ref"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarArtifactBody": {
+      "type": "object",
+      "properties": {
+        "calendar_family": {
+          "const": "MARKET_SESSION"
+        },
+        "timezone": {
+          "$ref": "#/$defs/CalendarTimezone"
+        },
+        "weekly_session_windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CalendarSessionWindow"
+          },
+          "minItems": 1
+        },
+        "timeframe_schedules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CalendarBarSchedule"
+          },
+          "minItems": 1
+        },
+        "scheduled_closures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CalendarClosure"
+          }
+        },
+        "exceptional_closure_evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          }
+        },
+        "market_open_close_boundary_semantics": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "calendar_family",
+        "timezone",
+        "weekly_session_windows",
+        "timeframe_schedules",
+        "market_open_close_boundary_semantics"
+      ],
+      "additionalProperties": false
+    },
+    "InstrumentSpecificationBody": {
+      "type": "object",
+      "properties": {
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "specification_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "tick_size": {
+          "$ref": "#/$defs/PositiveCanonicalDecimal"
+        }
+      },
+      "required": [
+        "instrument_id",
+        "specification_version",
+        "tick_size"
+      ],
+      "additionalProperties": false
+    },
+    "PolicyBody": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "policy_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "policy_family": {
+          "type": "string",
+          "enum": [
+            "AVAILABILITY_ASSUMPTION",
+            "BREAK_REFERENCE_SELECTOR",
+            "CONSUMER_ELIGIBILITY",
+            "CONTINUATION_SELECTOR",
+            "FRESHNESS",
+            "MODEL_QUALIFICATION",
+            "OBSERVABILITY_FLOOR",
+            "PROTECTED_LEVEL_SELECTOR",
+            "SOURCE_ADMISSION",
+            "SOURCE_REVISION_SELECTION",
+            "STRUCTURAL_TRANSITION"
+          ]
+        },
+        "policy_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "policy_body_schema_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "policy_body_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "policy_body": {
+          "type": "object"
+        },
+        "dependency_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyArtifactReference"
+          }
+        }
+      },
+      "required": [
+        "policy_id",
+        "policy_version",
+        "policy_family",
+        "policy_schema_version",
+        "policy_body_schema_id",
+        "policy_body_schema_version",
+        "policy_body"
+      ],
+      "additionalProperties": false
+    },
+    "CoverageCounts": {
+      "type": "object",
+      "properties": {
+        "expected_slot_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "admitted_revision_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailable_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quarantined_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scheduled_closure_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exceptional_closure_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_non_trading_interval_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "expected_slot_count",
+        "admitted_revision_count",
+        "missing_count",
+        "unavailable_count",
+        "quarantined_count",
+        "unresolved_count",
+        "scheduled_closure_count",
+        "exceptional_closure_count",
+        "unresolved_non_trading_interval_count"
+      ],
+      "additionalProperties": false
+    },
+    "CoverageScope": {
+      "type": "object",
+      "properties": {
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "market_time_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "market_time_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "interval_convention": {
+          "const": "[start,end)"
+        },
+        "calendar_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CalendarArtifactReference"
+          },
+          "minItems": 1
+        },
+        "instrument_specification_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InstrumentSpecificationArtifactReference"
+          },
+          "minItems": 1
+        },
+        "expected_slot_generator_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "coverage_ledger_ref": {
+          "$ref": "#/$defs/CoverageLedgerReference"
+        },
+        "coverage_counts": {
+          "$ref": "#/$defs/CoverageCounts"
+        }
+      },
+      "required": [
+        "source_feed_id",
+        "instrument_id",
+        "timeframe",
+        "market_time_start",
+        "market_time_end",
+        "interval_convention",
+        "calendar_artifact_refs",
+        "instrument_specification_artifact_refs",
+        "expected_slot_generator_version",
+        "coverage_ledger_ref",
+        "coverage_counts"
+      ],
+      "additionalProperties": false
+    },
+    "RevisionIdentity": {
+      "type": "object",
+      "properties": {
+        "identity_type": {
+          "type": "string",
+          "enum": [
+            "PROVIDER_ISSUED",
+            "LOCAL_MONOTONIC"
+          ]
+        },
+        "identity_value": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "allocator_version": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "identity_type",
+        "identity_value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "identity_type": {
+                "const": "LOCAL_MONOTONIC"
+              }
+            },
+            "required": [
+              "identity_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "allocator_version"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "identity_type": {
+                "const": "PROVIDER_ISSUED"
+              }
+            },
+            "required": [
+              "identity_type"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "allocator_version"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "RevisionIndexEntry": {
+      "type": "object",
+      "properties": {
+        "candle_revision_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_lineage_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_open_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "bar_close_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "source_revision_identity": {
+          "$ref": "#/$defs/RevisionIdentity"
+        },
+        "calendar_artifact_ref": {
+          "$ref": "#/$defs/RegistryArtifactReference"
+        },
+        "instrument_specification_artifact_ref": {
+          "$ref": "#/$defs/RegistryArtifactReference"
+        },
+        "availability_basis": {
+          "$ref": "#/$defs/AvailabilityBasis"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "source_admission_ref": {
+          "$ref": "#/$defs/AdmissionAssessmentReference"
+        },
+        "selection_disposition": {
+          "type": "string",
+          "enum": [
+            "SELECTED",
+            "NOT_SELECTED",
+            "QUARANTINED",
+            "UNRESOLVED"
+          ]
+        }
+      },
+      "required": [
+        "candle_revision_id",
+        "source_lineage_id",
+        "source_feed_id",
+        "instrument_id",
+        "timeframe",
+        "bar_open_time",
+        "bar_close_time",
+        "content_hash",
+        "source_revision_identity",
+        "calendar_artifact_ref",
+        "instrument_specification_artifact_ref",
+        "availability_basis",
+        "selection_disposition"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "availability_time"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "enum": [
+                  "OBSERVED_RECEIPT",
+                  "SIMULATED_BAR_CLOSE"
+                ]
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "selection_disposition": {
+                "const": "SELECTED"
+              }
+            },
+            "required": [
+              "selection_disposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "source_admission_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "ExpectedSlot": {
+      "type": "object",
+      "properties": {
+        "expected_slot_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "bar_open_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "bar_close_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "ADMITTED_REVISION",
+            "MISSING",
+            "UNAVAILABLE",
+            "QUARANTINED",
+            "UNRESOLVED"
+          ]
+        },
+        "candle_revision_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "expected_slot_id",
+        "bar_open_time",
+        "bar_close_time",
+        "disposition"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "const": "ADMITTED_REVISION"
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "candle_revision_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "MISSING",
+                  "UNAVAILABLE",
+                  "QUARANTINED",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "candle_revision_id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "NonTradingInterval": {
+      "type": "object",
+      "properties": {
+        "interval_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "interval_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "interval_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "SCHEDULED_CLOSURE",
+            "EVIDENCED_EXCEPTIONAL_CLOSURE",
+            "UNRESOLVED_NON_TRADING_INTERVAL"
+          ]
+        },
+        "closure_evidence_ref": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reason_code": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "interval_id",
+        "interval_start",
+        "interval_end",
+        "disposition"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "const": "EVIDENCED_EXCEPTIONAL_CLOSURE"
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "closure_evidence_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "const": "SCHEDULED_CLOSURE"
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "closure_evidence_ref"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "RawTimestampKey": {
+      "type": "object",
+      "properties": {
+        "raw_timestamp": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "time_basis": {
+          "type": "string",
+          "enum": [
+            "UTC",
+            "BROKER_SERVER_WALL_TIME",
+            "PROVIDER_LOCAL_WALL_TIME",
+            "UNKNOWN"
+          ]
+        },
+        "timestamp_precision": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "normalized_bar_open_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "raw_timestamp",
+        "time_basis",
+        "timestamp_precision"
+      ],
+      "additionalProperties": false
+    },
+    "ClockProvenance": {
+      "type": "object",
+      "properties": {
+        "clock_source": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "clock_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "precision": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "uncertainty_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "clock_source",
+        "clock_id",
+        "precision"
+      ],
+      "additionalProperties": false
+    },
+    "RawIndicator": {
+      "type": "object",
+      "properties": {
+        "indicator_name": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "raw_value": {},
+        "source_field_path": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "indicator_name",
+        "raw_value"
+      ],
+      "additionalProperties": false
+    },
+    "SourceCapabilityProfile": {
+      "type": "object",
+      "properties": {
+        "profile_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "profile_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "profile_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "profile_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "applicability_scope": {
+          "$ref": "#/$defs/RegistryScope"
+        },
+        "supported_timeframes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Timeframe"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "finality_evidence_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PROVIDER_EXPLICIT_FINALITY",
+              "APPROVED_ADAPTER_RULE",
+              "UNPROVEN",
+              "CONFLICTED"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "receipt_clock_capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "revision_identity_capability": {
+          "type": "object",
+          "properties": {
+            "provider_revision_id_available": {
+              "type": "boolean"
+            },
+            "local_allocator_id": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "allocator_version": {
+              "$ref": "#/$defs/Identifier"
+            }
+          },
+          "required": [
+            "provider_revision_id_available"
+          ],
+          "additionalProperties": false
+        },
+        "synchronization_capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "evidence_grammar_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "approval_provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "profile_id",
+        "profile_version",
+        "profile_schema_version",
+        "profile_hash_recipe_version",
+        "source_feed_id",
+        "source_adapter_id",
+        "source_adapter_version",
+        "applicability_scope",
+        "supported_timeframes",
+        "finality_evidence_classes",
+        "receipt_clock_capabilities",
+        "revision_identity_capability",
+        "synchronization_capabilities",
+        "evidence_grammar_version",
+        "approval_provenance",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false
+    },
+    "SourceAdmissionAssessment": {
+      "type": "object",
+      "properties": {
+        "assessment_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "record_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "admission_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "observation_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservationEvidenceReference"
+          },
+          "minItems": 1
+        },
+        "source_revision_ref": {
+          "$ref": "#/$defs/SourceCandleRevisionReference"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_lineage_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_key": {
+          "$ref": "#/$defs/RawTimestampKey"
+        },
+        "calendar_artifact_ref": {
+          "$ref": "#/$defs/RegistryArtifactReference"
+        },
+        "instrument_specification_artifact_ref": {
+          "$ref": "#/$defs/RegistryArtifactReference"
+        },
+        "source_admission_policy_ref": {
+          "$ref": "#/$defs/PolicyArtifactReference"
+        },
+        "source_capability_profile_ref": {
+          "$ref": "#/$defs/SourceCapabilityProfileReference"
+        },
+        "availability_basis": {
+          "$ref": "#/$defs/AvailabilityBasis"
+        },
+        "availability_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "receipt_evidence_ref": {
+          "$ref": "#/$defs/ObservationEvidenceReference"
+        },
+        "market_bar_closure_outcome": {
+          "type": "string",
+          "enum": [
+            "CLOSED",
+            "NOT_CLOSED",
+            "UNKNOWN",
+            "CONFLICTED"
+          ]
+        },
+        "source_finality_class": {
+          "type": "string",
+          "enum": [
+            "PROVIDER_EXPLICIT_FINALITY",
+            "APPROVED_ADAPTER_RULE",
+            "UNPROVEN",
+            "CONFLICTED"
+          ]
+        },
+        "finality_outcome": {
+          "type": "string",
+          "enum": [
+            "FINALITY_ESTABLISHED",
+            "FINALITY_NOT_ESTABLISHED",
+            "FINALITY_UNKNOWN",
+            "FINALITY_CONFLICTED"
+          ]
+        },
+        "synchronization_assessment_ref": {
+          "$ref": "#/$defs/SynchronizationRecordReference"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "assessment_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "ADMITTED",
+            "REJECTED",
+            "PENDING",
+            "QUARANTINED"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "validator_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "availability_assumption_policy_ref": {
+          "$ref": "#/$defs/PolicyArtifactReference"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "record_schema_version",
+        "admission_hash_recipe_version",
+        "observation_refs",
+        "source_revision_ref",
+        "source_feed_id",
+        "source_lineage_id",
+        "instrument_id",
+        "timeframe",
+        "bar_key",
+        "calendar_artifact_ref",
+        "instrument_specification_artifact_ref",
+        "source_admission_policy_ref",
+        "source_capability_profile_ref",
+        "availability_basis",
+        "market_bar_closure_outcome",
+        "source_finality_class",
+        "finality_outcome",
+        "synchronization_assessment_ref",
+        "evaluation_cutoff",
+        "assessment_time",
+        "decision",
+        "reason_codes",
+        "validator_version",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "availability_time"
+                  ]
+                },
+                {
+                  "required": [
+                    "receipt_evidence_ref"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "OBSERVED_RECEIPT"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time",
+              "receipt_evidence_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "ADMITTED"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finality_outcome": {
+                "const": "FINALITY_ESTABLISHED"
+              },
+              "market_bar_closure_outcome": {
+                "const": "CLOSED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time",
+              "availability_assumption_policy_ref"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source_admission_policy_ref": {
+              "properties": {
+                "policy_family": {
+                  "const": "SOURCE_ADMISSION"
+                }
+              },
+              "required": [
+                "policy_family"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_assumption_policy_ref": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "availability_assumption_policy_ref"
+            ]
+          },
+          "then": {
+            "properties": {
+              "availability_assumption_policy_ref": {
+                "properties": {
+                  "policy_family": {
+                    "const": "AVAILABILITY_ASSUMPTION"
+                  }
+                },
+                "required": [
+                  "policy_family"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "availability_time"
+                  ]
+                },
+                {
+                  "required": [
+                    "receipt_evidence_ref"
+                  ]
+                },
+                {
+                  "required": [
+                    "availability_assumption_policy_ref"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "OBSERVED_RECEIPT"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "availability_assumption_policy_ref"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "receipt_evidence_ref"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_finality_class": {
+                "const": "UNPROVEN"
+              }
+            },
+            "required": [
+              "source_finality_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finality_outcome": {
+                "enum": [
+                  "FINALITY_NOT_ESTABLISHED",
+                  "FINALITY_UNKNOWN"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_finality_class": {
+                "const": "CONFLICTED"
+              }
+            },
+            "required": [
+              "source_finality_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finality_outcome": {
+                "const": "FINALITY_CONFLICTED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "finality_outcome": {
+                "const": "FINALITY_ESTABLISHED"
+              }
+            },
+            "required": [
+              "finality_outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_finality_class": {
+                "enum": [
+                  "PROVIDER_EXPLICIT_FINALITY",
+                  "APPROVED_ADAPTER_RULE"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "REJECTED",
+                  "PENDING",
+                  "QUARANTINED"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "ADMITTED"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "availability_basis": {
+                "enum": [
+                  "OBSERVED_RECEIPT",
+                  "SIMULATED_BAR_CLOSE"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SourceSynchronizationAssessment": {
+      "type": "object",
+      "properties": {
+        "assessment_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "record_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "synchronization_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_capability_profile_ref": {
+          "$ref": "#/$defs/SourceCapabilityProfileReference"
+        },
+        "source_adapter_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "provider_symbol": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "requested_range": {
+          "$ref": "#/$defs/RequestedRange"
+        },
+        "acquisition_attempt_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1
+        },
+        "calendar_artifact_ref": {
+          "$ref": "#/$defs/RegistryArtifactReference"
+        },
+        "source_revision_snapshot_ref": {
+          "$ref": "#/$defs/SourceRevisionIndexReference"
+        },
+        "returned_bounds": {
+          "type": "object",
+          "properties": {
+            "first_returned_bar_key": {
+              "$ref": "#/$defs/CanonicalUtcTimestamp"
+            },
+            "last_returned_bar_key": {
+              "$ref": "#/$defs/CanonicalUtcTimestamp"
+            }
+          },
+          "required": [
+            "first_returned_bar_key",
+            "last_returned_bar_key"
+          ],
+          "additionalProperties": false
+        },
+        "expected_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "returned_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequestedRange"
+          }
+        },
+        "readiness_outcome": {
+          "type": "string",
+          "enum": [
+            "READY_FOR_SCOPE",
+            "PARTIAL",
+            "NOT_READY",
+            "UNKNOWN",
+            "CONFLICTED"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "assessment_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "validator_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "record_schema_version",
+        "synchronization_hash_recipe_version",
+        "source_feed_id",
+        "source_capability_profile_ref",
+        "source_adapter_id",
+        "source_adapter_version",
+        "instrument_id",
+        "provider_symbol",
+        "timeframe",
+        "requested_range",
+        "acquisition_attempt_refs",
+        "calendar_artifact_ref",
+        "source_revision_snapshot_ref",
+        "expected_count",
+        "returned_count",
+        "missing_ranges",
+        "readiness_outcome",
+        "reason_codes",
+        "assessment_time",
+        "validator_version",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "returned_count": {
+                "minimum": 1
+              }
+            },
+            "required": [
+              "returned_count"
+            ]
+          },
+          "then": {
+            "required": [
+              "returned_bounds"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "returned_count": {
+                "const": 0
+              }
+            },
+            "required": [
+              "returned_count"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "returned_bounds"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "RequestedScope": {
+      "type": "object",
+      "properties": {
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "market_time_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "market_time_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "interval_convention": {
+          "const": "[start,end)"
+        }
+      },
+      "required": [
+        "source_feed_id",
+        "instrument_id",
+        "timeframe",
+        "market_time_start",
+        "market_time_end",
+        "interval_convention"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationContextRequest": {
+      "type": "object",
+      "properties": {
+        "context_request_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "context_request_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "context_request_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "dataset_manifest_ref": {
+          "$ref": "#/$defs/DatasetManifestReference"
+        },
+        "replay_manifest_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "replay_mode": {
+          "$ref": "#/$defs/ReplayMode"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "requested_scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequestedScope"
+          },
+          "minItems": 1
+        },
+        "specialist_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "consumer_profile_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "required_invariant_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "required_policy_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyArtifactReference"
+          }
+        },
+        "required_contract_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContractReference"
+          }
+        },
+        "source_event_bundle_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventBundleReference"
+          }
+        },
+        "requested_market_time_interval": {
+          "$ref": "#/$defs/RequestedRange"
+        },
+        "validation_run_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "resolver_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "context_request_id",
+        "context_request_schema_version",
+        "context_request_hash_recipe_version",
+        "dataset_lineage_id",
+        "dataset_manifest_ref",
+        "replay_mode",
+        "evaluation_cutoff",
+        "requested_scopes",
+        "specialist_id",
+        "consumer_profile_id",
+        "required_invariant_ids",
+        "required_policy_refs",
+        "required_contract_refs",
+        "source_event_bundle_refs",
+        "requested_market_time_interval",
+        "validation_run_id",
+        "resolver_version",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "replay_mode": {
+                "const": "CORRECTED_DATASET"
+              }
+            },
+            "required": [
+              "replay_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "replay_manifest_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "ComponentResolution": {
+      "type": "object",
+      "properties": {
+        "component_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "RESOLVED",
+            "NOT_FOUND",
+            "AMBIGUOUS",
+            "SCOPE_MISMATCH",
+            "OUT_OF_EFFECTIVE_RANGE",
+            "HASH_MISMATCH",
+            "UNSUPPORTED_SCHEMA",
+            "UNSUPPORTED_HASH_RECIPE",
+            "LINEAGE_MISMATCH",
+            "CUTOFF_VIOLATION",
+            "INCOMPLETE_SCOPE",
+            "BLOCKED_DEPENDENCY",
+            "IMMUTABLE_KEY_CONFLICT"
+          ]
+        },
+        "resolved_ref": {
+          "$ref": "#/$defs/ContextComponentReference"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "component_id",
+        "status",
+        "reason_codes"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "RESOLVED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "resolved_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "ValidationContext": {
+      "type": "object",
+      "properties": {
+        "context_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "context_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "context_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "context_request_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "resolver_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "dataset_manifest_ref": {
+          "$ref": "#/$defs/DatasetManifestReference"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "lineage_mode": {
+          "type": "string",
+          "enum": [
+            "AS_KNOWN_AT_TIME",
+            "CORRECTED_DATASET"
+          ]
+        },
+        "replay_mode": {
+          "$ref": "#/$defs/ReplayMode"
+        },
+        "replay_manifest_ref": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "requested_scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequestedScope"
+          },
+          "minItems": 1
+        },
+        "resolved_registry_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RegistryArtifactReference"
+          }
+        },
+        "resolved_policy_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PolicyArtifactReference"
+          }
+        },
+        "source_revision_index_ref": {
+          "$ref": "#/$defs/SourceRevisionIndexReference"
+        },
+        "coverage_ledger_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CoverageLedgerReference"
+          }
+        },
+        "source_admission_evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AdmissionAssessmentReference"
+          }
+        },
+        "source_synchronization_evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SynchronizationAssessmentReference"
+          }
+        },
+        "rp06_evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RP06EventReference"
+          }
+        },
+        "specialist_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "consumer_profile_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "required_invariant_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "component_resolutions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentResolution"
+          }
+        },
+        "context_status": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_CONTEXT_READY",
+            "VALIDATION_CONTEXT_INCOMPLETE",
+            "VALIDATION_CONTEXT_BLOCKED",
+            "VALIDATION_CONTEXT_INVALID"
+          ]
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "context_id",
+        "context_schema_version",
+        "context_hash_recipe_version",
+        "context_request_id",
+        "resolver_version",
+        "dataset_manifest_ref",
+        "dataset_lineage_id",
+        "lineage_mode",
+        "replay_mode",
+        "evaluation_cutoff",
+        "requested_scopes",
+        "resolved_registry_artifact_refs",
+        "resolved_policy_refs",
+        "source_revision_index_ref",
+        "coverage_ledger_refs",
+        "source_admission_evidence_refs",
+        "source_synchronization_evidence_refs",
+        "rp06_evidence_refs",
+        "specialist_id",
+        "consumer_profile_id",
+        "required_invariant_ids",
+        "component_resolutions",
+        "context_status",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "replay_mode": {
+                "const": "CORRECTED_DATASET"
+              }
+            },
+            "required": [
+              "replay_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "replay_manifest_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "context_status": {
+                "const": "VALIDATION_CONTEXT_READY"
+              }
+            },
+            "required": [
+              "context_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "component_resolutions": {
+                "minItems": 1,
+                "items": {
+                  "properties": {
+                    "status": {
+                      "const": "RESOLVED"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CalendarRegistryArtifact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RegistryArtifactBase"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "artifact_type": {
+              "const": "CALENDAR"
+            },
+            "artifact_body": {
+              "$ref": "#/$defs/CalendarArtifactBody"
+            }
+          },
+          "required": [
+            "artifact_type",
+            "artifact_body"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "InstrumentSpecificationRegistryArtifact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RegistryArtifactBase"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "artifact_type": {
+              "const": "INSTRUMENT_SPECIFICATION"
+            },
+            "artifact_body": {
+              "$ref": "#/$defs/InstrumentSpecificationBody"
+            }
+          },
+          "required": [
+            "artifact_type",
+            "artifact_body"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "PolicyRegistryArtifact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RegistryArtifactBase"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "artifact_type": {
+              "const": "POLICY"
+            },
+            "artifact_body": {
+              "$ref": "#/$defs/PolicyBody"
+            }
+          },
+          "required": [
+            "artifact_type",
+            "artifact_body"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "DatasetManifest": {
+      "type": "object",
+      "properties": {
+        "manifest_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "manifest_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "manifest_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "manifest_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "lineage_mode": {
+          "$ref": "#/$defs/ReplayMode"
+        },
+        "parent_manifest_ref": {
+          "$ref": "#/$defs/DatasetManifestReference"
+        },
+        "parent_dataset_lineage_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "coverage_scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CoverageScope"
+          },
+          "minItems": 1
+        },
+        "evaluation_cutoff": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "availability_basis_policy_ref": {
+          "$ref": "#/$defs/PolicyArtifactReference"
+        },
+        "calendar_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CalendarArtifactReference"
+          },
+          "minItems": 1
+        },
+        "instrument_specification_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InstrumentSpecificationArtifactReference"
+          },
+          "minItems": 1
+        },
+        "source_revision_selection_policy_ref": {
+          "$ref": "#/$defs/PolicyArtifactReference"
+        },
+        "source_revision_index_ref": {
+          "$ref": "#/$defs/SourceRevisionIndexReference"
+        },
+        "coverage_ledger_ref": {
+          "$ref": "#/$defs/CoverageLedgerReference"
+        },
+        "synchronization_evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SynchronizationAssessmentReference"
+          },
+          "minItems": 1
+        },
+        "correction_set_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "manifest_id",
+        "manifest_version",
+        "manifest_schema_version",
+        "manifest_hash_recipe_version",
+        "dataset_lineage_id",
+        "lineage_mode",
+        "source_feed_id",
+        "source_adapter_id",
+        "source_adapter_version",
+        "coverage_scopes",
+        "evaluation_cutoff",
+        "availability_basis_policy_ref",
+        "calendar_artifact_refs",
+        "instrument_specification_artifact_refs",
+        "source_revision_selection_policy_ref",
+        "source_revision_index_ref",
+        "coverage_ledger_ref",
+        "synchronization_evidence_refs",
+        "correction_set_refs",
+        "provenance",
+        "recorded_at",
+        "content_hash"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "lineage_mode": {
+                "const": "CORRECTED_DATASET"
+              }
+            },
+            "required": [
+              "lineage_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "parent_manifest_ref",
+              "parent_dataset_lineage_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lineage_mode": {
+                "const": "AS_KNOWN_AT_TIME"
+              }
+            },
+            "required": [
+              "lineage_mode"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "correction_set_refs"
+              ],
+              "properties": {
+                "correction_set_refs": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lineage_mode": {
+                "const": "CORRECTED_DATASET"
+              }
+            },
+            "required": [
+              "lineage_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "correction_set_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "availability_basis_policy_ref": {
+              "properties": {
+                "policy_family": {
+                  "const": "AVAILABILITY_ASSUMPTION"
+                }
+              },
+              "required": [
+                "policy_family"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "source_revision_selection_policy_ref": {
+              "properties": {
+                "policy_family": {
+                  "const": "SOURCE_REVISION_SELECTION"
+                }
+              },
+              "required": [
+                "policy_family"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "SourceRevisionIndex": {
+      "type": "object",
+      "properties": {
+        "index_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "index_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "index_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "index_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "dataset_lineage_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RevisionIndexEntry"
+          }
+        },
+        "revision_entry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "index_id",
+        "index_version",
+        "index_schema_version",
+        "index_hash_recipe_version",
+        "dataset_lineage_id",
+        "source_feed_id",
+        "entries",
+        "revision_entry_count",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false
+    },
+    "CoverageLedger": {
+      "type": "object",
+      "properties": {
+        "ledger_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "ledger_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "ledger_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "ledger_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "coverage_scope": {
+          "$ref": "#/$defs/CoverageScopeIdentity"
+        },
+        "expected_slot_generator_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "expected_slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExpectedSlot"
+          }
+        },
+        "non_trading_intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NonTradingInterval"
+          }
+        },
+        "accounting_status": {
+          "type": "string",
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "BLOCKED"
+          ]
+        },
+        "source_data_status": {
+          "type": "string",
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "BLOCKED"
+          ]
+        },
+        "coverage_counts": {
+          "$ref": "#/$defs/CoverageCounts"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "ledger_id",
+        "ledger_version",
+        "ledger_schema_version",
+        "ledger_hash_recipe_version",
+        "coverage_scope",
+        "expected_slot_generator_version",
+        "expected_slots",
+        "non_trading_intervals",
+        "accounting_status",
+        "source_data_status",
+        "coverage_counts",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false
+    },
+    "SourceRevisionIndexEntryConditional": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "availability_time"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "enum": [
+                  "OBSERVED_RECEIPT",
+                  "SIMULATED_BAR_CLOSE"
+                ]
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "selection_disposition": {
+                "const": "SELECTED"
+              }
+            },
+            "required": [
+              "selection_disposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "source_admission_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "ExpectedSlotConditional": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "const": "ADMITTED_REVISION"
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "candle_revision_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "MISSING",
+                  "UNAVAILABLE",
+                  "QUARANTINED",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "candle_revision_id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "SourceAdmissionAvailabilityConditional": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "availability_time"
+                  ]
+                },
+                {
+                  "required": [
+                    "receipt_evidence_ref"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "OBSERVED_RECEIPT"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time",
+              "receipt_evidence_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "availability_basis": {
+                "const": "SIMULATED_BAR_CLOSE"
+              }
+            },
+            "required": [
+              "availability_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "availability_time"
+            ]
+          }
+        }
+      ]
+    },
+    "SourceAdmissionDecisionConditional": {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "ADMITTED"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "finality_outcome": {
+            "const": "FINALITY_ESTABLISHED"
+          },
+          "market_bar_closure_outcome": {
+            "const": "CLOSED"
+          }
+        }
+      }
+    },
+    "CalendarArtifactReference": {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "const": "CALENDAR"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "artifact_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "artifact_id",
+        "artifact_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "InstrumentSpecificationArtifactReference": {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "const": "INSTRUMENT_SPECIFICATION"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "artifact_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "artifact_id",
+        "artifact_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "EventBundleReference": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "bundle_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "bundle_id",
+        "bundle_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceObservation": {
+      "type": "object",
+      "properties": {
+        "observation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "record_schema_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "observation_hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_endpoint_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_adapter_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_capability_profile_ref": {
+          "$ref": "#/$defs/SourceCapabilityProfileReference"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "provider_symbol": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "bar_key": {
+          "$ref": "#/$defs/RawTimestampKey"
+        },
+        "raw_payload_ref": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "raw_payload_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "acquisition_attempt_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "correlation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "acquisition_started_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "acquisition_completed_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "observed_receipt_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "clock_provenance": {
+          "$ref": "#/$defs/ClockProvenance"
+        },
+        "provider_publication_time": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "response_status": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "transport_status": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_error_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "raw_finality_indicators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawIndicator"
+          }
+        },
+        "raw_readiness_indicators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawIndicator"
+          }
+        },
+        "provider_revision_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        }
+      },
+      "required": [
+        "observation_id",
+        "record_schema_version",
+        "observation_hash_recipe_version",
+        "source_feed_id",
+        "source_endpoint_id",
+        "source_adapter_id",
+        "source_adapter_version",
+        "source_capability_profile_ref",
+        "instrument_id",
+        "provider_symbol",
+        "timeframe",
+        "bar_key",
+        "raw_payload_ref",
+        "raw_payload_hash",
+        "acquisition_attempt_id",
+        "correlation_id",
+        "acquisition_started_at",
+        "acquisition_completed_at",
+        "clock_provenance",
+        "response_status",
+        "transport_status",
+        "source_error_codes",
+        "raw_finality_indicators",
+        "raw_readiness_indicators",
+        "content_hash",
+        "recorded_at"
+      ],
+      "additionalProperties": false
+    },
+    "CoverageScopeIdentity": {
+      "type": "object",
+      "properties": {
+        "source_feed_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrument_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "timeframe": {
+          "$ref": "#/$defs/Timeframe"
+        },
+        "market_time_start": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "market_time_end": {
+          "$ref": "#/$defs/CanonicalUtcTimestamp"
+        },
+        "interval_convention": {
+          "const": "[start,end)"
+        },
+        "calendar_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CalendarArtifactReference"
+          },
+          "minItems": 1
+        },
+        "instrument_specification_artifact_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InstrumentSpecificationArtifactReference"
+          },
+          "minItems": 1
+        },
+        "expected_slot_generator_version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "coverage_counts": {
+          "$ref": "#/$defs/CoverageCounts"
+        }
+      },
+      "required": [
+        "source_feed_id",
+        "instrument_id",
+        "timeframe",
+        "market_time_start",
+        "market_time_end",
+        "interval_convention",
+        "calendar_artifact_refs",
+        "instrument_specification_artifact_refs",
+        "expected_slot_generator_version",
+        "coverage_counts"
+      ],
+      "additionalProperties": false
+    },
+    "ObservationEvidenceReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_OBSERVATION"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "AdmissionAssessmentReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_ADMISSION_ASSESSMENT"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SynchronizationAssessmentReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_SYNCHRONIZATION_ASSESSMENT"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceCandleRevisionReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_CANDLE_REVISION"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "RP06EventReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "LIFECYCLE_TRANSITION",
+            "FRESHNESS_ASSESSMENT",
+            "CONSUMER_ELIGIBILITY_DECISION",
+            "DEPENDENCY_EDGE_RECORDED",
+            "INVALIDATION_RECORDED",
+            "REEVALUATION_RECORDED",
+            "REPLAY_MANIFEST"
+          ]
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "DomainEventReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "SOURCE_CANDLE_REVISION",
+            "SOURCE_CORRECTION",
+            "SWING_CONFIRMATION",
+            "STRUCTURAL_BREAK",
+            "STRUCTURAL_TRANSITION_SNAPSHOT",
+            "BOS_ROLE",
+            "MSS_CANDIDATE",
+            "MSS_ROLE_ACCEPTED",
+            "CONSUMPTION_RECORDED",
+            "LIFECYCLE_TRANSITION",
+            "FRESHNESS_ASSESSMENT",
+            "CONSUMER_ELIGIBILITY_DECISION",
+            "DEPENDENCY_EDGE_RECORDED",
+            "INVALIDATION_RECORDED",
+            "REEVALUATION_RECORDED",
+            "REPLAY_MANIFEST"
+          ]
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "ModelQualificationReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "MODEL_QUALIFICATION"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "hash_recipe_version": {
+          "const": "1.0.0"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id",
+        "hash_recipe_version",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "ContextComponentReference": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RegistryArtifactReference"
+        },
+        {
+          "$ref": "#/$defs/PolicyArtifactReference"
+        },
+        {
+          "$ref": "#/$defs/DatasetManifestReference"
+        },
+        {
+          "$ref": "#/$defs/SourceRevisionIndexReference"
+        },
+        {
+          "$ref": "#/$defs/CoverageLedgerReference"
+        },
+        {
+          "$ref": "#/$defs/SourceCapabilityProfileReference"
+        },
+        {
+          "$ref": "#/$defs/SourceEvidenceReference"
+        },
+        {
+          "$ref": "#/$defs/DomainEventReference"
+        },
+        {
+          "$ref": "#/$defs/ContractReference"
+        }
+      ]
+    },
+    "SynchronizationRecordReference": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_SYNCHRONIZATION_ASSESSMENT"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "record_type",
+        "record_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

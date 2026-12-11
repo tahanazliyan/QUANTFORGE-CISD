@@ -1,0 +1,163 @@
+{
+  "fixture_id": "QF-RP07-5B3B-HASH-DOMAIN-KAT-001",
+  "fixture_version": "1.0.0",
+  "canonicalization": "RFC8785_JCS",
+  "digest": "SHA-256",
+  "note": "Domain-separation KATs for the common projection envelope. Record-family field projection tests are maintained in test_evidence_hash_contract.py.",
+  "vectors": [
+    {
+      "record_type": "REGISTRY_ARTIFACT",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "REGISTRY_ARTIFACT",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"REGISTRY_ARTIFACT\"}",
+      "sha256": "fb9a11eb9b9bf13e325462da14f9a8d8e415be920efc0b6630a614f4e3ceb835"
+    },
+    {
+      "record_type": "DATASET_MANIFEST",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "DATASET_MANIFEST",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"DATASET_MANIFEST\"}",
+      "sha256": "e5c3677d9a8a6001bfd187c38ae7a9ca7389ea7b0f77f1ac446cafbdaf41da5e"
+    },
+    {
+      "record_type": "SOURCE_REVISION_INDEX",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "SOURCE_REVISION_INDEX",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_REVISION_INDEX\"}",
+      "sha256": "f77a46e344d40011247d7fba5752053f3f658e39c25fb3b9f8c5b91a6309a035"
+    },
+    {
+      "record_type": "COVERAGE_LEDGER",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "COVERAGE_LEDGER",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"COVERAGE_LEDGER\"}",
+      "sha256": "b739a7552306a5e16d272975d28b4e2cd03fc8f1536b9b442b7f119118f080d8"
+    },
+    {
+      "record_type": "SOURCE_OBSERVATION",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "SOURCE_OBSERVATION",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_OBSERVATION\"}",
+      "sha256": "9597851c28e6062aad423e657ac5790e0eb64fe117ad2d30d5df83db9cf92cb6"
+    },
+    {
+      "record_type": "SOURCE_CAPABILITY_PROFILE",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "SOURCE_CAPABILITY_PROFILE",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_CAPABILITY_PROFILE\"}",
+      "sha256": "446d31571f59954c9c9517adcf0da09e24026da33f7c635fbb3320047d1642be"
+    },
+    {
+      "record_type": "SOURCE_ADMISSION_ASSESSMENT",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "SOURCE_ADMISSION_ASSESSMENT",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_ADMISSION_ASSESSMENT\"}",
+      "sha256": "07d2d3f4f059b199833b4dbac87906b15624b0cb068ad89656a9612f111adf9e"
+    },
+    {
+      "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "SOURCE_SYNCHRONIZATION_ASSESSMENT",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"SOURCE_SYNCHRONIZATION_ASSESSMENT\"}",
+      "sha256": "52929241f5cad9dfa82d36c337f008b2535d824e8100285bcd4b07d6c732df16"
+    },
+    {
+      "record_type": "VALIDATION_CONTEXT_REQUEST",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "VALIDATION_CONTEXT_REQUEST",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"VALIDATION_CONTEXT_REQUEST\"}",
+      "sha256": "078c42a0c5686b5acb69073e006be06f38f7dfb5bcd35ab0cace12a9ce17f060"
+    },
+    {
+      "record_type": "VALIDATION_CONTEXT",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "VALIDATION_CONTEXT",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"VALIDATION_CONTEXT\"}",
+      "sha256": "0399e8da5c369282b7bbfae829a8d62b3cbb944d593eee90d7709e73a72f7c80"
+    },
+    {
+      "record_type": "MODEL_QUALIFICATION",
+      "hash_recipe_version": "1.0.0",
+      "projection": {
+        "hash_recipe_version": "1.0.0",
+        "record_type": "MODEL_QUALIFICATION",
+        "record": {
+          "alpha": "A",
+          "omega": "Z"
+        }
+      },
+      "canonical_utf8": "{\"hash_recipe_version\":\"1.0.0\",\"record\":{\"alpha\":\"A\",\"omega\":\"Z\"},\"record_type\":\"MODEL_QUALIFICATION\"}",
+      "sha256": "d8be3fc645cf2d0dd27dfd867efd0406cc8eb9b57926db32450266a3a2e62b18"
+    }
+  ]
+}
