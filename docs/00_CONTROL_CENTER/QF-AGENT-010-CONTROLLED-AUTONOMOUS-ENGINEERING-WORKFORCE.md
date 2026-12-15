@@ -1,8 +1,8 @@
 # QF-AGENT-010 — Controlled Autonomous Engineering Workforce
 
 - Document ID: QF-AGENT-010
-- Version: 0.1.0
-- Status: **OWNER-DECIDED DIRECTION / DESIGN REQUIRED / NOT IMPLEMENTED / NOT OPERATIONALLY ACTIVE**
+- Version: 0.2.0
+- Status: **OWNER-DECIDED TARGET DIRECTION / MANUAL MVP TECHNICALLY REVIEWED / INSTALLATION PENDING OWNER DECISION / NOT INSTALLED / NOT OPERATIONALLY ACTIVE**
 - Decision date: 2026-12-15
 - Project Owner: Taha
 - Technical authority and independent reviewer: Alice
@@ -163,15 +163,15 @@ The following work is required before operational activation:
 
 | Gate | Requirement | Current status |
 |---|---|---|
-| WF-001 | Re-open the local checkout and inventory the actual OpenCode binary, version, config, agents, commands, Skills, MCP servers and current session/model route | **NOT EXECUTED after restart** |
-| WF-002 | Verify current official OpenCode config/agent/permission/command semantics against the installed version | **DESIGN STARTED / runtime verification pending** |
-| WF-003 | Prepare exact `opencode.jsonc`, orchestrator/specialist agent definitions and `/qf-deliver` command | **NOT IMPLEMENTED** |
-| WF-004 | Run positive and negative permission tests; prove read-only, edit, shell, external-path, subagent and Git write boundaries | **NOT EXECUTED** |
-| WF-005 | Implement and validate narrow Windows application automation; prove it cannot become arbitrary host command execution | **NOT IMPLEMENTED** |
-| WF-006 | Validate public web research behavior, source traceability and data minimization | **NOT EXECUTED** |
-| WF-007 | Keep MT5 and Workbench adapters disabled until their separate QF-INT-001 gates and Missions pass | **GATED / NOT IMPLEMENTED** |
-| WF-008 | Produce reproducible evidence reports with exact commit, tools, environment, commands, exit codes, logs, hashes and limitations | **NOT IMPLEMENTED as one workforce workflow** |
-| WF-009 | Alice's adversarial review and Taha's acceptance of the detailed implementation package | **PENDING** |
+| WF-001 | Re-open the local checkout and inventory the actual OpenCode binary, version, config, agents, commands, Skills, MCP servers and current session/model route | NOT EXECUTED after latest restart; local binary/config inventory remains open |
+| WF-002 | Verify current official OpenCode config/agent/permission/command semantics against the installed version | Official documentation verified 2026-12-15; installed-version runtime behavior UNVERIFIED |
+| WF-003 | Prepare exact `opencode.jsonc`, orchestrator/specialist agent definitions and `/qf-deliver` command | Two-file manual MVP draft complete; NOT INSTALLED |
+| WF-004 | Run positive and negative permission tests; prove read-only, edit, shell, external-path, subagent and Git write boundaries | NOT EXECUTED |
+| WF-005 | Implement and validate narrow Windows application automation; prove it cannot become arbitrary host command execution | DEFERRED / NOT IMPLEMENTED |
+| WF-006 | Validate public web research behavior, source traceability and data minimization | DEFERRED / NOT EXECUTED |
+| WF-007 | Keep MT5 and Workbench adapters disabled until their separate QF-INT-001 gates and Missions pass | GATED / NOT IMPLEMENTED |
+| WF-008 | Produce reproducible evidence reports with exact commit, tools, environment, commands, exit codes, logs, hashes and limitations | NOT IMPLEMENTED as one workforce workflow |
+| WF-009 | Alice's adversarial review and Taha's acceptance of the detailed implementation package | Alice technical review complete for manual MVP design; Owner installation decision pending |
 
 The exact file allowlist for implementing QF-AGENT-010 must be proposed after the local configuration inventory. Existing untracked local configuration and agent files must be preserved; no replacement or deletion is authorized by this decision.
 
@@ -203,8 +203,64 @@ Documentation checked on 2026-12-15; re-check against the installed release befo
 - Configuration: https://opencode.ai/docs/config/
 - Releases: https://github.com/anomalyco/opencode/releases
 
-## 14. Version history
+
+## 14. Interim two-file manual MVP — 2026-12-15
+
+### Practical objective and operating model
+
+The Owner-decided QF-AGENT-010 target remains a controlled OpenCode engineering workforce driven by one bounded objective through `/qf-deliver <objective>`. The first practical increment is deliberately smaller: **human-mediated orchestration using exactly two proposed global files**. It does not activate automatic child-agent delegation.
+
+1. **Global Agent:** `~/.config/opencode/agents/qf-orchestrator.md`
+   - `mode: primary`.
+   - Default-deny permission profile; only repository `read` and `glob` are explicitly allowed.
+   - Sensitive-file read denials and explicit `subagent:*` denial.
+   - Mission admission, canonical authorization verification, and one copyable handoff prompt per stage.
+   - No edit, shell/execute, web, Git, MCP, plugins, Skills, external-directory or host-operation authority.
+2. **Global Command:** `~/.config/opencode/commands/qf-deliver.md`
+   - `agent: qf-orchestrator`, `subagent: false`.
+   - Prompt-only invocation with `$ARGUMENTS`; no shell execution block.
+   - Invocation does not grant Mission authority, approve work or expand scope.
+
+The Operator manually selects and runs the existing primary `qf-planner`, `qf-implementer` and `qf-reviewer` agents as separate steps, then returns their complete outputs. The orchestrator cannot claim to have launched a child agent and cannot approve its own output. Existing project agent definitions are reused, not duplicated.
+
+### Alice technical review and evidence status
+
+- **VERIFIED — documented interface:** Official OpenCode documentation checked on 2026-12-15 documents the global Agent directory `~/.config/opencode/agents/`, global Command directory `~/.config/opencode/commands/`, primary Agent mode and Command frontmatter `subagent: false`.
+- **VERIFIED — design compatibility:** Human-mediated operation does not require child-agent delegation; the project-level `subagent:*` hard-deny can remain unchanged.
+- **UNVERIFIED — local runtime:** Current installed OpenCode version, actual Windows global config path, discovery, effective merged permissions and command behavior have not been verified after restart. The Planner could not inspect the external global config directory because the project policy denied external-directory access.
+- **NOT EXECUTED:** No global files were installed or created; no runtime probe, positive/negative acceptance test or local configuration change occurred in the Planner session.
+- **Alice disposition:** No documentation-level incompatibility was found in the proposed two-file manual workflow. The package is ready for an explicit Owner installation decision; runtime acceptance remains open.
+
+Exact proposed file contents and the installation checklist are preserved in the [2026-12-15 Planner Session archive](SESSION_ARCHIVE/2026-12-15/session-ce1756cf-40cb-401e-9408-4571ac749124.md).
+
+### Preserved controls and deferred capabilities
+
+- Do not modify project `opencode.jsonc` or the existing `.opencode/agents/qf-planner.md`, `qf-implementer.md` or `qf-reviewer.md` definitions for this MVP.
+- Preserve the four recorded M04 configuration SHA-256 reference values:
+  - `opencode.jsonc`: `FDB72FA4D234E47757B4DC7DD3BB5DDA0574BFCF1E4039DAB7F28DB7EADEB74`
+  - `qf-planner.md`: `2F5BBA2DDAEE4C99FBAD1BCC43931C0F7473A384738D670321D417283975EA63`
+  - `qf-implementer.md`: `D2947416D47E083228DD7F136AE92C2DC1DB0C96445A03BB9C7B090F0AADB2D1`
+  - `qf-reviewer.md`: `B8AECBB0ED72D0A7463F85E44FBFCFC19022DFF370754826F90BFB4D2015B4B9`
+  These values are recorded references; verify the current local files before installation rather than assuming they still match.
+- QF-AGENT-009 remains active for WB1-M04 only: Mission v0.1.0, 22 ACs and the immutable 26-path allowlist (20 CREATE + 6 MODIFY). Do not produce an M04 implementation handoff until Alice's outstanding plan-review findings are resolved and a fresh exact-HEAD pre-implementation baseline passes.
+- Automatic subagent delegation, Researcher, Test Runner, Windows Operator, web research, MCP/plugins, host automation, Git writes, Workbench/MT5 integration and trading capabilities are deferred.
+- MT5 remains READ_ONLY; Demo remains NOT AUTHORIZED; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED. QF-GOV-002 and Owner control of `main` remain unchanged.
+
+### Acceptance gates before operational use
+
+1. Verify the current OpenCode binary/version and actual Windows home/global config directory.
+2. Verify the four frozen M04 hashes against the recorded values above.
+3. After the Project Owner's explicit installation instruction, create only the two proposed global files outside the repository.
+4. Verify discovery, effective `read`/`glob`-only permissions, sensitive-file denials, explicit subagent denial and `/qf-deliver` behavior.
+5. Run negative intake (empty/unauthorized Mission must stop) and a bounded read-only Mission intake; verify only the next manual handoff prompt is returned.
+6. Verify WB1-M04 cannot advance to implementation without Alice's plan-review clearance and a fresh exact-HEAD pre-implementation baseline.
+7. Record actual file hashes, runtime output, test outcomes, exit codes and final repository status.
+
+Until these checks are evidenced, the MVP remains **PREPARED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE**.
+
+## 15. Version history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-15 | Record Taha's approved direction for a controlled OpenCode engineering workforce, one-goal `/qf-deliver` orchestration, specialist agents, public research, bounded implementation/testing/Windows operations and evidence-led delivery. Detailed config, security tests and activation remain gated. |
+| 0.2.0 | 2026-12-15 | Add the Alice-reviewed interim two-file human-mediated MVP, its uninstalled status, Owner installation gate and runtime acceptance checklist. No project configuration or existing M04 agent definition is changed. |

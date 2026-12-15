@@ -1,13 +1,13 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و اجرای مهندسی OpenCode
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.8
+- Version: 1.4.9
 - Status: APPROVED BASELINE / WORKBENCH + OPENCODE ENGINEERING DELIVERY
 - Decision date: 2026-11-24
 - Last updated: 2026-12-15
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
-- AI engineering execution interface: OpenCode project-local QF agents (hosted inference; no authority of their own)
+- AI engineering execution interface: QF-AGENT-009 project-local OpenCode agents for WB1-M04; QF-AGENT-010 interim global manual orchestrator/command prepared but not installed (no agent has authority of its own)
 - Arena Workspace: historical / optional external artifact source; not the active Workbench engineering executor
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Scope: company operating model, AI workforce, local automation and evidence delivery
@@ -270,6 +270,17 @@ This factual checkpoint supersedes the 2026-11-29 implementation snapshot above 
 - The seven capability-domain feature sets, Arena ZIP importer, quarantine intake and Workbench package workflow remain **NOT IMPLEMENTED**.
 - PySide6 distribution/license review remains **OPEN**. MT5 remains READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
+
+## 8.2 QF-AGENT-010 manual MVP checkpoint — 2026-12-15
+
+- QF-AGENT-010 remains the Owner-decided target direction for a controlled one-goal OpenCode engineering workforce.
+- The practical first increment is a **two-file global manual MVP**: `qf-orchestrator.md` (primary, read/glob only, subagent denied) and `qf-deliver.md` (prompt-only, `agent: qf-orchestrator`, `subagent: false`, `$ARGUMENTS`). The Operator manually runs the existing primary QF agents and returns their outputs; no child-agent delegation is claimed.
+- Alice checked the proposal against official OpenCode documentation on 2026-12-15. The global directories and `subagent: false` command field are documented; the existing project hard-deny of `subagent:*` can remain untouched.
+- Exact proposed contents are preserved in Session archive `docs/00_CONTROL_CENTER/SESSION_ARCHIVE/2026-12-15/session-ce1756cf-40cb-401e-9408-4571ac749124.md`. The two global files are **NOT INSTALLED**. Current local OpenCode version/config path, discovery, effective permissions and runtime acceptance tests are **UNVERIFIED / NOT EXECUTED**.
+- This MVP must not modify project `opencode.jsonc`, the existing three M04 agent definitions or any of the four recorded M04 configuration hashes. Verify the hashes before installation.
+- QF-AGENT-009 remains active for WB1-M04 only, with the exact 22 ACs and immutable 26-path allowlist. Alice's M04 plan-review conditions and a fresh exact-HEAD Workbench baseline remain separate implementation gates.
+- Automatic delegation, public Researcher, Test Runner, Windows Operator, web, MCP/plugins, host automation, Git writes and MT5/Workbench integrations are deferred. No change to QF-GOV-002, Workbench's no-AI-runtime-dependency rule or trading authority.
+
 ## 9. Historical immediate next action — 2026-11-29 (superseded by current Workbench checkpoint)
 
 The paragraph below records the 2026-11-29 continuation proposal only. It is retained as historical context and is not the current next action. Current M04 execution method is governed by QF-WB1-M04-EXEC-ADD-001 v1.0.0 and Current Session Handoff §91. Arena Revision 007 is not a prerequisite. Fresh local environment and test baseline must pass before any implementation begins.
@@ -331,3 +342,4 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.4.6 | 2026-12-08 | Record Taha's explicit acceptance of WB1-M04 Mission Brief v0.1.0 and the then-authorized Arena ZIP-only handoff route. |
 | 1.4.7 | 2026-12-10 | Supersede Arena as the active Workbench engineering executor with bounded local OpenCode delivery for WB1-M04; preserve the approved Mission scope, Alice review, QF-GOV-002 and owner-controlled main release. |
 | 1.4.8 | 2026-12-15 | Record QF-AGENT-010 as the Owner-decided direction for a controlled one-goal OpenCode engineering workforce, without operational activation; reference the separately recorded direct GUI-thread diagnostics execution direction and preserve QF-AGENT-009, Mission gates and QF-GOV-002. |
+| 1.4.9 | 2026-12-15 | Record the Alice-reviewed two-file human-mediated QF-AGENT-010 MVP as prepared but not installed; preserve QF-AGENT-009, exact M04 allowlist/hashes, QF-GOV-002 and all product/trading boundaries. |

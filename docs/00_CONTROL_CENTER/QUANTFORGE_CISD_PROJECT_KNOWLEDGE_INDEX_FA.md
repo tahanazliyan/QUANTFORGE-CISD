@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.20.0
+- Version: 4.21.0
 - Status: ACTIVE
-- Updated: 2026-12-10
+- Updated: 2026-12-15
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -57,6 +57,7 @@
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
 | مدل عملیاتی شرکت، Workbench و OpenCode Engineering | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال نقش‌ها، اختیارات، Workbench، اجرای OpenCode و ورودی‌های اختیاری/غیرقابل‌اعتماد Arena |
+| نیروی مهندسی کنترل‌شده و فرمان `/qf-deliver` | `docs/00_CONTROL_CENTER/QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md` | مرجع هدف workforce و MVP دستی دو فایلی؛ نصب/فعال‌سازی و آزمون runtime باید جداگانه اثبات شود و QF-AGENT-009 را تغییر نمی‌دهد |
 | فهرست شناسه‌های تصمیم شرکت و عملیات محلی | `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | ایندکس شناسه‌های پایدار تصمیم؛ متن و rationale در سند canonical مدل عملیاتی |
 | چشم‌انداز تاریخی سازمانی QUANTFORGE | `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 | پژوهش تاریخی/غیر-normative؛ در تعارض با مدل عملیاتی جدید، سند مصوب جدیدتر مرجع فعال است |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
@@ -731,3 +732,16 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Four inspected Python interpreters lacked PySide6. Dedicated Workbench Python 3.14.7 / PySide6 6.12.0 environment and fresh full test baseline remain BLOCKED / NOT EXECUTED. M04 implementation has not started.
 - Before first source edit: fast-forward local checkout to live HEAD; verify clean tracked state and exact 26-path baseline; establish dedicated venv; pass pip check and fresh Workbench tests; re-inspect OpenCode effective policy.
 - Stage 1 remains IN PROGRESS. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+ 
+## 35. QF-AGENT-010 practical manual MVP and 2026-12-15 continuity
+
+- Canonical target: QF-AGENT-010 v0.2.0; a controlled one-goal OpenCode engineering workforce remains the Owner-decided direction.
+- Interim MVP: two proposed global files (`qf-orchestrator.md` and `qf-deliver.md`) using human-mediated handoffs. Exact content is preserved in Session archive `session-ce1756cf-40cb-401e-9408-4571ac749124.md`, lines 4385–4627.
+- Alice found no documentation-level incompatibility: official OpenCode docs support the global Agent/Command directories and Command `subagent: false`. Automated child delegation remains denied; no project `subagent:*` policy is relaxed.
+- Installation, current local OpenCode version/config path, effective permissions, positive/negative probes and operational acceptance are **NOT EXECUTED / UNVERIFIED**. Do not call the MVP installed or active.
+- QF-AGENT-009 and WB1-M04 remain separate and unchanged: Mission v0.1.0, 22 ACs, 26-path allowlist, four recorded config hashes, Alice plan-review gate and fresh exact-HEAD baseline gate.
+- The live development branch before this documentation update was `dbb4e26a0bc088839be509033bb261f4b3e09df5`; `main` remained `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. Re-read refs after this update.
+- Exact-HEAD Repository Quality Run `49606308753` failed at relative Markdown path/JSON validation with 104 missing relative Markdown targets across six archived Session files. Inventory/unit-test steps were skipped. Treat this as archive-link quality debt, not product-code validation.
+- Last known local tracked state was clean at `9c7c5a6...` with 12 untracked entries; local state after remote advancement is UNVERIFIED. Synchronize only after a fresh safe inventory and collision-checked fast-forward.
+- Start the next ChatGPT room with the root prompt v1.22.0 and follow its Boot Sequence.

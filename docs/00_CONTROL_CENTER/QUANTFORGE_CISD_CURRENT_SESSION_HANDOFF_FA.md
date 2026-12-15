@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.91.0
+- Version: 1.92.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-11
+- Updated: 2026-12-15
 
-> Historical-state rule: Sections 1–95 are dated checkpoints. Section 96 records the 2026-12-11 OpenCode Session publication, qf-planner read-only plan and Alice's conditional review. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; always refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–96 are dated checkpoints. Section 97 records the 2026-12-15 QF-AGENT-010 practical two-file manual MVP, GitHub archive-only increments, current CI result and local synchronization gate. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.21.5, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.22.0, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -3166,3 +3166,55 @@ These are technical interpretations within Mission v0.1.0; they do not extend th
 - Do not install DCP/Sleev, change OpenCode configuration, add Skills/plugins/MCP, or modify the Mission while WB1-M04 execution gates are active.
 - `main`, PR #1/#2, repository settings, MT5, Demo and LIVE remain untouched.
 
+
+ 
+## 97. 2026-12-15 — QF-AGENT-010 practical two-file MVP and room-transfer baseline
+
+### 97.1 GitHub branch and publication state
+
+- Repository: `tahanazliyan/QUANTFORGE-CISD` (PUBLIC); routine branch: `assistant/direct-development`.
+- Live branch HEAD immediately before this documentation synchronization: `dbb4e26a0bc088839be509033bb261f4b3e09df5`. Compared with the previously locally verified HEAD `9c7c5a6934b1e0c66333ca406e543e9745276326`, the remote branch was **4 commits ahead / 0 behind**. Those four commits add only four 2026-12-15 Session archives; they do not change source, tests, Mission, OpenCode project config or existing Agent definitions.
+- The four archives are `session-11b8b600-7250-4a30-a9ce-65afa7d1877f.md`, `session-c051b19d-6d2b-4054-8903-5e3788752015.md`, `session-c5ed017b-fb64-48ab-911a-7fdb3832aab3.md` and `session-ce1756cf-40cb-401e-9408-4571ac749124.md`, under `docs/00_CONTROL_CENTER/SESSION_ARCHIVE/2026-12-15/`.
+- `main` remained at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #2 remained OPEN / UNMERGED, targeting `main`; no PR or `main` change was made.
+- Repository Quality Push Run `49606308753` on the pre-update HEAD **FAILED** at `Validate relative Markdown paths and JSON syntax`. Its job log reports 104 missing relative Markdown targets across six Session archives: 9 in `session-77b59800-e549-4bc9-bd67-2f1313acdd69.md`, 29 in `session-dcfaeca0-9bc0-4259-9fa7-eda94000f716.md`, 55 in `session-11b8b600-7250-4a30-a9ce-65afa7d1877f.md`, 1 in `session-4334ffba-bfcf-49a3-8cb8-075017dd1c84.md`, 9 in `session-c051b19d-6d2b-4054-8903-5e3788752015.md`, and 1 in `session-d5e5d0f6-dfb8-432c-ad18-269264e49edc.md`. Inventory and validator-unit-test steps were skipped. This is archived-session Markdown-link quality debt, not evidence of Workbench product-code failure; do not claim CI PASS.
+- This Handoff records the verified parent baseline. The commit SHA that contains this update is intentionally not self-referenced; obtain it from the live branch ref after publication.
+
+### 97.2 Owner objective and QF-AGENT-010
+
+- The long-term Owner-decided objective remains a controlled OpenCode engineering workforce with one bounded natural-language objective and the `/qf-deliver <objective>` entry point. The command is not Mission authorization.
+- The practical interim scope is **human-mediated two-file MVP**: one read-only primary orchestrator and one prompt-only command. It avoids another broad design loop and does not require relaxing the current project `subagent:*` denial.
+- The exact Planner result is in [Session archive `session-ce1756cf`](SESSION_ARCHIVE/2026-12-15/session-ce1756cf-40cb-401e-9408-4571ac749124.md). It contains the complete proposed `qf-orchestrator.md`, `qf-deliver.md` and installation/acceptance checklist.
+
+### 97.3 Two-file manual MVP — technical disposition
+
+- Proposed global Agent: `~/.config/opencode/agents/qf-orchestrator.md`; `mode: primary`, default-deny, only `read` and `glob` allowed, sensitive-file reads denied, and `subagent:*` denied. It performs Mission intake, verifies canonical authorization and outputs one copyable handoff prompt at a time.
+- Proposed global Command: `~/.config/opencode/commands/qf-deliver.md`; `agent: qf-orchestrator`, `subagent: false`, `$ARGUMENTS`, no shell execution blocks. The command executes in the current session and does not launch a child.
+- The Operator manually selects/runs existing `qf-planner`, `qf-implementer` and `qf-reviewer` agents, returning their full outputs. The orchestrator never claims automatic delegation and never approves its own or another agent's result.
+- Alice checked the proposal against official OpenCode documentation on 2026-12-15: global Agent/Command paths, primary mode and Command `subagent: false` are documented. No specification-level incompatibility was found for this manual model. References: https://opencode.ai/docs/agents/ and https://opencode.ai/docs/commands.
+- **NOT INSTALLED / NOT EXECUTED:** The Planner task was read-only. It did not create files, change project configuration, run a shell command or test the running application. External-directory policy prevented it from inspecting the user's global config directory. Current installed OpenCode version and actual Windows home/config path are not freshly verified.
+
+### 97.4 QF-AGENT-009 / WB1-M04 remain independent and frozen
+
+- QF-AGENT-009 remains OWNER APPROVED / ACTIVE for WB1-M04 only. Mission `QF-WB1-M04-001 v0.1.0` remains exactly 22 ACs and 26 paths (20 CREATE + 6 MODIFY); no allowlist or Mission change is included here.
+- Do not change project `opencode.jsonc` or the existing `qf-planner`, `qf-implementer` and `qf-reviewer` definitions as part of this manual MVP.
+- Recorded M04 configuration SHA-256 values (reference values; verify current local files before installation):
+  - `opencode.jsonc`: `FDB72FA4D234E47757B4DC7DD3BB5DDA0574BFCF1E4039DAB7F28DB7EADEB74`
+  - `qf-planner.md`: `2F5BBA2DDAEE4C99FBAD1BCC43931C0F7473A384738D670321D417283975EA63`
+  - `qf-implementer.md`: `D2947416D47E083228DD7F136AE92C2DC1DB0C96445A03BB9C7B090F0AADB2D1`
+  - `qf-reviewer.md`: `B8AECBB0ED72D0A7463F85E44FBFCFC19022DFF370754826F90BFB4D2015B4B9`
+- The existing M04 plan-review conditions in Handoff `96 remain unresolved. The previous 224/224 Workbench/repository baseline at `751da212...` is historical for that SHA. Do not issue an M04 `qf-implementer` handoff until Alice's review findings are resolved and the full pre-implementation baseline passes at the exact current HEAD.
+
+### 97.5 Local repository synchronization
+
+- The last independently reported local synchronization was at `9c7c5a6934b1e0c66333ca406e543e9745276326`, with tracked worktree/index clean and 12 untracked entries preserved. After the four remote archive commits, the current local HEAD/status has **not** been re-verified.
+- Before synchronization, inventory the local repository root, branch, HEAD, tracked/index status and every Untracked path. Fetch only the exact remote branch. Stop if tracked files are modified, local HEAD is not an ancestor of the live remote, or any incoming path collides with an untracked/ignored file or directory.
+- Use only guarded fast-forward (`git merge --ff-only`) after the collision check. Do not run `reset`, `clean`, `checkout`, `switch`, force-push or destructive filesystem commands. Verify the exact final local HEAD, clean tracked/index, and identical pre/post Untracked inventory. Open a second PowerShell 7 window if OpenCode still owns the original terminal.
+
+### 97.6 Next-room execution order
+
+1. Read the updated Knowledge Index, this Handoff `97, QF-AGENT-010 v0.2.0, QF-AGENT-009/Addendum and root prompt v1.22.0.
+2. Read the live GitHub branch ref after this documentation commit, compare against `main`, inspect PR #2 and exact-SHA CI.
+3. Complete the guarded local fast-forward synchronization to the exact live branch head, preserving all local Untracked artifacts.
+4. Verify the current OpenCode version, actual global config path and the four frozen M04 hashes; obtain the Project Owner's explicit installation instruction before any global file write.
+5. Install exactly the two approved global files only after that instruction, then run positive/negative acceptance probes and record output, hashes and exit codes.
+6. Keep WB1-M04 plan correction and implementation gates separate. Do not activate automatic delegation, Researcher, Test Runner, Windows Operator, MCP/plugins or any trading capability.
