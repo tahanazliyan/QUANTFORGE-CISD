@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlsplit
 FENCE_START = re.compile(r"^\s{0,3}(\x60{3,}|~{3,})(.*)$")
 INLINE_CODE = re.compile(r"(?<!\x60)\x60+[^\x60\n]*?\x60+(?!\x60)")
 INLINE_LINK = re.compile(
-    r"!?\[[^\]]*\]\(\s*(?:<([^>\n]+)>|((?:\\.|[^\s)])+))"
+    r"!?\[[^\]]+\]\(\s*(?:<([^>\n]+)>|((?:\\.|[^\s)])+))"
 )
 REFERENCE_LINK = re.compile(
     r"^[ \t]{0,3}\[[^\]]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))",

@@ -59,6 +59,10 @@ class MarkdownExtractionTests(unittest.TestCase):
             ["docs/spec.md", "../README.md", "https://example.com/a.md"],
         )
 
+    def test_does_not_treat_cpp_lambda_template_as_empty_label_markdown_link(self) -> None:
+        source = "auto countArray = [](QSpan<const USHORT> groups) {"
+        self.assertEqual(extract_markdown_destinations(source), [])
+
     def test_ignores_anchor_only_and_external_targets_when_resolving(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
