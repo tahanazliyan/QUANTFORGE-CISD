@@ -1,7 +1,7 @@
 # QF-AGENT-010 — Controlled Autonomous Engineering Workforce
 
 - Document ID: QF-AGENT-010
-- Version: 0.2.0
+- Version: 0.2.1
 - Status: **OWNER-DECIDED TARGET DIRECTION / MANUAL MVP TECHNICALLY REVIEWED / INSTALLATION PENDING OWNER DECISION / NOT INSTALLED / NOT OPERATIONALLY ACTIVE**
 - Decision date: 2026-12-15
 - Project Owner: Taha
@@ -237,7 +237,7 @@ Exact proposed file contents and the installation checklist are preserved in the
 
 - Do not modify project `opencode.jsonc` or the existing `.opencode/agents/qf-planner.md`, `qf-implementer.md` or `qf-reviewer.md` definitions for this MVP.
 - Preserve the four recorded M04 configuration SHA-256 reference values:
-  - `opencode.jsonc`: `FDB72FA4D234E47757B4DC7DD3BB5DDA0574BFCF1E4039DAB7F28DB7EADEB74`
+  - `opencode.jsonc`: `FDB72FA4D234E47757B4DC7DD3BB5DDA0574B4FCF1E4039DAB7F28DB7EADEB74`
   - `qf-planner.md`: `2F5BBA2DDAEE4C99FBAD1BCC43931C0F7473A384738D670321D417283975EA63`
   - `qf-implementer.md`: `D2947416D47E083228DD7F136AE92C2DC1DB0C96445A03BB9C7B090F0AADB2D1`
   - `qf-reviewer.md`: `B8AECBB0ED72D0A7463F85E44FBFCFC19022DFF370754826F90BFB4D2015B4B9`
@@ -264,3 +264,4 @@ Until these checks are evidenced, the MVP remains **PREPARED / NOT INSTALLED / N
 |---|---|---|
 | 0.1.0 | 2026-12-15 | Record Taha's approved direction for a controlled OpenCode engineering workforce, one-goal `/qf-deliver` orchestration, specialist agents, public research, bounded implementation/testing/Windows operations and evidence-led delivery. Detailed config, security tests and activation remain gated. |
 | 0.2.0 | 2026-12-15 | Add the Alice-reviewed interim two-file human-mediated MVP, its uninstalled status, Owner installation gate and runtime acceptance checklist. No project configuration or existing M04 agent definition is changed. |
+| 0.2.1 | 2026-12-15 | Correct the recorded opencode.jsonc SHA-256 reference to match the authoritative QF-WB1-M04 Execution Addendum; no local M04 file or permission was changed. |

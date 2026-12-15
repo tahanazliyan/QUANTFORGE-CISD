@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.22.0
+- Version: 1.22.1
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-15
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (live branch parent before this 2026-12-15 continuity update; re-read live before work): `dbb4e26a0bc088839be509033bb261f4b3e09df5`
+- Snapshot SHA (latest checked parent before the current documentation correction; re-read live before work): `f7c9fc4bfca2717e5c9b134f63fa016970fe08f0`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -50,7 +50,7 @@
 3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ §97 مرجع وضعیت انتقال 2026-12-15 و MVP دستی دو فایلی است؛ §96 وضعیت تاریخی M04 Planner/Alice review را نگه می‌دارد؛ §95 فقط Baseline PASS تاریخی و الزام تکرار روی HEAD جاری است. ارجاع‌های قدیمی‌تر را با timestamp و وضعیت Canonical تفسیر کن.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
-   - QF-AGENT-010 Controlled Autonomous Engineering Workforce v0.2.0 (interim manual MVP; not installed).
+   - QF-AGENT-010 Controlled Autonomous Engineering Workforce v0.2.1 (interim manual MVP; not installed).
    - Product Master Specification.
    - Workbench Product Charter.
    - System Architecture.
@@ -266,3 +266,11 @@ OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes h
 6. نصب فقط پس از دستور صریح Taha انجام شود و دقیقاً دو فایل خارج از repository را ایجاد کند. project `opencode.jsonc`، سه Agent موجود M04 و 26-path allowlist را تغییر نده.
 7. Runtime discovery، effective permissions، `subagent:*` deny، فرمان `/qf-deliver`، negative intake و positive read-only handoff را واقعاً آزمایش و با logs/exit codes ثبت کن. قبل از دریافت شواهد، PASS اعلام نکن.
 8. WB1-M04 مستقل باقی می‌ماند. qf-implementer فقط بعد از اصلاح کامل یافته‌های Alice و اجرای Baseline تازه روی HEAD دقیق می‌تواند وارد اجرا شود.
+
+## 17. Latest verified documentation/CI checkpoint — 2026-12-15
+
+- OpenCode/Owner documentation commit currently observed before this correction: f7c9fc4bfca2717e5c9b134f63fa016970fe08f0; parent dbb4e26a0bc088839be509033bb261f4b3e09df5; recursive Tree 276 entries (235 blobs / 41 trees), truncated=false.
+- Latest exact-HEAD Repository Quality run 49609411760 FAILED at Step 3 due to 104 missing relative Markdown targets. Invalid anchors: 0. Invalid JSON: 0. External URL inventory and repository validator unit tests were skipped. Do not claim CI PASS. The failure is concentrated in Session archive links, as listed in Current Session Handoff §97.7.
+- QF-AGENT-010 v0.2.1 corrects the opencode.jsonc SHA reference to the exact value in M04 Execution Addendum. No local M04 configuration was modified.
+- QF-AGENT-010 two-file MVP remains NOT INSTALLED / NOT OPERATIONALLY ACTIVE. Owner installation instruction and runtime acceptance remain pending.
+- Local checkout remains UNVERIFIED since last local HEAD 9c7c5a6934b1e0c66333ca406e543e9745276326; perform guarded fast-forward only after clean tracked/index, ancestor and untracked/ignored collision checks.

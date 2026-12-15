@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.92.0
+- Version: 1.93.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-15
 
-> Historical-state rule: Sections 1–96 are dated checkpoints. Section 97 records the 2026-12-15 QF-AGENT-010 practical two-file manual MVP, GitHub archive-only increments, current CI result and local synchronization gate. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–96 are dated checkpoints. Section 97 records the 2026-12-15 QF-AGENT-010 practical two-file manual MVP, GitHub documentation updates, latest CI result and local synchronization gate. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.22.0, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.22.1, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -3218,3 +3218,15 @@ These are technical interpretations within Mission v0.1.0; they do not extend th
 4. Verify the current OpenCode version, actual global config path and the four frozen M04 hashes; obtain the Project Owner's explicit installation instruction before any global file write.
 5. Install exactly the two approved global files only after that instruction, then run positive/negative acceptance probes and record output, hashes and exit codes.
 6. Keep WB1-M04 plan correction and implementation gates separate. Do not activate automatic delegation, Researcher, Test Runner, Windows Operator, MCP/plugins or any trading capability.
+
+### 97.7 Latest GitHub continuity and CI verification — after OpenCode documentation commit — 2026-12-15
+
+- OpenCode/Owner published documentation commit f7c9fc4bfca2717e5c9b134f63fa016970fe08f0 on assistant/direct-development, parent dbb4e26a0bc088839be509033bb261f4b3e09df5, message: docs(continuity): QF-AGENT-010 manual MVP and next-room handoff. It changed exactly six existing documentation files: Root Next-Room Prompt, QF-AGENT-010, Current Handoff, Knowledge Index, Company Operating Model and Decision Register. No code, tests, M04 config or existing project Agent files changed in that commit.
+- Live tree at f7c9fc4: 276 entries = 235 blobs + 41 trees; truncated=false.
+- main was re-read at 2cfe5ce1151132b0f4874fb70b87c3206d8543ca. PR #2 was re-read OPEN / UNMERGED, base main, head assistant/direct-development; no PR or main action was taken.
+- Exact-HEAD Repository Quality Push Run 49609411760 on f7c9fc4 FAILED. Job 152774288769, Step 3 (Validate relative Markdown paths and JSON syntax) failed with 104 missing relative Markdown targets, 0 invalid local Markdown anchors and 0 invalid JSON files. External HTTP(S) inventory and repository validator unit-test steps were SKIPPED. This is archived-Session Markdown-link debt, not evidence that Workbench product-code tests failed. Do not claim CI PASS.
+- The six source archive files reported by this run were: session-77b59800-e549-4bc9-bd67-2f1313acdd69.md; session-dcfaeca0-9bc0-4259-9fa7-eda94000f716.md; session-11b8b600-7250-4a30-a9ce-65afa7d1877f.md; session-4334ffba-bfcf-49a3-8cb8-075017dd1c84.md; session-c051b19d-6d2b-4054-8903-5e3788752015.md; and session-d5e5d0f6-dfb8-432c-ad18-269264e49edc.md. These are archival link-quality debt. The latest session-ce1756cf-40cb-401e-9408-4571ac749124.md remains the authoritative two-file MVP Planner report.
+- Alice found a one-character transcription error in the opencode.jsonc SHA reference under QF-AGENT-010 v0.2.0. Version v0.2.1 corrects it to the value recorded in QF-WB1-M04-EXECUTION-ADDENDUM-001. The other three recorded hashes already matched. This documentation correction does not change or re-hash any local file.
+- The last known local HEAD remains the historical 9c7c5a6934b1e0c66333ca406e543e9745276326; tracked cleanliness and the 12 untracked entries must be re-inventoried on Windows. The local branch has not been synchronized by this ChatGPT session.
+- The two global MVP files remain NOT INSTALLED. Their runtime discovery, effective permissions, positive/negative acceptance tests, and operational activation remain UNVERIFIED / NOT EXECUTED / NOT APPROVED. QF-AGENT-009 and WB1-M04 22 AC / exact 26-path boundary remain unchanged.
+- For the successor room, use Root Next-Room Prompt v1.22.1 and AI Start Here v1.5.0. First re-read live GitHub refs and then perform a guarded local fast-forward only after tracked/index and incoming-path collision checks.

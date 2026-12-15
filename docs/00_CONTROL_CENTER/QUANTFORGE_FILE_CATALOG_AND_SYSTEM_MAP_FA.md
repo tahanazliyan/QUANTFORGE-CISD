@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.48.0
+- Version: 0.49.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-11
-- Latest audited inventory checkpoint before this documentation-only review update: `3eeb4d780ff8a4525a6974151d5a27607c04bfcd` (tree inventory verified at 252 entries; `truncated=false`).
-- Latest verified complete live Tree snapshot before this documentation-only review update (2026-12-11, HEAD `3eeb4d780ff8a4525a6974151d5a27607c04bfcd`): 252 entries = 212 blobs + 40 tree entries; `truncated=false`.
+- Last refreshed: 2026-12-15
+- Latest audited recursive Tree checkpoint before this continuity update: `f7c9fc4bfca2717e5c9b134f63fa016970fe08f0` (276 entries = 235 blobs + 41 trees; `truncated=false`).
+- The 2026-12-15 QF-AGENT-010 continuity update changed documentation only; the tree count remained 276 entries at f7c9fc4. Re-read the live tree after the next documentation commit.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1495,3 +1495,13 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Alice review disposition: **CONDITIONAL / NOT APPROVED FOR IMPLEMENTATION** until the SQL constant-validation regex, schema-v1/M03 shape alignment, initial PREPARED-write failure semantics, storage-status vocabulary, and DiagnosticsSnapshot codec dependency direction are corrected/clarified. Full findings and bounded A1–A6 interpretations are in Current Session Handoff §96 and the Efficiency Backlog §16.
 - M04 remains NOT STARTED; no AC accepted. Previous 224-test baseline is valid at parent source SHA `751da212...`; re-run against exact live HEAD before first Source Edit.
  
+
+## 14.41 — 2026-12-15 — QF-AGENT-010 manual MVP and new-room continuity
+
+- Four relevant Session archives: session-11b8b600-7250-4a30-a9ce-65afa7d1877f.md (initial workforce bootstrap), session-c5ed017b-fb64-48ab-911a-7fdb3832aab3.md (technical audit), session-c051b19d-6d2b-4054-8908-4571ac749124.md (superseded four-file proposal), and session-ce1756cf-40cb-401e-9408-4571ac749124.md (current exact two-file manual MVP candidate).
+- Canonical workforce document: QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md v0.2.1. The broad target remains Owner-decided; the interim two-file candidate is human-mediated, NOT INSTALLED and NOT OPERATIONALLY ACTIVE.
+- Exact candidate global paths: ~/.config/opencode/agents/qf-orchestrator.md and ~/.config/opencode/commands/qf-deliver.md. They are not repository files. Existing primary project agents qf-planner, qf-implementer, qf-reviewer are manually selected by the Operator; no automatic subagent delegation is used.
+- M04 controls unchanged: QF-AGENT-009 active only for WB1-M04; 22 ACs; exact 26-path allowlist (20 CREATE + 6 MODIFY); four recorded M04 config hashes preserved; no change to project opencode.jsonc or its three existing project agent definitions.
+- Latest exact-HEAD Repository Quality run at f7c9fc4: Run 49609411760 FAILED at relative Markdown/JSON validation due to 104 missing relative Markdown targets; 0 invalid anchors and 0 invalid JSON. Inventory and validator-unit-test steps were skipped. This is Session-archive link debt; it must not be reported as a Workbench code/test failure.
+- Latest tree baseline at f7c9fc4: 276 entries (235 blobs / 41 trees), truncated=false. This documentation update modifies existing files only.
+- main and PR #2 remain Owner-controlled; no PR action or main update was made. Local checkout remains UNVERIFIED after remote advancement and requires collision-checked fast-forward.

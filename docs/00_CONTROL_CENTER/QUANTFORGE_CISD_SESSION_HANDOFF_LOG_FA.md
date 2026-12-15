@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.24.0
+- Version: 1.25.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -357,3 +357,13 @@
 - Stage 3: Root Next-Room Prompt به نسخهٔ 1.20.0 ارتقا یافت؛ Current Session Handoff §80، Knowledge Index §28 و File Catalog §14.32 بستهٔ انتقال را ارجاع می‌دهند.
 - گام بعدی پیشنهادی در اتاق جدید: طراحی WB1-M04 Mission Brief؛ M04 هنوز NOT STARTED و بدون Owner approval مجوز dispatch/implementation ندارد.
 - Canonical references: AI Start Here, Current Session Handoff §80, Knowledge Index §28, File Catalog §14.32, Root Prompt v1.20.0, QF-WB-6 §12.
+
+## 2026-12-15 — QF-AGENT-010 manual MVP, latest CI and successor-room transition
+
+- Owner/OpenCode published the two-file manual MVP and continuity update; the latest observed development ref before this follow-up was f7c9fc4bfca2717e5c9b134f63fa016970fe08f0.
+- Alice review: QF-AGENT-010 interim MVP is human-mediated only, with two proposed global files. They remain NOT INSTALLED; runtime discovery/effective permissions and acceptance tests are UNVERIFIED / NOT EXECUTED. Automatic subagent delegation remains denied.
+- Supersession: the earlier four-file project-local proposal in session-c051b19d-6d2b-4054-8908-4571ac749124.md is superseded by the two-file global candidate in session-ce1756cf-40cb-401e-9408-4571ac749124.md.
+- Exact-HEAD Repository Quality Push Run 49609411760 on f7c9fc4 FAILED: Step 3 reported 104 missing relative Markdown targets, 0 invalid anchors, 0 invalid JSON; external URL inventory and unit tests were skipped. Treat as archived-session link debt; no product-code test failure was established.
+- Alice found and corrected a typo in the opencode.jsonc hash reference inside QF-AGENT-010, matching the authoritative M04 Addendum. No actual local config was changed.
+- QF-GOV-002, QF-AGENT-009, WB1-M04 22 AC / exact 26-path boundary, four recorded hashes and trading restrictions remain unchanged. Local Windows clone still requires guarded fast-forward.
+- Successor-room boot: AI Start Here v1.5.0; Current Session Handoff §97.7; Knowledge Index §35; File Catalog §14.41; Root Next-Room Prompt v1.22.1.
