@@ -1,10 +1,10 @@
 # QUANTFORGE — مدل عملیاتی شرکت، Workbench و اجرای مهندسی OpenCode
 
 - Document ID: QF-COMPANY-OPERATING-MODEL-001
-- Version: 1.4.7
+- Version: 1.4.8
 - Status: APPROVED BASELINE / WORKBENCH + OPENCODE ENGINEERING DELIVERY
 - Decision date: 2026-11-24
-- Last updated: 2026-12-10
+- Last updated: 2026-12-15
 - Owner: Taha Nazliyan
 - Technical architecture and continuity: Alice (ChatGPT)
 - AI engineering execution interface: OpenCode project-local QF agents (hosted inference; no authority of their own)
@@ -33,7 +33,7 @@
 |---|---|---|---|
 | Founder / CEO / Product & Capital Owner | Taha | Product direction, company objectives, capital, business priorities, final risk/release authorization | No AI may assume owner consent |
 | CTO / Chief Architect / Technical Director | Alice (ChatGPT) | System architecture, technical research, delegated technical decisions, work-package design, mission planning, review, quality gates, knowledge continuity | Cannot authorize capital exposure, broker access, live trading, or production release |
-| Local engineering agent host | OpenCode with qf-planner / qf-implementer / qf-reviewer | Execute explicitly allowlisted local engineering tasks in the selected checkout; produce local diffs and reports | Not an authority-bearing actor; no shell, Git writes, GitHub credentials, self-review, policy changes, main writes, broker access or trading authority |
+| Local engineering agent host | OpenCode; QF-AGENT-009 remains the active bounded M04 route; QF-AGENT-010 records the approved target for a controlled orchestrated workforce | Execute explicitly allowlisted local engineering tasks, coordinate specialist agents only after QF-AGENT-010 gates pass, and produce reviewable local diffs and evidence | Not an authority-bearing actor; no scope expansion, self-approval, Git writes, GitHub credentials, policy bypass, main writes, broker access or trading authority |
 | Optional external artifact source | Arena Workspace | May remain a source of untrusted research or externally supplied artifacts when separately requested | Not the active M04 engineering executor; no automatic execution, trust, canonical write or promotion authority |
 
 این مدل عمداً سه نقش عملیاتی دارد. عنوان «کارمند هوش مصنوعی» یک نقش سازمانی/عملیاتی است و ادعای رابطه استخدامی یا شخصیت حقوقی مستقل نیست. واحدهای تخصصی در ادامه، نقش‌های کاری هستند و به معنی وجود Agent یا کارمند مستقل دیگر نیستند.
@@ -50,7 +50,7 @@
 - Knowledge, Evidence & Audit
 - Technology & Automation
 
-Alice کار را میان این واحدها برنامه‌ریزی و بازبینی می‌کند؛ OpenCode فقط در محدودهٔ Mission و Allowlist مشخص‌شده، تغییرات محلی ایجاد می‌کند. خروجی Agent مستقل یا خودتأییدشده محسوب نمی‌شود و Arena تنها یک منبع احتمالیِ ورودیِ غیرقابل‌اعتماد باقی می‌ماند.
+Alice کار را میان این واحدها برنامه‌ریزی و بازبینی می‌کند؛ OpenCode در وضعیت فعلی فقط در محدودهٔ QF-AGENT-009 و Mission/Allowlist فعال مجاز است. QF-AGENT-010 جهت‌گیری مصوب برای هماهنگی عامل‌های تخصصی را ثبت می‌کند، اما تا تکمیل طراحی، آزمون منفی Permissionها و تأیید عملیاتی فعال نیست. خروجی Agent مستقل یا خودتأییدشده محسوب نمی‌شود و Arena تنها یک منبع احتمالیِ ورودیِ غیرقابل‌اعتماد باقی می‌ماند.
 
 ### 2.3 Company capability roadmap
 
@@ -65,7 +65,7 @@ Alice کار را میان این واحدها برنامه‌ریزی و باز
 ## 3. Approved operating pillars
 
 ### Pillar A — AI Workforce
-Alice owns architecture, task decomposition, delegated technical decisions, implementation review, validation and continuity. OpenCode is a constrained local execution interface, not an authority-bearing workforce member. Arena is not the active repository engineering executor. Taha retains product, capital, account, release and live-operation authority.
+Alice owns architecture, task decomposition, delegated technical decisions, implementation review, validation and continuity. OpenCode is a local execution host, not an authority-bearing person or reviewer. QF-AGENT-009 remains the active bounded M04 workflow. QF-AGENT-010 records Taha's approved direction to add one-goal orchestration through a primary QF orchestrator and specialist agents, with planning, public research, allowlisted implementation, approved tests, narrow Windows application checks and evidence-led delivery. QF-AGENT-010 remains DESIGN REQUIRED / NOT IMPLEMENTED / NOT OPERATIONALLY ACTIVE until its configuration, permission boundaries and negative tests are reviewed and accepted. Arena is not the active repository engineering executor. Taha retains product, capital, account, release and live-operation authority.
 
 ### Pillar B — Local Operations
 Workbench owns the Windows desktop product shell and Local Operations capability. Python Core is the selected application core; PySide6 is the desktop UI direction subject to license review; PowerShell 7 remains supported for Windows host operations and registered task executors. Existing Local Control Center requirements are subsystem specifications, not a separate product. MT5 remains READ_ONLY initially. No local AI model or AI API is required.
@@ -82,6 +82,7 @@ GitHub stores canonical specifications, decisions, source code, tests, sanitized
 | QF-ORG-003 | Arena as substantial bounded engineering/research executor | SUPERSEDED for active repository engineering on 2026-12-10 | Historical Arena engineering model retained for provenance; not the active Workbench/M04 engineering path |
 | QF-ORG-004 | Alice remains architecture owner and reviewer; no agent self-approves its deliverables | DECIDED | Alice independently reviews OpenCode-generated diffs and evidence; no agent may self-approve |
 | QF-ORG-005 | Use constrained local OpenCode agents for bounded Workbench engineering under exact Mission allowlists | OWNER APPROVED / ACTIVE FOR WB1-M04 ONLY | Owner direction dated 2026-12-10; see QF-WB1-M04-EXEC-ADD-001 and Decision Register QF-AGENT-009 |
+| QF-AGENT-010 | Evolve OpenCode toward one-goal, controlled autonomous engineering orchestration with specialist agents and evidence-led delivery | OWNER-DECIDED DIRECTION / DESIGN REQUIRED / NOT IMPLEMENTED | QF-AGENT-010 Controlled Autonomous Engineering Workforce; QF-DECISION-REGISTER-001 |
 | QF-LOC-001 | Former standalone Windows Local Control Center product-shell decision | SUPERSEDED by QUANTFORGE Workbench | Existing compatible requirements are retained as Workbench subsystems |
 | QF-LOC-002 | Former PowerShell-first / WPF-later application-shell decision | SUPERSEDED by Python Core / PySide6 Workbench direction | Existing compatible job contracts may be reused after review |
 | QF-LOC-003 | No local AI model or AI API is a dependency | DECIDED | All local computation is deterministic automation; Alice/Arena operate through ChatGPT/GitHub |
@@ -195,6 +196,20 @@ The Arena Offline Workspace & Artifact Exchange Protocol remains canonical for h
 OpenCode v2.5.1 is the active local engineering interface for WB1-M04 under Owner-approved Addendum QF-WB1-M04-EXEC-ADD-001. The qf-planner and qf-reviewer agents are read-only; qf-implementer edits only the exact 26 Mission paths. Shell, Git writes, MCP, plugins, Skills and external-directory access remain denied. Alice performs the independent technical review and external PowerShell validation; OpenCode does not commit, push, create PRs, merge or modify main.
 
 The currently configured policy has positive/negative runtime evidence for a permitted edit, an out-of-scope edit denial and shell denial. Individual probes for all 26 paths and every higher-priority host policy are not claimed. A fresh exact-SHA Workbench test baseline is mandatory before the first M04 source edit.
+
+### 5.7 Controlled autonomous engineering workforce — QF-AGENT-010
+
+Taha has approved the direction to evolve OpenCode from manually prompted, step-by-step execution into one-goal orchestration through a primary `qf-orchestrator` and specialist QF agents (`qf-planner`, `qf-researcher`, `qf-implementer`, `qf-test-runner`, `qf-reviewer` and `qf-windows-operator`). The intended operator entry point is `/qf-deliver <objective>`.
+
+The target workflow covers canonical-document reading, task planning, public-source research, allowlisted implementation, approved builds/tests, narrowly scoped Windows application checks, in-scope defect correction and reproducible evidence. The orchestrator may continue across pre-authorized stages but must stop at owner-reserved decisions, scope changes, denied permissions, security findings, unavailable required environments or genuine blockers.
+
+This is an approved direction, not an active general-purpose grant. QF-AGENT-009 remains the sole active OpenCode execution authorization for WB1-M04 until the QF-AGENT-010 design, exact file/tool boundaries, negative permission tests and operational acceptance are complete. Each engineering objective still requires a Mission or bounded task allowlist. OpenCode cannot commit/push, create/approve/merge PRs, change repository settings or write `main`; Alice retains independent review and authorized integration under QF-GOV-002.
+
+OpenCode configuration, agent prompts and custom commands are not an OS sandbox. Shell runs with the Windows user's process, filesystem and network authority. No script may bypass OpenCode policies, UAC, Windows security controls or denied permissions. System-wide installation, drivers, registry/services, security changes and administrator actions require separate explicit Owner approval. Hosted inference and public web research must use only sanitized, non-secret, task-relevant inputs.
+
+QF-INT-001 remains separately gated: Internet research uses public web tools; MT5 stays READ_ONLY with no account or trade APIs; Workbench IPC stays read-only and may not open SQLite/WAL/SHM directly. Workbench retains no AI/OpenCode/MCP runtime dependency. Demo remains NOT AUTHORIZED; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
+
+Full authority, agent roles, gates and non-authorizations are defined in `QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md`. No operational activation or implementation is claimed by this Company Model update.
 
 ## 6. Workbench delivery roadmap
 
@@ -315,3 +330,4 @@ MT5 begins READ_ONLY. Signal-only and Shadow do not submit orders. Demo requires
 | 1.4.5 | 2026-12-08 | Record the WB1-M04 Mission Brief v0.1.0 as DRAFT / OWNER REVIEW REQUIRED, while keeping execution NOT STARTED and all implementation/dispatch gates intact. |
 | 1.4.6 | 2026-12-08 | Record Taha's explicit acceptance of WB1-M04 Mission Brief v0.1.0 and the then-authorized Arena ZIP-only handoff route. |
 | 1.4.7 | 2026-12-10 | Supersede Arena as the active Workbench engineering executor with bounded local OpenCode delivery for WB1-M04; preserve the approved Mission scope, Alice review, QF-GOV-002 and owner-controlled main release. |
+| 1.4.8 | 2026-12-15 | Record QF-AGENT-010 as the Owner-decided direction for a controlled one-goal OpenCode engineering workforce, without operational activation; reference the separately recorded direct GUI-thread diagnostics execution direction and preserve QF-AGENT-009, Mission gates and QF-GOV-002. |

@@ -1,9 +1,9 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.14.9
+- Version: 1.15.0
 - Status: ACTIVE
-- Last updated: 2026-12-10
+- Last updated: 2026-12-15
 
 ## Canonical rule
 
@@ -71,6 +71,8 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
 | QF-INT-001 | Optional OpenCode external integration: public Internet research, read-only MT5 observer and read-only Workbench IPC observer; no Workbench AI runtime dependency | DECIDED — DESIGN / IMPLEMENTATION GATED | OpenCode External Integration Checklist; System Architecture §24 |
 | QF-AGENT-009 | Owner-approved local OpenCode engineering execution for bounded Workbench Missions; Arena replaced as active M04 engineering executor | OWNER APPROVED / ACTIVE FOR WB1-M04; BASELINE GATES OPEN | QF-WB1-M04-EXEC-ADD-001; OpenCode Engineering Workflow Pilot; Company Operating Model |
+| QF-AGENT-010 | Controlled autonomous OpenCode engineering workforce: one-goal orchestration, specialist agents, public research, allowlisted implementation/testing, narrow Windows operations and evidence-led delivery | OWNER-DECIDED DIRECTION / DESIGN REQUIRED / NOT IMPLEMENTED / NOT OPERATIONALLY ACTIVE | QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md; Company Operating Model §5.7 |
+| QF-WB1-M03-EXEC-001 | Run the fixed M02 diagnostics collector directly in the Workbench GUI/application thread and accept a temporary GUI pause | OWNER-APPROVED DIRECTION / M03-M04 AMENDMENT REQUIRED / NOT IMPLEMENTED | QF-WB1-M03-EXEC-001-DIRECT-GUI-DIAGNOSTICS-DECISION.md |
 | QF-ARENA-001 | Arena Workspace is a delegated non-canonical producer; canonical specifications and release authority remain in the private product repository | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol |
 | QF-ARENA-002 | Confidential authority documents may be transferred to Arena only after its execution repository is verified Private and access is least-privilege | SUPERSEDED | Arena Three-Session Build Program §3 |
 | QF-ARENA-003 | The implementation attempt is capped at three Arena sessions, M-0003 through M-0005, each delivered through one reviewable PR | SUPERSEDED | Arena Three-Session Build Program §4, §7 |
@@ -95,6 +97,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.14.6 | 2026-12-08 | Record the Project Owner's explicit PUBLIC visibility disposition for `tahanazliyan/QUANTFORGE-CISD`; supersede QF-FIN-001's prior private-by-default clause only for this canonical repository. Other repositories and all sensitive-data prohibitions remain unchanged. |
 | 1.14.8 | 2026-12-09 | Record the Owner-authorized limited OpenCode pilot and QF-INT-001 technical design for optional Internet, read-only MT5 and read-only Workbench IPC integration; implementation remains gated and Workbench has no AI runtime dependency. |
 | 1.14.9 | 2026-12-10 | Record QF-AGENT-009: Owner-approved constrained OpenCode execution for WB1-M04; supersede Arena as active engineering executor while preserving optional untrusted artifact intake, Mission scope, Alice review and owner-controlled release. |
+| 1.15.0 | 2026-12-15 | Register QF-AGENT-010: Owner-decided direction for a controlled one-goal OpenCode engineering workforce, with implementation and security gates not yet passed; register QF-WB1-M03-EXEC-001: Owner-approved direct GUI-thread diagnostics direction, pending canonical M03/M04 amendments and renewed Mission approval. |
 
 
 ## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint
