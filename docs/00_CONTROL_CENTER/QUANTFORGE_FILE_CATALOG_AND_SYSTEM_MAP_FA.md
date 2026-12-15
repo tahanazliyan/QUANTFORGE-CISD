@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.49.0
+- Version: 0.50.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-12-15
-- Latest audited recursive Tree checkpoint before this continuity update: `f7c9fc4bfca2717e5c9b134f63fa016970fe08f0` (276 entries = 235 blobs + 41 trees; `truncated=false`).
-- The 2026-12-15 QF-AGENT-010 continuity update changed documentation only; the tree count remained 276 entries at f7c9fc4. Re-read the live tree after the next documentation commit.
+- Latest audited source Tree checkpoint at the start of this continuity package: HEAD `346976d7b76586e2aab28e44f57d4f0505733cf1`, Tree `60e64e87ef52322c911a7f0d09c1a7869d7d22ed` (276 entries = 235 blobs + 41 tree entries; 19,007,328 blob bytes; `truncated=false`).
+- This catalog inventory is the exact pre-continuity-package source snapshot. The current continuity package modifies existing documentation/archive files only; re-read the resulting Tree after publication before treating its byte count as current.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1505,3 +1505,14 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Latest exact-HEAD Repository Quality run at f7c9fc4: Run 49609411760 FAILED at relative Markdown/JSON validation due to 104 missing relative Markdown targets; 0 invalid anchors and 0 invalid JSON. Inventory and validator-unit-test steps were skipped. This is Session-archive link debt; it must not be reported as a Workbench code/test failure.
 - Latest tree baseline at f7c9fc4: 276 entries (235 blobs / 41 trees), truncated=false. This documentation update modifies existing files only.
 - main and PR #2 remain Owner-controlled; no PR action or main update was made. Local checkout remains UNVERIFIED after remote advancement and requires collision-checked fast-forward.
+
+## 14.42 — 2026-12-15 — Local Sync v4 and exact-HEAD CI diagnosis
+
+- Exact source HEAD before this continuity package: `346976d7b76586e2aab28e44f57d4f0505733cf1`; Tree SHA `60e64e87ef52322c911a7f0d09c1a7869d7d22ed`.
+- Recursive Tree: 276 entries = 235 blobs + 41 tree entries; 19,007,328 blob bytes; `truncated=false`.
+- Tracked file inventory by extension: 145 Markdown, 11 JSON, 58 Python, 11 PowerShell, 3 ZIP, 2 TXT, 2 YAML, 1 SVG, 1 TOML and 1 `.gitignore`.
+- Owner-provided Local Sync v4 report confirms exact local/remote HEAD parity at 346976d, fast-forward-only, 13 incoming paths, no collision, tracked/index CLEAN, 16 Untracked and 20 Ignored unchanged, exit code 0. Windows log: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-AGENT-010-LOCAL-SYNC-v4-20261215-214022.log`; the log was not directly read in this session.
+- Repository Quality Run `49610643730` on exact HEAD 346976d FAILED with 104 archived-session relative link findings, 0 invalid anchors and 0 invalid JSON; inventory and unit tests were SKIPPED.
+- Run `49609411760` on parent `f7c9fc4...` has the same 104 exact source/destination/resolved findings. The current docs-only commit itself is therefore not the origin of these defects.
+- Remediation is split: preserve archive text and repair the 102 actual link destinations; then fix the empty-label Markdown parser false positive (`QSpan<const`) with a focused unit test in a separate technical commit. No CI gate is relaxed.
+- This inventory is a parent-tree checkpoint; do not claim the resulting post-commit Tree byte count until GitHub read-back of the new SHA.

@@ -1,36 +1,35 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.22.1
+- Version: 1.22.2
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
 - Updated: 2026-12-15
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (latest checked parent before the current documentation correction; re-read live before work): `f7c9fc4bfca2717e5c9b134f63fa016970fe08f0`
+- Snapshot SHA (verified source checkpoint before this continuity package; re-read live before work): `346976d7b76586e2aab28e44f57d4f0505733cf1`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
 
  
-## 0. وضعیت جاری انتقال — 2026-12-15
+## 0. وضعیت جاری انتقال — 2026-12-15 (پس از Local Sync v4)
 
-این Overlay جدیدترین snapshot انتقال است و بر وضعیت‌های قدیمی‌تر همین پرامپت مقدم است. هر SHA، وضعیت PR یا مسیر عملیاتی قدیمی در بخش‌های بعدی که با این Overlay یا Handoff `97 تعارض دارد، HISTORICAL است.
+این Overlay، آخرین وضعیت بررسی‌شده در ابتدای بستهٔ تداوم را ثبت می‌کند. پس از Commit این بسته، HEAD جدید را از Ref زنده بخوان؛ SHA این سند self-reference نیست.
 
-- مخزن Canonical و PUBLIC: `tahanazliyan/QUANTFORGE-CISD`.
-- Branch توسعه روزمره: `assistant/direct-development`. HEAD زنده پیش از Commit این به‌روزرسانی مستنداتی `dbb4e26a0bc088839be509033bb261f4b3e09df5` بود؛ پس از انتشار این به‌روزرسانی، SHA زنده را دوباره از GitHub بخوان.
-- `main` در آخرین بررسی `2cfe5ce1151132b0f4874fb70b87c3206d8543ca` بود؛ تحت اختیار Owner و بدون تغییر.
-- PR #2 در آخرین بررسی OPEN / UNMERGED و مقصد آن `main` بود؛ بدون دستور صریح Taha آن را تغییر نده.
-- چهار Commit اخیر قبل از این بسته فقط چهار Session Archive تاریخ 2026-12-15 را به شاخه افزودند؛ Source/Test/Mission/OpenCode config/Agent definitions تغییر نکردند.
-- Repository Quality Push Run `49606308753` روی HEAD پیش از این بسته FAILED شد: 104 target نسبی Markdown در شش Session Archive پیدا نشد و مراحل Inventory/Unit Tests اجرا نشدند. جزئیات در Handoff `97؛ CI PASS ادعا نکن.
-- هدف جاری: پیشبرد QF-AGENT-010 به‌شکل عملی، با MVP دستی دو فایلی: global `qf-orchestrator.md` (primary، read/glob only، subagent deny) و global `qf-deliver.md` (prompt-only، `agent: qf-orchestrator`، `subagent: false`، `$ARGUMENTS`). محتوای آن‌ها آماده شده، اما **نصب نشده‌اند**.
-- Orchestrator فقط handoff prompt تولید می‌کند. اپراتور Agentهای موجود `qf-planner`، `qf-implementer` و `qf-reviewer` را دستی اجرا و خروجی کاملشان را به آن برمی‌گرداند. هیچ child-agent delegation یا خودتأییدی وجود ندارد.
-- Policy سخت `subagent:*` در پروژه دست‌نخورده می‌ماند. فایل `opencode.jsonc` و سه تعریف Agent مربوط به M04 نباید در این مرحله تغییر کنند.
-- QF-AGENT-009 همچنان فقط برای WB1-M04 فعال است: Mission v0.1.0، 22 AC و Allowlist ثابت 26 مسیر. چهار Hash پیکربندی M04 باید حفظ و قبل از نصب دوباره بررسی شوند.
-- نسخه OpenCode و مسیر واقعی global config در Windows پس از Restart **UNVERIFIED** است. نسخه 2.5.1 فقط آخرین baseline قبلی ثبت‌شده است و نسخه جاری فرض نمی‌شود.
-- آخرین Local HEAD تأییدشده در اتاق قبلی `9c7c5a6934b1e0c66333ca406e543e9745276326` بود و 12 ورودی Untracked حفظ شده بودند؛ Local state از آن زمان **UNVERIFIED** است. ابتدا safe inventory و سپس fast-forward با بررسی برخورد مسیرها لازم است.
-- مقصد انتقال: همگام‌سازی محلی به HEAD زنده، تصمیم صریح Owner برای نصب فقط دو فایل global، سپس آزمون‌های مثبت/منفی و اثبات Effective Permissions. QF-AGENT-010 تا آن زمان NOT INSTALLED / NOT OPERATIONALLY ACTIVE است.
- 
+- Repository: `tahanazliyan/QUANTFORGE-CISD`، وضعیت PUBLIC.
+- شاخهٔ توسعه: `assistant/direct-development`، مبنای این بسته `346976d7b76586e2aab28e44f57d4f0505733cf1`.
+- `main`: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`؛ بدون تغییر و تحت اختیار Owner.
+- PR #2: OPEN / UNMERGED، base=`main`، head=`assistant/direct-development`، head SHA برابر مبنای این بسته؛ هیچ اقدام روی PR یا main انجام نشود.
+- Rulesets: پاسخ فهرست Rulesets خالی بود؛ خواندن Branch Protection با محدودیت 403 روبه‌رو شد. Enforcement مؤثر همهٔ قواعد همچنان UNVERIFIED است.
+- Recursive Tree مبنای 346976d: 276 entries = 235 blobs + 41 trees، `truncated=false`؛ 19,007,328 blob bytes.
+- **Local Sync v4 — VERIFIED بر اساس گزارش Owner:** Local HEAD از `9c7c5a6934b1e0c66333ca406e543e9745276326` با fast-forward-only به `346976d7b76586e2aab28e44f57d4f0505733cf1` رسید؛ ancestry VERIFIED، 13 incoming tracked paths، بدون collision، tracked worktree/index CLEAN، 16 Untracked و 20 Ignored قبل/بعد بدون تغییر، exit code 0.
+- مسیر گزارش اجراشده در Windows: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-AGENT-010-LOCAL-SYNC-v4-20261215-214022.log`. متن فایل در این اتاق مستقیماً قابل‌خواندن نبود؛ مقادیر بالا از گزارش اجرا ارائه‌شده توسط Owner ثبت شده‌اند.
+- CI روی مبنای 346: Run #255 / `49610643730` FAILED؛ 104 مقصد نسبی ناموجود در شش Session Archive، صفر Anchor نامعتبر، صفر JSON نامعتبر؛ Inventory و Unit Tests به‌علت شکست Step قبلی SKIPPED.
+- QF-AGENT-010 v0.2.1 همچنان PREPARED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE؛ نصب دو فایل Global فقط با دستور صریح Owner.
+- QF-AGENT-009 و WB1-M04 مستقل و بدون تغییر: Mission v0.1.0، 22 AC، Allowlist ثابت 26 مسیر؛ شش یافتهٔ Review Alice هنوز باید رفع و سپس Review و Baseline تازهٔ Exact-HEAD انجام شود. Source Edit، migration و Schema change مجاز نیست.
+- فایل‌های محلی Untracked و Ignored، به‌ویژه `.opencode/agents/qf-planner.md`, `qf-implementer.md`, `qf-reviewer.md` و `opencode.jsonc` باید دست‌نخورده بمانند.
+
 ## 1. مأموریت اتاق جدید
 
 
@@ -269,8 +268,11 @@ OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes h
 
 ## 17. Latest verified documentation/CI checkpoint — 2026-12-15
 
-- OpenCode/Owner documentation commit currently observed before this correction: f7c9fc4bfca2717e5c9b134f63fa016970fe08f0; parent dbb4e26a0bc088839be509033bb261f4b3e09df5; recursive Tree 276 entries (235 blobs / 41 trees), truncated=false.
-- Latest exact-HEAD Repository Quality run 49609411760 FAILED at Step 3 due to 104 missing relative Markdown targets. Invalid anchors: 0. Invalid JSON: 0. External URL inventory and repository validator unit tests were skipped. Do not claim CI PASS. The failure is concentrated in Session archive links, as listed in Current Session Handoff §97.7.
-- QF-AGENT-010 v0.2.1 corrects the opencode.jsonc SHA reference to the exact value in M04 Execution Addendum. No local M04 configuration was modified.
-- QF-AGENT-010 two-file MVP remains NOT INSTALLED / NOT OPERATIONALLY ACTIVE. Owner installation instruction and runtime acceptance remain pending.
-- Local checkout remains UNVERIFIED since last local HEAD 9c7c5a6934b1e0c66333ca406e543e9745276326; perform guarded fast-forward only after clean tracked/index, ancestor and untracked/ignored collision checks.
+- Source checkpoint at the start of this continuity package: `assistant/direct-development` @ `346976d7b76586e2aab28e44f57d4f0505733cf1`; parent `f7c9fc4bfca2717e5c9b134f63fa016970fe08f0`.
+- `main` remains `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #2 remains OPEN / UNMERGED with base main and the development branch as head. Do not modify either without Owner direction.
+- Local Sync v4 reached exact source HEAD with exit code 0; tracked/index CLEAN; 16 Untracked and 20 Ignored inventories unchanged. Owner-supplied log: `QF-AGENT-010-LOCAL-SYNC-v4-20261215-214022.log` under `C:\Users\a\Downloads\QF-Transfer-Logs\`.
+- Exact-HEAD Repository Quality Push Run `49610643730` (#255) FAILED at Step 3. It reports 104 missing local targets in six archived Session files; comparison with prior Run `49609411760` on `f7c9fc4...` shows 104/104 identical findings, 0 added and 0 removed. Invalid anchors=0; invalid JSON=0; inventory/unit-test steps SKIPPED.
+- The 102 actionable Markdown destinations are archive-relocation defects (49 internal historic links plus 53 root-relative OpenCode documentation paths). The two `QSpan<const` findings are false positives caused by the validator accepting an empty Markdown link label before `(`; correct the parser and add a focused regression test in a separate technical commit. Do not weaken the gate.
+- The internal archive link destinations resolve to existing canonical files when restored relative to their original document roots. Archive prose and historical content must be preserved; only malformed destinations are repaired.
+- QF-AGENT-010 v0.2.1 is still NOT INSTALLED / NOT OPERATIONALLY ACTIVE. QF-AGENT-009/WB1-M04 remain frozen at 22 AC / exact 26 paths; Alice's six plan-review findings and fresh exact-HEAD pre-implementation baseline gate remain open.
+- Next: verify this docs-only commit and its read-back; inspect the CI triggered by it; then make the narrow validator-regex + regression-test correction in a separate commit and inspect CI on that exact SHA. No PR #2/main action.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.25.0
+- Version: 1.26.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -367,3 +367,12 @@
 - Alice found and corrected a typo in the opencode.jsonc hash reference inside QF-AGENT-010, matching the authoritative M04 Addendum. No actual local config was changed.
 - QF-GOV-002, QF-AGENT-009, WB1-M04 22 AC / exact 26-path boundary, four recorded hashes and trading restrictions remain unchanged. Local Windows clone still requires guarded fast-forward.
 - Successor-room boot: AI Start Here v1.5.0; Current Session Handoff §97.7; Knowledge Index §35; File Catalog §14.41; Root Next-Room Prompt v1.22.1.
+
+## 2026-12-15 — Local Sync v4, exact-HEAD CI diagnosis and continuation
+
+- Owner-provided Local Sync v4 report confirms local fast-forward to `346976d7b76586e2aab28e44f57d4f0505733cf1`, tracked/index CLEAN, 16 Untracked and 20 Ignored entries unchanged, exit code 0; log path recorded in Current Session Handoff §97.7.
+- Live GitHub re-read: `main` = `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #2 OPEN / UNMERGED, base main, head development @ 346976d7. No PR/main mutation.
+- Exact-HEAD Repository Quality Run `49610643730` FAILED with 104 archive-link findings; all 104 are identical to Run `49609411760` on parent `f7c9fc4...`. External inventory and validator-unit-test steps were SKIPPED.
+- Root causes categorized: 49 internal archive-relative destinations, 53 root-relative OpenCode documentation paths and 2 false positives from the empty-label link-regex edge case. Preserve archive content and CI enforcement.
+- QF-AGENT-010 v0.2.1 remains NOT INSTALLED / NOT OPERATIONALLY ACTIVE; QF-AGENT-009/WB1-M04 plan review remains CONDITIONAL / NOT APPROVED FOR IMPLEMENTATION; six Alice findings and the fresh exact-HEAD baseline gate remain open.
+- Canonical references: AI Start Here v1.5.0; Current Session Handoff §97.7 v1.94.0; Knowledge Index §35 v4.22.0; File Catalog §14.42 v0.50.0; Root Next-Room Prompt v1.22.2.

@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.21.0
+- Version: 4.22.0
 - Status: ACTIVE
 - Updated: 2026-12-15
 - Branch: `assistant/direct-development`
@@ -734,14 +734,14 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Stage 1 remains IN PROGRESS. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 
  
-## 35. QF-AGENT-010 practical manual MVP and 2026-12-15 continuity
+## 35. QF-AGENT-010 manual MVP, Local Sync v4 and 2026-12-15 continuity
 
-- Canonical target: QF-AGENT-010 v0.2.0; a controlled one-goal OpenCode engineering workforce remains the Owner-decided direction.
-- Interim MVP: two proposed global files (`qf-orchestrator.md` and `qf-deliver.md`) using human-mediated handoffs. Exact content is preserved in Session archive `session-ce1756cf-40cb-401e-9408-4571ac749124.md`, lines 4385–4627.
-- Alice found no documentation-level incompatibility: official OpenCode docs support the global Agent/Command directories and Command `subagent: false`. Automated child delegation remains denied; no project `subagent:*` policy is relaxed.
-- Installation, current local OpenCode version/config path, effective permissions, positive/negative probes and operational acceptance are **NOT EXECUTED / UNVERIFIED**. Do not call the MVP installed or active.
-- QF-AGENT-009 and WB1-M04 remain separate and unchanged: Mission v0.1.0, 22 ACs, 26-path allowlist, four recorded config hashes, Alice plan-review gate and fresh exact-HEAD baseline gate.
-- The live development branch before this documentation update was `dbb4e26a0bc088839be509033bb261f4b3e09df5`; `main` remained `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. Re-read refs after this update.
-- Exact-HEAD Repository Quality Run `49606308753` failed at relative Markdown path/JSON validation with 104 missing relative Markdown targets across six archived Session files. Inventory/unit-test steps were skipped. Treat this as archive-link quality debt, not product-code validation.
-- Last known local tracked state was clean at `9c7c5a6...` with 12 untracked entries; local state after remote advancement is UNVERIFIED. Synchronize only after a fresh safe inventory and collision-checked fast-forward.
-- Start the next ChatGPT room with the root prompt v1.22.0 and follow its Boot Sequence.
+- Canonical target: QF-AGENT-010 v0.2.1; the Owner-decided controlled one-goal OpenCode engineering-workforce direction remains unchanged.
+- Interim MVP: two proposed global files (`qf-orchestrator.md` and `qf-deliver.md`) using human-mediated handoffs. Exact content remains in Session archive `session-ce1756cf-40cb-401e-9408-4571ac749124.md`. The two files are PREPARED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE.
+- Local Sync v4: **VERIFIED from the Owner-provided execution report**; local `assistant/direct-development` advanced from `9c7c5a6...` to exact remote `346976d7b76586e2aab28e44f57d4f0505733cf1`; fast-forward-only, 13 incoming tracked paths, no collisions, tracked/index CLEAN, 16 Untracked and 20 Ignored inventories unchanged, exit code 0. Log path: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-AGENT-010-LOCAL-SYNC-v4-20261215-214022.log`. The log itself was not directly mounted in this room.
+- Live GitHub at the start of this package: development HEAD `346976d7...`; `main` `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`; PR #2 OPEN / UNMERGED, base main, head development. Keep PR/main unchanged.
+- Exact-HEAD Run `49610643730` (#255) FAILED: 104 missing relative targets, 0 invalid anchors, 0 invalid JSON; external inventory and unit tests SKIPPED. Compared with prior Run `49609411760`, all 104 source/destination/resolved findings are identical (0 added, 0 removed).
+- CI defect classification: 49 internal-link base errors across archived Session reports, 53 root-relative OpenCode documentation links in the 2026-12-15 archive that need absolute documentation URLs, and 2 false-positive `QSpan<const` targets produced by an empty-label parser-regex match. All intended internal targets were verified present in the exact source Tree. Preserve all history; correct paths only.
+- The validator false positive should be fixed in a separate technical commit by requiring a non-empty Markdown link label and adding a regression test. Do not weaken the CI gate.
+- QF-AGENT-009 / WB1-M04 remain independent and unchanged: Mission v0.1.0, 22 ACs, exact 26-path allowlist, four recorded config hashes, six unresolved Alice plan-review findings and fresh exact-HEAD baseline gate. No implementation handoff, source edit, migration or schema change before clearance.
+- Root Next-Room Prompt v1.22.2 and Current Session Handoff v1.94.0 are the navigation/current-state documents for this checkpoint. AI Start Here remains v1.5.0; no content/version change was needed.

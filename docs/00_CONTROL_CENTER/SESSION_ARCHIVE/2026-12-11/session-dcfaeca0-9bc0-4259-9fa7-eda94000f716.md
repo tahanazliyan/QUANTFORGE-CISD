@@ -14791,30 +14791,30 @@ Read file C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF2
 30: 
 31: | Subject | Canonical document |
 32: |---|---|
-33: | Product scope | [Product Master](docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md) |
-34: | Workbench product | [Workbench Product Charter](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md) |
-35: | Workbench build program | [QF-WB-6 Six-Stage Build Plan](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md) — OWNER APPROVED; Stage 1 IN PROGRESS; WB1-M01 ACCEPTED |
-36: | First Workbench Mission | [WB1-M01 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md) — ACCEPTED; see execution closeout |
-37: | Second Workbench Mission | [WB1-M02 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md) — ACCEPTED / INTEGRATED; see Package 002 closeout |
-38: | Third Workbench Mission | [WB1-M03 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md) — OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATED at commit `eaa70e7`; see [M03 closeout](Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md) |
-39: | Fourth Workbench Mission | [WB1-M04 Mission Brief](docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md) — OWNER APPROVED, 22 ACs / exact 26 paths; see [OpenCode Execution Addendum](docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md); implementation remains NOT STARTED pending fresh baseline |
-40: | System architecture | [System Architecture](docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md) |
-41: | OpenCode engineering workflow | [OpenCode Engineering Workflow](docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md) — Owner-approved local implementation route for WB1-M04; fresh Workbench baseline is still gated |
-42: | OpenCode external integrations | [QF-INT-001 Checklist](docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md) — design authorized; Internet/MT5/Workbench connections not yet activated |
-43: | Company roles and authority | [Company Operating Model](docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) |
-44: | Decisions | [Decision Register](docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |
-45: | Arena ZIP exchange | [Arena Offline Exchange Protocol](docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md) |
-46: | Git, PR and validation | [Development & Validation Governance](docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md) |
-47: | Repository hygiene (proposal) | [QF-REPO-002 Standard](docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md) |
-48: | Next execution sequence (proposal) | [Next Execution Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md) |
-49: | CISD engineering roadmap | [CISD Engineering Architecture & Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md) |
-50: | Knowledge navigation | [Project Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) |
-51: | File inventory | [File Catalog & System Map](docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md) |
-52: | Current execution snapshot | [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) |
+33: | Product scope | [Product Master](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_PRODUCT_MASTER_SPECIFICATION_FA.md) |
+34: | Workbench product | [Workbench Product Charter](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md) |
+35: | Workbench build program | [QF-WB-6 Six-Stage Build Plan](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_SIX_STAGE_BUILD_PLAN_FA.md) — OWNER APPROVED; Stage 1 IN PROGRESS; WB1-M01 ACCEPTED |
+36: | First Workbench Mission | [WB1-M01 Mission Brief](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_01_FA.md) — ACCEPTED; see execution closeout |
+37: | Second Workbench Mission | [WB1-M02 Mission Brief](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_02_FA.md) — ACCEPTED / INTEGRATED; see Package 002 closeout |
+38: | Third Workbench Mission | [WB1-M03 Mission Brief](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_03_FA.md) — OWNER ACCEPTED / MISSION CLOSED; AC-016 VERIFIED / PASS; PAYLOAD INTEGRATED at commit `eaa70e7`; see [M03 closeout](../../../../Arena/approved/WB1-M03/QF-WB1-M03-CLOSEOUT-2026-12-08.md) |
+39: | Fourth Workbench Mission | [WB1-M04 Mission Brief](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_STAGE_1_MISSION_04_FA.md) — OWNER APPROVED, 22 ACs / exact 26 paths; see [OpenCode Execution Addendum](../../../../docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md); implementation remains NOT STARTED pending fresh baseline |
+40: | System architecture | [System Architecture](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_SYSTEM_ARCHITECTURE_FA.md) |
+41: | OpenCode engineering workflow | [OpenCode Engineering Workflow](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_ENGINEERING_WORKFLOW_PILOT_FA.md) — Owner-approved local implementation route for WB1-M04; fresh Workbench baseline is still gated |
+42: | OpenCode external integrations | [QF-INT-001 Checklist](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_OPENCODE_EXTERNAL_INTEGRATION_CHECKLIST_FA.md) — design authorized; Internet/MT5/Workbench connections not yet activated |
+43: | Company roles and authority | [Company Operating Model](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md) |
+44: | Decisions | [Decision Register](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md) |
+45: | Arena ZIP exchange | [Arena Offline Exchange Protocol](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md) |
+46: | Git, PR and validation | [Development & Validation Governance](../../../../docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md) |
+47: | Repository hygiene (proposal) | [QF-REPO-002 Standard](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md) |
+48: | Next execution sequence (proposal) | [Next Execution Roadmap](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md) |
+49: | CISD engineering roadmap | [CISD Engineering Architecture & Roadmap](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md) |
+50: | Knowledge navigation | [Project Knowledge Index](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) |
+51: | File inventory | [File Catalog & System Map](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md) |
+52: | Current execution snapshot | [Current Session Handoff](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md) |
 53: 
 54: ## Arena delivery records
 55: 
-56: - [Arena directory](Arena/README.md): historical/optional sanitized closeouts plus the isolated, untrusted package mirror under `Arena/incoming/`. Files in the inbox are data-only; never execute, import into Workbench runtime or integrate them before Alice's independent review. Arena is not the active M04 engineering executor.
+56: - [Arena directory](../../../../Arena/README.md): historical/optional sanitized closeouts plus the isolated, untrusted package mirror under `Arena/incoming/`. Files in the inbox are data-only; never execute, import into Workbench runtime or integrate them before Alice's independent review. Arena is not the active M04 engineering executor.
 57: 
 58: ## Security and evidence principles
 59: 
@@ -14828,7 +14828,7 @@ Read file C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF2
 67: 
 68: ## Entry point
 69: 
-70: Start with [AI Start Here & Operating Protocol](docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md), then read the [Knowledge Index](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) and [Current Session Handoff](docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md). The root [Next-Room Prompt](00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md) is navigation only and does not override canonical documents.
+70: Start with [AI Start Here & Operating Protocol](../../../../docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md), then read the [Knowledge Index](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md) and [Current Session Handoff](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md). The root [Next-Room Prompt](../../../../00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md) is navigation only and does not override canonical documents.
 71: 
 72: ## QF-REPO-001 baseline integration checkpoint (historical; interim status superseded) — 2026-11-28
 73: 
@@ -14889,8 +14889,8 @@ Read file C:\Users\a\AppData\Roaming\MetaQuotes\Terminal\065434634B76DD288A1DDF2
 128: 
 129: ## Repository stewardship and next execution — 2026-11-28
 130: 
-131: - [QF-REPO-002 Repository Hygiene Standard](docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md): DRAFT / OWNER APPROVAL REQUIRED.
-132: - [Next Execution Roadmap](docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md): DRAFT / OWNER REVIEW REQUIRED; includes a detailed plan and a compressed technical dependency path.
+131: - [QF-REPO-002 Repository Hygiene Standard](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_REPOSITORY_HYGIENE_STANDARD_FA.md): DRAFT / OWNER APPROVAL REQUIRED.
+132: - [Next Execution Roadmap](../../../../docs/00_CONTROL_CENTER/QUANTFORGE_NEXT_EXECUTION_ROADMAP_FA.md): DRAFT / OWNER REVIEW REQUIRED; includes a detailed plan and a compressed technical dependency path.
 133: - Neither draft changes QF-GOV-002, Product Master, Strategy approval, repository security settings, permissions, branch policy or trading authorization.
 134: - Until Taha approves the standard, it is a prepared proposal, not an enforced repository rule.
 135: 
