@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.22.0
+- Version: 4.23.0
 - Status: ACTIVE
 - Updated: 2026-12-15
 - Branch: `assistant/direct-development`
@@ -745,3 +745,15 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - The validator false positive should be fixed in a separate technical commit by requiring a non-empty Markdown link label and adding a regression test. Do not weaken the CI gate.
 - QF-AGENT-009 / WB1-M04 remain independent and unchanged: Mission v0.1.0, 22 ACs, exact 26-path allowlist, four recorded config hashes, six unresolved Alice plan-review findings and fresh exact-HEAD baseline gate. No implementation handoff, source edit, migration or schema change before clearance.
 - Root Next-Room Prompt v1.22.2 and Current Session Handoff v1.94.0 are the navigation/current-state documents for this checkpoint. AI Start Here remains v1.5.0; no content/version change was needed.
+
+
+## 36. Repository Quality remediation complete — 2026-12-15
+
+- Current verified source checkpoint: `assistant/direct-development` @ `805793f62230b307748689c7cd9987c49d883ba4`; PR #2 OPEN / UNMERGED against main; `main` unchanged at `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`.
+- Documentation/archive remediation: commit `fdfb9c91804389c2578b311f01d2bf12d2f35c2b`; 102 Markdown link destinations corrected across four existing Session archives, with history preserved.
+- Parser correction and regression test: commit `805793f62230b307748689c7cd9987c49d883ba4`; exactly the validator and its unit test changed. The parser now rejects empty Markdown labels; CI gate remains intact.
+- Exact-SHA Repository Quality Run #259 (`49615354978`) PASS: 145 Markdown; 109 relative targets; 0 missing; 0 invalid anchors; 11 JSON / 0 invalid; 216 unique external URLs in the offline inventory; 20/20 unit tests PASS.
+- This is Repository Quality PASS only; it is not Workbench or WB1-M04 runtime/AC validation.
+- Owner Local Sync v4 last verified local HEAD 346976d. The live remote at 805793f is two commits ahead; current local parity/status is NOT VERIFIED until a collision-checked fast-forward and inventory read-back.
+- QF-AGENT-010 v0.2.1 remains NOT INSTALLED; QF-AGENT-009/WB1-M04 remains CONDITIONALLY BLOCKED by six unresolved Alice review findings and the fresh exact-HEAD baseline gate. Keep the two streams independent.
+- Current continuation references: Root Prompt v1.22.3; Current Session Handoff §97.8 v1.95.0; File Catalog §14.43 v0.51.0; AI Start Here v1.5.0 unchanged.

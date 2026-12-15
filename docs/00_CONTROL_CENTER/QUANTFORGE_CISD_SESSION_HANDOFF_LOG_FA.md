@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Session Handoff Log
 
 - Document ID: QF-CISD-HANDOFF-LOG-001
-- Version: 1.26.0
+- Version: 1.27.0
 - Status: ACTIVE / APPEND-ONLY METADATA
 - Branch: `assistant/direct-development`
 
@@ -376,3 +376,14 @@
 - Root causes categorized: 49 internal archive-relative destinations, 53 root-relative OpenCode documentation paths and 2 false positives from the empty-label link-regex edge case. Preserve archive content and CI enforcement.
 - QF-AGENT-010 v0.2.1 remains NOT INSTALLED / NOT OPERATIONALLY ACTIVE; QF-AGENT-009/WB1-M04 plan review remains CONDITIONAL / NOT APPROVED FOR IMPLEMENTATION; six Alice findings and the fresh exact-HEAD baseline gate remain open.
 - Canonical references: AI Start Here v1.5.0; Current Session Handoff §97.7 v1.94.0; Knowledge Index §35 v4.22.0; File Catalog §14.42 v0.50.0; Root Next-Room Prompt v1.22.2.
+
+
+## 2026-12-15 — Exact-SHA Repository Quality remediation PASS
+
+- Commit `fdfb9c91804389c2578b311f01d2bf12d2f35c2b` corrected 102 archive Markdown destinations across four existing Session files; no historical content was removed.
+- The intermediate Run #257 (`49615084825`) isolated two `QSpan<const` false positives. The separate technical commit `805793f62230b307748689c7cd9987c49d883ba4` changed only the validator and its unit test, requiring non-empty link labels and adding a C++ lambda regression test.
+- Exact-SHA Repository Quality Run #259 (`49615354978`) on 805793f completed SUCCESS: validator PASS (0 missing / 0 invalid anchors / 0 invalid JSON), offline inventory completed (216 unique URLs), and 20/20 unit tests PASS.
+- Current live development source checkpoint 805793f; main remains 2cfe5ce; PR #2 OPEN / UNMERGED. No PR/main mutation.
+- Last Owner-reported Local Sync v4 is at 346976d. Remote comparison shows 2 commits ahead / 0 behind; a new guarded local fast-forward and post-sync untracked/ignored inventory are required.
+- QF-AGENT-010 v0.2.1 remains NOT INSTALLED. WB1-M04 remains CONDITIONALLY BLOCKED by Alice's six review findings and fresh exact-HEAD baseline requirement.
+- Canonical references: AI Start Here v1.5.0; Root Prompt v1.22.3; Current Session Handoff §97.8 v1.95.0; Knowledge Index §36 v4.23.0; File Catalog §14.43 v0.51.0.

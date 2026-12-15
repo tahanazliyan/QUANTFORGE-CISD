@@ -1,13 +1,13 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.94.0
+- Version: 1.95.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-15
 
 > Historical-state rule: Sections 1–96 are dated checkpoints. Section 97 records the 2026-12-15 QF-AGENT-010 practical two-file manual MVP, GitHub documentation updates, latest CI result and local synchronization gate. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
-- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.22.2, then follow the mandatory Boot Sequence.
+- Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.22.3, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active branch: `assistant/direct-development`
 - Historical remote HEAD after Handoff PR #27 merge: `8dbab2b2c57125deeb71281dedfaf77d458ec1dc` (2026-11-25).
@@ -3238,3 +3238,21 @@ These are technical interpretations within Mission v0.1.0; they do not extend th
 - **QF-AGENT-009 / WB1-M04 remain unchanged:** Mission v0.1.0, 22 ACs, exact 26-path allowlist (20 CREATE + 6 MODIFY). Alice's six plan-review findings remain unresolved; Plan Review is CONDITIONAL / NOT APPROVED FOR IMPLEMENTATION. No qf-implementer activation, source edit, migration or schema change; no AC is promoted to PASS. Previous 224/224 baseline at `751da212...` is historical and cannot substitute for a fresh exact-HEAD baseline after review clearance.
 - MT5 remains READ_ONLY; Signal-only/Shadow sends no orders; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED. Local OpenCode untracked/ignored files remain preserved.
 - **Next action:** publish/read back the documentation/archive-link repair only; inspect resulting exact-SHA CI. Then repair the parser false-positive and add its regression test in a separate, narrowly scoped technical commit; inspect the exact resulting CI run. Keep PR #2 and main untouched.
+
+
+### 97.8 Exact-HEAD Repository Quality remediation and PASS — 2026-12-15
+
+- **VERIFIED — live state at the start of this checkpoint:** development branch `assistant/direct-development` = `805793f62230b307748689c7cd9987c49d883ba4`; `main` = `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. PR #2 is OPEN / UNMERGED, base main, head development @ 805793f. No PR/main write was performed.
+- **VERIFIED — documentation/archive correction commit:** `fdfb9c91804389c2578b311f01d2bf12d2f35c2b`, parent 346976d. It changed nine existing Markdown files: five continuity documents and four Session archives. It corrected 102 actual Markdown destinations (49 internal archive-relative destinations and 53 root-relative OpenCode documentation URLs). No archive content was removed.
+- The exact-SHA CI on fdfb9c (`49615084825`, Run #257) reduced the validator failure from 104 to exactly two `QSpan<const` false positives. This isolated the remaining defect to the empty-label Markdown regex; external inventory and unit tests remained skipped on that intermediate commit.
+- **VERIFIED — narrow technical fix commit:** `805793f62230b307748689c7cd9987c49d883ba4`, parent fdfb9c. Exactly two files changed: `tools/repository-quality/validate_repository.py` and `tools/repository-quality/tests/test_validate_repository.py`. The inline Markdown link-label regex now requires one or more label characters; a regression test confirms a C++ lambda expression `[](QSpan<const USHORT> groups)` is not parsed as a link. No CI gate or unrelated validator behavior was loosened.
+- **PASS — exact-SHA Repository Quality Run #259:** Run ID `49615354978`; job `repository-quality` ID `152795682635`; tested SHA exactly 805793f; conclusion SUCCESS.
+- Step 3 Validator PASS: 145 Markdown scanned; 109 relative targets; 0 missing targets; 0 invalid anchors; 11 JSON parsed; 0 invalid JSON.
+- Step 4 External URL Inventory PASS: inventory completed; 216 unique URLs after fragment normalization (795 external URL occurrences were observed by the validator; the offline inventory deduplicates them).
+- Step 5 Unit Tests PASS: 20 tests ran, 20/20 OK, including `test_does_not_treat_cpp_lambda_template_as_empty_label_markdown_link`.
+- This PASS is limited to the Repository Quality workflow on exact SHA 805793f. It is not a Workbench/M04 runtime baseline and does not pass any of the 22 M04 ACs.
+- **VERIFIED — File Tree at 805793f:** Tree SHA `8d0897f95803b81943f8ca4038c199d0a6a8b44a`; 276 entries = 235 blobs + 41 trees; 19,015,545 blob bytes; untruncated. File Catalog §14.43 records the extension breakdown.
+- **Local synchronization delta:** the last Owner-reported Local Sync v4 ended at 346976d and preserved 16 Untracked / 20 Ignored entries. Compare 346976d...805793f reports 2 commits ahead / 0 behind. The current local checkout has not been synced or re-inventoried after these two remote commits; do not claim current local parity or present clean status as freshly verified.
+- Ruleset/branch-protection enforcement remains UNVERIFIED due the API/permission limitation recorded in §97.7.
+- QF-AGENT-010 remains v0.2.1 PREPARED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE; installation requires explicit Owner instruction. QF-AGENT-009/WB1-M04 remains 22 AC / exact 26 paths; Alice's six findings are still unresolved and implementation remains CONDITIONAL / NOT APPROVED. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Next: perform a guarded local fast-forward to the then-current live development SHA, compare all Untracked/ignored inventory with the saved Sync v4 evidence, and preserve local OpenCode files. Separately correct the M04 plan findings and obtain Alice's independent approval before a fresh exact-HEAD baseline and any source implementation.

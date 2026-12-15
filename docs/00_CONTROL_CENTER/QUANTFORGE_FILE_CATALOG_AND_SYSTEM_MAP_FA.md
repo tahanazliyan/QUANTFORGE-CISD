@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.50.0
+- Version: 0.51.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
 - Last refreshed: 2026-12-15
-- Latest audited source Tree checkpoint at the start of this continuity package: HEAD `346976d7b76586e2aab28e44f57d4f0505733cf1`, Tree `60e64e87ef52322c911a7f0d09c1a7869d7d22ed` (276 entries = 235 blobs + 41 tree entries; 19,007,328 blob bytes; `truncated=false`).
-- This catalog inventory is the exact pre-continuity-package source snapshot. The current continuity package modifies existing documentation/archive files only; re-read the resulting Tree after publication before treating its byte count as current.
+- Latest audited source Tree checkpoint at the start of this continuity package: HEAD `805793f62230b307748689c7cd9987c49d883ba4`, Tree `8d0897f95803b81943f8ca4038c199d0a6a8b44a` (276 entries = 235 blobs + 41 tree entries; 19,015,545 blob bytes; `truncated=false`).
+- This catalog inventory is the exact source Tree snapshot at 805793f before this continuity-only refresh. Re-read the live Tree after publication for the next checkpoint.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1516,3 +1516,15 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Run `49609411760` on parent `f7c9fc4...` has the same 104 exact source/destination/resolved findings. The current docs-only commit itself is therefore not the origin of these defects.
 - Remediation is split: preserve archive text and repair the 102 actual link destinations; then fix the empty-label Markdown parser false positive (`QSpan<const`) with a focused unit test in a separate technical commit. No CI gate is relaxed.
 - This inventory is a parent-tree checkpoint; do not claim the resulting post-commit Tree byte count until GitHub read-back of the new SHA.
+
+
+## 14.43 — 2026-12-15 — Repository Quality remediation and exact-SHA PASS
+
+- Exact source HEAD before this catalog refresh: `805793f62230b307748689c7cd9987c49d883ba4`.
+- Recursive Tree SHA: `8d0897f95803b81943f8ca4038c199d0a6a8b44a`; 276 entries = 235 blobs + 41 tree entries; 19,015,545 blob bytes; `truncated=false`.
+- Tracked file inventory: 145 Markdown, 11 JSON, 58 Python, 11 PowerShell, 3 ZIP, 2 TXT, 2 YAML, 1 SVG, 1 TOML and 1 `.gitignore`.
+- Documentation/archive link correction commit: `fdfb9c91804389c2578b311f01d2bf12d2f35c2b`; nine existing Markdown files, 102 destination corrections, no archive content deletion.
+- Validator correction commit: `805793f62230b307748689c7cd9987c49d883ba4`; exactly two existing paths changed (validator + regression tests); non-empty Markdown link labels enforced.
+- Exact-SHA Repository Quality Run #259 (`49615354978`) completed SUCCESS: 145 Markdown, 109 relative targets, 0 missing, 0 invalid anchors, 11 JSON parsed / 0 invalid; offline inventory 216 unique URLs; 20/20 validator unit tests PASS.
+- These results are repository-quality evidence only. Workbench runtime and WB1-M04 ACs remain outside this check.
+- Owner-provided Local Sync v4 last verified Local HEAD 346976d. Remote compare to 805793f is 2 commits ahead / 0 behind; local HEAD/status now require another guarded sync. The 16 Untracked and 20 Ignored counts are the last known inventory at 346976d, not a fresh post-sync result.
