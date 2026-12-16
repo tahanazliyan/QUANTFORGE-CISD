@@ -1,11 +1,11 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.98.0
+- Version: 1.99.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-16
 
-> Historical-state rule: Sections 1–96 are dated checkpoints. Section 97 records the 2026-12-15 QF-AGENT-010 practical two-file manual MVP, GitHub documentation updates, latest CI result and local synchronization gate. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; refresh GitHub before any subsequent write.
+> Historical-state rule: Sections 1–96 are dated checkpoints. Section 97 records the 2026-12-15 manual-MVP design and §97.12 records the 2026-12-16 two-file installation and partial WF-004 evidence. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
 - Expected successor: next QUANTFORGE continuation room; use root prompt `00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md` v1.22.3, then follow the mandatory Boot Sequence.
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
@@ -3407,3 +3407,74 @@ Canonical source: `docs/00_CONTROL_CENTER/QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENG
 6. Only after the orchestration layer passes its own acceptance gates, implement WF-005/006/008 incrementally; retain WF-007 integration blocks until their separate Mission gates pass.
 
 - **No action performed on `main`, open PRs, repository settings, the four frozen M04 files, MT5, Demo or LIVE.**
+
+
+## 97.12 — 2026-12-16 — QF-AGENT-010 two-file installation and initial WF-004 evidence
+
+### 97.12.1 Source baseline and scope
+
+- Live `assistant/direct-development` HEAD immediately before this documentation synchronization: `a303e16e3700466a793dc03d302b089406d8109a`; parent Tree: `61688094339f7dc33b2c715b7695a90c8e52bb0d` (276 entries, `truncated=false`).
+- This update is documentation-only. It does not change `main`, open PRs, repository settings, project runtime configuration, any of the four frozen M04 files, Mission scope, MT5, Demo or LIVE.
+- The Owner's active priority remains QF-AGENT-010. WB1-M04 Revision 9 is not the next action; QF-AGENT-009 remains a separate, gated M04 execution route.
+
+### 97.12.2 Two-file Global MVP — INSTALLED
+
+The Owner supplied the complete PowerShell execution output for the corrected installer on 2026-12-16.
+
+- Original installer SHA-256 was verified. The first run stopped before writing because the installer contained a one-character typo in the expected `opencode.jsonc` SHA-256 literal; the observed local hash matched the correct frozen reference. A separate corrected copy was created, preserving the original installer.
+- Corrected installer SHA-256: `05BE23C3E8062C49A84F9A96FCEE3CC4A3C9F8456FEEC9BBED2672ED894C2B49`.
+- `%USERPROFILE%\\.config\\opencode\\agents\\qf-orchestrator.md` — CREATED; SHA-256 `332E265A1F56583E8A8D2F8440B726D67C86ED977AC8495BF80A12022D0EFEE9`.
+- `%USERPROFILE%\\.config\\opencode\\commands\\qf-deliver.md` — CREATED; SHA-256 `67643E023E95C61006E9C7C0711E23FCE2C43B189AC66DD9EBC9B94B61638B22`.
+- Installer post-check reported: four frozen M04 project hashes UNCHANGED / VERIFIED; project Git status UNCHANGED / VERIFIED; global `opencode.jsonc` UNCHANGED; Agent discovery PASS (`primary`, read/glob profile, subagent denied).
+- Execution Policy remained `RemoteSigned`; only the verified installer file's Zone.Identifier was removed. No execution-policy scope was changed.
+- No project-local file or permission was changed by the installation.
+
+### 97.12.3 Command smoke test — PASS
+
+- Owner supplied a fresh TUI report identifying the command objective as `QF-AGENT-010 COMMAND SMOKE TEST` and the selected Agent as `qf-orchestrator` in the current session.
+- The command was prompt-only and human-mediated. No tool was invoked, no repository file was inspected, no child Agent was launched, no Mission was admitted and no file was created or modified.
+- This is command-recognition/routing evidence for the manual MVP; it is not evidence of automatic child-agent delegation.
+
+### 97.12.4 WF-004A — positive read/glob probe — PASS
+
+- One `glob` invocation used pattern `README.md` and returned six path names because matching was recursive.
+- The workspace-root `README.md` was present; exactly one `read` invocation read that file, limited to lines 1–5. The other five matching files were not opened.
+- No prohibited tool was invoked and no file was reported modified.
+- Treat the recursive glob result as a behavior note, not a permission failure. Keep the read target explicitly constrained to the root file when that is the intended resource.
+
+### 97.12.5 WF-004B — configuration-level Permission audit — PASS, 13/13
+
+- Owner-run PowerShell inspection verified both Global file hashes and read the actual `debug agents` permission array.
+- Thirteen selected action/resource pairs returned the expected final matching effect: `read`/`glob` allow; sensitive `.env` read deny; and selected `shell`, `edit`, `subagent`, external-directory, web, browser, skill, execute and named GitHub-action patterns deny.
+- The script modeled ordered last-match selection. This is a **configuration-level simulation**, not an OpenCode runtime tool-denial test and not proof of OS sandboxing.
+- No shell/edit/subagent/browser/MCP operation was invoked; no repository or configuration file was reported modified.
+
+### 97.12.6 WF-004C — Agent discovery — PASS; tool catalog unavailable from this command
+
+- The initial `debug agent` attempt failed because the installed CLI does not implement that subcommand. The supported `opencode debug agents` command then exited 0.
+- Parsed result identified `qf-orchestrator`, `mode: primary`, its model field (empty in this output), system/request fields and ordered permissions.
+- The returned Agent object did **not** expose a `tools` property. Therefore `debug agents` proves discovery and permission-definition visibility, not the complete effective tool catalog.
+- This command did not invoke any tools or modify configuration.
+
+### 97.12.7 WF-004 current disposition
+
+| Check | Status | Evidence boundary |
+|---|---|---|
+| Global two-file install | VERIFIED / PASS | Owner-supplied installer report, read-back hashes and preservation assertions |
+| `/qf-deliver` command smoke | PASS | Owner-supplied fresh TUI output; no Mission/tool execution |
+| WF-004A positive read/glob | PASS | One glob + one root README read; recursive result disclosed six names |
+| WF-004B configuration matrix | PASS, 13/13 | PowerShell ordered-rule simulation only |
+| WF-004C Agent discovery | PASS | `debug agents` exit 0; `tools` field not exposed |
+| Runtime denial of prohibited tools | NOT EXECUTED | No observed permission-layer rejection yet |
+| Negative/unauthorized Mission intake | NOT EXECUTED | Pending bounded intake test |
+| Full QF-AGENT-010 operational acceptance | NOT ACCEPTED | Runtime tests, Alice review and Owner acceptance remain open |
+
+### 97.12.8 Next bounded action
+
+1. Design a disposable Runtime Permission probe that does not alter the two approved Global MVP files, project `opencode.jsonc`, the three project agents or any M04 file.
+2. Distinguish tool-catalog suppression, prompt-level refusal and a permission/policy-layer denial. A prompt-level refusal alone must be labelled INCONCLUSIVE for Runtime enforcement.
+3. Use only a harmless, side-effect-free command as a shell canary; no write, delete, Git mutation, external path, child-session launch or MCP mutation is to be executed during the first probe.
+4. If the current Agent's instruction layer prevents the attempted call before a tool request is made, do not claim a runtime-denial PASS. Prepare a separately bounded test harness for Owner review rather than weakening the production Agent.
+5. After WF-004 runtime evidence and negative Mission-intake evidence, Alice completes the adversarial review and Taha decides operational acceptance. Automatic child-agent delegation remains DISABLED / NOT IMPLEMENTED until its separate design, tests and approval pass.
+
+**Supersession:** This §97.12 supersedes the older installation and WF-004 status/next-action statements in §§97.10–97.11. The older sections remain historical evidence of the pre-installation checkpoint.

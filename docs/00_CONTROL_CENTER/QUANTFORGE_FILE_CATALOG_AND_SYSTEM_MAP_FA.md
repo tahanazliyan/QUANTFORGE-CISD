@@ -1,14 +1,14 @@
 # QUANTFORGE-CISD — فهرست جامع فایل‌ها و نقشه سیستم
 
 - Document ID: QF-CISD-FILE-CATALOG-001
-- Version: 0.51.0
+- Version: 0.52.0
 - Status: CANONICAL INVENTORY BASELINE / LIVING DOCUMENT
 - Created: 2026-11-25
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Inventory branch: `assistant/direct-development`
-- Last refreshed: 2026-12-15
-- Latest audited source Tree checkpoint at the start of this continuity package: HEAD `805793f62230b307748689c7cd9987c49d883ba4`, Tree `8d0897f95803b81943f8ca4038c199d0a6a8b44a` (276 entries = 235 blobs + 41 tree entries; 19,015,545 blob bytes; `truncated=false`).
-- This catalog inventory is the exact source Tree snapshot at 805793f before this continuity-only refresh. Re-read the live Tree after publication for the next checkpoint.
+- Last refreshed: 2026-12-16
+- Latest audited source Tree checkpoint before this 2026-12-16 continuity synchronization: HEAD `a303e16e3700466a793dc03d302b089406d8109a`, Tree `61688094339f7dc33b2c715b7695a90c8e52bb0d` (276 entries; `truncated=false`).
+- This catalog inventory remains an inventory snapshot; the post-publication Tree must be re-read after the documentation commit. Do not infer changed blob bytes or a post-commit Tree SHA from the parent checkpoint.
 - Latest verified WB1-M03 implementation integration commit: `eaa70e7abe3d942e7317561f0cc1d5f671fb2d53` (exact ten-path allowlist, remote read-back and exact-SHA Repository Quality CI PASS).
 - Catalog path: `docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md`
 - Audience: Project owner, technical leadership, engineering/research contributors and future AI work sessions
@@ -1528,3 +1528,16 @@ Scope is 17 create-only additions; no delete, rename or out-of-allowlist path. T
 - Exact-SHA Repository Quality Run #259 (`49615354978`) completed SUCCESS: 145 Markdown, 109 relative targets, 0 missing, 0 invalid anchors, 11 JSON parsed / 0 invalid; offline inventory 216 unique URLs; 20/20 validator unit tests PASS.
 - These results are repository-quality evidence only. Workbench runtime and WB1-M04 ACs remain outside this check.
 - Owner-provided Local Sync v4 last verified Local HEAD 346976d. Remote compare to 805793f is 2 commits ahead / 0 behind; local HEAD/status now require another guarded sync. The 16 Untracked and 20 Ignored counts are the last known inventory at 346976d, not a fresh post-sync result.
+
+
+## 14.44 — 2026-12-16 — QF-AGENT-010 two-file Global MVP installation and WF-004 evidence
+
+- Canonical workforce source: `QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md` v0.2.2.
+- Exactly two Global files were installed outside the repository: `%USERPROFILE%\\.config\\opencode\\agents\\qf-orchestrator.md` (SHA-256 `332E265A1F56583E8A8D2F8440B726D67C86ED977AC8495BF80A12022D0EFEE9`) and `%USERPROFILE%\\.config\\opencode\\commands\\qf-deliver.md` (SHA-256 `67643E023E95C61006E9C7C0711E23FCE2C43B189AC66DD9EBC9B94B61638B22`).
+- The Owner-run installation report verified four frozen M04 hashes, project Git status and global `opencode.jsonc` unchanged.
+- The slash-command smoke test routed to `qf-orchestrator` in the current TUI and performed no Mission/tool operation.
+- WF-004A positive read/glob probe: PASS; six recursive paths returned, one root README read only.
+- WF-004B configuration-level Permission matrix: 13/13 PASS. It is a PowerShell simulation of ordered last-match selection, not runtime denial evidence.
+- WF-004C Agent discovery: PASS via `opencode debug agents`; the result exposes permissions but no `tools` property.
+- Runtime-denial tests and negative Mission intake remain NOT EXECUTED. The installed manual MVP is not yet operationally accepted; automatic delegation remains disabled.
+- This entry updates the catalog status only; it does not add/remove repository files or change the M04 allowlist. The parent Tree checkpoint for this package is recorded in the catalog header; re-read the resulting Tree after publication.

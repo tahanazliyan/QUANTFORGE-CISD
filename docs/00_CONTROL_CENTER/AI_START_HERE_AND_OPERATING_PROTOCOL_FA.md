@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — نقطه ورود هوش مصنوعی و پروتکل عملیاتی پایدار
 
 - Document ID: QF-CISD-AI-BOOT-001
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: ACTIVE / MANDATORY
-- Effective date: 2026-12-15
+- Effective date: 2026-12-16
 - Applies to: every ChatGPT room and every assistant instance working on this repository
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Active development branch: `assistant/direct-development`
@@ -255,13 +255,13 @@ The OpenHands / WSL / Docker / local-LLM evaluation is RETIRED from the active Q
 - MT5 begins READ_ONLY; Demo requires separate authorization; LIVE remains DISABLED / LOCKED / NOT AUTHORIZED.
 - For WB1-M04 engineering, read the execution Addendum and Owner Approval Record v1.1.0. Fresh exact-HEAD preflight and Workbench test baseline must pass before any source edit. Do not expand the 26-path allowlist. QF-INT-001 remains separate and gated; Workbench has no AI/MCP runtime dependency. For any external integration, read the OpenCode External Integration Checklist. MT5 remains READ_ONLY; Demo is NOT AUTHORIZED; LIVE is DISABLED / LOCKED / NOT AUTHORIZED.
 
-## 15. QF-AGENT-010 practical two-file manual MVP — 2026-12-15
+## 15. QF-AGENT-010 practical two-file manual MVP — 2026-12-16
 
-- Canonical target and status: read QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md v0.2.1. The broad one-goal engineering workforce is an Owner-decided target; the first increment is only a human-mediated two-file MVP.
-- Candidate global files: ~/.config/opencode/agents/qf-orchestrator.md and ~/.config/opencode/commands/qf-deliver.md. They are NOT repository files and are NOT INSTALLED.
-- The orchestrator is primary and read/glob-only. The command is prompt-only, routes to qf-orchestrator with subagent: false, and passes $ARGUMENTS. The Operator manually runs the existing primary qf-planner, qf-implementer, and qf-reviewer; the orchestrator does not claim child-agent delegation.
-- Keep the project subagent:* deny, opencode.jsonc, and the three existing project QF Agent definitions unchanged. QF-AGENT-009 remains active for WB1-M04 only; preserve its 22 AC and exact 26-path allowlist and four recorded configuration hashes.
-- Installation requires explicit Owner instruction for the exact two global files. Runtime discovery/effective permissions and positive/negative acceptance tests remain UNVERIFIED / NOT EXECUTED; installation alone would not prove operational activation.
-- The four-file project-local proposal in Session archive session-c051b19d-6d2b-4054-8908-4571ac749124.md is superseded by the two-file global candidate in session-ce1756cf-40cb-401e-9408-4571ac749124.md.
-- Latest exact-HEAD Repository Quality run before this document sync: 49609411760 on f7c9fc4, FAILED due to 104 missing relative Markdown targets in six archived Session files; 0 invalid local anchors and 0 invalid JSON. Inventory and validator-unit tests were skipped. Correct the archive-link debt or record an approved validation scope before claiming CI PASS.
-- For current room continuity, read Current Session Handoff §97.7, Knowledge Index §35, File Catalog §14.41 and Root Next-Room Prompt v1.22.1; always verify live GitHub refs before work.
+- Canonical workforce document: `QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md` v0.2.2. The broad one-goal engineering workforce remains an Owner-decided target; the first increment is a human-mediated two-file manual MVP.
+- Exactly two Global files are installed outside the repository: `~/.config/opencode/agents/qf-orchestrator.md` and `~/.config/opencode/commands/qf-deliver.md`. Their SHA-256 values are recorded in Current Session Handoff §97.12.
+- The orchestrator is `primary`, read/glob-only with sensitive reads denied and subagent denied. The command is prompt-only, routes to `qf-orchestrator` with `subagent: false`, and passes `$ARGUMENTS`. The Operator manually runs existing primary `qf-planner`, `qf-implementer` and `qf-reviewer`; automatic child-agent delegation is DISABLED.
+- Owner-supplied tests: command-routing smoke PASS; WF-004A actual read/glob positive probe PASS; WF-004B configuration-level Permission matrix 13/13 PASS (simulation, not runtime enforcement); WF-004C `debug agents` Agent discovery PASS. The debug object does not expose a `tools` property.
+- Runtime-denial tests and negative Mission-intake tests remain NOT EXECUTED. The MVP is INSTALLED / INITIAL CHECKS PASS / ACCEPTANCE INCOMPLETE / NOT YET OPERATIONALLY ACCEPTED.
+- Keep project `subagent:*` deny, project `opencode.jsonc`, the three existing project QF Agent definitions and all four frozen M04 hashes unchanged. QF-AGENT-009 remains active for WB1-M04 only; preserve its 22 AC and exact 26-path allowlist.
+- The four-file project-local proposal in Session archive `session-c051b19d-6d2b-4054-8908-4571ac749124.md` is superseded by the two-file global manual MVP. The exact original candidate and installation context remain in Session archive `session-ce1756cf-40cb-401e-9408-4571ac749124.md`.
+- For current room continuity, read Current Session Handoff §97.12, Knowledge Index §37, File Catalog §14.44, Root Next-Room Prompt v1.22.4 and QF-AGENT-010 v0.2.2; always verify live GitHub refs before work.

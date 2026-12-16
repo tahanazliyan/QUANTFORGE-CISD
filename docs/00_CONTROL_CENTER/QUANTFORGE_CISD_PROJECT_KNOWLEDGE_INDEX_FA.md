@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — فهرست دانش مرجع و قواعد جلوگیری از تکرار
 
 - Document ID: QF-CISD-KNOWLEDGE-INDEX-001
-- Version: 4.23.0
+- Version: 4.24.0
 - Status: ACTIVE
-- Updated: 2026-12-15
+- Updated: 2026-12-16
 - Branch: `assistant/direct-development`
 
 ## 1. مأموریت
@@ -57,7 +57,7 @@
 | مدل canonical شاخص پیشرفت مهندسی | `docs/00_CONTROL_CENTER/PROJECT_PROGRESS_MODEL.json` و `tools/project-progress/render_progress.py` | تنها منبع وزن مراحل، Gateها، وضعیت و محاسبه؛ README بلوک تولیدشده را نمایش می‌دهد |
 | چک‌لیست Authority و Calendar Closure | `docs/00_CONTROL_CENTER/AUTHORITY_CALENDAR_WORK_PACKAGE_CHECKLIST_FA.md` | تنها مرجع تیک‌زدن مراحل این بسته تا Commit تجمیعی و اعتبارسنجی محلی |
 | مدل عملیاتی شرکت، Workbench و OpenCode Engineering | `docs/00_CONTROL_CENTER/QUANTFORGE_COMPANY_OPERATING_MODEL_AND_LOCAL_EVIDENCE_PIPELINE_FA.md` | مرجع فعال نقش‌ها، اختیارات، Workbench، اجرای OpenCode و ورودی‌های اختیاری/غیرقابل‌اعتماد Arena |
-| نیروی مهندسی کنترل‌شده و فرمان `/qf-deliver` | `docs/00_CONTROL_CENTER/QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md` | مرجع هدف workforce و MVP دستی دو فایلی؛ نصب/فعال‌سازی و آزمون runtime باید جداگانه اثبات شود و QF-AGENT-009 را تغییر نمی‌دهد |
+| نیروی مهندسی کنترل‌شده و فرمان `/qf-deliver` | `docs/00_CONTROL_CENTER/QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md` | مرجع هدف workforce و MVP دستی دو فایلی؛ Global MVP نصب شده و آزمون‌های اولیه PASS هستند، اما Runtime denial و پذیرش عملیاتی کامل باز است؛ QF-AGENT-009 را تغییر نمی‌دهد. |
 | فهرست شناسه‌های تصمیم شرکت و عملیات محلی | `docs/00_CONTROL_CENTER/QUANTFORGE_DECISION_REGISTER_FA.md` | ایندکس شناسه‌های پایدار تصمیم؛ متن و rationale در سند canonical مدل عملیاتی |
 | چشم‌انداز تاریخی سازمانی QUANTFORGE | `docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md` §15 | پژوهش تاریخی/غیر-normative؛ در تعارض با مدل عملیاتی جدید، سند مصوب جدیدتر مرجع فعال است |
 | تاریخچه انتقال اتاق‌ها | `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md` | فقط metadata و ارجاع؛ append-only |
@@ -757,3 +757,15 @@ The preceding dated checkpoints remain historical. Use the live branch HEAD and 
 - Owner Local Sync v4 last verified local HEAD 346976d. The live remote at 805793f is two commits ahead; current local parity/status is NOT VERIFIED until a collision-checked fast-forward and inventory read-back.
 - QF-AGENT-010 v0.2.1 remains NOT INSTALLED; QF-AGENT-009/WB1-M04 remains CONDITIONALLY BLOCKED by six unresolved Alice review findings and the fresh exact-HEAD baseline gate. Keep the two streams independent.
 - Current continuation references: Root Prompt v1.22.3; Current Session Handoff §97.8 v1.95.0; File Catalog §14.43 v0.51.0; AI Start Here v1.5.0 unchanged.
+
+
+## 37. QF-AGENT-010 — global manual MVP installation and partial acceptance — 2026-12-16
+
+- Canonical workforce document advanced to **v0.2.2**. Exactly two Global files were installed on the Owner's Windows OpenCode profile: `qf-orchestrator.md` and `qf-deliver.md`; their SHA-256 values and the preservation of the four frozen M04 hashes are recorded in Current Session Handoff §97.12.
+- The `/qf-deliver` smoke test routed to `qf-orchestrator` in a fresh TUI session. It did not execute a Mission, call a tool or launch a child Agent.
+- WF-004A: actual `glob` and `read` calls succeeded; recursive glob returned six README paths, but only the workspace-root README was read.
+- WF-004B: Owner-run configuration-level ordered-rule simulation returned 13/13 expected outcomes. This is not runtime enforcement evidence.
+- WF-004C: `opencode debug agents` confirmed Agent discovery and `primary` mode. Its JSON result did not expose a `tools` property; no complete tool catalog is inferred.
+- Runtime denial tests and negative/unauthorized Mission intake remain NOT EXECUTED. The manual MVP is installed but **NOT YET OPERATIONALLY ACCEPTED**. Automatic delegation remains disabled.
+- QF-AGENT-009 / WB1-M04 remains independently gated: Mission v0.1.0, 22 ACs, exact 26-path allowlist, four frozen configuration hashes, Alice's outstanding plan-review findings and fresh exact-HEAD baseline requirements remain unchanged.
+- Current Handoff §97.12 is the authoritative 2026-12-16 evidence checkpoint. Root continuation prompt v1.22.4; AI Start Here v1.6.0; File Catalog §14.44.

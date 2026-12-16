@@ -1,9 +1,9 @@
 # QUANTFORGE — Decision Register (Company, Product & Architecture)
 
 - Document ID: QF-DECISION-REGISTER-001
-- Version: 1.16.0
+- Version: 1.16.1
 - Status: ACTIVE
-- Last updated: 2026-12-15
+- Last updated: 2026-12-16
 
 ## Canonical rule
 
@@ -71,7 +71,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | QF-ARCH-006 | Initial MT5 adapter is read-only and structurally separate from order/trade APIs | DECIDED | System Architecture §3.4 |
 | QF-INT-001 | Optional OpenCode external integration: public Internet research, read-only MT5 observer and read-only Workbench IPC observer; no Workbench AI runtime dependency | DECIDED — DESIGN / IMPLEMENTATION GATED | OpenCode External Integration Checklist; System Architecture §24 |
 | QF-AGENT-009 | Owner-approved local OpenCode engineering execution for bounded Workbench Missions; Arena replaced as active M04 engineering executor | OWNER APPROVED / ACTIVE FOR WB1-M04; BASELINE GATES OPEN | QF-WB1-M04-EXEC-ADD-001; OpenCode Engineering Workflow Pilot; Company Operating Model |
-| QF-AGENT-010 | Controlled OpenCode engineering workforce; interim two-file human-mediated `/qf-deliver` MVP | OWNER-DECIDED TARGET / MANUAL MVP TECHNICALLY REVIEWED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE | QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md §14; Company Operating Model §8.2 |
+| QF-AGENT-010 | Controlled OpenCode engineering workforce; interim two-file human-mediated `/qf-deliver` MVP | OWNER-DECIDED TARGET / TWO-FILE MANUAL MVP INSTALLED / INITIAL DISCOVERY + SMOKE + CONFIG AUDIT PASS / RUNTIME DENIAL PENDING / NOT FULLY OPERATIONALLY ACCEPTED | QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md §§11,14; Company Operating Model §8.2; Current Session Handoff §97.12 |
 | QF-WB1-M03-EXEC-001 | Run the fixed M02 diagnostics collector directly in the Workbench GUI/application thread and accept a temporary GUI pause | OWNER-APPROVED DIRECTION / M03-M04 AMENDMENT REQUIRED / NOT IMPLEMENTED | QF-WB1-M03-EXEC-001-DIRECT-GUI-DIAGNOSTICS-DECISION.md |
 | QF-ARENA-001 | Arena Workspace is a delegated non-canonical producer; canonical specifications and release authority remain in the private product repository | DECIDED | Workbench Product Charter; Arena Offline Exchange Protocol |
 | QF-ARENA-002 | Confidential authority documents may be transferred to Arena only after its execution repository is verified Private and access is least-privilege | SUPERSEDED | Arena Three-Session Build Program §3 |
@@ -99,6 +99,7 @@ A DECIDED record is not automatically SPECIFIED, IMPLEMENTED or VALIDATED.
 | 1.14.9 | 2026-12-10 | Record QF-AGENT-009: Owner-approved constrained OpenCode execution for WB1-M04; supersede Arena as active engineering executor while preserving optional untrusted artifact intake, Mission scope, Alice review and owner-controlled release. |
 | 1.15.0 | 2026-12-15 | Register QF-AGENT-010: Owner-decided direction for a controlled one-goal OpenCode engineering workforce, with implementation and security gates not yet passed; register QF-WB1-M03-EXEC-001: Owner-approved direct GUI-thread diagnostics direction, pending canonical M03/M04 amendments and renewed Mission approval. |
 | 1.16.0 | 2026-12-15 | Refine QF-AGENT-010 with the Alice-reviewed interim two-file human-mediated MVP; record uninstalled/unverified status, Owner installation gate and unchanged QF-AGENT-009/M04 boundaries. |
+| 1.16.1 | 2026-12-16 | Update QF-AGENT-010 to record the installed two-file manual MVP and initial command/discovery/read-only/configuration evidence; runtime denial and full operational acceptance remain pending. |
 
 
 ## QF-ARENA-006 — Historical Arena execution repository privacy checkpoint
@@ -218,13 +219,15 @@ QF-SEC-002, QF-ARENA-002 and QF-ARENA-003 are SUPERSEDED for the prior Arena Wor
 - Canonical method record: `docs/00_CONTROL_CENTER/QF-WB1-M04-EXECUTION-ADDENDUM-001.md`.
 
  
-## QF-AGENT-010 — Controlled engineering workforce and interim manual MVP — 2026-12-15
+## QF-AGENT-010 — Controlled engineering workforce and interim manual MVP — 2026-12-16
 
 - **Owner-decided target:** A controlled OpenCode engineering workforce with one bounded objective and a reusable `/qf-deliver <objective>` entry point. The command is not blanket Mission authorization.
-- **Practical first increment:** Exactly two proposed global files, `qf-orchestrator.md` and `qf-deliver.md`, implementing human-mediated handoffs. The Operator manually runs the existing primary Planner/Implementer/Reviewer agents and returns their outputs; the orchestrator provides one handoff prompt at a time and does not claim child-agent delegation.
-- **Technical disposition:** Alice found no documentation-level incompatibility. Official OpenCode documentation supports the global Agent/Command paths and `subagent: false`; therefore the MVP does not require weakening the project `subagent:*` denial. Runtime discovery, effective permissions and acceptance tests remain UNVERIFIED / NOT EXECUTED.
-- **Current state:** Exact proposed contents are preserved in Session archive `session-ce1756cf-40cb-401e-9408-4571ac749124.md`; **NOT INSTALLED / NOT OPERATIONALLY ACTIVE**. Installation requires the Project Owner's explicit instruction.
-- **Frozen boundaries:** QF-AGENT-009 remains active for WB1-M04 only. Its Mission v0.1.0, 22 ACs and exact 26-path allowlist are unchanged. The four recorded M04 configuration hashes must be checked and preserved. No project `opencode.jsonc` or existing QF agent definition changes are part of the manual MVP.
+- **Practical first increment:** Exactly two Global files, `qf-orchestrator.md` and `qf-deliver.md`, are now INSTALLED. They implement human-mediated handoffs only. The Operator manually runs the existing primary Planner/Implementer/Reviewer agents and returns their outputs; the orchestrator does not claim child-agent delegation.
+- **Evidence status:** The Owner supplied successful installer read-back hashes and preservation checks; the slash-command smoke test routed to `qf-orchestrator`; WF-004A read/glob positive probe passed; WF-004B configuration-level matrix passed 13/13; WF-004C Agent discovery passed. Runtime-denial testing and negative Mission-intake testing remain NOT EXECUTED. See Handoff §97.12.
+- **Operational status:** **INSTALLED / INITIAL CHECKS PASS / ACCEPTANCE INCOMPLETE / NOT YET OPERATIONALLY ACCEPTED.** The `debug agents` output does not expose a `tools` property, and the 13-case PowerShell matrix is not runtime enforcement evidence.
+- **Frozen boundaries:** QF-AGENT-009 remains active for WB1-M04 only. Its Mission v0.1.0, 22 ACs and exact 26-path allowlist are unchanged. The four recorded M04 configuration hashes were reported unchanged. No project `opencode.jsonc` or existing QF agent definition changes are part of the manual MVP.
 - **Deferred:** Automatic delegation, Researcher, Test Runner, Windows Operator, web research, MCP/plugins, host automation, Workbench/MT5 integrations and trading capability. QF-GOV-002 remains active; OpenCode has no Git-write, release or `main` authority.
+
+
 
 Canonical details: [QF-AGENT-010](QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md) and [the exact two-file proposal in the Session archive](SESSION_ARCHIVE/2026-12-15/session-ce1756cf-40cb-401e-9408-4571ac749124.md).

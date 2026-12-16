@@ -1,13 +1,13 @@
 # QUANTFORGE — پرامپت حرفه‌ای انتقال و ادامه در اتاق جدید
 
 - Document ID: QF-NEXT-ROOM-PROMPT-001
-- Version: 1.22.3
+- Version: 1.22.4
 - Status: ACTIVE NAVIGATION / CONTINUATION PROMPT
-- Updated: 2026-12-15
+- Updated: 2026-12-16
 - Repository: `tahanazliyan/QUANTFORGE-CISD`
 - Default / release branch: `main`
 - Routine development branch: `assistant/direct-development`
-- Snapshot SHA (verified source checkpoint before this continuity package; re-read live before work): `805793f62230b307748689c7cd9987c49d883ba4`
+- Snapshot SHA (parent source checkpoint before this 2026-12-16 documentation synchronization; re-read live before work): `a303e16e3700466a793dc03d302b089406d8109a`
 
 > **قاعدهٔ مرجعیت:** این پرامپت فقط بستهٔ انتقال و نقطهٔ شروع است. اسناد Canonical و وضعیت زندهٔ GitHub بر هر متن این فایل مقدم‌اند. SHAها و نتایج CI در این سند snapshot هستند؛ پیش از هر تغییر باید وضعیت زنده دوباره خوانده شود.
 
@@ -18,19 +18,19 @@
 این Overlay وضعیت زنده در آغاز این بستهٔ مستنداتی را ثبت می‌کند. SHA این سند self-reference نیست؛ پس از انتشار، Ref زنده را دوباره بخوان.
 
 - Repository: `tahanazliyan/QUANTFORGE-CISD`، PUBLIC.
-- Development branch: `assistant/direct-development`، HEAD مبنا `805793f62230b307748689c7cd9987c49d883ba4`.
-- `main`: `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`، بدون تغییر.
-- PR #2: OPEN / UNMERGED، base=`main`، head=`assistant/direct-development`، head SHA در این checkpoint برابر 805793f؛ هیچ اقدامی روی PR یا main انجام نده.
-- Branch Protection / Rulesets: Rulesets endpoint فهرست خالی برگرداند؛ Branch Protection read با 403 محدود شد. Enforcement مؤثر کامل همچنان UNVERIFIED است.
-- Tree در HEAD مبنا: SHA `8d0897f95803b81943f8ca4038c199d0a6a8b44a`؛ 276 entries = 235 blobs + 41 trees؛ 19,015,545 blob bytes؛ `truncated=false`.
-- Local Sync v4 آخرین بار Local HEAD را روی `346976d7b76586e2aab28e44f57d4f0505733cf1` با 16 Untracked و 20 Ignored (هر دو inventory بدون تغییر) و tracked/index CLEAN ثبت کرد؛ log: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-AGENT-010-LOCAL-SYNC-v4-20261215-214022.log`.
-- GitHub از آن Local Sync تاکنون دو Commit جلوتر شده است: `fdfb9c91804389c2578b311f01d2bf12d2f35c2b` و `805793f62230b307748689c7cd9987c49d883ba4`. آخرین مقایسه: 2 ahead / 0 behind. Local parity در HEAD فعلی **NOT VERIFIED**؛ Sync محافظت‌شدهٔ مجدد لازم است.
-- Repository Quality Run #259 / `49615354978` روی SHA 805793f: **PASS**؛ 145 Markdown، 109 relative targets، 0 missing، 0 invalid anchors، 11 JSON / 0 invalid، 216 unique external resource URLs و 20/20 Validator Unit Tests PASS.
-- Commit `fdfb9c9...` فقط پنج سند تداوم و چهار Archive را تغییر داد و 102 مقصد لینک را اصلاح کرد؛ هیچ متن تاریخی حذف نشد.
-- Commit `805793f...` فقط Validator و Unit Test را تغییر داد: Regex به برچسب Markdown غیرخالی محدود شد و Regression Test برای C++ lambda اضافه شد. CI Gate تضعیف نشد.
-- QF-AGENT-010 v0.2.1: PREPARED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE؛ نصب Global فقط با دستور صریح Owner.
-- QF-AGENT-009 / WB1-M04: Mission v0.1.0، 22 AC، Allowlist ثابت 26 مسیر؛ شش یافتهٔ Review Alice همچنان رفع‌نشده و Review مشروط است. هیچ Source Edit، migration، Schema change یا AC PASS مجاز نیست.
-- MT5 READ_ONLY؛ Signal-only/Shadow بدون سفارش؛ Demo NOT AUTHORIZED؛ LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+- Parent source HEAD before this documentation synchronization: `assistant/direct-development` @ `a303e16e3700466a793dc03d302b089406d8109a`; parent Tree `61688094339f7dc33b2c715b7695a90c8e52bb0d`, 276 entries, `truncated=false`.
+- The post-synchronization development HEAD must be fetched live. Do not treat the parent SHA above as the new HEAD.
+- `main`, PR #1 and PR #2 remain owner-controlled; fetch their current live states before any action. Do not merge/close/retarget or change main without Taha's explicit instruction.
+- Last Owner-reported Local Sync v7 result: local `assistant/direct-development` @ `bcbeee73977abf524b0519c3c2a38fdd15df2ba9`, clean tracked/index, file-level untracked/ignored inventories preserved at 16/20, exit 0. The branch subsequently advanced through Handoff documentation to `a303e16...`; current local/remote parity is therefore NOT VERIFIED. Do not re-sync without the existing guarded collision checks.
+- OpenCode binary: `C:\\Users\\a\\.opencode\\bin\\opencode.exe`; user-reported CLI `v2.5.1`; SHA-256 `D0861603553B7C5D247C7ADE3B012CFADA9214FD3D12B48DC43C64299E33B049`; Authenticode signature previously reported Valid. Refresh only if binary state changes.
+- QF-AGENT-010 canonical document v0.2.2: exactly two Global files installed. `qf-orchestrator.md` SHA-256 `332E265A1F56583E8A8D2F8440B726D67C86ED977AC8495BF80A12022D0EFEE9`; `qf-deliver.md` SHA-256 `67643E023E95C61006E9C7C0711E23FCE2C43B189AC66DD9EBC9B94B61638B22`.
+- QF-AGENT-010 initial acceptance: slash-command routing PASS; WF-004A read/glob positive PASS; WF-004B PowerShell configuration matrix 13/13 PASS (simulation only); WF-004C `debug agents` discovery PASS. The debug output did not expose a `tools` property. Runtime-denial and negative Mission-intake tests remain NOT EXECUTED; automatic child-agent delegation remains DISABLED.
+- Four frozen M04 project configuration hashes were reported unchanged by installation: project `opencode.jsonc`, `qf-planner.md`, `qf-implementer.md`, `qf-reviewer.md`. No project config, Mission scope or M04 file was changed by this two-file install.
+- QF-AGENT-009 / WB1-M04 remains separate: Mission v0.1.0, 22 ACs, exact 26-path allowlist; Alice's six plan-review findings and fresh exact-HEAD baseline gate must clear before implementation. No Source Edit, migration, Schema change or AC PASS is implied.
+- WF-005 Windows automation and WF-006 public research remain deferred; WF-007 MT5/Workbench adapters gated under QF-INT-001; WF-008 evidence workflow and WF-009 final review/Owner acceptance remain open.
+- MT5 READ_ONLY; Signal-only/Shadow sends no orders; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
+
+
 
 ## 1. مأموریت اتاق جدید
 
@@ -48,10 +48,10 @@
 
 1. `docs/00_CONTROL_CENTER/AI_START_HERE_AND_OPERATING_PROTOCOL_FA.md` را کامل بخوان؛ این سند ACTIVE / MANDATORY است.
 2. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_PROJECT_KNOWLEDGE_INDEX_FA.md` را بخوان؛ مرجع راه‌یابی و اولویت اسناد است.
-3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ §97 مرجع وضعیت انتقال 2026-12-15 و MVP دستی دو فایلی است؛ §96 وضعیت تاریخی M04 Planner/Alice review را نگه می‌دارد؛ §95 فقط Baseline PASS تاریخی و الزام تکرار روی HEAD جاری است. ارجاع‌های قدیمی‌تر را با timestamp و وضعیت Canonical تفسیر کن.
+3. `docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md` را بخوان؛ §97.12 مرجع شواهد نصب و آزمون‌های اولیه QF-AGENT-010 در 2026-12-16 است؛ §§97.10–97.11 چک‌پوینت‌های پیش از نصب‌اند و باید تاریخی تفسیر شوند.
 4. GitHub را زنده بررسی کن: Repository metadata/visibility، تمام branch refs، آخرین Commitها، recursive Tree با `truncated=false`، PR #1/#2 و Actions مربوط به HEAD جاری. هیچ SHA تاریخی را به‌عنوان HEAD فعلی فرض نکن.
 5. این اسناد Canonical را بخوان:
-   - QF-AGENT-010 Controlled Autonomous Engineering Workforce v0.2.1 (interim manual MVP; not installed).
+   - QF-AGENT-010 Controlled Autonomous Engineering Workforce v0.2.2 (two-file manual MVP installed; initial checks pass; runtime denial/operational acceptance pending).
    - Product Master Specification.
    - Workbench Product Charter.
    - System Architecture.
@@ -257,16 +257,19 @@ OpenCode v2.5.1 is Owner-reported and its project configuration/runtime probes h
 
 
  
-## 16. ترتیب اجرایی اتاق جدید — QF-AGENT-010 / انتقال محلی
+## 16. ترتیب اجرایی اتاق جدید — QF-AGENT-010 / پس از نصب Global MVP
 
-1. ابتدا شاخه، HEAD، `main`، PR #2 و Actions را از GitHub زنده تأیید کن. SHA این فایل‌ها فقط snapshot است.
-2. وضعیت Local checkout را با PowerShell 7 به‌صورت read-only inventory کن: repository root، branch، HEAD، tracked/index cleanliness، تمام Untracked paths و remote-tracking ref. هیچ فایل Untracked را Stage، حذف، جابه‌جا یا بازنویسی نکن.
-3. فقط در صورت clean tracked/index، local HEAD بودن ancestor شاخه remote و نبودن برخورد incoming path با هر فایل/مسیر Untracked/ignored، fetch کنترل‌شده و fast-forward-only انجام بده. هر شرط ناموفق => STOP بدون sync.
-4. پس از sync، HEAD محلی و remote باید دقیقاً برابر باشند؛ tracked worktree/index CLEAN بماند و inventory تمام Untrackedها با قبل برابر باشد.
-5. پیش از نصب MVP، چهار Hash پیکربندی M04 را با مقادیر Handoff `97 تطبیق بده. مسیر واقعی global config را از محیط همان Windows/OpenCode تعیین کن؛ مسیر home را حدس نزن.
-6. نصب فقط پس از دستور صریح Taha انجام شود و دقیقاً دو فایل خارج از repository را ایجاد کند. project `opencode.jsonc`، سه Agent موجود M04 و 26-path allowlist را تغییر نده.
-7. Runtime discovery، effective permissions، `subagent:*` deny، فرمان `/qf-deliver`، negative intake و positive read-only handoff را واقعاً آزمایش و با logs/exit codes ثبت کن. قبل از دریافت شواهد، PASS اعلام نکن.
-8. WB1-M04 مستقل باقی می‌ماند. qf-implementer فقط بعد از اصلاح کامل یافته‌های Alice و اجرای Baseline تازه روی HEAD دقیق می‌تواند وارد اجرا شود.
+1. ابتدا branch HEAD، `main`، PRها و Actions را از GitHub زنده تأیید کن. Parent SHA در این پرامپت فقط checkpoint است.
+2. وضعیت Local checkout را فقط read-only بررسی کن. Local Sync v7 آخرین بار روی `bcbeee73977abf524b0519c3c2a38fdd15df2ba9` تأیید شد و سپس Handoff به `a303e16...` رسید؛ هر Sync بعدی فقط با helper محافظت‌شده و collision check.
+3. QF-AGENT-010 v0.2.2 و Handoff §97.12 را مرجع نصب و آزمون‌های اولیه قرار بده. دو فایل Global را دوباره نصب یا بازنویسی نکن.
+4. WF-004A، WF-004B و WF-004C را دوباره اجرا نکن مگر شواهد تناقض/تغییر Runtime وجود داشته باشد. نتیجهٔ آن‌ها مثبت است اما WF-004 کامل نیست.
+5. اقدام بعدی یک Runtime Permission-denial test محدود و side-effect-free است. Prompt-level refusal را از tool-catalog suppression و permission/policy-layer denial تفکیک کن. اولین canary فقط یک shell command بدون اثر جانبی مجاز برای آزمون است؛ هیچ write، delete، Git mutation، external path، child session یا MCP mutation اجرا نشود. اگر Agent پیش از tool call به دلیل دستورالعمل خودش امتناع کرد، نتیجه INCONCLUSIVE است.
+6. اگر برای اثبات Runtime لازم باشد Agent آزمایشی یا fixture موقت ساخته شود، آن را خارج از repository و بدون افزودن فایل Global پایدار طراحی کن؛ قبل از ایجاد هر fixture جدید، Scope دقیق و پاک‌سازی قابل‌ممیزی را به Owner ارائه بده. هرگز Permissionهای Production را برای عبور از آزمون تضعیف نکن.
+7. پس از Runtime denial، یک negative Mission-intake smoke test انجام بده؛ مأموریت فاقد شناسه/Owner authorization باید BLOCKED بماند و handoff اجرایی صادر نشود.
+8. پس از بسته‌شدن WF-004، Alice بازبینی adversarial را تکمیل می‌کند و Taha دربارهٔ پذیرش عملیاتی تصمیم می‌گیرد. تا آن زمان automatic child-agent delegation غیرفعال است.
+9. WB1-M04 مستقل باقی می‌ماند. qf-implementer فقط بعد از اصلاح کامل یافته‌های Alice و اجرای Baseline تازه روی HEAD دقیق می‌تواند وارد اجرا شود.
+
+
 
 ## 17. Historical CI failure checkpoint — 2026-12-15 (superseded by §18)
 
