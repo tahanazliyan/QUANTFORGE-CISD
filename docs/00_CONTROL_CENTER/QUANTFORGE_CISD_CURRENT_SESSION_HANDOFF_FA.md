@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.97.0
+- Version: 1.98.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-16
 
@@ -3337,3 +3337,73 @@ OpenCode's current permission documentation states that permission rules are com
 - The next permitted action is to select only `qf-planner` in the existing OpenCode TUI and request a chat-only Revision 9 addressing F1–F6, A1–A6 and B1–B4, preserving exactly 22 ACs and the canonical 26-path allowlist. It must create no files and invoke no subagents. If its read-only tools are insufficient, stop and return the limitation rather than increasing permissions.
 - Alice's independent review and a fresh exact-HEAD Workbench baseline remain required before any implementation. `qf-implementer` remains NOT ENABLED / NOT INVOKED; Mission acceptance remains NOT APPROVED; M04 implementation remains NOT STARTED.
 - Keep `main`, open PRs, repository settings, the Owner-approved Mission, the four frozen local M04 agent/config files, MT5, Demo and LIVE unchanged.
+
+
+## 97.11 — Owner direction restored: QF-AGENT-010 automation is the active priority — 2026-12-16
+
+### 97.11.1 Owner correction and scope priority
+
+- **VERIFIED — Owner direction, 2026-12-16:** the active strategic priority is QF-AGENT-010, the Controlled Autonomous Engineering Workforce. The prior conversational redirection to WB1-M04 Plan Revision 9 as the immediate next task was incorrect and is superseded by this checkpoint.
+- WB1-M04 remains an approved, independent Mission with its existing gates, but its Revision 9 planning task is NOT the active next action unless the Owner later reprioritizes it.
+- Do not conflate QF-AGENT-010 with WB1-M04/QF-AGENT-009. QF-AGENT-010 is the workforce automation initiative; it does not expand the M04 allowlist or alter M04's frozen four local configuration files.
+
+### 97.11.2 Recovered Owner-approved automation target
+
+Canonical source: `docs/00_CONTROL_CENTER/QF-AGENT-010-CONTROLLED-AUTONOMOUS-ENGINEERING-WORKFORCE.md` v0.2.1, §1–§6.
+
+- **Owner-decided target:** one bounded natural-language objective entered through `/qf-deliver <objective>`; a primary `qf-orchestrator` admits the objective against the active canonical Mission, decomposes it into bounded work, selects/coordinates only approved specialists, tracks gates, controls bounded correction/retest cycles, and delivers exact evidence.
+- Target specialist topology:
+  - `qf-orchestrator`: primary coordinator / mission admission / routing / progress and evidence.
+  - `qf-planner`: read-only plan, dependencies, AC/path/test traceability and stop conditions.
+  - `qf-researcher`: public-source technical research only when needed; no authenticated accounts or private browser state.
+  - `qf-implementer`: edits only the exact active Mission allowlist.
+  - `qf-test-runner`: runs only explicitly approved, bounded validation commands.
+  - `qf-reviewer`: read-only adversarial review; supplementary to Alice, never an approval authority.
+  - `qf-windows-operator`: narrowly scoped application launch / GUI checks via a reviewed automation interface; no generic host or administrator control.
+- Target flow: Mission admission and exact baseline → planning → optional public research → allowlisted implementation → approved tests/builds → narrowly approved GUI checks → read-only review → bounded in-scope correction/retest → reproducible evidence package. It must not ask the Owner to repeat canonical information; it must stop at Owner-reserved decisions, scope/permission changes, security findings, missing prerequisites, mandatory baseline failure or genuine blockers. No infinite repair loop.
+- The Owner-approved end state is autonomous coordination of approved specialist agents, not a workflow that merely prints prompts forever. However, the current v0.2.1 practical MVP is intentionally a human-mediated bridge and is not the final autonomous state.
+
+### 97.11.3 Interim two-file MVP — exact boundary
+
+- The interim increment remains exactly two global files outside the repository:
+  1. `%USERPROFILE%\.config\opencode\agents\qf-orchestrator.md`: global primary agent; default-deny; repository `read` and `glob` only; sensitive reads denied; explicit `subagent` deny; mission admission and one copyable handoff prompt per stage.
+  2. `%USERPROFILE%\.config\opencode\commands\qf-deliver.md`: prompt-only command; `agent: qf-orchestrator`; `subagent: false`; passes `$ARGUMENTS`; no shell blocks.
+- It reuses the existing project agents and requires the Operator to switch/run `qf-planner`, `qf-implementer`, and `qf-reviewer` manually and return their outputs. It does **not** automatically select or launch child agents.
+- Canonical status remains: draft technically reviewed; **NOT INSTALLED / NOT OPERATIONALLY ACTIVE**. No global file has been created or modified in this checkpoint.
+
+### 97.11.4 Current automation blocker — do not mistake the MVP for autonomous delegation
+
+- **VERIFIED from Owner-provided project-context `debug agents` output:** the currently discovered `qf-planner`, `qf-implementer`, and `qf-reviewer` are all `mode: primary`. Primary agents are selected as the main agent for a session; they are not child-session subagents.
+- **HISTORICAL / Owner-provided local configuration evidence requiring a fresh runtime re-check:** project `opencode.jsonc` contains a hard `subagent:*` tool-use denial. The current effective hard-policy state must be re-inventoried before any delegation change. The four frozen M04 configuration hashes must remain unchanged unless a separately versioned Owner-approved decision explicitly changes them.
+- Therefore, creating only `qf-orchestrator.md` and `qf-deliver.md` cannot achieve automatic specialist selection. The target automation phase must separately design and verify: (a) the exact parent `subagent` allowlist, (b) child-agent modes/IDs and own effective permissions, (c) hard-policy behavior and precedence, (d) recursion/nesting limits and bounded retries, (e) positive and negative delegation tests, and (f) preservation of M04's active scope/configuration constraints.
+- Do not simply remove the hard deny or flip the three existing project agent modes. Do not edit the four frozen M04 files as an expedient. If the safe delegation design requires a change to an active Mission/configuration boundary, prepare a separately versioned change and obtain the required Owner decision first.
+
+### 97.11.5 Freshly verified OpenCode semantics and runtime status
+
+- **VERIFIED — actual local CLI reported by Owner:** OpenCode `v2.5.1`; executable and project agent discovery are recorded in §97.10.
+- **VERIFIED — official OpenCode documentation re-checked 2026-12-16:**
+  - Global Markdown agents are discovered from `~/.config/opencode/agents/`; agent frontmatter supports `mode` and ordered `permissions`.
+  - Agent modes are `primary`, `subagent`, or `all`; a parent agent's `subagent` permission controls which child agents it may launch, while a child runs with its own configured permissions.
+  - Permission actions include `subagent`, and ordered rules use the last matching rule.
+  - Global Markdown commands are discovered from `~/.config/opencode/commands/`; command frontmatter supports `agent`, `subagent: false`, and body substitution via `$ARGUMENTS`.
+  - Official references: https://opencode.ai/docs/agents/ ; https://opencode.ai/docs/permissions/ ; https://opencode.ai/docs/commands
+- WF-001 is now **PARTIALLY VERIFIED / INCOMPLETE**: CLI version, debug paths, and project-context discovery of the three QF primary agents are evidenced. A fresh complete inventory of global config/agents/commands, Skills, MCP servers and current model/provider route is still required.
+- WF-002 is **OFFICIAL SEMANTICS RE-CHECKED** for the installed v2.5.1-era workflow; effective local merged behavior still requires runtime tests after installation/configuration.
+- WF-003 is **DRAFT COMPLETE / NOT INSTALLED** (exact two-file manual MVP preserved in the 2026-12-15 session archive).
+- WF-004 remains **NOT EXECUTED**: positive/negative checks for discovery, read/glob-only behavior, secret denial, edit/shell denial, external-directory denial, subagent denial and prompt/command behavior.
+- WF-005 narrow Windows application automation: **DEFERRED / NOT IMPLEMENTED**.
+- WF-006 public web research and data-minimization validation: **DEFERRED / NOT EXECUTED**.
+- WF-007 MT5 and Workbench adapters: **GATED / NOT IMPLEMENTED** under QF-INT-001 and their separate Mission boundaries.
+- WF-008 reproducible end-to-end evidence report: **NOT IMPLEMENTED**.
+- WF-009 Alice adversarial review of the detailed automation package and Owner acceptance remain required before operational activation.
+
+### 97.11.6 Correct next execution order
+
+1. Continue QF-AGENT-010 only; do not run the M04 Revision 9 Planner task as the next action.
+2. Close the remaining WF-001 inventory gaps without reading secrets or touching the project config: confirm global config/agent/command inventory, Skills/MCP inventory, and current session model/provider route.
+3. Install only the two already-reviewed global MVP files after the Owner's explicit installation instruction. Do not modify global `opencode.jsonc`, project `opencode.jsonc`, project agent files, repository contents, or M04 hashes as part of this installation.
+4. Run WF-004 positive and negative tests in a new PowerShell/OpenCode session while preserving the existing TUI; capture exact outputs, exit codes and file hashes.
+5. In parallel as a separate gated design increment, prepare the bounded autonomous-delegation configuration required by the Owner-approved target. It must resolve the primary-vs-subagent mode issue and hard `subagent` policy safely, with exact agent-ID allowlists and negative tests. Do not activate it until Alice review and required Owner approval.
+6. Only after the orchestration layer passes its own acceptance gates, implement WF-005/006/008 incrementally; retain WF-007 integration blocks until their separate Mission gates pass.
+
+- **No action performed on `main`, open PRs, repository settings, the four frozen M04 files, MT5, Demo or LIVE.**
