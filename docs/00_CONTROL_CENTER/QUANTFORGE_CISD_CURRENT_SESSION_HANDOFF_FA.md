@@ -1,9 +1,9 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.95.0
+- Version: 1.96.0
 - Status: ACTIVE HANDOFF
-- Updated: 2026-12-15
+- Updated: 2026-12-16
 
 > Historical-state rule: Sections 1–96 are dated checkpoints. Section 97 records the 2026-12-15 QF-AGENT-010 practical two-file manual MVP, GitHub documentation updates, latest CI result and local synchronization gate. All SHAs are checkpoints, not substitutes for a fresh live-ref read. Older SHA/PR states remain historical; refresh GitHub before any subsequent write.
 - Current ChatGPT room: QUANTFORGE continuation (2026-11-30; exact UI room title is not recorded).
@@ -3256,3 +3256,49 @@ These are technical interpretations within Mission v0.1.0; they do not extend th
 - Ruleset/branch-protection enforcement remains UNVERIFIED due the API/permission limitation recorded in §97.7.
 - QF-AGENT-010 remains v0.2.1 PREPARED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE; installation requires explicit Owner instruction. QF-AGENT-009/WB1-M04 remains 22 AC / exact 26 paths; Alice's six findings are still unresolved and implementation remains CONDITIONAL / NOT APPROVED. MT5 READ_ONLY; Demo NOT AUTHORIZED; LIVE DISABLED / LOCKED / NOT AUTHORIZED.
 - Next: perform a guarded local fast-forward to the then-current live development SHA, compare all Untracked/ignored inventory with the saved Sync v4 evidence, and preserve local OpenCode files. Separately correct the M04 plan findings and obtain Alice's independent approval before a fresh exact-HEAD baseline and any source implementation.
+
+
+## 97.9 — Owner-reported Local Sync v6, OpenCode inventory and resumed execution — 2026-12-16
+
+### 97.9.1 Live repository and CI checkpoint
+
+- **VERIFIED — live development ref at the start of this checkpoint:** `assistant/direct-development` = `3a944cbd50173a03c21cdc1e4c8b853e865cb684`; `main` = `2cfe5ce1151132b0f4874fb70b87c3206d8543ca`. Repository remains PUBLIC.
+- **VERIFIED — branch inventory:** `assistant/direct-development`, `main`, and historical `arena/mission-1-foundation`; branch API summaries report `protected=false`. Effective inherited/organization ruleset enforcement remains **UNVERIFIED**; do not infer enforcement from the branch object.
+- **VERIFIED — open release PR:** PR #2 remains OPEN / UNMERGED, base `main`, head `assistant/direct-development` at `3a944cbd50173a03c21cdc1e4c8b853e865cb684`. No PR or `main` action was taken in this checkpoint.
+- **PASS — exact-SHA Repository Quality CI on `3a944cbd50173a03c21cdc1e4c8b853e865cb684`:** Push Run #261 (ID `49615928333`) and PR Check Run #262 (ID `49615943059`) both completed SUCCESS. The PR job's validator, offline external URL inventory, and validator unit tests all completed successfully. This CI scope is Repository Quality only, not the Workbench regression suite or any WB1-M04 AC.
+- Tree at `3a944cbd50173a03c21cdc1e4c8b853e865cb684`: `a694e1668f0406b3fdd8a61880b9463010e5a81c`; 276 entries (235 blobs + 41 trees), untruncated.
+
+### 97.9.2 Owner-reported Local Sync v6 — VERIFIED
+
+The Owner provided the completed execution summary and log path:
+
+- Script: `QF-LOCAL-SYNC-v6-20261216.ps1`; exit code 0.
+- Local HEAD before: `346976d7b76586e2aab28e44f57d4f0505733cf1`.
+- Fetched remote and final local HEAD: `3a944cbd50173a03c21cdc1e4c8b853e865cb684`.
+- Incoming tracked paths: 11; ancestry VERIFIED; path collisions NONE.
+- Tracked worktree/index CLEAN.
+- Untracked file-level inventory: 16 before / 16 after; ignored file-level inventory: 20 before / 20 after; both preserved.
+- Log: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-LOCAL-SYNC-v6-20261216-120827.log`.
+- The original Windows log was not directly mounted in this session; execution details above are explicitly Owner-reported.
+
+### 97.9.3 Local inventory diagnostic and OpenCode runtime inventory
+
+- **VERIFIED from Owner-provided read-only Diagnostic output:** 16 Git file-level Untracked entries and 20 file-level Ignored entries. The 20 ignored files are Python bytecode under `tools/cisd-validation/__pycache__/`, matched by local `.git/info/exclude:7`; no repository ignore-file change was made.
+- **VERIFIED from Owner-provided runtime-inventory output:** local branch and HEAD match `3a944cbd50173a03c21cdc1e4c8b853e865cb684`; tracked worktree is clean; all four frozen M04 configuration hashes match:
+  - `opencode.jsonc`: `FDB72FA4D234E47757B4DC7DD3BB5DDA0574BFCF1E4039DAB7F28DB7EADEB74`
+  - `qf-planner.md`: `2F5BBA2DDAEE4C99FBAD1BCC43931C0F7473A384738D670321D417283975EA63`
+  - `qf-implementer.md`: `D2947416D47E083228DD7F136AE92C2DC1DB0C96445A03BB9C7B090F0AADB2D1`
+  - `qf-reviewer.md`: `B8AECBB0ED72D0A7463F85E44FBFCFC19022DFF370754826F90BFB4D2015B4B9`
+- Command resolution in the inventory was uniquely `C:\Users\a\.opencode\bin\opencode.exe`; SHA-256 `D0861603553B7C5D247C7ADE3B012CFADA9214FD3D12B48DC43C64299E33B049`; Authenticode signature VALID; signer Anomaly Innovations, Inc. File/Product version metadata reported `1.4.4`, which is **not** accepted as the CLI's actual `opencode --version`.
+- Reported global config root: `C:\Users\a\.config\opencode`; `opencode.jsonc` exists; global `agents` and `commands` directories did not exist at inventory time.
+- The Owner subsequently reported launching OpenCode from the verified executable. Actual CLI version, effective runtime config/debug paths, active model/provider, and the behavior of the currently running session remain **UNVERIFIED** until captured from the running CLI.
+- The runtime inventory's collapsed status display reported one ignored directory row; this does not supersede the separate file-level diagnostic showing 20 ignored files.
+
+### 97.9.4 Active delivery gates and next action
+
+- **QF-AGENT-010:** canonical v0.2.1; two-file human-mediated global MVP remains PREPARED / NOT INSTALLED / NOT OPERATIONALLY ACTIVE. No global file has been created or modified. WF-001 runtime version/path verification is still open; WF-004 positive/negative acceptance tests are NOT EXECUTED. Do not enable automatic child-agent delegation or add MCP/plugins/Skills.
+- **QF-AGENT-009 / WB1-M04:** Owner-approved Mission v0.1.0 remains exactly 22 ACs and 26 paths (20 CREATE + 6 MODIFY). Implementation remains NOT STARTED; no AC has been accepted.
+- Alice's six findings in §96.3 remain unresolved. The Master Execution Roadmap §4 additionally requires B1–B4 to be resolved in the revised plan. The A1–A6 bounded interpretations in §96.4 remain requirements for the revised plan.
+- Historical pre-implementation baseline v2 (224/224) at `751da2128562deb71ef1aab3e3cb66a9d0dc896b` is not a substitute for a fresh exact-HEAD baseline before source implementation.
+- **Next action:** use the existing read-only `qf-planner` Agent to prepare a new revision of the M04 plan that explicitly resolves all six findings (§96.3), all A1–A6 interpretations (§96.4), and all four additional B1–B4 design blockers in the Master Execution Roadmap. The plan must preserve the exact 22 ACs and 26-path allowlist, and must not edit source, run tests, perform migrations, or invoke `qf-implementer`. Alice will independently review the complete Planner output before any implementation handoff.
+- Keep PR #2, `main`, repository settings, the Mission, all four local M04 configuration files, MT5, Demo and LIVE unchanged.
