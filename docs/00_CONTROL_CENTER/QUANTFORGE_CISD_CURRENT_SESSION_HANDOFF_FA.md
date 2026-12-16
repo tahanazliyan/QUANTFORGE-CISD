@@ -1,7 +1,7 @@
 # QUANTFORGE-CISD — Current Session Handoff
 
 - Document ID: QF-CISD-HANDOFF-CURRENT-001
-- Version: 1.96.0
+- Version: 1.97.0
 - Status: ACTIVE HANDOFF
 - Updated: 2026-12-16
 
@@ -3302,3 +3302,38 @@ The Owner provided the completed execution summary and log path:
 - Historical pre-implementation baseline v2 (224/224) at `751da2128562deb71ef1aab3e3cb66a9d0dc896b` is not a substitute for a fresh exact-HEAD baseline before source implementation.
 - **Next action:** use the existing read-only `qf-planner` Agent to prepare a new revision of the M04 plan that explicitly resolves all six findings (§96.3), all A1–A6 interpretations (§96.4), and all four additional B1–B4 design blockers in the Master Execution Roadmap. The plan must preserve the exact 22 ACs and 26-path allowlist, and must not edit source, run tests, perform migrations, or invoke `qf-implementer`. Alice will independently review the complete Planner output before any implementation handoff.
 - Keep PR #2, `main`, repository settings, the Mission, all four local M04 configuration files, MT5, Demo and LIVE unchanged.
+
+
+## 97.10 — Owner-reported Local Sync v7 and OpenCode project-agent permission verification — 2026-12-16
+
+### 97.10.1 Live repository and Local Sync v7 — VERIFIED
+
+- **VERIFIED — live development ref before this Handoff-only increment:** `assistant/direct-development` = `bcbeee73977abf524b0519c3c2a38fdd15df2ba9`. This is the same SHA reported by the Owner's Local Sync v7 as the final local HEAD.
+- **VERIFIED — prior local HEAD reported by the Owner:** `3a944cbd50173a03c21cdc1e4c8b853e865cb684`; incoming tracked paths = 1 (the Current Session Handoff update); ancestry VERIFIED; collisions NONE.
+- **VERIFIED — Owner-reported Sync v7 execution:** script `QF-LOCAL-SYNC-v7-20261216.ps1`; SHA-256 `00f60eb77d9813c2ad7adf4056bf25f48edef429fdad4a08187a6e8cd136cb04`; exit code 0; final local HEAD `bcbeee73977abf524b0519c3c2a38fdd15df2ba9`; branch `assistant/direct-development`.
+- Tracked worktree/index CLEAN. Untracked file-level inventory = 16 before / 16 after; ignored file-level inventory = 20 before / 20 after; both preserved.
+- Owner-reported log: `C:\Users\a\Downloads\QF-Transfer-Logs\QF-LOCAL-SYNC-v7-20261216-125116.log`. The Windows log itself was not independently mounted in this session; execution details above are attributed to the Owner-provided console output.
+
+### 97.10.2 OpenCode executable, runtime and project-context discovery — VERIFIED
+
+- OpenCode executable: `C:\Users\a\.opencode\bin\opencode.exe`; SHA-256 `D0861603553B7C5D247C7ADE3B012CFADA9214FD3D12B48DC43C64299E33B049`; Authenticode signature previously reported VALID, signer Anomaly Innovations, Inc.
+- **VERIFIED from Owner-provided CLI output:** actual CLI version is `opencode v2.5.1`; executable file metadata ProductVersion is not treated as the CLI version.
+- Runtime paths reported by `opencode debug paths`: home `C:\Users\a`; data `C:\Users\a\.local\share\opencode`; cache `C:\Users\a\.cache\opencode`; config `C:\Users\a\.config\opencode`; state `C:\Users\a\.local\state\opencode`; tmp `C:\Users\a\AppData\Local\Temp\opencode`; bin `C:\Users\a\.cache\opencode\bin`; log `C:\Users\a\.local\share\opencode\log`; repos `C:\Users\a\.local\share\opencode\repos`; DB path `C:\Users\a\.local\share\opencode\opencode.db`.
+- **VERIFIED — valid project-context discovery:** Owner ran `opencode debug agents` after changing the PowerShell working directory to the repository root, on branch `assistant/direct-development`, HEAD `bcbeee73977abf524b0519c3c2a38fdd15df2ba9`; command exit code 0.
+- Three visible project agents were discovered: `qf-planner` (primary, read-only repository analyst), `qf-implementer` (primary, WB1-M04 bounded source implementer), and `qf-reviewer` (primary, independent read-only reviewer). The earlier discovery from `C:\Windows\System32` is superseded and was not valid evidence of project-agent loading.
+
+### 97.10.3 Effective permission interpretation — Owner-output verified; rule semantics cross-checked against official OpenCode documentation
+
+OpenCode's current permission documentation states that permission rules are combined in order, the last matching rule wins, global rules are appended before agent-specific rules, and `edit` covers edit/write/patch actions. See https://opencode.ai/docs/permissions/.
+
+- **qf-planner:** the effective list ends the broad default grant with deny rules, then explicitly allows repository reads and globs while denying sensitive reads (`.env`, key/certificate files, SQLite/DB files, and `.git/*`), external directories, browser and browser skill. `webfetch https://*` is ASK, not unrestricted. No later allow for `edit`, `shell`, `subagent`, or `grep` was present in the displayed rules; those actions remain denied by the catch-all deny. Planner is therefore suitable for this bounded read-only planning pass, with no network approval.
+- **qf-reviewer:** repository reads and globs are explicitly allowed with the same sensitive-read and external-directory/browser restrictions; no later edit, shell, or subagent allow was displayed. It remains read-only.
+- **qf-implementer:** the displayed permission list contains 26 explicit `edit` allow entries, corresponding to the configured bounded source/test file list. Other actions remain under the catch-all deny unless separately allowed. This discovery does not activate the Implementer, prove its 26 entries against the canonical Mission matrix by itself, or authorize implementation.
+- **Operational restriction:** never approve a Planner web-fetch, shell, edit, subagent, MCP, plugin, skill or external-directory request for this mission. If Planner requests any action outside read/glob, reject it and report the request; do not broaden permissions to make the run continue.
+
+### 97.10.4 M04 execution gate and next action
+
+- **NOT EXECUTED:** qf-planner has not yet been run for Revision 9; no source edit, migration, test execution, AC acceptance or Windows GUI validation has occurred in this checkpoint.
+- The next permitted action is to select only `qf-planner` in the existing OpenCode TUI and request a chat-only Revision 9 addressing F1–F6, A1–A6 and B1–B4, preserving exactly 22 ACs and the canonical 26-path allowlist. It must create no files and invoke no subagents. If its read-only tools are insufficient, stop and return the limitation rather than increasing permissions.
+- Alice's independent review and a fresh exact-HEAD Workbench baseline remain required before any implementation. `qf-implementer` remains NOT ENABLED / NOT INVOKED; Mission acceptance remains NOT APPROVED; M04 implementation remains NOT STARTED.
+- Keep `main`, open PRs, repository settings, the Owner-approved Mission, the four frozen local M04 agent/config files, MT5, Demo and LIVE unchanged.
