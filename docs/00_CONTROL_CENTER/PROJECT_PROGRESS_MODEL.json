@@ -1,0 +1,559 @@
+{
+  "model_id": "QF-CISD-ENGINEERING-ROADMAP-COMPLETION",
+  "model_version": "0.1.0",
+  "metric_name": "Engineering Roadmap Completion Index",
+  "metric_name_fa": "شاخص تکمیل اعتبارسنجی‌شده نقشه‌راه مهندسی",
+  "purpose": "A conservative, evidence-backed management index for the A-H engineering roadmap. It is not strategy readiness, profitability, release eligibility, or live-trading authorization.",
+  "source_snapshot_commit": "7c1ae88869571527dcb86e5cb1d34d43c442435c",
+  "methodology": {
+    "stage_weights_are": "Delegated engineering allocation estimates based on roadmap scope, dependency depth, and operational breadth; they are not measured effort, cost, or elapsed-time estimates.",
+    "gate_weights_are": "Relative importance within each roadmap stage; each stage sums to 100.",
+    "earned_credit": "Only gates with status VALIDATED earn their full gate weight. NOT_STARTED, IN_PROGRESS, and BLOCKED earn zero until the gate is fully validated with commit-specific evidence.",
+    "partial_credit": "Not permitted. A partially implemented or partially tested gate remains unearned until its complete acceptance criteria pass.",
+    "formula": "Index = sum(stage_weight_percent * validated_gate_weight_percent_within_stage / 100).",
+    "dependency_rule": "Stage C depends on full Stage B completion; D depends on C; E on D; F on E; G on F; H on G. B may progress while the final governance gate in A is being maintained. A downstream stage cannot become fully VALIDATED while its declared prerequisite stage is incomplete.",
+    "evidence_rule": "Every VALIDATED gate must include at least one reviewed evidence item with an exact 40-character commit SHA, source document, and final validation marker.",
+    "update_rule": "Update this file only after reviewing new evidence. README is generated from this file and is not a second source of status."
+  },
+  "stages": [
+    {
+      "id": "A",
+      "name": "Governance and foundational contracts",
+      "name_fa": "حاکمیت و قراردادهای پایه",
+      "weight": 10,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage A",
+      "gates": [
+        {
+          "id": "A-01",
+          "name": "RP-01..RP-06 invariant traceability audit",
+          "weight": 25,
+          "status": "VALIDATED",
+          "acceptance": "All 52 invariant rows have authority context, proof evidence, schema mapping, validator/test family and disposition; 12 known evidence gaps are explicitly registered and linked; structural audit reports zero findings. This validates traceability structure only, not domain semantics or gap closure.",
+          "references": [
+            "docs/08_VALIDATION/RP07_PHASE_5A_INVARIANT_TRACEABILITY_MATRIX.md"
+          ],
+          "evidence": [
+            {
+              "type": "LOCAL_VALIDATION",
+              "tested_commit": "5d9506f6b9f95200db053eaeaf0735d4ea8a43ff",
+              "source": "docs/08_VALIDATION/RP07_PHASE_5A_INVARIANT_TRACEABILITY_MATRIX.md",
+              "marker": "PHASE5A_TRACEABILITY_AUDIT_PASSED",
+              "result": "7/7 audit tests; 52 invariants; 12 open evidence gaps; 42 gap-to-invariant links; zero findings."
+            }
+          ]
+        },
+        {
+          "id": "A-02",
+          "name": "RP-07 schema and canonical identity/hash foundation",
+          "weight": 25,
+          "status": "VALIDATED",
+          "acceptance": "Evidence schema positive/negative fixtures and existing JCS/SHA content-hash contract tests pass in the integrated Windows prerequisite run.",
+          "references": [
+            "tools/cisd-validation/validate_evidence_schema.py",
+            "tools/cisd-validation/test_evidence_hash_contract.py"
+          ],
+          "evidence": [
+            {
+              "type": "LOCAL_VALIDATION_PREREQUISITE",
+              "tested_commit": "7f3e1f117c1ed88cd5107e74cff768551508c1c9",
+              "source": "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md §2D",
+              "marker": "PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED",
+              "result": "Phase 5B3 prerequisite: 15/15 positive schema cases, 37/37 negative probes, 22/22 JCS/SHA tests passed."
+            }
+          ]
+        },
+        {
+          "id": "A-03",
+          "name": "RP-07 Phase 5B4 generic cross-record resolver",
+          "weight": 25,
+          "status": "VALIDATED",
+          "acceptance": "All 77 cross-record tests and required positive Context, Model A/B fixture, and fail-closed empty-bundle smoke gates pass on the exact tested commit.",
+          "references": [
+            "tools/cisd-validation/cross_record_resolver.py",
+            "tools/cisd-validation/test_cross_record_resolver.py"
+          ],
+          "evidence": [
+            {
+              "type": "LOCAL_VALIDATION",
+              "tested_commit": "7f3e1f117c1ed88cd5107e74cff768551508c1c9",
+              "source": "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md §2D",
+              "marker": "PHASE5B4_IMPLEMENTATION_VALIDATION_PASSED",
+              "result": "77/77 tests; positive Context and Model A/B fixtures passed; empty-bundle fail-closed smoke behaved as expected."
+            }
+          ]
+        },
+        {
+          "id": "A-04",
+          "name": "Governance and end-to-end change-control baseline",
+          "weight": 25,
+          "status": "IN_PROGRESS",
+          "acceptance": "Demonstrate the complete governance lifecycle across canonical decision records, protected-main controls, aggregated commits, safe synchronization, local evidence capture, and handoff updates. Documentation alone does not close this gate.",
+          "references": [
+            "docs/00_CONTROL_CENTER/DEVELOPMENT_AND_VALIDATION_GOVERNANCE.md",
+            "docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md",
+            "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_ENGINEERING_ARCHITECTURE_AND_ROADMAP_FA.md"
+          ],
+          "evidence": [],
+          "notes": "Governance documents and validation runners exist; the complete end-to-end governance gate has not been independently accepted."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "RP-01 source evidence and Swing",
+      "name_fa": "شواهد منبع و Swing در RP-01",
+      "weight": 20,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage B",
+      "gates": [
+        {
+          "id": "B-01",
+          "name": "Seven-candle Swing specialist",
+          "weight": 20,
+          "status": "VALIDATED",
+          "acceptance": "The RP-01 source/Swing specialist suite passes all 27 tests on the aggregate runner's exact tested commit.",
+          "references": [
+            "tools/cisd-validation/rp01_source_swing.py",
+            "tools/cisd-validation/test_rp01_source_swing.py"
+          ],
+          "evidence": [
+            {
+              "type": "LOCAL_VALIDATION",
+              "tested_commit": "a9ddd3835c72bdeb883ba65b453e9a3f6af5456b",
+              "source": "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md §2E",
+              "marker": "RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED",
+              "result": "Swing suite 27/27; included in the 63/63 aggregate run."
+            }
+          ]
+        },
+        {
+          "id": "B-02",
+          "name": "Raw evidence integrity and typed-link checks",
+          "weight": 20,
+          "status": "VALIDATED",
+          "acceptance": "The RP-01 Evidence Integrity specialist suite passes all 16 tests, including exact raw-payload byte hashing and implemented typed-link/scope and synchronization-reference checks.",
+          "references": [
+            "tools/cisd-validation/rp01_evidence_integrity.py",
+            "tools/cisd-validation/test_rp01_evidence_integrity.py"
+          ],
+          "evidence": [
+            {
+              "type": "LOCAL_VALIDATION",
+              "tested_commit": "a9ddd3835c72bdeb883ba65b453e9a3f6af5456b",
+              "source": "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md §2E",
+              "marker": "RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED",
+              "result": "Evidence Integrity suite 16/16; included in the 63/63 aggregate run."
+            }
+          ]
+        },
+        {
+          "id": "B-03",
+          "name": "SourceCorrection endpoint specialist",
+          "weight": 20,
+          "status": "VALIDATED",
+          "acceptance": "The RP-01 SourceCorrection specialist passes all 20 tests for exact endpoint identity, hash/lineage, logical-key and availability/cutoff semantics within its documented scope.",
+          "references": [
+            "tools/cisd-validation/rp01_source_correction.py",
+            "tools/cisd-validation/test_rp01_source_correction.py"
+          ],
+          "evidence": [
+            {
+              "type": "LOCAL_VALIDATION",
+              "tested_commit": "a9ddd3835c72bdeb883ba65b453e9a3f6af5456b",
+              "source": "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md §2E",
+              "marker": "RP01_SOURCE_CORRECTION_SPECIALIST_LOCAL_VALIDATION_PASSED",
+              "result": "SourceCorrection suite 20/20; aggregate 63/63."
+            }
+          ]
+        },
+        {
+          "id": "B-04",
+          "name": "SOURCE_ADMISSION policy-body grammar and interpreter",
+          "weight": 15,
+          "status": "IN_PROGRESS",
+          "acceptance": "Freeze the normative SOURCE_ADMISSION policy-body grammar from approved RP decisions and contracts, then implement and validate a deterministic fail-closed interpreter. No inferred policy grammar is permitted.",
+          "references": [
+            "docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md"
+          ],
+          "evidence": [],
+          "notes": "Policy-body interpretation remains explicitly outside the 63/63 validated RP-01 scope."
+        },
+        {
+          "id": "B-05",
+          "name": "Complete RP-01 Validation Context binding",
+          "weight": 15,
+          "status": "IN_PROGRESS",
+          "acceptance": "Complete and validate all required Context, registry, calendar, timezone/DST, revision-lineage, synchronization and reconciliation bindings for RP-01.",
+          "references": [
+            "docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md"
+          ],
+          "evidence": [],
+          "notes": "Generic Phase 5B4 Context resolution does not prove complete RP-01 specialist Context semantics."
+        },
+        {
+          "id": "B-06",
+          "name": "Provider finality, receipt, provenance and calendar/coverage semantics",
+          "weight": 10,
+          "status": "IN_PROGRESS",
+          "acceptance": "Freeze and validate provider-specific finality/receipt evidence and all applicable authority, calendar, timezone and coverage semantics without inventing a provider or target grammar.",
+          "references": [
+            "docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md"
+          ],
+          "evidence": [],
+          "notes": "No Provider, Feed or Broker is selected; GAP-01 through GAP-12 remain OPEN."
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "RP-02 to RP-06 specialist validation",
+      "name_fa": "اعتبارسنجی تخصصی RP-02 تا RP-06",
+      "weight": 20,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage C",
+      "gates": [
+        {
+          "id": "C-01",
+          "name": "RP-02 Break Reference specialist",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Implement and validate strict close-based break semantics against normative RP-02 invariants.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage B source evidence prerequisites are complete."
+        },
+        {
+          "id": "C-02",
+          "name": "RP-03 Directional Authority specialist",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Implement and validate direction authority and transition ordering against normative RP-03 invariants.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage B source evidence prerequisites are complete."
+        },
+        {
+          "id": "C-03",
+          "name": "RP-04 Protected Structure specialist",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Implement and validate protected-structure initialization, maintenance and reversal completeness.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage B source evidence prerequisites are complete."
+        },
+        {
+          "id": "C-04",
+          "name": "RP-05 Continuation/BOS/MSS/consumption specialist",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Implement and validate RP-05 continuation, BOS, MSS and consumption invariants.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage B source evidence prerequisites are complete."
+        },
+        {
+          "id": "C-05",
+          "name": "RP-06 lifecycle, correction, invalidation and replay specialist",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Implement and validate lifecycle, freshness, correction, dependency invalidation and replay semantics.",
+          "references": [],
+          "evidence": [],
+          "notes": "Generic cross-record resolution is not a substitute for RP-06 specialist validation."
+        }
+      ],
+      "depends_on": [
+        "B"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Deterministic CISD reference model",
+      "name_fa": "مدل مرجع قطعی CISD",
+      "weight": 15,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage D",
+      "gates": [
+        {
+          "id": "D-01",
+          "name": "Accepted-data ingestion and canonical event construction",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Build a deterministic end-to-end path from accepted source evidence to canonical market events.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage C specialist semantics pass."
+        },
+        {
+          "id": "D-02",
+          "name": "Deterministic state transitions and snapshots",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Produce reproducible state transitions and snapshots for identical ordered inputs and dependency versions.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage C specialist semantics pass."
+        },
+        {
+          "id": "D-03",
+          "name": "Replay, correction and arrival-order independence",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Validate correction/replay behavior and independence from admissible input arrival ordering.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage C specialist semantics pass."
+        },
+        {
+          "id": "D-04",
+          "name": "No-lookahead and earliest-availability guarantees",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Prove no future-bar access and preserve event earliest-availability semantics throughout replay.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage C specialist semantics pass."
+        },
+        {
+          "id": "D-05",
+          "name": "Adversarial and end-to-end conformance",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Pass adversarial and full-chain deterministic conformance tests across RP-01..RP-06.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage C specialist semantics pass."
+        }
+      ],
+      "depends_on": [
+        "C"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Historical research and statistical evaluation",
+      "name_fa": "پژوهش تاریخی و ارزیابی آماری",
+      "weight": 15,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage E",
+      "gates": [
+        {
+          "id": "E-01",
+          "name": "Point-in-time historical data and provenance protocol",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Define and validate a point-in-time historical dataset protocol with complete provenance and coverage controls.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until the deterministic reference model is complete."
+        },
+        {
+          "id": "E-02",
+          "name": "Execution-cost and baseline model",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Model spread, commission, swap, slippage, executable quotes and conservative fill assumptions; establish baselines.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until the deterministic reference model is complete."
+        },
+        {
+          "id": "E-03",
+          "name": "Ablation and train/validation/test separation",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Run documented ablations with chronological, leakage-controlled train/validation/test separation.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until the deterministic reference model is complete."
+        },
+        {
+          "id": "E-04",
+          "name": "Walk-forward and sealed out-of-sample evaluation",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Complete walk-forward evaluation and sealed OOS testing without tuning on holdout data.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until the deterministic reference model is complete."
+        },
+        {
+          "id": "E-05",
+          "name": "Robustness and independent statistical review",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Complete robustness, sensitivity, uncertainty and independent statistical review; technical validation is not a profitability guarantee.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until the deterministic reference model is complete."
+        }
+      ],
+      "depends_on": [
+        "D"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "MT5 adapter and Expert Advisor",
+      "name_fa": "اتصال MT5 و Expert Advisor",
+      "weight": 10,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage F",
+      "gates": [
+        {
+          "id": "F-01",
+          "name": "Versioned MT5 data adapter",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Implement a versioned adapter with explicit source/time/symbol contract and deterministic ingestion tests.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stages B-E prerequisites pass."
+        },
+        {
+          "id": "F-02",
+          "name": "Modular EA architecture",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Separate detection, context, signal, risk, execution, persistence and UI responsibilities.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stages B-E prerequisites pass."
+        },
+        {
+          "id": "F-03",
+          "name": "RESEARCH and SIGNAL_ONLY modes",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Implement and test non-trading modes before any order-capable behavior.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stages B-E prerequisites pass."
+        },
+        {
+          "id": "F-04",
+          "name": "MetaEditor compilation and adapter conformance",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Pass actual MetaEditor compilation and adapter/data conformance tests on the supported target environment.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stages B-E prerequisites pass."
+        },
+        {
+          "id": "F-05",
+          "name": "Risk, order lifecycle and execution accounting",
+          "weight": 20,
+          "status": "BLOCKED",
+          "acceptance": "Validate independent risk authorization, order lifecycle, accounting and failure handling.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stages B-E prerequisites pass."
+        }
+      ],
+      "depends_on": [
+        "E"
+      ]
+    },
+    {
+      "id": "G",
+      "name": "Shadow and Paper operations",
+      "name_fa": "عملیات Shadow و Paper",
+      "weight": 5,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage G",
+      "gates": [
+        {
+          "id": "G-01",
+          "name": "Shadow signal capture without order submission",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Run shadow observation and signal recording with order submission technically disabled.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage F passes."
+        },
+        {
+          "id": "G-02",
+          "name": "Paper execution and realistic accounting",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Run paper execution with realistic quotes, costs, fills and position accounting.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage F passes."
+        },
+        {
+          "id": "G-03",
+          "name": "Risk interlocks and kill switch",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Validate exposure/drawdown controls, kill switch and safe failure behavior.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage F passes."
+        },
+        {
+          "id": "G-04",
+          "name": "Operational telemetry and incident reconciliation",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Validate latency, reconciliation, incident handling and operational monitoring.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage F passes."
+        }
+      ],
+      "depends_on": [
+        "F"
+      ]
+    },
+    {
+      "id": "H",
+      "name": "Independent release review and limited release",
+      "name_fa": "ممیزی مستقل و انتشار محدود",
+      "weight": 5,
+      "roadmap_ref": "Engineering Architecture & Roadmap §6 / Stage H",
+      "gates": [
+        {
+          "id": "H-01",
+          "name": "Independent technical and security review",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Pass independent technical, security and operational review with no unresolved release blockers.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage G passes."
+        },
+        {
+          "id": "H-02",
+          "name": "Statistical and risk release eligibility",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Meet predeclared statistical, risk, execution and operational release criteria.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage G passes."
+        },
+        {
+          "id": "H-03",
+          "name": "Release package and rollback readiness",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Prepare a versioned limited-release package, monitoring plan, rollback and incident procedures.",
+          "references": [],
+          "evidence": [],
+          "notes": "Blocked until Stage G passes."
+        },
+        {
+          "id": "H-04",
+          "name": "Explicit project-owner release authorization",
+          "weight": 25,
+          "status": "BLOCKED",
+          "acceptance": "Obtain explicit owner authorization for the specific limited release; technical completion alone cannot satisfy this gate.",
+          "references": [],
+          "evidence": [],
+          "notes": "Owner authorization is a separate human decision and is never inferred from technical validation."
+        }
+      ],
+      "depends_on": [
+        "G"
+      ]
+    }
+  ]
+}

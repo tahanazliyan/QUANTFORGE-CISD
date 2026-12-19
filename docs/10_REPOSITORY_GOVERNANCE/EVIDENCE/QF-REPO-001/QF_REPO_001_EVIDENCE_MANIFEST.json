@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "QF-REPO-001",
+  "title": "Canonical Repository Integrity & Governance Alignment",
+  "captured_at": "2026-11-28",
+  "repository": "tahanazliyan/QUANTFORGE-CISD",
+  "baseline": {
+    "branch": "assistant/direct-development",
+    "commit": "ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29"
+  },
+  "feature_branch": "audit/qf-repo-001-20261128",
+  "artifact_hash_semantics": "The values below are Git blob SHA-1 identifiers returned by GitHub; they are not SHA-256 file digests.",
+  "files": [
+    {
+      "path": "docs/00_CONTROL_CENTER/QUANTFORGE_WORKBENCH_PRODUCT_CHARTER_FA.md",
+      "git_blob_sha1": "5ba5c63c5e7b1a50a2d419b913fc81a5a3faf935",
+      "role": "canonical_workbench_charter"
+    },
+    {
+      "path": "docs/00_CONTROL_CENTER/QUANTFORGE_ARENA_OFFLINE_WORKSPACE_AND_ARTIFACT_EXCHANGE_PROTOCOL_FA.md",
+      "git_blob_sha1": "d6294866d43e37b8af3b940733a556f6d4531ca3",
+      "role": "canonical_arena_exchange_protocol"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_BASELINE_AUDIT.md",
+      "git_blob_sha1": "2679c4fe6b97662fc56ca8503e29b4cd661daac1",
+      "role": "baseline"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_CANONICAL_DOCUMENT_OWNERSHIP_MATRIX.md",
+      "git_blob_sha1": "fe8e10d887ad2989897947bb5751fd8df3d938a1",
+      "role": "ownership"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DOCUMENTATION_CONSISTENCY_AUDIT.md",
+      "git_blob_sha1": "f0766840e5c7ebc104cfd51d96ec279079142272",
+      "role": "consistency"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_DECISION_TRACEABILITY_REPORT.md",
+      "git_blob_sha1": "775e07dc3fc42174d4926df4e0e77d04cdd42af6",
+      "role": "decision_traceability"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REFERENCE_AND_LINK_VALIDATION_REPORT.md",
+      "git_blob_sha1": "b65cb86d7a3355970885c765826a67c1b401169e",
+      "role": "reference_validation"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md",
+      "git_blob_sha1": "811e98ca77b0b338c53c4173493fbc8c85ded372",
+      "role": "change_log"
+    },
+    {
+      "path": "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_INTEGRITY_ACCEPTANCE_REPORT.md",
+      "git_blob_sha1": "3b313e6029c641213d94809bdb8913461d7961d6",
+      "role": "acceptance"
+    }
+  ],
+  "delivery": {
+    "pr_number": 30,
+    "pr_url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30",
+    "state": "OPEN",
+    "base_branch": "assistant/direct-development",
+    "base_sha": "ae6d85dd96cd7856a47ff33eb874c3e2a9a34f29",
+    "head_branch": "audit/qf-repo-001-20261128",
+    "head_sha": "9c4d1ad1088a94663c62dc000c3958fbb9509099",
+    "changed_files": 29,
+    "commits": 4,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "merged": false,
+    "last_verified_head_sha": "9c4d1ad1088a94663c62dc000c3958fbb9509099",
+    "note": "Snapshot of the latest live PR read before this final metadata refresh commit; re-fetch the live PR head after the refresh."
+  }
+}

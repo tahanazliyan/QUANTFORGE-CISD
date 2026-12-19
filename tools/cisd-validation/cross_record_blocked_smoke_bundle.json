@@ -1,0 +1,23 @@
+{
+  "bundle_id": "QF-RP07-5B4-BLOCKED-BASELINE-001",
+  "bundle_version": "1.0.0",
+  "generated_at": "2026-11-22T00:00:00Z",
+  "registry_artifacts": [],
+  "dataset_manifests": [],
+  "source_revision_indexes": [],
+  "coverage_ledgers": [],
+  "source_observations": [],
+  "source_capability_profiles": [],
+  "source_admission_assessments": [],
+  "source_synchronization_assessments": [],
+  "validation_context_requests": [],
+  "validation_contexts": [],
+  "domain_events": [],
+  "model_qualifications": [],
+  "cisd_events": [],
+  "sweep_events": [],
+  "displacement_evidence": [],
+  "fvg_events": [],
+  "htf_bias_snapshots": [],
+  "contract_artifacts": []
+}

@@ -1,0 +1,948 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "QF-REPO-001-EV-08",
+  "title": "External URL reachability and provenance inventory",
+  "audit_date": "2026-11-28",
+  "source_repository": "tahanazliyan/QUANTFORGE-CISD",
+  "source_branch": "assistant/direct-development",
+  "source_commit": "2ee47170d6c67e00a86933dad3b20a864b3ceb2f",
+  "source_tree_sha": "c44484d5fd051f5664e7ab6ea222d780b2e8547f",
+  "inventory_tool": "tools/repository-quality/inventory_external_urls.py",
+  "inventory_tool_blob_sha": "b4e41661ad6bf574df98b08a1d86b0e538a9c36b",
+  "source_markdown_files": 96,
+  "external_url_occurrences": 112,
+  "unique_resource_urls_after_fragment_removal": 80,
+  "network_requests_by_inventory_tool": 0,
+  "status_counts": {
+    "RETRIEVABLE": 37,
+    "REDIRECT_TARGET_UNVERIFIED": 1,
+    "RETRIEVABLE_API_VERIFIED": 9,
+    "OWNER_METADATA_VERIFIED_PAGE_NOT_FETCHED": 1,
+    "SOURCE_NOT_FOUND_404_UNVERIFIED": 4,
+    "API_VERIFIED_SUCCESS": 9,
+    "API_VERIFIED_CLOSED_MERGED": 16,
+    "RETRIEVABLE_WITH_AUTH_NOTICE": 2,
+    "ACCESS_CHALLENGE_UNVERIFIED": 1
+  },
+  "interpretation": "Every unique resource has one classification and source file list. RETRIEVABLE means page or GitHub API content/metadata was retrieved. Auth notices, redirect/challenge, historical source 404 and metadata-only outcomes are not called broken links without proof. Secondary educational and research pages are not normative authority for QUANTFORGE strategy semantics.",
+  "check_runs": [
+    {
+      "run_id": 46135786209,
+      "event": "push",
+      "conclusion": "success",
+      "head_sha": "2ee47170d6c67e00a86933dad3b20a864b3ceb2f"
+    },
+    {
+      "run_id": 46135790541,
+      "event": "pull_request",
+      "conclusion": "success",
+      "head_sha": "2ee47170d6c67e00a86933dad3b20a864b3ceb2f"
+    }
+  ],
+  "resources": [
+    {
+      "url": "https://arxiv.org/abs/2412.20138",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.11695",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.03628",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://cmcmarketsfunded.com/academy/smart-money-concepts/market-structure/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://docs.docker.com/desktop/setup/install/windows-install/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://docs.docker.com/engine/security/rootless/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://docs.docker.com/engine/security/rootless/troubleshoot/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://docs.openclaw.ai/security",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "REDIRECT_TARGET_UNVERIFIED",
+      "method": "Web page fetch",
+      "note": "Endpoint returns a redirecting page; final destination content was not verified."
+    },
+    {
+      "url": "https://docs.openhands.dev/openhands/usage/agent-canvas/architecture",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://docs.python.org/3/library/zoneinfo.html",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/OpenHands/OpenHands",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/OpenHands/OpenHands/blob/main/README.md",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/OpenHands/OpenHands/blob/main/docs/SELF_HOSTING.md",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/OpenHands/docs/blob/main/openhands/usage/agent-canvas/backend-setup/docker.mdx",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/OpenHands/docs/blob/main/sdk/arch/agent-server.mdx",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/OpenHands/software-agent-sdk",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-agent-server/openhands/agent_server/README.md",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub fetch_file",
+      "note": "File content was retrieved through the GitHub connector after browser retrieval was unavailable."
+    },
+    {
+      "url": "https://github.com/QUANTFORGETH",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "OWNER_METADATA_VERIFIED_PAGE_NOT_FETCHED",
+      "method": "GitHub repository metadata",
+      "note": "Organization owner identity and its QUANTFORGE-ARENA repository metadata are verified; the owner profile page itself was not rendered by the browser."
+    },
+    {
+      "url": "https://github.com/paperclipai/paperclip",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_API_VERIFIED",
+      "method": "GitHub API / repository connector",
+      "note": "Repository metadata or file/PR/Action content was retrieved through the GitHub connector."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-ARENA/pull/6",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "SOURCE_NOT_FOUND_404_UNVERIFIED",
+      "method": "GitHub API repository and pull-request reads",
+      "note": "Personal Arena repository and PR #6–#9 returned 404 through the connected GitHub app; this does not prove deletion."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-ARENA/pull/7",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "SOURCE_NOT_FOUND_404_UNVERIFIED",
+      "method": "GitHub API repository and pull-request reads",
+      "note": "Personal Arena repository and PR #6–#9 returned 404 through the connected GitHub app; this does not prove deletion."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-ARENA/pull/8",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "SOURCE_NOT_FOUND_404_UNVERIFIED",
+      "method": "GitHub API repository and pull-request reads",
+      "note": "Personal Arena repository and PR #6–#9 returned 404 through the connected GitHub app; this does not prove deletion."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-ARENA/pull/9",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "SOURCE_NOT_FOUND_404_UNVERIFIED",
+      "method": "GitHub API repository and pull-request reads",
+      "note": "Personal Arena repository and PR #6–#9 returned 404 through the connected GitHub app; this does not prove deletion."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md",
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_POST_MERGE_VERIFICATION.md"
+      ],
+      "source_file_count": 2,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46120068502/job/140902417559",
+      "occurrences": 2,
+      "source_files": [
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md",
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_POST_MERGE_VERIFICATION.md"
+      ],
+      "source_file_count": 2,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46122574278",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md",
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_POST_MERGE_VERIFICATION.md"
+      ],
+      "source_file_count": 2,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46123228908",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125210837",
+      "occurrences": 2,
+      "source_files": [
+        "README.md",
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 2,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125210837/job/140918190087",
+      "occurrences": 1,
+      "source_files": [
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_POST_MERGE_VERIFICATION.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46125215492",
+      "occurrences": 2,
+      "source_files": [
+        "README.md",
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 2,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127940146",
+      "occurrences": 2,
+      "source_files": [
+        "00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md",
+        "README.md"
+      ],
+      "source_file_count": 2,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/actions/runs/46127944462",
+      "occurrences": 2,
+      "source_files": [
+        "00_QUANTFORGE_NEXT_ROOM_PROMPT_FA.md",
+        "README.md"
+      ],
+      "source_file_count": 2,
+      "status": "API_VERIFIED_SUCCESS",
+      "method": "GitHub Actions REST metadata",
+      "note": "Referenced run/job completed successfully; run IDs are historical evidence, not current HEAD checks."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/11",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/13",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/14",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/16",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/18",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/20",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/22",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/24",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/25",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/26",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/27",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/3",
+      "occurrences": 2,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/30",
+      "occurrences": 5,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md",
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md",
+        "docs/00_CONTROL_CENTER/QUANTFORGE_FILE_CATALOG_AND_SYSTEM_MAP_FA.md",
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPOSITORY_CHANGELOG.md",
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_POST_MERGE_VERIFICATION.md"
+      ],
+      "source_file_count": 5,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/31",
+      "occurrences": 3,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md",
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_SESSION_HANDOFF_LOG_FA.md",
+        "docs/10_REPOSITORY_GOVERNANCE/EVIDENCE/QF-REPO-001/QF_REPO_001_POST_MERGE_VERIFICATION.md"
+      ],
+      "source_file_count": 3,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/8",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://github.com/tahanazliyan/QUANTFORGE-CISD/pull/9",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_CISD_CURRENT_SESSION_HANDOFF_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "API_VERIFIED_CLOSED_MERGED",
+      "method": "GitHub Pull Request REST metadata",
+      "note": "Referenced canonical PR is closed and merged; PR #1/#2 are separate current open PRs and are not included in these historical links."
+    },
+    {
+      "url": "https://hermes-agent.nousresearch.com/docs",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/install-manual/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_WITH_AUTH_NOTICE",
+      "method": "Web page fetch",
+      "note": "Page title/content are visible but Microsoft Learn displays an authorization notice."
+    },
+    {
+      "url": "https://learn.microsoft.com/windows/wsl/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE_WITH_AUTH_NOTICE",
+      "method": "Web page fetch",
+      "note": "Page title/content are visible but Microsoft Learn displays an authorization notice."
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s10462-026-11571-0",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+      "occurrences": 2,
+      "source_files": [
+        "docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md",
+        "docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md"
+      ],
+      "source_file_count": 2,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://openclaw.ai/blog/introducing-openclaw",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246552/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/AI_TRADING_COMPANY_RESEARCH_AND_ARCHITECTURE.md"
+      ],
+      "source_file_count": 1,
+      "status": "ACCESS_CHALLENGE_UNVERIFIED",
+      "method": "Web page fetch",
+      "note": "NCBI/PMC returned a browser-verification challenge; content availability is not established."
+    },
+    {
+      "url": "https://ubuntu.com/wsl/docs/stable/explanation/security-overview/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/QUANTFORGE_LOCAL_AGENT_RUNTIME_AND_ZERO_COST_POLICY_FA.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm",
+      "occurrences": 1,
+      "source_files": [
+        "docs/00_CONTROL_CENTER/TECHNICAL_DECISION_AUTHORITY_AND_EVIDENCE_GOVERNANCE.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.fundedenigma.com/education/ict-concepts-decoded/market-structure",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.fundedenigma.com/education/ict-concepts-decoded/protected-relevant-swings",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.fxsam.com/mentorships/forex?lang=en&lesson=ict-bos-choch-and-mss",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.iana.org/time-zones",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.iana.org/time-zones/releases",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/articles/23049",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/articles/24184",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/articles/24650",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/constants/structures/mqlrates",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/constants/tradingconstants/enum_series_info_integer",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/dateandtime/timecurrent",
+      "occurrences": 2,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md",
+        "docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md"
+      ],
+      "source_file_count": 2,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/dateandtime/timegmt",
+      "occurrences": 2,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md",
+        "docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md"
+      ],
+      "source_file_count": 2,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/dateandtime/timetradeserver",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/series",
+      "occurrences": 2,
+      "source_files": [
+        "docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md",
+        "docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md"
+      ],
+      "source_file_count": 2,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/series/SeriesInfoInteger",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.mql5.com/en/docs/series/copyrates",
+      "occurrences": 5,
+      "source_files": [
+        "docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md",
+        "docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md",
+        "docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md",
+        "docs/04_SCHEMAS/RP07_PHASE_5A2A_IMMUTABLE_REGISTRY_ARTIFACT_CONTRACTS.md",
+        "docs/04_SCHEMAS/RP07_PHASE_5A2C_SOURCE_ADMISSION_AND_FINALITY_CONTRACT.md"
+      ],
+      "source_file_count": 5,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3161.html",
+      "occurrences": 1,
+      "source_files": [
+        "docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc7515.html",
+      "occurrences": 1,
+      "source_files": [
+        "docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.thedtterminal.com/academy/ict-market-structure",
+      "occurrences": 1,
+      "source_files": [
+        "docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.tradingview.com/pine-script-docs/concepts/repainting/",
+      "occurrences": 4,
+      "source_files": [
+        "docs/04_SCHEMAS/RP02_BREAK_REFERENCE_DECISIONS.md",
+        "docs/04_SCHEMAS/RP03_DIRECTIONAL_AUTHORITY_DECISIONS.md",
+        "docs/04_SCHEMAS/RP04_PROTECTED_STRUCTURE_INITIALIZATION_DECISIONS.md",
+        "docs/04_SCHEMAS/RP05_CONTINUATION_BOS_MSS_CONSUMPTION_DECISIONS.md"
+      ],
+      "source_file_count": 4,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    },
+    {
+      "url": "https://www.w3.org/TR/vc-data-model/",
+      "occurrences": 1,
+      "source_files": [
+        "docs/08_VALIDATION/RP07_TYPED_REFERENCE_INVENTORY_AND_SEMANTIC_GAP_AUDIT.md"
+      ],
+      "source_file_count": 1,
+      "status": "RETRIEVABLE",
+      "method": "Web page fetch",
+      "note": "Page content was returned by the browser at the 2026-11-28 audit checkpoint."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# MetaTrader compiled artifacts
+*.ex5
+*.ex5.tmp
+
+# Local compiler and terminal logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Windows shell metadata
+Thumbs.db
+Desktop.ini
